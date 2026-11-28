@@ -1,0 +1,93 @@
+name: Actual source owner boundary hint correction (execution branch only)
+on:
+  push:
+    branches: [claude/prospective-source-boundary-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  actual-correction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BASE: "638a0e0997989012b2bfbd5e4e3f65a44e2d3c20"
+      BAD: "8750739378846e0392b66b4f4f3a6fc364e242e7"
+      CANDIDATE: "563ddca98e9e8d5407afffa3812b7f266ac6129b"
+      DIR: "src/sensemaking_skills/semantic_architecture"
+      PACK: ".sensemaking/knowledge/prospective-intervention-rehearsal.json"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse the corrected actual eight-path candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/corrected.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/corrected.patch" --knowledge-update "$PACK" --source-path src/sensemaking_skills/patch_rehearsal.py --source-symbol rehearse_patch --possibility poss:prospective-intervention-rehearsal --limit 100 --json > "$RUNNER_TEMP/rehearsal.json"
+          python - <<'PY'
+          import json,hashlib,subprocess,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"rehearsal.json").read_text())
+          assert len(q["files"])==8 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID"
+          assert not q["candidate_knowledge"]["accepted"] and not q["patched_bytes_indexed"] and not q["target_code_executed"]
+          assert q["candidate_behavior"]["symbol_guard_comparison"]["changed_groups"]==[]
+          for f in q["files"]:
+              assert f["after_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["CANDIDATE"]+":"+f["path"]])).hexdigest()
+              if f["path"].endswith(".py"): assert f["python_syntax"]=="PASS"
+          print("ACTUAL_CORRECTED_REHEARSAL="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"pack":q["candidate_knowledge"]["status"]}))
+          PY
+      - name: Reproduce and restore actual local boundary hints at their real owners
+        shell: bash
+        run: |
+          set -euo pipefail
+          git checkout --detach "$CANDIDATE"
+          for choice in BASE BAD CANDIDATE; do
+            ref="${!choice}"
+            for sym in build_source_relationships build_source_review_comparison build_overlay_guard_context build_changed_file_guard_consumer_context; do
+              owner=source_relationships
+              if [ "$choice" != BASE ] && [[ "$sym" == build_overlay* || "$sym" == build_changed_file* ]]; then owner=prospective_source; fi
+              sensemaking-skills semantic workspace-query --repo . --ref "$ref" --operation context-for "$DIR/$owner.py" --include-source-relationships --symbol "$sym" --limit 100 --index-dir "$RUNNER_TEMP/index" --json > "$RUNNER_TEMP/$choice.$sym.json"
+            done
+          done
+          for destination in source_relationships source_access source_syntax; do
+            sensemaking-skills semantic source-route --repo . --ref "$CANDIDATE" --from-path "$DIR/prospective_source.py" --to-path "$DIR/$destination.py" --max-hops 6 --max-files 100 --json > "$RUNNER_TEMP/route.$destination.json"
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(name): return json.loads((p/(name+".json")).read_text())
+          rows={}
+          for sym in ("build_source_relationships","build_source_review_comparison","build_overlay_guard_context","build_changed_file_guard_consumer_context"):
+              def view(choice):
+                  q=load(choice+"."+sym)["source_relationships"]["symbol_context"]["verification_scenarios"]
+                  assert q["coverage_status"]=="COMPLETE_FOR_DIRECT_GUARDS"
+                  return q
+              def hints(q): return sorted({h for row in q["scenarios"] for h in row["suggested_inputs"]})
+              prior,bad,new=(view(c) for c in ("BASE","BAD","CANDIDATE"))
+              assert "limit=251" in hints(prior) and "limit=251" not in hints(bad) and "limit=251" in hints(new),(sym,hints(prior),hints(bad),hints(new))
+              assert hints(prior)==hints(new)
+              keys=("kind","condition","expected","suggested_inputs","input_hint_basis","keyword_parameter_mentions","condition_truncated")
+              assert [{k:r[k] for k in keys} for r in prior["scenarios"]]==[{k:r[k] for k in keys} for r in new["scenarios"]]
+              rows[sym]={"base":hints(prior),"regressed":hints(bad),"corrected":hints(new),"guard_count":new["counts"]["guards"]}
+          for dest in ("source_relationships","source_access","source_syntax"):
+              route=load("route."+dest)
+              assert not route["search"]["search_partial"]
+              assert route["status"]==("FOUND" if dest=="source_syntax" else "NO_ROUTE_FOUND_WITHIN_BOUNDS")
+          print("ACTUAL_BOUNDARY_HINT_RESTORATION="+json.dumps(rows))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-source-owner-hint-correction
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+          retention-days: 14
