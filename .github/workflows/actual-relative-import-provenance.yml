@@ -111,7 +111,7 @@ jobs:
                   assert claim["attributes"]["identity_scope"]=="IMPORTER_LOCAL_LITERAL"
                   assert claim["attributes"]["import_literal"]==literal
                   assert claim["attributes"]["source_sha256"]==row["attributes"]["source_sha256"]
-                  assert claim["attributes"]["source_sha256"][row["source_ref"]]==hashlib.sha256((target/importer).read_bytes()).hexdigest()
+                  assert claim["attributes"]["source_sha256"][importer]==hashlib.sha256((target/importer).read_bytes()).hexdigest()
                   expected.add(correct)
                   relative_count+=1
                   if literal==".models": models.append((importer,correct))
