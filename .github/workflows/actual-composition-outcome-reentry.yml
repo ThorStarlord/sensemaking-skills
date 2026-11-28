@@ -1,0 +1,87 @@
+name: Actual method composition outcome and integrated decision inquiry (execution only)
+on:
+  push:
+    branches: [claude/nominated-method-composition-evidence-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "ad9e29ef91ada822019105e1805e15088eeb5d66"
+      CANDIDATE: "737bf0098bdeeaa570d70df15fdf4af12be2d6b3"
+      PACK: .sensemaking/knowledge/nominated-method-context.json
+      ADAPTED: lesson:conditional-method-2026-11-28-source-context-comparison-adaptation
+      GATES: lesson:separate-construction-from-learning-qualification-gates
+      SUBSTITUTE: lesson:conditional-method-2026-11-27-equivalent-execution-substitution
+      ADAPT_CHECK: lesson:method-adaptation-check-procedure-not-only-outcome
+      SHARED: observation:exact-nominated-method-context-20261128
+      DECISION: decision:exact-nominated-method-context-20261128
+      QUESTION: "How should we integrate exact nominated method recall without confusing source compatibility construction qualification or equivalent execution?"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse observed outcome and recover shared actual composition through exact nominations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/outcome.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/outcome.patch" --knowledge-update "$PACK" --limit 100 --json > "$RUNNER_TEMP/rehearsal.json"
+          git checkout --detach "$CANDIDATE"
+          sensemaking-skills semantic method context --repo . --ref "$CANDIDATE" --question "$QUESTION" --limit 1 --lesson "$GATES" --lesson "$SUBSTITUTE" --lesson "$ADAPTED" --lesson "$ADAPT_CHECK" --json > "$RUNNER_TEMP/nominated.json"
+          sensemaking-skills semantic workspace-query --repo . --ref "$CANDIDATE" --operation explain --subject "$SHARED" --limit 100 --json > "$RUNNER_TEMP/shared.json"
+          sensemaking-skills semantic workspace-query --repo . --ref "$CANDIDATE" --operation product-outline --include-candidates --method-question "$QUESTION" --method-limit 1 --json > "$RUNNER_TEMP/outline.json"
+          sensemaking-skills semantic workspace-query --repo . --ref "$CANDIDATE" --operation possibility-ecology --subject goal:domain-general-cognitive-development --method-question "$QUESTION" --method-limit 1 --json > "$RUNNER_TEMP/ecology.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(n): return json.loads((p/(n+".json")).read_text())
+          q=load("rehearsal"); k=q["candidate_knowledge"]
+          assert len(q["files"])==2 and k["status"]=="MECHANICALLY_VALID" and not k["accepted"]
+          assert k["proposal_sha256"]==hashlib.sha256(Path(os.environ["PACK"]).read_bytes()).hexdigest()
+          old=json.loads(subprocess.check_output(["git","show",os.environ["BASE"]+":"+os.environ["PACK"]]))
+          new=json.loads(Path(os.environ["PACK"]).read_text())
+          for key in ("claims","relations"): assert old[key]==new[key][:len(old[key])]
+          m=load("nominated")
+          ids=[os.environ[x] for x in ("GATES","SUBSTITUTE","ADAPTED","ADAPT_CHECK")]
+          assert m["target_ref"]==os.environ["CANDIDATE"]
+          assert [r["id"] for r in m["nominated_methods"]["results"]]==ids
+          methods=[]
+          for row in m["nominated_methods"]["results"]:
+              assert row["status"]=="PROJECTED"
+              c=row["candidate"]
+              assert c["applicability_to_present_task"]=="NOT_ESTABLISHED"
+              methods.append({"id":c["id"],"procedure":c["procedure"],"conditions":c["recall_conditions"],"source_ids":[r["id"] for r in c["source_records"]],"later_ids":[r["id"] for r in c["later_related_records"]],"related_records_complete":c["related_records_complete"]})
+          shared=os.environ["SHARED"]
+          assert all(shared in c["later_ids"] for c in methods[:3])
+          assert shared not in methods[3]["later_ids"]
+          q=load("shared")
+          assert not q["truncated"]
+          actual=next(c for c in q["claims"] if c["id"]==shared)
+          assert actual["epistemic_status"]=="observed"
+          assert {os.environ["DECISION"],*ids[:3]} <= {r["object"] for r in q["relations"] if r["subject"]==shared}
+          integrated={}
+          for n in ("outline","ecology"):
+              e=load(n); a=e["method_precedents"]
+              assert a["target_ref"]==e["target_ref"]==os.environ["CANDIDATE"]
+              assert a["method_candidates"]==m["method_candidates"]
+              assert "nominated_methods" not in a
+              integrated[n]={"target_ref":e["target_ref"],"discovery_ids":[c["id"] for c in a["method_candidates"]],"omitted":a["method_candidate_matches_omitted"],"nominated_methods_available":False}
+          print("ACTUAL_COMPOSITION_OUTCOME_REENTRY="+json.dumps({"pack_sha256":k["proposal_sha256"],"claims":len(new["claims"]),"relations":len(new["relations"]),"prior_claims":len(old["claims"]),"prior_relations":len(old["relations"]),"shared":shared,"methods":methods,"integrated":integrated,"discovery_omitted":m["method_candidate_matches_omitted"]}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-composition-outcome-reentry
+          path: ${{ runner.temp }}/*.json
+          retention-days: 14
