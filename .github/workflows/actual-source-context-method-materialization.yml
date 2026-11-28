@@ -1,0 +1,53 @@
+name: Actual corrected source-context method materialization (execution only)
+on:
+  push:
+    branches: [claude/source-context-method-materialization-20261128]
+permissions:
+  contents: read
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SOURCE: "45445f2d45be1a0e9ba9fa95d3045e499c7f4eb8"
+      EPISODE: artifacts/history/2026-11-28-source-context-comparison-method-episode.json
+      DRAFT: artifacts/history/source-context-comparison-method-draft.json
+      DESTINATION: .sensemaking/knowledge/source-context-comparison-method.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Materialize corrected anchored episode and preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          sensemaking-skills semantic method record --repo . --episode "$EPISODE" --output "$DRAFT" --draft-only --json > "$RUNNER_TEMP/method-record.json"
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$DRAFT" --destination "$DESTINATION" --json > "$RUNNER_TEMP/method-preflight.json"
+          cp "$DRAFT" "$RUNNER_TEMP/method-draft.json"
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          q=json.loads((p/"method-preflight.json").read_text())
+          assert q["valid"] and not q["action_authorized"]
+          raw=(p/"method-draft.json").read_bytes()
+          pack=json.loads(raw)
+          lesson=next(c for c in pack["claims"] if c["kind"]=="lesson")
+          assert lesson["attributes"]["method_disposition"]=="adapt"
+          assert lesson["attributes"]["source_revision"]=="ebaecd58cad0dbf02a06449b8d25e789cce876e2"
+          assert lesson["attributes"]["decision_ref"]=="decision:prospective-source-ownership-20261128"
+          print("ACTUAL_METHOD_DRAFT="+json.dumps({"proposal_sha256":hashlib.sha256(raw).hexdigest(),"pack":pack,"preflight":q}))
+          PY
+          test ! -e "$DESTINATION"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-method-draft
+          path: ${{ runner.temp }}/method-*.json
+          retention-days: 14
