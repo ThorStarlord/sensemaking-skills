@@ -263,6 +263,96 @@
         "scope": "One actual fixed three-file historical intervention, its real focal-only slice, bound, and historical seven-path co-design; same-agent actual use.",
         "claim_ceiling": "Observed source syntax and preservation of scoped rehearsal, not binding, runtime correctness, measured improvement or independent cognitive benefit."
       }
+    },
+    {
+      "id": "component:prospective-source-byte-analysis",
+      "kind": "component",
+      "statement": "Prospective source byte analysis owns focal guard and same-file/changed-file consumer projections over caller-verified BASE and overlay bytes; patch rehearsal owns application and byte identity.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_source.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ],
+      "attributes": {
+        "owned_paths": [
+          "src/sensemaking_skills/semantic_architecture/prospective_source.py"
+        ],
+        "scope": "Pure prospective projection, no checkout reads, candidate indexing or execution; local entrypoint limit preserves literal source hints."
+      }
+    },
+    {
+      "id": "component:shared-python-source-syntax",
+      "kind": "component",
+      "statement": "Shared Python source syntax owns path and import spelling, direct named/attribute references, bounded explicit call-site syntax and guard-consumer witness matching reused by committed and prospective analysis.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/source_syntax.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ],
+      "attributes": {
+        "owned_paths": [
+          "src/sensemaking_skills/semantic_architecture/source_syntax.py"
+        ],
+        "scope": "Pure supplied-source primitives; no Git/source acquisition or module/binding resolution; entrypoint limit policy remains with each consumer."
+      }
+    },
+    {
+      "id": "decision:prospective-source-ownership-20261128",
+      "kind": "decision",
+      "statement": "Select shared pure syntax and separate prospective byte-analysis ownership (B) over local extraction that retains the prospective-to-committed-discovery source route (A). Preserve local literal entrypoint limits after actual evidence regression.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ],
+      "attributes": {
+        "selected": "B",
+        "alternatives": [
+          "A: local prospective extraction retaining committed discovery helper dependency",
+          "B: shared pure syntax plus prospective byte analysis"
+        ],
+        "authority": "delegated ordinary engineering construction",
+        "claim_ceiling": "Source-qualified bounded comparative architecture selection; no runtime dependency absence or independent cognitive benefit."
+      }
+    },
+    {
+      "id": "observation:comparative-prospective-source-architecture-20261128",
+      "kind": "observation",
+      "statement": "Actual #1040 comparison 46183519990 passed both full alternatives, identical scoped fixed-target consumer results and actual rename previews. PR Semantic Context Re-entry 46183601524 nevertheless failed on real current-source limit=251 hints, because moving _MAX_LIMIT out of the local module hid it from literal-only guard extraction. Corrected run 46183835912 reproduced the loss of three upper-bound hints and restoration at four actual entrypoints on BASE, original B and corrected B, preserving guard fields, exact eight-path rehearsal and source-route separation. The original fixed-target method remains valid within its intended compatibility scope. This is a concrete same-agent correction in one repository.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ],
+      "attributes": {
+        "source_revision": "52787550e5e8d21adefc0d92e870f0d45485f519",
+        "scope": "Exact actual A/B source patches, fixed historical workloads, actual current-source counterexample and correction; no target execution in rehearsal.",
+        "claim_ceiling": "Observed source-route and sampled output/guard-evidence results, not generalized semantic or runtime equivalence, causal productivity or independent cognition."
+      }
     }
   ],
   "relations": [
@@ -556,6 +646,111 @@
       "epistemic_status": "observed",
       "evidence_refs": [
         "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-byte-analysis-owner",
+      "subject": "cap:changed-file-prospective-guard-consumers",
+      "predicate": "implemented_by",
+      "object": "component:prospective-source-byte-analysis",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-behavioral-owner",
+      "subject": "cap:prospective-behavioral-contract-rehearsal",
+      "predicate": "implemented_by",
+      "object": "component:prospective-source-byte-analysis",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-byte-analysis-syntax",
+      "subject": "component:prospective-source-byte-analysis",
+      "predicate": "depends_on",
+      "object": "component:shared-python-source-syntax",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-byte-analysis-decision",
+      "subject": "component:prospective-source-byte-analysis",
+      "predicate": "decided_by",
+      "object": "decision:prospective-source-ownership-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:shared-source-syntax-decision",
+      "subject": "component:shared-python-source-syntax",
+      "predicate": "decided_by",
+      "object": "decision:prospective-source-ownership-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-architecture-decision-evidence",
+      "subject": "decision:prospective-source-ownership-20261128",
+      "predicate": "references",
+      "object": "observation:comparative-prospective-source-architecture-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-architecture-method-precedent",
+      "subject": "decision:prospective-source-ownership-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-fixed-target-comparison",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
       ]
     }
   ]
