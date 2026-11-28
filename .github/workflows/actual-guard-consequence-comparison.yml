@@ -1,0 +1,116 @@
+name: Actual guard consequence comparison (execution branch only)
+on:
+  push:
+    branches: [claude/guard-consequence-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  actual-comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "fefd8330bc5ddd099e3a36359cb2131aa91d4fcf"
+      CANDIDATE: "aca4b524f913bb254f5128bde27b83d62c224f2e"
+      HIST_BASE: "bfa213c6617000df84f09a3a81486408e0000a3c"
+      HIST_TARGET: "868685766197e400ca1901a3863d22a6f3a4a54f"
+      FOCUS: "src/sensemaking_skills/patch_rehearsal.py"
+      REPO_LABEL: "ThorStarlord/sensemaking-skills"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Recover prior public-consumer behavior and historical review
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          sensemaking-skills semantic verification-plan --repo "$RUNNER_TEMP/target" --ref "$BASE" --path src/sensemaking_skills/decision_review.py --symbol record_decision_review --limit 100 --repository "$REPO_LABEL" --index-dir "$RUNNER_TEMP/index" --json > "$RUNNER_TEMP/decision-plan.json"
+          sensemaking-skills semantic workspace-review-context --repo "$RUNNER_TEMP/target" --base-ref "$HIST_BASE" --ref "$HIST_TARGET" --path "$FOCUS" --source-path "$FOCUS" --source-symbol _patch_paths --limit 100 --repository "$REPO_LABEL" --index-dir "$RUNNER_TEMP/index" --json > "$RUNNER_TEMP/old-review.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"])
+          plan = json.loads((p/"decision-plan.json").read_text())
+          rows = plan["scenario_candidates"]
+          opportunity = next(x for x in rows if "option.get('kind') != 'opportunity'" in x["condition"] and x["expected"] == "ValueError")
+          alternative = next(x for x in rows if "option.get('kind') != 'alternative'" in x["condition"] and x["expected"] == "ValueError")
+          assert opportunity["condition"].startswith("possibility_review and")
+          assert alternative["condition"].startswith("not possibility_review and")
+          assert not plan["tests_executed"] and not plan["action_authorized"]
+          print("PRIOR_PUBLIC_PLAN=" + json.dumps({"opportunity":opportunity,"alternative":alternative,"target_ref":plan["target_ref"]}))
+          review = json.loads((p/"old-review.json").read_text())["source_relationship_comparison"]
+          assert "symbol_guard_comparison" not in review
+          print("BASELINE_HISTORICAL_REVIEW=" + json.dumps({"behavior_changed_fields":review["symbol_behavior_comparison"]["changed_fields"],"base_guards":review["base"]["relationships"]["symbol_context"]["verification_scenarios"]["counts"],"target_guards":review["target"]["relationships"]["symbol_context"]["verification_scenarios"]["counts"]}))
+          PY
+      - name: Exercise new public guard comparison on unchanged historical targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git checkout --detach "$CANDIDATE"
+          review() {
+            sensemaking-skills semantic workspace-review-context --repo "$RUNNER_TEMP/target" --base-ref "$HIST_BASE" --ref "$HIST_TARGET" --path "$FOCUS" --source-path "$FOCUS" --source-symbol "$1" --limit "$2" --repository "$REPO_LABEL" --index-dir "$RUNNER_TEMP/index" --json
+          }
+          review _patch_paths 100 > "$RUNNER_TEMP/new-review.json"
+          review _patch_paths 1 > "$RUNNER_TEMP/limited-review.json"
+          review _apply_git 100 > "$RUNNER_TEMP/stable-review.json"
+          review definitely_not_a_real_symbol 100 > "$RUNNER_TEMP/missing-review.json"
+          sensemaking-skills semantic verification-plan --repo "$RUNNER_TEMP/target" --ref "$HIST_TARGET" --path "$FOCUS" --symbol _patch_paths --limit 100 --repository "$REPO_LABEL" --index-dir "$RUNNER_TEMP/index" --json > "$RUNNER_TEMP/target-plan.json"
+          python - <<'PY'
+          import ast, hashlib, json, os, subprocess
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"])
+          def load(name): return json.loads((p/(name+".json")).read_text())
+          def source(name): return load(name)["source_relationship_comparison"]
+          old,new = source("old-review"),source("new-review")
+          assert new["identity_comparisons"] == old["identity_comparisons"]
+          assert new["symbol_behavior_comparison"] == old["symbol_behavior_comparison"]
+          cmp = new["symbol_guard_comparison"]
+          assert cmp["comparison_status"] == "COMPLETE_FOR_REPORTED_GUARDS", cmp
+          assert cmp["base_scope"]["guard_total"] == 9 and cmp["target_scope"]["guard_total"] == 10, cmp
+          assert cmp["matched_occurrences"] == 8 and len(cmp["changed_groups"]) == 3, cmp
+          before = next(x for x in cmp["changed_groups"] if x["base_count"] == 1 and x["target_count"] == 0)
+          after = [x for x in cmp["changed_groups"] if x["base_count"] == 0 and x["target_count"] == 1]
+          assert len(after) == 2 and all("knowledge_proposal" in x["condition"] for x in [before,*after])
+          assert any("not existing_pack" in x["condition"] and "not in added" in x["condition"] for x in after)
+          assert any(" and existing_pack and" in x["condition"] and "knowledge_proposal in added" in x["condition"] for x in after)
+          for side in ("base","target"):
+              ref=os.environ["HIST_"+side.upper()]
+              raw=subprocess.check_output(["git","show",ref+":"+os.environ["FOCUS"]])
+              surface=new[side]["relationships"]
+              assert surface["target"]["target_ref"]==ref and surface["target"]["sha256"]==hashlib.sha256(raw).hexdigest()
+              scenarios=surface["symbol_context"]["verification_scenarios"]["scenarios"]
+              prior=old[side]["relationships"]["symbol_context"]["verification_scenarios"]["scenarios"]
+              assert all(x["condition_truncated"] is False for x in scenarios)
+              assert [{k:v for k,v in row.items() if k!="condition_truncated"} for row in scenarios]==prior
+              guards={x.lineno for x in ast.walk(ast.parse(raw)) if isinstance(x,(ast.Raise,ast.Assert))}
+              for group in cmp["changed_groups"]:
+                  for row in group[side+"_occurrences"]:
+                      assert row["line"] in guards and row["evidence_ref"]==f"file:{os.environ['FOCUS']}:{row['line']}"
+          partial=source("limited-review")["symbol_guard_comparison"]
+          stable=source("stable-review")["symbol_guard_comparison"]
+          missing=source("missing-review")["symbol_guard_comparison"]
+          assert partial["comparison_status"]=="VISIBLE_ONLY"
+          assert stable["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS" and not stable["changed_groups"]
+          assert missing["comparison_status"]=="NOT_COMPARABLE"
+          plan=load("target-plan")
+          for group in after:
+              for occurrence in group["target_occurrences"]:
+                  assert any(x["line"]==occurrence["line"] and x["condition"]==group["condition"] and x["condition_truncated"] is False for x in plan["scenario_candidates"])
+          assert not plan["tests_executed"] and not plan["action_authorized"]
+          print("ACTUAL_GUARD_COMPARISON="+json.dumps(cmp))
+          print("ACTUAL_BOUNDARIES="+json.dumps({"limited":partial,"stable":stable,"missing":missing,"plan_counts":plan["counts"],"plan_pytest":plan["suggested_pytest"]}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-guard-consequence-comparison
+          path: ${{ runner.temp }}/*.json
+          retention-days: 14
