@@ -106,8 +106,9 @@ references, test functions/methods, a source-level behavior surface and
 guard-derived verification scenario candidates. Guard conditions preserve
 enclosing if/elif/else branch polarity and include the failed assertion
 predicate for an assert; they are bounded syntactic hints, not complete
-execution path conditions. Test candidates are not coverage and scenario
-hints are not executable tests.
+execution path conditions. A clipped predicate carries
+`condition_truncated: true`, also disclosed as a verification-plan gap.
+Test candidates are not coverage and scenario hints are not executable tests.
 `semantic verification-plan --repo . --ref HEAD --path FILE --symbol NAME`
 composes the same authored verification records, direct test-function
 candidates and guard scenarios into one change-scoped plan: deduplicated

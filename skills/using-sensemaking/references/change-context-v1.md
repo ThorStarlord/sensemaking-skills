@@ -76,11 +76,11 @@ BASE/TARGET snapshots and reports bounded identity membership (`base_only`,
 `target_only`, `both`) for modules, importer/test files, top-level symbols
 and, when available, symbol reference files and test candidates. When a symbol
 is selected, `symbol_behavior_comparison` also pairs its reported behavioral
-   Read `symbol_guard_comparison` for differing visible guard-condition groups
-   and their source occurrences. Treat VISIBLE_ONLY as partial evidence and
-   confirm the actual changed contracts and relevant consumers in source.
 surface and lists changed fields such as `signature`, `raises`, `assertions`,
-`decorators`, `docstring_sha256` and `source_sha256`. Read each side's original
+`decorators`, `docstring_sha256` and `source_sha256`. Read the separate
+`symbol_guard_comparison` for differing visible guard-condition groups and
+their source occurrences. Group membership compares syntax and multiplicity,
+not corresponding sites or semantic equivalence. Read each side's original
 evidence before judging consequences. `VISIBLE_ONLY` means a list was
 incomplete; differences do not establish actual additions or removals. `both`
 means observed at both revisions, not unchanged behavior. A `signature` or

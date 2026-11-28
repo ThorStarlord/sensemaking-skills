@@ -1033,6 +1033,10 @@ def build_source_review_comparison(
                 behavior_comparison is not None
                 and behavior_comparison["comparison_status"] == "PARTIAL"
             )
+            or (
+                guard_comparison is not None
+                and guard_comparison["comparison_status"] == "VISIBLE_ONLY"
+            )
         ),
         "limits": [
             "Only this focal path receives paired committed source context. Other paths are not compared.",
