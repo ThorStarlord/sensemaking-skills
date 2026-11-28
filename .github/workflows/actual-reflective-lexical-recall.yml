@@ -1,0 +1,193 @@
+name: Actual reflective lexical recall architecture (execution only)
+on:
+  push:
+    branches: [claude/reflective-lexical-recall-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  actual-construction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env:
+      BASE: "4bd839746e072167bbffecba95a6d28e5a9485cf"
+      CANDIDATE: "c21097968a79a8cee5e6d3af05677f9d4b1b4e8d"
+      DIR: src/sensemaking_skills/semantic_architecture
+      PACK: .sensemaking/knowledge/shared-lexical-recall.json
+      QUESTION: "architectural transformation source context comparison fixed target evidence preservation"
+      TRIAL_QUESTION: "Should the method-trial capability add a list command or is exact-ID show sufficient?"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse the actual complete source and knowledge intervention
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/candidate.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/candidate.patch" --knowledge-proposal "$PACK" --source-path src/sensemaking_skills/method_adaptation.py --source-symbol method_context --limit 100 --json > "$RUNNER_TEMP/rehearsal.json"
+          python - <<'PY'
+          import json,os,hashlib,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          q=json.loads((p/"rehearsal.json").read_text())
+          assert len(q["files"])==7 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID"
+          assert not q["candidate_knowledge"]["accepted"]
+          for f in q["files"]:
+              assert f["after_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["CANDIDATE"]+":"+f["path"]])).hexdigest()
+              if f["before_sha256"] is not None:
+                  assert f["before_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["BASE"]+":"+f["path"]])).hexdigest()
+              if f["path"].endswith(".py"): assert f["python_syntax"]=="PASS"
+          b=q["candidate_behavior"]["symbol_guard_comparison"]
+          assert b["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS" and not b["changed_groups"]
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          assert q["review"]["source_relationship_comparison"]["base"]["ref"]==q["review"]["source_relationship_comparison"]["target"]["ref"]==os.environ["BASE"]
+          print("ACTUAL_LEXICAL_REHEARSAL="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"pack_sha256":q["candidate_knowledge"]["proposal_sha256"],"pack_status":q["candidate_knowledge"]["status"],"guard_matched":b["matched_occurrences"]}))
+          PY
+      - name: Fixed-target compatibility on real search and methodology queries
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          target="$RUNNER_TEMP/target"
+          query() {
+            sensemaking-skills semantic workspace-query --repo "$target" --ref "$BASE" --index-dir "$RUNNER_TEMP/fixed-index" --limit 100 --json "$@"
+          }
+          # Warm the identical cache before measuring either implementation.
+          query --operation search --subject lesson: > /dev/null
+          sensemaking-skills semantic method context --repo "$target" --ref "$BASE" --question "$QUESTION" --limit 25 --json > /dev/null
+          for choice in BASE CANDIDATE; do
+            ref="${!choice}"
+            git checkout --detach "$ref"
+            query --operation search --query-text "query completeness evidence" --search-kind lesson > "$RUNNER_TEMP/$choice.lexical.json"
+            query --operation search --query-text "$QUESTION" > "$RUNNER_TEMP/$choice.question.json"
+            query --operation search --subject lesson:conditional-method > "$RUNNER_TEMP/$choice.literal.json"
+            query --operation search --term "source context" --term "fixed target" > "$RUNNER_TEMP/$choice.phrase.json"
+            query --operation search --query-text "what is the" > "$RUNNER_TEMP/$choice.function-words.json"
+            sensemaking-skills semantic method context --repo "$target" --ref "$BASE" --question "$QUESTION" --path "$DIR/verification_scenarios.py" --limit 25 --json > "$RUNNER_TEMP/$choice.method.json"
+            sensemaking-skills semantic method context --repo "$target" --ref "$BASE" --question "$TRIAL_QUESTION" --include-trials --limit 25 --json > "$RUNNER_TEMP/$choice.trials.json"
+            query --operation possibility-ecology --subject goal:domain-general-cognitive-development --method-question "$TRIAL_QUESTION" --include-method-trials > "$RUNNER_TEMP/$choice.ecology.json"
+            if sensemaking-skills semantic method context --repo "$target" --ref "$BASE" --question "what is the" --json > "$RUNNER_TEMP/$choice.refusal.out" 2> "$RUNNER_TEMP/$choice.refusal.err"; then
+              echo "function-word-only method question unexpectedly accepted"; exit 1
+            fi
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          names=("lexical","question","literal","phrase","function-words","method","trials","ecology")
+          def read(choice,name): return json.loads((p/(choice+"."+name+".json")).read_text())
+          for name in names:
+              old,new=read("BASE",name),read("CANDIDATE",name)
+              assert old==new,(name,[k for k in set(old)|set(new) if old.get(k)!=new.get(k)])
+          assert read("BASE","function-words")["search_hit_total"]==0
+          assert any(c["id"]=="lesson:query-completeness-is-evidence" for c in read("BASE","lexical")["claims"])
+          assert any(c["id"]=="lesson:conditional-method-2026-11-28-source-context-comparison-adaptation" for c in read("BASE","method")["method_candidates"])
+          assert any(c["id"]=="decision:method-trial-discovery-surface" for c in read("BASE","trials")["trial_precedents"]["trial_candidates"])
+          assert (p/"BASE.refusal.err").read_bytes()==(p/"CANDIDATE.refusal.err").read_bytes()
+          assert b"decision-relevant content word" in (p/"BASE.refusal.err").read_bytes()
+          print("ACTUAL_FIXED_TARGET_LEXICAL_COMPATIBILITY="+json.dumps({"identical_payloads":list(names),"workspace_context_preserved":True,"function_word_refusal_preserved":True}))
+          PY
+          test -z "$(git -C "$target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - name: Vary actual inspected architecture and preserve its source evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Candidate implementation remains fixed; vary only inspected commit.
+          for choice in BASE CANDIDATE; do
+            ref="${!choice}"
+            for start in method_adaptation method_trial; do
+              for dest in knowledge_retrieval knowledge_architecture; do
+                sensemaking-skills semantic source-route --repo . --ref "$ref" --from-path "src/sensemaking_skills/$start.py" --to-path "$DIR/$dest.py" --max-hops 6 --max-files 100 --json > "$RUNNER_TEMP/$choice.$start.$dest.json"
+              done
+              if [ "$choice" = CANDIDATE ]; then
+                sensemaking-skills semantic source-route --repo . --ref "$ref" --from-path "src/sensemaking_skills/$start.py" --to-path "$DIR/lexical_recall.py" --json > "$RUNNER_TEMP/$choice.$start.lexical_recall.json"
+              fi
+            done
+            owner="$DIR/knowledge_retrieval.py"
+            if [ "$choice" = CANDIDATE ]; then owner="$DIR/lexical_recall.py"; fi
+            for sym in _lexical_hit _query_tokens _stem; do
+              sensemaking-skills semantic workspace-query --repo . --ref "$ref" --operation context-for "$owner" --include-source-relationships --symbol "$sym" --limit 100 --index-dir "$RUNNER_TEMP/source-index" --json > "$RUNNER_TEMP/$choice.$sym.json"
+            done
+            for pair in "src/sensemaking_skills/method_adaptation.py:method_context" "src/sensemaking_skills/method_trial.py:method_trial_context" "$DIR/knowledge_retrieval.py:validate_retrieval_options"; do
+              path="${pair%:*}"; symbol="${pair##*:}"
+              sensemaking-skills semantic workspace-query --repo . --ref "$ref" --operation context-for "$path" --include-source-relationships --symbol "$symbol" --limit 100 --index-dir "$RUNNER_TEMP/source-index" --json > "$RUNNER_TEMP/$choice.$symbol.json"
+            done
+          done
+          sensemaking-skills semantic workspace-query --repo . --ref "$CANDIDATE" --operation context-for "$DIR/lexical_recall.py" --include-source-relationships --symbol _match_content_words --limit 100 --index-dir "$RUNNER_TEMP/source-index" --json > "$RUNNER_TEMP/matcher.json"
+          sensemaking-skills semantic workspace-query --repo . --ref "$CANDIDATE" --operation context-for "$DIR/knowledge_retrieval.py" --include-source-relationships --symbol _lexical_hit --limit 100 --index-dir "$RUNNER_TEMP/source-index" --json > "$RUNNER_TEMP/legacy.json"
+          python - <<'PY'
+          import ast,hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"]); d=os.environ["DIR"]
+          base,candidate=(os.environ[k] for k in ("BASE","CANDIDATE"))
+          def load(name): return json.loads((p/(name+".json")).read_text())
+          def raw(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          def tree(ref,path): return ast.parse(raw(ref,path))
+          def ctx(name): return load(name)["source_relationships"]["symbol_context"]
+          oldtree,newtree=tree(base,d+"/knowledge_retrieval.py"),tree(candidate,d+"/lexical_recall.py")
+          def functions(t): return {n.name:ast.dump(n,include_attributes=False) for n in t.body if isinstance(n,ast.FunctionDef)}
+          old,new=functions(oldtree),functions(newtree)
+          for sym in ("_lexical_hit","_query_tokens","_stem"):
+              assert old[sym]==new[sym]
+              assert ctx("BASE."+sym)["defined_in_target"] and ctx("CANDIDATE."+sym)["defined_in_target"]
+          def assignments(t):
+              return {n.targets[0].id:ast.dump(n.value,include_attributes=False) for n in t.body if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name)}
+          oa,na=assignments(oldtree),assignments(newtree)
+          for name in ("_QUESTION_WORD","_INFLECTIONS","_FUNCTION_WORDS","_SUBSTRING_MIN_LENGTH"): assert oa[name]==na[name]
+          legacy=load("legacy")["source_relationships"]
+          assert not legacy["symbol_context"]["defined_in_target"]
+          assert any(row["resolved_path"]==d+"/lexical_recall.py" and "_lexical_hit" in row["imported_names"] for row in legacy["direct_imports"])
+          assert ctx("BASE._lexical_hit")["counts"]["direct_references"]==3
+          assert ctx("CANDIDATE._lexical_hit")["counts"]["direct_references"]==1
+          m=ctx("matcher")
+          expected={d+"/knowledge_retrieval.py","src/sensemaking_skills/method_adaptation.py","src/sensemaking_skills/method_trial.py"}
+          assert m["defined_in_target"] and m["counts"]["definitions"]==1 and m["counts"]["direct_references"]==3
+          assert {r["path"] for r in m["direct_references"]}==expected and not m["truncated"] and m["counts"]["parse_failures"]==0
+          calls=[]
+          for r in m["direct_references"]:
+              assert r["kind"]=="CALL"
+              assert r["call_site"]["source_sha256"]==hashlib.sha256(raw(candidate,r["path"])).hexdigest()
+              t=tree(candidate,r["path"])
+              assert any(isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=="_match_content_words" and n.lineno==r["line"] and n.func.col_offset==r["column"] for n in ast.walk(t))
+              assert any(isinstance(n,ast.ImportFrom) and n.module.endswith("lexical_recall") and any(a.name=="_match_content_words" for a in n.names) for n in ast.walk(t))
+              calls.append({"path":r["path"],"line":r["line"],"digest":r["call_site"]["source_sha256"],"lexical_container":r["call_site"]["lexical_container"]})
+          assert load("matcher")["context"]["ownership"]["components"]==["component:shared-lexical-recall"]
+          routes={}
+          for start in ("method_adaptation","method_trial"):
+              routes[start]={}
+              for dest in ("knowledge_retrieval","knowledge_architecture"):
+                  a,b=(load(c+"."+start+"."+dest) for c in ("BASE","CANDIDATE"))
+                  assert a["status"]=="FOUND" and b["status"]=="NO_ROUTE_FOUND_WITHIN_BOUNDS"
+                  assert not a["search"]["search_partial"] and not b["search"]["search_partial"]
+                  for e in a["route"]: assert e["source_sha256"]==hashlib.sha256(raw(base,e["from_path"])).hexdigest()
+                  routes[start][dest]=[a["hop_count"],b["status"]]
+              new_route=load("CANDIDATE."+start+".lexical_recall")
+              assert new_route["status"]=="FOUND" and new_route["hop_count"]==1
+              routes[start]["lexical_recall"]=new_route["hop_count"]
+          guards={}
+          fields=("kind","condition","expected","suggested_inputs","input_hint_basis","keyword_parameter_mentions","condition_truncated")
+          for sym in ("method_context","method_trial_context","validate_retrieval_options"):
+              a,b=(ctx(c+"."+sym)["verification_scenarios"] for c in ("BASE","CANDIDATE"))
+              assert a["coverage_status"]==b["coverage_status"]=="COMPLETE_FOR_DIRECT_GUARDS"
+              assert a["counts"]==b["counts"]
+              assert [{k:r[k] for k in fields} for r in a["scenarios"]]==[{k:r[k] for k in fields} for r in b["scenarios"]]
+              guards[sym]={"count":b["counts"]["guards"],"hints":sorted({h for r in b["scenarios"] for h in r["suggested_inputs"]})}
+          print("ACTUAL_TRANSFORMED_SOURCE_EVIDENCE="+json.dumps({"primitive_asts_preserved":3,"literal_assignments_preserved":4,"matcher_calls":calls,"legacy_owner_definition":False,"new_owner":load("matcher")["context"]["ownership"],"routes":routes,"guards":guards}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-reflective-lexical-recall
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+            ${{ runner.temp }}/*.err
+          retention-days: 14
