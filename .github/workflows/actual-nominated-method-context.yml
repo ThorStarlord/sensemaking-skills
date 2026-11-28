@@ -1,0 +1,185 @@
+name: Actual explicit nominated method composition context (execution only)
+on:
+  push:
+    branches: [claude/explicit-nominated-method-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  actual-nominations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "a6245474483bec5d5446dce2b339d41f83fee96c"
+      CANDIDATE: "a149a9e8266b21f9a028618c40e383763ca6f1fb"
+      HISTORICAL: "52787550e5e8d21adefc0d92e870f0d45485f519"
+      PACK: ".sensemaking/knowledge/nominated-method-context.json"
+      APPLICATION: ".sensemaking/knowledge/source-context-comparison-method-application.json"
+      ADAPTED: "lesson:conditional-method-2026-11-28-source-context-comparison-adaptation"
+      GATES: "lesson:separate-construction-from-learning-qualification-gates"
+      SUBSTITUTE: "lesson:conditional-method-2026-11-27-equivalent-execution-substitution"
+      NONMETHOD: "lesson:query-completeness-is-evidence"
+      QUESTION: "How should we integrate exact nominated method recall without confusing source compatibility construction qualification or equivalent execution?"
+      FOCUS: "src/sensemaking_skills/method_adaptation.py"
+      DIR: "src/sensemaking_skills/semantic_architecture"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual code and knowledge intervention with integrated BASE
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/nomination.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/nomination.patch" --knowledge-proposal "$PACK" --source-path "$FOCUS" --source-symbol method_context --limit 100 --json > "$RUNNER_TEMP/rehearsal.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          q=json.loads((p/"rehearsal.json").read_text())
+          assert len(q["files"])==7 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID"
+          assert not q["candidate_knowledge"]["accepted"]
+          for f in q["files"]:
+              path=f["path"]
+              assert f["after_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["CANDIDATE"]+":"+path])).hexdigest()
+              if f["before_sha256"] is not None:
+                  assert f["before_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["BASE"]+":"+path])).hexdigest()
+              if path.endswith(".py"): assert f["python_syntax"]=="PASS"
+          guard=q["candidate_behavior"]["symbol_guard_comparison"]
+          assert guard["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS"
+          assert guard["matched_occurrences"]==4
+          assert all(not g["base_occurrences"] for g in guard["changed_groups"])
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          print("ACTUAL_NOMINATION_REHEARSAL="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"pack_sha256":q["candidate_knowledge"]["proposal_sha256"],"matched_guards":guard["matched_occurrences"],"changed_groups":guard["changed_groups"]}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Fixed-target default compatibility and actual exact nominations
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          target="$RUNNER_TEMP/target"
+          method() { sensemaking-skills semantic method context --repo "$target" --ref "$BASE" --question "$QUESTION" --json "$@"; }
+          query() { sensemaking-skills semantic workspace-query --repo "$target" --ref "$BASE" --limit 100 --json "$@"; }
+          method --limit 8 > /dev/null
+          for choice in BASE CANDIDATE; do
+            ref="${!choice}"
+            git checkout --detach "$ref"
+            method --limit 1 > "$RUNNER_TEMP/$choice.default.json"
+            method --limit 8 --path "$DIR/verification_scenarios.py" --include-trials > "$RUNNER_TEMP/$choice.path-trials.json"
+            query --operation product-outline --include-candidates --method-question "$QUESTION" --method-limit 1 --include-method-trials > "$RUNNER_TEMP/$choice.outline.json"
+            query --operation possibility-ecology --subject goal:domain-general-cognitive-development --method-question "$QUESTION" --method-limit 1 --include-method-trials > "$RUNNER_TEMP/$choice.ecology.json"
+          done
+          method --limit 1 --lesson "$ADAPTED" --lesson "$GATES" --lesson "$SUBSTITUTE" --lesson "$ADAPTED" > "$RUNNER_TEMP/nominated.json"
+          method --limit 8 > "$RUNNER_TEMP/wide.json"
+          sensemaking-skills semantic method context --repo "$target" --ref "$BASE" --question "package initializer reexport" --limit 1 --lesson "$ADAPTED" --lesson "$NONMETHOD" --json > "$RUNNER_TEMP/unrelated.json"
+          sensemaking-skills semantic method context --repo "$target" --ref "$HISTORICAL" --question "$QUESTION" --limit 1 --lesson "$ADAPTED" --lesson "$GATES" --json > "$RUNNER_TEMP/historical.json"
+          query --operation explain --subject observation:method-episode-2026-11-28-source-context-comparison-application > "$RUNNER_TEMP/application.json"
+          if method --lesson decision:shared-lexical-recall-20261128 > /dev/null 2> "$RUNNER_TEMP/invalid.err"; then exit 1; fi
+          args=()
+          for i in {1..9}; do args+=(--lesson "$ADAPTED"); done
+          if method "${args[@]}" > /dev/null 2> "$RUNNER_TEMP/bound.err"; then exit 1; fi
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(n): return json.loads((p/(n+".json")).read_text())
+          defaults=("default","path-trials","outline","ecology")
+          for n in defaults:
+              a,b=load("BASE."+n),load("CANDIDATE."+n)
+              assert a==b,(n,[k for k in set(a)|set(b) if a.get(k)!=b.get(k)])
+          prior=load("BASE.default"); nominated=load("nominated")
+          section=nominated.pop("nominated_methods")
+          assert prior==nominated
+          ids=[os.environ[k] for k in ("ADAPTED","GATES","SUBSTITUTE")]
+          assert section["target_ref"]==os.environ["BASE"] and section["requested_ids"]==ids
+          assert [r["id"] for r in section["results"]]==ids
+          assert [c["id"] for c in prior["method_candidates"]]==[os.environ["SUBSTITUTE"]]
+          assert prior["method_candidate_matches_omitted"]>=2
+          assert not any(section[k] for k in ("applicability_established","composition_selected","action_authorized"))
+          wide={c["id"]:c for c in load("wide")["method_candidates"]}
+          for row in section["results"]:
+              assert row["status"]=="PROJECTED" and row["reason"] is None
+              c=row["candidate"]
+              assert c==wide[row["id"]],row["id"]
+              assert c["applicability_to_present_task"]=="NOT_ESTABLISHED" and c["present_method_decision"]=="AGENT_OWNED"
+          application_id="observation:method-episode-2026-11-28-source-context-comparison-application"
+          assert any(r["id"]==application_id for r in section["results"][0]["candidate"]["later_related_records"])
+          assert any(c["id"]==application_id and c["attributes"]["method_disposition"]=="apply" for c in load("application")["claims"])
+          assert hashlib.sha256((p/"target"/os.environ["APPLICATION"]).read_bytes()).hexdigest()=="9fb053807f6f86bbf7d2234d6f6bc8f7c3d6802b523256ac31c6275f9f1ff5f6"
+          unrelated=load("unrelated"); u=unrelated["nominated_methods"]["results"]
+          assert u[0]["status"]=="PROJECTED" and not u[0]["candidate"]["matched_tokens"]
+          assert os.environ["ADAPTED"] not in [c["id"] for c in unrelated["method_candidates"]]
+          assert u[1]["status"]=="NOT_ASSESSED" and u[1]["reason"]=="NO_AUTHORED_METHOD" and u[1]["candidate"] is None
+          historical=load("historical")["nominated_methods"]
+          assert historical["target_ref"]==os.environ["HISTORICAL"]
+          assert historical["results"][0]["status"]=="NOT_ASSESSED" and historical["results"][0]["reason"]=="EXACT_ID_NOT_FOUND_IN_INDEXED_REVISION"
+          assert historical["results"][1]["status"]=="PROJECTED"
+          assert b"exact lesson IDs" in (p/"invalid.err").read_bytes()
+          assert b"at most eight nominated lesson IDs" in (p/"bound.err").read_bytes()
+          print("ACTUAL_NOMINATED_METHODS="+json.dumps({"default_payloads_identical":list(defaults),"discovery_ids":[c["id"] for c in prior["method_candidates"]],"discovery_omitted":prior["method_candidate_matches_omitted"],"nominations":[{"id":r["id"],"status":r["status"],"matches":r["candidate"]["matched_tokens"],"source_ids":[x["id"] for x in r["candidate"]["source_records"]],"later_ids":[x["id"] for x in r["candidate"]["later_related_records"]]} for r in section["results"]],"application_recalled":True,"unrelated_status":u[0]["status"],"nonmethod":u[1]["reason"],"historical":historical["results"][0]["reason"],"invalid_and_bound_refused":True}))
+          PY
+          test -z "$(git -C "$target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - name: Inspect transformed source with one fixed candidate implementation
+        shell: bash
+        run: |
+          set -euo pipefail
+          for choice in BASE CANDIDATE; do
+            ref="${!choice}"
+            for pair in "$FOCUS:method_context" "src/sensemaking_skills/workspace_knowledge.py:run_method_context"; do
+              path="${pair%:*}"; symbol="${pair##*:}"
+              sensemaking-skills semantic workspace-query --repo . --ref "$ref" --operation context-for "$path" --include-source-relationships --symbol "$symbol" --limit 100 --index-dir "$RUNNER_TEMP/source-index" --json > "$RUNNER_TEMP/$choice.$symbol.json"
+            done
+            sensemaking-skills semantic workspace-query --repo . --ref "$ref" --operation context-for "$DIR/lexical_recall.py" --include-source-relationships --symbol _match_content_words --limit 100 --index-dir "$RUNNER_TEMP/source-index" --json > "$RUNNER_TEMP/$choice.matcher.json"
+            for dest in lexical_recall knowledge_retrieval knowledge_architecture; do
+              sensemaking-skills semantic source-route --repo . --ref "$ref" --from-path "$FOCUS" --to-path "$DIR/$dest.py" --max-hops 6 --max-files 100 --json > "$RUNNER_TEMP/$choice.$dest.json"
+            done
+          done
+          python - <<'PY'
+          import collections,hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(n): return json.loads((p/(n+".json")).read_text())
+          def context(n): return load(n)["source_relationships"]["symbol_context"]
+          def guards(n): return context(n)["verification_scenarios"]
+          fields=("kind","condition","expected","suggested_inputs","input_hint_basis","keyword_parameter_mentions","condition_truncated")
+          def groups(q): return collections.Counter(json.dumps({k:r[k] for k in fields},sort_keys=True) for r in q["scenarios"])
+          changes={}
+          for sym in ("method_context","run_method_context"):
+              a,b=(guards(c+"."+sym) for c in ("BASE","CANDIDATE"))
+              assert a["coverage_status"]==b["coverage_status"]=="COMPLETE_FOR_DIRECT_GUARDS"
+              old,new=groups(a),groups(b)
+              assert not (old-new),(sym,list((old-new).elements()))
+              changes[sym]={"base_guards":a["counts"]["guards"],"target_guards":b["counts"]["guards"],"new_groups":[json.loads(v) for v in (new-old).elements()]}
+          assert changes["method_context"]["base_guards"]==4
+          assert changes["method_context"]["target_guards"]>=7
+          old,new=(context(c+".matcher") for c in ("BASE","CANDIDATE"))
+          assert old["counts"]["direct_references"]==new["counts"]["direct_references"]==3
+          assert {r["path"] for r in old["direct_references"]}=={r["path"] for r in new["direct_references"]}
+          current=next(r for r in new["direct_references"] if r["path"]==os.environ["FOCUS"])
+          assert current["call_site"]["lexical_container"]["name"]=="match_candidate"
+          assert current["call_site"]["source_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["CANDIDATE"]+":"+current["path"]])).hexdigest()
+          for dest in ("lexical_recall","knowledge_retrieval","knowledge_architecture"):
+              a,b=(load(c+"."+dest) for c in ("BASE","CANDIDATE"))
+              expected="FOUND" if dest=="lexical_recall" else "NO_ROUTE_FOUND_WITHIN_BOUNDS"
+              assert a["status"]==b["status"]==expected
+              assert not a["search"]["search_partial"] and not b["search"]["search_partial"]
+              if dest=="lexical_recall": assert b["hop_count"]==1
+          print("ACTUAL_NOMINATION_SOURCE_EVIDENCE="+json.dumps({"guards":changes,"matcher_references":3,"new_matcher_container":current["call_site"]["lexical_container"],"lexical_route_preserved":True,"former_routes_not_witnessed":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-nominated-method-context
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+            ${{ runner.temp }}/*.err
+          retention-days: 14
