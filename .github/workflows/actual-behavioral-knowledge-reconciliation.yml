@@ -1,0 +1,74 @@
+name: Actual behavioral knowledge reconciliation (execution branch only)
+on:
+  push:
+    branches: [claude/prospective-behavioral-knowledge-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  actual-reconciliation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "9d430eeffe4c485bd4ec7ee8a0c5e85ed21b084e"
+      CANDIDATE: "e1137ca6944dd0ad2aca09c269d155b09d95c0b1"
+      PACK: ".sensemaking/knowledge/prospective-intervention-rehearsal.json"
+      CAP: "cap:prospective-behavioral-contract-rehearsal"
+      OBS: "observation:prospective-behavioral-contract-rehearsal-20261128"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual knowledge update and evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/update.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/update.patch" --knowledge-update "$PACK" --limit 100 --json > "$RUNNER_TEMP/rehearsal.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          q=json.loads((p/"rehearsal.json").read_text())
+          k=q["candidate_knowledge"]
+          assert q["status"]=="REHEARSED" and len(q["files"])==2
+          assert k["status"]=="MECHANICALLY_VALID" and k["operation"]=="UPDATE_EXISTING",k
+          assert not k["accepted"] and not k["action_authorized"]
+          assert k["proposal_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["CANDIDATE"]+":"+os.environ["PACK"]])).hexdigest()
+          print("ACTUAL_STEWARDSHIP_PREFLIGHT="+json.dumps({"status":k["status"],"proposal_sha256":k["proposal_sha256"],"validation":k["validation"]}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Build and recover the observed capability on exact clean candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git checkout --detach "$CANDIDATE"
+          sensemaking-skills semantic workspace-query --repo . --ref "$CANDIDATE" --operation explain --subject "$CAP" --limit 100 --index-dir "$RUNNER_TEMP/index" --json > "$RUNNER_TEMP/explain.json"
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          q=json.loads((p/"explain.json").read_text())
+          assert q["target_ref"]==os.environ["CANDIDATE"]
+          claims={x["id"]:x for x in q["claims"]}
+          assert claims[os.environ["CAP"]]["epistemic_status"]=="observed"
+          assert claims[os.environ["OBS"]]["epistemic_status"]=="observed"
+          old=json.loads(subprocess.check_output(["git","show",os.environ["BASE"]+":"+os.environ["PACK"]]))
+          new=json.loads(Path(os.environ["PACK"]).read_text())
+          for key in ("claims","relations"):
+              assert new[key][:len(old[key])]==old[key]
+          assert not q["semantic_truth_established"] and not q["action_authorized"]
+          print("ACTUAL_STEWARDSHIP_RECALL="+json.dumps({"capability":claims[os.environ["CAP"]],"observation":claims[os.environ["OBS"]],"original_claims_preserved":len(old["claims"]),"original_relations_preserved":len(old["relations"])}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-behavioral-knowledge-reconciliation
+          path: ${{ runner.temp }}/*.json
+          retention-days: 14
