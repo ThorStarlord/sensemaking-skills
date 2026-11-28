@@ -1861,7 +1861,7 @@ jobs:
           REF="$(git rev-parse HEAD)"
           sensemaking-skills semantic refactor-rename \
             --repo . --ref "$REF" \
-            --path src/sensemaking_skills/semantic_architecture/source_relationships.py \
+            --path src/sensemaking_skills/semantic_architecture/source_syntax.py \
             --symbol _import_from_base \
             --to _resolve_import_from_base \
             --patch-out "$RUNNER_TEMP/rename.patch" --json \

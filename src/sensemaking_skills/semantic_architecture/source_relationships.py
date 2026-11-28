@@ -18,16 +18,21 @@ import ast
 import hashlib
 import re
 from collections import deque
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 
 from .source_access import (
     _source, committed_regular_file_status, temporary_commit_checkout, verified_tracked_sources,
 )
+from .source_syntax import (
+    _MAX_LIMIT, _SYMBOL, _import_bindings, _import_from_base,
+    _match_guard_consumer_references, _module_for_path,
+    _package_for_path as _package_for_path,
+    _reference_nodes, _safe_path, _visible_call_sites,
+)
 from .verification_scenarios import build_guard_scenarios, compare_guard_scenarios
 
-_MAX_LIMIT = 250
-_SYMBOL = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
+
 _LIMITS = (
     "Python AST import syntax and top-level definitions only; runtime imports, "
     "reflection and call order are NOT ASSESSED.",
@@ -42,42 +47,6 @@ _LIMITS = (
     "Direct relationships do not resolve re-exports. A selected symbol may have separate one-hop package import-syntax candidates, not resolved bindings.",
     "An importer line is the first matching import; evidence_refs lists the matching lines.",
 )
-
-
-def _safe_path(path: str) -> str:
-    value = PurePosixPath(path)
-    if value.is_absolute() or ".." in value.parts or not value.parts:
-        raise ValueError("source relationships require a repository-relative path")
-    return value.as_posix()
-
-
-def _module_for_path(path: str) -> str:
-    value = path.removeprefix("src/")
-    if value.endswith(".py"):
-        value = value[:-3]
-    parts = value.split("/")
-    if parts and parts[-1] == "__init__":
-        parts = parts[:-1]
-    return ".".join(parts)
-
-
-def _package_for_path(path: str) -> list[str]:
-    if path.endswith("/__init__.py") or path == "__init__.py":
-        return _module_for_path(path).split(".") if _module_for_path(path) else []
-    return _module_for_path(path).split(".")[:-1]
-
-
-def _import_from_base(path: str, node: ast.ImportFrom) -> str | None:
-    """Resolve an ImportFrom base to an absolute module, or None if impossible."""
-
-    package = _package_for_path(path)
-    level = node.level or 0
-    if level:
-        if level - 1 > len(package):
-            return None
-        package = package[: len(package) - (level - 1)]
-        return ".".join(filter(None, [*package, *(node.module or "").split(".")]))
-    return node.module or ""
 
 
 def _import_candidates(path: str, node: ast.AST) -> list[tuple[str, int, tuple[str, ...]]]:
@@ -214,133 +183,6 @@ def _direct_imports(
                     "evidence_ref": f"file:{path}:line:{node.lineno}",
                 })
     return items, total
-
-
-def _import_bindings(
-    path: str, tree: ast.AST, target_module: str, symbol: str,
-    *, binding_lines: set[int] | None = None,
-) -> tuple[set[str], set[str], bool]:
-    """Return local symbol aliases, module aliases and star-import status.
-
-    Optionally retain the syntactic import lines for matching named bindings.
-    """
-
-    symbol_aliases: set[str] = set()
-    module_aliases: set[str] = set()
-    star_import = False
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for alias in node.names:
-                if alias.name != target_module:
-                    continue
-                if alias.asname or "." not in alias.name:
-                    module_aliases.add(alias.asname or alias.name)
-                    if binding_lines is not None:
-                        binding_lines.add(node.lineno)
-        elif isinstance(node, ast.ImportFrom):
-            base = _import_from_base(path, node)
-            if base is None:
-                continue
-            if base == target_module:
-                for alias in node.names:
-                    if alias.name == "*":
-                        star_import = True
-                    elif alias.name == symbol:
-                        symbol_aliases.add(alias.asname or alias.name)
-                        if binding_lines is not None:
-                            binding_lines.add(node.lineno)
-            else:
-                for alias in node.names:
-                    if alias.name == "*":
-                        continue
-                    candidate = f"{base}.{alias.name}" if base else alias.name
-                    if candidate == target_module:
-                        module_aliases.add(alias.asname or alias.name)
-                        if binding_lines is not None:
-                            binding_lines.add(node.lineno)
-    return symbol_aliases, module_aliases, star_import
-
-
-def _reference_nodes(
-    tree: ast.AST, symbol: str, symbol_aliases: set[str], module_aliases: set[str],
-) -> list[tuple[int, int, str]]:
-    parents: dict[ast.AST, ast.AST] = {}
-    for parent in ast.walk(tree):
-        for child in ast.iter_child_nodes(parent):
-            parents[child] = parent
-    references: list[tuple[int, int, str]] = []
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Name) and node.id in symbol_aliases and isinstance(node.ctx, ast.Load):
-            parent = parents.get(node)
-            kind = "CALL" if isinstance(parent, ast.Call) and parent.func is node else "NAME"
-            references.append((node.lineno, node.col_offset, kind))
-        elif (
-            isinstance(node, ast.Attribute) and node.attr == symbol
-            and isinstance(node.ctx, ast.Load)
-            and isinstance(node.value, ast.Name) and node.value.id in module_aliases
-        ):
-            parent = parents.get(node)
-            kind = "CALL" if isinstance(parent, ast.Call) and parent.func is node else "ATTRIBUTE"
-            references.append((node.lineno, node.col_offset, kind))
-    return references
-
-
-def _visible_call_sites(
-    tree: ast.AST, references: list[tuple[int, int, str]], limit: int,
-    source_sha256: str,
-) -> dict[tuple[int, int], dict[str, Any]]:
-    """Retain call syntax only for already-selected syntactic reference locations."""
-    selected = {(line, column) for line, column, kind in references[:limit] if kind == "CALL"}
-    if not selected:
-        return {}
-    parents = {
-        child: parent
-        for parent in ast.walk(tree)
-        for child in ast.iter_child_nodes(parent)
-    }
-    calls: dict[tuple[int, int], dict[str, Any]] = {}
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.Call) or not isinstance(node.func, (ast.Name, ast.Attribute)):
-            continue
-        # Match the same simple Name/Attribute shape as _reference_nodes.
-        # A chained call such as f().g() can share f's start coordinates.
-        if isinstance(node.func, ast.Attribute) and not isinstance(node.func.value, ast.Name):
-            continue
-        location = (node.func.lineno, node.func.col_offset)
-        if location not in selected:
-            continue
-        container = parents.get(node)
-        while container is not None and not isinstance(
-            container, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)
-        ):
-            container = parents.get(container)
-        lexical_container = None if container is None else {
-            "kind": type(container).__name__,
-            "name": getattr(container, "name", "<lambda>"),
-            "line": container.lineno,
-        }
-        keywords = []
-        for keyword in node.keywords[:20]:
-            expression = ast.unparse(keyword.value)
-            keywords.append({
-                "name": keyword.arg,
-                "expression": expression[:240],
-                "expression_truncated": len(expression) > 240,
-            })
-        callee = ast.unparse(node.func)
-        calls[location] = {
-            "callee": callee[:240],
-            "callee_truncated": len(callee) > 240,
-            "source_sha256": source_sha256,
-            "lexical_container": lexical_container,
-            "positional_argument_count": len(node.args),
-            "starred_positional_count": sum(isinstance(arg, ast.Starred) for arg in node.args),
-            "keyword_argument_count": len(node.keywords),
-            "keyword_unpacking_count": sum(keyword.arg is None for keyword in node.keywords),
-            "keyword_arguments": keywords,
-            "keywords_omitted": max(0, len(node.keywords) - len(keywords)),
-        }
-    return calls
 
 
 def _test_scopes(tree: ast.AST) -> list[tuple[str, str, int, int]]:
@@ -1028,68 +870,6 @@ def _behavior_comparison(
     }
 
 
-def _match_guard_consumer_references(
-    comparison: Mapping[str, Any], side: str,
-    references: Iterable[tuple[str, Mapping[str, Any]]], *, references_partial: bool,
-) -> dict[str, Any]:
-    """Join same-side changed guard mentions to already-selected call syntax."""
-    mentioned: dict[str, set[str]] = {}
-    for group in comparison["changed_groups"]:
-        for occurrence in group[f"{side}_occurrences"]:
-            for name in occurrence.get("keyword_parameter_mentions") or []:
-                mentioned.setdefault(name, set()).add(occurrence["evidence_ref"])
-
-    matched = []
-    call_count = missing_details = unexpanded_calls = clipped_calls = 0
-    for provenance, reference in references:
-        if reference["kind"] != "CALL":
-            continue
-        call_count += 1
-        call = reference.get("call_site")
-        if call is None:
-            missing_details += 1
-            continue
-        if call["positional_argument_count"] or call["keyword_unpacking_count"]:
-            unexpanded_calls += 1
-        if (call["callee_truncated"] or call["keywords_omitted"]
-                or any(item["expression_truncated"] for item in call["keyword_arguments"])):
-            clipped_calls += 1
-        arguments = [
-            {**item, "guard_evidence_refs": sorted(mentioned[item["name"]])}
-            for item in call["keyword_arguments"] if item["name"] in mentioned
-        ]
-        if not arguments:
-            continue
-        matched.append({
-            "provenance": provenance,
-            "path": reference["path"],
-            "line": reference["line"],
-            "column": reference["column"],
-            "lexical_container": call["lexical_container"],
-            "callee": call["callee"],
-            "source_sha256": call["source_sha256"],
-            "evidence_refs": reference.get("evidence_refs") or [reference["evidence_ref"]],
-            "matching_keyword_arguments": arguments,
-            **({"package_reexport": reference["package_reexport"]}
-               if provenance == "PACKAGE_REEXPORT" else {}),
-        })
-    partial = bool(
-        comparison["comparison_status"] != "COMPLETE_FOR_REPORTED_GUARDS"
-        or references_partial or missing_details or clipped_calls
-    )
-    return {
-        "status": "PARTIAL" if partial else "OBSERVED_SYNTAX",
-        "guard_keyword_parameters": sorted(mentioned),
-        "guard_evidence_by_keyword": {name: sorted(refs) for name, refs in sorted(mentioned.items())},
-        "reported_call_occurrences": call_count,
-        "matching_call_occurrences": len(matched),
-        "call_occurrences_without_details": missing_details,
-        "call_occurrences_with_unexpanded_arguments": unexpanded_calls,
-        "call_occurrences_with_clipped_details": clipped_calls,
-        "matching_calls": matched,
-    }
-
-
 def _guard_consumer_side(
     symbol: Mapping[str, Any], comparison: Mapping[str, Any], side: str,
 ) -> dict[str, Any]:
@@ -1120,215 +900,6 @@ def _guard_consumer_context(
         "base": left,
         "target": right,
     }
-
-
-def _overlay_guard_side(
-    raw: bytes | None, path: str, symbol: str, limit: int, origin: str,
-) -> dict[str, Any]:
-    """Inspect only the caller-verified bytes of a single file, not a checkout."""
-    result: dict[str, Any] = {
-        "origin": origin,
-        "source_sha256": hashlib.sha256(raw).hexdigest() if raw is not None else None,
-        "status": "ABSENT" if raw is None else "NOT_ASSESSED",
-        "reason": None,
-        "verification_scenarios": None,
-        "same_file_references": [],
-        "same_file_reference_total": None,
-    }
-    if raw is None:
-        return result
-    try:
-        source = raw.decode("utf-8-sig")
-        tree = ast.parse(source, filename=path)
-        guards = build_guard_scenarios(tree, source, path, symbol, limit=limit)
-        references = _reference_nodes(tree, symbol, {symbol}, set())
-        call_sites = _visible_call_sites(tree, references, limit, result["source_sha256"])
-    except (UnicodeError, SyntaxError, ValueError, RecursionError) as exc:
-        result["reason"] = str(exc)[:240]
-        return result
-    result.update({
-        "status": "OBSERVED_SYNTAX",
-        "verification_scenarios": guards,
-        "same_file_reference_total": len(references),
-        "same_file_references": [
-            {
-                "path": path, "line": line, "column": column, "kind": kind,
-                "evidence_ref": f"file:{path}:line:{line}",
-                **({"call_site": call_sites[(line, column)]}
-                   if kind == "CALL" and (line, column) in call_sites else {}),
-            }
-            for line, column, kind in references[:limit]
-        ],
-    })
-    return result
-
-
-def build_overlay_guard_context(
-    before: bytes | None, after: bytes, path: str, symbol: str, *, limit: int = 25,
-) -> dict[str, Any]:
-    """Compare one focal Python file's verified BASE and candidate overlay bytes.
-
-    This pure projection does not index candidate bytes or read cross-file
-    candidate consumers. The caller supplies the verified patch file identity.
-    """
-    if not 1 <= limit <= _MAX_LIMIT:
-        raise ValueError("source relationship limit must be 1..250")
-    if not _SYMBOL.fullmatch(symbol):
-        raise ValueError("--source-symbol must be one Python identifier")
-    path = _safe_path(path)
-    if not path.endswith(".py"):
-        raise ValueError("--source-path requires a repository-relative .py file")
-    base = _overlay_guard_side(before, path, symbol, limit, "COMMITTED_BASE")
-    target = _overlay_guard_side(after, path, symbol, limit, "DISPOSABLE_CANDIDATE_OVERLAY")
-    comparison = compare_guard_scenarios(base["verification_scenarios"], target["verification_scenarios"])
-    consumer_context: dict[str, Any] = {
-        "scope": "SAME_FILE_ONLY",
-        "status": "NOT_COMPARABLE",
-        "base": None,
-        "target": None,
-    }
-    if comparison["comparison_status"] != "NOT_COMPARABLE":
-        for name, item in (("base", base), ("target", target)):
-            refs = item["same_file_references"]
-            consumer_context[name] = _match_guard_consumer_references(
-                comparison, name, (("DIRECT", row) for row in refs),
-                references_partial=item["same_file_reference_total"] != len(refs),
-            )
-        consumer_context["status"] = (
-            "PARTIAL" if any(consumer_context[name]["status"] == "PARTIAL"
-                             for name in ("base", "target")) else "OBSERVED_SYNTAX"
-        )
-    return {
-        "path": path, "symbol": symbol,
-        "base": base, "target": target,
-        "symbol_guard_comparison": comparison,
-        "symbol_guard_consumer_context": consumer_context,
-        "candidate_bytes_indexed": False,
-        "runtime_behavior_assessed": False,
-        "action_authorized": False,
-        "limits": [
-            "The base and target objects bind file:line evidence to distinct byte digests. Target means disposable candidate overlay, not a committed revision.",
-            "This focal guard and same-file witness projection examines only the selected file. Any changed-file consumer context is separate; unchanged cross-file candidate consumers and tests are NOT ASSESSED.",
-            "Same-file name references and lexical containers are syntactic candidates; rebinding, runtime calls, positional/default/unpacked binding and value flow are NOT ASSESSED.",
-            "Guard groups compare condition text, kind and exception name, not semantic equivalence, exception messages or reachability. Missing, class, ambiguous or unparseable definitions are NOT_COMPARABLE.",
-            "No match is NOT ASSESSED, not absence of a consumer. No target code, tests, acceptance or change authorization is established.",
-        ],
-    }
-
-
-def _changed_file_consumer_side(
-    files: Mapping[str, bytes | None], path: str, symbol: str,
-    comparison: Mapping[str, Any], side: str, limit: int,
-) -> dict[str, Any]:
-    """Inspect explicit direct-import syntax in the other changed Python files."""
-    module = _module_for_path(path)
-    origin = "COMMITTED_BASE" if side == "base" else "DISPOSABLE_CANDIDATE_OVERLAY"
-    references: list[dict[str, Any]] = []
-    examined = []
-    total = 0
-    partial = False
-    for other, raw in sorted(files.items()):
-        if other == path or not other.endswith(".py"):
-            continue
-        row: dict[str, Any] = {
-            "path": other, "origin": origin,
-            "source_sha256": hashlib.sha256(raw).hexdigest() if raw is not None else None,
-            "status": "ABSENT" if raw is None else "NOT_ASSESSED",
-        }
-        examined.append(row)
-        if raw is None:
-            continue
-        if other.startswith("tests/"):
-            row["status"] = "EXCLUDED_TEST_PATH"
-            continue
-        try:
-            tree = ast.parse(raw.decode("utf-8-sig"), filename=other)
-            bindings: set[int] = set()
-            names, modules, star = _import_bindings(
-                other, tree, module, symbol, binding_lines=bindings,
-            )
-            refs = _reference_nodes(tree, symbol, names, modules)
-            # Count all direct syntactic references; retain only the globally
-            # bounded prefix and its call details.
-            remaining = limit - len(references)
-            calls = _visible_call_sites(tree, refs, remaining, row["source_sha256"])
-        except (UnicodeError, SyntaxError, ValueError, RecursionError) as exc:
-            row["reason"] = str(exc)[:240]
-            partial = True
-            continue
-        lines = sorted(bindings)
-        visible = refs[:remaining]
-        total += len(refs)
-        row.update({
-            "status": "OBSERVED_SYNTAX",
-            "consumer_import_lines": lines[:limit],
-            "consumer_import_line_total": len(lines),
-            "star_import_observed": star,
-            "reference_total": len(refs),
-            "reference_returned": len(visible),
-            "reference_omitted": len(refs) - len(visible),
-        })
-        partial = partial or star or len(lines) > limit or len(refs) > len(visible)
-        provenance = [f"file:{other}:line:{line}" for line in lines[:limit]]
-        for line, column, kind in visible:
-            references.append({
-                "path": other, "line": line, "column": column, "kind": kind,
-                "evidence_refs": list(dict.fromkeys([f"file:{other}:line:{line}", *provenance])),
-                **({"call_site": calls[(line, column)]}
-                   if kind == "CALL" and (line, column) in calls else {}),
-            })
-    matched = _match_guard_consumer_references(
-        comparison, side, (("DIRECT_IMPORT_SYNTAX", row) for row in references),
-        references_partial=partial,
-    )
-    return {
-        **matched,
-        "origin": origin,
-        "files": examined,
-        "reference_total": total,
-        "reference_omitted": total - len(references),
-        "references": references,
-    }
-
-
-def build_changed_file_guard_consumer_context(
-    before: Mapping[str, bytes | None], after: Mapping[str, bytes],
-    path: str, symbol: str, comparison: Mapping[str, Any], *, limit: int = 25,
-) -> dict[str, Any]:
-    """Compose focal guards with direct consumers in verified changed-file bytes.
-
-    No other checkout bytes are read. The patch-rehearsal caller owns the
-    verified changed-file scope; the derived module name is a syntax key,
-    not a resolved Python module identity.
-    """
-    if not 1 <= limit <= _MAX_LIMIT or not _SYMBOL.fullmatch(symbol):
-        raise ValueError("invalid changed-file guard consumer focus or limit")
-    if set(before) != set(after) or path not in after or not path.endswith(".py"):
-        raise ValueError("changed-file guard consumer scope must contain the focal Python path on both sides")
-    context: dict[str, Any] = {
-        "scope": "OTHER_CHANGED_PYTHON_FILES",
-        "target_module_spelling": _module_for_path(path),
-        "status": "NOT_COMPARABLE",
-        "base": None, "target": None,
-        "limits": [
-            "Only other actual changed Python paths in the verified patch are inspected; tests/ paths are excluded. A missing BASE file is ABSENT, not an empty source observation.",
-            "Direct import spelling and file-wide named/attribute references only; module resolution, import shadowing, package re-exports, dynamic imports, lexical rebinding and runtime calls are NOT ASSESSED.",
-            "Returned references are bounded per side, import citations per file. File digests and origins qualify all returned source evidence. Missing or clipped syntax, star imports and omitted references make the view partial.",
-            "Only explicit keyword mentions from differing focal guard groups are joined to call syntax. Positional/default/unpacked binding, argument values, test coverage, unchanged-file candidate consumers and transitive consequences are NOT ASSESSED.",
-            "A zero match is not evidence of no dependency or safety; candidate bytes are not indexed, executed or accepted.",
-        ],
-    }
-    if comparison["comparison_status"] == "NOT_COMPARABLE":
-        return context
-    for side, files in (("base", before), ("target", after)):
-        context[side] = _changed_file_consumer_side(
-            files, path, symbol, comparison, side, limit,
-        )
-    context["status"] = (
-        "PARTIAL" if any(context[side]["status"] == "PARTIAL" for side in ("base", "target"))
-        else "OBSERVED_SYNTAX"
-    )
-    return context
 
 
 def build_source_review_comparison(
