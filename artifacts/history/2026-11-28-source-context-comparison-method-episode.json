@@ -1,7 +1,7 @@
 {
   "episode_id": "2026-11-28-source-context-comparison-adaptation",
   "actor": "active ChatGPT coding agent",
-  "source_revision": "52787550e5e8d21adefc0d92e870f0d45485f519",
+  "source_revision": "ebaecd58cad0dbf02a06449b8d25e789cce876e2",
   "decision": "Adapt the fixed-target comparison procedure for an architectural transformation whose implementation is itself inspected by source-sensitive evidence tools.",
   "disposition": "adapt",
   "procedure_before": "For a consequential old/new implementation comparison of a repository-aware operation, first distinguish implementation source from the actual target checkout, requested target revision, workspace overlay and derived cache. If the comparison asks what changed in the implementation while the target is held constant, use a separate fixed target checkout for both implementations, with identical requested refs, relevant inputs, bounds and execution environment. Inspect mismatches before interpreting them; exclude only specifically identified nondiscriminating transient metadata, never working-overlay evidence merely to force equality. If the question instead concerns target evolution, vary the intended target operand explicitly and preserve the resulting context differences. Record the comparison scope and counterevidence before making a compatibility or consequence claim.",
