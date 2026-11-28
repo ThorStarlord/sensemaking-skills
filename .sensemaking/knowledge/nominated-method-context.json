@@ -65,6 +65,26 @@
         "scope": "One actual question and three previously known methods; lesson corpus not truncated.",
         "claim_ceiling": "Observed lexical omissions and raw explain behavior; not an estimate of actual agent decision benefit."
       }
+    },
+    {
+      "id": "observation:exact-nominated-method-context-20261128",
+      "kind": "observation",
+      "statement": "Actual execution 46189210093 on a149a9e8 passed exact seven-path rehearsal, four identical fixed-target default/path-trial/outline/ecology payloads, and three exact nominated methods despite discovery limit one with four omitted. All nominations matched larger-limit method context exactly; prior APPLY record returned, nonmatching nomination projected, historical unavailable and existing non-method were NOT_ASSESSED, invalid and ninth input refused. Current-source method_context preserved four prior guards and added three; run_method_context preserved two and added three; three matcher references and one-hop lexical route retained, former retrieval/architecture routes not witnessed within bounds. Canonical validation 46189237170, distribution 46189237192 and PR reentry 46189224576 passed.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-adaptive-method-composition.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md"
+      ],
+      "attributes": {
+        "source_revision": "a149a9e8266b21f9a028618c40e383763ca6f1fb",
+        "scope": "One exact construction and actual precommitted same-agent composition decision 90f754f6. Distinct contributions: construction warrant, bounded hosted execution, fixed and varying source evidence.",
+        "claim_ceiling": "Observed mechanical outcomes and attributable composition; not causal benefit, independent cognition or universal superiority."
+      }
     }
   ],
   "relations": [
@@ -166,6 +186,64 @@
     {
       "id": "rel:exact-nominated-method-context-precedent-3",
       "subject": "decision:exact-nominated-method-context-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-source-context-comparison-adaptation",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:nominated-method-context-actual-capability",
+      "subject": "observation:exact-nominated-method-context-20261128",
+      "predicate": "references",
+      "object": "cap:exact-nominated-method-context",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md"
+      ]
+    },
+    {
+      "id": "rel:nominated-method-context-actual-decision",
+      "subject": "observation:exact-nominated-method-context-20261128",
+      "predicate": "references",
+      "object": "decision:exact-nominated-method-context-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md"
+      ]
+    },
+    {
+      "id": "rel:nominated-method-context-composed-outcome-1",
+      "subject": "observation:exact-nominated-method-context-20261128",
+      "predicate": "references",
+      "object": "lesson:separate-construction-from-learning-qualification-gates",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:nominated-method-context-composed-outcome-2",
+      "subject": "observation:exact-nominated-method-context-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-27-equivalent-execution-substitution",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:nominated-method-context-composed-outcome-3",
+      "subject": "observation:exact-nominated-method-context-20261128",
       "predicate": "references",
       "object": "lesson:conditional-method-2026-11-28-source-context-comparison-adaptation",
       "epistemic_status": "declared",
