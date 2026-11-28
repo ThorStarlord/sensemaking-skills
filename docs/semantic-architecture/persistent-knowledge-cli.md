@@ -517,7 +517,11 @@ only as whole words or stems, so `act` does not match `exact`. For example, the
 query `subagents` finds a statement that says `subagent`, and `reading` finds `read`.
 Results are ordered by number of distinct matching content tokens, then their
 combined length, then claim ID. No embedding, language-model call, inferred graph
-edge or semantic authority is used.
+edge or semantic authority is used. Knowledge search, method candidate recall
+and trial precedent recall reuse the same supplied-text matching primitives in
+`lexical_recall.py`. Their searchable fields, source-path relevance routes,
+corpus filters, ranking, validation and result semantics remain separately
+owned; shared lexical matching does not establish method applicability.
 
 JSON reports `search_mode: ranked_lexical_tokens_any`,
 `search_hit_total`, `query_tokens`, `ignored_function_words` and bounded

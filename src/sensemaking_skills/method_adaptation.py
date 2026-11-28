@@ -13,8 +13,8 @@ from pathlib import Path
 from typing import Any, Callable, Mapping
 
 from .semantic_architecture.knowledge import read_authored_claim, read_authored_relation
-from .semantic_architecture.knowledge_retrieval import (
-    _FUNCTION_WORDS, _QUESTION_WORD, _lexical_hit, _query_tokens, _stem,
+from .semantic_architecture.lexical_recall import (
+    _FUNCTION_WORDS, _match_content_words, _query_tokens,
 )
 from .semantic_architecture.worktree_context import guarded_git_text
 
@@ -77,8 +77,7 @@ def method_context(
             claim.get("statement", ""), procedure, attributes.get("scope", ""),
             attributes.get("conditions", ""), attributes.get("revisit_when", ""),
         )).casefold()
-        stems = {_stem(word) for word in _QUESTION_WORD.findall(name + " " + text)}
-        matched = tuple(word for word in content_words if _lexical_hit(word, name, text, stems))
+        matched = _match_content_words(content_words, name, text)
         authored_sources = {ref[5:] for ref in claim.get("evidence_refs", [])
                            if isinstance(ref, str) and ref.startswith("file:")}
         routes: list[dict] = []

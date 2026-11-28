@@ -1,0 +1,127 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "component:shared-lexical-recall",
+      "kind": "component",
+      "statement": "Shared lexical recall owns pure query tokenization, common inflection/substring matching and ordered content-token matches over supplied case-folded text. Knowledge search, method recall and trial recall retain corpus, field, route, ranking, validation and epistemic responsibility.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/lexical_recall.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/lexical_recall.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "owned_paths": [
+          "src/sensemaking_skills/semantic_architecture/lexical_recall.py"
+        ],
+        "scope": "No repository or index reads, semantic similarity, method selection, applicability, or authority; compatibility aliases retained in knowledge_retrieval."
+      }
+    },
+    {
+      "id": "decision:shared-lexical-recall-20261128",
+      "kind": "decision",
+      "statement": "Select shared pure lexical matching (C) over continued duplication or extraction of primitives alone. Keep context-specific search and methodology semantics separate and conditionally apply the retained source-context comparison adaptation.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/lexical_recall.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "selected": "C",
+        "alternatives": [
+          "A: retain three repeated match loops and dependency",
+          "B: extract primitives only",
+          "C: shared ordered matcher, separate consumer responsibilities"
+        ],
+        "authority": "delegated ordinary engineering construction",
+        "claim_ceiling": "Source-inspected design selection; actual compatibility, source-evidence preservation and routes are assessed separately."
+      }
+    },
+    {
+      "id": "observation:lexical-recall-coupling-20261128",
+      "kind": "observation",
+      "statement": "Actual baseline run 46186874075 at 4bd83974 recovered three direct _lexical_hit call references, one each in knowledge_retrieval, method_adaptation and method_trial, no parse failures; both method modules reached knowledge_retrieval in one hop and knowledge_architecture in two hops. The retained source-context adaptation was returned first with complete related records and no truncated lesson corpus.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md"
+      ],
+      "attributes": {
+        "source_revision": "4bd839746e072167bbffecba95a6d28e5a9485cf",
+        "scope": "Actual exact-commit bounded source-route and recall evidence; same agent previously authored the lesson.",
+        "claim_ceiling": "Observed source syntax and retrieval, not runtime dependency, applicability, independent cognition or measured benefit."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:shared-lexical-recall-owner-decision",
+      "subject": "component:shared-lexical-recall",
+      "predicate": "decided_by",
+      "object": "decision:shared-lexical-recall-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/lexical_recall.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:shared-lexical-recall-decision-method",
+      "subject": "decision:shared-lexical-recall-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-source-context-comparison-adaptation",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md"
+      ]
+    },
+    {
+      "id": "rel:shared-lexical-recall-decision-evidence",
+      "subject": "decision:shared-lexical-recall-20261128",
+      "predicate": "references",
+      "object": "observation:lexical-recall-coupling-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md"
+      ]
+    },
+    {
+      "id": "rel:integrated-developmental-context-shared-lexical",
+      "subject": "cap:integrated-developmental-decision-context",
+      "predicate": "references",
+      "object": "component:shared-lexical-recall",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/lexical_recall.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    }
+  ]
+}
