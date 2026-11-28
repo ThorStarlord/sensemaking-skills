@@ -67,6 +67,28 @@
         "scope": "Actual exact-commit bounded source-route and recall evidence; same agent previously authored the lesson.",
         "claim_ceiling": "Observed source syntax and retrieval, not runtime dependency, applicability, independent cognition or measured benefit."
       }
+    },
+    {
+      "id": "observation:shared-lexical-recall-transformation-20261128",
+      "kind": "observation",
+      "statement": "Actual run 46187074412 on c2109796 passed full seven-path prospective rehearsal, eight identical fixed-target public search/method/trial/ecology payloads and function-word refusal, and transformed-source inspection. Three relocated primitive ASTs and four assignments matched; new _match_content_words had three exact source-qualified direct call sites, new owner COVERED and unambiguous, old _lexical_hit definition absent at legacy import owner. Both method modules' former one-hop retrieval and two-hop architecture routes were no longer witnessed within bounds; each reached the new owner in one hop. All 18 direct guards across three affected entrypoints retained their scoped predicate/hint evidence, including six limit hints per method entrypoint. The precommitted decision df494507 applied the retained adapted lesson unchanged before construction after actual recall run 46186874075. Canonical #1043 Product Validation 46187108299, Distribution 46187108286, PR Semantic Context Re-entry 46187094453 passed.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md",
+        "file:.sensemaking/knowledge/shared-lexical-recall.json",
+        "file:src/sensemaking_skills/semantic_architecture/lexical_recall.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py"
+      ],
+      "attributes": {
+        "source_revision": "c21097968a79a8cee5e6d3af05677f9d4b1b4e8d",
+        "scope": "Actual same-repository architectural construction, exact fixed and varied operands, scoped source evidence and public query outputs.",
+        "claim_ceiling": "Observed source-qualified routes, sampled compatibility and deliberate same-agent method application, not runtime isolation, causal method benefit, independent cognitive improvement or transfer."
+      }
     }
   ],
   "relations": [
@@ -121,6 +143,38 @@
         "file:src/sensemaking_skills/method_trial.py",
         "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:shared-lexical-recall-transformation-owner",
+      "subject": "observation:shared-lexical-recall-transformation-20261128",
+      "predicate": "references",
+      "object": "component:shared-lexical-recall",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md",
+        "file:.sensemaking/knowledge/shared-lexical-recall.json",
+        "file:src/sensemaking_skills/semantic_architecture/lexical_recall.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py"
+      ]
+    },
+    {
+      "id": "rel:shared-lexical-recall-transformation-decision",
+      "subject": "observation:shared-lexical-recall-transformation-20261128",
+      "predicate": "references",
+      "object": "decision:shared-lexical-recall-20261128",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-reflective-lexical-recall-architecture.md",
+        "file:.sensemaking/knowledge/shared-lexical-recall.json",
+        "file:src/sensemaking_skills/semantic_architecture/lexical_recall.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py"
       ]
     }
   ]
