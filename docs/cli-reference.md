@@ -138,8 +138,14 @@ This is review evidence, not a drift/violation verdict. Add `--source-path PATH`
 for paired BASE/TARGET committed Python relationships for one selected review
 path; optionally add `--source-symbol NAME` for direct symbol/test identities
 and a source-level `symbol_behavior_comparison` (signature, decorators,
-docstring hash, direct raises/asserts, source-body hash). This does not infer
-semantic behavior, coverage or impact.
+docstring hash, direct raises/asserts, source-body hash). A separate
+`symbol_guard_comparison` compares the visible multiset of direct guard
+kind, full condition text and expected exception. Changed groups retain
+counts and source occurrences on both sides; unchanged counts are not
+unchanged behavior or site identity. Missing, class or ambiguous definitions
+are NOT_COMPARABLE; clipped or omitted predicates yield VISIBLE_ONLY.
+Inspect the paired original source and verification candidates. This does
+not infer logical equivalence, semantic behavior, coverage or impact.
 
 When a rename is the change, `sensemaking-skills semantic refactor-rename
 --repo . --path FILE --symbol OLD --to NEW [--patch-out FILE]` previews a

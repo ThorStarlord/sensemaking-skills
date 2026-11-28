@@ -151,6 +151,7 @@ def _scenario_candidate(
         "scenario_id": f"{path}:guard:{line}" if path else f"guard:{line}",
         "kind": scenario.get("kind"),
         "condition": scenario.get("condition"),
+        "condition_truncated": scenario.get("condition_truncated"),
         "expected": scenario.get("expected"),
         "suggested_inputs": [
             item for item in (scenario.get("suggested_inputs") or [])
@@ -430,6 +431,15 @@ def build_verification_plan(
             "status": reexport_context["status"],
             "note": "The bounded one-hop package syntax inquiry is incomplete or "
                     "unavailable. Inspect original source; absence is not proof of no use.",
+        })
+    clipped_conditions = [item for item in scenario_candidates if item["condition_truncated"] is True]
+    if clipped_conditions:
+        gaps.append({
+            "category": "guard_scenarios",
+            "status": "CONDITION_TEXT_TRUNCATED",
+            "count": len(clipped_conditions),
+            "lines": [item["line"] for item in clipped_conditions],
+            "note": "These condition strings are clipped; inspect the original source before selecting verification.",
         })
     if scenario_candidates:
         gaps.append({
