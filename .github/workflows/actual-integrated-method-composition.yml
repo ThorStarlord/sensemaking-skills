@@ -1,0 +1,203 @@
+name: Actual integrated method composition evidence (execution only)
+on:
+  push:
+    branches: [claude/integrated-method-composition-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  actual-composition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "7dbac8b092b558e22aa16b78b6adf43fc2fdf382"
+      CANDIDATE: "88532d382d62cebf484a051eaa2492e7ab62e33d"
+      HISTORICAL: "52787550e5e8d21adefc0d92e870f0d45485f519"
+      PACK: ".sensemaking/knowledge/method-composition-evidence.json"
+      GATES: "lesson:separate-construction-from-learning-qualification-gates"
+      SUBSTITUTE: "lesson:conditional-method-2026-11-27-equivalent-execution-substitution"
+      ADAPTED: "lesson:conditional-method-2026-11-28-source-context-comparison-adaptation"
+      ADAPT_CHECK: "lesson:method-adaptation-check-procedure-not-only-outcome"
+      NONMETHOD: "lesson:query-completeness-is-evidence"
+      SHARED: "observation:exact-nominated-method-context-20261128"
+      DECISION: "decision:exact-nominated-method-context-20261128"
+      QUESTION: "How should we integrate exact nominated method recall without confusing source compatibility construction qualification or equivalent execution?"
+      FOCUS: "src/sensemaking_skills/method_adaptation.py"
+      DIR: "src/sensemaking_skills/semantic_architecture"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual source and knowledge intervention at canonical BASE
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/actual.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/actual.patch" --knowledge-proposal "$PACK" --source-path "$FOCUS" --source-symbol method_context --limit 100 --json > "$RUNNER_TEMP/rehearsal.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          q=json.loads((p/"rehearsal.json").read_text())
+          assert len(q["files"])==6 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID"
+          assert not q["candidate_knowledge"]["accepted"]
+          for f in q["files"]:
+              path=f["path"]
+              assert f["after_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["CANDIDATE"]+":"+path])).hexdigest()
+              if f["before_sha256"] is not None:
+                  assert f["before_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["BASE"]+":"+path])).hexdigest()
+              if path.endswith(".py"): assert f["python_syntax"]=="PASS"
+          g=q["candidate_behavior"]["symbol_guard_comparison"]
+          assert g["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS" and g["matched_occurrences"]==7 and not g["changed_groups"]
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          print("ACTUAL_COMPOSITION_REHEARSAL="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"pack_sha256":q["candidate_knowledge"]["proposal_sha256"],"matched_guards":g["matched_occurrences"]}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Compare existing consumers at fixed target and exercise integrated shared evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          target="$RUNNER_TEMP/target"
+          method() { sensemaking-skills semantic method context --repo "$target" --ref "$BASE" --question "$QUESTION" --limit 1 --json "$@"; }
+          query() { sensemaking-skills semantic workspace-query --repo "$target" --ref "$BASE" --limit 100 --json "$@"; }
+          nominees=(--lesson "$GATES" --lesson "$SUBSTITUTE" --lesson "$ADAPTED" --lesson "$ADAPT_CHECK" --lesson "$GATES")
+          integrated=(--method-lesson "$GATES" --method-lesson "$SUBSTITUTE" --method-lesson "$ADAPTED" --method-lesson "$ADAPT_CHECK" --method-lesson "$GATES")
+          method > /dev/null
+          for choice in BASE CANDIDATE; do
+            ref="${!choice}"
+            git checkout --detach "$ref"
+            method > "$RUNNER_TEMP/$choice.default.json"
+            method --include-trials "${nominees[@]}" > "$RUNNER_TEMP/$choice.nominated.json"
+            query --operation product-outline --include-candidates --method-question "$QUESTION" --method-limit 1 --include-method-trials > "$RUNNER_TEMP/$choice.outline.json"
+            query --operation possibility-ecology --subject goal:domain-general-cognitive-development --method-question "$QUESTION" --method-limit 1 > "$RUNNER_TEMP/$choice.ecology.json"
+          done
+          query --operation product-outline --include-candidates --method-question "$QUESTION" --method-limit 1 --include-method-trials "${integrated[@]}" > "$RUNNER_TEMP/integrated.outline.json"
+          query --operation possibility-ecology --subject goal:domain-general-cognitive-development --method-question "$QUESTION" --method-limit 1 "${integrated[@]}" > "$RUNNER_TEMP/integrated.ecology.json"
+          method --lesson "$GATES" > "$RUNNER_TEMP/single.json"
+          sensemaking-skills semantic method context --repo "$target" --ref "$HISTORICAL" --question "$QUESTION" --limit 1 --lesson "$GATES" --lesson "$ADAPTED" --lesson "$NONMETHOD" --json > "$RUNNER_TEMP/partial.json"
+          for name in GATES SUBSTITUTE ADAPTED ADAPT_CHECK SHARED DECISION; do
+            id="${!name}"
+            query --operation explain --subject "$id" > "$RUNNER_TEMP/$name.explain.json"
+          done
+          if query --operation product-outline --method-lesson "$GATES" > /dev/null 2> "$RUNNER_TEMP/no-question.err"; then exit 1; fi
+          if query --operation search --subject lesson: --method-question "$QUESTION" --method-lesson "$GATES" > /dev/null 2> "$RUNNER_TEMP/wrong-operation.err"; then exit 1; fi
+          args=()
+          for i in {1..9}; do args+=(--method-lesson "$GATES"); done
+          if query --operation product-outline --method-question "$QUESTION" "${args[@]}" > /dev/null 2> "$RUNNER_TEMP/bound.err"; then exit 1; fi
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(n): return json.loads((p/(n+".json")).read_text())
+          for name in ("default","outline","ecology"):
+              a,b=load("BASE."+name),load("CANDIDATE."+name)
+              assert a==b,(name,[k for k in set(a)|set(b) if a.get(k)!=b.get(k)])
+          a,b=load("BASE.nominated"),load("CANDIDATE.nominated")
+          composition=b["nominated_methods"].pop("composition_evidence")
+          assert a==b
+          ids=[os.environ[k] for k in ("GATES","SUBSTITUTE","ADAPTED","ADAPT_CHECK")]
+          assert b["nominated_methods"]["requested_ids"]==ids
+          assert composition["projected_lesson_ids"]==ids and not composition["incomplete_lesson_ids"]
+          assert composition["complete_for_visible_projected_records"] and not composition["projection_truncated"]
+          assert not any(composition[k] for k in ("composition_effect_established","applicability_established","composition_selected","action_authorized"))
+          assert len(b["method_candidates"])==1 and b["method_candidate_matches_omitted"]==4
+          groups={g["record_id"]:g for g in composition["shared_records"]}
+          for key in ("SHARED","DECISION"):
+              g=groups[os.environ[key]]
+              assert g["nominated_lesson_ids"]==ids[:3] and len(g["links"])==3 and not g["links_omitted"]
+              assert all(w["direction"]=="INCOMING_LATER_RELATED" and w["source_read_status"]=="INDEXED_RECORD" for w in g["links"])
+          assert any(link["subject"]==ids[1] and link["object"]==ids[0] and link["predicate"]=="references" for link in composition["direct_lesson_links"])
+          allrels={}
+          for name in ("GATES","SUBSTITUTE","ADAPTED","ADAPT_CHECK","SHARED","DECISION"):
+              q=load(name+".explain")
+              assert q["target_ref"]==os.environ["BASE"] and not q["truncated"]
+              for rel in q["relations"]: allrels[rel["id"]]=rel
+          count=0
+          def check(w,record_id):
+              global count
+              rel=allrels[w["relation_id"]]
+              subject,obj=(w["lesson_id"],record_id) if w["direction"]=="OUTGOING_SOURCE" else (record_id,w["lesson_id"])
+              assert (rel["subject"],rel["object"],rel["predicate"])==(subject,obj,w["predicate"])
+              count+=1
+          for g in composition["shared_records"]:
+              for w in g["links"]: check(w,g["record_id"])
+          for link in composition["direct_lesson_links"]:
+              for w in link["witnesses"]:
+                  other=link["object"] if w["lesson_id"]==link["subject"] else link["subject"]
+                  check(w,other)
+          for name in ("outline","ecology"):
+              e=load("integrated."+name); prev=load("BASE."+name)
+              m=e["method_precedents"]; n=m.pop("nominated_methods")
+              assert e==prev
+              assert n["composition_evidence"]==composition
+              assert {k:v for k,v in n.items() if k!="composition_evidence"}==b["nominated_methods"]
+              assert m["target_ref"]==e["target_ref"]==os.environ["BASE"]
+          single=load("single")["nominated_methods"]["composition_evidence"]
+          assert single["projected_lesson_ids"]==ids[:1] and not single["shared_records"] and not single["direct_lesson_links"]
+          partial=load("partial")["nominated_methods"]["composition_evidence"]
+          assert partial["projected_lesson_ids"]==ids[:1]
+          assert partial["incomplete_lesson_ids"]==[os.environ["ADAPTED"],os.environ["NONMETHOD"]]
+          assert not partial["complete_for_visible_projected_records"]
+          assert b"--method-lesson requires --method-question" in (p/"no-question.err").read_bytes()
+          assert b"supported only for product-outline or possibility-ecology" in (p/"wrong-operation.err").read_bytes()
+          assert b"at most eight nominated lesson IDs" in (p/"bound.err").read_bytes()
+          print("ACTUAL_INTEGRATED_COMPOSITION="+json.dumps({"default_payloads_identical":["default","outline","ecology"],"existing_nomination_payload_identical_except_added_section":True,"integrated_equal_to_direct":True,"requested_ids":ids,"discovery_omitted":b["method_candidate_matches_omitted"],"shared_record_count":composition["shared_record_count"],"direct_link_count":composition["direct_lesson_link_count"],"shared_records":composition["shared_records"],"direct_lesson_links":composition["direct_lesson_links"],"actual_relation_witnesses_checked":count,"incomplete_lesson_ids":partial["incomplete_lesson_ids"],"invalid_options_refused":True}))
+          PY
+          test -z "$(git -C "$target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - name: Inspect actual changed source with fixed candidate implementation
+        shell: bash
+        run: |
+          set -euo pipefail
+          for choice in BASE CANDIDATE; do
+            ref="${!choice}"
+            sensemaking-skills semantic workspace-query --repo . --ref "$ref" --operation context-for "$FOCUS" --include-source-relationships --symbol method_context --limit 100 --index-dir "$RUNNER_TEMP/source-index" --json > "$RUNNER_TEMP/$choice.method.json"
+            sensemaking-skills semantic workspace-query --repo . --ref "$ref" --operation context-for "$DIR/lexical_recall.py" --include-source-relationships --symbol _match_content_words --limit 100 --index-dir "$RUNNER_TEMP/source-index" --json > "$RUNNER_TEMP/$choice.matcher.json"
+            for dest in lexical_recall knowledge_retrieval knowledge_architecture; do
+              sensemaking-skills semantic source-route --repo . --ref "$ref" --from-path "$FOCUS" --to-path "$DIR/$dest.py" --max-hops 6 --max-files 100 --json > "$RUNNER_TEMP/$choice.$dest.json"
+            done
+          done
+          sensemaking-skills semantic workspace-query --repo . --ref "$CANDIDATE" --operation context-for "$FOCUS" --include-source-relationships --symbol _nominated_composition_evidence --limit 100 --index-dir "$RUNNER_TEMP/source-index" --json > "$RUNNER_TEMP/helper.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(n): return json.loads((p/(n+".json")).read_text())
+          def ctx(n): return load(n)["source_relationships"]["symbol_context"]
+          fields=("kind","condition","expected","suggested_inputs","input_hint_basis","keyword_parameter_mentions","condition_truncated")
+          a,b=(ctx(c+".method")["verification_scenarios"] for c in ("BASE","CANDIDATE"))
+          assert a["coverage_status"]==b["coverage_status"]=="COMPLETE_FOR_DIRECT_GUARDS"
+          assert a["counts"]["guards"]==b["counts"]["guards"]==7
+          assert [{k:r[k] for k in fields} for r in a["scenarios"]]==[{k:r[k] for k in fields} for r in b["scenarios"]]
+          helper=ctx("helper")
+          assert helper["defined_in_target"] and helper["counts"]["definitions"]==1 and helper["counts"]["direct_references"]==1
+          call=helper["direct_references"][0]
+          assert call["kind"]=="CALL" and call["path"]==os.environ["FOCUS"]
+          assert call["call_site"]["lexical_container"]["name"]=="method_context"
+          assert call["call_site"]["source_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["CANDIDATE"]+":"+call["path"]])).hexdigest()
+          old,new=(ctx(c+".matcher") for c in ("BASE","CANDIDATE"))
+          assert old["counts"]["direct_references"]==new["counts"]["direct_references"]==3
+          assert {r["path"] for r in old["direct_references"]}=={r["path"] for r in new["direct_references"]}
+          for dest in ("lexical_recall","knowledge_retrieval","knowledge_architecture"):
+              a,b=(load(c+"."+dest) for c in ("BASE","CANDIDATE"))
+              expected="FOUND" if dest=="lexical_recall" else "NO_ROUTE_FOUND_WITHIN_BOUNDS"
+              assert a["status"]==b["status"]==expected and not a["search"]["search_partial"] and not b["search"]["search_partial"]
+              if dest=="lexical_recall": assert b["hop_count"]==1
+          print("ACTUAL_COMPOSITION_SOURCE_EVIDENCE="+json.dumps({"preserved_method_context_guards":7,"helper_direct_call":call,"matcher_reference_count":3,"lexical_route_preserved":True,"former_routes_not_witnessed":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-integrated-composition-evidence
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+            ${{ runner.temp }}/*.err
+          retention-days: 14
