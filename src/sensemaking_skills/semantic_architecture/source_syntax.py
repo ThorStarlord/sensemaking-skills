@@ -11,7 +11,6 @@ import re
 from pathlib import PurePosixPath
 from typing import Any, Iterable, Mapping
 
-_MAX_LIMIT = 250
 _SYMBOL = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
 
 

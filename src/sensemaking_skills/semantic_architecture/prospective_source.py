@@ -10,10 +10,13 @@ import hashlib
 from typing import Any, Mapping
 
 from .source_syntax import (
-    _MAX_LIMIT, _SYMBOL, _import_bindings, _match_guard_consumer_references,
+    _SYMBOL, _import_bindings, _match_guard_consumer_references,
     _module_for_path, _reference_nodes, _safe_path, _visible_call_sites,
 )
 from .verification_scenarios import build_guard_scenarios, compare_guard_scenarios
+
+# Prospective-entrypoint bound is local for the same source-evidence contract.
+_MAX_LIMIT = 250
 
 
 def _overlay_guard_side(

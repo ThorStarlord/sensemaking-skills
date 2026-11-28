@@ -25,14 +25,16 @@ from .source_access import (
     _source, committed_regular_file_status, temporary_commit_checkout, verified_tracked_sources,
 )
 from .source_syntax import (
-    _MAX_LIMIT, _SYMBOL, _import_bindings, _import_from_base,
+    _SYMBOL, _import_bindings, _import_from_base,
     _match_guard_consumer_references, _module_for_path,
     _package_for_path as _package_for_path,
     _reference_nodes, _safe_path, _visible_call_sites,
 )
 from .verification_scenarios import build_guard_scenarios, compare_guard_scenarios
 
-
+# Committed-entrypoint bound is local so static guard evidence retains its
+# literal boundary hints without resolving imported values.
+_MAX_LIMIT = 250
 _LIMITS = (
     "Python AST import syntax and top-level definitions only; runtime imports, "
     "reflection and call order are NOT ASSESSED.",
