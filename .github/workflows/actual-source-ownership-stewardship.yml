@@ -1,0 +1,85 @@
+name: Actual source ownership stewardship and method draft (execution branch only)
+on:
+  push:
+    branches: [claude/prospective-source-ownership-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  actual-stewardship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BASE: "52787550e5e8d21adefc0d92e870f0d45485f519"
+      CANDIDATE: "ebaecd58cad0dbf02a06449b8d25e789cce876e2"
+      PACK: ".sensemaking/knowledge/prospective-intervention-rehearsal.json"
+      EPISODE: "artifacts/history/2026-11-28-source-context-comparison-method-episode.json"
+      DRAFT: "artifacts/history/source-context-comparison-method-draft.json"
+      DESTINATION: ".sensemaking/knowledge/source-context-comparison-method.json"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual ownership update and retrieve source context at exact candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/update.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/update.patch" --knowledge-update "$PACK" --limit 100 --json > "$RUNNER_TEMP/rehearsal.json"
+          git checkout --detach "$CANDIDATE"
+          for component in prospective_source source_syntax; do
+            sensemaking-skills semantic workspace-query --repo . --ref "$CANDIDATE" --operation context-for "src/sensemaking_skills/semantic_architecture/$component.py" --limit 100 --index-dir "$RUNNER_TEMP/index" --json > "$RUNNER_TEMP/$component.json"
+          done
+          sensemaking-skills semantic workspace-query --repo . --ref "$CANDIDATE" --operation explain --subject decision:prospective-source-ownership-20261128 --limit 100 --index-dir "$RUNNER_TEMP/index" --json > "$RUNNER_TEMP/decision.json"
+          python - <<'PY'
+          import json,hashlib,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(name): return json.loads((p/(name+".json")).read_text())
+          q=load("rehearsal"); k=q["candidate_knowledge"]
+          assert len(q["files"])==3 and k["status"]=="MECHANICALLY_VALID" and not k["accepted"],k
+          assert k["proposal_sha256"]==hashlib.sha256(Path(os.environ["PACK"]).read_bytes()).hexdigest()
+          old=json.loads(subprocess.check_output(["git","show",os.environ["BASE"]+":"+os.environ["PACK"]]))
+          new=json.loads(Path(os.environ["PACK"]).read_text())
+          for key in ("claims","relations"): assert old[key]==new[key][:len(old[key])]
+          for module,owner in (("prospective_source","component:prospective-source-byte-analysis"),("source_syntax","component:shared-python-source-syntax")):
+              result=load(module)
+              assert result["target_ref"]==os.environ["CANDIDATE"]
+              assert owner in json.dumps(result["context"]["ownership"]),result["context"]["ownership"]
+              assert not result["semantic_truth_established"] and not result["action_authorized"]
+          claims={x["id"]:x for x in load("decision")["claims"]}
+          assert claims["decision:prospective-source-ownership-20261128"]["epistemic_status"]=="declared"
+          assert claims["observation:comparative-prospective-source-architecture-20261128"]["epistemic_status"]=="observed"
+          print("ACTUAL_OWNERSHIP_STEWARDSHIP="+json.dumps({"validation":k["validation"],"proposal_sha256":k["proposal_sha256"],"prior_claims":len(old["claims"]),"prior_relations":len(old["relations"]),"owners":[load(n)["context"]["ownership"] for n in ("prospective_source","source_syntax")]}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Materialize a detached candidate adaptation using the existing method recorder
+        shell: bash
+        run: |
+          set -euo pipefail
+          sensemaking-skills semantic method record --repo . --episode "$EPISODE" --output "$DRAFT" --draft-only --json > "$RUNNER_TEMP/method-record.json"
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$DRAFT" --destination "$DESTINATION" --json > "$RUNNER_TEMP/method-preflight.json"
+          cp "$DRAFT" "$RUNNER_TEMP/method-draft.json"
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          q=json.loads((p/"method-preflight.json").read_text())
+          assert q["valid"] and not q["action_authorized"]
+          raw=(p/"method-draft.json").read_bytes()
+          pack=json.loads(raw)
+          assert any(c["kind"]=="lesson" and c["attributes"]["method_disposition"]=="adapt" for c in pack["claims"])
+          print("ACTUAL_METHOD_DRAFT="+json.dumps({"proposal_sha256":hashlib.sha256(raw).hexdigest(),"pack":pack,"preflight":q}))
+          PY
+          test ! -e "$DESTINATION"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-source-ownership-stewardship
+          path: ${{ runner.temp }}/*.json
+          retention-days: 14
