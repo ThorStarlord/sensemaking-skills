@@ -1028,7 +1028,7 @@ jobs:
           test -z "$(git status --porcelain)"
           sensemaking-skills semantic knowledge-audit \
             --db "$DB" --repo . --repository ThorStarlord/sensemaking-skills \
-            --indexed-ref "$REF" --current-ref "$REF" --json \
+            --indexed-ref "$REF" --current-ref "$REF" --limit 500 --json \
             > "$RUNNER_TEMP/consequence-audit.json"
           sensemaking-skills semantic knowledge-query \
             --db "$DB" --repository ThorStarlord/sensemaking-skills \
@@ -1067,13 +1067,39 @@ jobs:
           assert audit["action_authorized"] is False
           standing = audit["consequence_standing"]
           rows = {row["consequence_id"]: row for row in standing["consequences"]}
-          assert standing["consequence_total"] == 6, standing["consequence_total"]
-          assert standing["assessed_total"] == 4
-          assert standing["not_assessed_total"] == 2
-          assert set(standing["due_for_recheck"]) == {
+          # The original six predictions belong to one authored option.
+          # Later possibility feedback may legitimately extend the graph.
+          original_ids = {
+              "conseq:prospective-decision-memory-reuse",
+              "conseq:knowledge-surface-bootstrap",
+              "conseq:candidate-recall-in-later-discovery",
+              "conseq:persistence-requires-write-authority",
               "conseq:target-maintenance-burden",
               "conseq:citation-noise",
-          }, standing["due_for_recheck"]
+          }
+          original = {
+              key: row for key, row in rows.items()
+              if row["source_option"] == "arch:git-reviewed-local-memory"
+          }
+          assert set(original) == original_ids, set(original)
+          assert sum(bool(row["assessment_ids"]) for row in original.values()) == 4
+          assert sum(not row["assessment_ids"] for row in original.values()) == 2
+          assert {key for key, row in original.items() if row["due_for_recheck"]} == {
+              "conseq:target-maintenance-burden",
+              "conseq:citation-noise",
+          }
+          # Check the complete returned graph independently of its historic size.
+          from collections import Counter
+          assert not standing["truncated"], "Increase or revisit the bounded graph audit scope"
+          assert standing["consequence_total"] == len(rows) == len(standing["consequences"])
+          assert standing["assessed_total"] == sum(bool(row["assessment_ids"]) for row in rows.values())
+          assert standing["not_assessed_total"] == sum(not row["assessment_ids"] for row in rows.values())
+          assert standing["assessed_total"] + standing["not_assessed_total"] == standing["consequence_total"]
+          assert standing["status_counts"] == dict(Counter(row["standing"] for row in rows.values()))
+          assert set(standing["due_for_recheck"]) == {
+              key for key, row in rows.items() if row["due_for_recheck"]
+          }
+          assert standing["due_for_recheck_total"] == len(standing["due_for_recheck"])
           assert rows["conseq:prospective-decision-memory-reuse"]["standing"] == "OBSERVED_CONSISTENT"
           assert rows["conseq:knowledge-surface-bootstrap"]["standing"] == "PARTIALLY_OBSERVED"
           assert rows["conseq:candidate-recall-in-later-discovery"]["standing"] == "NOT_YET_OBSERVABLE"
@@ -1096,9 +1122,10 @@ jobs:
           assert history[new_id]["superseded_by"] == []
           assert candidate["supersession_integrity"] is None
           assert rows["conseq:persistence-requires-write-authority"]["standing"] == "PARTIALLY_OBSERVED"
-          assert standing["status_counts"]["NOT_YET_OBSERVABLE"] == 1
-          assert standing["status_counts"]["PARTIALLY_OBSERVED"] == 2
-          assert "NOT_OBSERVED" not in standing["status_counts"]
+          original_status_counts = Counter(row["standing"] for row in original.values())
+          assert original_status_counts["NOT_YET_OBSERVABLE"] == 1
+          assert original_status_counts["PARTIALLY_OBSERVED"] == 2
+          assert "NOT_OBSERVED" not in original_status_counts
           assert rows["conseq:citation-noise"]["standing"] == "NO_ASSESSMENT"
           assert rows["conseq:citation-noise"]["recheck_reason"] == "NO_ASSESSMENT"
           assert rows["conseq:prospective-decision-memory-reuse"]["legacy_assessment_entries"] == 1
@@ -1112,7 +1139,7 @@ jobs:
           ]
           assert option_link["feedback_outcomes"] == ["REVISE_PREFERENCE"]
           assert option_link["reconsideration"] == "AGENT_OWNED"
-          assert set(option_link["consequence_ids"]) == set(rows)
+          assert set(option_link["consequence_ids"]) == original_ids
           assert option_link["complete"] is True
           assert option_link["consequence_total"] == 6
           assert option_link["consequence_returned_total"] == 6
@@ -1124,12 +1151,21 @@ jobs:
               "disposition": "retain_with_limitation",
               "source_revision": "5c842354983c81b7c9cc4ef61b0b94e940ac3dde",
           }]
-          assert standing["consequence_total"] == 6
-          assert standing["returned_consequence_total"] == 6
-          assert standing["decision_link_total"] == 1
-          assert standing["decision_link_returned_total"] == 1
+          assert standing["returned_consequence_total"] == standing["consequence_total"]
+          assert standing["omitted"] == 0
+          expected_groups = {}
+          for key, row in rows.items():
+              if row["source_option"] != "NOT_RECORDED":
+                  expected_groups.setdefault(row["source_option"], set()).add(key)
+          assert set(links) == set(expected_groups)
+          assert standing["decision_link_total"] == len(expected_groups)
+          assert standing["decision_link_returned_total"] == len(links) == len(standing["decision_links"])
           assert standing["decision_link_omitted_total"] == 0
           assert standing["decision_link_partial_total"] == 0
+          for key, link in links.items():
+              assert set(link["consequence_ids"]) == expected_groups[key]
+              assert link["consequence_total"] == link["consequence_returned_total"] == len(expected_groups[key])
+              assert link["complete"] and link["consequence_omitted_total"] == 0
           assert audit["source_status_counts"]["source_changed"] == 0
 
           history = {item["claim_id"]: item for item in context["history"]}
@@ -1169,6 +1205,7 @@ jobs:
               "source_revision": os.environ["GRAPH_REF"],
               "consequences": standing["consequence_total"],
               "assessed": standing["assessed_total"],
+              "original_option_consequences": len(original),
               "due_for_recheck": standing["due_for_recheck"],
               "ancestor_prediction_unchanged": True,
               "causal_or_benefit_claim": False,
