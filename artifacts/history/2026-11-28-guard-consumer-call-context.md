@@ -1,0 +1,15 @@
+# Consumer-aware behavioral consequence reasoning — explicit keyword witnesses
+
+Decision BASE ac927c1f936249f01d45709a40fceba6265488d0. PR #1032 public historical comparison passed (46175953738) and both canonical workflows passed. Actual _patch_paths target plan returned ten scenarios, no direct test functions, and only one generic authored ASCII-output test-file pointer. This is a real verification-context gap, not evidence that relevant tests do not exist. PR #1033 separately scopes inherited historic CI assertions and retains the prior public result.
+
+## Real beneficiary and source inquiry
+
+A reviewing coding agent needs to distinguish the new-pack versus existing-pack admission obligation introduced by PR #1019 (bfa213c6 -> 86868576), and find where the relevant inputs originate. The old _patch_paths guard used knowledge_proposal alone; target guards distinguish existing_pack. In the actual target, rehearse_patch passes knowledge_proposal=selected_pack and existing_pack=updating; updating is computed from knowledge_update is not None. The CLI supplies the knowledge_update argument. Direct reference lines alone require manual reconstruction of these call-site bindings. There is no warrant to infer actual runtime values or a transitive impact graph.
+
+## Selected intervention
+
+A: leave the reviewer to inspect both original sources and manually connect guards to calls. B: retain explicit call syntax for already selected non-test direct and one-hop re-export CALL references, with source digest, lexical container and bounded keyword detail; compose differing guard-group keyword-capable parameter mentions with same-revision explicit call keywords. C: implement general positional/signature binding, symbolic/data-flow propagation or runtime consequence prediction. Select B: additive, bounded evidence at the existing review surface, no new command/schema or claims of binding or safety. A remains necessary for interpretation; C is not warranted by the observed gap. Guard mentions do not prove lexical binding; call keywords do not prove invocation, default/positional/unpacked binding, argument values or affected behavior. No test coverage inferred.
+
+## Prospective actual-use criterion
+
+Use fixed historical #1019 BASE and TARGET under both prior and candidate review implementations. Recover base knowledge_proposal=knowledge_proposal at its real call, and target knowledge_proposal=selected_pack plus existing_pack=updating with real guard/call source citations and exact call-file hash. Existing guard counts, condition text, identity/behavior comparison and source reference fields should remain unchanged apart from additive metadata. Verify public caller context for rehearse_patch at target and actual one-hop package-interface CLI call on build_repository_semantic_map. Disclose no match, partial bounds and omitted/positional/unpacked/clipped syntax rather than treating them as no consumer. Exercise public review and verification-plan paths against exact committed source; do not execute target functions or local unit/synthetic tests. Record actual results separately; no comparative independent cognition claim.

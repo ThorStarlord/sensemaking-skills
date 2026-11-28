@@ -80,7 +80,12 @@ surface and lists changed fields such as `signature`, `raises`, `assertions`,
 `decorators`, `docstring_sha256` and `source_sha256`. Read the separate
 `symbol_guard_comparison` for differing visible guard-condition groups and
 their source occurrences. Group membership compares syntax and multiplicity,
-not corresponding sites or semantic equivalence. Read each side's original
+not corresponding sites or semantic equivalence. Use
+`symbol_guard_consumer_context` to locate explicit keyword syntax at visible
+direct or one-hop package-interface call occurrences for the changed guard's
+mentioned parameters. Read the caller and guard source before deciding what
+the argument means or what verification is needed; this is neither value flow
+nor runtime impact. A missing match is NOT ASSESSED. Read each side's original
 evidence before judging consequences. `VISIBLE_ONLY` means a list was
 incomplete; differences do not establish actual additions or removals. `both`
 means observed at both revisions, not unchanged behavior. A `signature` or
@@ -120,7 +125,7 @@ When `--symbol` is provided and the target parses, `symbol_context` contains:
 | `definitions` | Top-level definitions with that name in the target file. Each carries a `behavior` surface. |
 | `behavior` | Source-level signature, decorators, docstring summary/hash, direct raise/assert statements, exact definition source hash, line range and truncation. |
 | `verification_scenarios` | Candidate scenarios derived from direct `raise`/`assert` guards: condition, expected exception/assertion, heuristic input hints, evidence and truncation. |
-| `direct_references` | Direct syntactic name/attribute references outside test files, with path, line, kind and target-file flag. |
+| `direct_references` | Direct syntactic name/attribute references outside test files, with path, line, kind and target-file flag. CALL rows may include bounded `call_site` keyword expressions, lexical container and source digest. Package-interface CALL rows retain the same syntax separately. |
 | `test_candidates` | Test functions or `Test*` methods whose own body directly mentions the symbol, with reference lines. |
 | `counts` | Definitions, direct references, test candidates, parse failures, behavior truncation and verification scenarios. |
 | `star_import_observed` | Whether a scanned file star-imported the target module. |

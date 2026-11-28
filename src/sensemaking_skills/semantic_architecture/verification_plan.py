@@ -152,6 +152,7 @@ def _scenario_candidate(
         "kind": scenario.get("kind"),
         "condition": scenario.get("condition"),
         "condition_truncated": scenario.get("condition_truncated"),
+        "keyword_parameter_mentions": scenario.get("keyword_parameter_mentions"),
         "expected": scenario.get("expected"),
         "suggested_inputs": [
             item for item in (scenario.get("suggested_inputs") or [])

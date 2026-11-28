@@ -23,6 +23,7 @@ _LIMITS = (
     "Other control flow, prior statements, side effects and assertion enablement are NOT ASSESSED.",
     "Condition text is limited to 500 characters and may depend on local variables, "
     "imports or state that the signature does not expose.",
+    "Keyword parameter mentions are syntactic names among keyword-capable parameters in an unclipped predicate; lexical binding, shadowing, data flow and values are NOT ASSESSED.",
     "A scenario candidate is not test coverage, pass status, semantic correctness or change authorization.",
 )
 
@@ -138,6 +139,9 @@ def build_guard_scenarios(
                 definition.args.posonlyargs + definition.args.args + definition.args.kwonlyargs
             )
         }
+        keyword_parameters = {
+            arg.arg for arg in definition.args.args + definition.args.kwonlyargs
+        }
         for node in ast.walk(definition):
             if not isinstance(node, (ast.Raise, ast.Assert)):
                 continue
@@ -169,6 +173,11 @@ def build_guard_scenarios(
                     "kind": kind,
                     "condition": condition[:500],
                     "condition_truncated": len(condition) > 500,
+                    "keyword_parameter_mentions": sorted({
+                        name.id for predicate in conditions for name in ast.walk(predicate)
+                        if isinstance(name, ast.Name) and isinstance(name.ctx, ast.Load)
+                        and name.id in keyword_parameters
+                    }) if len(condition) <= 500 else None,
                     "expected": expected,
                     "suggested_inputs": hints,
                     "input_hint_basis": hint_basis,
@@ -234,6 +243,7 @@ def compare_guard_scenarios(
                 "line": row["line"],
                 "definition_line": row["definition_line"],
                 "evidence_ref": row["evidence_ref"],
+                "keyword_parameter_mentions": row.get("keyword_parameter_mentions"),
             })
         total = side["counts"]["guards"]
         omitted = total - len(side["scenarios"])
