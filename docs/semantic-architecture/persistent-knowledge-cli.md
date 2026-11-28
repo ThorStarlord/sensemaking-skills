@@ -177,9 +177,24 @@ Changes also requires --base-ref with a *previously indexed* revision.
 The import-syntax option is `--include-python-imports` with `--max-imports` cap.
 The opt-in Python import syntax projection now attaches the inspected file's
 source SHA256 fingerprint to each retained mechanical claim and reference edge.
-A module concept shared across files retains its first selected evidence source;
-the per-file reference edges preserve their own cited source fingerprints.
-These are byte-currentness anchors, not proof of a runtime dependency.
+A non-relative module spelling retains its existing shared lexical identity
+and first selected evidence source. A relative spelling (one or more leading
+dots) instead has an importer-local identity, derived from the importing file
+and literal. Distinct files containing `.models` therefore have distinct
+observed concepts, even if some actually resolve to the same module. The
+claim records `identity_scope: IMPORTER_LOCAL_LITERAL` and `import_literal`.
+Per-observation reference edge IDs, citations and fingerprints are preserved;
+relative edges point to their source-local concept. These are byte-currentness
+anchors, not proof of module resolution, a runtime dependency or architectural
+equivalence.
+
+The changed identities apply to newly built opt-in Python import snapshots.
+An existing explicit index retains its historical projection: use a fresh
+external database when rebuilding the same commit under the new semantics.
+Across old/new index implementations, relative concept additions/removals
+and edge target changes can reflect this projection change rather than a
+source change. Default snapshots and non-relative lexical identities are
+unchanged.
 
 ### Opt-in manifest dependency knowledge
 

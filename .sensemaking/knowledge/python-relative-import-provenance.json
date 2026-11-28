@@ -1,0 +1,195 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "poss:python-relative-import-provenance",
+      "kind": "opportunity",
+      "statement": "A development agent can distinguish identical relative Python import spellings originating in different files and packages in the existing opt-in persistent knowledge, without merging unrelated source-local meanings or asserting resolved module identity.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-28-python-relative-import-provenance.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-python-relative-import-provenance.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/semantic_architecture/probes.py",
+        "file:src/sensemaking_skills/semantic_architecture/__init__.py",
+        "file:src/sensemaking_skills/campaign_semantics/__init__.py",
+        "file:src/sensemaking_skills/campaign_validation/__init__.py",
+        "file:tests/test_semantic_knowledge.py"
+      ],
+      "attributes": {
+        "concept": "ProductPossibility",
+        "title": "Python relative import provenance",
+        "origin": {
+          "ref": "artifacts/history/2026-11-28-python-relative-import-provenance.md",
+          "date": "2026-11-28",
+          "author": "active ChatGPT coding agent"
+        },
+        "dimensions": {
+          "alignment": {
+            "value": "ALIGNED",
+            "basis": "Improve actual source-grounded semantic knowledge fidelity under ADR 0038."
+          },
+          "ambition": {
+            "value": "INCREMENTAL",
+            "basis": "Correct the existing opt-in projection identity without a resolver or schema change."
+          },
+          "horizon": {
+            "value": "FORESEEABLE",
+            "basis": "Actual cross-package relative literal conflation; existing stable identity and JS/TS precedent."
+          },
+          "realization": {
+            "value": "HYPOTHETICAL",
+            "establishment": "inferred",
+            "basis": "Candidate implementation; actual comparison pending."
+          }
+        },
+        "disposition_history": [
+          {
+            "value": "SELECTED",
+            "date": "2026-11-28",
+            "authority": "delegated agent construction selection",
+            "source": "artifacts/history/2026-11-28-python-relative-import-provenance.md",
+            "rationale": "Actual source-local relative syntax must not imply shared global module meaning. Preserve existing non-relative identity and original reference observation IDs."
+          }
+        ],
+        "assessed_ref": "96cfd3f62ee8b73bd29658bb77d4be17c7686467",
+        "synthesis_basis": "Use the existing stable ID over importer path and relative literal, retaining original observation and reference edge IDs, importer evidence and shared non-relative lexical IDs.",
+        "value_hypothesis": "A development agent can distinguish identical relative Python import spellings originating in different files and packages in the existing opt-in persistent knowledge, without merging unrelated source-local meanings or asserting resolved module identity.",
+        "revisit_when": "Reconsider if a source-local relative concept cites a different importer, original observation/edge identity or non-relative/default knowledge changes, or a concrete consumer requires resolved module identity.",
+        "counterevidence": "Per-edge source citations already permit manual differentiation. One source-local concept per importing file intentionally does not identify equal resolved modules even within a package; absolute lexical concepts remain shared. No runtime resolution, measured productivity or independent cognition.",
+        "claim_ceiling": "Source-reviewed candidate; actual candidate comparison pending. No runtime resolution, architectural equivalence or independent cognitive benefit.",
+        "agent_owned": true
+      }
+    },
+    {
+      "id": "conseq:python-relative-import-provenance-value",
+      "kind": "hypothesis",
+      "statement": "A development agent can distinguish identical relative Python import spellings originating in different files and packages in the existing opt-in persistent knowledge, without merging unrelated source-local meanings or asserting resolved module identity.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-28-python-relative-import-provenance.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-python-relative-import-provenance.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/semantic_architecture/probes.py",
+        "file:src/sensemaking_skills/semantic_architecture/__init__.py",
+        "file:src/sensemaking_skills/campaign_semantics/__init__.py",
+        "file:src/sensemaking_skills/campaign_validation/__init__.py",
+        "file:tests/test_semantic_knowledge.py"
+      ],
+      "attributes": {
+        "concept": "ConsequenceHypothesis",
+        "source_possibility": "poss:python-relative-import-provenance",
+        "category": "benefit",
+        "analysis_ref": "artifacts/history/2026-11-28-python-relative-import-provenance.md",
+        "source_revision": "96cfd3f62ee8b73bd29658bb77d4be17c7686467",
+        "origin": {
+          "ref": "artifacts/history/2026-11-28-python-relative-import-provenance.md",
+          "date": "2026-11-28",
+          "author": "active ChatGPT coding agent"
+        },
+        "value_frame": {
+          "beneficiary": "Coding agent using opt-in source-pinned Python import knowledge for architectural comprehension.",
+          "criterion": "Actual .models cross-package example separates by importer; every relative edge retains ID/citation/fingerprint and points to matching importer-local literal claim; non-relative and default outputs preserved; real limited and public indexed queries usable.",
+          "comparison_baseline": "Existing globally shared module lexical identity and manual edge source inspection.",
+          "expected_observation": "Distinct actual importer-local claims with exact source fingerprints, no runtime/architecture inference, unchanged raw probe and absolute/default outputs.",
+          "would_change_decision_if": "Reconsider if a source-local relative concept cites a different importer, original observation/edge identity or non-relative/default knowledge changes, or a concrete consumer requires resolved module identity.",
+          "cost_and_downside": "More derived relative concept rows, explicit old/new index projection difference; no schema or resolver."
+        },
+        "assumptions": [
+          "con:agent-owns-semantic-control"
+        ],
+        "mechanism": "Use the existing stable ID over importer path and relative literal, retaining original observation and reference edge IDs, importer evidence and shared non-relative lexical IDs.",
+        "counterevidence": "Per-edge source citations already permit manual differentiation. One source-local concept per importing file intentionally does not identify equal resolved modules even within a package; absolute lexical concepts remain shared. No runtime resolution, measured productivity or independent cognition.",
+        "would_change_decision_if": "Reconsider if a source-local relative concept cites a different importer, original observation/edge identity or non-relative/default knowledge changes, or a concrete consumer requires resolved module identity.",
+        "claim_ceiling": "Conditional criterion recorded at a5e7a4e8 before implementation."
+      }
+    },
+    {
+      "id": "cap:python-relative-import-provenance",
+      "kind": "capability",
+      "statement": "The existing opt-in Python AST import projection distinguishes relative literal concepts by importing source path and literal, with existing observed per-source edges and unchanged non-relative lexical identity.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-python-relative-import-provenance.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/semantic_architecture/probes.py",
+        "file:src/sensemaking_skills/semantic_architecture/__init__.py",
+        "file:src/sensemaking_skills/campaign_semantics/__init__.py",
+        "file:src/sensemaking_skills/campaign_validation/__init__.py",
+        "file:tests/test_semantic_knowledge.py"
+      ],
+      "attributes": {
+        "scope": "Source-pinned opt-in Python syntax only; importer-local literal not resolved module. Existing explicit index historical identity preserved.",
+        "claim_ceiling": "Source-reviewed candidate; actual candidate comparison pending. No runtime resolution, architectural equivalence or independent cognitive benefit."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:python-relative-import-provenance-goal",
+      "subject": "poss:python-relative-import-provenance",
+      "predicate": "candidate_opportunity_for",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-python-relative-import-provenance.md"
+      ]
+    },
+    {
+      "id": "rel:python-relative-import-provenance-lineage",
+      "subject": "poss:python-relative-import-provenance",
+      "predicate": "derived_from",
+      "object": "poss:package-interface-source-understanding",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-python-relative-import-provenance.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "combines",
+        "establishment": "authored"
+      }
+    },
+    {
+      "id": "rel:python-relative-import-provenance-prediction",
+      "subject": "conseq:python-relative-import-provenance-value",
+      "predicate": "references",
+      "object": "poss:python-relative-import-provenance",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-python-relative-import-provenance.md"
+      ]
+    },
+    {
+      "id": "rel:python-relative-import-provenance-realization",
+      "subject": "poss:python-relative-import-provenance",
+      "predicate": "implemented_by",
+      "object": "cap:python-relative-import-provenance",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-python-relative-import-provenance.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "realizedBy",
+        "establishment": "inferred",
+        "scope": "Candidate pending actual use."
+      }
+    },
+    {
+      "id": "rel:python-relative-import-provenance-serves",
+      "subject": "cap:python-relative-import-provenance",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-python-relative-import-provenance.md"
+      ]
+    }
+  ]
+}
