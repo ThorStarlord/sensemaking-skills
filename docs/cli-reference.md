@@ -185,6 +185,14 @@ actual changed paths, before/after file digests and Python syntax results, not a
 runtime or semantic verdict. For modified Python files, it also compares uniquely named top-level definitions
 using exact source and normalized AST digests, with separate module-level source
 and AST indicators; these are syntactic review signals, not runtime equivalence.
+Opt in with both `--source-path FILE --source-symbol NAME` to compare one
+actual changed Python file's BASE and candidate guard predicates and same-file
+keyword witnesses in `candidate_behavior`. Each side is bound to its exact
+file digest; the candidate is a disposable overlay, not a committed revision.
+The separate `review.source_relationship_comparison` still reads only BASE
+for cross-file source context. Cross-file candidate consumers, runtime effects
+and test coverage are not assessed. Missing or unparseable contexts are not
+invented empty inventories.
 By default it accepts at most eight existing tracked
 regular-file modifications and 256 KiB UTF-8 patch text; structural changes,
 links, binary changes and Git control files are refused. No target code/test

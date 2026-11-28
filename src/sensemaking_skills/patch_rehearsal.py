@@ -10,6 +10,7 @@ from __future__ import annotations
 import ast
 import hashlib
 import os
+import re
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -19,6 +20,7 @@ from .semantic_architecture.source_access import (
     _local_evidence_path, _source, committed_regular_file_status,
     temporary_commit_checkout, verified_tracked_sources,
 )
+from .semantic_architecture.source_relationships import build_overlay_guard_context
 from .semantic_architecture.stewardship_validation import inspect_knowledge_proposal
 from .semantic_architecture.worktree_context import (
     _configured_external_filters, changed_paths_since_indexed_ref,
@@ -360,10 +362,19 @@ def rehearse_patch(
     *, repo: str | Path, ref: str, patch_file: str | Path, limit: int = 25,
     knowledge_proposal: str | None = None, possibility: str | None = None,
     knowledge_update: str | None = None,
+    source_path: str | None = None, source_symbol: str | None = None,
 ) -> dict[str, Any]:
     """Apply a bounded candidate patch and compose existing BASE review evidence."""
     if not 1 <= limit <= 100:
         raise ValueError("patch rehearsal requires limit 1..100")
+    if (source_path is None) != (source_symbol is None):
+        raise ValueError("--source-path and --source-symbol must be supplied together")
+    if source_path is not None and (
+        not is_repository_file_path(source_path) or not source_path.endswith(".py")
+    ):
+        raise ValueError("--source-path requires a repository-relative .py file")
+    if source_symbol is not None and not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", source_symbol):
+        raise ValueError("--source-symbol must be one Python identifier")
     if knowledge_proposal is not None and knowledge_update is not None:
         raise ValueError("--knowledge-proposal and --knowledge-update are mutually exclusive")
     selected_pack = knowledge_update if knowledge_update is not None else knowledge_proposal
@@ -387,6 +398,8 @@ def rehearse_patch(
             checkout, patch, tracked, sha, knowledge_proposal=selected_pack,
             existing_pack=updating,
         )
+        if source_path is not None and source_path not in paths:
+            raise ValueError("--source-path must name an actual changed Python file in the patch")
         before = {path: (None if path in added else _source(checkout, tracked, path).read_bytes())
                   for path in paths}
         # Only the disposable worktree's own index is modified in co-design.
@@ -407,6 +420,7 @@ def rehearse_patch(
         ):
             raise ValueError("rehearsed patch changed file modes or index outside the declared scope")
         files = []
+        candidate_behavior = None
         for path in paths:
             raw = _source(checkout, tracked, path).read_bytes()
             item: dict[str, Any] = {
@@ -429,11 +443,16 @@ def rehearse_patch(
                 else:
                     item["python_syntax"] = "PASS"
                 item["definition_changes"] = _definition_changes(before[path] or b"", raw, limit)
+                if path == source_path and source_symbol is not None:
+                    candidate_behavior = build_overlay_guard_context(
+                        before[path], raw, path, source_symbol, limit=limit,
+                    )
             files.append(item)
         review = run_workspace_review_context(
             repo=checkout, base_ref=sha, ref=sha, repository=label,
             index_dir=checkout.parent / "rehearsal-index", limit=limit,
             max_paths=len(paths), include_worktree=True, include_candidates=True,
+            source_path=source_path, source_symbol=source_symbol,
         )
         if (review["base_ref"] != sha or review["target_ref"] != sha
                 or set(review["review_scope"]["selected_paths"]) != set(paths)
@@ -487,6 +506,10 @@ def rehearse_patch(
                             "changed_paths_verified": True},
             "review_basis": "DISPOSABLE_PATCH_OVERLAY_BASE_KNOWLEDGE",
             "review": review,
+            **({"candidate_behavior": {
+                **candidate_behavior, "base_ref": sha,
+                "patch_sha256": hashlib.sha256(patch).hexdigest(),
+            }} if candidate_behavior is not None else {}),
             **({"possibility_context": possibility_context}
                if possibility is not None else {}),
             **({"candidate_knowledge": candidate_knowledge,
