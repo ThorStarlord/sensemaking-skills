@@ -2123,8 +2123,20 @@ bounds. Missing witnesses do not establish absence of a dependency.
 The separate existing `review.source_relationship_comparison` is populated
 for the same selected symbol at committed BASE only (both committed operands
 remain BASE); it can inform cross-file consumer inspection. It must not be
-read as candidate cross-file evidence. Candidate-side analysis is limited
-to the selected file, not a transitive change-impact scan. The opt-in can
+read as candidate cross-file evidence. The separate
+`candidate_behavior.changed_file_guard_consumer_context` inspects only other
+actual changed Python files (excluding `tests/`), using their verified
+before/after bytes and the focal guard comparison. It keeps the original
+same-file `symbol_guard_consumer_context` unchanged. Each side lists its
+examined paths, origin, exact digest, absent/parse/excluded status, direct
+named import lines and bounded references. Explicit keyword witnesses are
+joined to guard evidence on the same side. The BASE of a newly added file
+is ABSENT; a parse failure or star import makes the view partial, as does
+reference or call-detail truncation. The direct import module spelling is
+derived from the focal path, not a resolved binding. Unchanged-file candidate
+consumers, package re-export routes, transitive relationships and runtime
+behavior remain outside this projection. Zero matches do not establish
+absence of a consumer. The opt-in can
 compose with existing possibility and knowledge-pack modes, without changing
 patch admission, candidate preflight, BASE indexing, execution or authority
 boundaries. Without both focus options the previous output contract is
