@@ -481,6 +481,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Optional decision question; include authored method precedents in product-outline or possibility-ecology")
     @click.option("--method-limit", type=click.IntRange(1, 25), default=8,
                   help="Maximum candidates per precedent family for --method-question")
+    @click.option("--method-lesson", "nominated_lesson_ids", multiple=True,
+                  help="Review exact lesson ID alongside --method-question (repeat up to eight)")
     @click.option("--include-method-trials", is_flag=True,
                   help="Include historical trial precedents (requires --method-question)")
     @click.option("--include-js-module-imports", is_flag=True,
@@ -502,6 +504,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         paths: tuple[str, ...], operation: str, subject: str | None, search_terms: tuple[str, ...],
         query_text: str | None, search_kinds: tuple[str, ...], expected_kinds: tuple[str, ...],
         include_candidates: bool, method_question: str | None, method_limit: int,
+        nominated_lesson_ids: tuple[str, ...],
         include_method_trials: bool, include_source_relationships: bool, symbol: str | None,
         include_js_module_imports: bool, max_js_imports: int,
         limit: int, depth: int, repo_dir: Path, ref: str,
@@ -522,6 +525,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 raise ValueError("--method-limit requires --method-question")
             if include_method_trials and method_question is None:
                 raise ValueError("--include-method-trials requires --method-question")
+            if nominated_lesson_ids and method_question is None:
+                raise ValueError("--method-lesson requires --method-question")
             payload = run_workspace_query(
                 repo=repo_dir, ref=ref, operation=operation, paths=paths, subject=subject,
                 search_terms=search_terms, expected_kinds=expected_kinds,
@@ -538,6 +543,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                     repo=repo_dir, ref=payload["target_ref"], question=method_question, limit=method_limit,
                     repository=repository_label, index_dir=index_dir,
                     include_trials=include_method_trials,
+                    nominated_lesson_ids=nominated_lesson_ids,
                 )
                 payload["method_precedents"]["consumer_note"] = (
                     "Optional authored method precedents for this selection; "

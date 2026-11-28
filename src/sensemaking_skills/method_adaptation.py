@@ -23,6 +23,109 @@ _COMMIT = re.compile(r"[0-9a-f]{40}\Z")
 _DISPOSITIONS = frozenset({"develop", "adapt", "apply", "reject", "no_change"})
 _METHOD_CHANGES = frozenset({"develop", "adapt"})
 _METHOD_CLAIM_LIMIT = 250
+_COMPOSITION_RECORD_LIMIT = 50
+_COMPOSITION_LINK_LIMIT = 100
+
+
+def _nominated_composition_evidence(entries: list[dict[str, Any]]) -> dict[str, Any]:
+    """Group explicit, already-projected method links without inferring composition.
+
+    The same record can be a source for one method and a later related record
+    for another. Preserve the direction and actual relation ID of each witness.
+    No additional graph traversal, chronological inference or method selection.
+    """
+    projected = [entry for entry in entries if entry["candidate"] is not None]
+    lesson_ids = [entry["id"] for entry in projected]
+    lesson_set = set(lesson_ids)
+    shared: dict[str, list[dict[str, Any]]] = {}
+    direct: dict[tuple[str, str, str], dict[str, Any]] = {}
+    unqualified = 0
+    for entry in projected:
+        lesson_id = entry["id"]
+        candidate = entry["candidate"]
+        for field, direction in (
+            ("source_records", "OUTGOING_SOURCE"),
+            ("later_related_records", "INCOMING_LATER_RELATED"),
+        ):
+            for row in candidate[field]:
+                record_id, relation_id = row.get("id"), row.get("relation")
+                predicate = row.get("predicate")
+                if not all(isinstance(v, str) and v for v in (record_id, relation_id, predicate)):
+                    unqualified += 1
+                    continue
+                witness = {
+                    "lesson_id": lesson_id,
+                    "direction": direction,
+                    "relation_id": relation_id,
+                    "predicate": predicate,
+                    "record_kind": row.get("kind"),
+                    "source_read_status": row.get("source_read_status"),
+                    "relation_scope": row.get("relation_scope"),
+                    "conceptual_relation": row.get("conceptual_relation", "NOT_RECORDED"),
+                }
+                if record_id in lesson_set and record_id != lesson_id:
+                    subject, obj = (
+                        (lesson_id, record_id) if direction == "OUTGOING_SOURCE"
+                        else (record_id, lesson_id)
+                    )
+                    key = (relation_id, subject, obj)
+                    link = direct.setdefault(key, {
+                        "relation_id": relation_id, "subject": subject,
+                        "object": obj, "predicate": predicate, "witnesses": [],
+                    })
+                    if witness not in link["witnesses"]:
+                        link["witnesses"].append(witness)
+                elif record_id != lesson_id:
+                    witnesses = shared.setdefault(record_id, [])
+                    if witness not in witnesses:
+                        witnesses.append(witness)
+
+    groups = []
+    for record_id, witnesses in shared.items():
+        members = {w["lesson_id"] for w in witnesses}
+        if len(members) < 2:
+            continue
+        groups.append({
+            "record_id": record_id,
+            "nominated_lesson_ids": [identifier for identifier in lesson_ids if identifier in members],
+            "links": witnesses[:_COMPOSITION_LINK_LIMIT],
+            "link_count": len(witnesses),
+            "links_omitted": max(0, len(witnesses) - _COMPOSITION_LINK_LIMIT),
+        })
+    groups.sort(key=lambda group: (-len(group["nominated_lesson_ids"]), group["record_id"]))
+    direct_links = [direct[key] for key in sorted(direct)]
+    visible_groups = groups[:_COMPOSITION_RECORD_LIMIT]
+    incomplete = [entry["id"] for entry in entries if entry["status"] != "PROJECTED"]
+    truncated = (
+        len(groups) > _COMPOSITION_RECORD_LIMIT
+        or len(direct_links) > _COMPOSITION_RECORD_LIMIT
+        or any(group["links_omitted"] for group in visible_groups)
+    )
+    return {
+        "source": "VISIBLE_NOMINATED_METHOD_RECORDS",
+        "projected_lesson_ids": lesson_ids,
+        "incomplete_lesson_ids": incomplete,
+        "shared_records": visible_groups,
+        "shared_record_count": len(groups),
+        "shared_records_omitted": max(0, len(groups) - _COMPOSITION_RECORD_LIMIT),
+        "direct_lesson_links": direct_links[:_COMPOSITION_RECORD_LIMIT],
+        "direct_lesson_link_count": len(direct_links),
+        "direct_lesson_links_omitted": max(0, len(direct_links) - _COMPOSITION_RECORD_LIMIT),
+        "unqualified_link_count": unqualified,
+        "projection_truncated": bool(truncated),
+        "complete_for_visible_projected_records": not (incomplete or truncated or unqualified),
+        "composition_effect_established": False,
+        "applicability_established": False,
+        "composition_selected": False,
+        "action_authorized": False,
+        "limits": [
+            "Group exact related record IDs visible under at least two nominated methods; direct links between projected nominated lessons are separate.",
+            "Directions reflect authored relation endpoints and existing source/later projections, not chronology or causal influence.",
+            "Witnesses preserve projected relation IDs and source-read status, not every edge in the full knowledge graph.",
+            "Counts apply only to visible projected records before this display bound; incomplete nominations, projection omissions and unqualified links are disclosed.",
+            "A shared record or direct link does not establish joint use, complementarity, interference, applicability or method effect; no visible link is not proof of absence.",
+        ],
+    }
 
 
 def method_context(
@@ -325,6 +428,7 @@ def method_context(
             "source": "EXACT_ID_NOMINATION",
             "requested_ids": list(nominated_explanations),
             "results": entries,
+            "composition_evidence": _nominated_composition_evidence(entries),
             "applicability_established": False,
             "composition_selected": False,
             "action_authorized": False,
