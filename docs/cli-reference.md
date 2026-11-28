@@ -189,10 +189,14 @@ Opt in with both `--source-path FILE --source-symbol NAME` to compare one
 actual changed Python file's BASE and candidate guard predicates and same-file
 keyword witnesses in `candidate_behavior`. Each side is bound to its exact
 file digest; the candidate is a disposable overlay, not a committed revision.
-The separate `review.source_relationship_comparison` still reads only BASE
-for cross-file source context. Cross-file candidate consumers, runtime effects
-and test coverage are not assessed. Missing or unparseable contexts are not
-invented empty inventories.
+The additive `candidate_behavior.changed_file_guard_consumer_context`
+examines direct import and call syntax in other actual changed Python files
+on each side, with import citations, file digests, bounds and missing-side
+disclosure. The separate `review.source_relationship_comparison` still reads
+only BASE for committed cross-file source context. Unchanged-file candidate
+consumers, package re-exports in the overlay, runtime effects and test coverage
+are not assessed. Missing or unparseable contexts are not invented empty
+inventories.
 By default it accepts at most eight existing tracked
 regular-file modifications and 256 KiB UTF-8 patch text; structural changes,
 links, binary changes and Git control files are refused. No target code/test

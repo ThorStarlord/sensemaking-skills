@@ -43,9 +43,14 @@ When the alternative is an explicit patch, use
 Read `candidate_behavior` for paired guard and same-file call evidence
 qualified by exact BASE and overlay digests. The ordinary nested source
 review still reads committed BASE on both sides; it is not a candidate
-cross-file consumer scan. Inspect other affected files and select verification
-obligations separately. An unavailable or absent side is not an empty
-inventory, and neither syntax nor application proves safe behavior.
+cross-file consumer scan. Read the separate
+`candidate_behavior.changed_file_guard_consumer_context` for direct
+import/keyword syntax in other actual changed Python files, qualified by
+each side's digest. Inspect unmatched and unmodified consumers and choose
+verification obligations separately; the changed-file view does not resolve
+package re-exports, binding or transitive effects. An unavailable or absent
+side is not an empty inventory, and neither syntax nor application proves
+safe behavior.
 
 ## Verification plan
 

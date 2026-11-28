@@ -20,7 +20,9 @@ from .semantic_architecture.source_access import (
     _local_evidence_path, _source, committed_regular_file_status,
     temporary_commit_checkout, verified_tracked_sources,
 )
-from .semantic_architecture.source_relationships import build_overlay_guard_context
+from .semantic_architecture.source_relationships import (
+    build_changed_file_guard_consumer_context, build_overlay_guard_context,
+)
 from .semantic_architecture.stewardship_validation import inspect_knowledge_proposal
 from .semantic_architecture.worktree_context import (
     _configured_external_filters, changed_paths_since_indexed_ref,
@@ -421,6 +423,7 @@ def rehearse_patch(
             raise ValueError("rehearsed patch changed file modes or index outside the declared scope")
         files = []
         candidate_behavior = None
+        candidate_python_sources: dict[str, bytes] = {}
         for path in paths:
             raw = _source(checkout, tracked, path).read_bytes()
             item: dict[str, Any] = {
@@ -435,6 +438,8 @@ def rehearse_patch(
             if item["after_sha256"] == item["before_sha256"]:
                 raise ValueError(f"rehearsed file has no byte change: {path}")
             if path.endswith(".py"):
+                if source_path is not None:
+                    candidate_python_sources[path] = raw
                 try:
                     ast.parse(raw, filename=path)
                 except (SyntaxError, ValueError) as exc:
@@ -448,6 +453,14 @@ def rehearse_patch(
                         before[path], raw, path, source_symbol, limit=limit,
                     )
             files.append(item)
+        if candidate_behavior is not None:
+            candidate_behavior["changed_file_guard_consumer_context"] = (
+                build_changed_file_guard_consumer_context(
+                    {path: before[path] for path in candidate_python_sources},
+                    candidate_python_sources, source_path, source_symbol,
+                    candidate_behavior["symbol_guard_comparison"], limit=limit,
+                )
+            )
         review = run_workspace_review_context(
             repo=checkout, base_ref=sha, ref=sha, repository=label,
             index_dir=checkout.parent / "rehearsal-index", limit=limit,
