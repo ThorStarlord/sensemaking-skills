@@ -250,7 +250,13 @@ def _import_syntax(root: Path, tracked: set[str], target_ref: str, limit: int) -
             )
         hashes = fingerprints[item.subject]
         source_id = stable_id("file", item.subject)
-        module_id = stable_id("module", item.object)
+        # A relative spelling has importer-local meaning. Preserve the shared
+        # absolute lexical identity and the original observation/edge identities.
+        relative_literal = item.object.startswith(".")
+        module_id = (
+            stable_id("module", item.subject, item.object)
+            if relative_literal else stable_id("module", item.object)
+        )
         for key, kind, statement in ((source_id, "source", item.subject), (module_id, "domain_concept", "Imported module syntax: " + item.object)):
             if key not in claims:
                 claims[key] = KnowledgeClaim(
@@ -261,6 +267,10 @@ def _import_syntax(root: Path, tracked: set[str], target_ref: str, limit: int) -
                         "scope": "Python AST import syntax only",
                         "authority_verified": False,
                         "source_sha256": hashes,
+                        **({
+                            "identity_scope": "IMPORTER_LOCAL_LITERAL",
+                            "import_literal": item.object,
+                        } if relative_literal and key == module_id else {}),
                     },
                 )
         edges.append(KnowledgeRelation(
