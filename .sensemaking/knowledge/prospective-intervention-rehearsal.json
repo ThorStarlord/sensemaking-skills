@@ -181,6 +181,47 @@
         "counterevidence": "The actual repair warrant came from direct source reading before the command was built. BASE context had no reviewed fingerprint link to the repaired file, and a manual disposable checkout plus existing review is a viable alternative. No measured efficiency, cross-platform behavior, security exploit prevention or independent decision improvement.",
         "claim_ceiling": "Actual patch application, exact byte evidence, refusal and scoped review recovery; not causal or comparative beneficiary benefit."
       }
+    },
+    {
+      "id": "cap:prospective-behavioral-contract-rehearsal",
+      "kind": "capability",
+      "statement": "An explicitly selected changed Python file and top-level symbol in a disposable patch rehearsal expose source-digested BASE/overlay guard differences and same-file explicit consumer keyword witnesses, separately from committed BASE-only cross-file review.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/patch_rehearsal.py",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-guard-contract-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Paired --source-path/--source-symbol, one actual changed Python file, existing patch/guard/reference bounds, existing single-pack modes compose; candidate bytes are not indexed or executed.",
+        "claim_ceiling": "Observed public historical seven-path existing-pack rehearsal and actual three-file source self-rehearsal; same-file syntax only, no candidate cross-file dependency resolution, runtime correctness, semantic equivalence, coverage, measured benefit or independent cognitive improvement."
+      }
+    },
+    {
+      "id": "observation:prospective-behavioral-contract-rehearsal-20261128",
+      "kind": "observation",
+      "statement": "Actual hosted run 46178321003 on product f96d1a6d recovered 9 BASE and 10 overlay guards, 8 matched occurrences, three differing groups and the exact new/existing pack keyword witnesses from the actual seven-file #1019 patch; the separate existing-pack preflight remained MECHANICALLY_VALID and committed review BASE-only. On the actual three-file implementation diff, eleven prior rehearse_patch guards matched and four new focus-validation guards were visible. No same-file consumer of that function was returned on either side; the changed public CLI is outside that candidate scope.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-prospective-guard-contract-rehearsal.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-guard-contract-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "source_revision": "f96d1a6db09587ca93dd876847ba6553c93e1ec1",
+        "scope": "Fixed historical bfa213c6 to 86868576 patch and exact three-file source diff 2b77dc00 to f96d1a6d; same-agent actual use.",
+        "claim_ceiling": "Observed mechanical rehearsal, exact byte identities, guard/keyword syntax, prior-result preservation and focus refusal. No proof of runtime behavior, acceptance, code execution, coverage, independent decision improvement or comparative efficiency."
+      }
     }
   ],
   "relations": [
@@ -412,6 +453,37 @@
       "epistemic_status": "observed",
       "evidence_refs": [
         "file:artifacts/history/2026-11-27-generative-strategic-intelligence.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-behavioral-rehearsal-realization",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "implemented_by",
+      "object": "cap:prospective-behavioral-contract-rehearsal",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-guard-contract-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-behavioral-rehearsal-serves",
+      "subject": "cap:prospective-behavioral-contract-rehearsal",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-guard-contract-rehearsal.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-behavioral-rehearsal-observation",
+      "subject": "observation:prospective-behavioral-contract-rehearsal-20261128",
+      "predicate": "references",
+      "object": "cap:prospective-behavioral-contract-rehearsal",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-guard-contract-rehearsal.md"
       ]
     }
   ]
