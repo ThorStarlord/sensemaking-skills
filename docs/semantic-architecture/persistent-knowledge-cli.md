@@ -716,6 +716,26 @@ An unavailable exact ID or lesson without an authored procedure is
 nomination is not applicability, a recommendation to compose the procedures,
 selection, or authority. The agent decides whether and how to use them.
 
+On `workspace-query --operation product-outline` or `possibility-ecology`,
+repeat `--method-lesson <exact-lesson-id>` with `--method-question` to request
+the same nominations in the outer decision's resolved revision. The
+`method_precedents.nominated_methods` result has the same semantics as direct
+`method context --lesson`; ranked discovery and trial bounds remain independent.
+
+Both nomination consumers include `composition_evidence`: exact related
+record IDs visible under at least two projected nominees, with actual
+relation IDs, predicates, source/later directions and source-read status;
+direct lesson-to-lesson links between projected nominees are separate.
+The projection reads only already-returned candidate records, without extra
+graph traversal, semantic inference or a new persistent schema. Up to 50 shared
+records and 50 direct links are displayed, with up to 100 witnesses per shared
+record; omitted counts, incomplete nominations and unqualified links are
+explicit. The completeness flag concerns visible projected records only.
+Common records may be origins, decisions, observations, or counterevidence.
+A shared record or a direct link does not establish joint use, complementarity,
+interference, causation or applicability; no visible link is not global
+absence. Review the underlying authored records before composing procedures.
+
 Add `--include-method-trials` with
 `--method-question` (or `semantic method context --include-trials`) to retrieve
 a separate `trial_precedents` section. This matches authored trial questions,

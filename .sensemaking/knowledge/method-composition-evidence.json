@@ -1,0 +1,219 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "cap:integrated-method-composition-evidence",
+      "kind": "capability",
+      "statement": "An agent can nominate reviewed methods alongside existing integrated developmental decision context and inspect exact shared related-record and direct lesson-link evidence from the already projected nominated methods, with explicit direction, source status, bounds and incomplete context. Composition remains agent-owned.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/method_adaptation.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ],
+      "attributes": {
+        "scope": "Opt-in exact nominations on direct and existing integrated consumers; bounded visible projection, not all graph relationships, automatic joint-use inference, effect, selection or authority.",
+        "claim_ceiling": "Source-inspected implementation; actual consumer and source-evidence verification pending."
+      }
+    },
+    {
+      "id": "decision:integrated-method-composition-evidence-20261128",
+      "kind": "decision",
+      "statement": "Select integrated exact nominations with explicit shared-record and direct lesson-link projection over separate manual assembly or automatic method composition. Use actual shared prior outcome and lineage to allocate distinct method responsibilities; reserve the adaptation-object check for closure.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-method-composition-evidence.md",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ],
+      "attributes": {
+        "selected": "B",
+        "alternatives": [
+          "A: standalone nomination and manual intersection",
+          "B: integrated bounded explicit evidence",
+          "C: automatic complementarity/selection or new schema"
+        ],
+        "authority": "delegated ordinary engineering construction",
+        "claim_ceiling": "Conditional agent-owned composition decision with observed prior records; no causal method benefit or policy promotion."
+      }
+    },
+    {
+      "id": "observation:actual-shared-method-outcome-reentry-20261128",
+      "kind": "observation",
+      "statement": "Actual re-entry 46192531360 on 737bf009 returned the same observed #1046 outcome and decision through three contributing nominated methods, and not through the nominated adaptation-object check. The substitution lesson explicitly references construction-versus-qualification. Integrated outline and ecology at the same revision/limit one omitted four candidates and had no nomination section.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-method-composition-evidence.md",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ],
+      "attributes": {
+        "source_revision": "737bf0098bdeeaa570d70df15fdf4af12be2d6b3",
+        "scope": "One actual exact-commit four-method nomination and integrated query comparison.",
+        "claim_ceiling": "Observed indexed links and bounded retrieval, not independent learning or composition effectiveness."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:method-composition-evidence-owner",
+      "subject": "cap:integrated-method-composition-evidence",
+      "predicate": "implemented_by",
+      "object": "component:semantic-cli",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:method-composition-evidence-goal",
+      "subject": "cap:integrated-method-composition-evidence",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:method-composition-evidence-decision",
+      "subject": "cap:integrated-method-composition-evidence",
+      "predicate": "decided_by",
+      "object": "decision:integrated-method-composition-evidence-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:method-composition-evidence-baseline",
+      "subject": "decision:integrated-method-composition-evidence-20261128",
+      "predicate": "references",
+      "object": "observation:actual-shared-method-outcome-reentry-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:integrated-decision-method-composition-evidence",
+      "subject": "cap:integrated-developmental-decision-context",
+      "predicate": "references",
+      "object": "cap:integrated-method-composition-evidence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:method-composition-evidence-nominations",
+      "subject": "cap:integrated-method-composition-evidence",
+      "predicate": "references",
+      "object": "cap:exact-nominated-method-context",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:method-composition-evidence-prior-outcome",
+      "subject": "observation:actual-shared-method-outcome-reentry-20261128",
+      "predicate": "references",
+      "object": "observation:exact-nominated-method-context-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:method-composition-evidence-reviewed-1",
+      "subject": "decision:integrated-method-composition-evidence-20261128",
+      "predicate": "references",
+      "object": "lesson:separate-construction-from-learning-qualification-gates",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md"
+      ]
+    },
+    {
+      "id": "rel:method-composition-evidence-reviewed-2",
+      "subject": "decision:integrated-method-composition-evidence-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-27-equivalent-execution-substitution",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md"
+      ]
+    },
+    {
+      "id": "rel:method-composition-evidence-reviewed-3",
+      "subject": "decision:integrated-method-composition-evidence-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-source-context-comparison-adaptation",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md"
+      ]
+    },
+    {
+      "id": "rel:method-composition-evidence-reviewed-4",
+      "subject": "decision:integrated-method-composition-evidence-20261128",
+      "predicate": "references",
+      "object": "lesson:method-adaptation-check-procedure-not-only-outcome",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md"
+      ]
+    }
+  ]
+}
