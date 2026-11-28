@@ -29,8 +29,9 @@ def method_context(
     question: str, initial: Mapping[str, Any],
     explain: Callable[[str], Mapping[str, Any]], *, limit: int = 8,
     path_contexts: Mapping[str, Mapping[str, Any]] | None = None,
+    nominated_explanations: Mapping[str, Mapping[str, Any] | None] | None = None,
 ) -> dict[str, Any]:
-    """Compose existing reviewed lesson search + explicit later evidence.
+    """Compose reviewed lesson discovery and optional exact nominated context.
 
     The question is used for literal lexical relevance only. Procedure
     applicability, lessons learned, causation and authority stay agent-owned.
@@ -64,14 +65,9 @@ def method_context(
             "source_ref": envelope.get("target_ref"),
         })
 
-    ranked: list[tuple[int, int, int, str, dict, tuple[str, ...], list[dict]]] = []
-    for claim in initial.get("claims", []):
-        if claim.get("kind") != "lesson":
-            continue
-        attributes = claim.get("attributes") or {}
-        procedure = attributes.get("method")
-        if not isinstance(procedure, str) or not procedure.strip():
-            continue
+    def match_candidate(
+        claim: Mapping[str, Any], attributes: Mapping[str, Any], procedure: str,
+    ) -> tuple[tuple[str, ...], list[dict]]:
         name = claim["id"].casefold().partition(":")[2]
         text = " ".join(str(part) for part in (
             claim.get("statement", ""), procedure, attributes.get("scope", ""),
@@ -89,6 +85,17 @@ def method_context(
                 reasons.append("REVIEWED_CONTEXT_HISTORY")
             if reasons:
                 routes.append({"path": path, "routes": reasons})
+        return matched, routes
+
+    ranked: list[tuple[int, int, int, str, dict, tuple[str, ...], list[dict]]] = []
+    for claim in initial.get("claims", []):
+        if claim.get("kind") != "lesson":
+            continue
+        attributes = claim.get("attributes") or {}
+        procedure = attributes.get("method")
+        if not isinstance(procedure, str) or not procedure.strip():
+            continue
+        matched, routes = match_candidate(claim, attributes, procedure)
         if matched or routes:
             ranked.append((
                 -len(routes), -len(matched), -sum(map(len, matched)),
@@ -96,10 +103,11 @@ def method_context(
             ))
     ranked.sort(key=lambda item: (item[0], item[1], item[2], item[3]))
 
-    candidates = []
-    for _, _, _, identifier, claim, matched, routes in ranked[:limit]:
+    def project_candidate(
+        identifier: str, claim: Mapping[str, Any], matched: tuple[str, ...],
+        routes: list[dict], neighbors: Mapping[str, Any],
+    ) -> dict[str, Any]:
         linked = claim.get("citing_records") or []
-        neighbors = explain(identifier)
         indexed = {record.get("id"): record for record in neighbors.get("claims", [])}
         history = []
         seen = set()
@@ -217,7 +225,7 @@ def method_context(
             not neighbors.get("truncated", False)
             and all(item["source_read_status"] == "INDEXED_RECORD" for item in records)
         )
-        candidates.append({
+        return {
             "id": identifier,
             "statement": claim.get("statement"),
             "procedure": claim["attributes"]["method"],
@@ -237,9 +245,13 @@ def method_context(
             "related_records_complete": related_records_complete,
             "applicability_to_present_task": "NOT_ESTABLISHED",
             "present_method_decision": "AGENT_OWNED",
-        })
+        }
 
-    return {
+    candidates = [
+        project_candidate(identifier, claim, matched, routes, explain(identifier))
+        for _, _, _, identifier, claim, matched, routes in ranked[:limit]
+    ]
+    result: dict[str, Any] = {
         "code": "SEMANTIC_METHOD_CONTEXT",
         "question": question,
         "repository": initial.get("repository"),
@@ -266,6 +278,65 @@ def method_context(
             "This tool does not choose, adapt, learn, validate or authorize an intellectual procedure.",
         ],
     }
+    if nominated_explanations:
+        # The workspace caller has fetched exact explain envelopes at the
+        # resolved revision. A missing envelope means only that exact indexed
+        # lookup failed, not that the procedure or related knowledge is absent.
+        corpus = {claim["id"]: claim for claim in initial.get("claims", [])}
+        entries = []
+        for identifier, neighbors in nominated_explanations.items():
+            entry: dict[str, Any] = {
+                "id": identifier, "status": "NOT_ASSESSED", "reason": None,
+                "candidate": None,
+            }
+            if neighbors is None:
+                entry["reason"] = "EXACT_ID_NOT_FOUND_IN_INDEXED_REVISION"
+            else:
+                if neighbors.get("target_ref") != initial.get("target_ref"):
+                    raise ValueError("nominated method context source revision mismatch")
+                exact = next(
+                    (c for c in neighbors.get("claims", []) if c.get("id") == identifier), None,
+                )
+                if exact is None:
+                    raise ValueError("nominated method explain omitted the exact subject")
+                attributes = exact.get("attributes") or {}
+                procedure = attributes.get("method")
+                if exact.get("kind") != "lesson":
+                    entry["reason"] = "EXACT_SUBJECT_NOT_A_LESSON"
+                elif not isinstance(procedure, str) or not procedure.strip():
+                    entry["reason"] = "NO_AUTHORED_METHOD"
+                else:
+                    # Prefer full-corpus recall conditions/citing records when
+                    # available; exact one-hop enrichment is independent of
+                    # corpus membership and remains bounded by its envelope.
+                    claim = corpus.get(identifier, exact)
+                    if (not isinstance(claim.get("recall_conditions"), Mapping)
+                            or not isinstance(claim.get("citing_records"), list)):
+                        raise ValueError("nominated lesson recall projection missing")
+                    matched, routes = match_candidate(claim, attributes, procedure)
+                    candidate = project_candidate(identifier, claim, matched, routes, neighbors)
+                    entry["candidate"] = candidate
+                    entry["status"] = "PROJECTED" if candidate["related_records_complete"] else "PARTIAL"
+                    if entry["status"] == "PARTIAL":
+                        entry["reason"] = "RELATED_RECORDS_INCOMPLETE"
+            entries.append(entry)
+        result["nominated_methods"] = {
+            "target_ref": initial.get("target_ref"),
+            "source": "EXACT_ID_NOMINATION",
+            "requested_ids": list(nominated_explanations),
+            "results": entries,
+            "applicability_established": False,
+            "composition_selected": False,
+            "action_authorized": False,
+            "limits": [
+                "Exact nominated lesson IDs are reviewed independently of lexical rank and discovery limits.",
+                "Match tokens and source paths are descriptive; nomination is not method selection or applicability.",
+                "Missing IDs and non-method lessons are NOT_ASSESSED at this indexed revision, not proof of global absence.",
+                "A truncated or incomplete exact explain has PARTIAL related evidence; no completeness beyond the bounded source envelope is claimed.",
+                "The agent owns interpretation, composition, selection and authority.",
+            ],
+        }
+    return result
 
 
 def _relative(root: Path, raw: str, *, existing: bool) -> tuple[Path, str]:

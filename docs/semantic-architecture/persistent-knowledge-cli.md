@@ -701,7 +701,22 @@ establish applicability; a miss is `NOT_ASSESSED`. This composition is
 available on `workspace-query` `product-outline` and `possibility-ecology`;
 method precedents are read at the outer query's resolved commit rather than
 resolving a moving ref again. Use `semantic method context --path` for
-source-path-anchored lesson discovery. Add `--include-method-trials` with
+source-path-anchored lesson discovery.
+
+For methods already identified by the agent, repeat `--lesson <exact-lesson-id>`
+on the direct `semantic method context` command (at most eight input IDs,
+deduplicated in request order). The separate `nominated_methods` section
+retrieves those exact IDs at the same resolved revision, independently of
+question matches, the ranked discovery limit and membership in the bounded
+discovery corpus. It reuses the candidate projection, including authored
+conditions, source records, later related records and descriptive matches.
+The ranked `method_candidates` list and its omissions remain unchanged.
+An unavailable exact ID or lesson without an authored procedure is
+`NOT_ASSESSED`; an incomplete related-record envelope is `PARTIAL`. The
+nomination is not applicability, a recommendation to compose the procedures,
+selection, or authority. The agent decides whether and how to use them.
+
+Add `--include-method-trials` with
 `--method-question` (or `semantic method context --include-trials`) to retrieve
 a separate `trial_precedents` section. This matches authored trial questions,
 procedures, assumptions, expectations and IDs lexically, even without a

@@ -1,0 +1,177 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "cap:exact-nominated-method-context",
+      "kind": "capability",
+      "statement": "The direct method-context consumer can request multiple exact authored lesson IDs at the same resolved revision alongside unchanged ranked discovery, with existing candidate and provenance projections and explicit unavailable or partial records. The agent owns applicability and composition.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/workspace_knowledge.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ],
+      "attributes": {
+        "scope": "Opt-in at most eight supplied exact lesson IDs, independent of ranked limits and corpus membership. No new method selection, automatic composition, inferred authority or stronger cognitive claim.",
+        "claim_ceiling": "Source-inspected implementation; actual consumer and source-preservation results assessed separately."
+      }
+    },
+    {
+      "id": "decision:exact-nominated-method-context-20261128",
+      "kind": "decision",
+      "statement": "Select bounded exact nominated lesson review alongside ranked method discovery over manual repeated queries alone or an automatic method-composition engine. Compose the three prior procedures as agent-owned guidance for construction warrant, execution substrate and evidence design.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-adaptive-method-composition.md",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ],
+      "attributes": {
+        "selected": "B",
+        "alternatives": [
+          "A: raise discovery limits or separately explain known IDs",
+          "B: optional exact nominations in method context",
+          "C: automated method composition"
+        ],
+        "authority": "delegated ordinary engineering construction",
+        "claim_ceiling": "Agent-owned conditional use of complementary procedures, not causal cognitive effect or promotion."
+      }
+    },
+    {
+      "id": "observation:complementary-method-recall-bounds-20261128",
+      "kind": "observation",
+      "statement": "Actual run 46188894517 at 88eccb69 returned only execution substitution at discovery limit 1 and omitted four matches; limit 8 recovered all five, including construction/qualification separation and adapted source-context comparison. Exact explain for the three intended lesson IDs recovered the raw authored records and incident related IDs without the specialized method-context projections.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-adaptive-method-composition.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py"
+      ],
+      "attributes": {
+        "source_revision": "88eccb696372d20b2c793cc4549b769475346e8a",
+        "scope": "One actual question and three previously known methods; lesson corpus not truncated.",
+        "claim_ceiling": "Observed lexical omissions and raw explain behavior; not an estimate of actual agent decision benefit."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:exact-nominated-method-context-owner",
+      "subject": "cap:exact-nominated-method-context",
+      "predicate": "implemented_by",
+      "object": "component:semantic-cli",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:exact-nominated-method-context-goal",
+      "subject": "cap:exact-nominated-method-context",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:exact-nominated-method-context-decision",
+      "subject": "cap:exact-nominated-method-context",
+      "predicate": "decided_by",
+      "object": "decision:exact-nominated-method-context-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:exact-nominated-method-context-baseline",
+      "subject": "decision:exact-nominated-method-context-20261128",
+      "predicate": "references",
+      "object": "observation:complementary-method-recall-bounds-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:integrated-decision-context-exact-nomination",
+      "subject": "cap:integrated-developmental-decision-context",
+      "predicate": "references",
+      "object": "cap:exact-nominated-method-context",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:exact-nominated-method-context-precedent-1",
+      "subject": "decision:exact-nominated-method-context-20261128",
+      "predicate": "references",
+      "object": "lesson:separate-construction-from-learning-qualification-gates",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:exact-nominated-method-context-precedent-2",
+      "subject": "decision:exact-nominated-method-context-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-27-equivalent-execution-substitution",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    },
+    {
+      "id": "rel:exact-nominated-method-context-precedent-3",
+      "subject": "decision:exact-nominated-method-context-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-source-context-comparison-adaptation",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md"
+      ]
+    }
+  ]
+}

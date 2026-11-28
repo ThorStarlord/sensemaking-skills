@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-from .semantic_architecture.knowledge import KnowledgeSnapshot
+from .semantic_architecture.knowledge import ID_PATTERN, KnowledgeSnapshot
 from .semantic_architecture.knowledge_sources import (
     build_knowledge_snapshot, temporary_commit_checkout, verified_tracked_sources,
 )
@@ -507,13 +507,22 @@ def run_method_context(
     *, repo: str | Path, ref: str, question: str, limit: int = 8,
     repository: str | None = None, index_dir: str | Path | None = None,
     source_paths: tuple[str, ...] = (), include_trials: bool = False,
+    nominated_lesson_ids: tuple[str, ...] = (),
 ) -> dict[str, Any]:
-    """Compose the existing reviewed method context for a selection consumer.
+    """Compose reviewed method context for a selection consumer.
 
     The method context is read-only; applicability remains agent-owned.
     """
     from .method_adaptation import method_context
 
+    if len(nominated_lesson_ids) > 8:
+        raise ValueError("method context accepts at most eight nominated lesson IDs")
+    if any(
+        not isinstance(identifier, str) or not identifier.startswith("lesson:")
+        or len(identifier) <= len("lesson:") or not ID_PATTERN.fullmatch(identifier)
+        for identifier in nominated_lesson_ids
+    ):
+        raise ValueError("nominated methods require exact lesson IDs")
     if len(source_paths) > 8:
         raise ValueError("method context accepts at most eight source paths")
     paths = tuple(dict.fromkeys(_normalize_path(path) for path in source_paths))
@@ -537,8 +546,36 @@ def run_method_context(
         )
         for path in paths
     }
+    nominations: dict[str, dict | None] = {}
+    if nominated_lesson_ids:
+        from .semantic_architecture.knowledge_retrieval import lesson_recall_view
+
+        for identifier in dict.fromkeys(nominated_lesson_ids):
+            try:
+                envelope = explain(identifier)
+            except ValueError as exc:
+                if str(exc) != "claim id not found in selected revision; NOT ASSESSED":
+                    raise
+                nominations[identifier] = None
+                continue
+            # Explain is exact and one-hop; enrich its exact subject using the
+            # same recall view as search without needing lexical corpus membership.
+            claims = {c["id"]: c for c in envelope.get("claims", [])}
+            subject = claims.get(identifier)
+            if subject is not None and subject.get("kind") == "lesson":
+                enriched = lesson_recall_view(
+                    subject, claims=claims, relations=envelope.get("relations", []),
+                )
+                envelope = {
+                    **envelope, "claims": [
+                        enriched if c["id"] == identifier else c
+                        for c in envelope["claims"]
+                    ],
+                }
+            nominations[identifier] = envelope
     result = method_context(
         question, initial, explain, limit=limit, path_contexts=path_contexts,
+        nominated_explanations=nominations,
     )
     if include_trials:
         from .method_trial import method_trial_context, trial_ancestry
