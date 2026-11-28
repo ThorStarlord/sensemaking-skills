@@ -19,11 +19,11 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from .source_access import _source, temporary_commit_checkout, verified_tracked_sources
-from .source_relationships import (
+from .source_relationships import _parse
+from .source_syntax import (
     _import_bindings,
     _import_from_base,
     _module_for_path,
-    _parse,
     _reference_nodes,
     _safe_path,
 )
