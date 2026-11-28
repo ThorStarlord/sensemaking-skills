@@ -23,8 +23,8 @@ from .method_adaptation import (
     _string,
 )
 from .semantic_architecture.knowledge import read_authored_claim, read_authored_relation
-from .semantic_architecture.knowledge_retrieval import (
-    _FUNCTION_WORDS, _QUESTION_WORD, _lexical_hit, _query_tokens, _stem,
+from .semantic_architecture.lexical_recall import (
+    _FUNCTION_WORDS, _match_content_words, _query_tokens,
 )
 
 _TRIAL_SLUG = re.compile(r"[a-z0-9][a-z0-9-]{2,70}\Z")
@@ -493,8 +493,7 @@ def method_trial_context(
         text = " ".join(str(attributes.get(key) or "") for key in (
             "question", "method", "assumptions", "expected_observation",
         )).casefold()
-        stems = {_stem(word) for word in _QUESTION_WORD.findall(name + " " + text)}
-        matched = tuple(word for word in words if _lexical_hit(word, name, text, stems))
+        matched = _match_content_words(words, name, text)
         if matched:
             ranked.append((-len(matched), -sum(map(len, matched)), identifier, matched))
     ranked.sort()
