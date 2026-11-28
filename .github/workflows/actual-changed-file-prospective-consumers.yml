@@ -1,0 +1,140 @@
+name: Actual changed-file prospective consumers (execution branch only)
+on:
+  push:
+    branches: [claude/changed-file-prospective-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  actual-prospective-consumers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "c073b145b74a1e50622169b4350da8359a140d2c"
+      CANDIDATE: "7ea0d8ad886e6a68bc8c515a4956af9d4fecd952"
+      SELF_BASE: "2b77dc0088dc3a7fc5439f8b3f829c8534179142"
+      SELF_TARGET: "f96d1a6db09587ca93dd876847ba6553c93e1ec1"
+      HIST_BASE: "bfa213c6617000df84f09a3a81486408e0000a3c"
+      HIST_TARGET: "868685766197e400ca1901a3863d22a6f3a4a54f"
+      FOCUS: "src/sensemaking_skills/patch_rehearsal.py"
+      CLI: "src/sensemaking_skills/semantic_cli.py"
+      PACK: ".sensemaking/knowledge/prospective-source-knowledge-codesign.json"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual self-rehearsal before and after the consumer extension
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$SELF_BASE"
+          git diff --no-ext-diff --no-textconv --no-renames "$SELF_BASE" "$SELF_TARGET" -- "$FOCUS" "$CLI" src/sensemaking_skills/semantic_architecture/source_relationships.py > "$RUNNER_TEMP/self.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$SELF_BASE" "$SELF_TARGET" -- "$FOCUS" > "$RUNNER_TEMP/focal-only.patch"
+          rehearse() {
+            sensemaking-skills semantic patch-rehearsal --repo "$RUNNER_TEMP/target" --ref "$SELF_BASE" --patch-file "$RUNNER_TEMP/self.patch" --limit "$1" --json "${@:2}"
+          }
+          rehearse 100 --source-path "$FOCUS" --source-symbol rehearse_patch > "$RUNNER_TEMP/prior.json"
+          sensemaking-skills semantic workspace-review-context --repo "$RUNNER_TEMP/target" --base-ref "$SELF_BASE" --ref "$SELF_TARGET" --path "$FOCUS" --source-path "$FOCUS" --source-symbol rehearse_patch --limit 100 --index-dir "$RUNNER_TEMP/index" --json > "$RUNNER_TEMP/committed.json"
+          git checkout --detach "$CANDIDATE"
+          rehearse 100 --source-path "$FOCUS" --source-symbol rehearse_patch > "$RUNNER_TEMP/focal.json"
+          rehearse 100 > "$RUNNER_TEMP/default.json"
+          rehearse 1 --source-path "$FOCUS" --source-symbol rehearse_patch > "$RUNNER_TEMP/limited.json"
+          sensemaking-skills semantic patch-rehearsal --repo "$RUNNER_TEMP/target" --ref "$SELF_BASE" --patch-file "$RUNNER_TEMP/focal-only.patch" --limit 100 --source-path "$FOCUS" --source-symbol rehearse_patch --json > "$RUNNER_TEMP/focal-only.json"
+          python - <<'PY'
+          import ast,hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(name): return json.loads((p/(name+".json")).read_text())
+          def raw(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          old,new,default,limited,only=(load(x) for x in ("prior","focal","default","limited","focal-only"))
+          for key in ("base_ref","patch_sha256","files","application","status","review_basis","active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","semantic_truth_established","action_authorized","explicit_limits"):
+              assert old[key]==new[key]==default[key],key
+          assert "candidate_behavior" not in default
+          b=new["candidate_behavior"]; prior=old["candidate_behavior"]
+          assert {k:v for k,v in b.items() if k not in {"changed_file_guard_consumer_context","limits"}}=={k:v for k,v in prior.items() if k!="limits"}
+          assert b["symbol_guard_comparison"]["matched_occurrences"]==11
+          assert len(b["symbol_guard_comparison"]["changed_groups"])==4
+          assert not b["symbol_guard_consumer_context"]["target"]["matching_calls"]
+          context=b["changed_file_guard_consumer_context"]
+          assert context["scope"]=="OTHER_CHANGED_PYTHON_FILES"
+          assert context["status"]=="OBSERVED_SYNTAX",context
+          cli=os.environ["CLI"]
+          committed=load("committed")["source_relationship_comparison"]
+          assert b["symbol_guard_comparison"]==committed["symbol_guard_comparison"]
+          for side in ("base","target"):
+              scope=context[side]
+              ref=os.environ["SELF_"+side.upper()]
+              assert len(scope["files"])==2
+              assert {r["path"] for r in scope["files"]}=={cli,"src/sensemaking_skills/semantic_architecture/source_relationships.py"}
+              assert scope["reference_total"]==len(scope["references"]) and scope["reference_omitted"]==0
+              assert all(r["source_sha256"]==hashlib.sha256(raw(ref,r["path"])).hexdigest() for r in scope["files"])
+              caller=next(r for r in scope["references"] if r["path"]==cli and r["kind"]=="CALL")
+              call=caller["call_site"]
+              assert call["source_sha256"]==hashlib.sha256(raw(ref,cli)).hexdigest()
+              tree=ast.parse(raw(ref,cli))
+              nodes=[n for n in ast.walk(tree) if isinstance(n,ast.Call) and n.func.lineno==caller["line"] and n.func.col_offset==caller["column"] and ast.unparse(n.func)==call["callee"]]
+              assert len(nodes)==1
+              actual={k.arg:ast.unparse(k.value) for k in nodes[0].keywords}
+              assert {k["name"]:k["expression"] for k in call["keyword_arguments"]}==actual
+              assert call["lexical_container"]["name"]=="semantic_patch_rehearsal"
+              imports=[n.lineno for n in ast.walk(tree) if isinstance(n,ast.ImportFrom) and n.module=="patch_rehearsal" and any(a.name=="rehearse_patch" for a in n.names)]
+              assert imports and all(f"file:{cli}:line:{line}" in caller["evidence_refs"] for line in imports)
+              if side=="base":
+                  assert "source_path" not in actual and "source_symbol" not in actual
+                  assert not scope["matching_calls"]
+              else:
+                  witness=next(x for x in scope["matching_calls"] if x["path"]==cli)
+                  assert witness["provenance"]=="DIRECT_IMPORT_SYNTAX"
+                  assert {x["name"]:x["expression"] for x in witness["matching_keyword_arguments"]}=={"source_path":"source_path","source_symbol":"source_symbol"}
+                  historical=next(x for x in committed["symbol_guard_consumer_context"]["target"]["matching_calls"] if x["path"]==cli)
+                  for key in ("path","line","column","source_sha256","callee","lexical_container","matching_keyword_arguments"):
+                      assert witness[key]==historical[key],key
+          assert limited["candidate_behavior"]["changed_file_guard_consumer_context"]["status"]=="PARTIAL"
+          for side in ("base","target"):
+              lone=only["candidate_behavior"]["changed_file_guard_consumer_context"][side]
+              assert lone["files"]==[] and lone["references"]==[] and lone["matching_calls"]==[]
+          nested=new["review"]["source_relationship_comparison"]
+          assert nested["base"]["ref"]==nested["target"]["ref"]==os.environ["SELF_BASE"]
+          assert not new["review"]["review_scope"]["working_changes_indexed"]
+          assert not any(new[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          print("ACTUAL_CHANGED_FILE_CONSUMERS="+json.dumps({"patch_sha256":new["patch_sha256"],"context":context,"guard_counts":b["symbol_guard_comparison"]["target_scope"],"limited":limited["candidate_behavior"]["changed_file_guard_consumer_context"]["status"],"focal_only_other_files":0}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+      - name: Preserve actual historical existing-pack co-design
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/historical-target" "$HIST_BASE"
+          git diff --no-ext-diff --no-textconv --no-renames "$HIST_BASE" "$HIST_TARGET" -- > "$RUNNER_TEMP/historical.patch"
+          sensemaking-skills semantic patch-rehearsal --repo "$RUNNER_TEMP/historical-target" --ref "$HIST_BASE" --patch-file "$RUNNER_TEMP/historical.patch" --knowledge-update "$PACK" --source-path "$FOCUS" --source-symbol _patch_paths --limit 100 --json > "$RUNNER_TEMP/historical.json"
+          python - <<'PY'
+          import json,os,hashlib,subprocess
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"historical.json").read_text())
+          b=q["candidate_behavior"]
+          assert len(q["files"])==7 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID"
+          assert b["symbol_guard_comparison"]["matched_occurrences"]==8
+          assert len(b["symbol_guard_comparison"]["changed_groups"])==3
+          same=b["symbol_guard_consumer_context"]["target"]["matching_calls"]
+          assert {x["name"]:x["expression"] for x in same[0]["matching_keyword_arguments"]}=={"knowledge_proposal":"selected_pack","existing_pack":"updating"}
+          assert b["changed_file_guard_consumer_context"]["target"]["matching_calls"]==[]
+          for f in q["files"]:
+              assert f["after_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["HIST_TARGET"]+":"+f["path"]])).hexdigest()
+          assert not q["patched_bytes_indexed"] and not q["tests_executed"] and not q["target_code_executed"]
+          print("ACTUAL_HISTORICAL_CO_DESIGN="+json.dumps({"files":len(q["files"]),"pack_status":q["candidate_knowledge"]["status"],"guard_matched":b["symbol_guard_comparison"]["matched_occurrences"],"same_file_matches":len(same),"changed_file_matches":len(b["changed_file_guard_consumer_context"]["target"]["matching_calls"])}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/historical-target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-changed-file-prospective-consumers
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+          retention-days: 14
