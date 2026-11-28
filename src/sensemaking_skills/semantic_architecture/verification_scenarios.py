@@ -8,7 +8,7 @@ or establish coverage, correctness or expected behavior.
 from __future__ import annotations
 
 import ast
-from typing import Any, Iterable
+from typing import Any, Iterable, Mapping
 
 _MAX_LIMIT = 50
 _MAX_REQUESTED = 250
@@ -168,6 +168,7 @@ def build_guard_scenarios(
                 scenarios.append({
                     "kind": kind,
                     "condition": condition[:500],
+                    "condition_truncated": len(condition) > 500,
                     "expected": expected,
                     "suggested_inputs": hints,
                     "input_hint_basis": hint_basis,
@@ -190,4 +191,90 @@ def build_guard_scenarios(
         "coverage_status": "PARTIAL" if truncated else "COMPLETE_FOR_DIRECT_GUARDS",
         "truncated": truncated,
         "limits": list(_LIMITS),
+    }
+
+
+def compare_guard_scenarios(
+    base: Mapping[str, Any] | None, target: Mapping[str, Any] | None,
+) -> dict[str, Any]:
+    """Compare visible syntactic guard groups, not execution or site identity.
+
+    Require exactly one function definition per side. Retain multiplicity
+    and the actual source locations without asserting correspondence between
+    individual occurrences at different revisions.
+    """
+    if base is None or target is None:
+        return {
+            "comparison_status": "NOT_COMPARABLE",
+            "reason": "GUARD_CONTEXT_UNAVAILABLE",
+            "changed_groups": [],
+        }
+    if any(
+        len(side.get("definitions", [])) != 1
+        or side["definitions"][0]["kind"] != "function"
+        or side.get("coverage_status") not in {"COMPLETE_FOR_DIRECT_GUARDS", "PARTIAL"}
+        for side in (base, target)
+    ):
+        return {
+            "comparison_status": "NOT_COMPARABLE",
+            "reason": "EXPECTED_ONE_FUNCTION_WITH_GUARD_CONTEXT",
+            "changed_groups": [],
+        }
+
+    def collect(side: Mapping[str, Any]) -> tuple[dict, dict[str, Any]]:
+        groups: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+        excluded = 0
+        for row in side["scenarios"]:
+            # A clipped (or unmarked) prefix is not a complete predicate.
+            if row.get("condition_truncated") is not False:
+                excluded += 1
+                continue
+            key = (row["kind"], row["condition"], row["expected"])
+            groups.setdefault(key, []).append({
+                "line": row["line"],
+                "definition_line": row["definition_line"],
+                "evidence_ref": row["evidence_ref"],
+            })
+        total = side["counts"]["guards"]
+        omitted = total - len(side["scenarios"])
+        return groups, {
+            "guard_total": total,
+            "returned": len(side["scenarios"]),
+            "omitted": omitted,
+            "excluded_condition_text": excluded,
+            "list_complete": (
+                side["coverage_status"] == "COMPLETE_FOR_DIRECT_GUARDS"
+                and not side["truncated"] and omitted == 0 and excluded == 0
+            ),
+        }
+
+    old, base_scope = collect(base)
+    new, target_scope = collect(target)
+    changes = []
+    matched = 0
+    for key in sorted(old.keys() | new.keys()):
+        left, right = old.get(key, []), new.get(key, [])
+        matched += min(len(left), len(right))
+        if len(left) != len(right):
+            kind, condition, expected = key
+            changes.append({
+                "kind": kind,
+                "condition": condition,
+                "expected": expected,
+                "base_count": len(left),
+                "target_count": len(right),
+                "base_occurrences": left,
+                "target_occurrences": right,
+            })
+    return {
+        "comparison_status": (
+            "COMPLETE_FOR_REPORTED_GUARDS"
+            if base_scope["list_complete"] and target_scope["list_complete"]
+            else "VISIBLE_ONLY"
+        ),
+        "reason": None,
+        "base_scope": base_scope,
+        "target_scope": target_scope,
+        "matched_occurrences": matched,
+        "changed_groups": changes,
     }

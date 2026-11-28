@@ -24,7 +24,7 @@ from typing import Any, Callable, Iterable, Mapping
 from .source_access import (
     _source, committed_regular_file_status, temporary_commit_checkout, verified_tracked_sources,
 )
-from .verification_scenarios import build_guard_scenarios
+from .verification_scenarios import build_guard_scenarios, compare_guard_scenarios
 
 _MAX_LIMIT = 250
 _SYMBOL = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
@@ -985,6 +985,7 @@ def build_source_review_comparison(
     base, target = base_side["relationships"], target_side["relationships"]
     comparisons: dict[str, Any] = {}
     behavior_comparison = None
+    guard_comparison = None
     if base is not None and target is not None:
         base_target_parsed = base["target_parse_error"] is None
         target_target_parsed = target["target_parse_error"] is None
@@ -1014,15 +1015,27 @@ def build_source_review_comparison(
                 )
             if symbol is not None:
                 behavior_comparison = _behavior_comparison(base_symbol, target_symbol)
+    if symbol is not None:
+        guard_comparison = compare_guard_scenarios(
+            base["symbol_context"]["verification_scenarios"]
+            if base is not None and base["symbol_context"] is not None else None,
+            target["symbol_context"]["verification_scenarios"]
+            if target is not None and target["symbol_context"] is not None else None,
+        )
     return {
         "path": path, "symbol": symbol, "base": base_side, "target": target_side,
         "identity_comparisons": comparisons,
         "symbol_behavior_comparison": behavior_comparison,
+        **({"symbol_guard_comparison": guard_comparison} if symbol is not None else {}),
         "truncated": (
             any(side is not None and side["truncated"] for side in (base, target))
             or (
                 behavior_comparison is not None
                 and behavior_comparison["comparison_status"] == "PARTIAL"
+            )
+            or (
+                guard_comparison is not None
+                and guard_comparison["comparison_status"] == "VISIBLE_ONLY"
             )
         ),
         "limits": [
@@ -1034,6 +1047,8 @@ def build_source_review_comparison(
             "Absent or non-regular tree entries and unavailable symbol contexts are not compared as empty inventories.",
             "Symbol behavior compares source-level signature, decorators, docstring summary/hash, direct raises/asserts and exact definition source hash; semantic or runtime behavioral equivalence is NOT ASSESSED.",
             "A source-hash difference can be formatting, comments or any body edit; inspect the reported fields and original source.",
+            "Symbol guard comparison groups full returned condition text, guard kind and expected exception by multiplicity. It does not pair individual sites or establish logical equivalence, reachability, exception-message changes or execution effects.",
+            "Clipped condition text and omitted scenarios prevent a complete guard-group comparison. VISIBLE_ONLY counts are not established additions or removals.",
             "No uncommitted bytes, test coverage, change safety, transitive impact or authorization are established.",
         ],
     }
