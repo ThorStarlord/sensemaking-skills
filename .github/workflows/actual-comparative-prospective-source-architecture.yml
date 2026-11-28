@@ -1,0 +1,174 @@
+name: Actual comparative prospective source architecture (execution branch only)
+on:
+  push:
+    branches: [claude/comparative-prospective-source-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  compare-actual-alternatives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      BASE: "638a0e0997989012b2bfbd5e4e3f65a44e2d3c20"
+      A: "1950dd8ca79dc7d353cf6d9420e0f55240ab3a6c"
+      B: "8750739378846e0392b66b4f4f3a6fc364e242e7"
+      SELF_BASE: "2b77dc0088dc3a7fc5439f8b3f829c8534179142"
+      SELF_TARGET: "f96d1a6db09587ca93dd876847ba6553c93e1ec1"
+      HIST_BASE: "bfa213c6617000df84f09a3a81486408e0000a3c"
+      HIST_TARGET: "868685766197e400ca1901a3863d22a6f3a4a54f"
+      DIR: "src/sensemaking_skills/semantic_architecture"
+      FOCUS: "src/sensemaking_skills/patch_rehearsal.py"
+      PACK: ".sensemaking/knowledge/prospective-intervention-rehearsal.json"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse both actual code and knowledge alternatives with integrated BASE product
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          for choice in A B; do
+            ref="${!choice}"
+            git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$ref" -- > "$RUNNER_TEMP/$choice.patch"
+            sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/$choice.patch" --knowledge-update "$PACK" --possibility poss:prospective-intervention-rehearsal --source-path "$FOCUS" --source-symbol rehearse_patch --limit 100 --json > "$RUNNER_TEMP/$choice.rehearsal.json"
+            for destination in source_relationships source_access verification_scenarios; do
+              sensemaking-skills semantic source-route --repo . --ref "$ref" --from-path "$DIR/prospective_source.py" --to-path "$DIR/$destination.py" --max-hops 6 --max-files 100 --json > "$RUNNER_TEMP/$choice.$destination.json"
+            done
+          done
+          sensemaking-skills semantic source-route --repo . --ref "$B" --from-path "$DIR/prospective_source.py" --to-path "$DIR/source_syntax.py" --max-hops 6 --max-files 100 --json > "$RUNNER_TEMP/B.source_syntax.json"
+          sensemaking-skills semantic source-route --repo . --ref "$B" --from-path "$DIR/source_syntax.py" --to-path "$DIR/source_access.py" --max-hops 6 --max-files 100 --json > "$RUNNER_TEMP/syntax.access.json"
+          python - <<'PY'
+          import ast,hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(name): return json.loads((p/(name+".json")).read_text())
+          def raw(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          def functions(ref,path):
+              return {n.name:ast.dump(n,include_attributes=False) for n in ast.parse(raw(ref,path)).body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
+          d=os.environ["DIR"]
+          base=os.environ["BASE"]
+          prior=functions(base,d+"/source_relationships.py")
+          summaries={}
+          for choice,count in (("A",5),("B",8)):
+              ref=os.environ[choice]
+              q=load(choice+".rehearsal")
+              assert q["status"]=="REHEARSED" and len(q["files"])==count
+              assert q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID",q["candidate_knowledge"]
+              assert not q["candidate_knowledge"]["accepted"]
+              assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+              for f in q["files"]:
+                  path=f["path"]
+                  assert f["after_sha256"]==hashlib.sha256(raw(ref,path)).hexdigest()
+                  if f["before_sha256"] is not None:
+                      assert f["before_sha256"]==hashlib.sha256(raw(base,path)).hexdigest()
+                  if path.endswith(".py"): assert f["python_syntax"]=="PASS"
+              moved=functions(ref,d+"/prospective_source.py")
+              assert len(moved)==4 and all(prior[n]==v for n,v in moved.items())
+              if choice=="B":
+                  pure=functions(ref,d+"/source_syntax.py")
+                  assert len(pure)==8 and all(prior[n]==v for n,v in pure.items())
+              guard=q["candidate_behavior"]["symbol_guard_comparison"]
+              assert guard["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS"
+              assert guard["changed_groups"]==[]
+              routes={}
+              for destination in ("source_relationships","source_access","verification_scenarios"):
+                  route=load(choice+"."+destination)
+                  assert route["target_ref"]==ref and not route["search"]["search_partial"]
+                  assert not route["runtime_dependency_established"]
+                  for edge in route["route"]:
+                      assert edge["source_sha256"]==hashlib.sha256(raw(ref,edge["from_path"])).hexdigest()
+                  routes[destination]={"status":route["status"],"hops":route["hop_count"],"paths":[e["to_path"] for e in route["route"]]}
+              assert routes["verification_scenarios"]["status"]=="FOUND"
+              expected="FOUND" if choice=="A" else "NO_ROUTE_FOUND_WITHIN_BOUNDS"
+              assert routes["source_relationships"]["status"]==routes["source_access"]["status"]==expected
+              summaries[choice]={"paths":count,"patch_sha256":q["patch_sha256"],"patch_bytes":q["patch_bytes"],"pack":q["candidate_knowledge"]["status"],"guard_matched":guard["matched_occurrences"],"moved_functions":len(moved)+(8 if choice=="B" else 0),"routes":routes}
+          a,b=load("A.rehearsal"),load("B.rehearsal")
+          assert a["possibility_context"]["possibility_ecology"]==b["possibility_context"]["possibility_ecology"]
+          assert a["candidate_knowledge"]["proposal_sha256"]==b["candidate_knowledge"]["proposal_sha256"]
+          assert load("B.source_syntax")["hop_count"]==1
+          assert load("syntax.access")["status"]=="NO_ROUTE_FOUND_WITHIN_BOUNDS"
+          print("ACTUAL_ALTERNATIVE_ARCHITECTURE="+json.dumps(summaries))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Execute identical real historical consumer operations under BASE A and B
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/self-target" "$SELF_BASE"
+          git worktree add --detach "$RUNNER_TEMP/hist-target" "$HIST_BASE"
+          git diff --no-ext-diff --no-textconv --no-renames "$SELF_BASE" "$SELF_TARGET" -- "$FOCUS" src/sensemaking_skills/semantic_cli.py "$DIR/source_relationships.py" > "$RUNNER_TEMP/self.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$HIST_BASE" "$HIST_TARGET" -- > "$RUNNER_TEMP/historical.patch"
+          for choice in BASE A B; do
+            ref="${!choice}"
+            git checkout --detach "$ref"
+            sensemaking-skills semantic patch-rehearsal --repo "$RUNNER_TEMP/self-target" --ref "$SELF_BASE" --patch-file "$RUNNER_TEMP/self.patch" --source-path "$FOCUS" --source-symbol rehearse_patch --limit 100 --json > "$RUNNER_TEMP/$choice.self.json"
+            sensemaking-skills semantic patch-rehearsal --repo "$RUNNER_TEMP/hist-target" --ref "$HIST_BASE" --patch-file "$RUNNER_TEMP/historical.patch" --knowledge-update .sensemaking/knowledge/prospective-source-knowledge-codesign.json --source-path "$FOCUS" --source-symbol _patch_paths --limit 100 --json > "$RUNNER_TEMP/$choice.historical.json"
+            sensemaking-skills semantic workspace-review-context --repo "$RUNNER_TEMP/self-target" --base-ref "$SELF_BASE" --ref "$SELF_TARGET" --path "$FOCUS" --source-path "$FOCUS" --source-symbol rehearse_patch --limit 100 --index-dir "$RUNNER_TEMP/review-index" --json > "$RUNNER_TEMP/$choice.committed.json"
+            sensemaking-skills semantic verification-plan --repo "$RUNNER_TEMP/self-target" --ref "$SELF_TARGET" --path "$FOCUS" --symbol rehearse_patch --limit 100 --index-dir "$RUNNER_TEMP/review-index" --json > "$RUNNER_TEMP/$choice.plan.json"
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(name): return json.loads((p/(name+".json")).read_text())
+          fields=("base_ref","patch_sha256","files","application","status","review_basis","candidate_behavior","active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","semantic_truth_established","action_authorized","explicit_limits")
+          for workload in ("self","historical"):
+              prior=load("BASE."+workload)
+              for choice in ("A","B"):
+                  q=load(choice+"."+workload)
+                  assert all(q[k]==prior[k] for k in fields),[(k,q[k]==prior[k]) for k in fields]
+                  if workload=="historical":
+                      assert q["candidate_knowledge"]["status"]==prior["candidate_knowledge"]["status"]=="MECHANICALLY_VALID"
+                      assert q["candidate_knowledge"]["proposal_sha256"]==prior["candidate_knowledge"]["proposal_sha256"]
+                  assert q["review"]["source_relationship_comparison"]==prior["review"]["source_relationship_comparison"]
+          for choice in ("A","B"):
+              assert load(choice+".committed")["source_relationship_comparison"]==load("BASE.committed")["source_relationship_comparison"]
+              # The plan's index lifecycle can differ after first cache build.
+              old,new=load("BASE.plan"),load(choice+".plan")
+              keys=[k for k in old if k in new and k not in {"workspace_index","workspace_context"}]
+              assert all(old[k]==new[k] for k in keys),[k for k in keys if old[k]!=new[k]]
+          print("ACTUAL_FIXED_TARGET_REPLAY="+json.dumps({"implementations":["BASE","A","B"],"workloads":["three-file self-rehearsal","seven-file existing-pack rehearsal","committed comparison","verification plan"],"same_file_and_cross_file_evidence_preserved":True}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/self-target" status --porcelain)"
+          test -z "$(git -C "$RUNNER_TEMP/hist-target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - name: Use the existing fail-closed rename at each real definition owner
+        shell: bash
+        run: |
+          set -euo pipefail
+          for choice in A B; do
+            ref="${!choice}"
+            git checkout --detach "$ref"
+            owner=source_relationships
+            if [ "$choice" = B ]; then owner=source_syntax; fi
+            sensemaking-skills semantic refactor-rename --repo . --ref "$ref" --path "$DIR/$owner.py" --symbol _import_from_base --to _resolve_import_from_base --patch-out "$RUNNER_TEMP/$choice.rename.patch" --json > "$RUNNER_TEMP/$choice.rename.json"
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          rows={}
+          for choice in ("A","B"):
+              q=json.loads((p/(choice+".rename.json")).read_text())
+              assert q["status"]=="READY",q.get("unresolved_sites")
+              assert q["counts"]["edits"]>=3 and not q["unresolved_sites"]
+              assert q["application"]["ast_delta"]=="IDENTIFIERS_ONLY"
+              assert q["application"]["old_reference_residue"]==0
+              rows[choice]={"status":q["status"],"counts":q["counts"],"application":q["application"]}
+          print("ACTUAL_RENAME_OWNER_REPLAY="+json.dumps(rows))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-comparative-prospective-source-architecture
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+          retention-days: 14
