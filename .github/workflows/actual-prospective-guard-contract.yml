@@ -1,0 +1,154 @@
+name: Actual prospective guard contract rehearsal (execution branch only)
+on:
+  push:
+    branches: [claude/prospective-guard-contract-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  actual-rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "2b77dc0088dc3a7fc5439f8b3f829c8534179142"
+      CANDIDATE: "f96d1a6db09587ca93dd876847ba6553c93e1ec1"
+      HIST_BASE: "bfa213c6617000df84f09a3a81486408e0000a3c"
+      HIST_TARGET: "868685766197e400ca1901a3863d22a6f3a4a54f"
+      FOCUS: "src/sensemaking_skills/patch_rehearsal.py"
+      PACK: ".sensemaking/knowledge/prospective-source-knowledge-codesign.json"
+      REPO_LABEL: "ThorStarlord/sensemaking-skills"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual historical patch with and without focal review
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$HIST_BASE"
+          git diff --no-ext-diff --no-textconv --no-renames "$HIST_BASE" "$HIST_TARGET" -- > "$RUNNER_TEMP/historical.patch"
+          run_rehearsal() {
+            sensemaking-skills semantic patch-rehearsal --repo "$RUNNER_TEMP/target" --ref "$HIST_BASE" --patch-file "$RUNNER_TEMP/historical.patch" --knowledge-update "$PACK" --limit "$1" --json "${@:2}"
+          }
+          run_rehearsal 100 > "$RUNNER_TEMP/prior.json"
+          sensemaking-skills semantic workspace-review-context --repo "$RUNNER_TEMP/target" --base-ref "$HIST_BASE" --ref "$HIST_TARGET" --path "$FOCUS" --source-path "$FOCUS" --source-symbol _patch_paths --limit 100 --repository "$REPO_LABEL" --index-dir "$RUNNER_TEMP/index" --json > "$RUNNER_TEMP/committed-comparison.json"
+          git checkout --detach "$CANDIDATE"
+          run_rehearsal 100 > "$RUNNER_TEMP/default.json"
+          run_rehearsal 100 --source-path "$FOCUS" --source-symbol _patch_paths > "$RUNNER_TEMP/focal.json"
+          run_rehearsal 1 --source-path "$FOCUS" --source-symbol _patch_paths > "$RUNNER_TEMP/limited.json"
+          if run_rehearsal 100 --source-path "$FOCUS" > "$RUNNER_TEMP/bad-focus.json" 2> "$RUNNER_TEMP/bad-focus.err"; then
+            echo "Missing paired focus unexpectedly accepted"; exit 1
+          fi
+          if run_rehearsal 100 --source-path src/sensemaking_skills/decision_review.py --source-symbol record_decision_review > "$RUNNER_TEMP/unchanged-focus.json" 2> "$RUNNER_TEMP/unchanged-focus.err"; then
+            echo "Unchanged path unexpectedly accepted"; exit 1
+          fi
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"])
+          def load(name): return json.loads((p/(name+".json")).read_text())
+          old, default, focal, limited = (load(n) for n in ("prior","default","focal","limited"))
+          for key in ("base_ref","patch_sha256","patch_bytes","files","application","status","review_basis","active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","semantic_truth_established","action_authorized","explicit_limits"):
+              assert old[key]==default[key]==focal[key], key
+          for q in (old,default,focal):
+              assert q["status"]=="REHEARSED"
+              assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","semantic_truth_established","action_authorized"))
+              pack=q["candidate_knowledge"]
+              assert pack["status"]=="MECHANICALLY_VALID" and pack["operation"]=="UPDATE_EXISTING", pack
+              assert not pack["accepted"] and not pack["action_authorized"]
+              assert pack["proposal_sha256"]==old["candidate_knowledge"]["proposal_sha256"]
+          assert "candidate_behavior" not in old and "candidate_behavior" not in default
+          b=focal["candidate_behavior"]
+          assert b["base_ref"]==os.environ["HIST_BASE"] and b["patch_sha256"]==focal["patch_sha256"]
+          assert b["base"]["origin"]=="COMMITTED_BASE" and b["target"]["origin"]=="DISPOSABLE_CANDIDATE_OVERLAY"
+          item=next(f for f in focal["files"] if f["path"]==os.environ["FOCUS"])
+          for side, field in (("base","before_sha256"),("target","after_sha256")):
+              raw=subprocess.check_output(["git","show",os.environ["HIST_"+side.upper()]+":"+os.environ["FOCUS"]])
+              assert b[side]["source_sha256"]==item[field]==hashlib.sha256(raw).hexdigest()
+          committed=load("committed-comparison")["source_relationship_comparison"]
+          assert b["symbol_guard_comparison"]==committed["symbol_guard_comparison"]
+          witnesses=b["symbol_guard_consumer_context"]
+          assert witnesses["scope"]=="SAME_FILE_ONLY"
+          assert {k:v for k,v in witnesses.items() if k!="scope"}==committed["symbol_guard_consumer_context"]
+          assert b["symbol_guard_comparison"]["matched_occurrences"]==8
+          assert len(b["symbol_guard_comparison"]["changed_groups"])==3
+          nested=focal["review"]["source_relationship_comparison"]
+          assert nested["base"]["ref"]==nested["target"]["ref"]==os.environ["HIST_BASE"]
+          assert nested["base"]["relationships"]["target"]["sha256"]==nested["target"]["relationships"]["target"]["sha256"]==item["before_sha256"]
+          assert not focal["review"]["review_scope"]["working_changes_indexed"]
+          assert limited["candidate_behavior"]["symbol_guard_comparison"]["comparison_status"]=="VISIBLE_ONLY"
+          assert not b["candidate_bytes_indexed"] and not b["runtime_behavior_assessed"] and not b["action_authorized"]
+          print("ACTUAL_HISTORICAL_REHEARSAL="+json.dumps({"files":len(focal["files"]),"base":b["base_ref"],"patch_sha256":b["patch_sha256"],"pack_status":focal["candidate_knowledge"]["status"],"guard_comparison":b["symbol_guard_comparison"],"witnesses":witnesses,"baseline_hash":item["before_sha256"],"overlay_hash":item["after_sha256"]}))
+          PY
+          grep -F -- "--source-path and --source-symbol must be supplied together" "$RUNNER_TEMP/bad-focus.err"
+          grep -F -- "--source-path must name an actual changed Python file" "$RUNNER_TEMP/unchanged-focus.err"
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+      - name: Use focal rehearsal on the actual new implementation source patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/current-target" "$BASE"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- src/sensemaking_skills/patch_rehearsal.py src/sensemaking_skills/semantic_architecture/source_relationships.py src/sensemaking_skills/semantic_cli.py > "$RUNNER_TEMP/self.patch"
+          sensemaking-skills semantic patch-rehearsal --repo "$RUNNER_TEMP/current-target" --ref "$BASE" --patch-file "$RUNNER_TEMP/self.patch" --source-path "$FOCUS" --source-symbol rehearse_patch --limit 100 --json > "$RUNNER_TEMP/self-rehearsal.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"self-rehearsal.json").read_text())
+          b=q["candidate_behavior"]
+          assert len(q["files"])==3 and all(f["python_syntax"]=="PASS" for f in q["files"])
+          for f in q["files"]:
+              assert f["after_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["CANDIDATE"]+":"+f["path"]])).hexdigest()
+          assert any("source_path is None" in x["condition"] and x["target_count"]>x["base_count"] for x in b["symbol_guard_comparison"]["changed_groups"])
+          assert not q["target_code_executed"] and not q["tests_executed"] and not q["patched_bytes_indexed"]
+          print("ACTUAL_SELF_REHEARSAL="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"guard_comparison":b["symbol_guard_comparison"],"witnesses":b["symbol_guard_consumer_context"]}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/current-target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-prospective-guard-contract
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.err
+            ${{ runner.temp }}/*.patch
+          retention-days: 14
+  diagnose-ecology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: "2b77dc0088dc3a7fc5439f8b3f829c8534179142"
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Inspect actual bounded shared-link projection
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          sensemaking-skills semantic workspace-query --repo . --ref HEAD --operation possibility-ecology --subject goal:compounding-product-knowledge --json > "$RUNNER_TEMP/ecology.json"
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"ecology.json").read_text())["possibility_ecology"]
+          groups={}
+          for row in q["candidates"]+q["descendant_goal_candidates"]:
+              for relation in row["relationships"]:
+                  groups.setdefault(relation["other_claim_id"],set()).add(row["claim_id"])
+          shared=sorted(((k,len(v)) for k,v in groups.items() if len(v)>=2),key=lambda x:(-x[1],x[0]))
+          print("ACTUAL_SHARED_LINK_SCOPE="+json.dumps({"candidate_total":q["candidate_total"],"candidate_omitted":q["candidate_omitted"],"relationship_omitted":q["relationship_omitted"],"shared_link_total":q["shared_link_total"],"shared_link_omitted":q["shared_link_omitted"],"ranked_from_returned_candidates":shared,"returned":[x["other_claim_id"] for x in q["shared_links"]],"possibility_records_candidates":sorted(groups.get("cap:possibility-records",[]))}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-ecology-diagnosis
+          path: ${{ runner.temp }}/ecology.json
+          retention-days: 14
