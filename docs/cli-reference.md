@@ -103,8 +103,11 @@ optionally adds committed Python AST importers, direct imports, test
 references, top-level symbols and leading-underscore cross-module imports to the authored path context; it is syntactic,
 not a runtime call graph or coverage result. Add `--symbol NAME` for direct
 references, test functions/methods, a source-level behavior surface and
-guard-derived verification scenario candidates; test candidates are not
-coverage and scenario hints are not executable tests.
+guard-derived verification scenario candidates. Guard conditions preserve
+enclosing if/elif/else branch polarity and include the failed assertion
+predicate for an assert; they are bounded syntactic hints, not complete
+execution path conditions. Test candidates are not coverage and scenario
+hints are not executable tests.
 `semantic verification-plan --repo . --ref HEAD --path FILE --symbol NAME`
 composes the same authored verification records, direct test-function
 candidates and guard scenarios into one change-scoped plan: deduplicated

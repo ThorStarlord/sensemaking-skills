@@ -17,7 +17,12 @@ _LIMITS = (
     "runtime dispatch and exception behavior are NOT ASSESSED.",
     "Suggested inputs are heuristic boundary hints from literal comparisons, not proven "
     "counterexamples, test cases or reachable states.",
-    "Conditions may depend on local variables, imports or state that the signature does not expose.",
+    "Conditions combine syntactic enclosing if/elif/else branch predicates and the "
+    "failed assertion predicate, if any; they are not complete execution path conditions.",
+    "Unconditional means no such predicate was extracted, not proven reachability. "
+    "Other control flow, prior statements, side effects and assertion enablement are NOT ASSESSED.",
+    "Condition text is limited to 500 characters and may depend on local variables, "
+    "imports or state that the signature does not expose.",
     "A scenario candidate is not test coverage, pass status, semantic correctness or change authorization.",
 )
 
@@ -34,13 +39,18 @@ def _ancestor_conditions(
     node: ast.AST, parents: dict[ast.AST, ast.AST], root: ast.AST,
 ) -> list[ast.AST] | None:
     conditions: list[ast.AST] = []
-    current = parents.get(node)
+    child = node
+    current = parents.get(child)
     while current is not None and current is not root:
         if isinstance(current, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
             return None
         if isinstance(current, ast.If):
-            conditions.append(current.test)
-        current = parents.get(current)
+            if child in current.orelse:
+                conditions.append(ast.UnaryOp(op=ast.Not(), operand=current.test))
+            elif child in current.body:
+                conditions.append(current.test)
+        child = current
+        current = parents.get(child)
     return list(reversed(conditions))
 
 
@@ -141,13 +151,19 @@ def build_guard_scenarios(
                 conditions = _ancestor_conditions(node, parents, definition)
                 if conditions is None:
                     continue
+                conditions.append(ast.UnaryOp(op=ast.Not(), operand=node.test))
                 expected = "AssertionError"
                 kind = "ASSERT"
             guards += 1
             hints, hint_basis = _boundary_hints(conditions, parameters, module_constants)
             if hints:
                 with_hints += 1
-            condition = " and ".join(ast.unparse(test) for test in conditions) or "unconditional"
+            if not conditions:
+                condition = "unconditional"
+            elif len(conditions) == 1:
+                condition = ast.unparse(conditions[0])
+            else:
+                condition = ast.unparse(ast.BoolOp(op=ast.And(), values=conditions))
             if len(scenarios) < effective_limit:
                 scenarios.append({
                     "kind": kind,

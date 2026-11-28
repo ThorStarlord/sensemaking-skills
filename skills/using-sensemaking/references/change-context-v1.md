@@ -154,7 +154,10 @@ source hash changes for any body text edit.
    `symbol_context.direct_references` for code that must be updated and
    `test_candidates` for tests that directly mention it. Read
    `symbol_context.verification_scenarios` for direct guard conditions and
-   expected exceptions; suggested inputs are heuristic hints, not tests.
+   expected exceptions. Conditions preserve enclosing if/elif/else branch
+   polarity and include the failed assertion predicate. They are bounded
+   syntactic predicates, not full execution paths; suggested inputs are
+   heuristic hints, not tests.
    Confirm helper/fixture and re-export paths separately.
 6. Compare the code-level view with the authored verification and rules, then
    choose the actual verification. The view never authorizes the change.
