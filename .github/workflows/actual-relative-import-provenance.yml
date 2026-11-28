@@ -1,0 +1,64 @@
+name: Actual relative-import identity inquiry (execution branch only)
+on:
+  push:
+    branches: [claude/python-relative-import-provenance-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  inquiry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "96cfd3f62ee8b73bd29658bb77d4be17c7686467"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Recover real cross-package lexical conflation and affected consumers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          sensemaking-skills semantic verification-plan --repo . --ref "$BASE" --path src/sensemaking_skills/semantic_architecture/probes.py --symbol probe_python_imports --limit 80 --json > "$RUNNER_TEMP/probe-plan.json"
+          sensemaking-skills semantic workspace-query --repo . --ref "$BASE" --operation context-for --subject src/sensemaking_skills/semantic_architecture/knowledge_sources.py --include-source-relationships --symbol _import_syntax --limit 80 --json > "$RUNNER_TEMP/projector-context.json"
+          python - <<'PY'
+          import os,json,hashlib,ast
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
+          from sensemaking_skills.semantic_architecture.knowledge import stable_id
+          from sensemaking_skills.semantic_architecture.models import to_dict
+          root=Path.cwd()
+          p=Path(os.environ["RUNNER_TEMP"])
+          snap=build_knowledge_snapshot(root,repository="ThorStarlord/sensemaking-skills",target_ref=os.environ["BASE"],include_python_imports=True,max_imports=10000)
+          data=to_dict(snap)
+          claims={x["id"]:x for x in data["claims"]}
+          module=stable_id("module",".models")
+          shared=claims[module]
+          refs=[x for x in data["relations"] if x["object"]==module and x["derivation"]=="mechanical"]
+          files=sorted({claims[x["subject"]]["statement"] for x in refs})
+          packages=sorted({str(Path(f).parent) for f in files})
+          assert len(packages)>=2 and len(files)>=2
+          assert all(x["source_ref"]=="file:"+claims[x["subject"]]["statement"] for x in refs)
+          for f in files:
+              source=root/f
+              assert any(isinstance(n,ast.ImportFrom) and n.level==1 and n.module=="models" for n in ast.walk(ast.parse(source.read_text())))
+          assert shared["source_ref"] in ["file:"+f for f in files]
+          print("ACTUAL_RELATIVE_IDENTITY="+json.dumps({"literal":".models","shared_id":module,"shared_citation":shared["source_ref"],"files":files,"packages":packages,"reference_count":len(refs),"different_source_edges":sum(x["source_ref"]!=shared["source_ref"] for x in refs),"scope":data["source_scope"],"limits":data["limits"]}))
+          plan=json.loads((p/"probe-plan.json").read_text())
+          reexport=[x["pytest_target"] for x in plan["pytest_candidates"] if any(y["kind"]=="PACKAGE_REEXPORT_TEST_FUNCTION" for y in x["sources"])]
+          assert len(reexport)>=2 and not plan["tests_executed"]
+          context=json.loads((p/"projector-context.json").read_text())["source_relationships"]["symbol_context"]
+          print("ACTUAL_CHANGE_CONTEXT="+json.dumps({"probe_package_test_candidates":reexport,"projector_direct_refs":context["direct_references"],"projector_defined":context["defined_in_target"],"projector_guard_total":context["counts"]["verification_scenarios"]}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-relative-identity-context
+          path: ${{ runner.temp }}/*.json
+          retention-days: 14
