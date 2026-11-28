@@ -1656,7 +1656,12 @@ jobs:
             --repo . --ref "$REF" --operation context-for \
             src/sensemaking_skills/semantic_architecture/knowledge_sources.py \
             --include-source-relationships --symbol temporary_commit_checkout --json \
-            > "$RUNNER_TEMP/change-context-symbol-empty.json"
+            > "$RUNNER_TEMP/change-context-symbol-legacy.json"
+          sensemaking-skills semantic workspace-query \
+            --repo . --ref "$REF" --operation context-for \
+            src/sensemaking_skills/semantic_architecture/source_access.py \
+            --include-source-relationships --symbol temporary_commit_checkout --json \
+            > "$RUNNER_TEMP/change-context-symbol-owner.json"
           sensemaking-skills semantic workspace-query \
             --repo . --ref "$REF" --operation context-for \
             src/sensemaking_skills/semantic_architecture/source_relationships.py \
@@ -1698,10 +1703,28 @@ jobs:
           assert symbol["counts"]["test_candidates"] > 0
           assert any(reference["path"].endswith("semantic_cli.py") for reference in symbol["direct_references"])
           assert any(candidate["path"].endswith("test_repository_semantic_steward.py") for candidate in symbol["test_candidates"])
-          empty = load("change-context-symbol-empty.json")["source_relationships"]["symbol_context"]
-          assert empty["defined_in_target"] is True
-          assert empty["direct_references"]
-          assert empty["test_candidates"] == []
+          # PR #1014 moved the definition to source_access while retaining
+          # the legacy import surface. A named import is not a local definition.
+          legacy = load("change-context-symbol-legacy.json")["source_relationships"]
+          alias = legacy["symbol_context"]
+          assert alias["defined_in_target"] is False
+          assert alias["counts"]["definitions"] == 0
+          assert alias["verification_scenarios"]["coverage_status"] == "NOT_ASSESSED"
+          assert alias["direct_references"]
+          assert any(row["path"].endswith("semantic_cli.py") for row in alias["direct_references"])
+          assert alias["test_candidates"] == []
+          assert any(
+              row["resolved_path"] == "src/sensemaking_skills/semantic_architecture/source_access.py"
+              and "temporary_commit_checkout" in row["imported_names"]
+              for row in legacy["direct_imports"]
+          )
+          owner = load("change-context-symbol-owner.json")["source_relationships"]
+          assert owner["target"]["path"] == "src/sensemaking_skills/semantic_architecture/source_access.py"
+          defined = owner["symbol_context"]
+          assert defined["defined_in_target"] is True
+          assert defined["counts"]["definitions"] == 1
+          assert any(row["path"].endswith("patch_rehearsal.py") for row in defined["direct_references"])
+          assert any(row["path"].endswith("source_relationships.py") for row in defined["direct_references"])
           scenario_side = load("change-context-scenarios.json")["source_relationships"]["symbol_context"]
           scenarios = scenario_side["verification_scenarios"]
           assert scenarios["counts"]["guards"] >= 5
