@@ -302,6 +302,10 @@ def _visible_call_sites(
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call) or not isinstance(node.func, (ast.Name, ast.Attribute)):
             continue
+        # Match the same simple Name/Attribute shape as _reference_nodes.
+        # A chained call such as f().g() can share f's start coordinates.
+        if isinstance(node.func, ast.Attribute) and not isinstance(node.func.value, ast.Name):
+            continue
         location = (node.func.lineno, node.func.col_offset)
         if location not in selected:
             continue
