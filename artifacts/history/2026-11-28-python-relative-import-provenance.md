@@ -13,3 +13,25 @@ A: keep shared lexical targets and tell agents to inspect each edge. Viable for 
 ## Prospective criterion
 
 Same exact BASE target and observation bound for old/new implementations. Preserve raw Python probe output, non-relative claims and all non-relative reference edges, reviewed knowledge, other projections and default no-probe snapshot. Each selected relative reference retains its original edge ID, source/citation/fingerprint/attributes and literal text, but points to one importer-local claim whose source and fingerprint match that importer; repeated same literal in one file can share a claim. Demonstrate actual cross-package .models example, public knowledge-build/query consumption with distinct source-local concepts, unchanged absolute module identity, actual limited builds retain selected edges and disclose truncation, no runtime or architecture inference. Old/new comparisons use the same real source checkout and fixed bounds; derived storage is separate. Existing explicit snapshot immutability retained. Canonical candidate patch rehearsal, source/diff review, existing hosted CI unchanged. Local unit/synthetic tests NOT_RUN. No measured productivity or independent cognitive development.
+
+## Returned actual evidence and integration
+
+[Baseline 46167337643](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46167337643) confirmed 25 actual .models importing files across campaign_accounting, campaign_semantics, campaign_validation, exploratory_authorization and semantic_architecture, all joined to module:c0970a902d730bdda2c66563; 24 edges cited a different file than the shared target concept. Existing verification-plan recovered both probe substrate test candidates through the #1027 package-interface channel; selected projector context located the actual _import_syntax call. No tests executed.
+
+[PR #1029](https://github.com/ThorStarlord/sensemaking-skills/pull/1029) integrated at `cac01d70a601a7c852fa7232f0517e8d02f75489` after source/diff review and actual five-path rehearsal/old source recovery. [Initial run 46167476985](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46167476985) passed rehearsal but failed an execution-only comparison assertion: fingerprint dictionary keys are repository-relative paths, not file: citations. Corrected workflow commit 1da596c2 changed only the assertion key. [Corrected run 46167512877](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46167512877) passed at exact candidate `87e42c34105eddfd495d6ad8d4622476651ab8e2`. Patch SHA-256 `10af84e389b464c5fca17579ed2db8b311ed381d7ca093553a21d0bd354e5c4e`; candidate pack SHA-256 `628ed419f39047339bb79cad57b887c6f36ca6ac3ceeb9bd8e70ef49cd4917ca`. Five paths, exact bytes, one Python parse, mechanically valid three claims/five relations. Generic BASE review truncated; selected possibility context not truncated.
+
+| Criterion | Actual result |
+| --- | --- |
+| Selected max_imports 10000 | 1,293 -> 1,558 total claims; 176 -> 441 relative concepts; 454 relative edges changed only target; 4,567 total relation IDs preserved |
+| Unaffected source records | 1,117 claims and 4,113 edge records exactly equal |
+| Actual .models | 25 importer-local concepts across five packages, exact source digest for each |
+| Selected max_imports 20 | 395 claims, 531 total relationship IDs, two relative edges changed only target, 393 unaffected claims/529 unaffected relations equal; limits preserved |
+| Raw probe/default snapshot | Exact whole-payload equality on fixed target |
+| Explicit indexed explain | Old shared .models concept plus 25 importing files; new selected concept plus its own file |
+| Public CLI | Fresh external DB, exact selected campaign_semantics/__init__.py importer-local concept; different projection into existing same-ref DB refused |
+
+The original probe completeness/limit disclosures remain intact; max_imports=10000 is a selected bound, not a completeness guarantee. Source/observation/edge IDs preserved; relative claim IDs and edge targets intentionally change. Existing historical DB retained; no migration. Retain scoped PARTIALLY_OBSERVED feedback with original value hypothesis and relations preserved. Same-agent fixed-target procedure reused, no new cognitive-method claim. No independent productivity, runtime resolution or architecture-equivalence claim. Local unit/synthetic tests NOT_RUN; ordinary CI unchanged. Strategy REAFFIRM.
+
+## Developmental continuation
+
+Next frontier: **meaningful behavior-aware engineering intervention**. Apply the stronger source comprehension and fidelity to a consequential product contract, seeking a concrete behavior-level deficiency, not automatically another projection identity or import-resolution extension. Consider a real verification/behavior inconsistency, useful construction to strengthen an existing capability, or a prospective change whose architectural consequences alter the selection. Use the smallest sufficient evidence, including the new package-interface context where relevant. Keep the distinction between literal source observations, observed execution and semantic interpretation.

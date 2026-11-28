@@ -40,9 +40,18 @@
             "basis": "Actual cross-package relative literal conflation; existing stable identity and JS/TS precedent."
           },
           "realization": {
-            "value": "HYPOTHETICAL",
-            "establishment": "inferred",
-            "basis": "Candidate implementation; actual comparison pending."
+            "value": "PARTIALLY_IMPLEMENTED",
+            "establishment": "observed",
+            "basis": "Actual corrected hosted run 46167512877 at candidate 87e42c34 compared old/new opt-in Python import snapshots on the exact same BASE 96cfd3f6. At max_imports=10000, 454 relative syntax edges now reference 441 importer-local concepts instead of 176 globally shared relative literals; all 4,567 total relation IDs, 4,113 unaffected edge records, and 1,117 unaffected claim records were preserved exactly. All 25 actual .models importers in five packages have distinct literal identities with exact matching importer citations/fingerprints; relative edge payloads differ only by their target. Raw probe and default snapshot payloads unchanged. At max_imports=20, 531 relation IDs and 393 unaffected claims preserved, two relative edge targets corrected, truncation limits retained. Old explain returned the shared concept plus 25 importing file claims, new selected explain returned only the source-local concept and its importing file; actual fresh public CLI build/explain recovered campaign_semantics/__init__.py with correct importer-local scope. Same-ref changed projection into existing historical DB refused. Five-path rehearsal exact bytes, one Python parse and mechanically valid three-claim/five-relation pack.",
+            "observation_ref": "artifacts/history/2026-11-28-python-relative-import-provenance.md",
+            "history": [
+              {
+                "value": "HYPOTHETICAL",
+                "establishment": "inferred",
+                "basis": "Candidate implementation; actual comparison pending.",
+                "assessed_ref": "96cfd3f62ee8b73bd29658bb77d4be17c7686467"
+              }
+            ]
           }
         },
         "disposition_history": [
@@ -54,12 +63,12 @@
             "rationale": "Actual source-local relative syntax must not imply shared global module meaning. Preserve existing non-relative identity and original reference observation IDs."
           }
         ],
-        "assessed_ref": "96cfd3f62ee8b73bd29658bb77d4be17c7686467",
+        "assessed_ref": "87e42c34105eddfd495d6ad8d4622476651ab8e2",
         "synthesis_basis": "Use the existing stable ID over importer path and relative literal, retaining original observation and reference edge IDs, importer evidence and shared non-relative lexical IDs.",
         "value_hypothesis": "A development agent can distinguish identical relative Python import spellings originating in different files and packages in the existing opt-in persistent knowledge, without merging unrelated source-local meanings or asserting resolved module identity.",
         "revisit_when": "Reconsider if a source-local relative concept cites a different importer, original observation/edge identity or non-relative/default knowledge changes, or a concrete consumer requires resolved module identity.",
         "counterevidence": "Per-edge source citations already permit manual differentiation. One source-local concept per importing file intentionally does not identify equal resolved modules even within a package; absolute lexical concepts remain shared. No runtime resolution, measured productivity or independent cognition.",
-        "claim_ceiling": "Source-reviewed candidate; actual candidate comparison pending. No runtime resolution, architectural equivalence or independent cognitive benefit.",
+        "claim_ceiling": "Actual source-local literal identity improvement on one fixed repository at two bounds, exact unaffected/default/probe compatibility and public fresh-index query plus immutable historical index refusal. No runtime module identity, dependency graph correctness, comparative efficiency or independent cognitive improvement.",
         "agent_owned": true
       }
     },
@@ -112,7 +121,7 @@
       "id": "cap:python-relative-import-provenance",
       "kind": "capability",
       "statement": "The existing opt-in Python AST import projection distinguishes relative literal concepts by importing source path and literal, with existing observed per-source edges and unchanged non-relative lexical identity.",
-      "epistemic_status": "declared",
+      "epistemic_status": "observed",
       "authority_kind": "code",
       "authority_ref": "src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
       "evidence_refs": [
@@ -127,7 +136,34 @@
       ],
       "attributes": {
         "scope": "Source-pinned opt-in Python syntax only; importer-local literal not resolved module. Existing explicit index historical identity preserved.",
-        "claim_ceiling": "Source-reviewed candidate; actual candidate comparison pending. No runtime resolution, architectural equivalence or independent cognitive benefit."
+        "claim_ceiling": "Actual source-local literal identity improvement on one fixed repository at two bounds, exact unaffected/default/probe compatibility and public fresh-index query plus immutable historical index refusal. No runtime module identity, dependency graph correctness, comparative efficiency or independent cognitive improvement."
+      }
+    },
+    {
+      "id": "observation:python-relative-import-provenance-20261128",
+      "kind": "observation",
+      "statement": "Scoped assessment (PARTIALLY_OBSERVED): Actual corrected hosted run 46167512877 at candidate 87e42c34 compared old/new opt-in Python import snapshots on the exact same BASE 96cfd3f6. At max_imports=10000, 454 relative syntax edges now reference 441 importer-local concepts instead of 176 globally shared relative literals; all 4,567 total relation IDs, 4,113 unaffected edge records, and 1,117 unaffected claim records were preserved exactly. All 25 actual .models importers in five packages have distinct literal identities with exact matching importer citations/fingerprints; relative edge payloads differ only by their target. Raw probe and default snapshot payloads unchanged. At max_imports=20, 531 relation IDs and 393 unaffected claims preserved, two relative edge targets corrected, truncation limits retained. Old explain returned the shared concept plus 25 importing file claims, new selected explain returned only the source-local concept and its importing file; actual fresh public CLI build/explain recovered campaign_semantics/__init__.py with correct importer-local scope. Same-ref changed projection into existing historical DB refused. Five-path rehearsal exact bytes, one Python parse and mechanically valid three-claim/five-relation pack.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-python-relative-import-provenance.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-python-relative-import-provenance.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/semantic_architecture/probes.py",
+        "file:src/sensemaking_skills/semantic_architecture/__init__.py",
+        "file:src/sensemaking_skills/campaign_semantics/__init__.py",
+        "file:src/sensemaking_skills/campaign_validation/__init__.py",
+        "file:tests/test_semantic_knowledge.py"
+      ],
+      "attributes": {
+        "consequence_ref": "conseq:python-relative-import-provenance-value",
+        "assessment_status": "PARTIALLY_OBSERVED",
+        "observed_effect": "Actual corrected hosted run 46167512877 at candidate 87e42c34 compared old/new opt-in Python import snapshots on the exact same BASE 96cfd3f6. At max_imports=10000, 454 relative syntax edges now reference 441 importer-local concepts instead of 176 globally shared relative literals; all 4,567 total relation IDs, 4,113 unaffected edge records, and 1,117 unaffected claim records were preserved exactly. All 25 actual .models importers in five packages have distinct literal identities with exact matching importer citations/fingerprints; relative edge payloads differ only by their target. Raw probe and default snapshot payloads unchanged. At max_imports=20, 531 relation IDs and 393 unaffected claims preserved, two relative edge targets corrected, truncation limits retained. Old explain returned the shared concept plus 25 importing file claims, new selected explain returned only the source-local concept and its importing file; actual fresh public CLI build/explain recovered campaign_semantics/__init__.py with correct importer-local scope. Same-ref changed projection into existing historical DB refused. Five-path rehearsal exact bytes, one Python parse and mechanically valid three-claim/five-relation pack.",
+        "assessed_at_revision": "87e42c34105eddfd495d6ad8d4622476651ab8e2",
+        "scope": "Exact candidate on fixed actual BASE, full selected bound 10000 and limited bound 20, actual public CLI fresh build/explain and same-ref conflict refusal.",
+        "counterevidence": "Original per-edge citations already supported manual interpretation. Relative concepts deliberately distinguish importing files even if they could resolve to the same actual module; absolute lexical concepts remain shared. Probe completeness/truncation limits preserved; no claim of full runtime import coverage. Initial execution-only assertion used file: citation as fingerprint dictionary key; corrected to repository-relative path, no product source changed. Generic rehearsal review truncated; focused context not. No independent user, runtime resolution, or performance comparison.",
+        "claim_ceiling": "Actual source-local literal identity improvement on one fixed repository at two bounds, exact unaffected/default/probe compatibility and public fresh-index query plus immutable historical index refusal. No runtime module identity, dependency graph correctness, comparative efficiency or independent cognitive improvement."
       }
     }
   ],
@@ -187,6 +223,16 @@
       "predicate": "serves_goal",
       "object": "goal:compounding-product-knowledge",
       "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-python-relative-import-provenance.md"
+      ]
+    },
+    {
+      "id": "rel:python-relative-import-provenance-observation",
+      "subject": "observation:python-relative-import-provenance-20261128",
+      "predicate": "references",
+      "object": "conseq:python-relative-import-provenance-value",
+      "epistemic_status": "observed",
       "evidence_refs": [
         "file:artifacts/history/2026-11-28-python-relative-import-provenance.md"
       ]
