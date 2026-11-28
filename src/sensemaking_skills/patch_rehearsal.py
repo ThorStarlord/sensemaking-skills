@@ -20,7 +20,7 @@ from .semantic_architecture.source_access import (
     _local_evidence_path, _source, committed_regular_file_status,
     temporary_commit_checkout, verified_tracked_sources,
 )
-from .semantic_architecture.source_relationships import (
+from .semantic_architecture.prospective_source import (
     build_changed_file_guard_consumer_context, build_overlay_guard_context,
 )
 from .semantic_architecture.stewardship_validation import inspect_knowledge_proposal
