@@ -1205,6 +1205,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @semantic_method.command(name="context")
     @click.option("--question", required=True,
                   help="Current consequential decision question; lexical discovery, not method selection")
+    @click.option("--lesson", "nominated_lesson_ids", multiple=True,
+                  help="Review exact authored lesson ID independently of discovery rank (repeat up to eight)")
     @click.option("--path", "source_paths", multiple=True,
                   help="Optional relevant repository-relative source path (repeat up to eight);"
                        " explicit evidence and reviewed context routes, not semantic applicability")
@@ -1221,6 +1223,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     def semantic_method_context(
         question: str, source_paths: tuple[str, ...], repo_dir: Path,
         ref: str, limit: int, include_trials: bool, output_json: bool,
+        nominated_lesson_ids: tuple[str, ...],
     ) -> None:
         """Read candidate procedures and later cited episodes before an agent decision.
 
@@ -1233,6 +1236,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             payload = run_method_context(
                 repo=repo_dir, ref=ref, question=question, limit=limit,
                 source_paths=source_paths, include_trials=include_trials,
+                nominated_lesson_ids=nominated_lesson_ids,
             )
         except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
             raise click.ClickException(str(exc)) from exc
