@@ -36,6 +36,17 @@ sensemaking-skills semantic workspace-query --repo . --ref HEAD \
   --include-source-relationships --symbol <name> --json
 ```
 
+## Prospective behavioral contract review
+
+When the alternative is an explicit patch, use
+`semantic patch-rehearsal --repo . --ref BASE --patch-file PATCH --source-path FILE.py --source-symbol NAME --json`.
+Read `candidate_behavior` for paired guard and same-file call evidence
+qualified by exact BASE and overlay digests. The ordinary nested source
+review still reads committed BASE on both sides; it is not a candidate
+cross-file consumer scan. Inspect other affected files and select verification
+obligations separately. An unavailable or absent side is not an empty
+inventory, and neither syntax nor application proves safe behavior.
+
 ## Verification plan
 
 When the change question is which existing pytest candidates to inspect or run,

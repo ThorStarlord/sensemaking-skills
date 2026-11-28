@@ -2099,6 +2099,37 @@ effects, rename attribution, AST-omitted comments/type comments and semantic
 equivalence are not established. AST digests are meaningful within the same
 parser runtime, not a cross-Python-version identity contract.
 
+### Opt-in focal behavioral contract rehearsal
+
+```bash
+sensemaking-skills semantic patch-rehearsal --repo . --ref BASE \
+  --patch-file proposed.patch --source-path FILE.py --source-symbol NAME --json
+```
+
+Both focus options are required together. FILE must be an actual changed Python
+file in the verified patch scope, not an arbitrary unmodified repository path.
+The optional `candidate_behavior` compares the exact pre-application and
+post-application file bytes, with BASE revision, patch digest, file digest and
+origin on each side. It reuses guard scenarios, guard-group comparison and
+explicit keyword witnesses for same-file syntactic call references. The
+`target` side is a disposable candidate overlay, not a Git commit; its
+`file:` line references must be read with that side's file digest. If a file
+or definition is absent, ambiguous, a class or unavailable, comparison is
+NOT_COMPARABLE rather than a comparison with invented empty guards. Syntax
+errors remain disclosed by rehearsal; guard evidence from a parseable side
+can still be inspected. Guard and reference lists retain their existing
+bounds. Missing witnesses do not establish absence of a dependency.
+
+The separate existing `review.source_relationship_comparison` is populated
+for the same selected symbol at committed BASE only (both committed operands
+remain BASE); it can inform cross-file consumer inspection. It must not be
+read as candidate cross-file evidence. Candidate-side analysis is limited
+to the selected file, not a transitive change-impact scan. The opt-in can
+compose with existing possibility and knowledge-pack modes, without changing
+patch admission, candidate preflight, BASE indexing, execution or authority
+boundaries. Without both focus options the previous output contract is
+unchanged. No target code or tests are executed.
+
 Version 1 deliberately supports only UTF-8 unified patch text up to 256 KiB
 modifying 1..8 distinct, existing tracked regular files. It refuses binary,
 add/delete/rename/copy/mode changes, symlinks, submodules, Git control files,

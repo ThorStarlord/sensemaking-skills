@@ -774,12 +774,17 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Opt into co-design revising one existing direct .sensemaking/knowledge/*.json pack")
     @click.option("--possibility", default=None,
                   help="Existing BASE opportunity claim for prerequisite and patch-path context")
+    @click.option("--source-path", default=None,
+                  help="One actual changed Python file for focal BASE/overlay guard comparison")
+    @click.option("--source-symbol", default=None,
+                  help="One top-level Python symbol (requires --source-path)")
     @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
     @click.option("--json", "output_json", is_flag=True)
     def semantic_patch_rehearsal(
         repo_dir: Path, ref: str, patch_file: Path, limit: int, output_json: bool,
         knowledge_proposal: str | None, possibility: str | None,
-        knowledge_update: str | None,
+        knowledge_update: str | None, source_path: str | None,
+        source_symbol: str | None,
     ) -> None:
         """Rehearse an explicit text patch and inspect BASE-only review context."""
         from .patch_rehearsal import rehearse_patch
@@ -789,6 +794,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 repo=repo_dir, ref=ref, patch_file=patch_file, limit=limit,
                 knowledge_proposal=knowledge_proposal, possibility=possibility,
                 knowledge_update=knowledge_update,
+                source_path=source_path, source_symbol=source_symbol,
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc

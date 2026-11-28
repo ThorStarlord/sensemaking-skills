@@ -1028,21 +1028,17 @@ def _behavior_comparison(
     }
 
 
-def _guard_consumer_side(
-    symbol: Mapping[str, Any], comparison: Mapping[str, Any], side: str,
+def _match_guard_consumer_references(
+    comparison: Mapping[str, Any], side: str,
+    references: Iterable[tuple[str, Mapping[str, Any]]], *, references_partial: bool,
 ) -> dict[str, Any]:
-    """Join changed guard mentions to explicit keywords in visible call syntax."""
+    """Join same-side changed guard mentions to already-selected call syntax."""
     mentioned: dict[str, set[str]] = {}
     for group in comparison["changed_groups"]:
         for occurrence in group[f"{side}_occurrences"]:
             for name in occurrence.get("keyword_parameter_mentions") or []:
                 mentioned.setdefault(name, set()).add(occurrence["evidence_ref"])
 
-    package = symbol["package_reexport_context"]
-    references = [
-        *(("DIRECT", row) for row in symbol["direct_references"]),
-        *(("PACKAGE_REEXPORT", row) for row in package["consumer_references"]),
-    ]
     matched = []
     call_count = missing_details = unexpanded_calls = clipped_calls = 0
     for provenance, reference in references:
@@ -1079,10 +1075,7 @@ def _guard_consumer_side(
         })
     partial = bool(
         comparison["comparison_status"] != "COMPLETE_FOR_REPORTED_GUARDS"
-        or symbol["counts"]["direct_references"] != len(symbol["direct_references"])
-        or symbol["counts"]["parse_failures"] or symbol["star_import_observed"]
-        or package["status"] != "OBSERVED_SYNTAX"
-        or missing_details or clipped_calls
+        or references_partial or missing_details or clipped_calls
     )
     return {
         "status": "PARTIAL" if partial else "OBSERVED_SYNTAX",
@@ -1097,6 +1090,23 @@ def _guard_consumer_side(
     }
 
 
+def _guard_consumer_side(
+    symbol: Mapping[str, Any], comparison: Mapping[str, Any], side: str,
+) -> dict[str, Any]:
+    package = symbol["package_reexport_context"]
+    references = [
+        *(("DIRECT", row) for row in symbol["direct_references"]),
+        *(("PACKAGE_REEXPORT", row) for row in package["consumer_references"]),
+    ]
+    return _match_guard_consumer_references(
+        comparison, side, references, references_partial=bool(
+            symbol["counts"]["direct_references"] != len(symbol["direct_references"])
+            or symbol["counts"]["parse_failures"] or symbol["star_import_observed"]
+            or package["status"] != "OBSERVED_SYNTAX"
+        ),
+    )
+
+
 def _guard_consumer_context(
     comparison: Mapping[str, Any], base: Mapping[str, Any] | None,
     target: Mapping[str, Any] | None,
@@ -1109,6 +1119,100 @@ def _guard_consumer_context(
         "status": "PARTIAL" if "PARTIAL" in (left["status"], right["status"]) else "OBSERVED_SYNTAX",
         "base": left,
         "target": right,
+    }
+
+
+def _overlay_guard_side(
+    raw: bytes | None, path: str, symbol: str, limit: int, origin: str,
+) -> dict[str, Any]:
+    """Inspect only the caller-verified bytes of a single file, not a checkout."""
+    result: dict[str, Any] = {
+        "origin": origin,
+        "source_sha256": hashlib.sha256(raw).hexdigest() if raw is not None else None,
+        "status": "ABSENT" if raw is None else "NOT_ASSESSED",
+        "reason": None,
+        "verification_scenarios": None,
+        "same_file_references": [],
+        "same_file_reference_total": None,
+    }
+    if raw is None:
+        return result
+    try:
+        source = raw.decode("utf-8-sig")
+        tree = ast.parse(source, filename=path)
+        guards = build_guard_scenarios(tree, source, path, symbol, limit=limit)
+        references = _reference_nodes(tree, symbol, {symbol}, set())
+        call_sites = _visible_call_sites(tree, references, limit, result["source_sha256"])
+    except (UnicodeError, SyntaxError, ValueError, RecursionError) as exc:
+        result["reason"] = str(exc)[:240]
+        return result
+    result.update({
+        "status": "OBSERVED_SYNTAX",
+        "verification_scenarios": guards,
+        "same_file_reference_total": len(references),
+        "same_file_references": [
+            {
+                "path": path, "line": line, "column": column, "kind": kind,
+                "evidence_ref": f"file:{path}:line:{line}",
+                **({"call_site": call_sites[(line, column)]}
+                   if kind == "CALL" and (line, column) in call_sites else {}),
+            }
+            for line, column, kind in references[:limit]
+        ],
+    })
+    return result
+
+
+def build_overlay_guard_context(
+    before: bytes | None, after: bytes, path: str, symbol: str, *, limit: int = 25,
+) -> dict[str, Any]:
+    """Compare one focal Python file's verified BASE and candidate overlay bytes.
+
+    This pure projection does not index candidate bytes or read cross-file
+    candidate consumers. The caller supplies the verified patch file identity.
+    """
+    if not 1 <= limit <= _MAX_LIMIT:
+        raise ValueError("source relationship limit must be 1..250")
+    if not _SYMBOL.fullmatch(symbol):
+        raise ValueError("--source-symbol must be one Python identifier")
+    path = _safe_path(path)
+    if not path.endswith(".py"):
+        raise ValueError("--source-path requires a repository-relative .py file")
+    base = _overlay_guard_side(before, path, symbol, limit, "COMMITTED_BASE")
+    target = _overlay_guard_side(after, path, symbol, limit, "DISPOSABLE_CANDIDATE_OVERLAY")
+    comparison = compare_guard_scenarios(base["verification_scenarios"], target["verification_scenarios"])
+    consumer_context: dict[str, Any] = {
+        "scope": "SAME_FILE_ONLY",
+        "status": "NOT_COMPARABLE",
+        "base": None,
+        "target": None,
+    }
+    if comparison["comparison_status"] != "NOT_COMPARABLE":
+        for name, item in (("base", base), ("target", target)):
+            refs = item["same_file_references"]
+            consumer_context[name] = _match_guard_consumer_references(
+                comparison, name, (("DIRECT", row) for row in refs),
+                references_partial=item["same_file_reference_total"] != len(refs),
+            )
+        consumer_context["status"] = (
+            "PARTIAL" if any(consumer_context[name]["status"] == "PARTIAL"
+                             for name in ("base", "target")) else "OBSERVED_SYNTAX"
+        )
+    return {
+        "path": path, "symbol": symbol,
+        "base": base, "target": target,
+        "symbol_guard_comparison": comparison,
+        "symbol_guard_consumer_context": consumer_context,
+        "candidate_bytes_indexed": False,
+        "runtime_behavior_assessed": False,
+        "action_authorized": False,
+        "limits": [
+            "The base and target objects bind file:line evidence to distinct byte digests. Target means disposable candidate overlay, not a committed revision.",
+            "Only the explicitly selected file is examined on the candidate side; cross-file candidate consumers and tests are NOT ASSESSED.",
+            "Same-file name references and lexical containers are syntactic candidates; rebinding, runtime calls, positional/default/unpacked binding and value flow are NOT ASSESSED.",
+            "Guard groups compare condition text, kind and exception name, not semantic equivalence, exception messages or reachability. Missing, class, ambiguous or unparseable definitions are NOT_COMPARABLE.",
+            "No match is NOT ASSESSED, not absence of a consumer. No target code, tests, acceptance or change authorization is established.",
+        ],
     }
 
 
