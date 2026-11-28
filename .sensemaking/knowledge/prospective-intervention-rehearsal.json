@@ -222,6 +222,47 @@
         "scope": "Fixed historical bfa213c6 to 86868576 patch and exact three-file source diff 2b77dc00 to f96d1a6d; same-agent actual use.",
         "claim_ceiling": "Observed mechanical rehearsal, exact byte identities, guard/keyword syntax, prior-result preservation and focus refusal. No proof of runtime behavior, acceptance, code execution, coverage, independent decision improvement or comparative efficiency."
       }
+    },
+    {
+      "id": "cap:changed-file-prospective-guard-consumers",
+      "kind": "capability",
+      "statement": "A focal prospective behavioral rehearsal exposes direct import and explicit keyword witnesses in other verified changed Python files, separately for BASE and disposable candidate source, without indexing or executing candidate bytes.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/patch_rehearsal.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-changed-file-prospective-consumers.md",
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Other changed Python paths only; tests/ excluded; bounded direct import and syntactic name/attribute call references, exact file digests, separate same-file and committed BASE context.",
+        "claim_ceiling": "Actual three-file #1035 historical source patch and seven-file #1019 existing-pack rehearsal at product 7ea0d8ad; no unchanged candidate consumer assessment, runtime binding, transitive effects, test coverage or independent cognition."
+      }
+    },
+    {
+      "id": "observation:changed-file-prospective-guard-consumers-20261128",
+      "kind": "observation",
+      "statement": "Actual run 46182702107 on product 7ea0d8ad recovered the actual changed semantic_cli.py import at line 790 and call at 793 with source_path and source_symbol explicit keyword witnesses for four new rehearse_patch guards. The BASE CLI had one direct reference and no changed-keyword witness. Exact before/after source digests, limited PARTIAL, one-file slice with zero other changed paths, prior same-file results and seven-path existing-pack rehearsal were verified.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-changed-file-prospective-consumers.md",
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "source_revision": "7ea0d8ad886e6a68bc8c515a4956af9d4fecd952",
+        "scope": "One actual fixed three-file historical intervention, its real focal-only slice, bound, and historical seven-path co-design; same-agent actual use.",
+        "claim_ceiling": "Observed source syntax and preservation of scoped rehearsal, not binding, runtime correctness, measured improvement or independent cognitive benefit."
+      }
     }
   ],
   "relations": [
@@ -484,6 +525,37 @@
       "epistemic_status": "observed",
       "evidence_refs": [
         "file:artifacts/history/2026-11-28-prospective-guard-contract-rehearsal.md"
+      ]
+    },
+    {
+      "id": "rel:changed-file-prospective-guard-realization",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "implemented_by",
+      "object": "cap:changed-file-prospective-guard-consumers",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:changed-file-prospective-guard-serves",
+      "subject": "cap:changed-file-prospective-guard-consumers",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md"
+      ]
+    },
+    {
+      "id": "rel:changed-file-prospective-guard-observation",
+      "subject": "observation:changed-file-prospective-guard-consumers-20261128",
+      "predicate": "references",
+      "object": "cap:changed-file-prospective-guard-consumers",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md"
       ]
     }
   ]
