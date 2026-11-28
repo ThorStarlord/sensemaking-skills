@@ -1,166 +1,63 @@
-name: Actual Python relative import provenance construction (execution branch only)
+name: Actual reviewed relative-import feedback (execution branch only)
 on:
   push:
     branches: [claude/python-relative-import-provenance-execution-20261128]
 permissions:
   contents: read
 jobs:
-  actual-comparison:
+  reviewed-feedback:
+    if: github.ref == 'refs/heads/claude/python-relative-import-provenance-execution-20261128'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     env:
-      BASE: "96cfd3f62ee8b73bd29658bb77d4be17c7686467"
-      CANDIDATE: "87e42c34105eddfd495d6ad8d4622476651ab8e2"
+      SOURCE: "d2a98440b7b28e5c0f85d1df19d8159de90729b2"
+      TESTED: "87e42c34105eddfd495d6ad8d4622476651ab8e2"
       PACK: ".sensemaking/knowledge/python-relative-import-provenance.json"
-      REPO_LABEL: "ThorStarlord/sensemaking-skills"
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.BASE }}
+          ref: ${{ env.SOURCE }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Rehearse actual contribution and retain old projections on fixed target
+      - name: Verify retained actual feedback and exact-source recovery
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
           python -m pip install -e .
-          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
-          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/actual.patch"
-          sensemaking-skills semantic patch-rehearsal --repo "$RUNNER_TEMP/target" --ref "$BASE" --patch-file "$RUNNER_TEMP/actual.patch" --knowledge-proposal "$PACK" --possibility poss:package-interface-source-understanding --limit 80 --json > "$RUNNER_TEMP/rehearsal.json"
+          path=src/sensemaking_skills/semantic_architecture/knowledge_sources.py
+          test "$(git rev-parse "$SOURCE:$path")" = "$(git rev-parse "$TESTED:$path")"
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$PACK" --json > "$RUNNER_TEMP/preflight.json"
+          sensemaking-skills semantic workspace-query --repo . --ref "$SOURCE" --operation possibility-ecology --subject poss:python-relative-import-provenance --limit 80 --json > "$RUNNER_TEMP/feedback.json"
           python - <<'PY'
-          import os,json,hashlib,subprocess
-          from pathlib import Path
-          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"rehearsal.json").read_text())
-          assert q["status"]=="REHEARSED" and q["base_ref"]==os.environ["BASE"] and len(q["files"])==5
-          k=q["candidate_knowledge"]
-          assert k["status"]=="MECHANICALLY_VALID" and not k["accepted"] and not k["action_authorized"]
-          for f in q["files"]:
-              raw=subprocess.check_output(["git","show",os.environ["CANDIDATE"]+":"+f["path"]])
-              assert hashlib.sha256(raw).hexdigest()==f["after_sha256"]
-              if f["change_kind"]=="MODIFIED":
-                  raw=subprocess.check_output(["git","show",os.environ["BASE"]+":"+f["path"]])
-                  assert hashlib.sha256(raw).hexdigest()==f["before_sha256"]
-              else: assert f["before_sha256"] is None
-              if f["path"].endswith(".py"): assert f["python_syntax"]=="PASS"
-          print("ACTUAL_PATCH="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"proposal_sha256":k["proposal_sha256"],"claims":k["validation"]["claims_checked"],"relations":k["validation"]["relations_checked"],"review_truncated":q["review"]["truncated"],"focus_truncated":q["possibility_context"]["truncated"]}))
-          PY
-          cat > "$RUNNER_TEMP/collect.py" <<'PY'
-          import json,os,sys
-          from pathlib import Path
-          from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
-          from sensemaking_skills.semantic_architecture.probes import probe_python_imports
-          from sensemaking_skills.semantic_architecture.models import to_dict
-          from sensemaking_skills.semantic_architecture.knowledge_store import store_snapshot
-          p=Path(os.environ["RUNNER_TEMP"])
-          root=p/"target"
-          ref=os.environ["BASE"]
-          prefix=sys.argv[1]
-          def write(name,obj):
-              (p/(prefix+"-"+name+".json")).write_text(json.dumps(to_dict(obj),sort_keys=True))
-          write("probe",probe_python_imports(root,target_ref=ref))
-          for name,opts in (("default",{}),("all",{"include_python_imports":True,"max_imports":10000}),("limited",{"include_python_imports":True,"max_imports":20})):
-              s=build_knowledge_snapshot(root,repository=os.environ["REPO_LABEL"],target_ref=ref,**opts)
-              write(name,s)
-              if name=="all": store_snapshot(p/(prefix+".sqlite"),s,source_root=root)
-          PY
-          python "$RUNNER_TEMP/collect.py" old
-      - name: Compare actual source identity, graph relations and public index
-        shell: bash
-        run: |
-          set -euo pipefail
-          git checkout --detach "$CANDIDATE"
-          python "$RUNNER_TEMP/collect.py" new
-          python - <<'PY'
-          import os,json,hashlib,subprocess
-          from pathlib import Path
-          from sensemaking_skills.semantic_architecture.knowledge import stable_id
-          from sensemaking_skills.semantic_architecture.knowledge_store import query_knowledge
-          p=Path(os.environ["RUNNER_TEMP"])
-          target=p/"target"
-          def load(n): return json.loads((p/(n+".json")).read_text())
-          assert load("old-probe")==load("new-probe")
-          assert load("old-default")==load("new-default")
-          for scope in ("all","limited"):
-              a,b=load("old-"+scope),load("new-"+scope)
-              ac={x["id"]:x for x in a["claims"]}
-              bc={x["id"]:x for x in b["claims"]}
-              ar={x["id"]:x for x in a["relations"]}
-              br={x["id"]:x for x in b["relations"]}
-              assert ar.keys()==br.keys()
-              for key in ("source_scope","limits","target_ref","repository","schema_version","semantic_truth_established","action_authorized"):
-                  assert a[key]==b[key], key
-              relative_claims={k for k,x in ac.items() if x["statement"].startswith("Imported module syntax: .")}
-              expected=set()
-              relative_count=0
-              models=[]
-              for key,row in ar.items():
-                  other=br[key]
-                  if row["object"] not in relative_claims:
-                      assert row==other,(scope,key)
-                      continue
-                  literal=ac[row["object"]]["statement"].removeprefix("Imported module syntax: ")
-                  importer=row["source_ref"].removeprefix("file:")
-                  correct=stable_id("module",importer,literal)
-                  assert other=={**row,"object":correct}
-                  claim=bc[correct]
-                  assert claim["source_ref"]==row["source_ref"]
-                  assert claim["statement"]==ac[row["object"]]["statement"]
-                  assert claim["attributes"]["identity_scope"]=="IMPORTER_LOCAL_LITERAL"
-                  assert claim["attributes"]["import_literal"]==literal
-                  assert claim["attributes"]["source_sha256"]==row["attributes"]["source_sha256"]
-                  assert claim["attributes"]["source_sha256"][importer]==hashlib.sha256((target/importer).read_bytes()).hexdigest()
-                  expected.add(correct)
-                  relative_count+=1
-                  if literal==".models": models.append((importer,correct))
-              assert bc.keys()==(ac.keys()-relative_claims)|expected
-              assert all(ac[k]==bc[k] for k in ac.keys()-relative_claims)
-              assert all(x not in bc for x in relative_claims)
-              if scope=="all":
-                  assert len(models)==25 and len({i for _,i in models})==25
-                  assert len({str(Path(f).parent) for f,_ in models})==5
-              else:
-                  assert any("Python import observations truncated" in x for x in b["limits"])
-              print("ACTUAL_IMPORT_COMPARISON="+json.dumps({"scope":scope,"old_claims":len(ac),"new_claims":len(bc),"relation_ids_preserved":len(ar),"relative_edges":relative_count,"old_relative_concepts":len(relative_claims),"new_relative_concepts":len(expected),".models_importers":len(models),"unchanged_nonrelative_claims":len(ac)-len(relative_claims),"unchanged_nonrelative_edges":len(ar)-relative_count,"limits_preserved":True}))
-          kw=dict(repository=os.environ["REPO_LABEL"],target_ref=os.environ["BASE"],operation="explain",limit=80)
-          old_id=stable_id("module",".models")
-          new_id=stable_id("module","src/sensemaking_skills/semantic_architecture/__init__.py",".models")
-          old=query_knowledge(p/"old.sqlite",subject=old_id,**kw)
-          new=query_knowledge(p/"new.sqlite",subject=new_id,**kw)
-          (p/"old-explain.json").write_text(json.dumps(old))
-          (p/"new-explain.json").write_text(json.dumps(new))
-          print("ACTUAL_EXPLAIN="+json.dumps({"old_id":old_id,"new_id":new_id,"old_claims":[x["id"] for x in old["claims"]],"new_claims":[x["id"] for x in new["claims"]]}))
-          assert any(x["id"]==old_id for x in old["claims"]) and any(x["id"]==new_id for x in new["claims"])
-          PY
-          # Rebuilding an already indexed same-ref projection must not rewrite history.
-          if sensemaking-skills semantic knowledge-build --repo "$RUNNER_TEMP/target" --repository "$REPO_LABEL" --target-ref "$BASE" --db "$RUNNER_TEMP/old.sqlite" --include-python-imports --max-imports 10000 --json > "$RUNNER_TEMP/old-conflict.json" 2> "$RUNNER_TEMP/old-conflict.err"; then
-            echo "Unexpected historical index overwrite"; exit 1
-          fi
-          grep -F "conflicting content for an already-indexed Git snapshot" "$RUNNER_TEMP/old-conflict.err" "$RUNNER_TEMP/old-conflict.json"
-          sensemaking-skills semantic knowledge-build --repo "$RUNNER_TEMP/target" --repository "$REPO_LABEL" --target-ref "$BASE" --db "$RUNNER_TEMP/public.sqlite" --include-python-imports --max-imports 10000 --json > "$RUNNER_TEMP/public-build.json"
-          ID=$(python -c 'from sensemaking_skills.semantic_architecture.knowledge import stable_id; print(stable_id("module","src/sensemaking_skills/campaign_semantics/__init__.py",".models"))')
-          sensemaking-skills semantic knowledge-query --db "$RUNNER_TEMP/public.sqlite" --repository "$REPO_LABEL" --target-ref "$BASE" --operation explain --subject "$ID" --limit 80 --json > "$RUNNER_TEMP/public-explain.json"
-          python - <<'PY'
-          import json,os
+          import json,os,subprocess
           from pathlib import Path
           p=Path(os.environ["RUNNER_TEMP"])
-          q=json.loads((p/"public-explain.json").read_text())
-          claim=next(x for x in q["claims"] if x["statement"]=="Imported module syntax: .models")
-          assert claim["source_ref"]=="file:src/sensemaking_skills/campaign_semantics/__init__.py"
-          assert claim["attributes"]["identity_scope"]=="IMPORTER_LOCAL_LITERAL"
-          assert not q["semantic_truth_established"] and not q["action_authorized"]
-          print("ACTUAL_PUBLIC_EXPLAIN="+json.dumps({"source":claim["source_ref"],"id":claim["id"],"historical_index_conflict_refused":True,"raw_probe_preserved":True,"default_snapshot_preserved":True}))
+          a=json.loads((p/"preflight.json").read_text())
+          assert a["valid"] and not a["action_authorized"]
+          assert a["claims_checked"]==4 and a["relations_checked"]==6
+          old=json.loads(subprocess.check_output(["git","show",os.environ["TESTED"]+":"+os.environ["PACK"]]))
+          new=json.loads(Path(os.environ["PACK"]).read_text())
+          pred=next(c for c in old["claims"] if c["kind"]=="hypothesis")
+          assert pred==next(c for c in new["claims"] if c["id"]==pred["id"])
+          assert old["relations"]==new["relations"][:len(old["relations"])]
+          q=json.loads((p/"feedback.json").read_text())
+          eco=q["possibility_ecology"]
+          assert q["target_ref"]==os.environ["SOURCE"] and not q["action_authorized"]
+          assert eco["focus"]["realization"]["value"]=="PARTIALLY_IMPLEMENTED"
+          entry=next(x for x in eco["value_feedback"]["entries"] if x["possibility_id"]=="poss:python-relative-import-provenance")
+          c=next(x for x in entry["predictions"] if x["prediction"]["id"]==pred["id"])
+          assert c["standing"]=="PARTIALLY_OBSERVED" and c["assessment_total"]==1
+          assert c["prediction"]["attributes"]["value_frame"]==pred["attributes"]["value_frame"]
+          print("REVIEWED_RELATIVE_IMPORT_FEEDBACK="+json.dumps({"claims":a["claims_checked"],"relations":a["relations_checked"],"original_prediction_preserved":True,"original_relations_preserved":True,"tested_source_unchanged":True,"standing":c["standing"],"assessments":c["assessment_total"]}))
           PY
-          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
           test -z "$(git status --porcelain)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: actual-relative-import-provenance
-          path: |
-            ${{ runner.temp }}/*.json
-            ${{ runner.temp }}/*.patch
-            ${{ runner.temp }}/*.err
+          name: actual-reviewed-relative-import-feedback
+          path: ${{ runner.temp }}/*.json
           retention-days: 14
