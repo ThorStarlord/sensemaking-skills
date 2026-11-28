@@ -1,0 +1,70 @@
+name: Actual reflective recall architectural baseline (execution only)
+on:
+  push:
+    branches: [claude/reflective-recall-architecture-baseline-20261128]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "4bd839746e072167bbffecba95a6d28e5a9485cf"
+      PRE_PACK: "45445f2d45be1a0e9ba9fa95d3045e499c7f4eb8"
+      PACK: ".sensemaking/knowledge/source-context-comparison-method.json"
+      LESSON: "lesson:conditional-method-2026-11-28-source-context-comparison-adaptation"
+      DIR: "src/sensemaking_skills/semantic_architecture"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Recover actual committed lesson before selection and inspect source dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$PRE_PACK" "$BASE" -- > "$RUNNER_TEMP/method.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$PRE_PACK" --patch-file "$RUNNER_TEMP/method.patch" --knowledge-proposal "$PACK" --limit 100 --json > "$RUNNER_TEMP/method-rehearsal.json"
+          sensemaking-skills semantic method context --repo . --ref "$BASE" --question "architectural transformation source context comparison fixed target evidence preservation" --path "$DIR/verification_scenarios.py" --limit 25 --include-trials --json > "$RUNNER_TEMP/method.json"
+          for start in method_adaptation method_trial; do
+            sensemaking-skills semantic source-route --repo . --ref "$BASE" --from-path "src/sensemaking_skills/$start.py" --to-path "$DIR/knowledge_retrieval.py" --json > "$RUNNER_TEMP/$start.retrieval.json"
+            sensemaking-skills semantic source-route --repo . --ref "$BASE" --from-path "src/sensemaking_skills/$start.py" --to-path "$DIR/knowledge_architecture.py" --json > "$RUNNER_TEMP/$start.architecture.json"
+          done
+          sensemaking-skills semantic workspace-query --repo . --ref "$BASE" --operation context-for "$DIR/knowledge_retrieval.py" --include-source-relationships --symbol _lexical_hit --limit 100 --json > "$RUNNER_TEMP/lexical.json"
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(name): return json.loads((p/(name+".json")).read_text())
+          rehearse=load("method-rehearsal")["candidate_knowledge"]
+          assert rehearse["status"]=="MECHANICALLY_VALID"
+          assert rehearse["proposal_sha256"]==hashlib.sha256(Path(os.environ["PACK"]).read_bytes()).hexdigest()=="fda03658ab186c03719d2790376e1995d3a849ca2a879bca681cc5e0d40b8a56"
+          m=load("method")
+          lesson=next(c for c in m["method_candidates"] if c["id"]==os.environ["LESSON"])
+          assert m["target_ref"]==os.environ["BASE"] and lesson["applicability_to_present_task"]=="NOT_ESTABLISHED"
+          assert lesson["procedure_change"]["method_disposition"]=="adapt"
+          assert lesson["related_records_complete"] and lesson["recall_conditions"]["counterevidence"]!="NOT_RECORDED"
+          assert not m["action_authorized"]
+          routes={}
+          for name in ("method_adaptation","method_trial"):
+              routes[name]={}
+              for dest in ("retrieval","architecture"):
+                  r=load(name+"."+dest)
+                  assert r["status"]=="FOUND" and not r["search"]["search_partial"]
+                  routes[name][dest]={"hops":r["hop_count"],"edges":r["route"]}
+          lexical=load("lexical")["source_relationships"]["symbol_context"]
+          assert lexical["defined_in_target"]
+          print("ACTUAL_METHOD_RECALL_AND_BASELINE="+json.dumps({"pack_sha256":rehearse["proposal_sha256"],"lesson":lesson,"candidate_rank":next(i+1 for i,c in enumerate(m["method_candidates"]) if c["id"]==lesson["id"]),"lesson_corpus_truncated":m["lesson_corpus_truncated"],"routes":routes,"lexical_references":lexical["direct_references"],"lexical_counts":lexical["counts"]}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-reflective-recall-baseline
+          path: ${{ runner.temp }}/*.json
+          retention-days: 14
