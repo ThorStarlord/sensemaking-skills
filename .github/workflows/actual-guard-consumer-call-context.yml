@@ -1,0 +1,110 @@
+name: Actual guard consumer keyword context (execution branch only)
+on:
+  push:
+    branches: [claude/guard-consumer-call-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  actual-consumer-context:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "ac927c1f936249f01d45709a40fceba6265488d0"
+      CANDIDATE: "f9785ab61b6d04bc28857b8c9897d3da9c1a1215"
+      HIST_BASE: "bfa213c6617000df84f09a3a81486408e0000a3c"
+      HIST_TARGET: "868685766197e400ca1901a3863d22a6f3a4a54f"
+      FOCUS: "src/sensemaking_skills/patch_rehearsal.py"
+      REPO_LABEL: "ThorStarlord/sensemaking-skills"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare prior and candidate on exact historical revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          review() {
+            sensemaking-skills semantic workspace-review-context --repo "$RUNNER_TEMP/target" --base-ref "$HIST_BASE" --ref "$HIST_TARGET" --path "$FOCUS" --source-path "$FOCUS" --source-symbol "$1" --limit "$2" --repository "$REPO_LABEL" --index-dir "$RUNNER_TEMP/index" --json
+          }
+          review _patch_paths 100 > "$RUNNER_TEMP/old-review.json"
+          git checkout --detach "$CANDIDATE"
+          review _patch_paths 100 > "$RUNNER_TEMP/new-review.json"
+          review _patch_paths 1 > "$RUNNER_TEMP/limited-review.json"
+          review definitely_not_a_real_symbol 100 > "$RUNNER_TEMP/missing-review.json"
+          sensemaking-skills semantic workspace-query "$FOCUS" --operation context-for --include-source-relationships --symbol rehearse_patch --repo "$RUNNER_TEMP/target" --ref "$HIST_TARGET" --limit 100 --repository "$REPO_LABEL" --index-dir "$RUNNER_TEMP/index" --json > "$RUNNER_TEMP/public-caller.json"
+          sensemaking-skills semantic workspace-query src/sensemaking_skills/semantic_architecture/map.py --operation context-for --include-source-relationships --symbol build_repository_semantic_map --repo "$RUNNER_TEMP/target" --ref "$BASE" --limit 100 --repository "$REPO_LABEL" --index-dir "$RUNNER_TEMP/index" --json > "$RUNNER_TEMP/reexport-caller.json"
+          sensemaking-skills semantic verification-plan --repo "$RUNNER_TEMP/target" --ref "$HIST_TARGET" --path "$FOCUS" --symbol _patch_paths --limit 100 --repository "$REPO_LABEL" --index-dir "$RUNNER_TEMP/index" --json > "$RUNNER_TEMP/plan.json"
+          python - <<'PY'
+          import ast, hashlib, json, os, subprocess
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"])
+          def load(name): return json.loads((p/(name+".json")).read_text())
+          def review(name): return load(name)["source_relationship_comparison"]
+          def strip(obj):
+              if isinstance(obj,dict):
+                  return {k:strip(v) for k,v in obj.items() if k not in {"keyword_parameter_mentions","call_site"}}
+              if isinstance(obj,list): return [strip(x) for x in obj]
+              return obj
+          def raw(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          def check_call(ref,row,arguments):
+              body=raw(ref,row["path"])
+              assert hashlib.sha256(body).hexdigest()==row["source_sha256"]
+              tree=ast.parse(body)
+              matches=[n for n in ast.walk(tree) if isinstance(n,ast.Call) and n.func.lineno==row["line"] and n.func.col_offset==row["column"] and ast.unparse(n.func)==row["callee"]]
+              assert len(matches)==1, (row,matches)
+              assert {kw.arg:ast.unparse(kw.value) for kw in matches[0].keywords}.items() >= arguments.items()
+              assert row["lexical_container"]["name"]
+          old,new=review("old-review"),review("new-review")
+          assert "symbol_guard_consumer_context" not in old
+          assert new["identity_comparisons"]==old["identity_comparisons"]
+          assert new["symbol_behavior_comparison"]==old["symbol_behavior_comparison"]
+          assert strip(new["symbol_guard_comparison"])==old["symbol_guard_comparison"]
+          composed=new["symbol_guard_consumer_context"]
+          for side,expected in (("base",{"knowledge_proposal":"knowledge_proposal"}),("target",{"knowledge_proposal":"selected_pack","existing_pack":"updating"})):
+              sym=new[side]["relationships"]["symbol_context"]
+              prior=old[side]["relationships"]["symbol_context"]
+              assert strip(sym["direct_references"])==prior["direct_references"]
+              assert strip(sym["package_reexport_context"])==prior["package_reexport_context"]
+              assert strip(sym["verification_scenarios"]["scenarios"])==prior["verification_scenarios"]["scenarios"]
+              assert set(composed[side]["guard_keyword_parameters"])==set(expected)
+              row=next(x for x in composed[side]["matching_calls"] if x["lexical_container"]["name"]=="rehearse_patch")
+              args={x["name"]:x["expression"] for x in row["matching_keyword_arguments"]}
+              assert args==expected, row
+              assert all(x["guard_evidence_refs"] for x in row["matching_keyword_arguments"])
+              check_call(os.environ["HIST_"+side.upper()],row,args)
+          assert review("limited-review")["symbol_guard_consumer_context"]["status"]=="PARTIAL"
+          assert review("missing-review")["symbol_guard_consumer_context"]["status"]=="NOT_COMPARABLE"
+          direct=load("public-caller")["source_relationships"]["symbol_context"]["direct_references"]
+          cli=next(x for x in direct if x["path"].endswith("semantic_cli.py") and x.get("call_site"))
+          call=cli["call_site"]
+          args={x["name"]:x["expression"] for x in call["keyword_arguments"]}
+          assert args["knowledge_update"]=="knowledge_update"
+          check_call(os.environ["HIST_TARGET"],{**cli,**call},{"knowledge_update":"knowledge_update"})
+          package=load("reexport-caller")["source_relationships"]["symbol_context"]["package_reexport_context"]
+          via=next(x for x in package["consumer_references"] if x["path"].endswith("semantic_cli.py") and x.get("call_site"))
+          call=via["call_site"]
+          assert any(x["name"]=="map_id" for x in call["keyword_arguments"])
+          check_call(os.environ["BASE"],{**via,**call},{"map_id":"map_id"})
+          plan=load("plan")
+          assert any("existing_pack" in (x.get("keyword_parameter_mentions") or []) for x in plan["scenario_candidates"])
+          assert not plan["tests_executed"] and not plan["action_authorized"]
+          print("ACTUAL_GUARD_CONSUMERS="+json.dumps(composed))
+          print("ACTUAL_PUBLIC_CALLER="+json.dumps(cli))
+          print("ACTUAL_REEXPORT_CALLER="+json.dumps(via))
+          print("ACTUAL_GUARD_PLAN="+json.dumps({"counts":plan["counts"],"tests_executed":plan["tests_executed"],"action_authorized":plan["action_authorized"]}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-guard-consumer-context
+          path: ${{ runner.temp }}/*.json
+          retention-days: 14
