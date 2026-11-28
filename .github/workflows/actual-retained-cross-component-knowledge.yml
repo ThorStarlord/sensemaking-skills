@@ -1,0 +1,60 @@
+name: Actual retained cross-component knowledge (execution branch only)
+on:
+  push:
+    branches: [claude/cross-component-knowledge-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  actual-retained-knowledge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "638a0e0997989012b2bfbd5e4e3f65a44e2d3c20"
+      CANDIDATE: "7aa7b15bcd1602392b102e308c6aef58e170d9bf"
+      PACK: ".sensemaking/knowledge/prospective-intervention-rehearsal.json"
+      CAP: "cap:changed-file-prospective-guard-consumers"
+      OBS: "observation:changed-file-prospective-guard-consumers-20261128"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check the actual common record and build its exact committed recall
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/update.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/update.patch" --knowledge-update "$PACK" --limit 100 --json > "$RUNNER_TEMP/rehearsal.json"
+          git checkout --detach "$CANDIDATE"
+          sensemaking-skills semantic workspace-query --repo . --ref "$CANDIDATE" --operation explain --subject "$CAP" --limit 100 --index-dir "$RUNNER_TEMP/index" --json > "$RUNNER_TEMP/explain.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          q=json.loads((p/"rehearsal.json").read_text())
+          k=q["candidate_knowledge"]
+          assert len(q["files"])==2 and k["status"]=="MECHANICALLY_VALID" and not k["accepted"]
+          assert k["proposal_sha256"]==hashlib.sha256(Path(os.environ["PACK"]).read_bytes()).hexdigest()
+          result=json.loads((p/"explain.json").read_text())
+          assert result["target_ref"]==os.environ["CANDIDATE"]
+          claims={c["id"]:c for c in result["claims"]}
+          assert claims[os.environ["CAP"]]["epistemic_status"]=="observed"
+          assert claims[os.environ["OBS"]]["epistemic_status"]=="observed"
+          old=json.loads(subprocess.check_output(["git","show",os.environ["BASE"]+":"+os.environ["PACK"]]))
+          new=json.loads(Path(os.environ["PACK"]).read_text())
+          for key in ("claims","relations"): assert old[key]==new[key][:len(old[key])]
+          assert not result["semantic_truth_established"] and not result["action_authorized"]
+          print("ACTUAL_RETAINED_CROSS_COMPONENT_KNOWLEDGE="+json.dumps({"preflight":k["validation"],"proposal_sha256":k["proposal_sha256"],"original_claims_preserved":len(old["claims"]),"original_relations_preserved":len(old["relations"]),"capability":claims[os.environ["CAP"]]["id"],"observation":claims[os.environ["OBS"]]["id"]}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retained-cross-component-knowledge
+          path: ${{ runner.temp }}/*.json
+          retention-days: 14
