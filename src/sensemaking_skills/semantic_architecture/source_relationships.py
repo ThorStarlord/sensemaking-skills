@@ -285,6 +285,60 @@ def _reference_nodes(
     return references
 
 
+def _visible_call_sites(
+    tree: ast.AST, references: list[tuple[int, int, str]], limit: int,
+    source_sha256: str,
+) -> dict[tuple[int, int], dict[str, Any]]:
+    """Retain call syntax only for already-selected syntactic reference locations."""
+    selected = {(line, column) for line, column, kind in references[:limit] if kind == "CALL"}
+    if not selected:
+        return {}
+    parents = {
+        child: parent
+        for parent in ast.walk(tree)
+        for child in ast.iter_child_nodes(parent)
+    }
+    calls: dict[tuple[int, int], dict[str, Any]] = {}
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, (ast.Name, ast.Attribute)):
+            continue
+        location = (node.func.lineno, node.func.col_offset)
+        if location not in selected:
+            continue
+        container = parents.get(node)
+        while container is not None and not isinstance(
+            container, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)
+        ):
+            container = parents.get(container)
+        lexical_container = None if container is None else {
+            "kind": type(container).__name__,
+            "name": getattr(container, "name", "<lambda>"),
+            "line": container.lineno,
+        }
+        keywords = []
+        for keyword in node.keywords[:20]:
+            expression = ast.unparse(keyword.value)
+            keywords.append({
+                "name": keyword.arg,
+                "expression": expression[:240],
+                "expression_truncated": len(expression) > 240,
+            })
+        callee = ast.unparse(node.func)
+        calls[location] = {
+            "callee": callee[:240],
+            "callee_truncated": len(callee) > 240,
+            "source_sha256": source_sha256,
+            "lexical_container": lexical_container,
+            "positional_argument_count": len(node.args),
+            "starred_positional_count": sum(isinstance(arg, ast.Starred) for arg in node.args),
+            "keyword_argument_count": len(node.keywords),
+            "keyword_unpacking_count": sum(keyword.arg is None for keyword in node.keywords),
+            "keyword_arguments": keywords,
+            "keywords_omitted": max(0, len(node.keywords) - len(keywords)),
+        }
+    return calls
+
+
 def _test_scopes(tree: ast.AST) -> list[tuple[str, str, int, int]]:
     scopes: list[tuple[str, str, int, int]] = []
     for node in tree.body:
@@ -494,7 +548,7 @@ def _package_reexport_routes(
 
 
 def _collect_package_reexport_uses(
-    context: dict[str, Any], path: str, tree: ast.AST, limit: int,
+    context: dict[str, Any], path: str, tree: ast.AST, limit: int, source_sha256: str,
 ) -> None:
     """Collect bounded consumer candidates, retaining the distinct import route."""
     for route in context["routes"]:
@@ -530,6 +584,9 @@ def _collect_package_reexport_uses(
                     ))
                     context["test_candidates"].append({**item, **extra})
         else:
+            call_sites = _visible_call_sites(
+                tree, references, limit - len(context["consumer_references"]), source_sha256,
+            )
             for line, column, kind in references:
                 context["consumer_reference_total"] += 1
                 if len(context["consumer_references"]) < limit:
@@ -537,13 +594,15 @@ def _collect_package_reexport_uses(
                         "path": path, "line": line, "column": column, "kind": kind,
                         "evidence_refs": [f"file:{path}:line:{line}", *provenance],
                         **extra,
+                        **({"call_site": call_sites[(line, column)]}
+                           if (line, column) in call_sites and kind == "CALL" else {}),
                     })
 
 
 def _symbol_context(
     target_path: str, target_tree: ast.AST, target_source: str, target_module: str,
     target_exported: set[str] | None, tracked: set[str], checkout: Path,
-    symbol: str, limit: int,
+    symbol: str, limit: int, target_sha256: str,
 ) -> dict[str, Any]:
     definitions: list[dict[str, Any]] = []
     definitions_total = 0
@@ -575,6 +634,7 @@ def _symbol_context(
         target_path, target_module, symbol, definitions_total, tracked, checkout, limit,
     )
     target_refs = _reference_nodes(target_tree, symbol, {symbol}, set())
+    call_sites = _visible_call_sites(target_tree, target_refs, limit, target_sha256)
     for line, column, kind in target_refs:
         direct_total += 1
         if len(direct_references) < limit:
@@ -585,16 +645,19 @@ def _symbol_context(
                 "kind": kind,
                 "is_target_file": True,
                 "evidence_ref": f"file:{target_path}:line:{line}",
+                **({"call_site": call_sites[(line, column)]}
+                   if (line, column) in call_sites and kind == "CALL" else {}),
             })
 
     for candidate in sorted(tracked):
         if not candidate.endswith(".py") or candidate == target_path:
             continue
-        tree, _, _, error = _parse(checkout, tracked, candidate)
-        if error or tree is None:
+        tree, _, raw, error = _parse(checkout, tracked, candidate)
+        if error or tree is None or raw is None:
             parse_failures.append(error or f"{candidate}: source could not be parsed")
             continue
-        _collect_package_reexport_uses(package_reexports, candidate, tree, limit)
+        source_sha256 = hashlib.sha256(raw).hexdigest()
+        _collect_package_reexport_uses(package_reexports, candidate, tree, limit, source_sha256)
         symbol_aliases, module_aliases, candidate_star = _import_bindings(
             candidate, tree, target_module, symbol,
         )
@@ -608,6 +671,9 @@ def _symbol_context(
                 if len(test_candidates) < limit:
                     test_candidates.append(item)
         else:
+            call_sites = _visible_call_sites(
+                tree, references, limit - len(direct_references), source_sha256,
+            )
             for line, column, kind in references:
                 direct_total += 1
                 if len(direct_references) < limit:
@@ -618,6 +684,8 @@ def _symbol_context(
                         "kind": kind,
                         "is_target_file": False,
                         "evidence_ref": f"file:{candidate}:line:{line}",
+                        **({"call_site": call_sites[(line, column)]}
+                           if (line, column) in call_sites and kind == "CALL" else {}),
                     })
 
     package_reexports["consumer_reference_omitted"] = (
@@ -676,6 +744,7 @@ def _symbol_context(
             "Aliases are collected across each file; lexical scope and rebinding are NOT ASSESSED.",
             "A reference is not proof of execution, and a test candidate is not proof that the test covers the symbol.",
             "One-hop package re-export syntax candidates are separate from direct references; no transitive closure or impact verdict is produced.",
+            "Non-test CALL references may retain source-hashed call_site syntax: lexical container, argument counts and at most 20 keyword expressions of 240 characters each. A lexical container is not a runtime caller. Positional/default/** binding and expression values are NOT ASSESSED.",
         ],
     }
 
@@ -726,7 +795,7 @@ def build_source_relationships(
         if symbol is not None and target_tree is not None:
             symbol_context = _symbol_context(
                 target_path, target_tree, target_source or "", target_module,
-                exported, tracked, checkout, symbol, limit,
+                exported, tracked, checkout, symbol, limit, target_sha256,
             )
 
         importers: list[dict[str, Any]] = []
@@ -955,6 +1024,90 @@ def _behavior_comparison(
     }
 
 
+def _guard_consumer_side(
+    symbol: Mapping[str, Any], comparison: Mapping[str, Any], side: str,
+) -> dict[str, Any]:
+    """Join changed guard mentions to explicit keywords in visible call syntax."""
+    mentioned: dict[str, set[str]] = {}
+    for group in comparison["changed_groups"]:
+        for occurrence in group[f"{side}_occurrences"]:
+            for name in occurrence.get("keyword_parameter_mentions") or []:
+                mentioned.setdefault(name, set()).add(occurrence["evidence_ref"])
+
+    package = symbol["package_reexport_context"]
+    references = [
+        *(("DIRECT", row) for row in symbol["direct_references"]),
+        *(("PACKAGE_REEXPORT", row) for row in package["consumer_references"]),
+    ]
+    matched = []
+    call_count = missing_details = unexpanded_calls = clipped_calls = 0
+    for provenance, reference in references:
+        if reference["kind"] != "CALL":
+            continue
+        call_count += 1
+        call = reference.get("call_site")
+        if call is None:
+            missing_details += 1
+            continue
+        if call["positional_argument_count"] or call["keyword_unpacking_count"]:
+            unexpanded_calls += 1
+        if (call["callee_truncated"] or call["keywords_omitted"]
+                or any(item["expression_truncated"] for item in call["keyword_arguments"])):
+            clipped_calls += 1
+        arguments = [
+            {**item, "guard_evidence_refs": sorted(mentioned[item["name"]])}
+            for item in call["keyword_arguments"] if item["name"] in mentioned
+        ]
+        if not arguments:
+            continue
+        matched.append({
+            "provenance": provenance,
+            "path": reference["path"],
+            "line": reference["line"],
+            "column": reference["column"],
+            "lexical_container": call["lexical_container"],
+            "callee": call["callee"],
+            "source_sha256": call["source_sha256"],
+            "evidence_refs": reference.get("evidence_refs") or [reference["evidence_ref"]],
+            "matching_keyword_arguments": arguments,
+            **({"package_reexport": reference["package_reexport"]}
+               if provenance == "PACKAGE_REEXPORT" else {}),
+        })
+    partial = bool(
+        comparison["comparison_status"] != "COMPLETE_FOR_REPORTED_GUARDS"
+        or symbol["counts"]["direct_references"] != len(symbol["direct_references"])
+        or symbol["counts"]["parse_failures"] or symbol["star_import_observed"]
+        or package["status"] != "OBSERVED_SYNTAX"
+        or missing_details or clipped_calls
+    )
+    return {
+        "status": "PARTIAL" if partial else "OBSERVED_SYNTAX",
+        "guard_keyword_parameters": sorted(mentioned),
+        "guard_evidence_by_keyword": {name: sorted(refs) for name, refs in sorted(mentioned.items())},
+        "reported_call_occurrences": call_count,
+        "matching_call_occurrences": len(matched),
+        "call_occurrences_without_details": missing_details,
+        "call_occurrences_with_unexpanded_arguments": unexpanded_calls,
+        "call_occurrences_with_clipped_details": clipped_calls,
+        "matching_calls": matched,
+    }
+
+
+def _guard_consumer_context(
+    comparison: Mapping[str, Any], base: Mapping[str, Any] | None,
+    target: Mapping[str, Any] | None,
+) -> dict[str, Any]:
+    if comparison["comparison_status"] == "NOT_COMPARABLE" or base is None or target is None:
+        return {"status": "NOT_COMPARABLE", "base": None, "target": None}
+    left = _guard_consumer_side(base, comparison, "base")
+    right = _guard_consumer_side(target, comparison, "target")
+    return {
+        "status": "PARTIAL" if "PARTIAL" in (left["status"], right["status"]) else "OBSERVED_SYNTAX",
+        "base": left,
+        "target": right,
+    }
+
+
 def build_source_review_comparison(
     root: Path, base_ref: str, target_ref: str, path: str, *,
     limit: int = 25, symbol: str | None = None,
@@ -986,6 +1139,7 @@ def build_source_review_comparison(
     comparisons: dict[str, Any] = {}
     behavior_comparison = None
     guard_comparison = None
+    guard_consumer_context = None
     if base is not None and target is not None:
         base_target_parsed = base["target_parse_error"] is None
         target_target_parsed = target["target_parse_error"] is None
@@ -1022,11 +1176,19 @@ def build_source_review_comparison(
             target["symbol_context"]["verification_scenarios"]
             if target is not None and target["symbol_context"] is not None else None,
         )
+        guard_consumer_context = _guard_consumer_context(
+            guard_comparison,
+            base["symbol_context"] if base is not None else None,
+            target["symbol_context"] if target is not None else None,
+        )
     return {
         "path": path, "symbol": symbol, "base": base_side, "target": target_side,
         "identity_comparisons": comparisons,
         "symbol_behavior_comparison": behavior_comparison,
-        **({"symbol_guard_comparison": guard_comparison} if symbol is not None else {}),
+        **({
+            "symbol_guard_comparison": guard_comparison,
+            "symbol_guard_consumer_context": guard_consumer_context,
+        } if symbol is not None else {}),
         "truncated": (
             any(side is not None and side["truncated"] for side in (base, target))
             or (
@@ -1049,6 +1211,7 @@ def build_source_review_comparison(
             "A source-hash difference can be formatting, comments or any body edit; inspect the reported fields and original source.",
             "Symbol guard comparison groups full returned condition text, guard kind and expected exception by multiplicity. It does not pair individual sites or establish logical equivalence, reachability, exception-message changes or execution effects.",
             "Clipped condition text and omitted scenarios prevent a complete guard-group comparison. VISIBLE_ONLY counts are not established additions or removals.",
+            "Guard-consumer context links syntactic mentions of keyword-capable parameters in differing guard groups to same-revision explicit keyword syntax at visible non-test direct/re-export call occurrences. No parameter binding, value flow, runtime calls, coverage, consumer impact or safety is inferred; no match is NOT ASSESSED, not no dependency.",
             "No uncommitted bytes, test coverage, change safety, transitive impact or authorization are established.",
         ],
     }

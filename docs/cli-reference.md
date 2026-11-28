@@ -108,6 +108,9 @@ enclosing if/elif/else branch polarity and include the failed assertion
 predicate for an assert; they are bounded syntactic hints, not complete
 execution path conditions. A clipped predicate carries
 `condition_truncated: true`, also disclosed as a verification-plan gap.
+Non-test CALL references retain bounded call-site keyword syntax, lexical
+container and source digest (not runtime binding). Unclipped guard
+predicates expose syntactic keyword-capable parameter mentions.
 Test candidates are not coverage and scenario hints are not executable tests.
 `semantic verification-plan --repo . --ref HEAD --path FILE --symbol NAME`
 composes the same authored verification records, direct test-function
@@ -145,6 +148,12 @@ kind, full condition text and expected exception. Changed groups retain
 counts and source occurrences on both sides; unchanged counts are not
 unchanged behavior or site identity. Missing, class or ambiguous definitions
 are NOT_COMPARABLE; clipped or omitted predicates yield VISIBLE_ONLY.
+The separate `symbol_guard_consumer_context` joins parameter mentions from
+differing guard groups to explicit same-side keyword arguments in visible
+direct/re-export call references. It retains source citations, call container
+and argument text, with clipping and partial evidence disclosed. Positional
+binding, defaults, **kwargs, lexical rebinding and argument values are not
+resolved. A missing match does not show absence of a consumer.
 Inspect the paired original source and verification candidates. This does
 not infer logical equivalence, semantic behavior, coverage or impact.
 
