@@ -247,6 +247,22 @@
         ],
         "claim_ceiling": "Delegated bounded reversible construction; no authority, thesis, runtime independence or cognitive benefit asserted."
       }
+    },
+    {
+      "id": "observation:actual-authored-contract-flow-validation-separation-20261129",
+      "kind": "observation",
+      "statement": "Actual hosted execution 46210760186 verified five-path source/knowledge rehearsal, 12 preserved direct guards and one new incident relation; identical fixed-target snapshots (410 claims, 624 relations), actual 83-claim/93-relation proposal preflight, extracted helper AST and compatibility alias identities. Transformed source shows former preflight-to-builder direct route no longer witnessed within bounds, two direct new validator-owner witnesses, and no witnessed reverse route. Focal claim evolution preserved the older capability statement/ceiling and recovered the added scope clarification and new capability relation. Canonical validation/distribution passed.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-authored-flow-validation-separation.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ],
+      "attributes": {
+        "source_revision": "8e818533aa68a75d9d873f3ccafbc6b0c5f4e927",
+        "scope": "Actual same-target compatibility and exact varying-source bounded Python import-candidate and authored-record observations.",
+        "claim_ceiling": "No general runtime independence, semantic truth, measured engineering efficiency or independent cognitive development."
+      }
     }
   ],
   "relations": [
@@ -485,6 +501,36 @@
         "file:src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
         "file:src/sensemaking_skills/semantic_architecture/source_access.py",
         "file:skills/workflow-planner/references/artifact-contracts.yaml",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ]
+    },
+    {
+      "id": "rel:actual-authored-flow-validation-capability",
+      "subject": "observation:actual-authored-contract-flow-validation-separation-20261129",
+      "predicate": "references",
+      "object": "cap:authored-contract-flow-validation-separation",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ]
+    },
+    {
+      "id": "rel:actual-authored-flow-validation-decision",
+      "subject": "observation:actual-authored-contract-flow-validation-separation-20261129",
+      "predicate": "references",
+      "object": "decision:authored-contract-flow-validation-separation-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ]
+    },
+    {
+      "id": "rel:actual-authored-flow-validation-method",
+      "subject": "observation:actual-authored-contract-flow-validation-separation-20261129",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-invariant-operand-lifting",
+      "epistemic_status": "declared",
+      "evidence_refs": [
         "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
       ]
     }
