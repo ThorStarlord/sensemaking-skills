@@ -1,0 +1,171 @@
+name: Actual coherent review projections (execution only)
+on:
+  push:
+    branches: [claude/coherent-review-projection-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  actual-review-composition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "d8a7a9a9c0e5b8536e47365c44f01044490e128a"
+      CANDIDATE: "e16fffd72324a6e9576d22496c3b742dd80f7645"
+      EARLIER: "861cb2b9ebd302b422584e8e65704b84b92f2347"
+      BROAD: "8e818533aa68a75d9d873f3ccafbc6b0c5f4e927"
+      PRECOMMIT: "177a418e7376f969391e8aabf6909de29aa99ab4"
+      PACK: ".sensemaking/knowledge/stewardship.json"
+      HISTORY: "artifacts/history/2026-11-29-compositional-economy-review-context.md"
+      FOCUS: "cap:verified-snapshot-operand-reuse"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual source and knowledge composition
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/feature.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/feature.patch" --knowledge-update "$PACK" --source-path src/sensemaking_skills/semantic_architecture/knowledge_store.py --source-symbol store_snapshot --claim-evidence "$FOCUS" --include-claim-relation-delta --limit 100 --json > "$RUNNER_TEMP/feature.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"feature.json").read_text())
+          assert len(q["files"])==5 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID",q.get("candidate_knowledge")
+          assert not q["candidate_knowledge"]["accepted"]
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          for f in q["files"]:
+              path=f["path"]
+              assert f["after_sha256"]==hashlib.sha256(blob(os.environ["CANDIDATE"],path)).hexdigest()
+              if f["before_sha256"] is not None:
+                  assert f["before_sha256"]==hashlib.sha256(blob(os.environ["BASE"],path)).hexdigest()
+              if path.endswith(".py"): assert f["python_syntax"]=="PASS"
+          g=q["candidate_behavior"]["symbol_guard_comparison"]
+          assert g["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS" and g["matched_occurrences"]>0 and not g["changed_groups"],g
+          assert q["candidate_claim_evidence"]["authored_record_assessment"]["authored_fields_changed"] is False
+          d=q["candidate_claim_relation_delta"]
+          assert d["status"]=="OBSERVED_AUTHORED_RELATION_DELTA" and d["counts"]["added"]==1
+          assert blob(os.environ["PRECOMMIT"],os.environ["HISTORY"])==blob(os.environ["CANDIDATE"],os.environ["HISTORY"])
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          print("ACTUAL_REVIEW_COMPOSITION_FEATURE="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"matched_guards":g["matched_occurrences"],"relation_counts":d["counts"],"precommitted_decision_preserved":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Compare actual fixed-target review packets and database reads
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          for choice in BASE CANDIDATE; do
+            git checkout --detach "${!choice}"
+            CHOICE="$choice" python - <<'PY'
+          import json,os,shutil,subprocess
+          from pathlib import Path
+          from collections import Counter
+          from sensemaking_skills import workspace_knowledge as w
+          from sensemaking_skills.semantic_architecture import knowledge_store as k
+          p=Path(os.environ["RUNNER_TEMP"])
+          target=p/"target"; index=p/"review-index"
+          if index.exists(): shutil.rmtree(index)
+          base=os.environ["BASE"]; earlier=os.environ["EARLIER"]; broad=os.environ["BROAD"]
+          repo="ThorStarlord/sensemaking-skills"
+          focal="src/sensemaking_skills/semantic_architecture/knowledge_store.py"
+          calls=[]; original=k._read_only
+          def traced(path):
+              conn=original(path)
+              calls.append("OPEN")
+              conn.set_trace_callback(calls.append)
+              return conn
+          k._read_only=traced
+          def counts():
+              result=Counter()
+              for s in calls:
+                  t=" ".join(s.lower().split())
+                  if s=="OPEN": result["connections"]+=1
+                  for table in ("claims","relations"):
+                      if f"from {table} where " in t and t.startswith("select"):
+                          if "order by rowid" in t: result[table+"_checksum"]+=1
+                          elif "order by id" in t: result[table+"_second_read"]+=1
+              return dict(result)
+          out={}
+          def capture(name,fn,review=False):
+              calls.clear()
+              value=fn()
+              out[name]={"payload":value,"counts":counts(),"review":review}
+              return value
+          def review(**kwargs):
+              return w.run_workspace_review_context(repo=target,ref=base,repository=repo,index_dir=index,**kwargs)
+          packet=capture("cold",lambda:review(base_ref=earlier,limit=25),True)
+          capture("warm",lambda:review(base_ref=earlier,limit=25),True)
+          capture("bounded",lambda:review(base_ref=earlier,limit=1,max_paths=2),True)
+          capture("focal",lambda:review(base_ref=earlier,limit=30,include_candidates=True,explicit_paths=(focal,"src/sensemaking_skills/workspace_knowledge.py"),source_path=focal,source_symbol="store_snapshot"),True)
+          capture("broad",lambda:review(base_ref=broad,limit=15,max_paths=8,include_candidates=True),True)
+          capture("no_delta",lambda:review(base_ref=base,limit=10),True)
+          capture("explicit_unchanged",lambda:review(base_ref=base,explicit_paths=(focal,),limit=10),True)
+          # Real current feature patch, only path names enter the existing
+          # worktree-aware review. Both versions see the same working changes.
+          subprocess.run(["git","-C",str(target),"apply","--check",str(p/"feature.patch")],check=True)
+          subprocess.run(["git","-C",str(target),"apply",str(p/"feature.patch")],check=True)
+          try:
+              capture("worktree",lambda:review(base_ref=earlier,limit=20,max_paths=8,include_worktree=True,include_candidates=True),True)
+          finally:
+              subprocess.run(["git","-C",str(target),"apply","--reverse",str(p/"feature.patch")],check=True)
+          db=Path(packet["workspace_index"]["index_path"])
+          changes=frozenset(subprocess.check_output(["git","diff","--name-only",earlier,base],text=True).splitlines())
+          def query(**kwargs): return k.query_knowledge(db,repository=repo,target_ref=earlier,**kwargs)
+          capture("single_context",lambda:query(operation="context-for",subject=focal,limit=25,workspace_changed_paths=changes))
+          capture("single_outline",lambda:query(operation="product-outline",limit=25,include_candidates=True,candidate_changed_paths=changes))
+          capture("single_impact",lambda:query(operation="workspace-impact",limit=25,workspace_changed_paths=changes))
+          (p/(os.environ["CHOICE"]+".review.json")).write_text(json.dumps(out,sort_keys=True))
+          PY
+          done
+          python - <<'PY'
+          import ast,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          a=json.loads((p/"BASE.review.json").read_text()); b=json.loads((p/"CANDIDATE.review.json").read_text())
+          assert a.keys()==b.keys()
+          observations={}
+          for name in a:
+              old,new=a[name],b[name]
+              assert old["payload"]==new["payload"],name
+              before,after=old["counts"],new["counts"]
+              if old["review"]:
+                  packet=new["payload"]; n=len(packet["contexts"])
+                  admission=1 if packet["workspace_index"]["index_state"]=="reused" else 0
+                  projections=n+2+int("working_evidence_reinspection" in packet)
+                  expected_before=admission+projections; expected_after=admission+1
+                  assert before["connections"]==expected_before and after["connections"]==expected_after,(name,before,after)
+                  assert not packet["action_authorized"] and not packet["semantic_truth_established"]
+                  observations[name]={"selected_paths":n,"warm_admission":admission,"before":before,"after":after}
+              else:
+                  expected_before=expected_after=1
+              for table in ("claims","relations"):
+                  assert before[table+"_checksum"]==expected_before and after[table+"_checksum"]==expected_after,(name,before,after)
+                  assert not before.get(table+"_second_read",0) and not after.get(table+"_second_read",0)
+          assert len(b["cold"]["payload"]["contexts"])==4
+          assert b["no_delta"]["payload"]["contexts"]==[]
+          assert b["worktree"]["payload"]["review_scope"]["working_changes_indexed"] is False
+          assert b["worktree"]["payload"]["review_scope"]["worktree_changed_paths_total"]>0
+          assert b["focal"]["payload"]["review_scope"]["scope_mode"]=="explicit_paths"
+          assert "source_relationship_comparison" in b["focal"]["payload"]
+          path="src/sensemaking_skills/semantic_architecture/knowledge_store.py"
+          def function(ref,name):
+              raw=subprocess.check_output(["git","show",ref+":"+path],text=True)
+              return next(n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef) and n.name==name)
+          for name in ("_snapshot_payloads","_read_only","_context_selection","_verified_snapshot_records","_validate_workspace_overlay"):
+              assert ast.dump(function(os.environ["BASE"],name),include_attributes=False)==ast.dump(function(os.environ["CANDIDATE"],name),include_attributes=False),name
+          print("ACTUAL_REVIEW_COMPOSITION_RESULT="+json.dumps({"equal_payloads":len(a),"reviews":observations,"integrity_and_context_ast_unchanged":True,"no_authority":True}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-coherent-review-projections
+          path: ${{ runner.temp }}/*.json
