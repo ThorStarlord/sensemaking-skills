@@ -12,6 +12,7 @@ from typing import Any, Mapping
 
 _BASE_ORIGIN = "COMMITTED_BASE"
 _CANDIDATE_ORIGIN = "DISPOSABLE_CANDIDATE_OVERLAY"
+_INVARIANT_ORIGIN = "BYTE_IDENTICAL_BASE_AND_OVERLAY"
 _ASSESSMENTS = ("BINDABLE_BY_DECLARATION", "SHAPE_MISMATCH", "NOT_ASSESSED")
 
 
@@ -23,7 +24,8 @@ def project_call_contract_stage(
     contract_set: Mapping[str, Any],
     before: Mapping[str, bytes | None],
     after: Mapping[str, bytes],
-    candidate_paths: tuple[str, ...],
+    candidate_paths: tuple[str, ...], *,
+    unchanged_sources: Mapping[str, bytes | None] | None = None,
 ) -> dict[str, Any]:
     """Select the declaration and caller sides using one explicit file assignment."""
     chosen = set(candidate_paths)
@@ -50,6 +52,8 @@ def project_call_contract_stage(
         if digest != versions[path]["source_sha256"]:
             raise ValueError("contract stage source fingerprint disagrees with selected file bytes")
 
+    if unchanged_sources is not None and set(unchanged_sources) & set(after):
+        raise ValueError("unchanged contract evidence overlaps changed files")
     focuses = []
     totals = dict.fromkeys(_ASSESSMENTS, 0)
     for focus in contract_set["focuses"]:
@@ -85,14 +89,36 @@ def project_call_contract_stage(
                     "original_group_coverage": group["inventory"],
                     "selected_files": selected,
                 })
+            elif group["scope"] == "OTHER_UNCHANGED_FILES":
+                if unchanged_sources is None or origin != _INVARIANT_ORIGIN:
+                    raise ValueError("unchanged contract stage requires verified unchanged source bytes")
+                verification = group["source_verification"]
+                invariant_files = {}
+                for item in verification["files"]:
+                    other = item["path"]
+                    if other not in unchanged_sources or item["overlay_sha256"] != _digest(unchanged_sources[other]):
+                        raise ValueError("unchanged contract stage source fingerprint disagrees with overlay bytes")
+                    invariant_files[other] = item
+                inventories.append({
+                    "scope": group["scope"], "origin": origin,
+                    "original_group_coverage": group["inventory"],
+                    "source_verification": verification,
+                })
             else:
-                # Contract-set evidence deliberately excludes unchanged callers.
                 raise ValueError("contract stage requires changed-file contract-set evidence")
             for call in group["calls"]:
-                if not matches(call["path"], origin):
-                    continue
-                if call["source_sha256"] is not None:
-                    verify(call["path"], call["source_sha256"])
+                if group["scope"] == "OTHER_UNCHANGED_FILES":
+                    item = invariant_files.get(call["path"])
+                    digest = call["source_sha256"]
+                    if (item is None or digest is None or digest != item["overlay_sha256"]
+                            or digest not in item["base_call_source_sha256"]
+                            or not item["verified_call_occurrences"]):
+                        raise ValueError("contract stage requires a byte-verified unchanged call witness")
+                else:
+                    if not matches(call["path"], origin):
+                        continue
+                    if call["source_sha256"] is not None:
+                        verify(call["path"], call["source_sha256"])
                 assessment = call["against_" + side]
                 counts[assessment["status"]] += 1
                 calls.append({
@@ -126,7 +152,9 @@ def project_call_contract_stage(
         "runtime_binding_established": False,
         "action_authorized": False,
         "limits": [
-            "Only nominated changed Python files select candidate bytes; all other changed Python files select BASE bytes, including absent BASE files. Non-Python and unchanged paths are outside this projection.",
+            ("Only nominated changed Python files select candidate bytes; all other changed Python files select BASE bytes. Explicit byte-verified unchanged caller witnesses are invariant across this selection; other unchanged and non-Python paths are outside the projection."
+             if unchanged_sources is not None else
+             "Only nominated changed Python files select candidate bytes; all other changed Python files select BASE bytes, including absent BASE files. Non-Python and unchanged paths are outside this projection."),
             "The full patch alone was applied and verified; this mixture is an evidence projection, not an intermediate checkout, build, preflight or executed migration.",
             "Each visible focus-call occurrence uses the selected caller and declaration versions; no pairing across revisions, unique-runtime-call counting or inference from missing declarations. An unavailable declaration remains NOT_ASSESSED.",
             "Selected inventories retain the original bounded group coverage and selected file disclosures. Truncated references cannot be recovered by filtering, and excluded, unreported or missing calls are not evidence of absence.",
