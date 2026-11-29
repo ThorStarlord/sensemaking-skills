@@ -1,0 +1,52 @@
+name: Actual premise-substitution method recall (execution only)
+on:
+  push:
+    branches: [claude/premise-substitution-recall-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  recall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CANDIDATE: "ad20b07ce5c5b3dc354b320295ea7744537cb8c2"
+      PACK: ".sensemaking/knowledge/premise-substitution-method.json"
+      EXPECTED_SHA: "50a0dd8d51e5e0360352a89c6351594138ab42d6afae601f33a5c92191b791c9"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify exact reviewed candidate bytes and source-qualified recall
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          python - <<'PY'
+          import json,hashlib,os
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_method_context
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);root=Path.cwd();raw=Path(e["PACK"]).read_bytes()
+          assert hashlib.sha256(raw).hexdigest()==e["EXPECTED_SHA"]
+          candidate=json.loads(raw)["claims"][1];ident=candidate["id"]
+          q=run_method_context(repo=root,ref=e["CANDIDATE"],repository="ThorStarlord/sensemaking-skills",index_dir=p/"index",question="How can we preserve an intended outcome while substituting a nonessential uncertain architectural prerequisite without weakening evidence or authority?",nominated_lesson_ids=(ident,"lesson:conditional-method-2026-11-27-equivalent-execution-substitution","lesson:conditional-method-2026-11-29-guarantee-preserving-composition"))
+          nomination=q["nominated_methods"]["results"][0]
+          assert nomination["status"]=="PROJECTED",nomination
+          view=nomination["candidate"]
+          assert view["applicability_to_present_task"]=="NOT_ESTABLISHED",view
+          assert any(x["id"]=="observation:method-episode-2026-11-29-premise-substitution" for x in view["source_records"]),view
+          assert view["related_records_complete"]
+          assert not q["action_authorized"] and not q["semantic_truth_established"]
+          print("ACTUAL_PREMISE_RECALL="+json.dumps({"source_revision":e["CANDIDATE"],"sha256":e["EXPECTED_SHA"],"status":nomination["status"],"source_record":view["source_records"][0]["id"],"applicability":view["applicability_to_present_task"],"related_complete":view["related_records_complete"],"authority":False}))
+          (p/"premise-recall.json").write_text(json.dumps(q,sort_keys=True))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-premise-substitution-recall
+          path: ${{ runner.temp }}/premise-recall.json
