@@ -1,0 +1,1707 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "poss:prospective-source-knowledge-codesign",
+      "kind": "opportunity",
+      "statement": "An agent develops and examines a concrete prospective software increment and its proposed knowledge together without promoting candidate evidence or source to reviewed product truth.",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+        "file:artifacts/history/2026-11-27-comparative-prospective-construction.md",
+        "file:artifacts/history/2026-11-27-generative-strategic-intelligence.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "concept": "ProductPossibility",
+        "title": "Prospective source and knowledge co-design",
+        "origin": {
+          "ref": "artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+          "date": "2026-11-27",
+          "author": "active ChatGPT coding agent"
+        },
+        "dimensions": {
+          "alignment": {
+            "value": "ALIGNED",
+            "basis": "Reciprocal product and knowledge development under ADR 0038 with agent-owned authority."
+          },
+          "ambition": {
+            "value": "SUBSTANTIAL",
+            "basis": "A distinct constructive activity joins actual prospective code/evidence changes with mechanically checked candidate knowledge."
+          },
+          "horizon": {
+            "value": "FORESEEABLE",
+            "basis": "Recombines existing disposable rehearsal, definition comparison and single-pack stewardship."
+          },
+          "realization": {
+            "value": "PARTIALLY_IMPLEMENTED",
+            "establishment": "observed",
+            "basis": "At feature a175b9d9, actual run 46094915471 rehearsed all six paths of the complete #1011 candidate from c1f95ed5 to 44d2d695 with exact before/after digests, two additions and four modifications. Its new pack passed the single-pack preflight (2 claims, 3 relations, 3 existing endpoints), including the new supporting history file. The actual pack-only slice had the same proposal digest but returned NOT_VALIDATED because that evidence path was absent. The BASE review excluded the proposed capability, and default structural and reverse deletion patches were refused. Active checkout HEAD and cleanliness were preserved.",
+            "observation_ref": "artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+            "history": [
+              {
+                "value": "HYPOTHETICAL",
+                "establishment": "inferred",
+                "basis": "Existing rehearsal refused additions and separate preflight required tracked candidate evidence. See preconstruction report at 7a12ff69.",
+                "assessed_ref": "ddccfe08d9c4b7fca64730cae9821772cd9eeed9"
+              }
+            ]
+          }
+        },
+        "disposition_history": [
+          {
+            "value": "SELECTED",
+            "date": "2026-11-27",
+            "authority": "agent construction selection within delegated self-development",
+            "source": "artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+            "rationale": "Select opt-in single-pack co-design rather than arbitrary structural patch support or another symbol trigger evaluator; preserve manual fallback."
+          }
+        ],
+        "assessed_ref": "a175b9d925ae724030146e7dfc1061cc4da94ee7",
+        "synthesis_basis": "Recombine disposable exact-source patch rehearsal, definition-level source comparison and single-pack semantic stewardship. A separate disposable index contains the explicit candidate's new evidence; BASE knowledge remains committed-only and the proposed pack is checked separately, never promoted.",
+        "value_hypothesis": "A coding agent can rehearse the source change and proposed accompanying knowledge as one concrete intervention, mechanically checking the new pack against its actual candidate evidence while keeping the reviewed baseline separate.",
+        "revisit_when": "A real candidate requires more than one pack or a structural change outside the admitted scope, or file:src/sensemaking_skills/patch_rehearsal.py changes, or later actual use makes the workflow redundant.",
+        "counterevidence": "Manual isolated composition remains viable. One historical complete candidate and its pack-only slice do not establish comparative efficiency, independent selection or runtime behavior. Shared Git objects may remain; the worktree is not a security sandbox.",
+        "claim_ceiling": "Observed bounded candidate co-design and evidence-dependent preflight; independent benefit, general structural support, semantic correctness and runtime effects remain unestablished.",
+        "agent_owned": true
+      }
+    },
+    {
+      "id": "conseq:prospective-source-knowledge-codesign-value",
+      "kind": "hypothesis",
+      "statement": "A coding agent can rehearse the source change and proposed accompanying knowledge as one concrete intervention, mechanically checking the new pack against its actual candidate evidence while keeping the reviewed baseline separate.",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+        "file:artifacts/history/2026-11-27-comparative-prospective-construction.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "concept": "ConsequenceHypothesis",
+        "source_possibility": "poss:prospective-source-knowledge-codesign",
+        "category": "benefit",
+        "analysis_ref": "artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+        "source_revision": "ddccfe08d9c4b7fca64730cae9821772cd9eeed9",
+        "origin": {
+          "ref": "artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+          "date": "2026-11-27",
+          "author": "active ChatGPT coding agent"
+        },
+        "value_frame": {
+          "beneficiary": "An agent deciding whether a concrete product increment and its proposed knowledge representation are ready for ordinary source review.",
+          "criterion": "Allow the real selected code-plus-knowledge construction to be examined together before active-checkout integration, preserving BASE authority and exact proposal evidence.",
+          "comparison_baseline": "Existing structural refusal and manual disposable checkout plus single-pack preflight.",
+          "expected_observation": "Without opt-in the real #1011 full patch remains refused; with explicit one-new-pack opt-in, the real full patch from c1f95ed5 to 44d2d695 rehearses all six changed paths (four modifications, two additions), matches source digests, and the existing preflight checks the new pack against its actual candidate evidence including the new history file. An actual pack-only slice lacks that evidence and cannot receive a successful preflight.",
+          "would_change_decision_if": "Scope/authority fails, the preflight conflates proposed and reviewed truth, or actual beneficiaries find the composition redundant.",
+          "cost_and_downside": "New code, processing and temporary Git objects are costs; manual composition remains viable. Same eight-file and 256 KiB budget; single new pack and contained regular-file additions only."
+        },
+        "assumptions": [
+          "con:agent-owns-semantic-control"
+        ],
+        "mechanism": "Recombine disposable exact-source patch rehearsal, definition-level source comparison and single-pack semantic stewardship. A separate disposable index contains the explicit candidate's new evidence; BASE knowledge remains committed-only and the proposed pack is checked separately, never promoted.",
+        "counterevidence": "Manual isolated composition remains viable. One historical complete candidate and its pack-only slice do not establish comparative efficiency, independent selection or runtime behavior. Shared Git objects may remain; the worktree is not a security sandbox.",
+        "would_change_decision_if": "Scope/authority fails, the preflight conflates proposed and reviewed truth, or actual beneficiaries find the composition redundant.",
+        "claim_ceiling": "The prospective criterion is normalized after execution from the report committed before implementation at 7a12ff69; no independent or general outcome inferred."
+      }
+    },
+    {
+      "id": "cap:prospective-source-knowledge-codesign",
+      "kind": "capability",
+      "statement": "An explicit bounded source-and-knowledge patch adding one new direct knowledge pack can be mechanically applied in a disposable exact-BASE checkout/index, with original BASE review and separate single-pack preflight over actual candidate index-tracked evidence.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/patch_rehearsal.py",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+        "file:artifacts/history/2026-11-27-comparative-prospective-construction.md",
+        "file:artifacts/history/2026-11-27-generative-strategic-intelligence.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Opt-in one new pack, at most eight paths and 256 KiB, new non-executable regular files in existing contained directories; candidate preflight distinct from BASE review.",
+        "claim_ceiling": "Actual source-pinned co-design on #1011 complete patch and its pack-only slice; no whole-snapshot build, semantic acceptance, runtime behavior, general security isolation or independent comparative benefit."
+      }
+    },
+    {
+      "id": "observation:prospective-source-knowledge-codesign-20261127",
+      "kind": "observation",
+      "statement": "Scoped assessment (PARTIALLY_OBSERVED): At feature a175b9d9, actual run 46094915471 rehearsed all six paths of the complete #1011 candidate from c1f95ed5 to 44d2d695 with exact before/after digests, two additions and four modifications. Its new pack passed the single-pack preflight (2 claims, 3 relations, 3 existing endpoints), including the new supporting history file. The actual pack-only slice had the same proposal digest but returned NOT_VALIDATED because that evidence path was absent. The BASE review excluded the proposed capability, and default structural and reverse deletion patches were refused. Active checkout HEAD and cleanliness were preserved.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:artifacts/history/2026-11-27-comparative-prospective-construction.md"
+      ],
+      "attributes": {
+        "consequence_ref": "conseq:prospective-source-knowledge-codesign-value",
+        "assessment_status": "PARTIALLY_OBSERVED",
+        "observed_effect": "At feature a175b9d9, actual run 46094915471 rehearsed all six paths of the complete #1011 candidate from c1f95ed5 to 44d2d695 with exact before/after digests, two additions and four modifications. Its new pack passed the single-pack preflight (2 claims, 3 relations, 3 existing endpoints), including the new supporting history file. The actual pack-only slice had the same proposal digest but returned NOT_VALIDATED because that evidence path was absent. The BASE review excluded the proposed capability, and default structural and reverse deletion patches were refused. Active checkout HEAD and cleanliness were preserved.",
+        "assessed_at_revision": "a175b9d925ae724030146e7dfc1061cc4da94ee7",
+        "scope": "One actual historical six-path #1011 candidate, its pack-only slice, default refusal and reverse deletion refusal at exact source in hosted execution.",
+        "counterevidence": "Manual isolated composition remains viable. One historical complete candidate and its pack-only slice do not establish comparative efficiency, independent selection or runtime behavior. Shared Git objects may remain; the worktree is not a security sandbox. BASE review was truncated at limit 80 despite selecting all six paths; no broader semantic coverage claim.",
+        "claim_ceiling": "Observed mechanical application and evidence-dependent separate preflight, not general benefit, runtime correctness or improved strategic judgment."
+      }
+    },
+    {
+      "id": "poss:existing-pack-source-knowledge-codesign",
+      "kind": "opportunity",
+      "statement": "An agent rehearses revision of one existing reviewed knowledge pack and its actual supporting evidence/source changes with BASE knowledge retained and a separate candidate preflight.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-28-alternative-intervention-construction.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-alternative-intervention-construction.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:artifacts/history/2026-11-28-capability-directed-architectural-evolution.md",
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md"
+      ],
+      "attributes": {
+        "concept": "ProductPossibility",
+        "title": "Existing-pack source/knowledge co-design",
+        "origin": {
+          "ref": "artifacts/history/2026-11-28-alternative-intervention-construction.md",
+          "date": "2026-11-28",
+          "author": "active ChatGPT coding agent"
+        },
+        "dimensions": {
+          "alignment": {
+            "value": "ALIGNED",
+            "basis": "Supports durable correction and enrichment of product knowledge under ADR 0038."
+          },
+          "ambition": {
+            "value": "INCREMENTAL",
+            "basis": "Extends existing co-design to the revision lifecycle."
+          },
+          "horizon": {
+            "value": "FORESEEABLE",
+            "basis": "Existing single-pack steward supports revision and incoming relations."
+          },
+          "realization": {
+            "value": "PARTIALLY_IMPLEMENTED",
+            "establishment": "observed",
+            "basis": "Hosted actual comparison 46103684893 used exact A 58d9a153 and B 6b654cfb on one fixed committed target. Canonical rehearsal verified both actual two-file code alternatives with equal BASE possibility ecology and exact before/after bytes, and both parsed. Both alternatives returned identical candidate pack preflight and source-file results for the real three-path #1018 revision; A used the staged disposable index and B used the unstaged overlay. A alone admitted the actual seven-path contribution including the new history evidence and existing pack revision: 7 claims, 17 relations, 1 affected incoming relation, 7 existing endpoints and 9 cited local paths; same BASE ecology and original pack records preserved. B refused structural addition. The identical revised pack alone returned NOT_VALIDATED because its newly cited history file was not tracked at BASE. Prior new-pack and default text-only payloads matched after disposable-path normalization; wrong new/existing mode and simultaneous flags were refused. The target and implementation checkouts remained clean.",
+            "observation_ref": "artifacts/history/2026-11-28-alternative-intervention-construction.md",
+            "history": [
+              {
+                "value": "HYPOTHETICAL",
+                "establishment": "inferred",
+                "basis": "Two actual intervention alternatives authored; scoped comparison pending.",
+                "assessed_ref": "bfa213c6617000df84f09a3a81486408e0000a3c"
+              }
+            ]
+          }
+        },
+        "disposition_history": [
+          {
+            "value": "EXPLORATORY",
+            "date": "2026-11-28",
+            "authority": "agent exploration within delegated construction",
+            "source": "artifacts/history/2026-11-28-alternative-intervention-construction.md",
+            "rationale": "Compare staged reuse and unstaged modification-only before selection."
+          },
+          {
+            "value": "SELECTED",
+            "date": "2026-11-28",
+            "authority": "agent scoped construction selection under delegated repository authority",
+            "source": "artifacts/history/2026-11-28-alternative-intervention-construction.md",
+            "rationale": "Both concrete alternatives worked for an existing-file revision, but only staged reuse supported the actual new supporting evidence and separate valid existing-pack preflight. The prior single-pack and default behaviors were preserved."
+          }
+        ],
+        "assessed_ref": "58d9a153bacddff53f1f9c24170911b5353716a2",
+        "synthesis_basis": "Reuse the existing verified disposable staged overlay and single-pack steward for an explicit existing-pack revision; compare a narrower unstaged modification-only alternative on authentic patches.",
+        "value_hypothesis": "A development agent can rehearse revision of an existing knowledge pack and new supporting source/evidence in one concrete intervention while preserving the BASE possibility and mechanically preflighting the candidate separately.",
+        "revisit_when": "Reconsider the unstaged alternative if candidate object retention becomes consequential and all required evidence is already tracked. Joint co-design is now separately realized at cap:coupled-prospective-knowledge-codesign; reconsider further expansion only on an actual unresolved joint scope or dependency requirement. Reinspect if file:src/sensemaking_skills/patch_rehearsal.py or file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py changes.",
+        "counterevidence": "An unstaged modification-only overlay and manual isolated steward are viable when all evidence is already tracked. Added supporting evidence needs the guarded staged overlay; shared candidate Git objects may remain. No full-snapshot acceptance.",
+        "claim_ceiling": "Observed bounded comparative construction on two concrete alternatives, one historical modification-only revision and the selected actual new-evidence contribution, not general semantic validity, runtime behavior, measured cost savings, independent cognitive improvement or cross-domain transfer. Single-pack scope only.",
+        "agent_owned": true,
+        "revisit_when_history": [
+          {
+            "condition": "Reconsider the unstaged alternative if candidate object retention becomes consequential and all required evidence is already tracked; reconsider multi-pack design only after a real requirement. Reinspect if file:src/sensemaking_skills/patch_rehearsal.py or file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py changes.",
+            "until": "2026-11-29",
+            "source": "artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+            "reason": "Actual coupled change witnesses and joint rehearsal now satisfy the earlier multi-pack reconsideration condition; preserve its single-pack observation and alternative rationale."
+          }
+        ],
+        "condition_revision": {
+          "date": "2026-11-29",
+          "assessed_ref": "e834a31aa1adce5829d083c638fa368c4a955cda",
+          "source": "artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+          "claim_ceiling": "Observed joint preflight on three actual historical coupled changes; prior single-pack statement, realization and disposition retained."
+        }
+      }
+    },
+    {
+      "id": "conseq:existing-pack-source-knowledge-codesign-value",
+      "kind": "hypothesis",
+      "statement": "A development agent can rehearse revision of an existing knowledge pack and new supporting source/evidence in one concrete intervention while preserving the BASE possibility and mechanically preflighting the candidate separately.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-28-alternative-intervention-construction.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-alternative-intervention-construction.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:artifacts/history/2026-11-28-capability-directed-architectural-evolution.md",
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+      ],
+      "attributes": {
+        "concept": "ConsequenceHypothesis",
+        "source_possibility": "poss:existing-pack-source-knowledge-codesign",
+        "category": "benefit",
+        "analysis_ref": "artifacts/history/2026-11-28-alternative-intervention-construction.md",
+        "source_revision": "bfa213c6617000df84f09a3a81486408e0000a3c",
+        "origin": {
+          "ref": "artifacts/history/2026-11-28-alternative-intervention-construction.md",
+          "date": "2026-11-28",
+          "author": "active ChatGPT coding agent"
+        },
+        "value_frame": {
+          "beneficiary": "Development agent revising existing knowledge in real sustained software construction.",
+          "criterion": "Both concrete alternatives rehearse actual #1018 revision; compare additional evidence paths on current full contribution and pack-only slice; preserve prior behavior and BASE context.",
+          "comparison_baseline": "Manual disposable checkout plus single-pack steward; existing new-pack co-design refuses an existing selected pack.",
+          "expected_observation": "Staged and unstaged routes validate actual #1018; staged route alone admits real current added evidence and validates revised pack; pack-only slice lacks that evidence.",
+          "would_change_decision_if": "Reconsider if staged scope or incoming-reference validation fails, candidate knowledge appears in BASE, default/new-pack behavior changes, or later work needs multiple packs.",
+          "cost_and_downside": "Staging may retain candidate objects; narrow unstaged approach avoids this at expense of new evidence support."
+        },
+        "assumptions": [
+          "con:agent-owns-semantic-control"
+        ],
+        "mechanism": "Reuse the existing verified disposable staged overlay and single-pack steward for an explicit existing-pack revision; compare a narrower unstaged modification-only alternative on authentic patches.",
+        "counterevidence": "An unstaged modification-only overlay and manual isolated steward are viable when all evidence is already tracked. Added supporting evidence needs the guarded staged overlay; shared candidate Git objects may remain. No full-snapshot acceptance.",
+        "would_change_decision_if": "Reconsider if staged scope or incoming-reference validation fails, candidate knowledge appears in BASE, default/new-pack behavior changes, or later work needs multiple packs.",
+        "claim_ceiling": "Prospective discriminator committed before candidate implementation at 544db4b9."
+      }
+    },
+    {
+      "id": "cap:existing-pack-source-knowledge-codesign",
+      "kind": "capability",
+      "statement": "The staged alternative adds explicit --knowledge-update to bounded co-design, reusing the verified disposable index for one existing pack and contained new supporting files, separate BASE review and single-pack revision preflight.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/patch_rehearsal.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-alternative-intervention-construction.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:artifacts/history/2026-11-28-capability-directed-architectural-evolution.md",
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+      ],
+      "attributes": {
+        "scope": "One direct existing pack, current eight-path and 256 KiB bounds, new contained non-executable regular-file supporting evidence, verified disposable staged scope; separate BASE review and candidate single-pack preflight.",
+        "claim_ceiling": "Observed bounded comparative construction on two concrete alternatives, one historical modification-only revision and the selected actual new-evidence contribution, not general semantic validity, runtime behavior, measured cost savings, independent cognitive improvement or cross-domain transfer. Single-pack scope only."
+      }
+    },
+    {
+      "id": "observation:existing-pack-source-knowledge-codesign-20261128",
+      "kind": "observation",
+      "statement": "Scoped comparative assessment (PARTIALLY_OBSERVED): Hosted actual comparison 46103684893 used exact A 58d9a153 and B 6b654cfb on one fixed committed target. Canonical rehearsal verified both actual two-file code alternatives with equal BASE possibility ecology and exact before/after bytes, and both parsed. Both alternatives returned identical candidate pack preflight and source-file results for the real three-path #1018 revision; A used the staged disposable index and B used the unstaged overlay. A alone admitted the actual seven-path contribution including the new history evidence and existing pack revision: 7 claims, 17 relations, 1 affected incoming relation, 7 existing endpoints and 9 cited local paths; same BASE ecology and original pack records preserved. B refused structural addition. The identical revised pack alone returned NOT_VALIDATED because its newly cited history file was not tracked at BASE. Prior new-pack and default text-only payloads matched after disposable-path normalization; wrong new/existing mode and simultaneous flags were refused. The target and implementation checkouts remained clean.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-alternative-intervention-construction.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-alternative-intervention-construction.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:artifacts/history/2026-11-28-capability-directed-architectural-evolution.md",
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+      ],
+      "attributes": {
+        "consequence_ref": "conseq:existing-pack-source-knowledge-codesign-value",
+        "assessment_status": "PARTIALLY_OBSERVED",
+        "observed_effect": "Hosted actual comparison 46103684893 used exact A 58d9a153 and B 6b654cfb on one fixed committed target. Canonical rehearsal verified both actual two-file code alternatives with equal BASE possibility ecology and exact before/after bytes, and both parsed. Both alternatives returned identical candidate pack preflight and source-file results for the real three-path #1018 revision; A used the staged disposable index and B used the unstaged overlay. A alone admitted the actual seven-path contribution including the new history evidence and existing pack revision: 7 claims, 17 relations, 1 affected incoming relation, 7 existing endpoints and 9 cited local paths; same BASE ecology and original pack records preserved. B refused structural addition. The identical revised pack alone returned NOT_VALIDATED because its newly cited history file was not tracked at BASE. Prior new-pack and default text-only payloads matched after disposable-path normalization; wrong new/existing mode and simultaneous flags were refused. The target and implementation checkouts remained clean.",
+        "assessed_at_revision": "58d9a153bacddff53f1f9c24170911b5353716a2",
+        "scope": "Exact A/B source alternatives, fixed actual target checkout, real #1018 revision, actual seven-path A source/knowledge contribution and its pack-only slice, actual historical #1017 new pack, default real source slice.",
+        "counterevidence": "B remains a viable lower-residue modification-only approach, and manual isolated composition remains possible. Candidate A was exercised on its own authored increment and prior actual work by the same agent. Full BASE review was truncated, selected context was not. No general causal or independent cognitive-benefit claim.",
+        "claim_ceiling": "Observed bounded comparative construction on two concrete alternatives, one historical modification-only revision and the selected actual new-evidence contribution, not general semantic validity, runtime behavior, measured cost savings, independent cognitive improvement or cross-domain transfer. Single-pack scope only."
+      }
+    },
+    {
+      "id": "poss:prospective-call-contract-coherence",
+      "kind": "opportunity",
+      "statement": "An agent can assess the declared call-shape coherence of an actual prospective Python interface change, including whether visible observed callers admit both original and candidate declarations without executing target source.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ],
+      "attributes": {
+        "concept": "ProductPossibility",
+        "title": "Prospective call-contract coherence",
+        "origin": {
+          "ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+          "date": "2026-11-29",
+          "author": "active ChatGPT coding agent"
+        },
+        "dimensions": {
+          "alignment": {
+            "value": "ALIGNED",
+            "basis": "ADR 0038 software-first reciprocal development and explicit agent judgment."
+          },
+          "ambition": {
+            "value": "SUBSTANTIAL",
+            "basis": "Recombines prior syntax and prospective reasoning into conditional interface-shape reasoning, rather than only showing source differences."
+          },
+          "horizon": {
+            "value": "FORESEEABLE",
+            "basis": "Existing exact patch scope, AST caller syntax and verified unchanged caller evidence supply operands."
+          },
+          "realization": {
+            "value": "PARTIALLY_IMPLEMENTED",
+            "establishment": "observed",
+            "basis": "Actual 46225195741 at 4e877720 passed scoped crossed declaration/call shape comparisons (forward, reverse, definition-only, identity-only), four prior and four opt-in compatible payloads, exact source/shape witnesses and actual six-path co-design; canonical checks passed. Broader interface coverage and independent decision benefit remain unestablished.",
+            "history": [
+              {
+                "value": "HYPOTHETICAL",
+                "establishment": "inferred",
+                "basis": "Prior exact source/guard and caller evidence explicitly did not assess argument binding.",
+                "assessed_ref": "af7f997e13bb976a6bae65f6712a56576e4b6d4f"
+              },
+              {
+                "value": "PARTIALLY_IMPLEMENTED",
+                "establishment": "inferred",
+                "basis": "Source implementation and CLI opt-in; actual historical comparison pending.",
+                "assessed_ref": "a51442f9a291440f887f3d645c7cbf32952df739"
+              }
+            ],
+            "observation_ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md"
+          }
+        },
+        "disposition_history": [
+          {
+            "value": "SELECTED",
+            "date": "2026-11-29",
+            "authority": "agent delegated bounded construction",
+            "source": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+            "rationale": "Actual #1023 changed declaration/call demonstrates the decision-relevant crossed-shape asymmetry; prefer bounded static reasoning over general typing or runtime resolution."
+          }
+        ],
+        "assessed_ref": "4e877720680026343e6f676c0b2f7760510cd69e",
+        "synthesis_basis": "Reuse prior prospective source/knowledge co-design, definition comparison, changed and invariant caller evidence; compare explicit argument shapes independently with each declaration.",
+        "value_hypothesis": "An agent can assess the declared call-shape coherence of an actual prospective Python interface change, including whether visible observed callers admit both original and candidate declarations without executing target source.",
+        "revisit_when": "Actual interface evolution or changed file:src/sensemaking_skills/semantic_architecture/prospective_source.py exposes a missing decision-relevant witnessed caller or incorrect declaration-shape assessment; revisit broader analysis only with real need.",
+        "counterevidence": "Manual source reading remains viable. Unpacking, decorated functions, rebinding, unreported calls and runtime behavior remain unassessed. No independent use.",
+        "claim_ceiling": "Scoped actual shape comparison and source/knowledge rehearsal observed; runtime binding, broader syntax cases and independent cognition not qualified.",
+        "agent_owned": true
+      }
+    },
+    {
+      "id": "conseq:prospective-call-contract-coherence-value",
+      "kind": "hypothesis",
+      "statement": "An agent can distinguish a shape-admissible prospective interface change from a visible explicit caller requiring a corresponding declaration change, without inferring runtime behavior.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ],
+      "attributes": {
+        "concept": "ConsequenceHypothesis",
+        "source_possibility": "poss:prospective-call-contract-coherence",
+        "category": "benefit",
+        "analysis_ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "source_revision": "af7f997e13bb976a6bae65f6712a56576e4b6d4f",
+        "mechanism": "Compare observed direct call shapes with the two exact unevaluated declarations; verify invariant caller bytes where selected.",
+        "would_change_decision_if": "Actual #1023 crossed shape or reverse is misclassified, omitted or unqualified, or original rehearsal output changes without opt-in.",
+        "counterevidence": "Manual direct source comparison remains viable; no proof of time saving or semantic safety.",
+        "claim_ceiling": "Prospective criterion recorded before construction."
+      }
+    },
+    {
+      "id": "decision:prospective-call-contract-coherence-20261129",
+      "kind": "decision",
+      "statement": "Select bounded prospective call-contract coherence as a composition of existing exact-source and consumer evidence. Compare explicit call shapes with both declarations without resolving runtime binding or automatically determining migration order.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ],
+      "attributes": {
+        "scope": "Opt-in existing focal patch rehearsal; actual historical crossed-call shape verification pending.",
+        "claim_ceiling": "Agent-owned source-grounded bounded selection, not independent decision influence."
+      }
+    },
+    {
+      "id": "cap:prospective-call-contract-coherence",
+      "kind": "capability",
+      "statement": "Opt-in focal patch rehearsal compares each visible syntactic same-file, changed-file and optionally byte-verified unchanged direct call against both exact unique undecorated Python function declarations, classifies explicit shape mismatch or bindability, and discloses unsupported or omitted evidence.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_source.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ],
+      "attributes": {
+        "scope": "Static declared argument shape only, no runtime binding, typing, values, new caller scan or authority.",
+        "claim_ceiling": "Scoped actual 46225195741 verification retained in observation:prospective-call-contract-coherence-20261129; no runtime or general compatibility verdict."
+      }
+    },
+    {
+      "id": "observation:prospective-call-contract-coherence-20261129",
+      "kind": "observation",
+      "statement": "Scoped PARTIALLY_OBSERVED assessment: actual 46225195741 observed crossed forward/reverse #1023 declaration/caller shape, invariant caller in definition-only and identity-only slices, four prior and four opt-in compatible payloads and six-path mechanically valid source/knowledge rehearsal; independent exact source/shape witnesses and canonical checks passed. No runtime binding or authority inferred.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ],
+      "attributes": {
+        "consequence_ref": "conseq:prospective-call-contract-coherence-value",
+        "assessment_status": "PARTIALLY_OBSERVED",
+        "observed_effect": "Scoped PARTIALLY_OBSERVED assessment: actual 46225195741 observed crossed forward/reverse #1023 declaration/caller shape, invariant caller in definition-only and identity-only slices, four prior and four opt-in compatible payloads and six-path mechanically valid source/knowledge rehearsal; independent exact source/shape witnesses and canonical checks passed. No runtime binding or authority inferred.",
+        "assessed_at_revision": "4e877720680026343e6f676c0b2f7760510cd69e",
+        "scope": "Actual historical forward/reverse and invariant slices; actual six-path feature rehearsal; no target code executed.",
+        "counterevidence": "Manual direct source review viable. Other syntax cases, unreported consumers, runtime and comparative/independent benefit unassessed.",
+        "claim_ceiling": "Scoped mechanical consequence, not a general interface compatibility or safe migration verdict."
+      }
+    },
+    {
+      "id": "decision:prospective-call-contract-set-20261129",
+      "kind": "decision",
+      "statement": "Separate direct syntactic call reference acquisition from guard comparability and compose two to eight explicitly nominated changed Python contracts in one verified patch. Preserve focal guard output, independently qualify readable declaration sides and retain single-focus unchanged-consumer inspection as a separate opt-in.",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ],
+      "attributes": {
+        "scope": "Bounded architectural composition based on the actual #1078 introduced and revised shared functions; no whole-repository graph or inferred migration order.",
+        "counterevidence": "Manual separate focal inspections remain viable; set deliberately excludes unchanged consumers, re-export routes and callback binding.",
+        "claim_ceiling": "Source-inspected selection; actual comparative use pending."
+      }
+    },
+    {
+      "id": "cap:prospective-call-contract-set",
+      "kind": "capability",
+      "statement": "Prospective patch rehearsal composes a nominated set of changed Python call contracts on one verified patch and BASE review, preserving each declaration's separately bounded observed call syntax and assessments, optionally including byte-verified unchanged BASE direct callers per focus. Single-focus contracts can recover independently observed references when guard comparison is unavailable.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_source.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:artifacts/history/2026-11-29-architectural-optionality-invariant-callers.md",
+        "file:artifacts/history/2026-11-29-generative-source-reference-composition.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py"
+      ],
+      "attributes": {
+        "scope": "Two to eight distinct path#symbol foci; same-file and changed-file direct syntax; optional unchanged BASE direct calls outside the whole patch. Shared streaming committed direct-reference acquisition preserves independent bounds, with overlay digest qualification. No re-export resolution, runtime binding or aggregate safety.",
+        "claim_ceiling": "Scoped actual #1080/#1085/#1086 comparisons, not runtime compatibility, complete dependency coverage, safe migration or independent cognitive benefit."
+      }
+    },
+    {
+      "id": "observation:actual-prospective-call-contract-set-20261129",
+      "kind": "observation",
+      "statement": "Actual 46227930758 passed six-path co-design and recovered its introduced set-builder call; two default, nine legacy guard and two comparable single-focus payloads preserved, eight set member equivalents. Actual #1078 forward/reverse recovered 27 explicit changed-file call occurrences per direction across three introduced/retired declarations. Three byte-identical unchanged caller occurrences recovered on definition-only removal; limit and five refusals verified. Exact source witnesses, no authority and canonical checks passed.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ],
+      "attributes": {
+        "source_revision": "9ed7e0cfe1e12df10f9ceb15545ba5d0dcacfd0e",
+        "scope": "Actual historical forward/reverse architecture and definition-only reverse slice, fixed-target implementation comparison and complete feature rehearsal.",
+        "claim_ceiling": "Scoped observed contract composition, not inferred interactions, runtime safety, independent cognitive benefit or general completeness."
+      }
+    },
+    {
+      "id": "component:prospective-contract-stage-projection",
+      "kind": "component",
+      "statement": "Pure projection of one explicitly nominated file-version mixture over observed prospective call-contract-set evidence; checks selected source fingerprints and optional invariant unchanged caller fingerprints against supplied bytes, preserving per-focus inventory limitations without applying or executing an intermediate patch.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-optionality-invariant-callers.md"
+      ],
+      "attributes": {
+        "owned_paths": [
+          "src/sensemaking_skills/semantic_architecture/prospective_stage.py"
+        ],
+        "scope": "Selected-file evidence projection only; source inspection, patch admission, guard comparison and knowledge preflight remain with their existing owners."
+      }
+    },
+    {
+      "id": "decision:prospective-call-contract-stage-20261129",
+      "kind": "decision",
+      "statement": "Compose one explicit selection of candidate file versions with the existing prospective contract set to compare observed callers against the selected declaration versions. Preserve exact digests, unknowns and limits; do not infer execution order, dependency completeness or intermediate safety.",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Bounded actual #1078 staged composition problem; manual crossing remains a fallback.",
+        "claim_ceiling": "Source-inspected architectural selection, actual mixed-version observation pending."
+      }
+    },
+    {
+      "id": "cap:prospective-call-contract-stage",
+      "kind": "capability",
+      "statement": "An agent can nominate a hypothetical mix of BASE and candidate changed Python file versions within one prospective contract set and recover conditional selected-side call-shape assessments with exact file identity, caller and declaration evidence and omission disclosures, optionally including byte-verified invariant unchanged callers assessed against the selected declaration.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-optionality-invariant-callers.md",
+        "file:artifacts/history/2026-11-29-generative-source-reference-composition.md"
+      ],
+      "attributes": {
+        "scope": "One selection of 1..8 distinct changed Python paths, 2..8 nominated declaration foci, bounded direct syntactic calls; optional unchanged witnesses remain invariant and their overlay digests are rechecked. Not an intermediate checkout, build, execution or safety verdict.",
+        "claim_ceiling": "Scoped actual #1082/#1085/#1086 mixed-version projections and source witnesses; no intermediate runtime, safe migration or independent cognitive benefit."
+      }
+    },
+    {
+      "id": "observation:actual-invariant-reference-composition-20261129",
+      "kind": "observation",
+      "statement": "Actual #1085 run 46290568421 recovered three byte-verified invariant producer calls: provider-only B retained three bindable shapes, C mismatched three; standalone and legacy projections agreed. Actual #1086 run 46292612433 preserved 12 standalone views, 12 exact direct-reference subsets and six integrated payloads; shared acquisition reduced parse requests 12235 to 3054 for two historical foci and 24520 to 3055 for four current foci, with one materialization instead of two or four at both limits 1 and 100. Absent BASE and co-design preflight disclosures remained intact.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-generative-source-reference-composition.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-optionality-invariant-callers.md",
+        "file:artifacts/history/2026-11-29-generative-source-reference-composition.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py"
+      ],
+      "attributes": {
+        "source_revision": "fa17bf82bf1da28033c527e372def27820fe8ad6",
+        "scope": "Two actual provider-only alternatives and shared direct-reference subset comparisons on exact historical and current target revisions; parse/read requests and checkout materializations, not elapsed time or full-output speedup.",
+        "claim_ceiling": "Scoped source/shape observations, not runtime compatibility, universal efficiency, independent cognitive benefit or cross-domain transfer."
+      }
+    },
+    {
+      "id": "decision:coupled-prospective-knowledge-codesign-20261129",
+      "kind": "decision",
+      "statement": "Select an explicit bounded joint candidate pack preflight in the existing disposable patch-rehearsal overlay after actual integrated history established three cross-pack dependencies. Substitute nominated pack-set input for independent single-pack-only input while preserving exact bytes, endpoint checks, committed BASE separation and reviewed admission.",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ],
+      "attributes": {
+        "scope": "Ordinary repository construction under ADR 0038; no new strategic commitment, automatic selection or knowledge admission.",
+        "method_ref": "lesson:conditional-method-2026-11-29-premise-substitution",
+        "counterevidence": "Provider-first sequential integration and manual disposable committed builds remain viable for these actual examples; no dependency cycle or proof of superior decision quality.",
+        "claim_ceiling": "Source-grounded selection and same-agent method application; no causal or independent learning effect."
+      }
+    },
+    {
+      "id": "cap:coupled-prospective-knowledge-codesign",
+      "kind": "capability",
+      "statement": "Explicit repeated --knowledge-pack nominations let patch rehearsal mechanically preflight interacting candidate records from 2..8 changed direct knowledge packs together in the verified disposable staged overlay, preserving original pack identity, exact digests, affected incoming relations and separate committed BASE review.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/patch_rehearsal.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ],
+      "attributes": {
+        "scope": "Existing eight-file/256 KiB patch bounds and ordinary per-pack limits; new/modified direct packs only; other authored packs from committed BASE, no deletion, candidate indexing, execution, automatic nomination or authorization.",
+        "claim_ceiling": "Observed bounded joint representational preflight on three actual historical coupled changes; no whole-snapshot build equivalence, semantic acceptance, general runtime or independent cognitive benefit."
+      }
+    },
+    {
+      "id": "observation:actual-coupled-knowledge-codesign-20261129",
+      "kind": "observation",
+      "statement": "Actual run 46315393660 at 4f3aeee7 replayed three actual historical coupled patches (5, 4, 6 paths; two packs each). Each dependent pack failed ordinary preflight with the new cross-pack endpoint unresolved, while joint preflights passed (35/63, 92/101, 39/58 claims/relations; 47,17,11 affected incoming). Exact per-path digests and BASE absence witnesses matched; exact historical committed builds passed separately. Three old/new single-pack payloads equal after disposable-path normalization; five scope/structural refusals and no candidate indexing, execution or authority.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ],
+      "attributes": {
+        "source_revision": "4f3aeee783e31c6537930941421c6d828a70b7f1",
+        "scope": "Historical exact coupled changes 86868576->75247e50, b497ad7e->56326b11, ef88bdb2->20eb66bd; old/new architecture preflight and #1011/#1018 single-pack rehearsal.",
+        "claim_ceiling": "Mechanical comparison of actual coupled candidates and preserved legacy contracts. No independent learning, decision quality, dependency cycle or universal validity."
+      }
+    },
+    {
+      "id": "cap:prospective-knowledge-intervention-composition",
+      "kind": "capability",
+      "statement": "Explicit complementary changed-file partitions of one joint knowledge co-design patch can be separately materialized at the same committed BASE, with exact selected source versions and mechanical preflight compared to the full joint intervention. Direct bounded cross-partition authored endpoint and evidence-path witnesses retain exact candidate pack and target fingerprints.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/patch_rehearsal.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-intervention-composition.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Repeat --knowledge-composition-path within opt-in joint co-design; A is explicitly nominated, B exact complement, at least one nominated pack each. Same 8-path/256 KiB patch and pack limits; no inferred grouping, candidate indexing, execution or admission.",
+        "claim_ceiling": "Observed actual four partitions across three historical patches. NOT_VALIDATED includes unavailable checks; NOT_ASSESSED means partition verification unavailable. No general synergy, optimal sequencing, semantic truth, whole-snapshot equivalence or independent cognitive improvement."
+      }
+    },
+    {
+      "id": "observation:actual-developmental-intervention-composition-20261129",
+      "kind": "observation",
+      "statement": "Actual run 46317783643 at ec3f175c verified four complementary partitions across three historical coupled patches. Provider with supporting evidence mechanically valid in three; dependent alone NOT_VALIDATED for missing evidence twice and missing endpoint once. Alternate allocation of the original history to the dependent side produced NOT_VALIDATED on both isolated sides (provider missing evidence, dependent unresolved endpoint); the complete candidate still mechanically valid. Exact direct independent staged slices and preflights agreed, all four original joint payloads preserved after disposable-path normalization, six scope refusals and bound-one witness truncation verified.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-developmental-intervention-composition.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-intervention-composition.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "source_revision": "ec3f175c30c3b6524f13f95e33ef23217a9917f0",
+        "scope": "Actual historical source pairs 86868576->75247e50 (two partitions), b497ad7e->56326b11 and ef88bdb2->20eb66bd. Witness occurrences across configurations: 5 new endpoint, 12 new evidence-path and 1 changed evidence-path, not distinct global links.",
+        "claim_ceiling": "Scoped representational and evidence-availability contrast, not causal benefit, impossibility of sequential admission, runtime behavior or independent cognition."
+      }
+    },
+    {
+      "id": "cap:detached-knowledge-intervention-construction",
+      "kind": "capability",
+      "statement": "An agent can construct an external unreviewed source-and-knowledge intervention patch from explicitly nominated working source#destination mappings, including direct detached JSON drafts, against exact committed BASE. The producer verifies actual staged scope and bytes in a disposable checkout, independently rehearses the generated patch with ordinary single/joint preflight and optional partition comparison, and writes only a mechanically qualified candidate.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/knowledge_intervention.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Explicit 1..8 changed regular UTF-8 paths; existing BASE directories; 2,000,000 bytes per captured file and existing 256 KiB patch/pack limits. New or modified direct pack destinations require detached sources. No deletion, inferred nomination, reviewed admission, target execution or active index application.",
+        "claim_ceiling": "Observed four exact historical reconstructions with matching independent rehearsal and unchanged input checkouts in ordinary hosted Linux invocation; no universal platform or Git configuration guarantee, build equivalence, productivity or independent cognition."
+      }
+    },
+    {
+      "id": "observation:actual-detached-knowledge-intervention-construction-20261129",
+      "kind": "observation",
+      "statement": "Actual run 46318974896 at c74a2bac reconstructed #1011 and three #1094 historical patches from their actual source and detached pack bytes (6, 5, 4, 6 paths; one then three two-pack cases). All four full-index diffs byte-identical to exact committed historical changes, independent rehearsal payloads equal after disposable-path normalization, original dirty input status/index and captured bytes preserved. Recovered alternate partition both sides NOT_VALIDATED with joint valid. Missing actual evidence returned NOT_WRITTEN; seven scope/output refusals; external patch mode 0600 on Linux.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-detached-intervention-construction.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "source_revision": "c74a2bace9341d66e0b30999175435289e35f701",
+        "scope": "Exact historical source pairs c1f95ed5->44d2d695, 86868576->75247e50, b497ad7e->56326b11, ef88bdb2->20eb66bd. No active application, target execution or reviewed indexing.",
+        "claim_ceiling": "Actual scoped constructive equivalence, not causal product or cognitive benefit, general security isolation or semantic correctness."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:source-knowledge-codesign-goal-1",
+      "subject": "poss:prospective-source-knowledge-codesign",
+      "predicate": "candidate_opportunity_for",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+      ]
+    },
+    {
+      "id": "rel:source-knowledge-codesign-goal-2",
+      "subject": "poss:prospective-source-knowledge-codesign",
+      "predicate": "candidate_opportunity_for",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+      ]
+    },
+    {
+      "id": "rel:source-knowledge-codesign-combines-intervention",
+      "subject": "poss:prospective-source-knowledge-codesign",
+      "predicate": "derived_from",
+      "object": "poss:prospective-intervention-rehearsal",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "combines",
+        "establishment": "authored"
+      }
+    },
+    {
+      "id": "rel:source-knowledge-codesign-combines-stewardship",
+      "subject": "poss:prospective-source-knowledge-codesign",
+      "predicate": "derived_from",
+      "object": "poss:detached-possibility-stewardship",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "combines",
+        "establishment": "authored"
+      }
+    },
+    {
+      "id": "rel:source-knowledge-codesign-requires-comparison",
+      "subject": "poss:prospective-source-knowledge-codesign",
+      "predicate": "requires_capability",
+      "object": "cap:prospective-definition-comparison",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+      ]
+    },
+    {
+      "id": "rel:source-knowledge-codesign-requires-rehearsal",
+      "subject": "poss:prospective-source-knowledge-codesign",
+      "predicate": "requires_capability",
+      "object": "cap:prospective-intervention-rehearsal",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+      ]
+    },
+    {
+      "id": "rel:source-knowledge-codesign-prediction",
+      "subject": "conseq:prospective-source-knowledge-codesign-value",
+      "predicate": "references",
+      "object": "poss:prospective-source-knowledge-codesign",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+      ]
+    },
+    {
+      "id": "rel:source-knowledge-codesign-realized",
+      "subject": "poss:prospective-source-knowledge-codesign",
+      "predicate": "implemented_by",
+      "object": "cap:prospective-source-knowledge-codesign",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "realizedBy",
+        "establishment": "inferred",
+        "scope": "Bounded implementation; intended beneficiary improvement remains partial."
+      }
+    },
+    {
+      "id": "rel:source-knowledge-codesign-serves",
+      "subject": "cap:prospective-source-knowledge-codesign",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+      ]
+    },
+    {
+      "id": "rel:source-knowledge-codesign-observation",
+      "subject": "observation:prospective-source-knowledge-codesign-20261127",
+      "predicate": "references",
+      "object": "conseq:prospective-source-knowledge-codesign-value",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+      ]
+    },
+    {
+      "id": "rel:existing-pack-codesign-goal",
+      "subject": "poss:existing-pack-source-knowledge-codesign",
+      "predicate": "candidate_opportunity_for",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-alternative-intervention-construction.md"
+      ]
+    },
+    {
+      "id": "rel:existing-pack-codesign-lineage",
+      "subject": "poss:existing-pack-source-knowledge-codesign",
+      "predicate": "derived_from",
+      "object": "poss:prospective-source-knowledge-codesign",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-alternative-intervention-construction.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "combines",
+        "establishment": "authored"
+      }
+    },
+    {
+      "id": "rel:existing-pack-codesign-requires",
+      "subject": "poss:existing-pack-source-knowledge-codesign",
+      "predicate": "requires_capability",
+      "object": "cap:prospective-source-knowledge-codesign",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-alternative-intervention-construction.md"
+      ]
+    },
+    {
+      "id": "rel:existing-pack-codesign-directed-context",
+      "subject": "poss:existing-pack-source-knowledge-codesign",
+      "predicate": "references",
+      "object": "poss:possibility-directed-intervention-rehearsal",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-alternative-intervention-construction.md"
+      ]
+    },
+    {
+      "id": "rel:existing-pack-codesign-prediction",
+      "subject": "conseq:existing-pack-source-knowledge-codesign-value",
+      "predicate": "references",
+      "object": "poss:existing-pack-source-knowledge-codesign",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-alternative-intervention-construction.md"
+      ]
+    },
+    {
+      "id": "rel:existing-pack-codesign-realization",
+      "subject": "poss:existing-pack-source-knowledge-codesign",
+      "predicate": "implemented_by",
+      "object": "cap:existing-pack-source-knowledge-codesign",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-alternative-intervention-construction.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "realizedBy",
+        "establishment": "inferred",
+        "scope": "Staged candidate implementation pending comparison."
+      }
+    },
+    {
+      "id": "rel:existing-pack-codesign-serves",
+      "subject": "cap:existing-pack-source-knowledge-codesign",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-alternative-intervention-construction.md"
+      ]
+    },
+    {
+      "id": "rel:existing-pack-codesign-observation",
+      "subject": "observation:existing-pack-source-knowledge-codesign-20261128",
+      "predicate": "references",
+      "object": "conseq:existing-pack-source-knowledge-codesign-value",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-alternative-intervention-construction.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-goal",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "candidate_opportunity_for",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-source-codesign",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "derived_from",
+      "object": "poss:prospective-source-knowledge-codesign",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-existing-codesign",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "derived_from",
+      "object": "poss:existing-pack-source-knowledge-codesign",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-reconciliation",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "derived_from",
+      "object": "poss:construction-time-possibility-reconciliation",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-definition",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "requires_capability",
+      "object": "cap:prospective-definition-comparison",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-changed-consumers",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "requires_capability",
+      "object": "cap:changed-file-prospective-guard-consumers",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-invariant-consumers",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "requires_capability",
+      "object": "cap:prospective-invariant-consumer-evidence",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-prediction",
+      "subject": "conseq:prospective-call-contract-coherence-value",
+      "predicate": "references",
+      "object": "poss:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-implementation",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "implemented_by",
+      "object": "cap:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-component",
+      "subject": "cap:prospective-call-contract-coherence",
+      "predicate": "implemented_by",
+      "object": "component:prospective-source-byte-analysis",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-serves",
+      "subject": "cap:prospective-call-contract-coherence",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-decision",
+      "subject": "cap:prospective-call-contract-coherence",
+      "predicate": "decided_by",
+      "object": "decision:prospective-call-contract-coherence-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-choice",
+      "subject": "decision:prospective-call-contract-coherence-20261129",
+      "predicate": "references",
+      "object": "poss:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-prior",
+      "subject": "decision:prospective-call-contract-coherence-20261129",
+      "predicate": "references",
+      "object": "decision:review-identity-continuity-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:actual-call-contract-coherence-prediction",
+      "subject": "observation:prospective-call-contract-coherence-20261129",
+      "predicate": "references",
+      "object": "conseq:prospective-call-contract-coherence-value",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:actual-call-contract-coherence-capability",
+      "subject": "observation:prospective-call-contract-coherence-20261129",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:actual-call-contract-coherence-decision",
+      "subject": "observation:prospective-call-contract-coherence-20261129",
+      "predicate": "references",
+      "object": "decision:prospective-call-contract-coherence-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-set-component",
+      "subject": "cap:prospective-call-contract-set",
+      "predicate": "implemented_by",
+      "object": "component:prospective-source-byte-analysis",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-set-goal",
+      "subject": "cap:prospective-call-contract-set",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-set-decision",
+      "subject": "cap:prospective-call-contract-set",
+      "predicate": "decided_by",
+      "object": "decision:prospective-call-contract-set-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-set-prior",
+      "subject": "cap:prospective-call-contract-set",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-set-transformation",
+      "subject": "decision:prospective-call-contract-set-20261129",
+      "predicate": "references",
+      "object": "cap:shared-producer-source-boundary",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-set-prior-possibility",
+      "subject": "decision:prospective-call-contract-set-20261129",
+      "predicate": "references",
+      "object": "poss:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ]
+    },
+    {
+      "id": "rel:actual-prospective-call-contract-set-capability",
+      "subject": "observation:actual-prospective-call-contract-set-20261129",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-set",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:actual-prospective-call-contract-set-decision",
+      "subject": "observation:actual-prospective-call-contract-set-20261129",
+      "predicate": "references",
+      "object": "decision:prospective-call-contract-set-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:actual-prospective-call-contract-set-transformation",
+      "subject": "observation:actual-prospective-call-contract-set-20261129",
+      "predicate": "references",
+      "object": "cap:shared-producer-source-boundary",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-stage-owner",
+      "subject": "cap:prospective-call-contract-stage",
+      "predicate": "implemented_by",
+      "object": "component:prospective-contract-stage-projection",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-stage-layer",
+      "subject": "component:prospective-contract-stage-projection",
+      "predicate": "belongs_to",
+      "object": "layer:knowledge-plane",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-stage-goal",
+      "subject": "cap:prospective-call-contract-stage",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-stage-decision",
+      "subject": "cap:prospective-call-contract-stage",
+      "predicate": "decided_by",
+      "object": "decision:prospective-call-contract-stage-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-stage-prior",
+      "subject": "cap:prospective-call-contract-stage",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-set",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-stage-transformation",
+      "subject": "decision:prospective-call-contract-stage-20261129",
+      "predicate": "references",
+      "object": "cap:shared-producer-source-boundary",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:actual-invariant-reference-composition-set",
+      "subject": "observation:actual-invariant-reference-composition-20261129",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-set",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-optionality-invariant-callers.md",
+        "file:artifacts/history/2026-11-29-generative-source-reference-composition.md"
+      ]
+    },
+    {
+      "id": "rel:actual-invariant-reference-composition-stage",
+      "subject": "observation:actual-invariant-reference-composition-20261129",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-stage",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-optionality-invariant-callers.md",
+        "file:artifacts/history/2026-11-29-generative-source-reference-composition.md"
+      ]
+    },
+    {
+      "id": "rel:coupled-knowledge-codesign-decision",
+      "subject": "cap:coupled-prospective-knowledge-codesign",
+      "predicate": "decided_by",
+      "object": "decision:coupled-prospective-knowledge-codesign-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ]
+    },
+    {
+      "id": "rel:coupled-knowledge-codesign-prior",
+      "subject": "cap:coupled-prospective-knowledge-codesign",
+      "predicate": "references",
+      "object": "cap:existing-pack-source-knowledge-codesign",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ]
+    },
+    {
+      "id": "rel:coupled-knowledge-codesign-goal",
+      "subject": "cap:coupled-prospective-knowledge-codesign",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ]
+    },
+    {
+      "id": "rel:coupled-knowledge-codesign-method",
+      "subject": "decision:coupled-prospective-knowledge-codesign-20261129",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-29-premise-substitution",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ]
+    },
+    {
+      "id": "rel:coupled-knowledge-codesign-reconsideration",
+      "subject": "decision:coupled-prospective-knowledge-codesign-20261129",
+      "predicate": "references",
+      "object": "poss:existing-pack-source-knowledge-codesign",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ]
+    },
+    {
+      "id": "rel:actual-coupled-knowledge-codesign",
+      "subject": "observation:actual-coupled-knowledge-codesign-20261129",
+      "predicate": "references",
+      "object": "cap:coupled-prospective-knowledge-codesign",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ]
+    },
+    {
+      "id": "rel:intervention-composition-joint",
+      "subject": "cap:prospective-knowledge-intervention-composition",
+      "predicate": "references",
+      "object": "cap:coupled-prospective-knowledge-codesign",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-intervention-composition.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:intervention-composition-goal",
+      "subject": "cap:prospective-knowledge-intervention-composition",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-intervention-composition.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:actual-intervention-composition",
+      "subject": "observation:actual-developmental-intervention-composition-20261129",
+      "predicate": "references",
+      "object": "cap:prospective-knowledge-intervention-composition",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-intervention-composition.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:intervention-composition-prior-observation",
+      "subject": "observation:actual-developmental-intervention-composition-20261129",
+      "predicate": "references",
+      "object": "observation:actual-coupled-knowledge-codesign-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-intervention-composition.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:detached-intervention-construction-owner",
+      "subject": "cap:detached-knowledge-intervention-construction",
+      "predicate": "implemented_by",
+      "object": "component:detached-intervention-construction",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:detached-intervention-construction-joint",
+      "subject": "cap:detached-knowledge-intervention-construction",
+      "predicate": "references",
+      "object": "cap:coupled-prospective-knowledge-codesign",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:detached-intervention-construction-composition",
+      "subject": "cap:detached-knowledge-intervention-construction",
+      "predicate": "references",
+      "object": "cap:prospective-knowledge-intervention-composition",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:detached-intervention-construction-goal",
+      "subject": "cap:detached-knowledge-intervention-construction",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:actual-detached-intervention-construction",
+      "subject": "observation:actual-detached-knowledge-intervention-construction-20261129",
+      "predicate": "references",
+      "object": "cap:detached-knowledge-intervention-construction",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    }
+  ]
+}
