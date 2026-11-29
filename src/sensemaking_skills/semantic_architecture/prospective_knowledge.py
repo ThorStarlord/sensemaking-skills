@@ -1,4 +1,4 @@
-"""Bounded source evidence partition for one indexed authored BASE claim.
+"""Bounded source evidence partitions for nominated indexed authored BASE claims.
 
 The caller owns exact BASE retrieval, verified patch digests and contained
 overlay reads. This projection does not index candidate source or assess truth.
@@ -135,3 +135,49 @@ def build_candidate_claim_evidence(
         else "PARTIAL"
     )
     return result
+
+
+def build_candidate_claim_set_evidence(
+    contexts: list[dict[str, Any]], read_stats: Mapping[str, int],
+) -> dict[str, Any]:
+    """Join visible shared paths without combining independent claim judgments."""
+    paths: dict[str, list[dict[str, Any]]] = {}
+    for context in contexts:
+        for source in context["sources"]:
+            paths.setdefault(source["path"], []).append({
+                "claim_id": context["claim_id"],
+                **{key: source[key] for key in (
+                    "role", "status", "basis", "base_sha256", "overlay_sha256", "reason",
+                )},
+            })
+    shared = [
+        {"path": path, "observations": observations}
+        for path, observations in sorted(paths.items()) if len(observations) > 1
+    ]
+    complete = all(context["complete_for_indexed_local_sources"] for context in contexts)
+    if all(context["status"] == "OBSERVED_SOURCE_BYTES" for context in contexts):
+        status = "OBSERVED_SOURCE_BYTES"
+    elif all(context["status"] == "NOT_ASSESSED" for context in contexts):
+        status = "NOT_ASSESSED"
+    else:
+        status = "PARTIAL"
+    return {
+        "scope": "NOMINATED_BASE_AUTHORED_CLAIMS_VISIBLE_LOCAL_SOURCE_FINGERPRINTS",
+        "status": status,
+        "claim_ids": [context["claim_id"] for context in contexts],
+        "claims": contexts,
+        "complete_for_nominated_indexed_local_sources": complete,
+        "shared_returned_source_path_total": len(shared),
+        "shared_returned_sources": shared,
+        "overlay_read_requests": dict(read_stats),
+        "candidate_bytes_indexed": False,
+        "semantic_truth_established": False,
+        "action_authorized": False,
+        "limits": [
+            "Only explicitly nominated exact BASE records are assessed. No affected-claim or relation inventory completeness is established.",
+            "Each claim retains its original fingerprint, source role, authored-entry assessment and omissions; one shared path is not one shared judgment.",
+            "Shared paths include only returned rows; omitted sources and unavailable claims may hide other shared evidence.",
+            "Contained reads share one bounded path cache and byte budget in nomination order; cached unavailable bytes are not retried within this rehearsal.",
+            "No candidate knowledge indexing, current validity, causal impact, acceptance or authorization is established.",
+        ],
+    }

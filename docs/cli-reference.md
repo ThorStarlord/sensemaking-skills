@@ -210,6 +210,12 @@ sources, and reuses the existing normalized authored-entry comparator
 when the original pack changed. Unchanged authored fields/bytes do not
 establish validity; missing sources and bounded omissions are disclosed.
 No hypothetical knowledge is indexed or accepted.
+For a transformation affecting several claims, repeat `--claim-set-evidence
+CLAIM_ID` for 2..8 distinct exact BASE claims instead of `--claim-evidence`.
+The additive `candidate_claim_set_evidence` keeps each claim's own partition,
+groups visible shared paths with per-claim observations, and reuses contained
+overlay reads within one shared budget in nomination order. It reports omissions
+and unavailable claims; shared citations are not shared validity judgments.
 By default it accepts at most eight existing tracked
 regular-file modifications and 256 KiB UTF-8 patch text; structural changes,
 links, binary changes and Git control files are refused. No target code/test
