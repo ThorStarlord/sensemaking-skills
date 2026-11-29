@@ -67,6 +67,25 @@
         "scope": "One actual exact-commit four-method nomination and integrated query comparison.",
         "claim_ceiling": "Observed indexed links and bounded retrieval, not independent learning or composition effectiveness."
       }
+    },
+    {
+      "id": "observation:integrated-composition-evidence-20261128",
+      "kind": "observation",
+      "statement": "Actual run 46192721424 on 88532d38 passed six-path rehearsal, seven unchanged focal guards, three identical fixed-target default payloads, prior nominated payload unchanged apart from the added section, and integrated outline/ecology nomination exactly equal to direct. Four nominees projected, discovery omitted four. Three shared records and one direct lesson link returned with ten relation witnesses checked against exact explain; shared decision/outcome linked to three used lessons, not adaptation-object check; substitution episode was a later record for gates and source for substitution. Both directions of the direct lesson relation matched its exact ID. Missing historical and non-method nominations disclosed; option scope/bounds refused. Actual transformed-source lane preserved seven guards, unique helper and one direct source-digested call at method_adaptation.py:431, three matcher references and one-hop lexical route, no former retrieval/architecture route within bounds. Canonical validation 46192746674, distribution 46192746623 and PR reentry 46192732191 passed.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-method-composition-evidence.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ],
+      "attributes": {
+        "source_revision": "88532d382d62cebf484a051eaa2492e7ab62e33d",
+        "scope": "Actual source-qualified integrated composition projection and same-agent decision eb6aef4 using prior shared evidence and lineage.",
+        "claim_ceiling": "Observed bounded retrieval, preservation and attributed procedure choice, not independent cognitive improvement, causal method effect or universal applicability."
+      }
     }
   ],
   "relations": [
@@ -210,6 +229,62 @@
       "subject": "decision:integrated-method-composition-evidence-20261128",
       "predicate": "references",
       "object": "lesson:method-adaptation-check-procedure-not-only-outcome",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md"
+      ]
+    },
+    {
+      "id": "rel:actual-integrated-composition-capability",
+      "subject": "observation:integrated-composition-evidence-20261128",
+      "predicate": "references",
+      "object": "cap:integrated-method-composition-evidence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:actual-integrated-composition-decision",
+      "subject": "observation:integrated-composition-evidence-20261128",
+      "predicate": "references",
+      "object": "decision:integrated-method-composition-evidence-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md",
+        "file:artifacts/history/2026-11-28-adaptive-method-composition.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:actual-integrated-composition-method-1",
+      "subject": "observation:integrated-composition-evidence-20261128",
+      "predicate": "references",
+      "object": "lesson:separate-construction-from-learning-qualification-gates",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md"
+      ]
+    },
+    {
+      "id": "rel:actual-integrated-composition-method-2",
+      "subject": "observation:integrated-composition-evidence-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-27-equivalent-execution-substitution",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-method-composition-evidence.md"
+      ]
+    },
+    {
+      "id": "rel:actual-integrated-composition-method-3",
+      "subject": "observation:integrated-composition-evidence-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-source-context-comparison-adaptation",
       "epistemic_status": "declared",
       "evidence_refs": [
         "file:artifacts/history/2026-11-28-method-composition-evidence.md"
