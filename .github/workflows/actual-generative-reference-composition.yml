@@ -1,0 +1,175 @@
+name: Actual shared reference composition (execution only)
+on:
+  push:
+    branches: [claude/generative-source-reference-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  actual-composition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASE: "ab646b9ac95c06fe533cf27653d4c3f7f7b6a324"
+      CANDIDATE: "fa17bf82bf1da28033c527e372def27820fe8ad6"
+      PROVIDER: "dca7158fc1bce55a5cdb9bcd79613928cb0e9fb5"
+      OLD_ARCH: "3d6dbe70d6e5c4d94de304fa58a4a98c4d78faf8"
+      B: "2e90643ad91449e5631f37b0639ff17a4a5fbaed"
+      C: "0614847ace6e0409b8238d82aea6d9f7ba67d45f"
+      ABSENT_BASE: "3a247510c1b5637090076ed6625228d59077ed1d"
+      ABSENT_CANDIDATE: "9a68e83dd1c0917c599639eaa59b14909b17c4c8"
+      PACK: ".sensemaking/knowledge/prospective-source-knowledge-codesign.json"
+      AUTHORED: "src/sensemaking_skills/semantic_architecture/authored_identity.py"
+      ACCESS: "src/sensemaking_skills/semantic_architecture/source_access.py"
+      RELATIONS: "src/sensemaking_skills/semantic_architecture/source_relationships.py"
+      STAGE: "src/sensemaking_skills/semantic_architecture/prospective_stage.py"
+      REHEARSAL: "src/sensemaking_skills/patch_rehearsal.py"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual committed source operands and full standalone views
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          for choice in B C; do
+            git diff --no-ext-diff --no-textconv --no-renames "$OLD_ARCH" "${!choice}" -- "$AUTHORED" "$ACCESS" > "$RUNNER_TEMP/$choice.patch"
+          done
+          git diff --no-ext-diff --no-textconv --no-renames "$ABSENT_BASE" "$ABSENT_CANDIDATE" -- > "$RUNNER_TEMP/absent.patch"
+          for impl in BASE CANDIDATE; do
+            git checkout --detach "${!impl}"
+            IMPL="$impl" python - <<'PY'
+          import collections,json,os,subprocess
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture import source_relationships as sr
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);root=p/"target"
+          old_parse=sr._parse;old_checkout=sr.temporary_commit_checkout
+          stats=collections.Counter();paths=collections.Counter()
+          def parse(checkout,tracked,relative):
+              stats["parse_requests"]+=1;paths[relative]+=1
+              return old_parse(checkout,tracked,relative)
+          def materialize(*a,**kw):
+              stats["materializations"]+=1
+              return old_checkout(*a,**kw)
+          sr._parse=parse;sr.temporary_commit_checkout=materialize
+          def reset():stats.clear();paths.clear()
+          def subset(x):
+              s=x["symbol_context"]
+              return {"target":x["target"],"target_parse_error":x["target_parse_error"],"symbol_context":None if s is None else {"direct_references":s["direct_references"],"counts":{k:s["counts"][k] for k in ("direct_references","parse_failures")},"star_import_observed":s["star_import_observed"]}}
+          scenarios=[
+              ("historical",e["OLD_ARCH"],[(e["AUTHORED"],"tracked_authored_claim_ids"),(e["ACCESS"],"producer_git_text")]),
+              ("current",e["BASE"],[(e["RELATIONS"],"build_source_relationships"),(e["RELATIONS"],"_symbol_context"),(e["ACCESS"],"temporary_commit_checkout"),(e["REHEARSAL"],"rehearse_patch")]),
+          ]
+          rows={};summary={}
+          for name,ref,focuses in scenarios:
+              tracked=[x for x in subprocess.check_output(["git","ls-tree","-r","--name-only",ref],text=True).splitlines() if x.endswith(".py")]
+              for limit in (1,100):
+                  reset()
+                  full=[sr.build_source_relationships(root,ref,path,symbol=symbol,limit=limit) for path,symbol in focuses]
+                  key=name+"_"+str(limit)
+                  rows[key]=full
+                  summary[key]={"full":dict(stats),"tracked_python_files":len(tracked),"focuses":len(focuses)}
+                  if e["IMPL"]=="CANDIDATE":
+                      reset()
+                      batch=sr.build_committed_direct_reference_set(root,ref,focuses,limit=limit)
+                      assert list(batch)==focuses
+                      assert [batch[x] for x in focuses]==[subset(x) for x in full],key
+                      assert stats["materializations"]==1 and stats["parse_requests"]==len(tracked)
+                      assert set(paths)==set(tracked) and max(paths.values())==1
+                      summary[key]["shared"]=dict(stats)
+          (p/(e["IMPL"]+".source.json")).write_text(json.dumps(rows,sort_keys=True))
+          (p/(e["IMPL"]+".counts.json")).write_text(json.dumps(summary,sort_keys=True))
+          print("ACTUAL_SOURCE_OPERANDS="+json.dumps({"implementation":e["IMPL"],"scenarios":summary}))
+          PY
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          a,b=[json.loads((p/(x+".source.json")).read_text()) for x in ("BASE","CANDIDATE")]
+          assert a==b,[k for k in a if a[k]!=b[k]]
+          print("ACTUAL_STANDALONE_RESULT="+json.dumps({"equal_payloads":sum(map(len,a.values())),"exact_batch_subsets":sum(map(len,a.values()))}))
+          PY
+      - name: Compare actual #1085 invariant-stage and absent-source payloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          for impl in BASE CANDIDATE; do
+            git checkout --detach "${!impl}"
+            IMPL="$impl" python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);root=p/"target"
+          shared=(e["AUTHORED"],e["ACCESS"])
+          focuses=(shared[0]+"#tracked_authored_claim_ids",shared[1]+"#producer_git_text")
+          results={}
+          for choice in ("B","C"):
+              common=dict(repo=root,ref=e["OLD_ARCH"],patch_file=p/(choice+".patch"),call_contract_focuses=focuses,call_contract_stage_paths=shared)
+              for limit in (1,100):
+                  q=rehearse_patch(**common,limit=limit,include_unchanged_contract_consumers=True)
+                  results[choice+"_"+str(limit)]=q
+                  if limit==100:
+                      group=next(g for g in q["candidate_call_contract_set"]["focuses"][0]["context"]["call_groups"] if g["scope"]=="OTHER_UNCHANGED_FILES")
+                      assert len(group["calls"])==3
+                      assert all(c["against_candidate"]["status"]==("BINDABLE_BY_DECLARATION" if choice=="B" else "SHAPE_MISMATCH") for c in group["calls"])
+          results["default"]=rehearse_patch(repo=root,ref=e["OLD_ARCH"],patch_file=p/"B.patch",limit=100)
+          q=rehearse_patch(repo=root,ref=e["ABSENT_BASE"],patch_file=p/"absent.patch",limit=100,knowledge_update=e["PACK"],call_contract_focuses=(e["STAGE"]+"#project_call_contract_stage",e["REHEARSAL"]+"#rehearse_patch"),call_contract_stage_paths=(e["REHEARSAL"],),include_unchanged_contract_consumers=True)
+          assert q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID"
+          group=next(g for g in q["candidate_call_contract_set"]["focuses"][0]["context"]["call_groups"] if g["scope"]=="OTHER_UNCHANGED_FILES")
+          assert group["inventory"]=="NOT_ASSESSED" and group["source_verification"]["reason"]=="ABSENT_BASE_SOURCE" and not group["calls"]
+          results["absent"]=q
+          (p/(e["IMPL"]+".rehearsal.json")).write_text(json.dumps(results,sort_keys=True))
+          PY
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          a,b=[json.loads((p/(x+".rehearsal.json")).read_text()) for x in ("BASE","CANDIDATE")]
+          assert a==b,[k for k in a if a[k]!=b[k]]
+          print("ACTUAL_REHEARSAL_RESULT="+json.dumps({"equal_payloads":len(a),"bounded_and_full_B_C":True,"absent_base_disclosure":True,"co_design_preflight":True}))
+          PY
+      - name: Rehearse the real provider-first architecture of this change
+        shell: bash
+        run: |
+          set -euo pipefail
+          git checkout --detach "$CANDIDATE"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- "$RELATIONS" "$REHEARSAL" > "$RUNNER_TEMP/feature.patch"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          from sensemaking_skills.semantic_architecture.prospective_stage import project_call_contract_stage
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);root=p/"target";paths=(e["RELATIONS"],e["REHEARSAL"])
+          def blob(ref,path):return subprocess.check_output(["git","show",ref+":"+path])
+          def digest(raw):return hashlib.sha256(raw).hexdigest()
+          before={x:blob(e["BASE"],x) for x in paths};after={x:blob(e["CANDIDATE"],x) for x in paths}
+          q=rehearse_patch(repo=root,ref=e["BASE"],patch_file=p/"feature.patch",limit=100,call_contract_focuses=(paths[0]+"#build_committed_direct_reference_set",paths[1]+"#rehearse_patch"),call_contract_stage_paths=paths[:1])
+          for f in q["files"]:
+              assert f["before_sha256"]==digest(before[f["path"]]) and f["after_sha256"]==digest(after[f["path"]]) and f["python_syntax"]=="PASS"
+          for f in q["candidate_call_contract_stage"]["file_versions"]:assert f["source_sha256"]==digest(blob(e["PROVIDER"],f["path"]))
+          summary={}
+          for name,selected in (("provider_first",paths[:1]),("consumer_first",paths[1:]),("complete",paths)):
+              s=project_call_contract_stage(q["candidate_call_contract_set"],before,after,selected)
+              rows=[c for c in s["focuses"][0]["calls"] if c["caller_path"]==paths[1]]
+              if name=="provider_first":assert not rows
+              else:
+                  assert len(rows)==1 and rows[0]["assessment"]["status"]==("NOT_ASSESSED" if name=="consumer_first" else "BINDABLE_BY_DECLARATION")
+              assert not any(s[k] for k in ("intermediate_patch_applied","intermediate_syntax_validated","intermediate_knowledge_preflight_established","runtime_binding_established","action_authorized"))
+              summary[name]=s["focuses"][0]["assessment_counts"]
+          print("ACTUAL_GENERATIVE_PATH="+json.dumps({"focus_counts":summary,"provider_exact_bytes":True,"source_files":len(q["files"]),"no_authority":True}))
+          PY
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-generative-reference-composition
+          path: ${{ runner.temp }}/*.json
