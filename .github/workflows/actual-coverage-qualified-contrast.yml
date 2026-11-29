@@ -1,0 +1,117 @@
+name: Actual coverage-qualified assumption contrast (execution only)
+on:
+  push:
+    branches: [claude/premise-coverage-qualified-contrast-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "9a95a17c3be74ff2dba2799a49fc5bb59ec111c8"
+      CANDIDATE: "c064828ffcdd132a4ba210ddfddadea2be08806f"
+      HISTORICAL: "13bc8a2f9cdcac759778cc429dfdde1ef564ef9c"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Actual fixed-target contrast, exact evidence and bounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          for impl in BASE CANDIDATE; do
+            git checkout --detach "${!impl}"
+            IMPL="$impl" python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_workspace_query
+          from sensemaking_skills.possibility_contrast import build_possibility_contrast
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);root=p/"target";rows={}
+          for target in ("BASE","HISTORICAL"):
+              for goal in ("goal:compounding-product-knowledge","goal:domain-general-cognitive-development"):
+                  for limit in (2,100):
+                      kw=dict(repo=root,ref=e[target],repository="ThorStarlord/sensemaking-skills",index_dir=p/"index",operation="possibility-ecology",subject=goal,limit=limit)
+                      run_workspace_query(**kw)
+                      q=run_workspace_query(**kw)
+                      ecology=q["possibility_ecology"]
+                      initial=build_possibility_contrast(ecology,{"scenarios":[{"id":"base"}]})
+                      names=[a["claim_id"] for a in initial["assumptions"]]
+                      doc={"scenarios":[{"id":"base"}]+[{"id":"negate-"+str(i),"negated":[a]} for i,a in enumerate(names)]+[{"id":"hold-"+str(i),"held":[a]} for i,a in enumerate(names)]}
+                      contrast=build_possibility_contrast(ecology,doc)
+                      key=target+"_"+goal+"_"+str(limit)
+                      rows[key]={"ecology":q,"contrast":contrast}
+          (p/(e["IMPL"]+".json")).write_text(json.dumps(rows,sort_keys=True))
+          PY
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_workspace_query
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);root=p/"target"
+          before,after=[json.loads((p/(x+".json")).read_text()) for x in ("BASE","CANDIDATE")]
+          totals={"moved_negative_occurrences":0,"new_unassessed_pair_occurrences":0,"positive_negations_preserved":0,"positive_pair_occurrences_preserved":0,"qualified_negative_pairs":0}
+          comparisons={}
+          for key in before:
+              assert before[key]["ecology"]==after[key]["ecology"],key
+              eco=before[key]["ecology"]["possibility_ecology"];a=before[key]["contrast"];b=after[key]["contrast"]
+              for field in a:
+                  if field not in {"scenario_results","shared_assumptions","explicit_limits"}:assert a[field]==b[field],(key,field)
+              views={c["claim_id"]:c for c in eco["candidates"]+eco["descendant_goal_candidates"]}
+              moved=0;unknown_pairs=0
+              for old,new in zip(a["scenario_results"],b["scenario_results"],strict=True):
+                  for field in old:
+                      if field not in {"affected","unaffected","unassessed","counts"}:assert old[field]==new[field],(key,field)
+                  assert old["affected"]==new["affected"],(key,old["id"])
+                  totals["positive_negations_preserved"]+=len(old["affected"])
+                  lookup={c["claim_id"]:c for k in ("affected","unaffected","unassessed") for c in new[k]}
+                  old_rows=[c for k in ("affected","unaffected","unassessed") for c in old[k]]
+                  assert len(lookup)==len(old_rows)
+                  for row in old_rows:
+                      expect=dict(row)
+                      if row["state"]=="NOT_ASSESSED":
+                          expect["reason"]="NO_VISIBLE_ASSUMPTION_RELATION"
+                      elif row["state"]=="UNAFFECTED" and old["negated"] and views[row["claim_id"]]["relationship_omitted"]>0:
+                          expect["state"]="NOT_ASSESSED";expect["reason"]="NEGATED_ASSUMPTION_COVERAGE_PARTIAL";moved+=1
+                      assert lookup[row["claim_id"]]==expect,(key,old["id"],row,lookup[row["claim_id"]])
+                  assert new["counts"]=={k:len(new[k]) for k in ("affected","unaffected","unassessed","conflicts")}
+              for old,new in zip(a["shared_assumptions"],b["shared_assumptions"],strict=True):
+                  for field in ("assumption_id","statement","candidate_ids"):assert old[field]==new[field]
+                  for previous,pair in zip(old["pairs"],new["pairs"],strict=True):
+                      assert previous["candidates"]==pair["candidates"]
+                      l,r=pair["candidates"]
+                      visible=any(w["other_claim_id"]==r for w in views[l]["relationships"]) or any(w["other_claim_id"]==l for w in views[r]["relationships"])
+                      assert visible is previous["direct_relation"]
+                      if visible:
+                          assert pair["direct_relation"] is True;totals["positive_pair_occurrences_preserved"]+=1
+                      elif views[l]["relationship_omitted"] and views[r]["relationship_omitted"]:
+                          assert pair["direct_relation"] is None;unknown_pairs+=1
+                      else:
+                          assert pair["direct_relation"] is False;totals["qualified_negative_pairs"]+=1
+                  assert new["pairs_not_assessed"]==[w["candidates"] for w in new["pairs"] if w["direct_relation"] is None]
+                  assert new["pairs_without_direct_relation"]==[w["candidates"] for w in new["pairs"] if w["direct_relation"] is False]
+                  assert new["assessment"]==("UNREPRESENTED_COMBINATION" if new["pairs_without_direct_relation"] else "NOT_ASSESSED" if new["pairs_not_assessed"] else "RELATED")
+              totals["moved_negative_occurrences"]+=moved;totals["new_unassessed_pair_occurrences"]+=unknown_pairs
+              comparisons[key]={"candidates":a["candidate_count"],"scenarios":a.get("scenario_count",0),"moved_partial_negatives":moved,"unassessed_pairs":unknown_pairs}
+              assert not b["action_authorized"] and not b["selection_performed"] and not b["semantic_truth_established"]
+          assert comparisons["BASE_goal:compounding-product-knowledge_100"]["moved_partial_negatives"]==7
+          assert comparisons["BASE_goal:domain-general-cognitive-development_100"]["moved_partial_negatives"]==7
+          assert comparisons["HISTORICAL_goal:compounding-product-knowledge_100"]["moved_partial_negatives"]==3
+          assert comparisons["HISTORICAL_goal:domain-general-cognitive-development_100"]["moved_partial_negatives"]==3
+          assert totals["new_unassessed_pair_occurrences"]>0 and totals["positive_negations_preserved"]>0
+          print("ACTUAL_CONTRAST_RESULT="+json.dumps({"comparisons":comparisons,"totals":totals,"equal_ecology_payloads":len(before),"no_authority":True}))
+          PY
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-coverage-qualified-contrast
+          path: ${{ runner.temp }}/*.json
