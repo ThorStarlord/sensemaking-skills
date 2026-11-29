@@ -1,0 +1,792 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "poss:prospective-intervention-rehearsal",
+      "kind": "opportunity",
+      "statement": "An agent can turn a concrete proposed software change into a temporary source-qualified intervention, verify its mechanical applicability, and inspect the governing product knowledge and architecture that the intervention touches without applying it to the active checkout or adopting hypothetical source as reviewed truth.",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/explorations/2026-11-02-generative-depth-repository-knowledge.md",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md",
+        "file:artifacts/history/2026-11-27-generative-strategic-intelligence.md",
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-DRAFT.json"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "concept": "ProductPossibility",
+        "title": "Prospective intervention rehearsal",
+        "origin": {
+          "ref": "artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+          "date": "2026-11-27",
+          "author": "active ChatGPT coding agent"
+        },
+        "dimensions": {
+          "alignment": {
+            "value": "ALIGNED",
+            "basis": "ADR 0038 couples worthwhile prospective development with grounded engineering and agent-owned authority."
+          },
+          "ambition": {
+            "value": "SUBSTANTIAL",
+            "basis": "A new intervention workflow combines actual proposed source transformation and existing architectural/strategic review, instead of merely retrieving or recording a possibility."
+          },
+          "horizon": {
+            "value": "FORESEEABLE",
+            "basis": "Existing disposable exact-commit checkout, rename patch mechanics and worktree-aware review already supply the substrate."
+          },
+          "realization": {
+            "value": "PARTIALLY_IMPLEMENTED",
+            "establishment": "observed",
+            "basis": "Actual run 46092945771 exercised the source-pinned command on a genuine existing-file containment repair, verified the exact candidate bytes and syntax, returned BASE-only review with an uncited-path gap, and refused the actual inapplicable reverse and structural changes. More general interventions, runtime evidence and independent decision benefit remain unestablished.",
+            "observation_ref": "artifacts/history/2026-11-27-generative-strategic-intelligence.md",
+            "history": [
+              {
+                "value": "HYPOTHETICAL",
+                "basis": "Current refactor rename preview handles one transformation, and worktree review handles changes already present in a checkout; no direct input-patch rehearsal consumer exists at the source.",
+                "establishment": "inferred",
+                "assessed_ref": "a9fc89c718e6bac3ee13fa7c7f32618b4b95ce2b"
+              }
+            ]
+          }
+        },
+        "disposition_history": [
+          {
+            "value": "EXPLORATORY",
+            "date": "2026-11-27",
+            "authority": "agent-authored synthesis under current delegated mission",
+            "source": "artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+            "rationale": "Use architectural exaptation: recombine the proven patch-only rename preview with committed-baseline worktree review and candidate reconsideration. Instead of a new reasoning engine or applying an agent's design to its active worktree, rehearse an explicit bounded text patch in a disposable exact-source checkout; obtain mechanical applicability, actual changed paths, and original reviewed context. The real candidate at 8e93f127 fixes a source-containment omission discovered while exploring refactor preview. This is a substantive source-level construction responsibility, not another value or receipt display."
+          },
+          {
+            "value": "SELECTED",
+            "date": "2026-11-27",
+            "authority": "agent construction selection under owner's ongoing self-development mandate",
+            "source": "artifacts/history/2026-11-27-generative-strategic-intelligence.md",
+            "rationale": "Recombine existing rename preview and BASE-only worktree review into concrete bounded intervention rehearsal; use an independently warranted real repair, retain manual fallback and outcome limits."
+          }
+        ],
+        "assessed_ref": "b00daad1ccf8c0874c235117f3d2fbe117898399",
+        "synthesis_basis": "Use architectural exaptation: recombine the proven patch-only rename preview with committed-baseline worktree review and candidate reconsideration. Instead of a new reasoning engine or applying an agent's design to its active worktree, rehearse an explicit bounded text patch in a disposable exact-source checkout; obtain mechanical applicability, actual changed paths, and original reviewed context. The real candidate at 8e93f127 fixes a source-containment omission discovered while exploring refactor preview. This is a substantive source-level construction responsibility, not another value or receipt display.",
+        "value_hypothesis": "A coding agent assessing a concrete proposed intervention can obtain mechanically applied patch evidence and its reviewed baseline architecture/product context before changing its active checkout, without manually coordinating separate disposable-worktree and review operations.",
+        "revisit_when": "A real later agent compares alternative concrete interventions or encounters an unsupported patch class that materially changes a valuable decision; or file:src/sensemaking_skills/patch_rehearsal.py changes.",
+        "counterevidence": "Existing commands can be manually composed. The first exercise uses an already warranted repair, so the new tool cannot be credited with discovering the defect or improving independent strategic judgment. More powerful arbitrary patch execution would increase authority and security risks.",
+        "claim_ceiling": "Observed one actual patch rehearsal, explicit refusal behavior and prospective producer/preflight, not established runtime behavior, semantic correctness, improved judgment or comparative benefit.",
+        "agent_owned": true
+      }
+    },
+    {
+      "id": "conseq:prospective-intervention-rehearsal-value",
+      "kind": "hypothesis",
+      "statement": "A coding agent assessing a concrete proposed intervention can obtain mechanically applied patch evidence and its reviewed baseline architecture/product context before changing its active checkout, without manually coordinating separate disposable-worktree and review operations.",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/explorations/2026-11-02-generative-depth-repository-knowledge.md",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "concept": "ConsequenceHypothesis",
+        "source_possibility": "poss:prospective-intervention-rehearsal",
+        "category": "benefit",
+        "analysis_ref": "artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "source_revision": "a9fc89c718e6bac3ee13fa7c7f32618b4b95ce2b",
+        "origin": {
+          "ref": "artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+          "date": "2026-11-27",
+          "author": "active ChatGPT coding agent"
+        },
+        "value_frame": {
+          "beneficiary": "An authorized software-development agent exploring or reviewing a concrete intervention on an established repository.",
+          "criterion": "Expand what an agent can safely rehearse and decide before committing: one actual source intervention with preserved baseline evidence and no active checkout edit, not another context display alone.",
+          "comparison_baseline": "Existing manual detached checkout, git apply and workspace-review-context --include-worktree; or apply in the active checkout and then inspect existing context. The manual isolated route remains viable.",
+          "expected_observation": "An actual proposed patch for a real contained-source repair applies to the exact original base in an isolated worktree. The returned changed paths, before/after hashes, Python syntax status and BASE-only review context describe that actual intervention. The active checkout remains unchanged; a second non-applicable input fails closed. Existing source limitations and no authority remain explicit.",
+          "would_change_decision_if": "The mechanism cannot prove its changed-path scope, reads or changes unrelated files, treats hypothetical code as indexed intent, or subsequent agents find ordinary manual rehearsal equally suitable for the decision.",
+          "cost_and_downside": "A temporary checkout and derived index, bounded patch size and file count, plus Git application and syntax parsing; cannot handle additions, deletions, renames, binary patches, mode changes or Git control files in v1. Does not establish runtime behavior or execute target code."
+        },
+        "assumptions": [
+          "con:agent-owns-semantic-control"
+        ],
+        "mechanism": "Use architectural exaptation: recombine the proven patch-only rename preview with committed-baseline worktree review and candidate reconsideration. Instead of a new reasoning engine or applying an agent's design to its active worktree, rehearse an explicit bounded text patch in a disposable exact-source checkout; obtain mechanical applicability, actual changed paths, and original reviewed context. The real candidate at 8e93f127 fixes a source-containment omission discovered while exploring refactor preview. This is a substantive source-level construction responsibility, not another value or receipt display.",
+        "counterevidence": "Existing commands can be manually composed. The first exercise uses an already warranted repair, so the new tool cannot be credited with discovering the defect or improving independent strategic judgment. More powerful arbitrary patch execution would increase authority and security risks.",
+        "would_change_decision_if": "The mechanism cannot prove its changed-path scope, reads or changes unrelated files, treats hypothetical code as indexed intent, or subsequent agents find ordinary manual rehearsal equally suitable for the decision.",
+        "claim_ceiling": "Prospectively authored candidate and original evaluation frame; no implementation, measured value, causal improvement, semantic verification or action authorization inferred."
+      }
+    },
+    {
+      "id": "cap:prospective-intervention-rehearsal",
+      "kind": "capability",
+      "statement": "An agent can supply a bounded explicit text patch, apply it in a disposable exact-commit checkout, mechanically verify its scope and recover original BASE-only product/architectural review and candidate reconsideration signals without editing the active checkout.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/patch_rehearsal.py",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-27-generative-strategic-intelligence.md"
+      ],
+      "attributes": {
+        "scope": "1..8 existing tracked regular-file modifications, <=256 KiB UTF-8 patch, actual Git applicability and changed Python syntax; committed BASE knowledge only.",
+        "claim_ceiling": "Observed source and one source-pinned actual rehearsal; no runtime correctness, semantic validity, general security isolation, automatic decision or independent benefit."
+      }
+    },
+    {
+      "id": "cap:source-contained-rename-preview",
+      "kind": "capability",
+      "statement": "Patch-only Python top-level symbol rename preview computes and checks direct syntactic edits in a disposable committed checkout; non-Python mention inspection uses the same contained tracked source guard as Python parsing, refusing linked or unreadable source files.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:artifacts/history/2026-11-27-generative-strategic-intelligence.md"
+      ],
+      "attributes": {
+        "scope": "Direct syntactic rename and bounded non-Python mention inspection; source containment repair candidate checked by actual patch rehearsal and source review.",
+        "claim_ceiling": "Historical actual rename path and source-reviewed containment guard; no independent exploit reproduction, runtime safety guarantee or universal rename coverage."
+      }
+    },
+    {
+      "id": "observation:prospective-intervention-rehearsal-20261127",
+      "kind": "observation",
+      "statement": "Scoped assessment (PARTIALLY_OBSERVED): At exact feature revision b00daad1, actual run 46092945771 rehearsed the real containment repair against a9fc89c7 and matched the before/after file digests to the original and repair commits. Python syntax passed and BASE review returned the actual changed path without indexing patched bytes; the file had no reviewed source-fingerprint links. The reverse patch and structural feature patch were refused. The active feature checkout remained clean at its original HEAD.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-27-generative-strategic-intelligence.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-strategic-intelligence.md",
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ],
+      "attributes": {
+        "consequence_ref": "conseq:prospective-intervention-rehearsal-value",
+        "assessment_status": "PARTIALLY_OBSERVED",
+        "observed_effect": "At exact feature revision b00daad1, actual run 46092945771 rehearsed the real containment repair against a9fc89c7 and matched the before/after file digests to the original and repair commits. Python syntax passed and BASE review returned the actual changed path without indexing patched bytes; the file had no reviewed source-fingerprint links. The reverse patch and structural feature patch were refused. The active feature checkout remained clean at its original HEAD.",
+        "assessed_at_revision": "b00daad1ccf8c0874c235117f3d2fbe117898399",
+        "scope": "One genuine single-file repair, its actual reverse and structural feature diff at the same exact base, using the current agent and isolated hosted execution.",
+        "counterevidence": "The actual repair warrant came from direct source reading before the command was built. BASE context had no reviewed fingerprint link to the repaired file, and a manual disposable checkout plus existing review is a viable alternative. No measured efficiency, cross-platform behavior, security exploit prevention or independent decision improvement.",
+        "claim_ceiling": "Actual patch application, exact byte evidence, refusal and scoped review recovery; not causal or comparative beneficiary benefit."
+      }
+    },
+    {
+      "id": "cap:prospective-behavioral-contract-rehearsal",
+      "kind": "capability",
+      "statement": "An explicitly selected changed Python file and top-level symbol in a disposable patch rehearsal expose source-digested BASE/overlay guard differences and same-file explicit consumer keyword witnesses, separately from committed BASE-only cross-file review.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/patch_rehearsal.py",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-guard-contract-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Paired --source-path/--source-symbol, one actual changed Python file, existing patch/guard/reference bounds, existing single-pack modes compose; candidate bytes are not indexed or executed.",
+        "claim_ceiling": "Observed public historical seven-path existing-pack rehearsal and actual three-file source self-rehearsal; same-file syntax only, no candidate cross-file dependency resolution, runtime correctness, semantic equivalence, coverage, measured benefit or independent cognitive improvement."
+      }
+    },
+    {
+      "id": "observation:prospective-behavioral-contract-rehearsal-20261128",
+      "kind": "observation",
+      "statement": "Actual hosted run 46178321003 on product f96d1a6d recovered 9 BASE and 10 overlay guards, 8 matched occurrences, three differing groups and the exact new/existing pack keyword witnesses from the actual seven-file #1019 patch; the separate existing-pack preflight remained MECHANICALLY_VALID and committed review BASE-only. On the actual three-file implementation diff, eleven prior rehearse_patch guards matched and four new focus-validation guards were visible. No same-file consumer of that function was returned on either side; the changed public CLI is outside that candidate scope.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-prospective-guard-contract-rehearsal.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-guard-contract-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "source_revision": "f96d1a6db09587ca93dd876847ba6553c93e1ec1",
+        "scope": "Fixed historical bfa213c6 to 86868576 patch and exact three-file source diff 2b77dc00 to f96d1a6d; same-agent actual use.",
+        "claim_ceiling": "Observed mechanical rehearsal, exact byte identities, guard/keyword syntax, prior-result preservation and focus refusal. No proof of runtime behavior, acceptance, code execution, coverage, independent decision improvement or comparative efficiency."
+      }
+    },
+    {
+      "id": "cap:changed-file-prospective-guard-consumers",
+      "kind": "capability",
+      "statement": "A focal prospective behavioral rehearsal exposes direct import and explicit keyword witnesses in other verified changed Python files, separately for BASE and disposable candidate source, without indexing or executing candidate bytes.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/patch_rehearsal.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-changed-file-prospective-consumers.md",
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Other changed Python paths only; tests/ excluded; bounded direct import and syntactic name/attribute call references, exact file digests, separate same-file and committed BASE context.",
+        "claim_ceiling": "Actual three-file #1035 historical source patch and seven-file #1019 existing-pack rehearsal at product 7ea0d8ad; no unchanged candidate consumer assessment, runtime binding, transitive effects, test coverage or independent cognition."
+      }
+    },
+    {
+      "id": "observation:changed-file-prospective-guard-consumers-20261128",
+      "kind": "observation",
+      "statement": "Actual run 46182702107 on product 7ea0d8ad recovered the actual changed semantic_cli.py import at line 790 and call at 793 with source_path and source_symbol explicit keyword witnesses for four new rehearse_patch guards. The BASE CLI had one direct reference and no changed-keyword witness. Exact before/after source digests, limited PARTIAL, one-file slice with zero other changed paths, prior same-file results and seven-path existing-pack rehearsal were verified.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-changed-file-prospective-consumers.md",
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "source_revision": "7ea0d8ad886e6a68bc8c515a4956af9d4fecd952",
+        "scope": "One actual fixed three-file historical intervention, its real focal-only slice, bound, and historical seven-path co-design; same-agent actual use.",
+        "claim_ceiling": "Observed source syntax and preservation of scoped rehearsal, not binding, runtime correctness, measured improvement or independent cognitive benefit."
+      }
+    },
+    {
+      "id": "component:prospective-source-byte-analysis",
+      "kind": "component",
+      "statement": "Prospective source byte analysis owns focal guard and same-file/changed-file consumer projections over caller-verified BASE and overlay bytes; patch rehearsal owns application and byte identity.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_source.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ],
+      "attributes": {
+        "owned_paths": [
+          "src/sensemaking_skills/semantic_architecture/prospective_source.py"
+        ],
+        "scope": "Pure prospective projection, no checkout reads, candidate indexing or execution; local entrypoint limit preserves literal source hints."
+      }
+    },
+    {
+      "id": "component:shared-python-source-syntax",
+      "kind": "component",
+      "statement": "Shared Python source syntax owns path and import spelling, direct named/attribute references, bounded explicit call-site syntax and guard-consumer witness matching reused by committed and prospective analysis.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/source_syntax.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ],
+      "attributes": {
+        "owned_paths": [
+          "src/sensemaking_skills/semantic_architecture/source_syntax.py"
+        ],
+        "scope": "Pure supplied-source primitives; no Git/source acquisition or module/binding resolution; entrypoint limit policy remains with each consumer."
+      }
+    },
+    {
+      "id": "decision:prospective-source-ownership-20261128",
+      "kind": "decision",
+      "statement": "Select shared pure syntax and separate prospective byte-analysis ownership (B) over local extraction that retains the prospective-to-committed-discovery source route (A). Preserve local literal entrypoint limits after actual evidence regression.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ],
+      "attributes": {
+        "selected": "B",
+        "alternatives": [
+          "A: local prospective extraction retaining committed discovery helper dependency",
+          "B: shared pure syntax plus prospective byte analysis"
+        ],
+        "authority": "delegated ordinary engineering construction",
+        "claim_ceiling": "Source-qualified bounded comparative architecture selection; no runtime dependency absence or independent cognitive benefit."
+      }
+    },
+    {
+      "id": "observation:comparative-prospective-source-architecture-20261128",
+      "kind": "observation",
+      "statement": "Actual #1040 comparison 46183519990 passed both full alternatives, identical scoped fixed-target consumer results and actual rename previews. PR Semantic Context Re-entry 46183601524 nevertheless failed on real current-source limit=251 hints, because moving _MAX_LIMIT out of the local module hid it from literal-only guard extraction. Corrected run 46183835912 reproduced the loss of three upper-bound hints and restoration at four actual entrypoints on BASE, original B and corrected B, preserving guard fields, exact eight-path rehearsal and source-route separation. The original fixed-target method remains valid within its intended compatibility scope. This is a concrete same-agent correction in one repository.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ],
+      "attributes": {
+        "source_revision": "52787550e5e8d21adefc0d92e870f0d45485f519",
+        "scope": "Exact actual A/B source patches, fixed historical workloads, actual current-source counterexample and correction; no target execution in rehearsal.",
+        "claim_ceiling": "Observed source-route and sampled output/guard-evidence results, not generalized semantic or runtime equivalence, causal productivity or independent cognition."
+      }
+    },
+    {
+      "id": "component:detached-intervention-construction",
+      "kind": "component",
+      "statement": "Detached intervention construction owns capture of explicitly mapped working bytes, contained disposable staging, external candidate publication and verification of the independently rehearsed patch identity; patch rehearsal owns the existing application, source review and preflight composition.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/knowledge_intervention.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "owned_paths": [
+          "src/sensemaking_skills/knowledge_intervention.py"
+        ],
+        "scope": "Construction only; no authority, automatic change selection or reviewed knowledge admission."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:possibility-prospective-intervention-rehearsal-candidate-for-1",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "candidate_opportunity_for",
+      "object": "goal:domain-general-cognitive-development",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/explorations/2026-11-02-generative-depth-repository-knowledge.md",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md"
+      ],
+      "epistemic_status": "hypothetical"
+    },
+    {
+      "id": "rel:possibility-prospective-intervention-rehearsal-candidate-for-2",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "candidate_opportunity_for",
+      "object": "goal:compounding-product-knowledge",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/explorations/2026-11-02-generative-depth-repository-knowledge.md",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md"
+      ],
+      "epistemic_status": "hypothetical"
+    },
+    {
+      "id": "rel:possibility-prospective-intervention-rehearsal-derived-from-1",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "derived_from",
+      "object": "poss:goal-family-construction-bridge",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/explorations/2026-11-02-generative-depth-repository-knowledge.md",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "conceptual_relation": "combines",
+        "establishment": "authored"
+      }
+    },
+    {
+      "id": "rel:possibility-prospective-intervention-rehearsal-derived-from-2",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "derived_from",
+      "object": "poss:construction-time-possibility-reconciliation",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/explorations/2026-11-02-generative-depth-repository-knowledge.md",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "conceptual_relation": "combines",
+        "establishment": "authored"
+      }
+    },
+    {
+      "id": "rel:possibility-prospective-intervention-rehearsal-derived-from-3",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "derived_from",
+      "object": "poss:possibility-reconsideration-from-change",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/explorations/2026-11-02-generative-depth-repository-knowledge.md",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "conceptual_relation": "combines",
+        "establishment": "authored"
+      }
+    },
+    {
+      "id": "rel:possibility-prospective-intervention-rehearsal-requires-1",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "requires_capability",
+      "object": "cap:path-scoped-architecture-context",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/explorations/2026-11-02-generative-depth-repository-knowledge.md",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md"
+      ],
+      "epistemic_status": "hypothetical"
+    },
+    {
+      "id": "rel:possibility-prospective-intervention-rehearsal-requires-2",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "requires_capability",
+      "object": "cap:warrant-and-choice-guidance",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/explorations/2026-11-02-generative-depth-repository-knowledge.md",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md"
+      ],
+      "epistemic_status": "hypothetical"
+    },
+    {
+      "id": "rel:possibility-prospective-intervention-rehearsal-requires-3",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "requires_capability",
+      "object": "cap:product-possibility-value-feedback",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/explorations/2026-11-02-generative-depth-repository-knowledge.md",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md"
+      ],
+      "epistemic_status": "hypothetical"
+    },
+    {
+      "id": "rel:possibility-prospective-intervention-rehearsal-assumes-1",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "references",
+      "object": "con:agent-owns-semantic-control",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/explorations/2026-11-02-generative-depth-repository-knowledge.md",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "conceptual_relation": "assumes",
+        "establishment": "authored"
+      }
+    },
+    {
+      "id": "rel:possibility-prospective-intervention-rehearsal-value-prediction",
+      "subject": "conseq:prospective-intervention-rehearsal-value",
+      "predicate": "references",
+      "object": "poss:prospective-intervention-rehearsal",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-intervention-rehearsal-synthesis.json",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/explorations/2026-11-02-generative-depth-repository-knowledge.md",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md"
+      ],
+      "epistemic_status": "hypothetical"
+    },
+    {
+      "id": "rel:prospective-intervention-rehearsal-realized-in-part",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "implemented_by",
+      "object": "cap:prospective-intervention-rehearsal",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-27-generative-strategic-intelligence.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "realizedBy",
+        "establishment": "inferred",
+        "scope": "Bounded actual implementation only; not proof of intended benefit."
+      }
+    },
+    {
+      "id": "rel:prospective-intervention-rehearsal-serves-development",
+      "subject": "cap:prospective-intervention-rehearsal",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-27-generative-strategic-intelligence.md"
+      ]
+    },
+    {
+      "id": "rel:source-contained-rename-preview-serves-development",
+      "subject": "cap:source-contained-rename-preview",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/refactor_preview.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:docs/normal-use/2026-11-25-refactor-rename-preview.md",
+        "file:artifacts/history/2026-11-27-generative-strategic-intelligence.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-intervention-rehearsal-observation",
+      "subject": "observation:prospective-intervention-rehearsal-20261127",
+      "predicate": "references",
+      "object": "conseq:prospective-intervention-rehearsal-value",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-generative-strategic-intelligence.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-behavioral-rehearsal-realization",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "implemented_by",
+      "object": "cap:prospective-behavioral-contract-rehearsal",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-guard-contract-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-behavioral-rehearsal-serves",
+      "subject": "cap:prospective-behavioral-contract-rehearsal",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-guard-contract-rehearsal.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-behavioral-rehearsal-observation",
+      "subject": "observation:prospective-behavioral-contract-rehearsal-20261128",
+      "predicate": "references",
+      "object": "cap:prospective-behavioral-contract-rehearsal",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-guard-contract-rehearsal.md"
+      ]
+    },
+    {
+      "id": "rel:changed-file-prospective-guard-realization",
+      "subject": "poss:prospective-intervention-rehearsal",
+      "predicate": "implemented_by",
+      "object": "cap:changed-file-prospective-guard-consumers",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:changed-file-prospective-guard-serves",
+      "subject": "cap:changed-file-prospective-guard-consumers",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md"
+      ]
+    },
+    {
+      "id": "rel:changed-file-prospective-guard-observation",
+      "subject": "observation:changed-file-prospective-guard-consumers-20261128",
+      "predicate": "references",
+      "object": "cap:changed-file-prospective-guard-consumers",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-byte-analysis-owner",
+      "subject": "cap:changed-file-prospective-guard-consumers",
+      "predicate": "implemented_by",
+      "object": "component:prospective-source-byte-analysis",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-behavioral-owner",
+      "subject": "cap:prospective-behavioral-contract-rehearsal",
+      "predicate": "implemented_by",
+      "object": "component:prospective-source-byte-analysis",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-byte-analysis-syntax",
+      "subject": "component:prospective-source-byte-analysis",
+      "predicate": "depends_on",
+      "object": "component:shared-python-source-syntax",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-byte-analysis-decision",
+      "subject": "component:prospective-source-byte-analysis",
+      "predicate": "decided_by",
+      "object": "decision:prospective-source-ownership-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:shared-source-syntax-decision",
+      "subject": "component:shared-python-source-syntax",
+      "predicate": "decided_by",
+      "object": "decision:prospective-source-ownership-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-architecture-decision-evidence",
+      "subject": "decision:prospective-source-ownership-20261128",
+      "predicate": "references",
+      "object": "observation:comparative-prospective-source-architecture-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-architecture-method-precedent",
+      "subject": "decision:prospective-source-ownership-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-fixed-target-comparison",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-comparative-prospective-source-architecture.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_syntax.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:detached-intervention-construction-rehearsal",
+      "subject": "component:detached-intervention-construction",
+      "predicate": "references",
+      "object": "cap:prospective-intervention-rehearsal",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    }
+  ]
+}
