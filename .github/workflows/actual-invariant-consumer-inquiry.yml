@@ -1,0 +1,83 @@
+name: Actual invariant consumer development inquiry (execution only)
+on:
+  push:
+    branches: [claude/invariant-consumer-decision-inquiry-20261128]
+permissions:
+  contents: read
+jobs:
+  inquiry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "803f43b36feb4f950c95e39bf234b79f784f04be"
+      OLD: "3075e810f7e5521db0ad7d2f829b34b05944afe3"
+      FIX: "46bc5c717077e4641f8dd0a07de3f1e2013a5828"
+      FOCUS: "src/sensemaking_skills/semantic_architecture/verification_scenarios.py"
+      CALLER: "src/sensemaking_skills/semantic_architecture/source_relationships.py"
+      SYMBOL: "build_verification_scenarios"
+      GATES: "lesson:separate-construction-from-learning-qualification-gates"
+      SUBSTITUTE: "lesson:conditional-method-2026-11-27-equivalent-execution-substitution"
+      ADAPTED: "lesson:conditional-method-2026-11-28-source-context-comparison-adaptation"
+      FIXED: "lesson:conditional-method-2026-11-28-fixed-target-comparison"
+      ADAPT_CHECK: "lesson:method-adaptation-check-procedure-not-only-outcome"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Recover integrated method context and inspect actual prior repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          sensemaking-skills semantic workspace-query --repo . --ref "$BASE" --operation possibility-ecology --subject poss:prospective-intervention-rehearsal --method-question "How should prospective guard rehearsal account for unchanged caller source while varying a changed contract?" --method-limit 1 --method-lesson "$GATES" --method-lesson "$SUBSTITUTE" --method-lesson "$ADAPTED" --method-lesson "$FIXED" --method-lesson "$ADAPT_CHECK" --limit 100 --json > "$RUNNER_TEMP/decision-context.json"
+          git diff --no-ext-diff --no-textconv --no-renames "$OLD" "$FIX" -- > "$RUNNER_TEMP/actual-limit-repair.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$OLD" --patch-file "$RUNNER_TEMP/actual-limit-repair.patch" --source-path "$FOCUS" --source-symbol "$SYMBOL" --limit 100 --json > "$RUNNER_TEMP/prior-rehearsal.json"
+          sensemaking-skills semantic workspace-review-context --repo . --base-ref "$OLD" --ref "$FIX" --source-path "$FOCUS" --source-symbol "$SYMBOL" --limit 100 --json > "$RUNNER_TEMP/committed-comparison.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(n): return json.loads((p/(n+".json")).read_text())
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          ctx=load("decision-context")
+          m=ctx["method_precedents"]; n=m["nominated_methods"]; c=n["composition_evidence"]
+          assert ctx["target_ref"]==m["target_ref"]==n["target_ref"]==os.environ["BASE"]
+          assert all(row["status"]=="PROJECTED" for row in n["results"])
+          assert c["complete_for_visible_projected_records"] and not c["composition_selected"]
+          assert any(g["record_id"]=="observation:integrated-composition-evidence-20261128" for g in c["shared_records"])
+          q=load("prior-rehearsal"); b=q["candidate_behavior"]; g=b["symbol_guard_comparison"]
+          assert g["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS"
+          assert g["changed_groups"]
+          before,after=(blob(os.environ[k],os.environ["CALLER"]) for k in ("OLD","FIX"))
+          assert before==after
+          digest=hashlib.sha256(before).hexdigest()
+          assert os.environ["CALLER"] not in [f["path"] for f in q["files"]]
+          review=q["review"]["source_relationship_comparison"]
+          assert review["base"]["ref"]==review["target"]["ref"]==os.environ["OLD"]
+          refs=review["base"]["relationships"]["symbol_context"]["direct_references"]
+          caller=[r for r in refs if r["path"]==os.environ["CALLER"] and r["kind"]=="CALL"]
+          assert len(caller)==1 and caller[0]["call_site"]["source_sha256"]==digest
+          assert any(a["name"]=="limit" for a in caller[0]["call_site"]["keyword_arguments"])
+          assert b["changed_file_guard_consumer_context"]["target"]["matching_call_occurrences"]==0
+          assert b["symbol_guard_consumer_context"]["target"]["matching_call_occurrences"]==0
+          actual=load("committed-comparison")["source_relationship_comparison"]
+          assert actual["symbol_guard_comparison"]==g
+          for side in ("base","target"):
+              match=actual["symbol_guard_consumer_context"][side]["matching_calls"]
+              assert any(r["path"]==os.environ["CALLER"] and r["source_sha256"]==digest and any(a["name"]=="limit" for a in r["matching_keyword_arguments"]) for r in match)
+          print("ACTUAL_INVARIANT_CONSUMER_INQUIRY="+json.dumps({"target_ref":ctx["target_ref"],"methods":[{"id":r["id"],"conditions":r["candidate"]["recall_conditions"],"source_ids":[x["id"] for x in r["candidate"]["source_records"]]} for r in n["results"]],"shared_records":[{"id":g["record_id"],"members":g["nominated_lesson_ids"]} for g in c["shared_records"]],"direct_lesson_links":c["direct_lesson_links"],"patch_sha256":q["patch_sha256"],"paths":[f["path"] for f in q["files"]],"guard_changes":g["changed_groups"],"unchanged_call":caller[0],"current_prospective_matches":0,"committed_matches":{side:actual["symbol_guard_consumer_context"][side]["matching_calls"] for side in ("base","target")}}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-invariant-consumer-inquiry
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+          retention-days: 14
