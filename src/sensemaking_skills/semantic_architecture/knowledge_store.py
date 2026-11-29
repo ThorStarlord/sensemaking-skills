@@ -379,17 +379,17 @@ def _query_envelope(
     found_claims: list[dict], found_relations: list[dict],
     extra: dict, extra_truncated: bool, limit: int,
 ) -> dict:
-truncated = extra_truncated or len(found_claims) > limit or len(found_relations) > limit
-envelope = {
-    "repository": repository, "target_ref": target_ref, "operation": operation,
-    "claims": found_claims[:limit], "relations": found_relations[:limit],
-    "truncated": truncated, "source_scope": json.loads(snap["source_scope"]),
-    "explicit_limits": [*json.loads(snap["limits"]),
-                        _INDEX_EVIDENCE_LIMIT],
-    "semantic_truth_established": False, "action_authorized": False,
-}
-envelope.update(extra)
-return envelope
+    truncated = extra_truncated or len(found_claims) > limit or len(found_relations) > limit
+    envelope = {
+        "repository": repository, "target_ref": target_ref, "operation": operation,
+        "claims": found_claims[:limit], "relations": found_relations[:limit],
+        "truncated": truncated, "source_scope": json.loads(snap["source_scope"]),
+        "explicit_limits": [*json.loads(snap["limits"]),
+                            _INDEX_EVIDENCE_LIMIT],
+        "semantic_truth_established": False, "action_authorized": False,
+    }
+    envelope.update(extra)
+    return envelope
 
 
 def query_knowledge(
