@@ -55,6 +55,17 @@ observed result        != a new shared method
    implementation in that commit; otherwise the record only precedes the
    result, not the work. The decision carries a `trial_digest` and discloses
    any evidence path that did not exist at `source_revision`.
+
+   If authorized to prepare proposals but not edit reviewed knowledge, use
+   `open --draft-only --output .sensemaking/proposals/<trial>.json` (or
+   `artifacts/history/<trial>-draft.json`). The producer preserves the same
+   decision bytes outside active knowledge. A reviewer must preflight with
+   an explicit new knowledge destination, review, copy the exact checked
+   bytes, preflight again and commit the reviewed decision **before the
+   trialed work**. A committed detached draft is not a reviewed OPEN trial;
+   it cannot substitute for the decision_commit or justify proceeding as
+   if the trial were anchored. Without timely review, continue only as
+   separately warranted ordinary work; do not claim a preserved trial.
 4. **Do the work.** Collect the evidence named in the expected observation.
 5. **Author the close episode.** Record:
    - `decision_commit`: the commit that introduced the trial decision and must
@@ -71,6 +82,11 @@ observed result        != a new shared method
    The producer rejects a close at the decision commit, a non-descendant
    revision, a mismatched trial digest, a second closing observation and an
    `ADAPTED` result without `method_after`. Commit the result proposal.
+   When publication authority is separate, `close --draft-only` may prepare
+   the same result in a new detached proposal path for review and later
+   admission. It still requires the actual reviewed decision and later
+   descendant, and does not close the reviewed trial until the result is
+   admitted. Apply the same detached and final-path preflights.
 6. **Inspect the pair.**
    ```bash
    sensemaking-skills semantic method trial show --repo . --ref HEAD \
