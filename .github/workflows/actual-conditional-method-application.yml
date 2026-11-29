@@ -1,0 +1,117 @@
+name: Actual conditional method application (execution only)
+on:
+  push:
+    branches: [claude/architectural-method-application-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "1e69c2ce1dd5dd2917bf098bdaeee19e9cd77760"
+      CANDIDATE: "6d50e832117d24f98112558e135040689846350d"
+      ARCHIVED_TARGET: "6c357679e800b01d7d66111aa0cd4044418e73ce"
+      HISTORICAL_TARGET: "ab646b9ac95c06fe533cf27653d4c3f7f7b6a324"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual method-context payloads and distinct explain requests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          for target in ARCHIVED_TARGET BASE HISTORICAL_TARGET; do
+            git worktree add --detach "$RUNNER_TEMP/$target" "${!target}"
+          done
+          for impl in BASE CANDIDATE; do
+            git checkout --detach "${!impl}"
+            IMPL="$impl" python - <<'PY'
+          import collections,json,os
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture import knowledge_store as store
+          from sensemaking_skills.workspace_knowledge import run_method_context,run_workspace_query
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);calls=collections.Counter()
+          original=store._explain_selection
+          def counted(*a,**kw):
+              calls[kw["subject"]]+=1
+              return original(*a,**kw)
+          store._explain_selection=counted
+          archived="How should we integrate exact nominated method recall without confusing source compatibility construction qualification or equivalent execution?"
+          current="How can shared acquisition preserve independently bounded method explanations and nomination provenance?"
+          nominees=("lesson:separate-construction-from-learning-qualification-gates","lesson:conditional-method-2026-11-27-equivalent-execution-substitution","lesson:conditional-method-2026-11-28-source-context-comparison-adaptation","lesson:method-adaptation-check-procedure-not-only-outcome")
+          new="lesson:conditional-method-2026-11-29-guarantee-preserving-composition"
+          prior="lesson:conditional-method-2026-11-28-invariant-operand-lifting"
+          scenarios=[
+              ("archived_full","ARCHIVED_TARGET",archived,8,nominees,False,()),
+              ("archived_small","ARCHIVED_TARGET",archived,1,nominees,False,()),
+              ("no_nomination","ARCHIVED_TARGET",archived,8,(),False,()),
+              ("duplicate_nomination","ARCHIVED_TARGET",archived,8,nominees+(nominees[0],),False,()),
+              ("path_trial_context","ARCHIVED_TARGET",archived,8,nominees,True,("src/sensemaking_skills/workspace_knowledge.py","src/sensemaking_skills/method_adaptation.py")),
+              ("new_lesson","BASE",current,8,(new,prior),False,()),
+              ("new_lesson_small","BASE",current,1,(new,prior),False,()),
+              ("historically_unavailable","HISTORICAL_TARGET",current,8,(new,prior),False,()),
+          ]
+          rows={};stats={}
+          for name,target,question,limit,ids,trials,paths in scenarios:
+              root=p/target
+              # Establish identical warm cache input, not merely an equal ref
+              # on different active workspaces.
+              common=dict(repo=root,ref=e[target],repository="ThorStarlord/sensemaking-skills",index_dir=p/"index")
+              run_workspace_query(**common,operation="search",subject="lesson:",limit=1)
+              calls.clear()
+              q=run_method_context(**common,question=question,limit=limit,nominated_lesson_ids=ids,include_trials=trials,source_paths=paths)
+              rows[name]=q
+              ranked={x["id"] for x in q["method_candidates"]}
+              projected={x["id"] for x in q.get("nominated_methods",{}).get("results",[]) if x["candidate"] is not None}
+              overlap=ranked&projected
+              stats[name]={"calls":sum(calls.values()),"distinct":len(calls),"ranked_nomination_overlap":len(overlap),"repeated_ids":sorted(k for k,v in calls.items() if v>1)}
+              if name=="archived_full":
+                  assert len(overlap)==4 and len(ranked)==6
+              if name=="new_lesson":
+                  entry=q["nominated_methods"]["results"][0]
+                  assert entry["status"]=="PROJECTED" and entry["id"]==new
+                  assert entry["candidate"]["applicability_to_present_task"]=="NOT_ESTABLISHED"
+                  assert any(x["id"]=="observation:method-episode-2026-11-29-guarantee-preserving-composition" for x in entry["candidate"]["source_records"])
+              if name=="historically_unavailable":
+                  entry=q["nominated_methods"]["results"][0]
+                  assert entry["id"]==new and entry["status"]=="NOT_ASSESSED" and entry["reason"]=="EXACT_ID_NOT_FOUND_IN_INDEXED_REVISION"
+              assert not q["action_authorized"]
+          for name,kwargs in (("non_lesson_nomination",{"nominated_lesson_ids":("cap:prospective-call-contract-set",)}),("invalid_limit",{"limit":26})):
+              params=dict(repo=p/"BASE",ref=e["BASE"],question=current,index_dir=p/"index",**kwargs)
+              try:run_method_context(**params)
+              except ValueError as exc:rows[name]={"refusal":str(exc)}
+              else:raise AssertionError(name)
+          (p/(e["IMPL"]+".payloads.json")).write_text(json.dumps(rows,sort_keys=True))
+          (p/(e["IMPL"]+".counts.json")).write_text(json.dumps(stats,sort_keys=True))
+          PY
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          a,b=[json.loads((p/(x+".payloads.json")).read_text()) for x in ("BASE","CANDIDATE")]
+          assert a==b,[k for k in a if a[k]!=b[k]]
+          s,t=[json.loads((p/(x+".counts.json")).read_text()) for x in ("BASE","CANDIDATE")]
+          for k in s:
+              assert s[k]["distinct"]==t[k]["distinct"],k
+              assert s[k]["calls"]-t[k]["calls"]==s[k]["ranked_nomination_overlap"],(k,s[k],t[k])
+              assert not t[k]["repeated_ids"],(k,t[k])
+          assert s["archived_full"]["calls"]==10 and t["archived_full"]["calls"]==6
+          print("ACTUAL_METHOD_APPLICATION="+json.dumps({"equal_payloads":8,"equal_refusals":2,"comparisons":{k:{"before":s[k],"after":t[k]} for k in s},"historical_missing_preserved":True,"exact_new_method_recalled":True,"no_authority":True}))
+          PY
+          for target in ARCHIVED_TARGET BASE HISTORICAL_TARGET; do
+            test -z "$(git -C "$RUNNER_TEMP/$target" status --porcelain)"
+          done
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-conditional-method-application
+          path: ${{ runner.temp }}/*.json
