@@ -12,7 +12,8 @@ from typing import Any
 
 from .patch_rehearsal import (
     _MAX_FILES, _CLAIM_OVERLAY_FILE_LIMIT, _check_candidate_filters,
-    _new_file_path, _staged_text_patch, _verify_staged_scope, rehearse_patch,
+    _new_file_path, _require_unredirected_git_environment, _staged_text_patch,
+    _verify_staged_scope, rehearse_patch,
 )
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
 from .semantic_architecture.source_access import (
@@ -79,6 +80,7 @@ def construct_knowledge_intervention(
     limit: int = 25,
 ) -> dict[str, Any]:
     """Capture explicit files, generate a Git patch, and publish only a draft."""
+    _require_unredirected_git_environment()
     if not 1 <= limit <= 100:
         raise ValueError("intervention construction requires limit 1..100")
     if not 1 <= len(mappings) <= _MAX_FILES:
