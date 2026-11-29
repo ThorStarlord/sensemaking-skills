@@ -764,6 +764,16 @@ the same nominations in the outer decision's resolved revision. The
 `method_precedents.nominated_methods` result has the same semantics as direct
 `method context --lesson`; ranked discovery and trial bounds remain independent.
 
+Within one method-context request, the lesson corpus, nominated and ranked
+one-hop explanations, requested file contexts and optional trial corpus and
+explanations consume a single checksum-verified committed operand. The request
+resolves its repository/revision and admits its cache once; requested file
+contexts share one observed working-path overlay. This does not pin a changing
+working tree, merge method/trial judgments, bypass cache admission or establish
+applicability. The initial workspace metadata and all existing independent
+bounds remain. A separately invoked outer product/possibility query still
+performs its own checks.
+
 Both nomination consumers include `composition_evidence`: exact related
 record IDs visible under at least two projected nominees, with actual
 relation IDs, predicates, source/later directions and source-read status;

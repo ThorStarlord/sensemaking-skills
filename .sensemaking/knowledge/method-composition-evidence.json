@@ -86,6 +86,49 @@
         "scope": "Actual source-qualified integrated composition projection and same-agent decision eb6aef4 using prior shared evidence and lineage.",
         "claim_ceiling": "Observed bounded retrieval, preservation and attributed procedure choice, not independent cognitive improvement, causal method effect or universal applicability."
       }
+    },
+    {
+      "id": "decision:coherent-method-context-operand-20261129",
+      "kind": "decision",
+      "statement": "Compose the existing reviewed method-context searches, exact one-hop explanations and path contexts from one verified committed operand, reusing the prior observed review economy while retaining independent lesson, nomination and trial reasoning and the initial workspace metadata.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ],
+      "attributes": {
+        "scope": "Existing method-context request only; ordinary outer product/possibility query remains separate. One path-name overlay observation, no persistent read session or selection.",
+        "counterevidence": "Unrelated queries still need their own checks. Concurrent worktree mutation, latency and independent method benefit not established.",
+        "claim_ceiling": "Source-grounded bounded engineering decision; not cognitive method adaptation or changed authority."
+      }
+    },
+    {
+      "id": "cap:coherent-method-context-operand",
+      "kind": "capability",
+      "statement": "One method-context request resolves its exact reviewed source and admits its cache once, then shares one verified snapshot across bounded lesson discovery, exact ranked and nominated explanations, optional path contexts and distinct trial discovery/explanations. Existing method and trial interpretation remains agent-owned.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/workspace_knowledge.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ],
+      "attributes": {
+        "scope": "One internal scoped read, two fixed corpus searches, exact explanations and path contexts, existing source and omission semantics. Initial workspace metadata retained; optional path names observed once; separate outer checks unchanged.",
+        "claim_ceiling": "Source-inspected construction; actual fixed-target method payload/read-count comparison pending."
+      }
     }
   ],
   "relations": [
@@ -288,6 +331,118 @@
       "epistemic_status": "declared",
       "evidence_refs": [
         "file:artifacts/history/2026-11-28-method-composition-evidence.md"
+      ]
+    },
+    {
+      "id": "rel:coherent-method-operand-decision",
+      "subject": "cap:coherent-method-context-operand",
+      "predicate": "decided_by",
+      "object": "decision:coherent-method-context-operand-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:coherent-method-operand-implementation",
+      "subject": "cap:coherent-method-context-operand",
+      "predicate": "implemented_by",
+      "object": "component:semantic-cli",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:coherent-method-operand-goal",
+      "subject": "cap:coherent-method-context-operand",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:coherent-method-operand-method-composition",
+      "subject": "cap:coherent-method-context-operand",
+      "predicate": "references",
+      "object": "cap:integrated-method-composition-evidence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:coherent-method-operand-reuse",
+      "subject": "cap:coherent-method-context-operand",
+      "predicate": "references",
+      "object": "cap:verified-snapshot-operand-reuse",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:coherent-method-operand-prior-observation",
+      "subject": "decision:coherent-method-context-operand-20261129",
+      "predicate": "references",
+      "object": "observation:actual-coherent-base-review-projections-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:coherent-method-operand-prior-composition",
+      "subject": "decision:coherent-method-context-operand-20261129",
+      "predicate": "references",
+      "object": "observation:integrated-composition-evidence-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
       ]
     }
   ]

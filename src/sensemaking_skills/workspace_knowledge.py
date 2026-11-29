@@ -22,7 +22,7 @@ from .semantic_architecture.knowledge_sources import (
     build_knowledge_snapshot, temporary_commit_checkout, verified_tracked_sources,
 )
 from .semantic_architecture.knowledge_store import (
-    query_context_paths, query_knowledge, query_review_projections, store_snapshot,
+    method_context_reader, query_context_paths, query_knowledge, query_review_projections, store_snapshot,
 )
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
 from .semantic_architecture.possibility_revisit import build_candidate_reconsiderations
@@ -338,6 +338,26 @@ def run_workspace_orient(
     return payload
 
 
+def _attach_workspace_query_metadata(
+    payload: dict[str, Any], *, root: Path, sha: str, ref: str,
+    label: str, label_source: str, database: Path, state: str,
+    build_source: str | None, operation: str,
+) -> None:
+    payload["workspace_context"] = inspect_worktree_context(root, sha)
+    payload["code"] = "SEMANTIC_KNOWLEDGE_QUERY"
+    payload["workspace_index"] = {
+        "indexed_ref": sha,
+        "ref_requested": ref,
+        "repository": label,
+        "repository_identity_source": label_source,
+        "repository_label_verified": False,
+        "index_path": str(database),
+        "index_state": state,
+        "build_source": build_source,
+        "equivalent_operations": ["build", operation] if state == "built" else [operation],
+    }
+
+
 def run_workspace_query(
     *, repo: str | Path, ref: str, operation: str,
     paths: tuple[str, ...] = (), subject: str | None = None,
@@ -452,19 +472,10 @@ def run_workspace_query(
         payload["truncated"] = bool(
             payload.get("truncated") or source_relationships["truncated"]
         )
-    payload["workspace_context"] = inspect_worktree_context(root, sha)
-    payload["code"] = "SEMANTIC_KNOWLEDGE_QUERY"
-    payload["workspace_index"] = {
-        "indexed_ref": sha,
-        "ref_requested": ref,
-        "repository": label,
-        "repository_identity_source": label_source,
-        "repository_label_verified": False,
-        "index_path": str(database),
-        "index_state": state,
-        "build_source": build_source,
-        "equivalent_operations": ["build", operation] if state == "built" else [operation],
-    }
+    _attach_workspace_query_metadata(
+        payload, root=root, sha=sha, ref=ref, label=label, label_source=label_source,
+        database=database, state=state, build_source=build_source, operation=operation,
+    )
     if include_js_module_imports:
         payload["workspace_index"]["observation_profile"] = "js-module-imports-v1"
         payload["workspace_index"]["max_js_imports"] = max_js_imports
@@ -528,72 +539,87 @@ def run_method_context(
     if len(source_paths) > 8:
         raise ValueError("method context accepts at most eight source paths")
     paths = tuple(dict.fromkeys(_normalize_path(path) for path in source_paths))
-    initial = run_workspace_query(
-        repo=repo, ref=ref, operation="search", subject="lesson:",
-        search_kinds=("lesson",), limit=250, repository=repository,
-        index_dir=index_dir,
+    _validate_ref_text(ref)
+    repo_dir = Path(repo).expanduser().resolve()
+    if not repo_dir.is_dir():
+        raise ValueError(f"repository directory not found: {repo_dir}")
+    root = _checkout_root(repo_dir)
+    pinned_ref = _resolve_commit(root, ref)
+    label, label_source = _repository_label(root, repository)
+    clone_dir, database = _cache_paths(root, index_dir, pinned_ref)
+    state, build_source = _ensure_snapshot(
+        root, pinned_ref, label, clone_dir, database, False,
     )
-    pinned_ref = initial["target_ref"]
+    try:
+        with method_context_reader(database, repository=label, target_ref=pinned_ref) as read:
+            initial = read("search", "lesson:")
+            _attach_workspace_query_metadata(
+                initial, root=root, sha=pinned_ref, ref=ref, label=label, label_source=label_source,
+                database=database, state=state, build_source=build_source, operation="search",
+            )
 
-    def explain(identifier: str) -> dict[str, Any]:
-        return run_workspace_query(
-            repo=repo, ref=pinned_ref, operation="explain", subject=identifier,
-            limit=250, repository=repository, index_dir=index_dir,
-        )
+            def explain(identifier: str) -> dict[str, Any]:
+                return read("explain", identifier)
 
-    path_contexts = {
-        path: run_workspace_query(
-            repo=repo, ref=pinned_ref, operation="context-for",
-            subject=path, limit=250, repository=repository, index_dir=index_dir,
-        )
-        for path in paths
-    }
-    nominations: dict[str, dict | None] = {}
-    if nominated_lesson_ids:
-        from .semantic_architecture.knowledge_retrieval import lesson_recall_view
-
-        for identifier in dict.fromkeys(nominated_lesson_ids):
-            try:
-                envelope = explain(identifier)
-            except ValueError as exc:
-                if str(exc) != "claim id not found in selected revision; NOT ASSESSED":
-                    raise
-                nominations[identifier] = None
-                continue
-            # Explain is exact and one-hop; enrich its exact subject using the
-            # same recall view as search without needing lexical corpus membership.
-            claims = {c["id"]: c for c in envelope.get("claims", [])}
-            subject = claims.get(identifier)
-            if subject is not None and subject.get("kind") == "lesson":
-                enriched = lesson_recall_view(
-                    subject, claims=claims, relations=envelope.get("relations", []),
+            path_contexts = {}
+            if paths:
+                changes = changed_paths_since_indexed_ref(
+                    root, pinned_ref, untracked_expansion="entry_paths",
                 )
-                envelope = {
-                    **envelope, "claims": [
-                        enriched if c["id"] == identifier else c
-                        for c in envelope["claims"]
-                    ],
+                path_contexts = {
+                    path: read(
+                        "context-for", _normalize_path(path),
+                        workspace_changed_paths=changes["paths"],
+                        workspace_untracked_directory_entries=changes["untracked_directory_entries"],
+                        workspace_untracked_expansion=changes["untracked_expansion"],
+                    )
+                    for path in paths
                 }
-            nominations[identifier] = envelope
-    result = method_context(
-        question, initial, explain, limit=limit, path_contexts=path_contexts,
-        nominated_explanations=nominations,
-    )
-    if include_trials:
-        from .method_trial import method_trial_context, trial_ancestry
+            nominations: dict[str, dict | None] = {}
+            if nominated_lesson_ids:
+                from .semantic_architecture.knowledge_retrieval import lesson_recall_view
 
-        trials = run_workspace_query(
-            repo=repo, ref=pinned_ref, operation="search",
-            subject="decision:method-trial-", search_kinds=("decision",),
-            limit=250, repository=repository, index_dir=index_dir,
-        )
-        if trials["target_ref"] != pinned_ref:
-            raise ValueError("method trial context source revision mismatch")
-        result["trial_precedents"] = method_trial_context(
-            question, trials, explain, limit=limit,
-            ancestry=trial_ancestry(Path(repo).expanduser().resolve()),
-        )
-    return result
+                for identifier in dict.fromkeys(nominated_lesson_ids):
+                    try:
+                        envelope = explain(identifier)
+                    except ValueError as exc:
+                        if str(exc) != "claim id not found in selected revision; NOT ASSESSED":
+                            raise
+                        nominations[identifier] = None
+                        continue
+                    # Explain is exact and one-hop; enrich its exact subject using the
+                    # same recall view as search without needing lexical corpus membership.
+                    claims = {c["id"]: c for c in envelope.get("claims", [])}
+                    subject = claims.get(identifier)
+                    if subject is not None and subject.get("kind") == "lesson":
+                        enriched = lesson_recall_view(
+                            subject, claims=claims, relations=envelope.get("relations", []),
+                        )
+                        envelope = {
+                            **envelope, "claims": [
+                                enriched if c["id"] == identifier else c
+                                for c in envelope["claims"]
+                            ],
+                        }
+                    nominations[identifier] = envelope
+            result = method_context(
+                question, initial, explain, limit=limit, path_contexts=path_contexts,
+                nominated_explanations=nominations,
+            )
+            if include_trials:
+                from .method_trial import method_trial_context, trial_ancestry
+
+                trials = read("search", "decision:method-trial-")
+                if trials["target_ref"] != pinned_ref:
+                    raise ValueError("method trial context source revision mismatch")
+                result["trial_precedents"] = method_trial_context(
+                    question, trials, explain, limit=limit,
+                    ancestry=trial_ancestry(Path(repo).expanduser().resolve()),
+                )
+            return result
+
+    except sqlite3.Error as exc:
+        raise ValueError(f"cannot read cache file {database}: {exc}; retry with --refresh") from exc
 
 
 def run_workspace_changes(
