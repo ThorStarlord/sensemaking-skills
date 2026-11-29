@@ -151,7 +151,8 @@
       ],
       "attributes": {
         "scope": "Six extracted functions, four redirected consumers, preserved compatibility aliases and source semantics.",
-        "claim_ceiling": "Observed four redirected consumers, six unchanged ASTs/alias identities, five scoped equivalent real operations, bounded route results and mechanical co-design; no global behavioral equivalence or independent benefit."
+        "claim_ceiling": "Observed four redirected consumers, six unchanged ASTs/alias identities, five scoped equivalent real operations, bounded route results and mechanical co-design; no global behavioral equivalence or independent benefit.",
+        "revised": "The six-function/four-consumer historical scope remains valid; it did not establish independence for all knowledge readers. The later cap:authored-contract-flow-validation-separation addresses draft-preflight's remaining import of the snapshot builder for a distinct shared validation responsibility."
       }
     },
     {
@@ -178,6 +179,73 @@
         "scope": "One actual eight-path transformation, five matched real operation outputs and five bounded negative/four positive source-route queries; same active agent, hosted execution on exact revisions.",
         "counterevidence": "The first run 46099812162 failed context comparison because its setup switched the active target checkout as well as the implementation; the changed HEAD could alter working-overlay context. The corrected run held the target checkout fixed and compared complete results except cache paths. This supports the controlled comparison, not a claim that every previous difference was isolated. The source-route reader does not resolve all runtime imports or package initialization; the BASE review was truncated, four builder consumers intentionally remain, historical line references and untested callers may require later inspection. No measured maintainability, performance or independent cognitive benefit established.",
         "claim_ceiling": "Observed scope-specific architectural separation, not global runtime independence or proof of easier future development."
+      }
+    },
+    {
+      "id": "component:authored-contract-flow-validation",
+      "kind": "component",
+      "statement": "Shared authored artifact-contract flow validation checks explicitly cited manifests against caller-supplied reviewed record endpoints, artifact IDs, producer and consumer mappings. Snapshot construction and draft preflight retain their own record acquisition and authority boundaries.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:skills/workflow-planner/references/artifact-contracts.yaml",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "owned_paths": [
+          "src/sensemaking_skills/semantic_architecture/authored_contract_validation.py"
+        ],
+        "scope": "Existing manifest-specific validation only; no graph inference, snapshot assembly or acceptance."
+      }
+    },
+    {
+      "id": "cap:authored-contract-flow-validation-separation",
+      "kind": "capability",
+      "statement": "Committed snapshot construction and draft knowledge preflight share an authored contract-flow validation boundary; preflight imports the validator and contained source access directly rather than depending on the semantic snapshot builder. The old builder helper import name remains a compatibility alias.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:skills/workflow-planner/references/artifact-contracts.yaml",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Two actual consumers of the existing extracted helper; prior source-access scope retained; no change to flow schema or validation semantics.",
+        "claim_ceiling": "Source-inspected implementation; actual fixed-target and source-route verification pending."
+      }
+    },
+    {
+      "id": "decision:authored-contract-flow-validation-separation-20261129",
+      "kind": "decision",
+      "statement": "Extract shared authored artifact-contract flow validation from the snapshot builder into a dedicated source-bound validation owner, redirect the two actual consumers and preserve existing helper import compatibility. Extend the previous source-access architectural understanding without generalizing its earlier four-consumer evidence.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-authored-flow-validation-separation.md",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:skills/workflow-planner/references/artifact-contracts.yaml",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "selected": "C",
+        "alternatives": [
+          "A: retain current coupling",
+          "B: redirect only source-access aliases",
+          "C: shared authored flow validation owner"
+        ],
+        "claim_ceiling": "Delegated bounded reversible construction; no authority, thesis, runtime independence or cognitive benefit asserted."
       }
     }
   ],
@@ -283,6 +351,141 @@
       "epistemic_status": "observed",
       "evidence_refs": [
         "file:artifacts/history/2026-11-27-architectural-transformation-reasoning.md"
+      ]
+    },
+    {
+      "id": "rel:authored-flow-validation-layer",
+      "subject": "component:authored-contract-flow-validation",
+      "predicate": "belongs_to",
+      "object": "layer:knowledge-plane",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:skills/workflow-planner/references/artifact-contracts.yaml",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ]
+    },
+    {
+      "id": "rel:authored-flow-validation-source-access",
+      "subject": "component:authored-contract-flow-validation",
+      "predicate": "depends_on",
+      "object": "component:committed-source-access",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:skills/workflow-planner/references/artifact-contracts.yaml",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ]
+    },
+    {
+      "id": "rel:knowledge-plane-shared-flow-validation",
+      "subject": "component:semantic-knowledge-plane",
+      "predicate": "depends_on",
+      "object": "component:authored-contract-flow-validation",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:skills/workflow-planner/references/artifact-contracts.yaml",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ]
+    },
+    {
+      "id": "rel:authored-flow-validation-capability-owner",
+      "subject": "cap:authored-contract-flow-validation-separation",
+      "predicate": "implemented_by",
+      "object": "component:authored-contract-flow-validation",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:skills/workflow-planner/references/artifact-contracts.yaml",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ]
+    },
+    {
+      "id": "rel:authored-flow-validation-serves",
+      "subject": "cap:authored-contract-flow-validation-separation",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:skills/workflow-planner/references/artifact-contracts.yaml",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ]
+    },
+    {
+      "id": "rel:authored-flow-validation-decision",
+      "subject": "cap:authored-contract-flow-validation-separation",
+      "predicate": "decided_by",
+      "object": "decision:authored-contract-flow-validation-separation-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:skills/workflow-planner/references/artifact-contracts.yaml",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ]
+    },
+    {
+      "id": "rel:authored-flow-validation-reconstructs-source-access",
+      "subject": "cap:authored-contract-flow-validation-separation",
+      "predicate": "references",
+      "object": "cap:committed-source-access-separation",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:skills/workflow-planner/references/artifact-contracts.yaml",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ]
+    },
+    {
+      "id": "rel:authored-flow-validation-decision-claim-evolution",
+      "subject": "decision:authored-contract-flow-validation-separation-20261129",
+      "predicate": "references",
+      "object": "cap:focused-authored-claim-evolution",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:skills/workflow-planner/references/artifact-contracts.yaml",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ]
+    },
+    {
+      "id": "rel:authored-flow-validation-method",
+      "subject": "decision:authored-contract-flow-validation-separation-20261129",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-invariant-operand-lifting",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_contract_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:skills/workflow-planner/references/artifact-contracts.yaml",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
       ]
     }
   ]
