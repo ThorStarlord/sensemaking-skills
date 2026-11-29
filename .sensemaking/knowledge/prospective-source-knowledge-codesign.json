@@ -458,7 +458,7 @@
       ],
       "attributes": {
         "scope": "Static declared argument shape only, no runtime binding, typing, values, new caller scan or authority.",
-        "claim_ceiling": "Source-inspected implementation; actual historical verification pending."
+        "claim_ceiling": "Scoped actual 46225195741 verification retained in observation:prospective-call-contract-coherence-20261129; no runtime or general compatibility verdict."
       }
     },
     {
@@ -507,7 +507,7 @@
     {
       "id": "cap:prospective-call-contract-set",
       "kind": "capability",
-      "statement": "Prospective patch rehearsal can compose a nominated set of changed Python call contracts on one verified patch and BASE review, preserving each declaration's separately bounded observed call syntax and assessments. Single-focus call contracts can recover independently observed references when guard comparison is unavailable.",
+      "statement": "Prospective patch rehearsal composes a nominated set of changed Python call contracts on one verified patch and BASE review, preserving each declaration's separately bounded observed call syntax and assessments, optionally including byte-verified unchanged BASE direct callers per focus. Single-focus contracts can recover independently observed references when guard comparison is unavailable.",
       "authority_kind": "code",
       "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_source.py",
       "epistemic_status": "declared",
@@ -517,11 +517,14 @@
         "file:src/sensemaking_skills/patch_rehearsal.py",
         "file:src/sensemaking_skills/semantic_cli.py",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md",
-        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:artifacts/history/2026-11-29-architectural-optionality-invariant-callers.md",
+        "file:artifacts/history/2026-11-29-generative-source-reference-composition.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py"
       ],
       "attributes": {
-        "scope": "Two to eight distinct path#symbol foci; same-file and changed-file direct syntax; optional unchanged BASE evidence remains single-focus. No runtime binding or aggregate safety.",
-        "claim_ceiling": "Source-inspected implementation, actual historical comparison pending."
+        "scope": "Two to eight distinct path#symbol foci; same-file and changed-file direct syntax; optional unchanged BASE direct calls outside the whole patch. Shared streaming committed direct-reference acquisition preserves independent bounds, with overlay digest qualification. No re-export resolution, runtime binding or aggregate safety.",
+        "claim_ceiling": "Scoped actual #1080/#1085/#1086 comparisons, not runtime compatibility, complete dependency coverage, safe migration or independent cognitive benefit."
       }
     },
     {
@@ -546,7 +549,7 @@
     {
       "id": "component:prospective-contract-stage-projection",
       "kind": "component",
-      "statement": "Pure projection of one explicitly nominated file-version mixture over observed prospective call-contract-set evidence; checks selected source fingerprints and preserves per-focus inventory limitations without applying or executing an intermediate patch.",
+      "statement": "Pure projection of one explicitly nominated file-version mixture over observed prospective call-contract-set evidence; checks selected source fingerprints and optional invariant unchanged caller fingerprints against supplied bytes, preserving per-focus inventory limitations without applying or executing an intermediate patch.",
       "authority_kind": "code",
       "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_stage.py",
       "epistemic_status": "declared",
@@ -557,7 +560,8 @@
         "file:src/sensemaking_skills/semantic_cli.py",
         "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
         "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
-        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-optionality-invariant-callers.md"
       ],
       "attributes": {
         "owned_paths": [
@@ -590,7 +594,7 @@
     {
       "id": "cap:prospective-call-contract-stage",
       "kind": "capability",
-      "statement": "An agent can nominate a hypothetical mix of BASE and candidate changed Python file versions within one prospective contract set and recover conditional selected-side call-shape assessments with exact file identity, caller and declaration evidence and omission disclosures.",
+      "statement": "An agent can nominate a hypothetical mix of BASE and candidate changed Python file versions within one prospective contract set and recover conditional selected-side call-shape assessments with exact file identity, caller and declaration evidence and omission disclosures, optionally including byte-verified invariant unchanged callers assessed against the selected declaration.",
       "authority_kind": "code",
       "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_stage.py",
       "epistemic_status": "declared",
@@ -601,11 +605,33 @@
         "file:src/sensemaking_skills/semantic_cli.py",
         "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
         "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
-        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-optionality-invariant-callers.md",
+        "file:artifacts/history/2026-11-29-generative-source-reference-composition.md"
       ],
       "attributes": {
-        "scope": "One selection of 1..8 distinct changed Python paths, 2..8 nominated declaration foci, bounded direct syntactic calls. Not an intermediate checkout, build, execution or safety verdict.",
-        "claim_ceiling": "Source-inspected implementation; actual alternative and intermediate composition comparison pending."
+        "scope": "One selection of 1..8 distinct changed Python paths, 2..8 nominated declaration foci, bounded direct syntactic calls; optional unchanged witnesses remain invariant and their overlay digests are rechecked. Not an intermediate checkout, build, execution or safety verdict.",
+        "claim_ceiling": "Scoped actual #1082/#1085/#1086 mixed-version projections and source witnesses; no intermediate runtime, safe migration or independent cognitive benefit."
+      }
+    },
+    {
+      "id": "observation:actual-invariant-reference-composition-20261129",
+      "kind": "observation",
+      "statement": "Actual #1085 run 46290568421 recovered three byte-verified invariant producer calls: provider-only B retained three bindable shapes, C mismatched three; standalone and legacy projections agreed. Actual #1086 run 46292612433 preserved 12 standalone views, 12 exact direct-reference subsets and six integrated payloads; shared acquisition reduced parse requests 12235 to 3054 for two historical foci and 24520 to 3055 for four current foci, with one materialization instead of two or four at both limits 1 and 100. Absent BASE and co-design preflight disclosures remained intact.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-generative-source-reference-composition.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-optionality-invariant-callers.md",
+        "file:artifacts/history/2026-11-29-generative-source-reference-composition.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py"
+      ],
+      "attributes": {
+        "source_revision": "fa17bf82bf1da28033c527e372def27820fe8ad6",
+        "scope": "Two actual provider-only alternatives and shared direct-reference subset comparisons on exact historical and current target revisions; parse/read requests and checkout materializations, not elapsed time or full-output speedup.",
+        "claim_ceiling": "Scoped source/shape observations, not runtime compatibility, universal efficiency, independent cognitive benefit or cross-domain transfer."
       }
     }
   ],
@@ -1281,6 +1307,28 @@
         "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
         "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:actual-invariant-reference-composition-set",
+      "subject": "observation:actual-invariant-reference-composition-20261129",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-set",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-optionality-invariant-callers.md",
+        "file:artifacts/history/2026-11-29-generative-source-reference-composition.md"
+      ]
+    },
+    {
+      "id": "rel:actual-invariant-reference-composition-stage",
+      "subject": "observation:actual-invariant-reference-composition-20261129",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-stage",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-optionality-invariant-callers.md",
+        "file:artifacts/history/2026-11-29-generative-source-reference-composition.md"
       ]
     }
   ]
