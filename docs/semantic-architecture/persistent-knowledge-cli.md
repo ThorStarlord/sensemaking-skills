@@ -2550,9 +2550,38 @@ committed BASE packs; newly added supporting evidence is available only in the
 verified candidate index/worktree. Existing original claims and candidate
 records remain distinct from the BASE review, including an optional
 possibility context. A pack-only patch that omits required newly cited evidence
-returns `NOT_VALIDATED`, not acceptance. No multi-pack overlay, deletion,
-rename, mode change, whole-snapshot validation, semantic acceptance or action
-authority is implied.
+returns `NOT_VALIDATED`, not acceptance. The single-pack options do not
+admit multi-pack overlays, deletion, rename, mode change, whole-snapshot
+validation, semantic acceptance or action authority.
+
+### Joint prospective knowledge co-design
+
+```bash
+sensemaking-skills semantic patch-rehearsal --repo . --ref BASE \
+  --patch-file proposed.patch \
+  --knowledge-pack .sensemaking/knowledge/new-method.json \
+  --knowledge-pack .sensemaking/knowledge/possibilities.json --json
+```
+
+Use repeated `--knowledge-pack` only when the actual patch contains a
+coupled set of 2..8 direct new or modified knowledge packs. Nominate every
+changed knowledge pack; undeclared or absent nominations are refused.
+The existing eight-path and 256 KiB total patch bounds, staged disposable
+overlay and all structural/filter/regular-file guards remain. Every selected
+pack is bounded by the ordinary 512 KiB/500 claim/1000 relation limits.
+The existing mechanical preflight validates selected records together, retains
+each record's original pack origin, checks identity collisions, outgoing
+and affected incoming relationships and relevant authored contract flows
+against the union of nominated candidate records and other committed BASE
+packs. Removed claims are assessed over the selected set, not independently.
+Only the explicit pack set and index-tracked cited evidence use working
+bytes. The `candidate_knowledge_set` reports per-pack exact before/after
+digests and add/update operations, the joint validation or a NOT_VALIDATED
+reason; the BASE review remains separate. It does not build a hypothetical
+snapshot, run source, admit reviewed knowledge or validate unrelated packs.
+The single-pack options and single-pack claim-relation delta are separate.
+Ordinary exact committed build and review remain necessary. No deletion
+or relocation of pack files is supported.
 
 
 ## Source-qualified architectural routes
