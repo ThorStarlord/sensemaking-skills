@@ -2582,6 +2582,24 @@ The single-pack options and single-pack claim-relation delta are separate.
 Ordinary exact committed build and review remain necessary. No deletion
 or relocation of pack files is supported.
 
+For an actual two-part intervention, additionally repeat
+`--knowledge-composition-path PATH` for each changed file assigned to A.
+B is the exact complement, with at least one nominated knowledge pack on
+each side. No paths or groups are inferred. The full joint rehearsal is
+unchanged; each partition's actual staged diff is applied in a fresh
+disposable exact-BASE checkout, checked against the full rehearsal's
+source hashes and scope, then separately preflighted with only its selected
+packs and evidence. Unselected files retain BASE bytes or absence.
+`candidate_knowledge_composition` preserves the two partition outcomes,
+joint status, selected path and digest witnesses, and bounded direct
+authored links crossing the nominated partition: new endpoint references,
+new evidence paths and modified evidence paths. Counts and omitted rows
+are explicit. These are authored record witnesses, not a causal or
+completeness judgment. NOT_VALIDATED includes unavailable preflight;
+NOT_ASSESSED means the exact partition could not be verified. No
+automatic grouping, optimality, whole-candidate build, execution or
+admission is inferred.
+
 
 ## Source-qualified architectural routes
 
