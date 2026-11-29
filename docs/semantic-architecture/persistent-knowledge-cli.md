@@ -2593,9 +2593,13 @@ packs and evidence. Unselected files retain BASE bytes or absence.
 `candidate_knowledge_composition` preserves the two partition outcomes,
 joint status, selected path and digest witnesses, and bounded direct
 authored links crossing the nominated partition: new endpoint references,
-new evidence paths and modified evidence paths. Counts and omitted rows
-are explicit. These are authored record witnesses, not a causal or
-completeness judgment. NOT_VALIDATED includes unavailable preflight;
+new evidence paths and modified evidence paths. Detail rows are ordered
+by new authored endpoint, new evidence path, then modified evidence path,
+with stable within-kind ordering. Total and per-kind omitted counts
+(`omitted_by_kind`) distinguish a missing displayed row from absence in
+the inspected inventory. This structural presentation is not a ranking
+of semantic importance; an earlier kind may exhaust the detail limit.
+These are authored record witnesses, not a causal or completeness judgment. NOT_VALIDATED includes unavailable preflight;
 NOT_ASSESSED means the exact partition could not be verified. No
 automatic grouping, optimality, whole-candidate build, execution or
 admission is inferred.
