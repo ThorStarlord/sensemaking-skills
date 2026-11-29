@@ -1,0 +1,114 @@
+name: Actual claim-directed continuation (execution only)
+on:
+  push:
+    branches: [claude/explicit-claim-continuity-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "18af90e2102eb68a3c9cecdd3dc8169beaf79982"
+      CANDIDATE: "cc603d2ad8fa35433dc1c13c45e192b7e2118306"
+      HISTORICAL: "13bc8a2f9cdcac759778cc429dfdde1ef564ef9c"
+      OLD_PACK: "f499bb7861a37ba6060cb45daab3dac59f7a1ce9"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Actual exact record, dirty overlay and default handoff comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/historical" "$HISTORICAL"
+          for impl in BASE CANDIDATE; do
+            git checkout --detach "${!impl}"
+            IMPL="$impl" python - <<'PY'
+          import os,json,subprocess,hashlib
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);root=p/"target";old=p/"historical";skill=old/"skills/using-sensemaking";dest=p/"handoff"
+          def invoke(*extra,repo=root,command="handoff",check=True):
+              args=["sensemaking-skills",command,"--repo",str(repo),"--output",str(dest),"--skill-path",str(skill),"--question","How should the next agent reconsider the actual prospective stage evidence?","--json",*extra]
+              proc=subprocess.run(args,capture_output=True,text=True,check=check)
+              return json.loads(proc.stdout) if check else proc
+          default=invoke()
+          (p/(e["IMPL"]+".default.json")).write_text(json.dumps(default,sort_keys=True))
+          if e["IMPL"]=="CANDIDATE":
+              pack=".sensemaking/knowledge/prospective-source-knowledge-codesign.json"
+              ident="cap:prospective-call-contract-stage"
+              methodpack=".sensemaking/knowledge/guarantee-preserving-composition-method.json"
+              method="lesson:conditional-method-2026-11-29-guarantee-preserving-composition"
+              assert pack not in default["continuity"]["inventory"]["knowledge_files"]["paths"]
+              assert default["continuity"]["inventory"]["knowledge_files"]["total"]==62
+              args=("--resume-claim",pack+"#"+ident,"--resume-claim",methodpack+"#"+method)
+              q=invoke(*args)
+              records=q["continuity"]["selected_claims"]
+              assert len(records)==2 and q["continuity"]["selected_receipts"]==[]
+              assert q["target"]["git"]["head"]==e["BASE"]
+              for rec,path,identifier in zip(records,(pack,methodpack),(ident,method),strict=True):
+                  raw=subprocess.check_output(["git","-C",str(root),"show",e["BASE"]+":"+path])
+                  oid=subprocess.check_output(["git","-C",str(root),"rev-parse",e["BASE"]+":"+path],text=True).strip()
+                  expected=next(c for c in json.loads(raw)["claims"] if c["id"]==identifier)
+                  assert rec["status"]=="PROJECTED" and rec["claim"]==expected and rec["target_ref"]==e["BASE"],rec
+                  assert rec["sha256"]==hashlib.sha256(raw).hexdigest() and rec["git_blob"]==oid
+                  assert not rec["action_authorized"] and not rec["semantic_truth_established"]
+              assert q["continuity"]["inventory"]==default["continuity"]["inventory"]
+              assert "selected_claims" in q["prompt"] and "No prebuilt semantic index" in q["prompt"]
+              assert pack+"#"+ident in (dest/"handoff.md").read_text()
+              assert not q["action_authorized"] and not q["semantic_truth_established"]
+              alt=invoke(*args,command="analyze")
+              assert alt["continuity"]["selected_claims"]==records
+              historical=invoke("--resume-claim",".sensemaking/knowledge/possibilities.json#cap:focal-definition-reconsideration","--resume-claim",pack+"#"+ident,repo=old)
+              hist=historical["continuity"]["selected_claims"]
+              assert hist[0]["status"]=="NOT_ASSESSED" and hist[0]["reason"]=="CLAIM_NOT_FOUND",hist
+              assert hist[1]["status"]=="NOT_ASSESSED" and hist[1]["reason"]=="ABSENT_FROM_TREE",hist
+              previous=subprocess.check_output(["git","-C",str(root),"show",e["OLD_PACK"]+":"+pack])
+              current=(root/pack).read_bytes()
+              assert previous!=current
+              (root/pack).write_bytes(previous)
+              try:
+                  dirty=invoke(*args)
+                  assert dirty["continuity"]["selected_claims"]==records
+                  assert (root/pack).read_bytes()==previous
+              finally:
+                  (root/pack).write_bytes(current)
+              refused=[]
+              invalid=[("traversal",("--resume-claim",".sensemaking/knowledge/../possibilities.json#"+ident)),("duplicate",("--resume-claim",pack+"#"+ident,"--resume-claim",pack+"#"+ident)),("excess",tuple(v for i in range(6) for v in ("--resume-claim",pack+"#cap:unused-"+str(i)))),("detached",("--resume-claim","artifacts/history/example.json#"+ident))]
+              for name,bad in invalid:
+                  result=invoke(*bad,check=False)
+                  assert result.returncode!=0,name
+                  refused.append(name)
+              non=p/"non-git";non.mkdir()
+              result=invoke("--resume-claim",pack+"#"+ident,repo=non,check=False)
+              assert result.returncode!=0
+              refused.append("non-git")
+              assert subprocess.check_output(["git","-C",str(root),"status","--porcelain"],text=True)==""
+              print("ACTUAL_CLAIM_CONTINUITY="+json.dumps({"records":len(records),"omitted_pack_recovered":True,"exact_digests":2,"historic_reasons":[r["reason"] for r in hist],"dirty_overlay_ignored":True,"alias_equal":True,"refusals":refused,"receipt_required":False,"authority":False}))
+          PY
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          a,b=[json.loads((p/(x+".default.json")).read_text()) for x in ("BASE","CANDIDATE")]
+          # Same target, same explicit historical Skill, same destination;
+          # generation time and actual implementation provenance may differ.
+          for q in (a,b):
+              q.pop("generated_at")
+              q["generator_identity"].pop("code_provenance")
+          assert a==b,[k for k in a if a[k]!=b[k]]
+          print("ACTUAL_DEFAULT_HANDOFF="+json.dumps({"equal":True,"normalized":["generated_at","generator_identity.code_provenance"]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-claim-directed-continuity
+          path: ${{ runner.temp }}/*.default.json
