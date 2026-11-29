@@ -1,0 +1,55 @@
+name: Actual premise-substitution method materialization (execution only)
+on:
+  push:
+    branches: [claude/premise-substitution-method-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CANDIDATE: "8f98d2868056aa4819213ed36a9051c0a25473e9"
+      EPISODE: "artifacts/history/2026-11-29-premise-substitution-method-episode.json"
+      DRAFT: "artifacts/history/actual-premise-substitution-method-draft.json"
+      PACK: ".sensemaking/knowledge/premise-substitution-method.json"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Materialize and preflight actual authored method candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          sensemaking-skills semantic method record --repo . --episode "$EPISODE" --output "$DRAFT" --draft-only --json > "$RUNNER_TEMP/producer.json"
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$DRAFT" --destination "$PACK" --json > "$RUNNER_TEMP/detached.json"
+          test ! -e "$PACK"
+          cp "$DRAFT" "$PACK"
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$PACK" --json > "$RUNNER_TEMP/final.json"
+          python - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"]);e=os.environ
+          a,b,c=[json.loads((p/(x+".json")).read_text()) for x in ("producer","detached","final")]
+          assert a["code"]=="SEMANTIC_METHOD_PROPOSAL_CREATED" and a["detached_draft"] and a["inside_active_knowledge"] is False and not a["method_learning_demonstrated"] and not a["action_authorized"]
+          assert all(q["valid"] and q["code"]=="SEMANTIC_KNOWLEDGE_PROPOSAL_VALID" for q in (b,c))
+          raw=Path(e["DRAFT"]).read_bytes();assert raw==Path(e["PACK"]).read_bytes()
+          data=json.loads(raw);assert len(data["claims"])==2 and len(data["relations"])==1
+          assert data["claims"][1]["id"]=="lesson:conditional-method-2026-11-29-premise-substitution"
+          print("ACTUAL_PREMISE_METHOD="+json.dumps({"sha256":hashlib.sha256(raw).hexdigest(),"claims":len(data["claims"]),"relations":len(data["relations"]),"dual_preflight":True,"claim_ceiling":data["claims"][1]["attributes"]["claim_ceiling"]}))
+          print("ACTUAL_METHOD_PACK="+json.dumps(data,ensure_ascii=False,separators=(",",":")))
+          (p/"method-pack.json").write_bytes(raw)
+          PY
+          rm "$DRAFT" "$PACK"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-premise-substitution-method
+          path: ${{ runner.temp }}/*.json
