@@ -187,6 +187,8 @@ def build_possibility_contrast(
     Only visible one-hop candidate relationships are read. A candidate whose
     relationship projection is truncated is marked ``PARTIAL``; an absent
     assumption is ``NOT_ASSESSED``, not evidence that no assumption exists.
+    A positive witnessed negation survives truncation; a negative conclusion
+    under a nonempty negation does not.
     """
 
     if not isinstance(ecology, Mapping):
@@ -251,31 +253,49 @@ def build_possibility_contrast(
                 f"visible candidate: {', '.join(unknown)}"
             )
 
+    # Both ends of a supported direct relationship are projected by the
+    # ecology. A visible link is a witness; a missing link is qualified only
+    # if at least one endpoint's supported relationship inventory is complete.
+    coverage_by_candidate = {
+        candidate["claim_id"]: candidate["assumption_coverage"]
+        for candidate in candidates
+    }
     shared_assumptions: list[dict[str, Any]] = []
     for assumption in assumption_list:
         users = sorted(assumption["used_by"])
         if len(users) < 2:
             continue
-        pairs = [
-            {"candidates": [left, right],
-             "direct_relation": bool(
-                 right in linked_by_candidate.get(left, set())
-                 or left in linked_by_candidate.get(right, set())
-             )}
-            for index, left in enumerate(users)
-            for right in users[index + 1:]
-        ]
+        pairs = []
+        for index, left in enumerate(users):
+            for right in users[index + 1:]:
+                visible = (
+                    right in linked_by_candidate[left]
+                    or left in linked_by_candidate[right]
+                )
+                complete = (
+                    coverage_by_candidate[left] == "COMPLETE"
+                    or coverage_by_candidate[right] == "COMPLETE"
+                )
+                pairs.append({
+                    "candidates": [left, right],
+                    "direct_relation": True if visible else False if complete else None,
+                })
         shared_assumptions.append({
             "assumption_id": assumption["claim_id"],
             "statement": assumption.get("statement"),
             "candidate_ids": users,
             "pairs": pairs,
             "pairs_without_direct_relation": [
-                pair["candidates"] for pair in pairs if not pair["direct_relation"]
+                pair["candidates"] for pair in pairs if pair["direct_relation"] is False
+            ],
+            "pairs_not_assessed": [
+                pair["candidates"] for pair in pairs if pair["direct_relation"] is None
             ],
             "assessment": (
                 "UNREPRESENTED_COMBINATION"
-                if any(not pair["direct_relation"] for pair in pairs)
+                if any(pair["direct_relation"] is False for pair in pairs)
+                else "NOT_ASSESSED"
+                if any(pair["direct_relation"] is None for pair in pairs)
                 else "RELATED"
             ),
         })
@@ -308,12 +328,18 @@ def build_possibility_contrast(
                 "assumption_coverage": candidate["assumption_coverage"],
             }
             capability_ids.update(summary["capability_ids"])
-            if not assumed:
-                summary["state"] = "NOT_ASSESSED"
-                unassessed.append(summary)
-            elif negated_hits:
+            if negated_hits:
                 summary["state"] = "AFFECTED"
                 affected.append(summary)
+            elif not assumed or (
+                negated and candidate["assumption_coverage"] == "PARTIAL"
+            ):
+                summary["state"] = "NOT_ASSESSED"
+                summary["reason"] = (
+                    "NO_VISIBLE_ASSUMPTION_RELATION" if not assumed
+                    else "NEGATED_ASSUMPTION_COVERAGE_PARTIAL"
+                )
+                unassessed.append(summary)
             else:
                 summary["state"] = "UNAFFECTED"
                 unaffected.append(summary)
@@ -351,14 +377,20 @@ def build_possibility_contrast(
     ]
     explicit_limits = [
         "Reads only visible one-hop candidate relationships. A candidate with "
-        "relationship_omitted > 0 has PARTIAL assumption coverage; use explain "
-        "on that claim before relying on an absence.",
+        "relationship_omitted > 0 has PARTIAL assumption coverage. A witnessed "
+        "negation is AFFECTED even when partial; under a nonempty negation a "
+        "missing hit with partial coverage is NOT_ASSESSED, not UNAFFECTED. "
+        "Use explain on that claim before relying on an absence.",
         "Assumptions are authored references with conceptual_relation assumes "
         "or sharesAssumptionWith. Other premises are NOT_ASSESSED, not absent.",
         "A scenario is a hypothetical retention or negation, not evidence that "
         "an assumption is true or false.",
-        "Shared assumptions and missing direct relations are questions for the "
-        "agent, not recommendations or combinations the tool endorses.",
+        "Shared assumptions and missing supported direct relations are questions "
+        "for the agent, not recommendations. A pair with no visible direct "
+        "relation and two partial endpoint inventories has direct_relation=null "
+        "and belongs to pairs_not_assessed, not pairs_without_direct_relation. "
+        "A false relation flag is scoped to the supported indexed relationship "
+        "inventory, never absence of a real relationship.",
         "The tool does not generate, rank, select or recommend a possibility, "
         "and it does not authorize construction.",
     ]
