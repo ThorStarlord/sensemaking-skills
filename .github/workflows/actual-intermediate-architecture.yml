@@ -72,9 +72,16 @@ jobs:
         run: |
           set -euo pipefail
           git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
-          for choice in B C FULL_B; do
-            git diff --no-ext-diff --no-textconv --no-renames "$OLD_ARCH" "${!choice}" -- > "$RUNNER_TEMP/$choice.patch"
+          # B/C are source-only comparisons. Both historical ranges also
+          # contain an added decision record, which belongs only to full co-design.
+          for choice in B C; do
+            git diff --no-ext-diff --no-textconv --no-renames "$OLD_ARCH" "${!choice}" -- \
+              "$AUTHORED" "$ACCESS" \
+              src/sensemaking_skills/decision_review.py \
+              src/sensemaking_skills/method_adaptation.py \
+              src/sensemaking_skills/possibility_synthesis.py > "$RUNNER_TEMP/$choice.patch"
           done
+          git diff --no-ext-diff --no-textconv --no-renames "$OLD_ARCH" "$FULL_B" -- > "$RUNNER_TEMP/FULL_B.patch"
           for impl in BASE CANDIDATE; do
             git checkout --detach "${!impl}"
             IMPL="$impl" python - <<'PY'
