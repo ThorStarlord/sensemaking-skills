@@ -1,0 +1,177 @@
+name: Actual verified snapshot consumption (execution only)
+on:
+  push:
+    branches: [claude/verified-snapshot-consumption-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  actual-consumption:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "861cb2b9ebd302b422584e8e65704b84b92f2347"
+      CANDIDATE: "157a879ebef5d823c7e18e3c9632866d67ef93c0"
+      EARLIER: "071678b07a42acf30f9deb6a740f10d1205dcf78"
+      PRECOMMIT: "0db5def789a950e28333aa01b900f338146b89e8"
+      PACK: ".sensemaking/knowledge/stewardship.json"
+      HISTORY: "artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md"
+      FOCUS: "component:knowledge-store"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual retained source and knowledge increment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/feature.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/feature.patch" --knowledge-update "$PACK" --source-path src/sensemaking_skills/semantic_architecture/knowledge_store.py --source-symbol store_snapshot --claim-evidence "$FOCUS" --include-claim-relation-delta --limit 100 --json > "$RUNNER_TEMP/feature.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"feature.json").read_text())
+          assert len(q["files"])==4 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID",q.get("candidate_knowledge")
+          assert not q["candidate_knowledge"]["accepted"]
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          for f in q["files"]:
+              path=f["path"]
+              assert f["after_sha256"]==hashlib.sha256(blob(os.environ["CANDIDATE"],path)).hexdigest()
+              if f["before_sha256"] is not None:
+                  assert f["before_sha256"]==hashlib.sha256(blob(os.environ["BASE"],path)).hexdigest()
+              if path.endswith(".py"): assert f["python_syntax"]=="PASS"
+          g=q["candidate_behavior"]["symbol_guard_comparison"]
+          assert g["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS" and g["matched_occurrences"]>0 and not g["changed_groups"],g
+          assert q["candidate_claim_evidence"]["authored_record_assessment"]["authored_fields_changed"] is False
+          d=q["candidate_claim_relation_delta"]
+          assert d["status"]=="OBSERVED_AUTHORED_RELATION_DELTA" and d["counts"]["added"]==2
+          assert blob(os.environ["PRECOMMIT"],os.environ["HISTORY"])==blob(os.environ["CANDIDATE"],os.environ["HISTORY"])
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          print("ACTUAL_OPERAND_FEATURE="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"matched_guards":g["matched_occurrences"],"relation_counts":d["counts"],"precommitted_decision_preserved":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Compare actual indexed knowledge consumption on fixed committed targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/earlier" "$EARLIER"
+          # Build the real exact-commit derived operands once with original code.
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
+          from sensemaking_skills.semantic_architecture.knowledge_store import store_snapshot
+          p=Path(os.environ["RUNNER_TEMP"])
+          for name,ref in (("earlier","EARLIER"),("target","BASE")):
+              snap=build_knowledge_snapshot(p/name,repository="ThorStarlord/sensemaking-skills",target_ref=os.environ[ref])
+              store_snapshot(p/"actual.sqlite",snap,source_root=p/name)
+              if name=="earlier":
+                  store_snapshot(p/"earlier.sqlite",snap,source_root=p/name)
+          PY
+          for choice in BASE CANDIDATE; do
+            git checkout --detach "${!choice}"
+            CHOICE="$choice" python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          from collections import Counter
+          from sensemaking_skills.semantic_architecture import knowledge_store as k
+          p=Path(os.environ["RUNNER_TEMP"])
+          base=os.environ["BASE"]
+          earlier=os.environ["EARLIER"]
+          repo="ThorStarlord/sensemaking-skills"
+          db=p/"actual.sqlite"
+          paths=("src/sensemaking_skills/semantic_architecture/knowledge_store.py","src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py","src/sensemaking_skills/semantic_architecture/knowledge_sources.py","src/sensemaking_skills/semantic_architecture/stewardship_validation.py","src/sensemaking_skills/semantic_architecture/authored_contract_validation.py","src/sensemaking_skills/semantic_architecture/source_access.py","src/sensemaking_skills/workspace_knowledge.py","src/sensemaking_skills/first_use.py")
+          changed=frozenset(subprocess.check_output(["git","diff","--name-only",earlier,base],text=True).splitlines())
+          assert changed and all((p/"target"/name).is_file() for name in paths)
+          calls=[]
+          original=k._read_only
+          def traced(path):
+              conn=original(path)
+              calls.append("OPEN")
+              conn.set_trace_callback(calls.append)
+              return conn
+          k._read_only=traced
+          def counts():
+              result=Counter()
+              for s in calls:
+                  t=" ".join(s.lower().split())
+                  if s=="OPEN":result["connections"]+=1
+                  for table in ("claims","relations"):
+                      if f"from {table} where " in t and t.startswith("select"):
+                          if "order by rowid" in t: result[table+"_checksum"]+=1
+                          elif "order by id" in t: result[table+"_second_read"]+=1
+              return dict(result)
+          output={}
+          def capture(name,fn):
+              calls.clear()
+              value=fn()
+              output[name]={"payload":value,"counts":counts()}
+              return value
+          def query(**kwargs): return k.query_knowledge(db,repository=repo,target_ref=base,**kwargs)
+          def batch(items,**kwargs): return k.query_context_paths(db,repository=repo,target_ref=base,paths=items,**kwargs)
+          capture("batch8",lambda:batch(paths,limit=50))
+          capture("batch2",lambda:batch(paths[:2],limit=1))
+          capture("batch_overlay",lambda:batch(paths,limit=5,workspace_changed_paths=changed))
+          capture("single",lambda:query(operation="context-for",subject=paths[0],limit=50))
+          capture("single_overlay",lambda:query(operation="context-for",subject=paths[0],limit=5,workspace_changed_paths=changed))
+          capture("snapshot",lambda:query(operation="snapshot"))
+          capture("search",lambda:query(operation="search",query_text="verified snapshot knowledge source integrity"))
+          capture("explain",lambda:query(operation="explain",subject="component:knowledge-store"))
+          capture("history",lambda:query(operation="history",subject="component:knowledge-store"))
+          capture("changes",lambda:query(operation="changes",base_ref=earlier,claim_focus="component:knowledge-store",limit=100))
+          capture("separate_changes",lambda:query(operation="changes",base_ref=earlier,base_db_path=p/"earlier.sqlite",claim_focus="component:knowledge-store",limit=100))
+          capture("audit",lambda:k.audit_knowledge_sources(db,repository=repo,indexed_ref=earlier,current_repo_root=p/"target",current_ref=base,limit=100))
+          # Actual idempotent store of already indexed original committed snapshot.
+          from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
+          snap=build_knowledge_snapshot(p/"target",repository=repo,target_ref=base)
+          capture("idempotent_store",lambda:k.store_snapshot(db,snap,source_root=p/"target"))
+          (p/(os.environ["CHOICE"]+".operations.json")).write_text(json.dumps(output,sort_keys=True))
+          PY
+          done
+          python - <<'PY'
+          import ast,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          a=json.loads((p/"BASE.operations.json").read_text()); b=json.loads((p/"CANDIDATE.operations.json").read_text())
+          assert a.keys()==b.keys()
+          for name in a:
+              assert a[name]["payload"]==b[name]["payload"],name
+          for name,n in (("batch8",8),("batch2",2),("batch_overlay",8),("single",1),("single_overlay",1),("snapshot",1),("search",1),("explain",1),("audit",1)):
+              before,after=a[name]["counts"],b[name]["counts"]
+              assert before["connections"]==n and after["connections"]==1,(name,before,after)
+              for table in ("claims","relations"):
+                  assert before[table+"_checksum"]==n and before[table+"_second_read"]==n,(name,before)
+                  assert after[table+"_checksum"]==1 and after.get(table+"_second_read",0)==0,(name,after)
+          for name in ("changes","separate_changes"):
+              for table in ("claims","relations"):
+                  assert a[name]["counts"][table+"_checksum"]==b[name]["counts"][table+"_checksum"]==2
+                  assert a[name]["counts"][table+"_second_read"]==2 and b[name]["counts"].get(table+"_second_read",0)==0
+          # The complete persisted checksum, row-field comparisons and digest
+          # refusal remain exactly the prior implementation's executable body.
+          path="src/sensemaking_skills/semantic_architecture/knowledge_store.py"
+          def function(ref,name):
+              raw=subprocess.check_output(["git","show",ref+":"+path],text=True)
+              return next(n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef) and n.name==name)
+          old=function(os.environ["BASE"],"_snapshot")
+          new=function(os.environ["CANDIDATE"],"_snapshot_payloads")
+          assert ast.dump(ast.Module(body=old.body[:-1],type_ignores=[]),include_attributes=False)==ast.dump(ast.Module(body=new.body[1:-1],type_ignores=[]),include_attributes=False)
+          assert ast.dump(function(os.environ["BASE"],"_read_only"),include_attributes=False)==ast.dump(function(os.environ["CANDIDATE"],"_read_only"),include_attributes=False)
+          assert b["batch8"]["payload"]["multi_file_context"]["path_count"]==8
+          assert not b["batch8"]["payload"]["action_authorized"] and not b["batch8"]["payload"]["semantic_truth_established"]
+          assert b["idempotent_store"]["payload"]["already_indexed"]
+          print("ACTUAL_OPERAND_RESULT="+json.dumps({"equal_payloads":len(a),"snapshot_counts":b["snapshot"]["payload"]["counts"],"batch8_before":a["batch8"]["counts"],"batch8_after":b["batch8"]["counts"],"batch2_before":a["batch2"]["counts"],"batch2_after":b["batch2"]["counts"],"verified_integrity_ast_unchanged":True,"idempotent_store":True,"no_authority":True}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+          test -z "$(git -C "$RUNNER_TEMP/earlier" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-verified-snapshot-consumption
+          path: ${{ runner.temp }}/*.json
