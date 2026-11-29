@@ -2217,6 +2217,35 @@ Neither unchanged fields nor unchanged bytes establish current validity,
 adequacy or acceptance. No candidate records are indexed; default output
 and patch-admission/preflight rules remain unchanged.
 
+#### Shared evidence for an explicit set of claims
+
+```bash
+sensemaking-skills semantic patch-rehearsal --repo . --ref BASE \
+  --patch-file proposed.patch --claim-set-evidence cap:FIRST \
+  --claim-set-evidence cap:SECOND --json
+```
+
+Repeat `--claim-set-evidence` for 2..8 distinct exact BASE IDs. It is mutually
+exclusive with `--claim-evidence`; existing default and single-claim output
+are unchanged. The new `candidate_claim_set_evidence` section retains each
+nominated claim's own source partition and authored-record assessment. It
+groups shared returned paths with their separate claim ID, source role,
+fingerprints, status and reason. A single verified observed source can be
+reused without assuming the claims have the same meaning or support.
+
+The same exact BASE index and verified patch digests are reused for each
+nomination. Contained reads share one per-rehearsal cache and 16 MiB budget,
+with the 2,000,000-byte per-file cap, in nomination order; oversized files,
+unavailable bytes and exhausted-budget results are NOT_ASSESSED, not retried
+within the batch. `overlay_read_requests` exposes uncached and cached path
+requests (including unavailable requests) and remaining byte budget, not
+elapsed time or cognitive efficiency. Each claim retains its own review limit
+and omitted paths. Shared groups include only returned source rows and never
+establish complete affected-claim, relation or semantic coverage. An absent
+or unsupported nominated claim is retained as NOT_ASSESSED; the batch is
+PARTIAL when some nominations are incomplete, or NOT_ASSESSED when all are.
+No automatic nomination, acceptance or candidate indexing.
+
 Version 1 deliberately supports only UTF-8 unified patch text up to 256 KiB
 modifying 1..8 distinct, existing tracked regular files. It refuses binary,
 add/delete/rename/copy/mode changes, symlinks, submodules, Git control files,

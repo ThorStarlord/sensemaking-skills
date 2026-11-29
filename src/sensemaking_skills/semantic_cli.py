@@ -788,6 +788,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Reuse byte-verified unchanged direct BASE callers for focal guard comparison")
     @click.option("--claim-evidence", default=None,
                   help="Partition one exact reviewed BASE claim's local source evidence against the patch")
+    @click.option("--claim-set-evidence", multiple=True,
+                  help="Nominate 2..8 distinct exact BASE claims (repeat option) for shared evidence")
     @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
     @click.option("--json", "output_json", is_flag=True)
     def semantic_patch_rehearsal(
@@ -795,7 +797,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         knowledge_proposal: str | None, possibility: str | None,
         knowledge_update: str | None, source_path: str | None,
         source_symbol: str | None, include_unchanged_consumers: bool,
-        claim_evidence: str | None,
+        claim_evidence: str | None, claim_set_evidence: tuple[str, ...],
     ) -> None:
         """Rehearse an explicit text patch and inspect BASE-only review context."""
         from .patch_rehearsal import rehearse_patch
@@ -807,7 +809,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 knowledge_update=knowledge_update,
                 source_path=source_path, source_symbol=source_symbol,
                 include_unchanged_consumers=include_unchanged_consumers,
-                claim_evidence=claim_evidence,
+                claim_evidence=claim_evidence, claim_evidence_set=claim_set_evidence,
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc

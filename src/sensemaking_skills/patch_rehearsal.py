@@ -13,11 +13,13 @@ import os
 import re
 import subprocess
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from .semantic_architecture.knowledge import ID_PATTERN
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
-from .semantic_architecture.prospective_knowledge import build_candidate_claim_evidence
+from .semantic_architecture.prospective_knowledge import (
+    build_candidate_claim_evidence, build_candidate_claim_set_evidence,
+)
 from .semantic_architecture.source_access import (
     _local_evidence_path, _source, committed_regular_file_status,
     temporary_commit_checkout, verified_tracked_sources,
@@ -38,6 +40,9 @@ from .workspace_knowledge import (
 
 _MAX_PATCH_BYTES = 256 * 1024
 _MAX_FILES = 8
+_MAX_CLAIM_EVIDENCE_IDS = 8
+_CLAIM_OVERLAY_FILE_LIMIT = 2_000_000
+_CLAIM_OVERLAY_BUDGET = 16 * 1024 * 1024
 _LIMITS = (
     "Only explicit UTF-8 text patches to existing tracked regular files (at most 8 files and 256 KiB) are supported.",
     "Additions, deletions, renames, copies, binary patches, mode changes, symlinks, Git control files and submodules are refused.",
@@ -363,9 +368,48 @@ def _possibility_rehearsal_context(
     }
 
 
+def _claim_overlay_reader(
+    checkout: Path, tracked: set[str],
+) -> tuple[Callable[[str], bytes | None], dict[str, int]]:
+    """Read contained overlay bytes once per path for one exact rehearsal."""
+    remaining = _CLAIM_OVERLAY_BUDGET
+    cache: dict[str, bytes | None] = {}
+    stats = {"uncached_path_requests": 0, "cached_path_requests": 0,
+             "byte_budget_remaining": remaining}
+
+    def read_overlay(path: str) -> bytes | None:
+        nonlocal remaining
+        if path in cache:
+            stats["cached_path_requests"] += 1
+            return cache[path]
+        stats["uncached_path_requests"] += 1
+        bound = min(_CLAIM_OVERLAY_FILE_LIMIT, remaining)
+        raw = None
+        if bound:
+            try:
+                source = _source(checkout, tracked, path)
+                with source.open("rb") as stream:
+                    # Do not read beyond the shared byte budget, even when a
+                    # source exceeds the per-file/remaining allowance.
+                    size = os.fstat(stream.fileno()).st_size
+                    if size <= bound:
+                        data = stream.read(bound)
+                        remaining -= len(data)
+                        if len(data) == size:
+                            raw = data
+            except (ValueError, OSError):
+                pass
+        stats["byte_budget_remaining"] = remaining
+        cache[path] = raw
+        return raw
+
+    return read_overlay, stats
+
+
 def _claim_evidence_rehearsal_context(
     checkout: Path, tracked: set[str], sha: str, label: str, claim_id: str,
     files: list[dict[str, Any]], limit: int, review_index_path: str,
+    *, shared_reader: Callable[[str], bytes | None] | None = None,
 ) -> dict[str, Any]:
     """Retrieve the exact BASE record and reuse verified overlay evidence."""
     record = None
@@ -402,7 +446,8 @@ def _claim_evidence_rehearsal_context(
         return raw if len(raw) <= bound else None
 
     return build_candidate_claim_evidence(
-        claim_id, record, {item["path"]: item for item in files}, read_overlay, limit=limit,
+        claim_id, record, {item["path"]: item for item in files},
+        shared_reader if shared_reader is not None else read_overlay, limit=limit,
     )
 
 
@@ -413,6 +458,7 @@ def rehearse_patch(
     source_path: str | None = None, source_symbol: str | None = None,
     include_unchanged_consumers: bool = False,
     claim_evidence: str | None = None,
+    claim_evidence_set: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Apply a bounded candidate patch and compose existing BASE review evidence."""
     if not 1 <= limit <= 100:
@@ -423,6 +469,14 @@ def rehearse_patch(
         raise ValueError("--include-unchanged-consumers requires --source-path and --source-symbol")
     if claim_evidence is not None and not ID_PATTERN.fullmatch(claim_evidence):
         raise ValueError("--claim-evidence requires one exact claim ID")
+    if claim_evidence_set and claim_evidence is not None:
+        raise ValueError("--claim-evidence and --claim-set-evidence are mutually exclusive")
+    if claim_evidence_set and (
+        not 2 <= len(claim_evidence_set) <= _MAX_CLAIM_EVIDENCE_IDS
+        or any(not ID_PATTERN.fullmatch(claim_id) for claim_id in claim_evidence_set)
+        or len(set(claim_evidence_set)) != len(claim_evidence_set)
+    ):
+        raise ValueError("--claim-set-evidence requires 2..8 distinct exact claim IDs")
     if source_path is not None and (
         not is_repository_file_path(source_path) or not source_path.endswith(".py")
     ):
@@ -559,6 +613,17 @@ def rehearse_patch(
                 review["workspace_index"]["index_path"],
             ) if claim_evidence is not None else None
         )
+        claim_set_context = None
+        if claim_evidence_set:
+            shared_reader, read_stats = _claim_overlay_reader(checkout, tracked)
+            claim_contexts = [
+                _claim_evidence_rehearsal_context(
+                    checkout, tracked, sha, label, claim_id, files, limit,
+                    review["workspace_index"]["index_path"], shared_reader=shared_reader,
+                )
+                for claim_id in claim_evidence_set
+            ]
+            claim_set_context = build_candidate_claim_set_evidence(claim_contexts, read_stats)
         review["workspace_index"]["cache_lifetime"] = "DISPOSABLE_REHEARSAL"
         review["workspace_index"]["index_path"] = None
         review["workspace_index"]["repository_identity_source"] = label_source
@@ -612,6 +677,12 @@ def rehearse_patch(
                 "overlay_read_limit_bytes_per_file": 2_000_000,
                 "overlay_read_budget_bytes": 16 * 1024 * 1024,
             }} if claim_context is not None else {}),
+            **({"candidate_claim_set_evidence": {
+                **claim_set_context, "base_ref": sha,
+                "patch_sha256": hashlib.sha256(patch).hexdigest(),
+                "overlay_read_limit_bytes_per_file": _CLAIM_OVERLAY_FILE_LIMIT,
+                "overlay_read_budget_bytes": _CLAIM_OVERLAY_BUDGET,
+            }} if claim_set_context is not None else {}),
             **({"candidate_knowledge": candidate_knowledge,
                 "disposable_index_used": True,
                 "candidate_objects_may_remain_in_shared_git_store": True}
