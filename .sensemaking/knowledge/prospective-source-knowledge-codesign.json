@@ -318,6 +318,141 @@
         "counterevidence": "B remains a viable lower-residue modification-only approach, and manual isolated composition remains possible. Candidate A was exercised on its own authored increment and prior actual work by the same agent. Full BASE review was truncated, selected context was not. No general causal or independent cognitive-benefit claim.",
         "claim_ceiling": "Observed bounded comparative construction on two concrete alternatives, one historical modification-only revision and the selected actual new-evidence contribution, not general semantic validity, runtime behavior, measured cost savings, independent cognitive improvement or cross-domain transfer. Single-pack scope only."
       }
+    },
+    {
+      "id": "poss:prospective-call-contract-coherence",
+      "kind": "opportunity",
+      "statement": "An agent can assess the declared call-shape coherence of an actual prospective Python interface change, including whether visible observed callers admit both original and candidate declarations without executing target source.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ],
+      "attributes": {
+        "concept": "ProductPossibility",
+        "title": "Prospective call-contract coherence",
+        "origin": {
+          "ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+          "date": "2026-11-29",
+          "author": "active ChatGPT coding agent"
+        },
+        "dimensions": {
+          "alignment": {
+            "value": "ALIGNED",
+            "basis": "ADR 0038 software-first reciprocal development and explicit agent judgment."
+          },
+          "ambition": {
+            "value": "SUBSTANTIAL",
+            "basis": "Recombines prior syntax and prospective reasoning into conditional interface-shape reasoning, rather than only showing source differences."
+          },
+          "horizon": {
+            "value": "FORESEEABLE",
+            "basis": "Existing exact patch scope, AST caller syntax and verified unchanged caller evidence supply operands."
+          },
+          "realization": {
+            "value": "PARTIALLY_IMPLEMENTED",
+            "establishment": "inferred",
+            "basis": "Source implementation and CLI opt-in; actual historical comparison pending.",
+            "history": [
+              {
+                "value": "HYPOTHETICAL",
+                "establishment": "inferred",
+                "basis": "Prior exact source/guard and caller evidence explicitly did not assess argument binding.",
+                "assessed_ref": "af7f997e13bb976a6bae65f6712a56576e4b6d4f"
+              }
+            ]
+          }
+        },
+        "disposition_history": [
+          {
+            "value": "SELECTED",
+            "date": "2026-11-29",
+            "authority": "agent delegated bounded construction",
+            "source": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+            "rationale": "Actual #1023 changed declaration/call demonstrates the decision-relevant crossed-shape asymmetry; prefer bounded static reasoning over general typing or runtime resolution."
+          }
+        ],
+        "assessed_ref": "a51442f9a291440f887f3d645c7cbf32952df739",
+        "synthesis_basis": "Reuse prior prospective source/knowledge co-design, definition comparison, changed and invariant caller evidence; compare explicit argument shapes independently with each declaration.",
+        "value_hypothesis": "An agent can assess the declared call-shape coherence of an actual prospective Python interface change, including whether visible observed callers admit both original and candidate declarations without executing target source.",
+        "revisit_when": "Actual interface evolution or changed file:src/sensemaking_skills/semantic_architecture/prospective_source.py exposes a missing decision-relevant witnessed caller or incorrect declaration-shape assessment; revisit broader analysis only with real need.",
+        "counterevidence": "Manual source reading remains viable. Unpacking, decorated functions, rebinding, unreported calls and runtime behavior remain unassessed. No independent use.",
+        "claim_ceiling": "Source-inspected partial implementation; scoped actual historical and new feature observations pending.",
+        "agent_owned": true
+      }
+    },
+    {
+      "id": "conseq:prospective-call-contract-coherence-value",
+      "kind": "hypothesis",
+      "statement": "An agent can distinguish a shape-admissible prospective interface change from a visible explicit caller requiring a corresponding declaration change, without inferring runtime behavior.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ],
+      "attributes": {
+        "concept": "ConsequenceHypothesis",
+        "source_possibility": "poss:prospective-call-contract-coherence",
+        "category": "benefit",
+        "analysis_ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "source_revision": "af7f997e13bb976a6bae65f6712a56576e4b6d4f",
+        "mechanism": "Compare observed direct call shapes with the two exact unevaluated declarations; verify invariant caller bytes where selected.",
+        "would_change_decision_if": "Actual #1023 crossed shape or reverse is misclassified, omitted or unqualified, or original rehearsal output changes without opt-in.",
+        "counterevidence": "Manual direct source comparison remains viable; no proof of time saving or semantic safety.",
+        "claim_ceiling": "Prospective criterion recorded before construction."
+      }
+    },
+    {
+      "id": "decision:prospective-call-contract-coherence-20261129",
+      "kind": "decision",
+      "statement": "Select bounded prospective call-contract coherence as a composition of existing exact-source and consumer evidence. Compare explicit call shapes with both declarations without resolving runtime binding or automatically determining migration order.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ],
+      "attributes": {
+        "scope": "Opt-in existing focal patch rehearsal; actual historical crossed-call shape verification pending.",
+        "claim_ceiling": "Agent-owned source-grounded bounded selection, not independent decision influence."
+      }
+    },
+    {
+      "id": "cap:prospective-call-contract-coherence",
+      "kind": "capability",
+      "statement": "Opt-in focal patch rehearsal compares each visible syntactic same-file, changed-file and optionally byte-verified unchanged direct call against both exact unique undecorated Python function declarations, classifies explicit shape mismatch or bindability, and discloses unsupported or omitted evidence.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_source.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ],
+      "attributes": {
+        "scope": "Static declared argument shape only, no runtime binding, typing, values, new caller scan or authority.",
+        "claim_ceiling": "Source-inspected implementation; actual historical verification pending."
+      }
     }
   ],
   "relations": [
@@ -521,6 +656,216 @@
       "epistemic_status": "observed",
       "evidence_refs": [
         "file:artifacts/history/2026-11-28-alternative-intervention-construction.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-goal",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "candidate_opportunity_for",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-source-codesign",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "derived_from",
+      "object": "poss:prospective-source-knowledge-codesign",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-existing-codesign",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "derived_from",
+      "object": "poss:existing-pack-source-knowledge-codesign",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-reconciliation",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "derived_from",
+      "object": "poss:construction-time-possibility-reconciliation",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-definition",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "requires_capability",
+      "object": "cap:prospective-definition-comparison",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-changed-consumers",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "requires_capability",
+      "object": "cap:changed-file-prospective-guard-consumers",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-invariant-consumers",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "requires_capability",
+      "object": "cap:prospective-invariant-consumer-evidence",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-prediction",
+      "subject": "conseq:prospective-call-contract-coherence-value",
+      "predicate": "references",
+      "object": "poss:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-implementation",
+      "subject": "poss:prospective-call-contract-coherence",
+      "predicate": "implemented_by",
+      "object": "cap:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-component",
+      "subject": "cap:prospective-call-contract-coherence",
+      "predicate": "implemented_by",
+      "object": "component:prospective-source-byte-analysis",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-serves",
+      "subject": "cap:prospective-call-contract-coherence",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-decision",
+      "subject": "cap:prospective-call-contract-coherence",
+      "predicate": "decided_by",
+      "object": "decision:prospective-call-contract-coherence-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-choice",
+      "subject": "decision:prospective-call-contract-coherence-20261129",
+      "predicate": "references",
+      "object": "poss:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-coherence-prior",
+      "subject": "decision:prospective-call-contract-coherence-20261129",
+      "predicate": "references",
+      "object": "decision:review-identity-continuity-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
       ]
     }
   ]
