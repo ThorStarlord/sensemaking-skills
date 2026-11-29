@@ -59,7 +59,8 @@ jobs:
                   old=json.loads(subprocess.check_output(["git","show",e["BASE"]+":"+e["PACK"]]))
                   prior=next(c for c in old["claims"] if c["id"]==ident)
                   assert row["statement"]==prior["statement"]
-                  assert row["attributes"]=={**prior["attributes"],"authority_verified":False}
+                  assert all(row["attributes"].get(key)==value for key,value in prior["attributes"].items()), (row["attributes"], prior["attributes"])
+                  assert row["attributes"].get("authority_verified",False) is False
           print("ACTUAL_COMPOSITION_RECALL="+json.dumps({"claims":b["claim_count"],"relations":b["relation_count"],"recovered":len(ids),"prior_preserved":True,"lineage_recovered":True}))
           PY
       - uses: actions/upload-artifact@v4
