@@ -202,6 +202,14 @@ discloses incomplete inventory and unverifiable calls. It does not re-resolve
 imports or establish unchanged behavior. Package re-exports in the overlay,
 runtime effects and test coverage remain outside scope. Missing or
 unparseable contexts are not invented empty inventories.
+Add `--claim-evidence CLAIM_ID` to inspect the original local fingerprints
+of one exact reviewed BASE claim in the disposable overlay. The separate
+`candidate_claim_evidence` compares verified patch digests or bounded
+unchanged-source reads, distinguishes the authored pack from supporting
+sources, and reuses the existing normalized authored-entry comparator
+when the original pack changed. Unchanged authored fields/bytes do not
+establish validity; missing sources and bounded omissions are disclosed.
+No hypothetical knowledge is indexed or accepted.
 By default it accepts at most eight existing tracked
 regular-file modifications and 256 KiB UTF-8 patch text; structural changes,
 links, binary changes and Git control files are refused. No target code/test
