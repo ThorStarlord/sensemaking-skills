@@ -70,6 +70,28 @@
         "scope": "One actual historical patch and direct call; current prospective omission is disclosed by existing scope.",
         "claim_ceiling": "Source-qualified syntactic witness gap, not unobserved runtime behavior or independent cognition."
       }
+    },
+    {
+      "id": "observation:invariant-consumer-rehearsal-20261128",
+      "kind": "observation",
+      "statement": "Actual corrected execution 46205119348 on 1e46668c passed full seven-path rehearsal, 15 prior guards matched, one new option guard; two exact fixed-target default payloads and prior opt-in fields preserved. Historical two-path limit repair returned one byte-verified invariant caller source_relationships.py:483 on both guard sides, no unverified occurrences, equal to actual committed call witnesses except provenance, separate guard lines 76/77 and digest 0854d58a52ec148c02e009a6ff6b1294f487120e3cb7eb21296cc2af99c20aca. Exact three-Python-path #1035 slice kept changed CLI line 793 in changed-file view and outside invariant inventory; low limit actual #1046 patch disclosed PARTIAL, missing focus refused. Actual transformed source preserved 15 guards and added one; unique helper direct CALL at patch_rehearsal.py:497 with digest 8a2236db19dff497f8c7f180b304d8b166a447482509da28fa4324268640add1; no helper-to-committed discovery route witnessed within bounds. Canonical Product Validation 46205062502 and Distribution 46205062490 passed. Initial execution 46205036000 correctly refused structural changes in the full historical #1035 patch; correction c8035887 was execution-only.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-invariant-consumer-rehearsal.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-invariant-consumer-rehearsal.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:docs/normal-use/2026-11-25-verification-scenarios.md"
+      ],
+      "attributes": {
+        "source_revision": "1e46668c85452a86479a281a34573aec8b75cfa8",
+        "scope": "Actual historical and current source-qualified outcomes with same-agent preconstruction selection.",
+        "claim_ceiling": "Observed bounded invariance and relevance of explicit syntax, not runtime binding, causal benefit, independent learning or cross-domain transfer."
+      }
     }
   ],
   "relations": [
@@ -213,6 +235,48 @@
       "subject": "decision:invariant-consumer-rehearsal-20261128",
       "predicate": "references",
       "object": "lesson:method-adaptation-check-procedure-not-only-outcome",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-invariant-consumer-rehearsal.md"
+      ]
+    },
+    {
+      "id": "rel:actual-invariant-consumer-capability",
+      "subject": "observation:invariant-consumer-rehearsal-20261128",
+      "predicate": "references",
+      "object": "cap:prospective-invariant-consumer-evidence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-invariant-consumer-rehearsal.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:docs/normal-use/2026-11-25-verification-scenarios.md"
+      ]
+    },
+    {
+      "id": "rel:actual-invariant-consumer-decision",
+      "subject": "observation:invariant-consumer-rehearsal-20261128",
+      "predicate": "references",
+      "object": "decision:invariant-consumer-rehearsal-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-invariant-consumer-rehearsal.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
+        "file:docs/normal-use/2026-11-25-verification-scenarios.md"
+      ]
+    },
+    {
+      "id": "rel:actual-invariant-consumer-prior-method",
+      "subject": "observation:invariant-consumer-rehearsal-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-source-context-comparison-adaptation",
       "epistemic_status": "declared",
       "evidence_refs": [
         "file:artifacts/history/2026-11-28-invariant-consumer-rehearsal.md"
