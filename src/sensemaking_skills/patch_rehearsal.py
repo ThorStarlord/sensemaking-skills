@@ -19,7 +19,7 @@ from .semantic_architecture.knowledge import ID_PATTERN
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
 from .semantic_architecture.prospective_knowledge import (
     build_candidate_claim_evidence, build_candidate_claim_relation_delta,
-    build_candidate_claim_set_evidence,
+    build_candidate_claim_set_evidence, build_candidate_composition_witnesses,
 )
 from .semantic_architecture.source_access import (
     _local_evidence_path, _source, committed_regular_file_status,
@@ -462,6 +462,85 @@ def _claim_evidence_rehearsal_context(
     )
 
 
+
+def _rehearse_knowledge_partition(
+    root: Path, full_checkout: Path, sha: str, paths: list[str],
+    packs: tuple[str, ...], files: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Materialize a literal file partition of a verified staged patch at BASE."""
+    result: dict[str, Any] = {
+        "selected_paths": paths, "selected_packs": list(packs),
+        "status": "NOT_ASSESSED", "reason": None,
+        "source_versions_verified": False, "validation": None,
+        "partition_patch_sha256": None, "files": [],
+    }
+    # The original staged overlay is the sole candidate operand. Do not
+    # reconstruct patches by parsing the user diff or invent intermediate bytes.
+    try:
+        raw = guarded_git_text(
+            full_checkout, "--literal-pathspecs", "diff", "--cached",
+            "--no-ext-diff", "--no-textconv", "--no-renames", "--no-color",
+            "--no-relative", "--full-index", "--src-prefix=a/", "--dst-prefix=b/",
+            sha, "--", *paths, errors="strict",
+        ).encode("utf-8")
+        if not raw or len(raw) > _MAX_PATCH_BYTES or b"\x00" in raw:
+            raise ValueError("partition patch exceeds the existing text patch bound")
+        result["partition_patch_sha256"] = hashlib.sha256(raw).hexdigest()
+        with temporary_commit_checkout(root, sha) as checkout:
+            checkout, tracked = verified_tracked_sources(checkout, sha)
+            selected, added = _patch_paths(
+                checkout, raw, tracked, sha,
+                knowledge_proposal=packs[0] if len(packs) == 1 else None,
+                existing_pack=len(packs) == 1 and files[packs[0]]["before_sha256"] is not None,
+                knowledge_pack_set=packs if len(packs) > 1 else (),
+            )
+            if selected != paths or added != {path for path in paths if files[path]["before_sha256"] is None}:
+                raise ValueError("partition does not preserve selected path scope")
+            for path in paths:
+                if path not in added and hashlib.sha256(_source(checkout, tracked, path).read_bytes()).hexdigest() != files[path]["before_sha256"]:
+                    raise ValueError("partition BASE bytes do not match full rehearsal")
+            _apply_git(checkout, raw, "--index", "--check")
+            _apply_git(checkout, raw, "--index")
+            changes = changed_paths_since_indexed_ref(checkout, sha)
+            if (changes["paths"] != frozenset(paths)
+                    or changes["staged"] != frozenset(paths)
+                    or changes["unstaged"] or changes["untracked"]):
+                raise ValueError("partition overlay differs from selected staged scope")
+            _verify_staged_scope(checkout, sha, paths, added)
+            tracked = set(filter(None, guarded_git_text(checkout, "ls-files", "-z").split("\0")))
+            for path in paths:
+                if hashlib.sha256(_source(checkout, tracked, path).read_bytes()).hexdigest() != files[path]["after_sha256"]:
+                    raise ValueError("partition candidate bytes do not match full rehearsal")
+            result["source_versions_verified"] = True
+            result["files"] = [files[path] for path in paths]
+            result["status"] = "NOT_VALIDATED"
+            try:
+                validation = (
+                    inspect_knowledge_proposal(checkout, Path(packs[0]))
+                    if len(packs) == 1 else
+                    inspect_knowledge_proposal_set(checkout, tuple(Path(name) for name in packs))
+                )
+            except (ValueError, OSError, UnicodeError, RuntimeError, TypeError, KeyError, subprocess.TimeoutExpired) as exc:
+                result["reason"] = str(exc)[:500]
+            else:
+                if (not validation["valid"] or validation["head_sha"] != sha
+                        or validation["dirty_other_packs_ignored"] or validation["staged_other_packs_ignored"]
+                        or validation["other_packs_source"] != "committed_HEAD_only"
+                        or validation["action_authorized"]):
+                    raise ValueError("partition preflight scope differs from verified operand")
+                result["status"] = "MECHANICALLY_VALID"
+                result["validation"] = validation
+            if (changed_paths_since_indexed_ref(checkout, sha) != changes
+                    or any(hashlib.sha256(_source(checkout, tracked, path).read_bytes()).hexdigest()
+                           != files[path]["after_sha256"] for path in paths)):
+                raise ValueError("partition changed during preflight")
+    except (ValueError, OSError, UnicodeError, RuntimeError, subprocess.TimeoutExpired) as exc:
+        result.update({
+            "status": "NOT_ASSESSED", "reason": str(exc)[:500],
+            "source_versions_verified": False, "validation": None, "files": [],
+        })
+    return result
+
 def rehearse_patch(
     *, repo: str | Path, ref: str, patch_file: str | Path, limit: int = 25,
     knowledge_proposal: str | None = None, possibility: str | None = None,
@@ -476,6 +555,7 @@ def rehearse_patch(
     claim_evidence_set: tuple[str, ...] = (),
     include_claim_relation_delta: bool = False,
     knowledge_pack_set: tuple[str, ...] = (),
+    knowledge_composition_paths: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Apply a bounded candidate patch and compose existing BASE review evidence."""
     if not 1 <= limit <= 100:
@@ -538,6 +618,13 @@ def rehearse_patch(
                or path.split("/")[:2] != [".sensemaking", "knowledge"]
                or not path.endswith(".json") for path in knowledge_pack_set):
             raise ValueError("--knowledge-pack requires direct .sensemaking/knowledge/*.json paths")
+    if knowledge_composition_paths and (
+        not knowledge_pack_set
+        or not 1 <= len(knowledge_composition_paths) < _MAX_FILES
+        or len(set(knowledge_composition_paths)) != len(knowledge_composition_paths)
+        or any(not is_repository_file_path(path) for path in knowledge_composition_paths)
+    ):
+        raise ValueError("--knowledge-composition-path requires joint co-design and distinct changed paths")
     if include_claim_relation_delta and (
         selected_pack is None or (claim_evidence is None and not claim_evidence_set)
     ):
@@ -561,6 +648,11 @@ def rehearse_patch(
             checkout, patch, tracked, sha, knowledge_proposal=selected_pack,
             existing_pack=updating, knowledge_pack_set=knowledge_pack_set,
         )
+        if knowledge_composition_paths:
+            a_paths = set(knowledge_composition_paths)
+            if (not a_paths < set(paths) or not a_paths.intersection(knowledge_pack_set)
+                    or not set(knowledge_pack_set) - a_paths):
+                raise ValueError("knowledge composition requires an exact nonempty path partition with a nominated pack on each side")
         if source_path is not None and source_path not in paths:
             raise ValueError("--source-path must name an actual changed Python file in the patch")
         if any(path not in paths for path, _ in contract_focuses):
@@ -774,6 +866,7 @@ def rehearse_patch(
         review["workspace_index"]["repository_identity_source"] = label_source
         candidate_knowledge = None
         candidate_knowledge_set = None
+        candidate_composition = None
         claim_relation_delta = None
         if knowledge_pack_set:
             pack_files = {item["path"]: item for item in files
@@ -817,6 +910,42 @@ def rehearse_patch(
                     or any(hashlib.sha256(_source(checkout, tracked, name).read_bytes()).hexdigest()
                            != pack_files[name]["after_sha256"] for name in knowledge_pack_set)):
                 raise ValueError("co-design overlay changed during joint proposal preflight")
+        if knowledge_composition_paths:
+            all_files = {item["path"]: item for item in files}
+            a_paths = set(knowledge_composition_paths)
+            a = _rehearse_knowledge_partition(
+                root, checkout, sha, sorted(a_paths),
+                tuple(name for name in knowledge_pack_set if name in a_paths), all_files,
+            )
+            b = _rehearse_knowledge_partition(
+                root, checkout, sha, sorted(set(paths) - a_paths),
+                tuple(name for name in knowledge_pack_set if name not in a_paths), all_files,
+            )
+            if (changed_paths_since_indexed_ref(checkout, sha) != changes
+                    or any(hashlib.sha256(_source(checkout, tracked, path).read_bytes()).hexdigest()
+                           != all_files[path]["after_sha256"] for path in paths)):
+                raise ValueError("full rehearsal changed during partition comparison")
+            assert candidate_knowledge_set is not None
+            joint_status = candidate_knowledge_set["status"]
+            candidate_composition = {
+                "scope": "EXPLICIT_DISJOINT_CHANGED_FILE_PARTITIONS_AT_SAME_BASE",
+                "base_ref": sha, "patch_sha256": hashlib.sha256(patch).hexdigest(),
+                "a": a, "b": b, "joint_status": joint_status,
+                "authored_witnesses": build_candidate_composition_witnesses(
+                    {name: (before[name], _source(checkout, tracked, name).read_bytes())
+                     for name in knowledge_pack_set}, a_paths, all_files,
+                    preflight_status=joint_status, limit=limit,
+                ),
+                "all_source_versions_verified": a["source_versions_verified"] and b["source_versions_verified"],
+                "candidate_bytes_indexed": False, "semantic_truth_established": False,
+                "action_authorized": False,
+                "limits": [
+                    "A selects exactly the nominated changed paths; B selects the complement. Unselected paths retain BASE versions or absence.",
+                    "Each partition is independently applied to a fresh disposable exact-BASE checkout/index; no candidate commit is created.",
+                    "NOT_VALIDATED includes unavailable checks and does not establish invalidity; NOT_ASSESSED means exact partition verification failed.",
+                    "No inferred optimal grouping, causal benefit, runtime execution, semantic acceptance or whole-snapshot validity.",
+                ],
+            }
         if selected_pack is not None:
             selected_file = next(item for item in files if item["path"] == selected_pack)
             proposal_hash = selected_file["after_sha256"]
@@ -903,6 +1032,8 @@ def rehearse_patch(
                 "disposable_index_used": True,
                 "candidate_objects_may_remain_in_shared_git_store": True}
                if knowledge_pack_set else {}),
+            **({"candidate_knowledge_composition": candidate_composition}
+               if candidate_composition is not None else {}),
             "active_checkout_patch_applied": False,
             "target_code_executed": False, "tests_executed": False,
             "patched_bytes_indexed": False, "semantic_truth_established": False,

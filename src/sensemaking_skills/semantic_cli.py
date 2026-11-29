@@ -784,6 +784,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Opt into co-design revising one existing direct .sensemaking/knowledge/*.json pack")
     @click.option("--knowledge-pack", "knowledge_pack_set", multiple=True,
                   help="Joint co-design: nominate all 2..8 changed direct knowledge packs")
+    @click.option("--knowledge-composition-path", "knowledge_composition_paths", multiple=True,
+                  help="Select A's changed paths; compare A, complementary B and joint co-design")
     @click.option("--possibility", default=None,
                   help="Existing BASE opportunity claim for prerequisite and patch-path context")
     @click.option("--source-path", default=None,
@@ -818,6 +820,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         include_unchanged_contract_consumers: bool,
         claim_evidence: str | None, claim_set_evidence: tuple[str, ...],
         include_claim_relation_delta: bool, knowledge_pack_set: tuple[str, ...],
+        knowledge_composition_paths: tuple[str, ...],
     ) -> None:
         """Rehearse an explicit text patch and inspect BASE-only review context."""
         from .patch_rehearsal import rehearse_patch
@@ -836,6 +839,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 claim_evidence=claim_evidence, claim_evidence_set=claim_set_evidence,
                 include_claim_relation_delta=include_claim_relation_delta,
                 knowledge_pack_set=knowledge_pack_set,
+                knowledge_composition_paths=knowledge_composition_paths,
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc
