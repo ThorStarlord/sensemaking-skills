@@ -1,0 +1,48 @@
+name: Actual conditional method recall before construction (execution only)
+on:
+  push:
+    branches: [claude/architectural-method-recall-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  recall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CANDIDATE: "1e69c2ce1dd5dd2917bf098bdaeee19e9cd77760"
+      PACK: ".sensemaking/knowledge/guarantee-preserving-composition-method.json"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify exact preflight bytes and recover method from committed knowledge
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          python - <<'PY'
+          import hashlib,os,json
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_method_context
+          p=Path(os.environ["RUNNER_TEMP"]);pack=Path(os.environ["PACK"])
+          assert hashlib.sha256(pack.read_bytes()).hexdigest()=="2b4071fd957f8520114d47dcd1192338844307c8a699a3bc75e5c7b4d8b62cae"
+          ident="lesson:conditional-method-2026-11-29-guarantee-preserving-composition"
+          q=run_method_context(repo=Path.cwd(),ref=os.environ["CANDIDATE"],question="How can shared acquisition preserve independently bounded method explanations and nomination provenance?",limit=8,index_dir=p/"index",nominated_lesson_ids=(ident,"lesson:conditional-method-2026-11-28-invariant-operand-lifting"))
+          entry=q["nominated_methods"]["results"][0]
+          assert q["target_ref"]==os.environ["CANDIDATE"] and entry["status"]=="PROJECTED" and entry["id"]==ident
+          c=entry["candidate"]
+          assert c["procedure_change"]["method_disposition"]=="develop" and c["applicability_to_present_task"]=="NOT_ESTABLISHED"
+          assert any(x["id"]=="observation:method-episode-2026-11-29-guarantee-preserving-composition" and x["source_read_status"]=="INDEXED_RECORD" for x in c["source_records"])
+          print("ACTUAL_CONDITIONAL_RECALL="+json.dumps({"id":ident,"target_ref":q["target_ref"],"status":entry["status"],"procedure":c["procedure"],"conditions":c["recall_conditions"],"source_records":[x["id"] for x in c["source_records"]],"related_records_complete":c["related_records_complete"],"applicability":c["applicability_to_present_task"],"action_authorized":q["action_authorized"]}))
+          (p/"method-recall.json").write_text(json.dumps(q,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-conditional-method-recall
+          path: ${{ runner.temp }}/method-recall.json
