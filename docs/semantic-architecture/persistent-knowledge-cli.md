@@ -80,6 +80,14 @@ From a CLEAN target Git checkout, store the SQLite index outside the checkout.
 The command verifies HEAD and refuses tracked or untracked changes itself;
 there is no need to run a separate raw `git status` precheck.
 
+**Verified operand reuse:** Within an exact-revision query, the decoded records
+used for the complete checksum and row-field checks are reused for retrieval in
+ID order. A multi-file context request verifies and loads its snapshot once in
+one read transaction, then applies the unchanged per-path projection and bounds.
+This is not a persistent verification cache or a waiver of the integrity gate;
+separate queries, historical revisions and separately selected base indexes
+still require their own verification. No measured latency claim follows.
+
 **Derived-index integrity:** Every source-pinned query, source audit and indexed
 historical comparison rechecks the stored complete-snapshot digest against
 actual persisted claim/relation payloads, snapshot scope and limits. Indexed

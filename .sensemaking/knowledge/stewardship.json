@@ -850,6 +850,47 @@
         "claim_ceiling": "This is an owner-prompted, agent-authored nonbinding conditional procedure candidate derived from one claim correction. It is not observed independent later use, skill acquisition or improved cognition",
         "revisit_when": "A later genuine methodological-development judgment has observable before/after procedure evidence; the check causes a missed useful adaptation or disproportionate cognitive overhead; or the governing purpose changes"
       }
+    },
+    {
+      "id": "decision:verified-snapshot-operand-reuse-20261129",
+      "kind": "decision",
+      "statement": "Shift the next bounded evaluation criterion from discovering more context to economically coherent consumption of existing reviewed knowledge at unchanged checksum and payload semantics. Reuse verified decoded snapshot records for query, audit and bounded multi-file context, retaining separate exact-revision integrity checks.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/campaign_knowledge_context.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ],
+      "attributes": {
+        "scope": "Current bounded engineering selection; preserves ADR 0038 and the prior discovery outcome.",
+        "counterevidence": "Full checksum remains necessary, sorting/projection still costs work; actual latency and independent judgment benefit not measured.",
+        "claim_ceiling": "Source-grounded agent-owned criterion revision; no changed owner purpose or general valuation policy."
+      }
+    },
+    {
+      "id": "cap:verified-snapshot-operand-reuse",
+      "kind": "capability",
+      "statement": "The semantic knowledge store retrieves already decoded and checksum-verified records in ID order within one read transaction; multi-file context shares one exact verified operand while retaining per-path projections, independent bounds and source caveats.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/campaign_knowledge_context.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ],
+      "attributes": {
+        "scope": "Exact indexed snapshot row checks and digest in insertion order; ID-ordered consumption. Separate query and historical/base verification remain. No new persistent cache, schema or authority.",
+        "claim_ceiling": "Source-inspected implementation; fixed-target payload and read-count observation pending."
+      }
     }
   ],
   "relations": [
@@ -1655,6 +1696,81 @@
       "attributes": {
         "scope": "Nonbinding reasoning-procedure candidate from owner-corrected closure inference; no autonomous later learning established"
       }
+    },
+    {
+      "id": "rel:store-verified-operand-decision",
+      "subject": "component:knowledge-store",
+      "predicate": "decided_by",
+      "object": "decision:verified-snapshot-operand-reuse-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/campaign_knowledge_context.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:verified-operand-capability-implementation",
+      "subject": "cap:verified-snapshot-operand-reuse",
+      "predicate": "implemented_by",
+      "object": "component:knowledge-store",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/campaign_knowledge_context.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:verified-operand-capability-goal",
+      "subject": "cap:verified-snapshot-operand-reuse",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/campaign_knowledge_context.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:verified-operand-decision-prior-history",
+      "subject": "decision:verified-snapshot-operand-reuse-20261129",
+      "predicate": "references",
+      "object": "observation:bounded-strategic-history-discovery-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/campaign_knowledge_context.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:verified-operand-decision-integrity",
+      "subject": "decision:verified-snapshot-operand-reuse-20261129",
+      "predicate": "references",
+      "object": "inv:bounded-query-disclosure",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/campaign_knowledge_context.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
     }
   ]
 }

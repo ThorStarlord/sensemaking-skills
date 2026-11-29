@@ -142,7 +142,10 @@ def store_snapshot(db_path: str | Path, snapshot: KnowledgeSnapshot, *, source_r
         raise ValueError(f"semantic index write failed: {exc}") from exc
 
 
-def _snapshot(conn: sqlite3.Connection, repository: str, target_ref: str) -> sqlite3.Row:
+def _snapshot_payloads(
+    conn: sqlite3.Connection, repository: str, target_ref: str,
+) -> tuple[sqlite3.Row, dict[str, list[dict]]]:
+    """Read and verify the complete persisted operand once, in digest order."""
     snap = conn.execute(
         "SELECT * FROM snapshots WHERE repository=? AND target_ref=?", (repository, target_ref)
     ).fetchone()
@@ -190,25 +193,140 @@ def _snapshot(conn: sqlite3.Connection, repository: str, target_ref: str) -> sql
             "indexed snapshot digest mismatch; rebuild the exact Git revision "
             "(workspace users can retry with --refresh)"
         )
-    return snap
+    return snap, payloads
 
 
-def _read_claims(conn: sqlite3.Connection, key: tuple[str, str]) -> dict[str, dict]:
-    return {
-        row["id"]: json.loads(row["payload"])
-        for row in conn.execute(
-            "SELECT id,payload FROM claims WHERE repository=? AND target_ref=? ORDER BY id", key
-        )
-    }
+def _snapshot(conn: sqlite3.Connection, repository: str, target_ref: str) -> sqlite3.Row:
+    """Compatibility metadata view; still verify every stored payload."""
+    return _snapshot_payloads(conn, repository, target_ref)[0]
 
 
-def _read_relations(conn: sqlite3.Connection, key: tuple[str, str]) -> tuple[dict, ...]:
-    return tuple(
-        json.loads(row["payload"])
-        for row in conn.execute(
-            "SELECT payload FROM relations WHERE repository=? AND target_ref=? ORDER BY id", key
-        )
+def _verified_snapshot_records(
+    conn: sqlite3.Connection, repository: str, target_ref: str,
+) -> tuple[sqlite3.Row, dict[str, dict], tuple[dict, ...]]:
+    snap, payloads = _snapshot_payloads(conn, repository, target_ref)
+    # The checksum uses INSERT order; retrieval historically uses ID order.
+    # Consume the already verified records, not a second SQL/JSON read.
+    claims = {record["id"]: record for record in sorted(payloads["claims"], key=lambda r: r["id"])}
+    relations = tuple(sorted(payloads["relations"], key=lambda r: r["id"]))
+    return snap, claims, relations
+
+
+def _validate_query_bounds(limit: int, depth: int) -> None:
+    if not 1 <= limit <= 250 or not 0 <= depth <= 4:
+        raise ValueError("query limit must be 1..250 and depth 0..4")
+
+
+def _validate_workspace_overlay(
+    workspace_changed_paths: frozenset[str] | None,
+    workspace_untracked_directory_entries: frozenset[str],
+    workspace_untracked_expansion: str,
+) -> None:
+    if workspace_untracked_expansion not in ("file_paths", "entry_paths"):
+        raise ValueError("workspace untracked expansion must be 'file_paths' or 'entry_paths'")
+    if workspace_untracked_directory_entries and (
+        workspace_changed_paths is None or workspace_untracked_expansion != "entry_paths"
+    ):
+        raise ValueError("untracked directory entries require workspace changed paths with entry_paths")
+    if any(not path.endswith("/") for path in workspace_untracked_directory_entries):
+        raise ValueError("untracked directory entries must end with '/'")
+
+
+def _context_selection(
+    claims: dict[str, dict], relations: tuple[dict, ...], *,
+    subject: str, limit: int,
+    workspace_changed_paths: frozenset[str] | None,
+    workspace_untracked_directory_entries: frozenset[str],
+    workspace_untracked_expansion: str,
+) -> tuple[dict, list[dict], list[dict], bool]:
+    """Project one path from a verified operand without changing its records."""
+    extra: dict = {}
+    extra["context"], selected_claims, selected_relations = context_for(
+        claims, relations, path=subject, limit=limit,
     )
+    # context_for independently caps each category. The top-level query
+    # envelope has a separate global limit, so it may not contain every
+    # referenced claim/relation. Prioritize ownership and governing
+    # rules before optional historical or verification context.
+    ctx = extra["context"]
+    ranked = [
+        *ctx["ownership"]["components"],
+        *(rule["claim_id"] for rule in ctx["architecture_rules"]),
+        *ctx["ownership"]["layers"],
+        *ctx["ownership"]["bounded_contexts"],
+        *(item["claim_id"] for item in ctx["verified_components"]),
+        *(item["claim_id"] for name in
+          ("contracts", "constraints", "decisions", "alternatives", "history",
+           "verification_refs")
+          for item in ctx[name]),
+    ]
+    # Relevance candidates, the capabilities behind them and their route
+    # relations come last in both lists, so the global limit cuts them
+    # before any record of the context categories.
+    candidates = ctx["relevance_candidates"]
+    candidate_claim_ids = [
+        *(item["claim_id"] for item in candidates["items"]),
+        *candidates["route_capability_ids"],
+    ]
+    ordered_claim_ids = list(dict.fromkeys(
+        cid for cid in [*ranked, *selected_claims, *candidate_claim_ids] if cid in claims
+    ))
+    found_claims = [claims[cid] for cid in ordered_claim_ids]
+    relation_id_set = set(selected_relations)
+    candidate_relation_ids = set(candidates["route_relation_ids"]) - relation_id_set
+    found_relations = [
+        *(r for r in relations if r["id"] in relation_id_set),
+        *(r for r in relations if r["id"] in candidate_relation_ids),
+    ]
+    claim_overflow = max(0, len(found_claims) - limit)
+    relation_overflow = max(0, len(found_relations) - limit)
+    ctx["envelope_reference_coverage"] = {
+        "selected_claim_total": len(found_claims),
+        "returned_claim_total": min(len(found_claims), limit),
+        "omitted_claim_total": claim_overflow,
+        "omitted_claim_ids": [c["id"] for c in found_claims[limit:limit + min(limit, 25)]],
+        "selected_relation_total": len(found_relations),
+        "returned_relation_total": min(len(found_relations), limit),
+        "omitted_relation_total": relation_overflow,
+        "omitted_relation_ids": [r["id"] for r in found_relations[limit:limit + min(limit, 25)]],
+        "note": (
+            "Context categories have independent limits. The top-level "
+            "claims/relations envelope has a separate global limit; "
+            "some category references may lack top-level records. "
+            "Inspect original cited sources; omission is NOT clearance."
+        ),
+    }
+    if claim_overflow or relation_overflow:
+        ctx["truncated"] = True
+        ctx["knowledge_gaps"].append({
+            "category": "envelope", "status": "TRUNCATED",
+            "note": (
+                f"Global envelope limit {limit} omitted {claim_overflow} "
+                f"selected claim and {relation_overflow} relation record(s); "
+                "category entries may reference omitted records."
+            ),
+        })
+    extra_truncated = ctx["truncated"]
+    if workspace_changed_paths is not None:
+        extra["context"]["workspace_relevance"] = context_workspace_overlap(
+            claims, relations, selected_claim_ids=selected_claims,
+            selected_relation_ids=selected_relations,
+            changed_paths=workspace_changed_paths, target_path=subject,
+            limit=limit, context_truncated=extra["context"]["truncated"],
+            candidate_claim_ids=tuple(
+                cid for cid in candidate_claim_ids if cid not in set(selected_claims)),
+            candidate_relation_ids=tuple(sorted(candidate_relation_ids)),
+            untracked_directory_entries=workspace_untracked_directory_entries,
+            untracked_expansion=workspace_untracked_expansion,
+        )
+        relevance = extra["context"]["workspace_relevance"]
+        if (relevance["affected_records_omitted"]
+                or relevance["relevance_candidates"]["affected_records_omitted"]):
+            extra_truncated = True
+    return extra["context"], found_claims, found_relations, extra_truncated
+
+
+_INDEX_EVIDENCE_LIMIT = "Knowledge records are declared/observed at the indexed revision, NOT semantic truth or action authority."
 
 
 def query_knowledge(
@@ -236,8 +354,7 @@ def query_knowledge(
     workspace-impact and the optional context-for worktree overlay match
     caller-observed changed paths against indexed source fingerprints only.
     """
-    if not 1 <= limit <= 250 or not 0 <= depth <= 4:
-        raise ValueError("query limit must be 1..250 and depth 0..4")
+    _validate_query_bounds(limit, depth)
     valid = {"search", "explain", "impact", "why", "contradictions", "history", "changes", "snapshot",
              "workspace-impact", "rules-for", "term", "orientation-summary", "product-outline",
              "possibility-ecology", "context-for"}
@@ -283,14 +400,9 @@ def query_knowledge(
         raise ValueError("workspace-impact requires workspace changed paths (CLI --repo)")
     if workspace_changed_paths is not None and operation not in {"workspace-impact", "context-for"}:
         raise ValueError("workspace changed paths are supported only for workspace-impact or context-for")
-    if workspace_untracked_expansion not in ("file_paths", "entry_paths"):
-        raise ValueError("workspace untracked expansion must be 'file_paths' or 'entry_paths'")
-    if workspace_untracked_directory_entries and (
-        workspace_changed_paths is None or workspace_untracked_expansion != "entry_paths"
-    ):
-        raise ValueError("untracked directory entries require workspace changed paths with entry_paths")
-    if any(not path.endswith("/") for path in workspace_untracked_directory_entries):
-        raise ValueError("untracked directory entries must end with '/'")
+    _validate_workspace_overlay(
+        workspace_changed_paths, workspace_untracked_directory_entries, workspace_untracked_expansion,
+    )
     validate_retrieval_options(
         operation=operation, subject=subject, search_terms=search_terms,
         expected_kinds=expected_kinds, query_text=query_text,
@@ -298,10 +410,7 @@ def query_knowledge(
     )
     conn = _read_only(db_path)
     try:
-        snap = _snapshot(conn, repository, target_ref)
-        key = (repository, target_ref)
-        claims = _read_claims(conn, key)
-        relations = _read_relations(conn, key)
+        snap, claims, relations = _verified_snapshot_records(conn, repository, target_ref)
         found_claims: list[dict] = []
         found_relations: list[dict] = []
         extra: dict = {}
@@ -390,10 +499,8 @@ def query_knowledge(
             # neither database is modified or treated as source authority.
             base_conn = conn if base_db_path is None else _read_only(base_db_path)
             try:
-                _snapshot(base_conn, repository, base_ref)
-                old_key = (repository, base_ref)
-                old_claims = _read_claims(base_conn, old_key)
-                old_relations = {r["id"]: r for r in _read_relations(base_conn, old_key)}
+                _, old_claims, old_edges = _verified_snapshot_records(base_conn, repository, base_ref)
+                old_relations = {r["id"]: r for r in old_edges}
             finally:
                 if base_conn is not conn:
                     base_conn.close()
@@ -474,88 +581,12 @@ def query_knowledge(
             extra_truncated = extra["architecture"]["truncated"]
         elif operation == "context-for":
             assert subject is not None
-            extra["context"], selected_claims, selected_relations = context_for(
-                claims, relations, path=subject, limit=limit,
+            extra["context"], found_claims, found_relations, extra_truncated = _context_selection(
+                claims, relations, subject=subject, limit=limit,
+                workspace_changed_paths=workspace_changed_paths,
+                workspace_untracked_directory_entries=workspace_untracked_directory_entries,
+                workspace_untracked_expansion=workspace_untracked_expansion,
             )
-            # context_for independently caps each category. The top-level query
-            # envelope has a separate global limit, so it may not contain every
-            # referenced claim/relation. Prioritize ownership and governing
-            # rules before optional historical or verification context.
-            ctx = extra["context"]
-            ranked = [
-                *ctx["ownership"]["components"],
-                *(rule["claim_id"] for rule in ctx["architecture_rules"]),
-                *ctx["ownership"]["layers"],
-                *ctx["ownership"]["bounded_contexts"],
-                *(item["claim_id"] for item in ctx["verified_components"]),
-                *(item["claim_id"] for name in
-                  ("contracts", "constraints", "decisions", "alternatives", "history",
-                   "verification_refs")
-                  for item in ctx[name]),
-            ]
-            # Relevance candidates, the capabilities behind them and their route
-            # relations come last in both lists, so the global limit cuts them
-            # before any record of the context categories.
-            candidates = ctx["relevance_candidates"]
-            candidate_claim_ids = [
-                *(item["claim_id"] for item in candidates["items"]),
-                *candidates["route_capability_ids"],
-            ]
-            ordered_claim_ids = list(dict.fromkeys(
-                cid for cid in [*ranked, *selected_claims, *candidate_claim_ids] if cid in claims
-            ))
-            found_claims = [claims[cid] for cid in ordered_claim_ids]
-            relation_id_set = set(selected_relations)
-            candidate_relation_ids = set(candidates["route_relation_ids"]) - relation_id_set
-            found_relations = [
-                *(r for r in relations if r["id"] in relation_id_set),
-                *(r for r in relations if r["id"] in candidate_relation_ids),
-            ]
-            claim_overflow = max(0, len(found_claims) - limit)
-            relation_overflow = max(0, len(found_relations) - limit)
-            ctx["envelope_reference_coverage"] = {
-                "selected_claim_total": len(found_claims),
-                "returned_claim_total": min(len(found_claims), limit),
-                "omitted_claim_total": claim_overflow,
-                "omitted_claim_ids": [c["id"] for c in found_claims[limit:limit + min(limit, 25)]],
-                "selected_relation_total": len(found_relations),
-                "returned_relation_total": min(len(found_relations), limit),
-                "omitted_relation_total": relation_overflow,
-                "omitted_relation_ids": [r["id"] for r in found_relations[limit:limit + min(limit, 25)]],
-                "note": (
-                    "Context categories have independent limits. The top-level "
-                    "claims/relations envelope has a separate global limit; "
-                    "some category references may lack top-level records. "
-                    "Inspect original cited sources; omission is NOT clearance."
-                ),
-            }
-            if claim_overflow or relation_overflow:
-                ctx["truncated"] = True
-                ctx["knowledge_gaps"].append({
-                    "category": "envelope", "status": "TRUNCATED",
-                    "note": (
-                        f"Global envelope limit {limit} omitted {claim_overflow} "
-                        f"selected claim and {relation_overflow} relation record(s); "
-                        "category entries may reference omitted records."
-                    ),
-                })
-            extra_truncated = ctx["truncated"]
-            if workspace_changed_paths is not None:
-                extra["context"]["workspace_relevance"] = context_workspace_overlap(
-                    claims, relations, selected_claim_ids=selected_claims,
-                    selected_relation_ids=selected_relations,
-                    changed_paths=workspace_changed_paths, target_path=subject,
-                    limit=limit, context_truncated=extra["context"]["truncated"],
-                    candidate_claim_ids=tuple(
-                        cid for cid in candidate_claim_ids if cid not in set(selected_claims)),
-                    candidate_relation_ids=tuple(sorted(candidate_relation_ids)),
-                    untracked_directory_entries=workspace_untracked_directory_entries,
-                    untracked_expansion=workspace_untracked_expansion,
-                )
-                relevance = extra["context"]["workspace_relevance"]
-                if (relevance["affected_records_omitted"]
-                        or relevance["relevance_candidates"]["affected_records_omitted"]):
-                    extra_truncated = True
         elif operation == "term":
             assert subject is not None
             extra["term"] = term(claims, relations, name=subject, limit=limit)
@@ -607,7 +638,7 @@ def query_knowledge(
             "claims": found_claims[:limit], "relations": found_relations[:limit],
             "truncated": truncated, "source_scope": json.loads(snap["source_scope"]),
             "explicit_limits": [*json.loads(snap["limits"]),
-                                "Knowledge records are declared/observed at the indexed revision, NOT semantic truth or action authority."],
+                                _INDEX_EVIDENCE_LIMIT],
             "semantic_truth_established": False, "action_authorized": False,
         }
         envelope.update(extra)
@@ -628,6 +659,7 @@ def query_context_paths(
 ) -> dict:
     """Compose existing source-pinned context-for responses for 2..8 files.
 
+    One verified snapshot operand is shared across all paths in a read transaction.
     No new inference or cross-file ownership is made: each file retains its own
     coverage, caveats and truncation. Top-level claims/relations deduplicate only
     the already-bounded per-file results, without claiming global completeness.
@@ -644,33 +676,43 @@ def query_context_paths(
     unique_relations: dict[str, dict] = {}
     encountered: dict[str, list[str]] = {}
     any_truncated = False
-    first: dict | None = None
-    for path in paths:
-        result = query_knowledge(
-            db_path, repository=repository, target_ref=target_ref,
-            operation="context-for", subject=path, limit=limit, depth=depth,
-            search_terms=search_terms, expected_kinds=expected_kinds,
-            workspace_changed_paths=workspace_changed_paths,
-            workspace_untracked_directory_entries=workspace_untracked_directory_entries,
-            workspace_untracked_expansion=workspace_untracked_expansion,
-        )
-        if first is None:
-            first = result
-        claim_ids = [record["id"] for record in result["claims"]]
-        relation_ids = [record["id"] for record in result["relations"]]
-        contexts.append({
-            "path": path, "context": result["context"],
-            "claim_ids": claim_ids, "relation_ids": relation_ids,
-            "truncated": result["truncated"],
-        })
-        any_truncated |= result["truncated"]
-        for record in result["claims"]:
-            unique_claims[record["id"]] = record
-            encountered.setdefault(record["id"], []).append(path)
-        for record in result["relations"]:
-            unique_relations[record["id"]] = record
+    _validate_query_bounds(limit, depth)
+    _validate_workspace_overlay(
+        workspace_changed_paths, workspace_untracked_directory_entries, workspace_untracked_expansion,
+    )
+    validate_retrieval_options(
+        operation="context-for", subject=paths[0], search_terms=search_terms,
+        expected_kinds=expected_kinds,
+    )
+    conn = _read_only(db_path)
+    try:
+        snap, claims, relations = _verified_snapshot_records(conn, repository, target_ref)
+        for path in paths:
+            context, selected_claims, selected_relations, selection_truncated = _context_selection(
+                claims, relations, subject=path, limit=limit,
+                workspace_changed_paths=workspace_changed_paths,
+                workspace_untracked_directory_entries=workspace_untracked_directory_entries,
+                workspace_untracked_expansion=workspace_untracked_expansion,
+            )
+            truncated = selection_truncated or len(selected_claims) > limit or len(selected_relations) > limit
+            selected_claims = selected_claims[:limit]
+            selected_relations = selected_relations[:limit]
+            claim_ids = [record["id"] for record in selected_claims]
+            relation_ids = [record["id"] for record in selected_relations]
+            contexts.append({
+                "path": path, "context": context,
+                "claim_ids": claim_ids, "relation_ids": relation_ids,
+                "truncated": truncated,
+            })
+            any_truncated |= truncated
+            for record in selected_claims:
+                unique_claims[record["id"]] = record
+                encountered.setdefault(record["id"], []).append(path)
+            for record in selected_relations:
+                unique_relations[record["id"]] = record
+    finally:
+        conn.close()
 
-    assert first is not None
     return {
         "repository": repository, "target_ref": target_ref,
         "operation": "context-for", "paths": list(paths),
@@ -693,9 +735,9 @@ def query_context_paths(
                 "does not imply a new dependency between the requested files."
             ),
         },
-        "truncated": any_truncated, "source_scope": first["source_scope"],
+        "truncated": any_truncated, "source_scope": json.loads(snap["source_scope"]),
         "explicit_limits": [
-            *first["explicit_limits"],
+            *json.loads(snap["limits"]), _INDEX_EVIDENCE_LIMIT,
             "Batch bounds apply per path; union records do not establish complete "
             "coverage of the task or relationships across paths.",
         ],
@@ -734,10 +776,9 @@ def audit_knowledge_sources(
     root, tracked = verified_tracked_sources(current_repo_root, current_ref)
     conn = _read_only(db_path)
     try:
-        _snapshot(conn, repository, indexed_ref)
-        key = (repository, indexed_ref)
-        authored_claims = _read_claims(conn, key)
-        authored_relations = _read_relations(conn, key)
+        _, authored_claims, authored_relations = _verified_snapshot_records(
+            conn, repository, indexed_ref,
+        )
         records = [
             ("claim", c) for c in authored_claims.values()
         ] + [
