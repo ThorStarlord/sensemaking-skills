@@ -357,16 +357,23 @@
           },
           "realization": {
             "value": "PARTIALLY_IMPLEMENTED",
-            "establishment": "inferred",
-            "basis": "Source implementation and CLI opt-in; actual historical comparison pending.",
+            "establishment": "observed",
+            "basis": "Actual 46225195741 at 4e877720 passed scoped crossed declaration/call shape comparisons (forward, reverse, definition-only, identity-only), four prior and four opt-in compatible payloads, exact source/shape witnesses and actual six-path co-design; canonical checks passed. Broader interface coverage and independent decision benefit remain unestablished.",
             "history": [
               {
                 "value": "HYPOTHETICAL",
                 "establishment": "inferred",
                 "basis": "Prior exact source/guard and caller evidence explicitly did not assess argument binding.",
                 "assessed_ref": "af7f997e13bb976a6bae65f6712a56576e4b6d4f"
+              },
+              {
+                "value": "PARTIALLY_IMPLEMENTED",
+                "establishment": "inferred",
+                "basis": "Source implementation and CLI opt-in; actual historical comparison pending.",
+                "assessed_ref": "a51442f9a291440f887f3d645c7cbf32952df739"
               }
-            ]
+            ],
+            "observation_ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md"
           }
         },
         "disposition_history": [
@@ -378,12 +385,12 @@
             "rationale": "Actual #1023 changed declaration/call demonstrates the decision-relevant crossed-shape asymmetry; prefer bounded static reasoning over general typing or runtime resolution."
           }
         ],
-        "assessed_ref": "a51442f9a291440f887f3d645c7cbf32952df739",
+        "assessed_ref": "4e877720680026343e6f676c0b2f7760510cd69e",
         "synthesis_basis": "Reuse prior prospective source/knowledge co-design, definition comparison, changed and invariant caller evidence; compare explicit argument shapes independently with each declaration.",
         "value_hypothesis": "An agent can assess the declared call-shape coherence of an actual prospective Python interface change, including whether visible observed callers admit both original and candidate declarations without executing target source.",
         "revisit_when": "Actual interface evolution or changed file:src/sensemaking_skills/semantic_architecture/prospective_source.py exposes a missing decision-relevant witnessed caller or incorrect declaration-shape assessment; revisit broader analysis only with real need.",
         "counterevidence": "Manual source reading remains viable. Unpacking, decorated functions, rebinding, unreported calls and runtime behavior remain unassessed. No independent use.",
-        "claim_ceiling": "Source-inspected partial implementation; scoped actual historical and new feature observations pending.",
+        "claim_ceiling": "Scoped actual shape comparison and source/knowledge rehearsal observed; runtime binding, broader syntax cases and independent cognition not qualified.",
         "agent_owned": true
       }
     },
@@ -452,6 +459,28 @@
       "attributes": {
         "scope": "Static declared argument shape only, no runtime binding, typing, values, new caller scan or authority.",
         "claim_ceiling": "Source-inspected implementation; actual historical verification pending."
+      }
+    },
+    {
+      "id": "observation:prospective-call-contract-coherence-20261129",
+      "kind": "observation",
+      "statement": "Scoped PARTIALLY_OBSERVED assessment: actual 46225195741 observed crossed forward/reverse #1023 declaration/caller shape, invariant caller in definition-only and identity-only slices, four prior and four opt-in compatible payloads and six-path mechanically valid source/knowledge rehearsal; independent exact source/shape witnesses and canonical checks passed. No runtime binding or authority inferred.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ],
+      "attributes": {
+        "consequence_ref": "conseq:prospective-call-contract-coherence-value",
+        "assessment_status": "PARTIALLY_OBSERVED",
+        "observed_effect": "Scoped PARTIALLY_OBSERVED assessment: actual 46225195741 observed crossed forward/reverse #1023 declaration/caller shape, invariant caller in definition-only and identity-only slices, four prior and four opt-in compatible payloads and six-path mechanically valid source/knowledge rehearsal; independent exact source/shape witnesses and canonical checks passed. No runtime binding or authority inferred.",
+        "assessed_at_revision": "4e877720680026343e6f676c0b2f7760510cd69e",
+        "scope": "Actual historical forward/reverse and invariant slices; actual six-path feature rehearsal; no target code executed.",
+        "counterevidence": "Manual direct source review viable. Other syntax cases, unreported consumers, runtime and comparative/independent benefit unassessed.",
+        "claim_ceiling": "Scoped mechanical consequence, not a general interface compatibility or safe migration verdict."
       }
     }
   ],
@@ -866,6 +895,42 @@
         "file:src/sensemaking_skills/semantic_cli.py",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md",
         "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md"
+      ]
+    },
+    {
+      "id": "rel:actual-call-contract-coherence-prediction",
+      "subject": "observation:prospective-call-contract-coherence-20261129",
+      "predicate": "references",
+      "object": "conseq:prospective-call-contract-coherence-value",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:actual-call-contract-coherence-capability",
+      "subject": "observation:prospective-call-contract-coherence-20261129",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:actual-call-contract-coherence-decision",
+      "subject": "observation:prospective-call-contract-coherence-20261129",
+      "predicate": "references",
+      "object": "decision:prospective-call-contract-coherence-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
       ]
     }
   ]
