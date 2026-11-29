@@ -975,8 +975,12 @@ The scenario document carries one or more named scenarios with `held` and
 
 Assumptions are authored `references` relations whose `conceptual_relation` is
 `assumes` or `sharesAssumptionWith`. Each scenario marks every visible
-candidate `AFFECTED` (it assumes a negated claim), `UNAFFECTED` (it has visible
-assumptions, none negated), or `NOT_ASSESSED` (no visible assumption relation).
+candidate `AFFECTED` (a visible assumption matches a negated claim even
+when relationships are partial), `UNAFFECTED` (visible assumptions, none
+negated, and complete supported relationship inventory when negation is
+nonempty), or `NOT_ASSESSED` (no visible assumption relation or no witnessed
+negation under partial coverage). Scenario-level unassessed rows disclose the
+reason. An empty-negation base/held-only scenario makes no negation claim.
 `held` is used only to report a visible candidate that contradicts a held claim
 under `conflicts`; holding an assumption otherwise does not change a
 candidate's `AFFECTED`/`UNAFFECTED` classification.
@@ -986,9 +990,12 @@ A candidate whose one-hop relationship projection was truncated is marked
 candidates cut by the query limit; omitted candidates were not contrasted, so
 the candidate set and the scenario result are partial even when every visible
 candidate has complete relationship coverage.
-`shared_assumptions` groups candidates that share an authored assumption and
-reports pairs without a direct relation; those pairs are questions for the
-agent, not endorsed combinations.
+`shared_assumptions` groups candidates that share an authored assumption.
+A visible direct relationship yields `direct_relation: true`. With no visible
+link, `false` means at least one endpoint has a complete supported relationship
+inventory; `null` means both are partial and the pair belongs to
+`pairs_not_assessed`, not `pairs_without_direct_relation`. These are questions
+for the agent, not endorsed combinations or assertions of real-world absence.
 
 The operation does not infer assumptions, generate possibilities, rank
 scenarios, select a direction or authorize construction. A scenario is a
