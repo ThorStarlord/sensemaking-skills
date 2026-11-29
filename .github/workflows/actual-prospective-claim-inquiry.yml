@@ -1,0 +1,101 @@
+name: Actual prospective claim evidence partition inquiry (execution only)
+on:
+  push:
+    branches: [claude/prospective-claim-evidence-inquiry-20261128]
+permissions:
+  contents: read
+jobs:
+  inquiry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "09117d446c777fa489d6c0b2fbbb2ef4904deb84"
+      ABASE: "ac97cc4c6854eece296cebc1bc2ada198ff5aaa9"
+      ATARGET: "6182c3a38a81d69571e912cb42f5217d1bbfe733"
+      APACK: ".sensemaking/knowledge/method-composition-evidence.json"
+      ACLAIM: "cap:integrated-method-composition-evidence"
+      BBASE: "7dbac8b092b558e22aa16b78b6adf43fc2fdf382"
+      BTARGET: "88532d382d62cebf484a051eaa2492e7ab62e33d"
+      BPACK: ".sensemaking/knowledge/method-composition-evidence.json"
+      BCLAIM: "cap:exact-nominated-method-context"
+      METHOD: "lesson:conditional-method-2026-11-28-invariant-operand-lifting"
+      METHOD_PACK: ".sensemaking/knowledge/invariant-operand-lifting-method.json"
+      PRIOR: "lesson:conditional-method-2026-11-28-source-context-comparison-adaptation"
+      GATES: "lesson:separate-construction-from-learning-qualification-gates"
+      SUBSTITUTE: "lesson:conditional-method-2026-11-27-equivalent-execution-substitution"
+      CHECK: "lesson:method-adaptation-check-procedure-not-only-outcome"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Recover retained method and examine actual claim/source transitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          sensemaking-skills semantic workspace-query --repo . --ref "$BASE" --operation possibility-ecology --subject poss:prospective-intervention-rehearsal --method-question "How should we preserve invariant reviewed claim evidence while a proposed source or knowledge pack changes?" --method-limit 1 --method-lesson "$METHOD" --method-lesson "$PRIOR" --method-lesson "$GATES" --method-lesson "$SUBSTITUTE" --method-lesson "$CHECK" --limit 100 --json > "$RUNNER_TEMP/context.json"
+          for case in A B; do
+            basevar="${case}BASE"; targetvar="${case}TARGET"; packvar="${case}PACK"; claimvar="${case}CLAIM"
+            old="${!basevar}"; new="${!targetvar}"; pack="${!packvar}"; claim="${!claimvar}"
+            git diff --no-ext-diff --no-textconv --no-renames "$old" "$new" -- > "$RUNNER_TEMP/$case.patch"
+            if [ "$case" = A ]; then mode=--knowledge-update; else mode=--knowledge-proposal; fi
+            sensemaking-skills semantic patch-rehearsal --repo . --ref "$old" --patch-file "$RUNNER_TEMP/$case.patch" "$mode" "$pack" --limit 100 --json > "$RUNNER_TEMP/$case.rehearsal.json"
+            for side in old new; do
+              sensemaking-skills semantic workspace-query --repo . --ref "${!side}" --operation explain --subject "$claim" --limit 100 --json > "$RUNNER_TEMP/$case.$side.json"
+            done
+          done
+          python - <<'PY'
+          import json,hashlib,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(n): return json.loads((p/(n+".json")).read_text())
+          def blob(rev,path): return subprocess.check_output(["git","show",rev+":"+path])
+          context=load("context")
+          n=context["method_precedents"]["nominated_methods"]
+          assert context["target_ref"]==n["target_ref"]==os.environ["BASE"]
+          assert hashlib.sha256(Path(os.environ["METHOD_PACK"]).read_bytes()).hexdigest()=="5ea8bcd97375c2a53a421bf6c9cdc7f70f65bd7c56ebf8bed9b70f3c8590bbd0"
+          assert all(r["status"]=="PROJECTED" for r in n["results"])
+          method=n["results"][0]["candidate"]
+          assert method["id"]==os.environ["METHOD"] and method["present_method_decision"]=="AGENT_OWNED"
+          assert method["procedure_change"]["prior_lesson_id"]==os.environ["PRIOR"]
+          assert n["composition_evidence"]["complete_for_visible_projected_records"]
+          assert any(l["subject"]==os.environ["METHOD"] and l["object"]==os.environ["PRIOR"] for l in n["composition_evidence"]["direct_lesson_links"])
+          outcomes={}
+          for case in ("A","B"):
+              base,target,claim=(os.environ[case+key] for key in ("BASE","TARGET","CLAIM"))
+              old,new=(next(c for c in load(case+"."+side)["claims"] if c["id"]==claim) for side in ("old","new"))
+              pack=old["source_ref"][5:]
+              before,after=(json.loads(blob(rev,pack)) for rev in (base,target))
+              assert next(c for c in before["claims"] if c["id"]==claim)==next(c for c in after["claims"] if c["id"]==claim)
+              oldhash,newhash=(c["attributes"]["source_sha256"] for c in (old,new))
+              assert set(oldhash)==set(newhash) and pack in oldhash
+              fixed=[]; changed=[]
+              for path in sorted(oldhash):
+                  assert oldhash[path]==hashlib.sha256(blob(base,path)).hexdigest()
+                  assert newhash[path]==hashlib.sha256(blob(target,path)).hexdigest()
+                  (fixed if oldhash[path]==newhash[path] else changed).append(path)
+              q=load(case+".rehearsal")
+              assert q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID"
+              paths={f["path"]:f for f in q["files"]}
+              assert fixed and changed and all(path in paths for path in changed)
+              assert all(path not in paths for path in fixed)
+              assert all(paths[path]["before_sha256"]==oldhash[path] and paths[path]["after_sha256"]==newhash[path] for path in changed)
+              assert "candidate_claim_evidence" not in q
+              assert (pack in changed)==(case=="A")
+              outcomes[case]={"claim_id":claim,"authored_pack":pack,"unchanged_authored_fields":True,"fixed_source_paths":fixed,"changed_source_paths":changed,"pack_changed":pack in changed,"hashes_before":oldhash,"hashes_after":newhash,"patch_sha256":q["patch_sha256"],"scope_paths":list(paths)}
+          print("ACTUAL_PROSPECTIVE_CLAIM_INQUIRY="+json.dumps({"target_ref":context["target_ref"],"recovered_method":method,"nominees":[r["id"] for r in n["results"]],"composition_evidence":n["composition_evidence"],"actual_transitions":outcomes}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-prospective-claim-inquiry
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+          retention-days: 14
