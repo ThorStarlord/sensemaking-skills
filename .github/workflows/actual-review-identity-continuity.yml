@@ -1,0 +1,166 @@
+name: Actual historical review identity continuity (execution only)
+on:
+  push:
+    branches: [claude/review-identity-continuity-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  actual-review-identity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "a93d16a2a242045308b7d93c54664bfdc4501ab1"
+      CANDIDATE: "3c065579c1aaa5186727dad962eac14929bbae34"
+      PRECOMMIT: "44179bf70685065cc2aa6d21338d859b56bd3525"
+      HISTORICAL: "af034081e02c47802517d601cc963216f20dafd9"
+      PACK: ".sensemaking/knowledge/possibility-value-feedback-detached-stewardship.json"
+      HISTORY: "artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md"
+      FOCUS: "decision:experience-grounded-review-basis-20261129"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual producer and reviewed knowledge change
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/feature.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/feature.patch" --knowledge-update "$PACK" --source-path src/sensemaking_skills/decision_review.py --source-symbol record_decision_review --claim-evidence "$FOCUS" --include-claim-relation-delta --limit 100 --json > "$RUNNER_TEMP/feature.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"feature.json").read_text())
+          assert len(q["files"])==8 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID",q.get("candidate_knowledge")
+          assert not q["candidate_knowledge"]["accepted"]
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          for f in q["files"]:
+              path=f["path"]
+              assert f["after_sha256"]==hashlib.sha256(blob(os.environ["CANDIDATE"],path)).hexdigest()
+              if f["before_sha256"] is not None:
+                  assert f["before_sha256"]==hashlib.sha256(blob(os.environ["BASE"],path)).hexdigest()
+              if path.endswith(".py"): assert f["python_syntax"]=="PASS"
+          g=q["candidate_behavior"]["symbol_guard_comparison"]
+          assert g["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS" and g["matched_occurrences"]>0,g
+          assert q["candidate_claim_evidence"]["authored_record_assessment"]["authored_fields_changed"] is False
+          d=q["candidate_claim_relation_delta"]
+          assert d["status"]=="OBSERVED_AUTHORED_RELATION_DELTA" and d["counts"]["added"]==1
+          assert blob(os.environ["PRECOMMIT"],os.environ["HISTORY"])==blob(os.environ["CANDIDATE"],os.environ["HISTORY"])
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          print("ACTUAL_REVIEW_IDENTITY_FEATURE="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"matched_guards":g["matched_occurrences"],"relation_counts":d["counts"],"precommitted_decision_preserved":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Replay actual historical decisions and produce actual new reconsideration
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/historical" "$HISTORICAL"
+          git worktree add --detach "$RUNNER_TEMP/mature" "$CANDIDATE"
+          for choice in BASE CANDIDATE; do
+            git checkout --detach "${!choice}"
+            CHOICE="$choice" python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          from sensemaking_skills.decision_review import record_decision_review
+          from sensemaking_skills.semantic_architecture.stewardship_validation import inspect_knowledge_proposal
+          from sensemaking_skills import possibility_synthesis,method_adaptation
+          p=Path(os.environ["RUNNER_TEMP"])
+          early=p/"historical"; mature=p/"mature"; results={}
+          focused="artifacts/history/2026-11-28-focused-evolution-decision-review.json"
+          detached="artifacts/history/2026-11-27-detached-stewardship-value-review.json"
+          fresh="artifacts/history/2026-11-29-detached-stewardship-reconsideration.json"
+          archived=".sensemaking/knowledge/focused-evolution-value-review.json"
+          ordinary=".sensemaking/knowledge/actual-review-identity-replay.json"
+          draft="artifacts/history/actual-review-identity-DRAFT.json"
+          def git(root,*args): return subprocess.check_output(["git","-C",str(root),*args])
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          def status(root): return git(root,"status","--porcelain","--untracked-files=all")
+          def produce(root,episode,output,*,detached_mode=False,preflight=False):
+              before=status(root)
+              assert not (root/output).exists()
+              try:
+                  try:
+                      receipt=record_decision_review(root,episode,output,draft_only=detached_mode)
+                  except ValueError as exc:
+                      assert not (root/output).exists()
+                      return {"refusal":str(exc)}
+                  raw=(root/output).read_bytes()
+                  result={"receipt":receipt,"sha256":hashlib.sha256(raw).hexdigest(),"record":json.loads(raw)}
+                  if preflight:
+                      try:
+                          check=inspect_knowledge_proposal(root,Path(output),destination=Path(ordinary) if detached_mode else None)
+                          result["preflight"]=check
+                      except ValueError as exc:
+                          result["preflight_refusal"]=str(exc)
+                  return result
+              finally:
+                  if (root/output).exists(): (root/output).unlink()
+                  assert status(root)==before
+          results["historic_ordinary"]=produce(early,focused,ordinary,preflight=True)
+          results["historic_detached"]=produce(early,focused,draft,detached_mode=True,preflight=True)
+          assert results["historic_ordinary"]["sha256"]==results["historic_detached"]["sha256"]==hashlib.sha256(blob(os.environ["BASE"],archived)).hexdigest()
+          for name,episode in (("focused",focused),("detached",detached)):
+              for mode,output in (("ordinary",ordinary),("detached",draft)):
+                  results[name+"_"+mode]=produce(mature,episode,output,detached_mode=mode=="detached",preflight=True)
+          assert not (early/archived).exists()
+          (early/archived).write_bytes(blob(os.environ["BASE"],archived))
+          git(early,"add","--",archived)
+          try:
+              results["staged_collision"]=produce(early,focused,draft,detached_mode=True)
+          finally:
+              git(early,"reset","--",archived)
+              (early/archived).unlink()
+          git(mature,"rm","--",archived)
+          try:
+              results["committed_collision_removed"]=produce(mature,focused,draft,detached_mode=True)
+          finally:
+              git(mature,"restore","--source=HEAD","--staged","--worktree","--",archived)
+          results["new_ordinary"]=produce(mature,fresh,ordinary,preflight=True)
+          results["new_detached"]=produce(mature,fresh,draft,detached_mode=True,preflight=True)
+          assert results["new_ordinary"]["sha256"]==results["new_detached"]["sha256"]
+          for name in ("new_ordinary","new_detached","historic_ordinary","historic_detached"):
+              assert "preflight" in results[name],results[name]
+              assert not results[name]["receipt"]["action_authorized"]
+          tracked=set(git(mature,"ls-files","-z").decode().rstrip(chr(0)).split(chr(0)))
+          results["shared_ids"]=sorted(possibility_synthesis._known_claim_ids(mature,tracked))
+          assert set(results["shared_ids"])==method_adaptation._known_claim_ids(mature,tracked)
+          (p/(os.environ["CHOICE"]+".review-identity.json")).write_text(json.dumps(results,sort_keys=True))
+          if os.environ["CHOICE"]=="CANDIDATE":
+              receipt=record_decision_review(mature,fresh,draft,draft_only=True)
+              raw=(mature/draft).read_bytes()
+              (p/"actual-detached-stewardship-reconsideration.json").write_bytes(raw)
+              (mature/draft).unlink()
+          assert not status(early) and not status(mature)
+          PY
+          done
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          a=json.loads((p/"BASE.review-identity.json").read_text()); b=json.loads((p/"CANDIDATE.review-identity.json").read_text())
+          equal=("historic_ordinary","historic_detached","new_ordinary","new_detached","shared_ids")
+          for name in equal: assert a[name]==b[name],name
+          for name in ("focused_ordinary","focused_detached","detached_ordinary","detached_detached","staged_collision","committed_collision_removed"):
+              assert "receipt" in a[name],(name,a[name])
+              assert b[name]=={"refusal":"decision review identifier already exists in reviewed knowledge"},(name,b[name])
+              if name in ("focused_ordinary","focused_detached","detached_ordinary","detached_detached"):
+                  assert "duplicate claim id across packs" in a[name]["preflight_refusal"],(name,a[name])
+          fresh=b["new_detached"]
+          claim=fresh["record"]["claims"][0]
+          assert claim["id"]=="decision:review-detached-stewardship-reconsideration-20261129"
+          assert claim["attributes"]["assessment_refs"]==["observation:detached-stewardship-value-20261127","observation:detached-stewardship-later-review-preflight-20261129"]
+          assert claim["attributes"]["disposition"]=="retain_with_limitation"
+          assert hashlib.sha256((p/"actual-detached-stewardship-reconsideration.json").read_bytes()).hexdigest()==fresh["sha256"]
+          print("ACTUAL_REVIEW_IDENTITY_RESULT="+json.dumps({"equal_historical_and_new_payloads":4,"shared_tracked_ids":len(b["shared_ids"]),"duplicate_proposals_prevented":6,"old_late_preflight_refusals":4,"historical_archived_digest":b["historic_ordinary"]["sha256"],"new_review_digest":fresh["sha256"],"new_review_claim":claim["id"],"new_review_relations":len(fresh["record"]["relations"]),"new_review_source_revision":claim["attributes"]["source_revision"],"new_review_assessments":claim["attributes"]["assessment_refs"],"new_review_preflight":fresh["preflight"].get("code"),"disposition":claim["attributes"]["disposition"],"no_authority":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-review-identity-continuity
+          path: ${{ runner.temp }}/*.json
