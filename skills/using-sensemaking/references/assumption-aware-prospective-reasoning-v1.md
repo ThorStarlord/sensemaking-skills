@@ -60,11 +60,15 @@ scenario contrast      != selection or ranking
    ```
 6. **Read the result carefully.**
    - `AFFECTED`: the candidate visibly assumes a negated assumption.
-   - `UNAFFECTED`: the candidate has visible assumptions, none negated.
-   - `NOT_ASSESSED`: no visible assumption relation; this is not evidence that
-     the candidate has no assumptions.
-   - `PARTIAL`: the one-hop relation projection was truncated; use `explain` on
-     that claim before relying on an absence.
+   - `UNAFFECTED`: the candidate has visible assumptions, none negated, and
+     its supported relationship inventory is complete when a negation was
+     nominated. The base/held-only scenario makes no negation claim.
+   - `NOT_ASSESSED`: no visible assumption relation, or a nonempty negation
+     has no witnessed hit in a partial relationship inventory. Inspect the
+     reason and use `explain` before relying on an absence.
+   - `PARTIAL`: the one-hop relation projection was truncated. A positive
+     witnessed negation remains `AFFECTED`; a missing hit is not a negative
+     finding. These states concern authored evidence, not true viability.
    - `candidate_omitted` / `descendant_candidate_omitted`: candidates were cut by
      the query limit and were not contrasted. The scenario result is partial even
      when every visible candidate has complete relationship coverage.
@@ -72,8 +76,12 @@ scenario contrast      != selection or ranking
      only for this conflict check and otherwise does not change a candidate's
      `AFFECTED`/`UNAFFECTED` classification; a conflict is a question, not a
      recommendation.
-   - `shared_assumptions`: candidates sharing an assumption but lacking a direct
-     relation are questions for the agent, not an endorsed combination.
+   - `shared_assumptions`: a visible direct relation is a positive witness.
+     No visible link with both endpoints partial is `NOT_ASSESSED`
+     (`pairs_not_assessed`, `direct_relation: null`), not an unrepresented
+     combination. A missing supported indexed relation with at least one
+     complete endpoint is a question for the agent, not an endorsed
+     combination or proof of no real relationship.
 7. **Interpret.** Ask:
    - Which candidate survives only under an assumption the evidence weakens?
    - Which candidate is unassessed because its premises were never authored?
