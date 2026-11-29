@@ -110,6 +110,24 @@
         "scope": "Explicit references and existing consequence standing, up to 20 cited eligible predictions and 20 IDs per display group. No source audit, chronology, semantic adequacy, automatic review or selection.",
         "claim_ceiling": "Source-inspected implementation; actual historical and new evidence consumer comparison pending."
       }
+    },
+    {
+      "id": "observation:actual-possibility-review-evidence-basis-20261129",
+      "kind": "observation",
+      "statement": "Corrected actual execution 46221807066 at 3759635a passed seven fixed-target payload comparisons with only intended additive review-basis fields/limit note. Detached prior review cited one active assessment; later snapshot has two active, one not cited, unchanged PARTIALLY_OBSERVED standing and retain_with_limitation review. Original authored prediction preserved; only its pack fingerprint changed and was independently verified from exact Git. Small-limit basis equal; original review, standing/supersession AST and producer preserved. Canonical validation/distribution passed.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:.sensemaking/knowledge/detached-stewardship-value-review.json"
+      ],
+      "attributes": {
+        "source_revision": "3759635a46b281c3844cf8dadeda0238c338aef7",
+        "scope": "Actual historical review and additional assessment at exact refs; prior failed observer corrected solely for known indexed pack provenance; no actual superseded-citation or >20 display-bound exercise.",
+        "claim_ceiling": "Scoped assessment membership and fixed-target compatibility; no currentness, semantic adequacy, decision influence or independent cognition."
+      }
     }
   ],
   "relations": [
@@ -263,6 +281,30 @@
         "file:.sensemaking/knowledge/target-rooted-proposal-preflight.json",
         "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:actual-possibility-review-evidence-basis-capability",
+      "subject": "observation:actual-possibility-review-evidence-basis-20261129",
+      "predicate": "references",
+      "object": "cap:possibility-review-evidence-basis",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:.sensemaking/knowledge/detached-stewardship-value-review.json"
+      ]
+    },
+    {
+      "id": "rel:actual-possibility-review-evidence-basis-decision",
+      "subject": "observation:actual-possibility-review-evidence-basis-20261129",
+      "predicate": "references",
+      "object": "decision:experience-grounded-review-basis-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:.sensemaking/knowledge/detached-stewardship-value-review.json"
       ]
     }
   ]
