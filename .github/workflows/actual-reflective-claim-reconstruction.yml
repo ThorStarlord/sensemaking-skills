@@ -1,0 +1,147 @@
+name: Actual reflective claim reconstruction (execution only)
+on:
+  push:
+    branches: [claude/reflective-claim-evolution-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  actual-reconstruction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "424205c0551fae3dec9b28d27f212900440f858c"
+      CANDIDATE: "eaf161b079f9aa09603017938f0e4168f4a3c1e4"
+      HISTORICAL: "03c4e1db4ab81c4ce4bb2eb218d26b44fe57452c"
+      ABASE: "ac97cc4c6854eece296cebc1bc2ada198ff5aaa9"
+      ATARGET: "6182c3a38a81d69571e912cb42f5217d1bbfe733"
+      PACK: ".sensemaking/knowledge/architecture.json"
+      FOCUS: "decision:ranked-lexical-question-search"
+      NEWCLAIM: "cap:ranked-lexical-content-word-search"
+      OPPORTUNITY: "poss:committed-source-access-separation"
+      OTHER: "cap:integrated-method-composition-evidence"
+      OWNER: "src/sensemaking_skills/workspace_knowledge.py"
+      RETRIEVAL: "src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual eight-path architecture and knowledge reconstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/feature.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/feature.patch" --knowledge-update "$PACK" --source-path "$OWNER" --source-symbol run_workspace_changes --limit 100 --json > "$RUNNER_TEMP/feature.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"feature.json").read_text())
+          assert len(q["files"])==8 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID",q.get("candidate_knowledge")
+          assert not q["candidate_knowledge"]["accepted"]
+          for f in q["files"]:
+              path=f["path"]
+              assert f["after_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["CANDIDATE"]+":"+path])).hexdigest()
+              if f["before_sha256"] is not None:
+                  assert f["before_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["BASE"]+":"+path])).hexdigest()
+              if path.endswith(".py"): assert f["python_syntax"]=="PASS"
+          g=q["candidate_behavior"]["symbol_guard_comparison"]
+          assert g["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS" and g["matched_occurrences"]>0 and not g["changed_groups"]
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          print("ACTUAL_RECONSTRUCTION_FEATURE="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"matched_guards":g["matched_occurrences"]}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Compare actual fixed-target compatibility and committed focal evolution
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          target="$RUNNER_TEMP/target"
+          changes() { sensemaking-skills semantic workspace-changes --repo "$target" --index-dir "$RUNNER_TEMP/idx" --json "$@"; }
+          explain() { sensemaking-skills semantic workspace-query --repo "$target" --index-dir "$RUNNER_TEMP/idx" --operation explain --limit 100 --json "$@"; }
+          for choice in BASE CANDIDATE; do
+            git checkout --detach "${!choice}"
+            changes --base-ref "$BASE" --ref "$CANDIDATE" --limit 25 >/dev/null
+            changes --base-ref "$BASE" --ref "$CANDIDATE" --limit 25 > "$RUNNER_TEMP/$choice.default.json"
+            changes --base-ref "$BASE" --ref "$CANDIDATE" --limit 25 --include-possibility-evolution > "$RUNNER_TEMP/$choice.possibility.json"
+            changes --base-ref "$BASE" --ref "$CANDIDATE" --limit 25 --include-possibility-evolution --possibility "$OPPORTUNITY" > "$RUNNER_TEMP/$choice.focused-possibility.json"
+          done
+          changes --base-ref "$BASE" --ref "$CANDIDATE" --limit 25 --claim-focus "$FOCUS" > "$RUNNER_TEMP/R.focus.json"
+          changes --base-ref "$HISTORICAL" --ref "$BASE" --limit 1 --claim-focus "$FOCUS" > "$RUNNER_TEMP/H.focus.json"
+          changes --base-ref "$ABASE" --ref "$ATARGET" --limit 25 --claim-focus "$OTHER" > "$RUNNER_TEMP/A.focus.json"
+          changes --base-ref "$BASE" --ref "$CANDIDATE" --limit 1 --claim-focus "$NEWCLAIM" > "$RUNNER_TEMP/new.json"
+          changes --base-ref "$BASE" --ref "$BASE" --limit 1 --claim-focus "$FOCUS" > "$RUNNER_TEMP/same.json"
+          for side in HISTORICAL BASE CANDIDATE; do
+            explain --ref "${!side}" --subject "$FOCUS" > "$RUNNER_TEMP/$side.explain.json"
+          done
+          for side in ABASE ATARGET; do
+            explain --ref "${!side}" --subject "$OTHER" > "$RUNNER_TEMP/$side.explain.json"
+          done
+          if changes --base-ref "$BASE" --ref "$CANDIDATE" --claim-focus cap:nonexistent-reconstruction-claim >/dev/null 2>&1; then exit 1; fi
+          if changes --base-ref "$BASE" --ref "$CANDIDATE" --claim-focus adr:0038 >/dev/null 2>&1; then exit 1; fi
+          if changes --base-ref "$BASE" --ref "$CANDIDATE" --claim-focus 'invalid claim id' >/dev/null 2>&1; then exit 1; fi
+          if sensemaking-skills semantic workspace-changes --repo "$target" --base-ref "$BASE" --ref "$CANDIDATE" --claim-focus "$FOCUS" >/dev/null 2>&1; then exit 1; fi
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(n): return json.loads((p/(n+".json")).read_text())
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          def authored(record):
+              return {**record,"attributes":{k:v for k,v in record["attributes"].items() if k not in ("source_sha256","authority_verified")}}
+          def from_explain(n,id):
+              return next(c for c in load(n+".explain")["claims"] if c["id"]==id)
+          def compare_sources(old,new,detail,base,target):
+              a,b=(c["attributes"]["source_sha256"] for c in (old,new))
+              for hashes,ref in ((a,base),(b,target)):
+                  for path,h in hashes.items(): assert h==hashlib.sha256(blob(ref,path)).hexdigest()
+              containers={old["source_ref"][5:],new["source_ref"][5:]}
+              expected=[]
+              for path in sorted((set(a)|set(b))-containers):
+                  kind="reference_added" if path not in a else "reference_removed" if path not in b else "fingerprint_changed" if a[path]!=b[path] else None
+                  if kind: expected.append({"path":path,"change":kind})
+              assert detail["assessment_status"]=="ASSESSED" and detail["changed_supporting_sources"]==expected
+          for name in ("default","possibility","focused-possibility"):
+              assert load("BASE."+name)==load("CANDIDATE."+name),name
+          focus=os.environ["FOCUS"]
+          h=load("H.focus")["claim_evolution"]
+          r=load("R.focus")["claim_evolution"]
+          prior=load("R.focus"); prior.pop("claim_evolution")
+          assert prior==load("CANDIDATE.default"),"prior fields"
+          for ctx,old_name,new_name in ((h,"HISTORICAL","BASE"),(r,"BASE","CANDIDATE")):
+              f=ctx["focus"]
+              old,new=(from_explain(x,focus) for x in (old_name,new_name))
+              assert f["id"]==focus and f["base_presence"]==f["target_presence"]=="AUTHORED_PRESENT"
+              assert f["before"]==authored(old) and f["after"]==authored(new)
+              assert not f["indexed_payload_equal"] and not ctx["semantic_truth_established"] and not ctx["action_authorized"]
+              compare_sources(old,new,f["classification"],os.environ[old_name],os.environ[new_name])
+          assert h["focus"]["before"]==h["focus"]["after"] and h["focus"]["classification"]["authored_fields_changed"] is False
+          assert any(row["path"]==os.environ["RETRIEVAL"] for row in h["focus"]["classification"]["changed_supporting_sources"])
+          assert r["focus"]["classification"]["authored_fields_changed"] and r["focus"]["before"]["statement"]==r["focus"]["after"]["statement"]
+          assert r["focus"]["before"]["attributes"]["known_limits"]==r["focus"]["after"]["attributes"]["known_limits"]
+          assert "revised" not in r["focus"]["before"]["attributes"] and "revised" in r["focus"]["after"]["attributes"]
+          assert any(row["id"]=="rel:lexical-current-capability-original-decision" for row in r["direct_authored_relations"]["added"])
+          assert any(row["id"]==os.environ["NEWCLAIM"] for row in r["directly_linked_authored_claims"]["added"])
+          a=load("A.focus")["claim_evolution"]
+          old,new=(from_explain(x,os.environ["OTHER"]) for x in ("ABASE","ATARGET"))
+          assert a["focus"]["before"]==authored(old) and a["focus"]["after"]==authored(new)
+          assert a["focus"]["classification"]["authored_fields_changed"] is False
+          assert any(row["id"]=="rel:actual-integrated-composition-capability" for row in a["direct_authored_relations"]["added"])
+          assert any(row["id"]=="observation:integrated-composition-evidence-20261128" for row in a["directly_linked_authored_claims"]["added"])
+          newfocus=load("new")["claim_evolution"]["focus"]
+          assert newfocus["base_presence"]=="ABSENT_FROM_INDEX" and newfocus["target_presence"]=="AUTHORED_PRESENT" and newfocus["before"] is None
+          same=load("same")["claim_evolution"]["focus"]
+          assert same["indexed_payload_equal"] and same["classification"] is None
+          print("ACTUAL_RECONSTRUCTION_RESULT="+json.dumps({"fixed_compatibility_payloads":3,"historical_changed_support":h["focus"]["classification"]["changed_supporting_sources"],"historical_authored_equal":True,"reconciled_original_statement_and_limits_preserved":True,"reconstruction_new_link":"rel:lexical-current-capability-original-decision","historical_new_observation":"observation:integrated-composition-evidence-20261128","target_only_and_same_ref_preserved":True,"refusals":4}))
+          PY
+          test -z "$(git -C "$target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-reflective-claim-reconstruction
+          path: ${{ runner.temp }}/*.json
