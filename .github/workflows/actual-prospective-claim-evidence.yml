@@ -1,0 +1,179 @@
+name: Actual prospective reviewed claim evidence (execution only)
+on:
+  push:
+    branches: [claude/prospective-claim-evidence-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  actual-claim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "09117d446c777fa489d6c0b2fbbb2ef4904deb84"
+      CANDIDATE: "180c8f00a2eb8435c06151f7e5243376b6959be9"
+      ABASE: "ac97cc4c6854eece296cebc1bc2ada198ff5aaa9"
+      ATARGET: "6182c3a38a81d69571e912cb42f5217d1bbfe733"
+      APACK: ".sensemaking/knowledge/method-composition-evidence.json"
+      ACLAIM: "cap:integrated-method-composition-evidence"
+      BBASE: "7dbac8b092b558e22aa16b78b6adf43fc2fdf382"
+      BTARGET: "88532d382d62cebf484a051eaa2492e7ab62e33d"
+      BPACK: ".sensemaking/knowledge/method-composition-evidence.json"
+      BCLAIM: "cap:exact-nominated-method-context"
+      FOCUS: "src/sensemaking_skills/patch_rehearsal.py"
+      HELPER: "src/sensemaking_skills/semantic_architecture/prospective_knowledge.py"
+      PACK: ".sensemaking/knowledge/prospective-claim-evidence.json"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual seven-path feature with canonical BASE
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/feature.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/feature.patch" --knowledge-proposal "$PACK" --source-path "$FOCUS" --source-symbol rehearse_patch --limit 100 --json > "$RUNNER_TEMP/feature.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"feature.json").read_text())
+          assert len(q["files"])==7 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID"
+          assert not q["candidate_knowledge"]["accepted"]
+          for f in q["files"]:
+              path=f["path"]
+              assert f["after_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["CANDIDATE"]+":"+path])).hexdigest()
+              if f["before_sha256"] is not None:
+                  assert f["before_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["BASE"]+":"+path])).hexdigest()
+              if path.endswith(".py"): assert f["python_syntax"]=="PASS"
+          g=q["candidate_behavior"]["symbol_guard_comparison"]
+          assert g["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS" and g["matched_occurrences"]==16
+          assert len(g["changed_groups"])==1 and not g["changed_groups"][0]["base_occurrences"] and "claim_evidence" in g["changed_groups"][0]["condition"]
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          print("ACTUAL_CLAIM_FEATURE_REHEARSAL="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"pack_sha256":q["candidate_knowledge"]["proposal_sha256"],"matched_guards":g["matched_occurrences"],"changed_groups":g["changed_groups"]}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Compare actual historical reviewed claims against fixed target and verified overlays
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          target="$RUNNER_TEMP/target"
+          rehearse() { sensemaking-skills semantic patch-rehearsal --repo "$target" --json "$@"; }
+          for case in A B; do
+            basevar="${case}BASE"; targetvar="${case}TARGET"
+            git diff --no-ext-diff --no-textconv --no-renames "${!basevar}" "${!targetvar}" -- > "$RUNNER_TEMP/$case.patch"
+          done
+          for choice in BASE CANDIDATE; do
+            git checkout --detach "${!choice}"
+            for case in A B; do
+              basevar="${case}BASE"; packvar="${case}PACK"
+              if [ "$case" = A ]; then mode=--knowledge-update; else mode=--knowledge-proposal; fi
+              rehearse --ref "${!basevar}" --patch-file "$RUNNER_TEMP/$case.patch" "$mode" "${!packvar}" --limit 100 > "$RUNNER_TEMP/$choice.$case.json"
+            done
+          done
+          for case in A B; do
+            basevar="${case}BASE"; targetvar="${case}TARGET"; packvar="${case}PACK"; claimvar="${case}CLAIM"
+            old="${!basevar}"; new="${!targetvar}"; pack="${!packvar}"; claim="${!claimvar}"
+            if [ "$case" = A ]; then mode=--knowledge-update; else mode=--knowledge-proposal; fi
+            rehearse --ref "$old" --patch-file "$RUNNER_TEMP/$case.patch" "$mode" "$pack" --limit 100 --claim-evidence "$claim" > "$RUNNER_TEMP/$case.opt-in.json"
+            for side in old new; do
+              sensemaking-skills semantic workspace-query --repo "$target" --ref "${!side}" --operation explain --subject "$claim" --limit 100 --json > "$RUNNER_TEMP/$case.$side.json"
+            done
+          done
+          rehearse --ref "$ABASE" --patch-file "$RUNNER_TEMP/A.patch" --knowledge-update "$APACK" --limit 1 --claim-evidence "$ACLAIM" > "$RUNNER_TEMP/bounded.json"
+          rehearse --ref "$ABASE" --patch-file "$RUNNER_TEMP/A.patch" --knowledge-update "$APACK" --limit 100 --claim-evidence cap:prospective-reviewed-claim-evidence > "$RUNNER_TEMP/absent.json"
+          rehearse --ref "$ABASE" --patch-file "$RUNNER_TEMP/A.patch" --knowledge-update "$APACK" --limit 100 --claim-evidence adr:0038 > "$RUNNER_TEMP/non-authored.json"
+          if rehearse --ref "$ABASE" --patch-file "$RUNNER_TEMP/A.patch" --knowledge-update "$APACK" --claim-evidence 'invalid claim id' > /dev/null 2> "$RUNNER_TEMP/invalid.err"; then exit 1; fi
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(n): return json.loads((p/(n+".json")).read_text())
+          def blob(rev,path): return subprocess.check_output(["git","show",rev+":"+path])
+          outcomes={}
+          for case in ("A","B"):
+              prior,new=load("BASE."+case),load("CANDIDATE."+case)
+              assert prior==new,(case,[k for k in set(prior)|set(new) if prior.get(k)!=new.get(k)])
+              q=load(case+".opt-in"); ctx=q.pop("candidate_claim_evidence")
+              assert q==prior and ctx["status"]=="OBSERVED_SOURCE_BYTES" and ctx["complete_for_indexed_local_sources"]
+              assert ctx["base_ref"]==os.environ[case+"BASE"] and ctx["patch_sha256"]==q["patch_sha256"]
+              assert not any(ctx[k] for k in ("candidate_bytes_indexed","semantic_truth_established","action_authorized"))
+              claim=os.environ[case+"CLAIM"]
+              old,new=(next(c for c in load(case+"."+side)["claims"] if c["id"]==claim) for side in ("old","new"))
+              pack=old["source_ref"][5:]
+              before,after=(json.loads(blob(os.environ[case+rev],pack)) for rev in ("BASE","TARGET"))
+              assert next(c for c in before["claims"] if c["id"]==claim)==next(c for c in after["claims"] if c["id"]==claim)
+              assert ctx["authored_pack"]==pack and ctx["base_claim"]["id"]==claim
+              assessment=ctx["authored_record_assessment"]
+              assert assessment["assessment_status"]=="ASSESSED" and assessment["record_at_original_path"] and not assessment["authored_fields_changed"]
+              assert assessment["basis"]==("VERIFIED_CHANGED_PACK_ENTRY_COMPARISON" if case=="A" else "BYTE_IDENTICAL_INDEXED_PACK")
+              oldhash,newhash=(c["attributes"]["source_sha256"] for c in (old,new))
+              rows={r["path"]:r for r in ctx["sources"]}
+              assert set(rows)==set(oldhash)==set(newhash)
+              assert ctx["source_path_total"]==7 and ctx["source_paths_omitted"]==0
+              assert ctx["sources"][0]["path"]==pack and ctx["sources"][0]["role"]=="AUTHORED_CONTAINER"
+              assert ctx["counts"]=={"byte_identical":5 if case=="A" else 3,"changed":2 if case=="A" else 4,"not_assessed":0}
+              for path,row in rows.items():
+                  assert row["base_sha256"]==oldhash[path]==hashlib.sha256(blob(os.environ[case+"BASE"],path)).hexdigest()
+                  assert row["overlay_sha256"]==newhash[path]==hashlib.sha256(blob(os.environ[case+"TARGET"],path)).hexdigest()
+                  fixed=oldhash[path]==newhash[path]
+                  assert row["status"]==("BYTE_IDENTICAL" if fixed else "CHANGED")
+                  assert row["basis"]==("VERIFIED_INVARIANT_OVERLAY_BYTES" if fixed else "VERIFIED_PATCH_PREIMAGE_AND_OVERLAY")
+                  assert row["role"]==("AUTHORED_CONTAINER" if path==pack else "SUPPORTING_SOURCE")
+              outcomes[case]={"claim":claim,"counts":ctx["counts"],"assessment":assessment,"sources":ctx["sources"],"patch_sha256":ctx["patch_sha256"]}
+          partial=load("bounded")["candidate_claim_evidence"]
+          assert partial["status"]=="PARTIAL" and partial["source_paths_omitted"]==6 and len(partial["sources"])==1
+          assert partial["sources"][0]["role"]=="AUTHORED_CONTAINER" and not partial["complete_for_indexed_local_sources"]
+          absent=load("absent")["candidate_claim_evidence"]
+          nonauthored=load("non-authored")["candidate_claim_evidence"]
+          assert absent["status"]==nonauthored["status"]=="NOT_ASSESSED"
+          assert absent["reason"]=="EXACT_CLAIM_NOT_FOUND_AT_BASE" and nonauthored["reason"]=="NOT_A_SUPPORTED_INDEXED_AUTHORED_CLAIM"
+          assert not absent["sources"] and not nonauthored["sources"]
+          assert b"--claim-evidence requires one exact claim ID" in (p/"invalid.err").read_bytes()
+          print("ACTUAL_PROSPECTIVE_CLAIM_RESULT="+json.dumps({"fixed_default_payloads_identical":["A","B"],"opt_in_prior_fields_identical":True,"actual_transitions":outcomes,"bounded_omitted":partial["source_paths_omitted"],"absent_reason":absent["reason"],"nonauthored_reason":nonauthored["reason"],"invalid_refused":True}))
+          PY
+          test -z "$(git -C "$target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - name: Inspect actual transformed source with fixed candidate implementation
+        shell: bash
+        run: |
+          set -euo pipefail
+          for choice in BASE CANDIDATE; do
+            sensemaking-skills semantic workspace-query --repo . --ref "${!choice}" --operation context-for "$FOCUS" --include-source-relationships --symbol rehearse_patch --limit 100 --index-dir "$RUNNER_TEMP/source-index" --json > "$RUNNER_TEMP/$choice.guards.json"
+          done
+          sensemaking-skills semantic workspace-query --repo . --ref "$CANDIDATE" --operation context-for "$HELPER" --include-source-relationships --symbol build_candidate_claim_evidence --limit 100 --index-dir "$RUNNER_TEMP/source-index" --json > "$RUNNER_TEMP/helper.json"
+          python - <<'PY'
+          import collections,hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def ctx(n): return json.loads((p/(n+".json")).read_text())["source_relationships"]["symbol_context"]
+          fields=("kind","condition","expected","suggested_inputs","input_hint_basis","keyword_parameter_mentions","condition_truncated")
+          def groups(q): return collections.Counter(json.dumps({k:r[k] for k in fields},sort_keys=True) for r in q["scenarios"])
+          a,b=(ctx(c+".guards")["verification_scenarios"] for c in ("BASE","CANDIDATE"))
+          assert a["coverage_status"]==b["coverage_status"]=="COMPLETE_FOR_DIRECT_GUARDS"
+          old,new=groups(a),groups(b)
+          assert not (old-new) and sum((new-old).values())==1
+          added=json.loads(next(iter(new-old)))
+          assert "claim_evidence" in added["condition"]
+          helper=ctx("helper")
+          assert helper["defined_in_target"] and helper["counts"]["definitions"]==1 and helper["counts"]["direct_references"]==1
+          call=helper["direct_references"][0]
+          assert call["kind"]=="CALL" and call["path"]==os.environ["FOCUS"] and call["call_site"]["lexical_container"]["name"]=="_claim_evidence_rehearsal_context"
+          assert call["call_site"]["source_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["CANDIDATE"]+":"+call["path"]])).hexdigest()
+          print("ACTUAL_CLAIM_SOURCE_EVIDENCE="+json.dumps({"base_guards":a["counts"]["guards"],"candidate_guards":b["counts"]["guards"],"new_guard":added,"helper_direct_call":call}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-prospective-reviewed-claim
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+            ${{ runner.temp }}/*.err
+          retention-days: 14
