@@ -73,7 +73,7 @@
     {
       "id": "cap:source-qualified-sustained-reentry",
       "kind": "capability",
-      "statement": "The existing handoff command supports explicit intended Skill source comparison and executable provenance, bounded current continuity path discovery, and canonical validation with historical projection of selected prior session receipts. It does not select relevance, strategy, loaded Skill identity or authority.",
+      "statement": "The existing handoff command supports explicit intended Skill source comparison and executable provenance, bounded current continuity path discovery, canonical validation with historical projection of selected prior session receipts, and optional exact committed claim-directed continuity. It does not select relevance, strategy, loaded Skill identity or authority.",
       "authority_kind": "code",
       "authority_ref": "src/sensemaking_skills/first_use.py",
       "evidence_refs": [
@@ -81,12 +81,56 @@
         "file:src/sensemaking_skills/reentry_context.py",
         "file:src/sensemaking_skills/cli.py",
         "file:docs/normal-use/2026-11-27-sustained-development-reentry.md",
-        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md",
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:docs/cli-reference.md",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "Source-inspected implementation; selected working-tree receipts, direct committed Skill tree comparison when available or install record fallback. No implicit full history scan.",
-        "claim_ceiling": "Source-level capability. Actual fresh-context benefit, verified loaded bytes, reduced rediscovery and independent longitudinal cognitive development are not established."
+        "scope": "Selected working-tree receipts, direct committed Skill tree comparison when available or install record fallback, and explicitly addressed committed knowledge records at sampled target HEAD; no implicit full history scan.",
+        "claim_ceiling": "Scoped actual selected-claim projection and prior receipt/path evidence. Fresh-context benefit, verified loaded bytes, reduced rediscovery and independent longitudinal cognitive development remain unestablished."
+      }
+    },
+    {
+      "id": "cap:explicit-claim-directed-continuity",
+      "kind": "capability",
+      "statement": "A transferring agent can explicitly address up to five committed pack#claim records through the ordinary handoff or analyze alias, carrying bounded authored records and exact pack source identity without a selected receipt or prepared semantic index. The recipient judges relevance and authority.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/reentry_context.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ],
+      "attributes": {
+        "scope": "Literal direct regular .sensemaking/knowledge/*.json pack addresses at sampled exact Git HEAD; at most 512 KiB per pack and 32 KiB per record; missing or uninspectable inputs disclosed; no dirty bytes, detached draft, semantic search, cross-pack admission or automatic selection.",
+        "claim_ceiling": "Actual scoped record transfer and compatibility; no measured receiver use, decision benefit, independent learning or source truth."
+      }
+    },
+    {
+      "id": "observation:actual-claim-directed-continuity-20261129",
+      "kind": "observation",
+      "statement": "Actual run 46312138111 at cc603d2a recovered two exact nominated records and pack blob/SHA-256 identities, including the prospective-stage capability in a pack omitted from the ordinary 40-of-62 inventory. Historical missing claim and absent pack were NOT_ASSESSED; an actual older dirty pack did not affect the committed record; analyze alias agreed; five invalid selections refused; default handoff equal except generation time and executable provenance.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-explicit-claim-continuity.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ],
+      "attributes": {
+        "source_revision": "cc603d2ad8fa35433dc1c13c45e192b7e2118306",
+        "scope": "Current and earlier actual target, historical dirty overlay, fixed explicit Skill, exact Git source witness, default behavior and refusal checks.",
+        "claim_ceiling": "Observed mechanical source-qualified handoff, not evidence that later agents consulted, understood or benefited from the record."
       }
     }
   ],
@@ -203,6 +247,66 @@
       "attributes": {
         "scope": "Intended contribution to integrated long-horizon strategic development; not proven cognitive benefit."
       }
+    },
+    {
+      "id": "rel:claim-directed-continuity-parent",
+      "subject": "cap:explicit-claim-directed-continuity",
+      "predicate": "references",
+      "object": "cap:source-qualified-sustained-reentry",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:claim-directed-continuity-goal",
+      "subject": "cap:explicit-claim-directed-continuity",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:claim-directed-continuity-assumption",
+      "subject": "cap:explicit-claim-directed-continuity",
+      "predicate": "references",
+      "object": "hyp:later-sessions-consult-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:actual-claim-directed-continuity",
+      "subject": "observation:actual-claim-directed-continuity-20261129",
+      "predicate": "references",
+      "object": "cap:explicit-claim-directed-continuity",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ]
     }
   ]
 }
