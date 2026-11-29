@@ -1,0 +1,123 @@
+name: Actual authored contract-flow validation separation (execution only)
+on:
+  push:
+    branches: [claude/authored-flow-validation-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  actual-flow-separation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "99b619dc046964dae3f0de51b78728c1b0f5ea69"
+      CANDIDATE: "ddfe3a4ef7654f2d58206edf1f6c2ef04fa3cc3f"
+      BUILDER: "src/sensemaking_skills/semantic_architecture/knowledge_sources.py"
+      PREFLIGHT: "src/sensemaking_skills/semantic_architecture/stewardship_validation.py"
+      VALIDATOR: "src/sensemaking_skills/semantic_architecture/authored_contract_validation.py"
+      PACK: ".sensemaking/knowledge/committed-source-access-separation.json"
+      FOCUS: "cap:committed-source-access-separation"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual architecture and knowledge co-design
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/feature.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/feature.patch" --knowledge-update "$PACK" --source-path "$PREFLIGHT" --source-symbol inspect_knowledge_proposal --claim-evidence "$FOCUS" --include-claim-relation-delta --limit 100 --json > "$RUNNER_TEMP/feature.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"feature.json").read_text())
+          assert len(q["files"])==5 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID",q.get("candidate_knowledge")
+          assert not q["candidate_knowledge"]["accepted"]
+          for f in q["files"]:
+              path=f["path"]
+              assert f["after_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["CANDIDATE"]+":"+path])).hexdigest()
+              if f["before_sha256"] is not None:
+                  assert f["before_sha256"]==hashlib.sha256(subprocess.check_output(["git","show",os.environ["BASE"]+":"+path])).hexdigest()
+              if path.endswith(".py"): assert f["python_syntax"]=="PASS"
+          g=q["candidate_behavior"]["symbol_guard_comparison"]
+          assert g["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS" and g["matched_occurrences"]>0 and not g["changed_groups"],g
+          assert q["candidate_claim_evidence"]["authored_record_assessment"]["authored_fields_changed"]
+          d=q["candidate_claim_relation_delta"]
+          assert d["status"]=="OBSERVED_AUTHORED_RELATION_DELTA"
+          assert any(x["relation_id"]=="rel:authored-flow-validation-reconstructs-source-access" for x in d["relation_changes"])
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          print("ACTUAL_FLOW_FEATURE="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"matched_guards":g["matched_occurrences"],"relation_counts":d["counts"]}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Verify fixed-target snapshot and actual proposal preflight compatibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          target="$RUNNER_TEMP/target"
+          for choice in BASE CANDIDATE; do
+            git checkout --detach "${!choice}"
+            sensemaking-skills semantic workspace-query --repo "$target" --ref "$BASE" --operation snapshot --index-dir "$RUNNER_TEMP/$choice.index" --json > "$RUNNER_TEMP/$choice.snapshot.json"
+            sensemaking-skills semantic knowledge-proposal-check --repo "$target" --proposal .sensemaking/knowledge/architecture.json --json > "$RUNNER_TEMP/$choice.preflight.json"
+          done
+          python - <<'PY'
+          import ast,json,os,subprocess
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture import knowledge_sources, stewardship_validation, authored_contract_validation
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(n): return json.loads((p/(n+".json")).read_text())
+          old,new=(load(n+".snapshot") for n in ("BASE","CANDIDATE"))
+          assert old["digest"]==new["digest"] and old["counts"]==new["counts"]
+          a,b=(load(n+".preflight") for n in ("BASE","CANDIDATE"))
+          assert a==b and a["valid"] and "skills/workflow-planner/references/artifact-contracts.yaml" in a["local_evidence_paths_checked"]
+          def node(rev,path):
+              raw=subprocess.check_output(["git","show",rev+":"+path])
+              return next(n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef) and n.name=="_validate_authored_contract_flows")
+          assert ast.dump(node(os.environ["BASE"],os.environ["BUILDER"]))==ast.dump(node(os.environ["CANDIDATE"],os.environ["VALIDATOR"]))
+          assert knowledge_sources._validate_authored_contract_flows is stewardship_validation._validate_authored_contract_flows is authored_contract_validation._validate_authored_contract_flows
+          print("ACTUAL_FLOW_COMPATIBILITY="+json.dumps({"snapshot_digest":old["digest"],"counts":old["counts"],"identical_preflight":True,"preflight_claims":a["claims_checked"],"preflight_relations":a["relations_checked"],"identical_helper_ast_and_aliases":True}))
+          PY
+          test -z "$(git -C "$target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - name: Inspect actual transformed architecture and reconstructed knowledge
+        shell: bash
+        run: |
+          set -euo pipefail
+          route() { sensemaking-skills semantic source-route --repo . --base-ref "$BASE" --ref "$CANDIDATE" --max-hops 6 --max-files 250 --json "$@"; }
+          route --from-path "$PREFLIGHT" --to-path "$BUILDER" > "$RUNNER_TEMP/former.json"
+          route --from-path "$PREFLIGHT" --to-path "$VALIDATOR" > "$RUNNER_TEMP/preflight-owner.json"
+          route --from-path "$BUILDER" --to-path "$VALIDATOR" > "$RUNNER_TEMP/builder-owner.json"
+          sensemaking-skills semantic source-route --repo . --ref "$CANDIDATE" --from-path "$VALIDATOR" --to-path "$BUILDER" --max-hops 6 --max-files 250 --json > "$RUNNER_TEMP/reverse.json"
+          sensemaking-skills semantic workspace-changes --repo . --base-ref "$BASE" --ref "$CANDIDATE" --claim-focus "$FOCUS" --limit 25 --json > "$RUNNER_TEMP/evolution.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(n): return json.loads((p/(n+".json")).read_text())
+          former=load("former")
+          assert former["base"]["status"]=="FOUND" and former["base"]["result"]["hop_count"]==1
+          assert former["target"]["status"]=="NO_ROUTE_FOUND_WITHIN_BOUNDS",former["target"]
+          for name in ("preflight-owner","builder-owner"):
+              q=load(name)
+              assert q["base"]["status"]=="ENDPOINT_UNAVAILABLE" and q["target"]["status"]=="FOUND" and q["target"]["result"]["hop_count"]==1
+          reverse=load("reverse")
+          assert reverse["status"]=="NO_ROUTE_FOUND_WITHIN_BOUNDS",reverse
+          d=load("evolution")["claim_evolution"]
+          f=d["focus"]
+          assert f["id"]==os.environ["FOCUS"] and f["classification"]["authored_fields_changed"]
+          assert f["before"]["statement"]==f["after"]["statement"] and f["before"]["attributes"]["claim_ceiling"]==f["after"]["attributes"]["claim_ceiling"]
+          assert "revised" in f["after"]["attributes"] and "revised" not in f["before"]["attributes"]
+          assert any(x["id"]=="rel:authored-flow-validation-reconstructs-source-access" for x in d["direct_authored_relations"]["added"])
+          assert any(x["id"]=="cap:authored-contract-flow-validation-separation" for x in d["directly_linked_authored_claims"]["added"])
+          print("ACTUAL_FLOW_TRANSFORMATION="+json.dumps({"former":former["comparison_status"],"new_owner_direct_witnesses":2,"reverse":reverse["status"],"focal_historical_statement_and_ceiling_preserved":True,"new_capability_linked":True}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-authored-flow-validation-separation
+          path: ${{ runner.temp }}/*.json
