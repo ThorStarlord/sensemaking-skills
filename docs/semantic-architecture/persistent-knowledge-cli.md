@@ -1991,8 +1991,7 @@ resolution is only a path preflight, not proof the default or capped structural
 build includes a record. Check the JSON `validation_scope`,
 `dirty_other_packs_ignored`, `structural_path_endpoints_only` and
 `build_equivalence_established: false` fields before relying on a pass.
-A removed proposal file cannot be checked by `--proposal`; deletions and
-multi-pack edits must be checked by the exact-commit builder after commit.
+A removed proposal file cannot be checked by `--proposal`; independent single-pack checks do not qualify a coupled edit. For a bounded explicit multi-pack patch, use the joint co-design option described below. Deletions and all final reviewed changes still require the exact-commit builder after commit.
 Neither command establishes semantic truth, current owner authority or
 permission to act.
 For source-pinned indexing, commit the reviewed source/knowledge changes and rebuild the SQLite snapshot at the exact new SHA in the **same current checkout when naturally clean**. A fresh agent or separate clean-room worktree is not a construction prerequisite.
