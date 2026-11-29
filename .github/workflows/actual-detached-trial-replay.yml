@@ -1,0 +1,163 @@
+name: Actual detached method trial proposal replay (execution only)
+on:
+  push:
+    branches: [claude/detached-method-trial-proposals-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "fea9d70a006d2e59c29f7dfdd944d4e9f8a6b433"
+      CANDIDATE: "35bc2313efeb9608d156ab6f1070ec69a6551868"
+      OPEN_SOURCE: "80bd0a7eac39910330a620e0bdb80958c76fe16b"
+      DECISION_COMMIT: "fc297357f4978d0bcde1413a9347f18a6a557467"
+      CLOSE_SOURCE: "5db217e8ac3cc385bb4bd4954b8603adca743dad"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Replay actual retained trial proposals and preserve admission and chronology
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/open-target" "$OPEN_SOURCE"
+          git worktree add --detach "$RUNNER_TEMP/close-target" "$CLOSE_SOURCE"
+          git worktree add --detach "$RUNNER_TEMP/current-target" "$BASE"
+          for impl in BASE CANDIDATE; do
+            git checkout --detach "${!impl}"
+            IMPL="$impl" python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);runner=Path.cwd()
+          def git(root,*args):
+              return subprocess.check_output(["git","-C",str(root),*args])
+          def cli(root,*args,check=True):
+              cmd=["sensemaking-skills","semantic",*args,"--repo",str(root),"--json"]
+              q=subprocess.run(cmd,capture_output=True,text=True)
+              if check:
+                  if q.returncode:raise RuntimeError(q.stdout+q.stderr)
+                  return json.loads(q.stdout)
+              return q
+          def stage(root,path,raw):
+              dest=root/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+              git(root,"add","--",path)
+          def local_commit(root,message):
+              return git(root,"-c","user.name=Actual historical replay","-c","user.email=replay@example.invalid","-c","commit.gpgsign=false","-c","core.hooksPath=/dev/null","commit","-m",message)
+          def call(root,action,ep,out,draft=False,check=True):
+              return cli(root,"method","trial",action,"--episode",ep,"--output",out,*(["--draft-only"] if draft else []),check=check)
+          def refuse(root,action,ep,out,needle,draft=True):
+              q=call(root,action,ep,out,draft,False)
+              assert q.returncode and needle in (q.stdout+q.stderr),(needle,q.stdout,q.stderr)
+              assert not (root/out).exists()
+          defaults={};report={};drafts={}
+          for action in ("open","close"):
+              root=p/(action+"-target");suffix="" if action=="open" else "-result"
+              ep="artifacts/history/2026-11-24-method-trial-anchored-close"+suffix+".json"
+              pack=".sensemaking/knowledge/method-trial-anchored-close"+suffix+".json"
+              draft=(".sensemaking/proposals/" if action=="open" else "artifacts/history/")+"actual-trial-draft"+suffix+".json"
+              episode=git(runner,"show",e["CANDIDATE"]+":"+ep)
+              retained=git(runner,"show",e["CANDIDATE"]+":"+pack)
+              stage(root,ep,episode)
+              assert not (root/pack).exists()
+              normal=call(root,action,ep,pack)
+              normal_raw=(root/pack).read_bytes()
+              assert normal_raw==retained,(action,"normal differs from retained")
+              (root/pack).unlink()
+              defaults[action]=normal
+              assert not normal["action_authorized"]
+              if e["IMPL"]=="CANDIDATE":
+                  assert not (root/draft).exists()
+                  q=call(root,action,ep,draft,True)
+                  raw=(root/draft).read_bytes()
+                  assert raw==normal_raw==retained,(action,"detached bytes differ")
+                  assert q["review_state"]=="UNREVIEWED_DRAFT" and q["detached_draft"] and q["inside_active_knowledge"] is False
+                  compare=dict(q)
+                  for k in ("detached_draft","inside_active_knowledge"):compare.pop(k)
+                  compare["path"]=normal["path"];compare["next"]=normal["next"]
+                  assert compare==normal
+                  assert not (root/pack).exists()
+                  pre=cli(root,"knowledge-proposal-check","--proposal",draft,"--destination",pack)
+                  assert pre["valid"] and pre["code"]=="SEMANTIC_KNOWLEDGE_PROPOSAL_VALID",pre
+                  assert (root/draft).read_bytes()==raw and not (root/pack).exists()
+                  # The existing final-path preflight remains separate.
+                  (root/pack).write_bytes(raw)
+                  final=cli(root,"knowledge-proposal-check","--proposal",pack)
+                  assert final["valid"] and final["code"]=="SEMANTIC_KNOWLEDGE_PROPOSAL_VALID",final
+                  assert (root/pack).read_bytes()==raw
+                  (root/pack).unlink()
+                  q2=call(root,action,ep,draft,True,False)
+                  assert q2.returncode and "refusing to overwrite" in (q2.stderr+q2.stdout)
+                  assert (root/draft).read_bytes()==raw
+                  refuse(root,action,ep,pack,"draft-only output")
+                  # Commit only the actual episode and detached pack in this
+                  # disposable replay; a clean committed derived index excludes it.
+                  git(root,"add","--",draft)
+                  local_commit(root,"Replay retained "+action+" as detached proposal only")
+                  revision=git(root,"rev-parse","HEAD").decode().strip()
+                  assert git(root,"status","--porcelain")==b""
+                  from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
+                  snap=build_knowledge_snapshot(root,repository="ThorStarlord/sensemaking-skills",target_ref=revision)
+                  ids={c.id for c in snap.claims}
+                  absent="decision:method-trial-anchored-close" if action=="open" else "observation:method-trial-anchored-close-result"
+                  assert absent not in ids
+                  if action=="close":
+                      assert "decision:method-trial-anchored-close" in ids
+                      shown=cli(root,"method","trial","show","--ref",revision,"--trial","decision:method-trial-anchored-close")
+                      assert shown["closed"] is False
+                  report[action]={"sha256":hashlib.sha256(raw).hexdigest(),"retained_bytes_match":True,"detached_preflight":True,"final_preflight":True,"committed_draft_excluded":True,"active_destination_absent":not (root/pack).exists(),"overwrite_refused":True,"active_path_refused_in_detached_mode":True}
+                  drafts[action]=(root,ep,revision)
+              else:
+                  git(root,"reset","-q","--",ep);(root/ep).unlink()
+                  assert git(root,"status","--porcelain")==b""
+          (p/(e["IMPL"]+".json")).write_text(json.dumps(defaults,sort_keys=True))
+          if e["IMPL"]=="CANDIDATE":
+              current=p/"current-target"
+              ep="artifacts/history/2026-11-24-method-trial-anchored-close-result.json"
+              refused=".sensemaking/proposals/refused-trial-close.json"
+              refuse(current,"close",ep,refused,"already exists")
+              # Negative boundary probes use the retained episode with only
+              # the actual ref operands changed, never a new claimed outcome.
+              root,_,detached_commit=drafts["open"]
+              data=json.loads(git(runner,"show",e["CANDIDATE"]+":"+ep))
+              data["decision_commit"]=detached_commit
+              stage(root,ep,(json.dumps(data,indent=2)+"\n").encode())
+              local_commit(root,"Retain actual close episode for detached-anchor refusal probe")
+              descendant=git(root,"rev-parse","HEAD").decode().strip()
+              for label,source,decision,needle in (
+                  ("same_revision",e["DECISION_COMMIT"],e["DECISION_COMMIT"],"must be later"),
+                  ("ancestor_revision",e["OPEN_SOURCE"],e["DECISION_COMMIT"],"must descend"),
+                  ("detached_anchor",descendant,detached_commit,"not reviewed at source_revision"),
+              ):
+                  data["source_revision"]=source;data["decision_commit"]=decision
+                  stage(root,ep,(json.dumps(data,indent=2)+"\n").encode())
+                  refuse(root,"close",ep,refused,needle)
+                  report[label]=True
+              git(root,"restore","--staged","--worktree","--",ep)
+              assert git(root,"status","--porcelain")==b""
+              assert git(current,"status","--porcelain")==b""
+              report["duplicate_close_refused"]=True
+              report["no_authority"]=True
+              print("ACTUAL_DETACHED_TRIALS="+json.dumps(report,sort_keys=True))
+          PY
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          a,b=[json.loads((p/(x+".json")).read_text()) for x in ("BASE","CANDIDATE")]
+          assert a==b,(a,b)
+          print("ACTUAL_TRIAL_DEFAULTS="+json.dumps({"equal_payloads":len(a),"retained_bytes_equal":True}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-detached-trial-replay
+          path: ${{ runner.temp }}/*.json
