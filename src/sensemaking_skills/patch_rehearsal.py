@@ -18,7 +18,8 @@ from typing import Any, Callable
 from .semantic_architecture.knowledge import ID_PATTERN
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
 from .semantic_architecture.prospective_knowledge import (
-    build_candidate_claim_evidence, build_candidate_claim_set_evidence,
+    build_candidate_claim_evidence, build_candidate_claim_relation_delta,
+    build_candidate_claim_set_evidence,
 )
 from .semantic_architecture.source_access import (
     _local_evidence_path, _source, committed_regular_file_status,
@@ -459,6 +460,7 @@ def rehearse_patch(
     include_unchanged_consumers: bool = False,
     claim_evidence: str | None = None,
     claim_evidence_set: tuple[str, ...] = (),
+    include_claim_relation_delta: bool = False,
 ) -> dict[str, Any]:
     """Apply a bounded candidate patch and compose existing BASE review evidence."""
     if not 1 <= limit <= 100:
@@ -487,6 +489,10 @@ def rehearse_patch(
         raise ValueError("--knowledge-proposal and --knowledge-update are mutually exclusive")
     selected_pack = knowledge_update if knowledge_update is not None else knowledge_proposal
     updating = knowledge_update is not None
+    if include_claim_relation_delta and (
+        selected_pack is None or (claim_evidence is None and not claim_evidence_set)
+    ):
+        raise ValueError("--include-claim-relation-delta requires co-design and exact claim nomination")
     if selected_pack is not None:
         parts = selected_pack.split("/")
         if (not is_repository_file_path(selected_pack)
@@ -628,6 +634,7 @@ def rehearse_patch(
         review["workspace_index"]["index_path"] = None
         review["workspace_index"]["repository_identity_source"] = label_source
         candidate_knowledge = None
+        claim_relation_delta = None
         if selected_pack is not None:
             selected_file = next(item for item in files if item["path"] == selected_pack)
             proposal_hash = selected_file["after_sha256"]
@@ -655,6 +662,17 @@ def rehearse_patch(
                     or hashlib.sha256(_source(checkout, tracked, selected_pack).read_bytes()).hexdigest()
                     != proposal_hash):
                 raise ValueError("co-design overlay changed during proposal preflight")
+            if include_claim_relation_delta:
+                candidate_pack_bytes = _source(checkout, tracked, selected_pack).read_bytes()
+                if hashlib.sha256(candidate_pack_bytes).hexdigest() != proposal_hash:
+                    raise ValueError("co-design pack changed during relation inspection")
+                nominated_contexts = (
+                    [claim_context] if claim_context is not None else claim_contexts
+                )
+                claim_relation_delta = build_candidate_claim_relation_delta(
+                    selected_pack, before[selected_pack], candidate_pack_bytes,
+                    nominated_contexts, preflight_status=candidate_knowledge["status"], limit=limit,
+                )
         return {
             "code": "SEMANTIC_PATCH_REHEARSAL",
             "base_ref": sha, "repository": label,
@@ -683,6 +701,10 @@ def rehearse_patch(
                 "overlay_read_limit_bytes_per_file": _CLAIM_OVERLAY_FILE_LIMIT,
                 "overlay_read_budget_bytes": _CLAIM_OVERLAY_BUDGET,
             }} if claim_set_context is not None else {}),
+            **({"candidate_claim_relation_delta": {
+                **claim_relation_delta, "base_ref": sha,
+                "patch_sha256": hashlib.sha256(patch).hexdigest(),
+            }} if claim_relation_delta is not None else {}),
             **({"candidate_knowledge": candidate_knowledge,
                 "disposable_index_used": True,
                 "candidate_objects_may_remain_in_shared_git_store": True}

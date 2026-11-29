@@ -216,6 +216,13 @@ The additive `candidate_claim_set_evidence` keeps each claim's own partition,
 groups visible shared paths with per-claim observations, and reuses contained
 overlay reads within one shared budget in nomination order. It reports omissions
 and unavailable claims; shared citations are not shared validity judgments.
+With a knowledge co-design pack and either claim nomination option, add
+`--include-claim-relation-delta` to inspect normalized authored direct relation
+entries incident on the selected BASE claims before or after the verified patch.
+The separate `candidate_claim_relation_delta` reports additions, removals and
+field changes within that one mechanically preflighted pack, with explicit
+endpoint membership, counts and omissions. It is not a candidate graph or
+a semantic validity judgment.
 By default it accepts at most eight existing tracked
 regular-file modifications and 256 KiB UTF-8 patch text; structural changes,
 links, binary changes and Git control files are refused. No target code/test

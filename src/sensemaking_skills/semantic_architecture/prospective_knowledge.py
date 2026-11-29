@@ -9,6 +9,7 @@ import hashlib
 import json
 from typing import Any, Callable, Mapping
 
+from .knowledge import AUTHORED_SCHEMA_VERSIONS, ID_PATTERN, read_authored_relation, record_dict
 from .knowledge_retrieval import (
     _authored_pack, _expected_local_fingerprints, _source_fingerprints,
     assess_current_authored_record,
@@ -181,3 +182,131 @@ def build_candidate_claim_set_evidence(
             "No candidate knowledge indexing, current validity, causal impact, acceptance or authorization is established.",
         ],
     }
+
+
+_MAX_RELATION_PACK_BYTES = 512 * 1024
+
+
+def _normalized_pack_relations(path: str, raw: bytes | None) -> dict[str, dict]:
+    """Read normalized authored relation entries, not a candidate knowledge index."""
+    if raw is None:
+        return {}
+    if len(raw) > _MAX_RELATION_PACK_BYTES:
+        raise ValueError("relation pack exceeds byte bound")
+    data = json.loads(raw.decode("utf-8"))
+    if (not isinstance(data, dict) or set(data) != {"schema_version", "claims", "relations"}
+            or type(data["schema_version"]) is not int
+            or data["schema_version"] not in AUTHORED_SCHEMA_VERSIONS
+            or not isinstance(data["claims"], list) or len(data["claims"]) > 500
+            or not isinstance(data["relations"], list) or len(data["relations"]) > 1000):
+        raise ValueError("unsupported or oversized relation pack")
+    result = {}
+    for item in data["relations"]:
+        relation = read_authored_relation(
+            item, source_ref=f"file:{path}", schema_version=data["schema_version"],
+        )
+        if (not isinstance(relation.id, str) or not ID_PATTERN.fullmatch(relation.id)
+                or relation.id in result
+                or not isinstance(relation.subject, str) or not isinstance(relation.object, str)):
+            raise ValueError("invalid or duplicate authored relation identity")
+        result[relation.id] = record_dict(relation)
+    return result
+
+
+def build_candidate_claim_relation_delta(
+    path: str, before: bytes | None, after: bytes, contexts: list[dict[str, Any]],
+    *, preflight_status: str, limit: int,
+) -> dict[str, Any]:
+    """Compare direct authored relations in one verified co-design pack only."""
+    counts_template = {"added": 0, "removed": 0, "changed": 0, "unchanged": 0}
+    nominations = []
+    for context in contexts:
+        supported = context["base_claim"] is not None and context["authored_pack"] is not None
+        nominations.append({
+            "claim_id": context["claim_id"], "status": "NOT_ASSESSED",
+            "reason": None if supported else (
+                context["reason"] or "NOT_A_SUPPORTED_INDEXED_AUTHORED_CLAIM"
+            ),
+            "counts": None,
+        })
+    result: dict[str, Any] = {
+        "scope": "NOMINATED_BASE_CLAIM_DIRECT_RELATIONS_IN_SELECTED_PACK",
+        "status": "NOT_ASSESSED", "reason": None, "selected_pack": path,
+        "base_pack_state": "ABSENT_AT_BASE" if before is None else "PRESENT_AT_BASE",
+        "base_pack_sha256": hashlib.sha256(before).hexdigest() if before is not None else None,
+        "overlay_pack_sha256": hashlib.sha256(after).hexdigest(),
+        "candidate_preflight_status": preflight_status,
+        "nominations": nominations, "counts": None,
+        "changed_relation_total": None, "changed_relations_omitted": None,
+        "relation_changes": [], "complete_for_nominated_selected_pack": False,
+        "candidate_bytes_indexed": False, "semantic_truth_established": False,
+        "action_authorized": False,
+        "limits": [
+            "Only normalized direct authored relation entries in the one selected co-design pack are compared, not the BASE or candidate graph neighborhood.",
+            "An added or removed entry means present or absent in this selected pack only; global addition, deletion, movement, dependency closure and causal effects are NOT ASSESSED.",
+            "Both endpoint fields and incident nominated IDs are explicit on each side. Candidate entries are proposals regardless of authored epistemic status.",
+            "Unchanged entries are counted, not returned. Changed rows are ordered by relation ID and bounded by the review limit; omitted rows and unsupported nominations remain explicit.",
+            "Mechanical pack preflight is required; no candidate indexing, acceptance, adequacy, semantic truth or authorization is established.",
+        ],
+    }
+    if preflight_status != "MECHANICALLY_VALID":
+        result["reason"] = "CANDIDATE_PACK_PREFLIGHT_NOT_VALIDATED"
+        return result
+    supported = {row["claim_id"]: row for row in nominations if row["reason"] is None}
+    if not supported:
+        result["reason"] = "NO_SUPPORTED_EXACT_BASE_CLAIM_NOMINATIONS"
+        return result
+    try:
+        old = _normalized_pack_relations(path, before)
+        new = _normalized_pack_relations(path, after)
+    except (ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        result["reason"] = "AUTHORED_RELATION_PACK_UNAVAILABLE_OR_INVALID"
+        return result
+    counts = dict(counts_template)
+    for row in supported.values():
+        row["status"] = "OBSERVED_SELECTED_PACK_RELATIONS"
+        row["counts"] = dict(counts_template)
+
+    def incident(record: dict | None) -> list[str]:
+        if record is None:
+            return []
+        return [claim_id for claim_id in supported
+                if claim_id in (record["subject"], record["object"])]
+
+    changed_rows = []
+    for relation_id in sorted(set(old) | set(new)):
+        previous, current = old.get(relation_id), new.get(relation_id)
+        old_ids, new_ids = incident(previous), incident(current)
+        matched = set(old_ids) | set(new_ids)
+        if not matched:
+            continue
+        if previous is None:
+            kind = "added"
+        elif current is None:
+            kind = "removed"
+        elif previous != current:
+            kind = "changed"
+        else:
+            kind = "unchanged"
+        counts[kind] += 1
+        for claim_id in matched:
+            supported[claim_id]["counts"][kind] += 1
+        if kind != "unchanged":
+            changed_rows.append({
+                "relation_id": relation_id,
+                "change": {"added": "ADDED_TO_SELECTED_PACK",
+                           "removed": "REMOVED_FROM_SELECTED_PACK",
+                           "changed": "AUTHORED_FIELDS_CHANGED"}[kind],
+                "before_incident_claim_ids": old_ids,
+                "after_incident_claim_ids": new_ids,
+                "before": previous, "candidate": current,
+            })
+    omitted = max(0, len(changed_rows) - limit)
+    complete = len(supported) == len(nominations) and not omitted
+    result.update({
+        "status": "OBSERVED_AUTHORED_RELATION_DELTA" if complete else "PARTIAL",
+        "counts": counts, "changed_relation_total": len(changed_rows),
+        "changed_relations_omitted": omitted, "relation_changes": changed_rows[:limit],
+        "complete_for_nominated_selected_pack": complete,
+    })
+    return result
