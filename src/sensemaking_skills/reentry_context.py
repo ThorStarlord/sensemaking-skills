@@ -253,7 +253,10 @@ def selected_committed_claims(
     Other pack identities, cross-pack relations and source truth are not
     checked. Do not open a worktree file, detached draft or derived cache.
     """
-    from .semantic_architecture.knowledge import ID_PATTERN, read_authored_claim
+    from .semantic_architecture.knowledge import (
+        AUTHORITY_KINDS, CLAIM_KINDS, EPISTEMIC_STATES, ID_PATTERN,
+        V2_CLAIM_KINDS, read_authored_claim,
+    )
     from .semantic_architecture.source_access import committed_regular_file_status
     from .semantic_architecture.worktree_context import guarded_git_text
 
@@ -295,6 +298,7 @@ def selected_committed_claims(
                         data = json.loads(raw)
                         if (not isinstance(data, dict)
                                 or set(data) != {"schema_version", "claims", "relations"}
+                                or type(data["schema_version"]) is not int
                                 or data["schema_version"] not in (1, 2)
                                 or not isinstance(data["claims"], list)
                                 or not isinstance(data["relations"], list)):
@@ -321,9 +325,19 @@ def selected_committed_claims(
             else:
                 try:
                     claim = matches[0]
-                    read_authored_claim(claim, source_ref="file:" + path,
-                                        schema_version=data["schema_version"])
-                    if len(json.dumps(claim, ensure_ascii=True).encode("utf-8")) > _MAX_CLAIM_BYTES:
+                    parsed_claim = read_authored_claim(
+                        claim, source_ref="file:" + path,
+                        schema_version=data["schema_version"],
+                    )
+                    if (parsed_claim.kind not in CLAIM_KINDS | V2_CLAIM_KINDS
+                            or parsed_claim.epistemic_status not in EPISTEMIC_STATES
+                            or parsed_claim.authority_kind not in AUTHORITY_KINDS
+                            or not isinstance(parsed_claim.statement, str)
+                            or not parsed_claim.statement.strip()
+                            or not isinstance(parsed_claim.authority_ref, str)
+                            or not parsed_claim.authority_ref.strip()):
+                        raise ValueError("invalid selected authored claim fields")
+                    if len(json.dumps(claim, ensure_ascii=True, allow_nan=False).encode("utf-8")) > _MAX_CLAIM_BYTES:
                         record["reason"] = "CLAIM_EXCEEDS_BOUND"
                     else:
                         record.update(status="PROJECTED", reason=None, claim=claim)
