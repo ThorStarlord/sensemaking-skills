@@ -26,8 +26,9 @@ from .semantic_architecture.source_access import (
     temporary_commit_checkout, verified_tracked_sources,
 )
 from .semantic_architecture.prospective_source import (
-    build_changed_file_guard_consumer_context, build_overlay_call_contract_context,
-    build_overlay_guard_context, build_unchanged_file_guard_consumer_context,
+    build_changed_file_guard_consumer_context, build_changed_file_reference_context,
+    build_overlay_call_contract_context, build_overlay_call_contract_set, build_overlay_guard_context,
+    build_unchanged_call_reference_context, build_unchanged_file_guard_consumer_context,
 )
 from .semantic_architecture.stewardship_validation import inspect_knowledge_proposal
 from .semantic_architecture.worktree_context import (
@@ -459,6 +460,7 @@ def rehearse_patch(
     source_path: str | None = None, source_symbol: str | None = None,
     include_unchanged_consumers: bool = False,
     include_call_contract: bool = False,
+    call_contract_focuses: tuple[str, ...] = (),
     claim_evidence: str | None = None,
     claim_evidence_set: tuple[str, ...] = (),
     include_claim_relation_delta: bool = False,
@@ -472,6 +474,17 @@ def rehearse_patch(
         raise ValueError("--include-unchanged-consumers requires --source-path and --source-symbol")
     if include_call_contract and source_path is None:
         raise ValueError("--include-call-contract requires --source-path and --source-symbol")
+    contract_focuses: list[tuple[str, str]] = []
+    if call_contract_focuses:
+        if source_path is not None or include_call_contract or include_unchanged_consumers:
+            raise ValueError("--call-contract-focus is separate from single-focus source and consumer options")
+        if not 2 <= len(call_contract_focuses) <= 8 or len(set(call_contract_focuses)) != len(call_contract_focuses):
+            raise ValueError("--call-contract-focus requires 2..8 distinct path#symbol nominations")
+        for nomination in call_contract_focuses:
+            path, separator, symbol = nomination.partition("#")
+            if not separator or not is_repository_file_path(path) or not path.endswith(".py") or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", symbol):
+                raise ValueError("--call-contract-focus requires a repository-relative .py path#symbol")
+            contract_focuses.append((path, symbol))
     if claim_evidence is not None and not ID_PATTERN.fullmatch(claim_evidence):
         raise ValueError("--claim-evidence requires one exact claim ID")
     if claim_evidence_set and claim_evidence is not None:
@@ -517,6 +530,8 @@ def rehearse_patch(
         )
         if source_path is not None and source_path not in paths:
             raise ValueError("--source-path must name an actual changed Python file in the patch")
+        if any(path not in paths for path, _ in contract_focuses):
+            raise ValueError("--call-contract-focus must name actual changed Python files in the patch")
         before = {path: (None if path in added else _source(checkout, tracked, path).read_bytes())
                   for path in paths}
         # Only the disposable worktree's own index is modified in co-design.
@@ -553,7 +568,7 @@ def rehearse_patch(
             if item["after_sha256"] == item["before_sha256"]:
                 raise ValueError(f"rehearsed file has no byte change: {path}")
             if path.endswith(".py"):
-                if source_path is not None:
+                if source_path is not None or contract_focuses:
                     candidate_python_sources[path] = raw
                 try:
                     ast.parse(raw, filename=path)
@@ -587,6 +602,7 @@ def rehearse_patch(
                 or review["review_scope"]["working_changes_indexed"]
                 or review["review_scope"]["worktree_changed_paths_total"] != len(paths)):
             raise ValueError("rehearsal review did not preserve the verified patch scope and BASE")
+        invariant_reference_context = None
         if include_unchanged_consumers and candidate_behavior is not None:
             # Reuse the exact BASE direct-call inventory already returned by
             # review; do not discover references from hypothetical source.
@@ -611,11 +627,25 @@ def rehearse_patch(
                     include_verified_references=include_call_contract,
                 )
             )
+            if include_call_contract and candidate_behavior["symbol_guard_comparison"]["comparison_status"] == "NOT_COMPARABLE":
+                invariant_reference_context = build_unchanged_call_reference_context(
+                    base_symbol, overlay_sources, set(paths),
+                )
         if include_call_contract and candidate_behavior is not None:
             assert source_path is not None and source_symbol is not None
+            changed_reference_context = (
+                build_changed_file_reference_context(
+                    {path: before[path] for path in candidate_python_sources},
+                    candidate_python_sources, source_path, source_symbol, limit=limit,
+                )
+                if candidate_behavior["symbol_guard_comparison"]["comparison_status"] == "NOT_COMPARABLE"
+                else None
+            )
             candidate_behavior["call_contract_context"] = build_overlay_call_contract_context(
                 before[source_path], candidate_python_sources[source_path],
                 source_path, source_symbol, candidate_behavior,
+                changed_reference_context=changed_reference_context,
+                invariant_reference_context=invariant_reference_context,
             )
             # The new projection carries the qualified call evidence; do not
             # duplicate the intermediate reference list in the guard view.
@@ -623,6 +653,12 @@ def rehearse_patch(
                 candidate_behavior["unchanged_file_guard_consumer_context"].pop(
                     "verified_call_references", None,
                 )
+        call_contract_set = (
+            build_overlay_call_contract_set(
+                {path: before[path] for path in candidate_python_sources},
+                candidate_python_sources, contract_focuses, limit=limit,
+            ) if contract_focuses else None
+        )
         possibility_context = (
             _possibility_rehearsal_context(
                 checkout, sha, label, possibility, files, limit,
@@ -703,6 +739,10 @@ def rehearse_patch(
                 **candidate_behavior, "base_ref": sha,
                 "patch_sha256": hashlib.sha256(patch).hexdigest(),
             }} if candidate_behavior is not None else {}),
+            **({"candidate_call_contract_set": {
+                **call_contract_set, "base_ref": sha,
+                "patch_sha256": hashlib.sha256(patch).hexdigest(),
+            }} if call_contract_set is not None else {}),
             **({"possibility_context": possibility_context}
                if possibility is not None else {}),
             **({"candidate_claim_evidence": {
