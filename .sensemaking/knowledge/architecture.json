@@ -1306,7 +1306,8 @@
         "scope": "Opt-in lexical discovery over source-pinned reviewed knowledge at current PATH-1 authority; no new ontology, embedding layer, search service or semantic selector.",
         "decision_changed": "A coding agent can enter a longer question, retrieve bounded ranked source-linked candidates and inspect matching tokens without first guessing exact literal phrases.",
         "known_limits": "Matches are literal substrings of ID/statement, including incidental common words; maximum 300 characters and 24 distinct tokens; source checking is necessary and misses are NOT_ASSESSED.",
-        "claim_ceiling": "Construction source/diff review completed; local unit/synthetic tests NOT_RUN; hosted validation and independent benefit remain separate."
+        "claim_ceiling": "Construction source/diff review completed; local unit/synthetic tests NOT_RUN; hosted validation and independent benefit remain separate.",
+        "revised": "Historical implementation description retained from 03c4e1db. The opt-in design and boundaries remain applicable, but 33fa4dca and 7d8ffc70 changed the matching rule; cap:ranked-lexical-content-word-search describes current behavior. See the linked reconstruction and current source before using the original known_limits."
       }
     },
     {
@@ -1327,6 +1328,68 @@
         "decision_changed": "An autonomous agent can inspect goals, non-goals, explicit supporting claims and constraints as one product-level view before selecting consequential engineering work.",
         "known_limits": "Category limits and top-level envelope limits may omit records; missing edges and goals remain NOT_ASSESSED, and reviewed relationships do not establish product success, actual dependencies or ranking.",
         "claim_ceiling": "Source/diff-reviewed construction, with local unit/synthetic tests NOT_RUN under current policy. Hosted CI, live CLI behavior and actual agent usefulness require their own evidence."
+      }
+    },
+    {
+      "id": "cap:ranked-lexical-content-word-search",
+      "kind": "capability",
+      "statement": "Opt-in --query-text ranks reviewed claims by distinct matched content-word count, then total matched token length, then claim ID; ignores fixed function words and claim-kind prefixes, matches words or common inflection stems, and permits substring matching only for tokens of at least five characters. Legacy literal and explicit-term modes remain separate.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/lexical_recall.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/recall.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Current knowledge-search implementation; method and trial recall share the lexical primitives but own separate corpora/ranking. Maximum 300 characters and 24 distinct tokens. Source-checked at 424205c0; preserves the original opt-in decision while narrowing its historical implementation description.",
+        "known_limits": "English fixed function-word set and simple inflection heuristic; no semantic similarity, verified applicability or authority. Unreturned relevant knowledge remains NOT_ASSESSED.",
+        "claim_ceiling": "Current source-inspected description, not independent cognitive or search-quality benefit."
+      }
+    },
+    {
+      "id": "cap:focused-authored-claim-evolution",
+      "kind": "capability",
+      "statement": "An agent can compare one exact authored claim of any kind at two indexed committed revisions, its direct authored relations and linked authored claims, preserving focal before/after representation, presence and scoped deltas independently of global display limits.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/cli-reference.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Explicit --claim-focus in workspace-changes; shared authored-neighborhood comparison with existing possibility evolution; no candidate index, inference, automatic revision or authority.",
+        "claim_ceiling": "Source-inspected construction; actual historical consumer verification pending."
+      }
+    },
+    {
+      "id": "decision:focused-authored-claim-evolution-20261129",
+      "kind": "decision",
+      "statement": "Select a shared authored-neighborhood comparison kernel with an exact claim-focus option and explicit reconstruction of current lexical matching knowledge, rather than repeated manual comparison alone or automated semantic validity inference.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-reflective-claim-evolution.md",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/cli-reference.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Delegated ordinary construction under ADR 0038; original historical lexical decision preserved and current description linked; no thesis or authority change.",
+        "claim_ceiling": "Agent-authored selection; no independent intellectual benefit or automatic semantic judgment."
       }
     }
   ],
@@ -2212,6 +2275,116 @@
       "evidence_refs": [
         "file:src/sensemaking_skills/semantic_cli.py",
         "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:lexical-current-capability-original-decision",
+      "subject": "cap:ranked-lexical-content-word-search",
+      "predicate": "references",
+      "object": "decision:ranked-lexical-question-search",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/lexical_recall.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/recall.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:lexical-current-capability-implementation",
+      "subject": "cap:ranked-lexical-content-word-search",
+      "predicate": "implemented_by",
+      "object": "component:shared-lexical-recall",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/lexical_recall.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/recall.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:lexical-current-capability-cli",
+      "subject": "cap:ranked-lexical-content-word-search",
+      "predicate": "implemented_by",
+      "object": "component:semantic-cli",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/lexical_recall.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/recall.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:focused-claim-evolution-owner",
+      "subject": "cap:focused-authored-claim-evolution",
+      "predicate": "implemented_by",
+      "object": "component:semantic-cli",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/cli-reference.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:focused-claim-evolution-goal",
+      "subject": "cap:focused-authored-claim-evolution",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/cli-reference.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:focused-claim-evolution-decision",
+      "subject": "cap:focused-authored-claim-evolution",
+      "predicate": "decided_by",
+      "object": "decision:focused-authored-claim-evolution-20261129",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/cli-reference.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:focused-claim-evolution-actual-reconstruction",
+      "subject": "decision:focused-authored-claim-evolution-20261129",
+      "predicate": "references",
+      "object": "cap:ranked-lexical-content-word-search",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:focused-claim-evolution-method",
+      "subject": "decision:focused-authored-claim-evolution-20261129",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-invariant-operand-lifting",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
       ],
       "epistemic_status": "declared"
     }
