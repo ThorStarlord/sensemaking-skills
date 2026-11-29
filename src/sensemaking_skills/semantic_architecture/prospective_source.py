@@ -613,12 +613,15 @@ def _build_overlay_call_contract_context(
 def build_overlay_call_contract_set(
     before: Mapping[str, bytes | None], after: Mapping[str, bytes],
     focuses: list[tuple[str, str]], *, limit: int = 25,
+    invariant_reference_contexts: Mapping[tuple[str, str], Mapping[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Compose explicitly nominated declaration/call views on one verified overlay."""
     if not 2 <= len(focuses) <= 8 or len(set(focuses)) != len(focuses):
         raise ValueError("call-contract set requires 2..8 distinct path#symbol focuses")
     if not 1 <= limit <= _MAX_LIMIT or set(before) != set(after):
         raise ValueError("invalid call-contract set scope or limit")
+    if invariant_reference_contexts is not None and set(invariant_reference_contexts) != set(focuses):
+        raise ValueError("unchanged call-contract evidence must cover the nominated focuses")
     results = []
     parse_cache: _ParsedSourceCache = {}
     for path, symbol in focuses:
@@ -640,6 +643,10 @@ def build_overlay_call_contract_set(
         context = _build_overlay_call_contract_context(
             before[path], after[path], path, symbol, sides,
             changed_reference_context=inventory, parse_cache=parse_cache,
+            invariant_reference_context=(
+                invariant_reference_contexts[(path, symbol)]
+                if invariant_reference_contexts is not None else None
+            ),
         )
         results.append({"path": path, "symbol": symbol, "context": context})
     return {
@@ -651,7 +658,9 @@ def build_overlay_call_contract_set(
         "action_authorized": False,
         "limits": [
             "One verified patch and committed BASE; 2..8 distinct nominated changed Python declarations. Each focus retains its own bounded same-file and other changed-file direct syntactic caller context.",
-            "This set does not scan unchanged files or resolve package re-exports or transitive calls. Use a single focal review with unchanged-consumer opt-in when needed.",
+            ("Each nominated focus also retains bounded BASE direct-call references verified against unchanged overlay bytes; unavailable inventories and omitted or unverified calls remain disclosed. No package re-exports or transitive calls are resolved."
+             if invariant_reference_contexts is not None else
+             "This set does not scan unchanged files or resolve package re-exports or transitive calls. Use a single focal review with unchanged-consumer opt-in when needed."),
             "A missing or unsupported declaration leaves that side NOT_ASSESSED; a readable declaration can still be compared with independently observed call shape. No guard comparability prerequisite.",
             "No identity matching between different declarations or call occurrences, aggregate compatibility, migration order, runtime behavior or authorization is inferred.",
         ],
