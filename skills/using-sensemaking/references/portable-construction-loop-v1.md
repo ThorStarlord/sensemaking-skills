@@ -329,6 +329,48 @@ Evidence: <diff review, real checks/results and what was NOT_RUN>
 Next: <reconcile, continue, stop or owner-reserved decision>
 ```
 
+### Construct and transfer an explicitly chosen source/knowledge intervention
+
+Use this optional route only when an actual authorized contribution
+includes reviewed-knowledge revisions or new records with concrete code
+or evidence changes, and an available pinned CLI contains
+`semantic knowledge-intervention-draft`. Ordinary direct editing and
+review remain valid and often cheaper for local work. No new tool is a
+condition of using this portable Skill.
+
+- Keep proposed packs detached from active reviewed knowledge while
+  preparing them. Select every actual changed file, including supporting
+  evidence. Use explicit repository-relative `--file SOURCE#DESTINATION`
+  operands, exact committed `--ref BASE` and a new external `--output`
+  patch. For multiple packs, the constructor uses the existing joint
+  preflight; only request `--knowledge-composition-path` when a real
+  complementary partition could change a construction decision.
+- Read the full mechanical outcome, not just the existence of a file.
+  Verify the selected destination and content hashes, patch digest, and
+  BASE. `NOT_WRITTEN` does not authorize a fallback application. Inspect
+  missing evidence or endpoint reports; distinguish a bounded witness
+  prefix from the inventory totals and per-kind omissions. Reallocate,
+  correct or defer only the implicated responsibility.
+- When transferring a candidate to another context, carry its exact
+  BASE, patch SHA-256, nominated mappings and preflight result, and
+  the original patch or exact source operands when available. A digest
+  alone cannot reconstruct the patch or establish reviewed admission.
+  Before authorized integration, recheck the actual destination bytes
+  and patch scope; after committing, compare the committed BASE-to-target
+  change to the generated patch and perform the ordinary exact committed
+  build and needed recall. If bytes differ, reassess the actual
+  intervention rather than asserting identity.
+- Review, knowledge-edit authority, active application, commit, merge
+  and release remain separate. If the CLI or required source bytes are
+  unavailable, use ordinary explicit Git/source review or report the
+  narrow unmet prerequisite; do not claim construction or validation.
+
+This route reuses the Steward [knowledge contract](../../repository-semantic-steward/references/knowledge-contract.md)
+and existing prospective tooling. It neither selects the next goal nor
+turns a candidate into a reviewed decision. The actual subsequent
+responsibility can be a product feature, repair, knowledge correction or
+a justified stop.
+
 ## 4. RECONCILE: keep only knowledge that improves later decisions
 
 - Distinguish implementation, review, validation, observed correctness,
