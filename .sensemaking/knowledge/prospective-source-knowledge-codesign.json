@@ -165,7 +165,8 @@
         "file:docs/semantic-architecture/persistent-knowledge-cli.md",
         "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
         "file:artifacts/history/2026-11-28-capability-directed-architectural-evolution.md",
-        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md"
+        "file:artifacts/history/2026-11-27-generative-architectural-synthesis.md",
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md"
       ],
       "attributes": {
         "concept": "ProductPossibility",
@@ -222,10 +223,24 @@
         "assessed_ref": "58d9a153bacddff53f1f9c24170911b5353716a2",
         "synthesis_basis": "Reuse the existing verified disposable staged overlay and single-pack steward for an explicit existing-pack revision; compare a narrower unstaged modification-only alternative on authentic patches.",
         "value_hypothesis": "A development agent can rehearse revision of an existing knowledge pack and new supporting source/evidence in one concrete intervention while preserving the BASE possibility and mechanically preflighting the candidate separately.",
-        "revisit_when": "Reconsider the unstaged alternative if candidate object retention becomes consequential and all required evidence is already tracked; reconsider multi-pack design only after a real requirement. Reinspect if file:src/sensemaking_skills/patch_rehearsal.py or file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py changes.",
+        "revisit_when": "Reconsider the unstaged alternative if candidate object retention becomes consequential and all required evidence is already tracked. Joint co-design is now separately realized at cap:coupled-prospective-knowledge-codesign; reconsider further expansion only on an actual unresolved joint scope or dependency requirement. Reinspect if file:src/sensemaking_skills/patch_rehearsal.py or file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py changes.",
         "counterevidence": "An unstaged modification-only overlay and manual isolated steward are viable when all evidence is already tracked. Added supporting evidence needs the guarded staged overlay; shared candidate Git objects may remain. No full-snapshot acceptance.",
         "claim_ceiling": "Observed bounded comparative construction on two concrete alternatives, one historical modification-only revision and the selected actual new-evidence contribution, not general semantic validity, runtime behavior, measured cost savings, independent cognitive improvement or cross-domain transfer. Single-pack scope only.",
-        "agent_owned": true
+        "agent_owned": true,
+        "revisit_when_history": [
+          {
+            "condition": "Reconsider the unstaged alternative if candidate object retention becomes consequential and all required evidence is already tracked; reconsider multi-pack design only after a real requirement. Reinspect if file:src/sensemaking_skills/patch_rehearsal.py or file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py changes.",
+            "until": "2026-11-29",
+            "source": "artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+            "reason": "Actual coupled change witnesses and joint rehearsal now satisfy the earlier multi-pack reconsideration condition; preserve its single-pack observation and alternative rationale."
+          }
+        ],
+        "condition_revision": {
+          "date": "2026-11-29",
+          "assessed_ref": "e834a31aa1adce5829d083c638fa368c4a955cda",
+          "source": "artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+          "claim_ceiling": "Observed joint preflight on three actual historical coupled changes; prior single-pack statement, realization and disposition retained."
+        }
       }
     },
     {
@@ -632,6 +647,69 @@
         "source_revision": "fa17bf82bf1da28033c527e372def27820fe8ad6",
         "scope": "Two actual provider-only alternatives and shared direct-reference subset comparisons on exact historical and current target revisions; parse/read requests and checkout materializations, not elapsed time or full-output speedup.",
         "claim_ceiling": "Scoped source/shape observations, not runtime compatibility, universal efficiency, independent cognitive benefit or cross-domain transfer."
+      }
+    },
+    {
+      "id": "decision:coupled-prospective-knowledge-codesign-20261129",
+      "kind": "decision",
+      "statement": "Select an explicit bounded joint candidate pack preflight in the existing disposable patch-rehearsal overlay after actual integrated history established three cross-pack dependencies. Substitute nominated pack-set input for independent single-pack-only input while preserving exact bytes, endpoint checks, committed BASE separation and reviewed admission.",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ],
+      "attributes": {
+        "scope": "Ordinary repository construction under ADR 0038; no new strategic commitment, automatic selection or knowledge admission.",
+        "method_ref": "lesson:conditional-method-2026-11-29-premise-substitution",
+        "counterevidence": "Provider-first sequential integration and manual disposable committed builds remain viable for these actual examples; no dependency cycle or proof of superior decision quality.",
+        "claim_ceiling": "Source-grounded selection and same-agent method application; no causal or independent learning effect."
+      }
+    },
+    {
+      "id": "cap:coupled-prospective-knowledge-codesign",
+      "kind": "capability",
+      "statement": "Explicit repeated --knowledge-pack nominations let patch rehearsal mechanically preflight interacting candidate records from 2..8 changed direct knowledge packs together in the verified disposable staged overlay, preserving original pack identity, exact digests, affected incoming relations and separate committed BASE review.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/patch_rehearsal.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ],
+      "attributes": {
+        "scope": "Existing eight-file/256 KiB patch bounds and ordinary per-pack limits; new/modified direct packs only; other authored packs from committed BASE, no deletion, candidate indexing, execution, automatic nomination or authorization.",
+        "claim_ceiling": "Observed bounded joint representational preflight on three actual historical coupled changes; no whole-snapshot build equivalence, semantic acceptance, general runtime or independent cognitive benefit."
+      }
+    },
+    {
+      "id": "observation:actual-coupled-knowledge-codesign-20261129",
+      "kind": "observation",
+      "statement": "Actual run 46315393660 at 4f3aeee7 replayed three actual historical coupled patches (5, 4, 6 paths; two packs each). Each dependent pack failed ordinary preflight with the new cross-pack endpoint unresolved, while joint preflights passed (35/63, 92/101, 39/58 claims/relations; 47,17,11 affected incoming). Exact per-path digests and BASE absence witnesses matched; exact historical committed builds passed separately. Three old/new single-pack payloads equal after disposable-path normalization; five scope/structural refusals and no candidate indexing, execution or authority.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ],
+      "attributes": {
+        "source_revision": "4f3aeee783e31c6537930941421c6d828a70b7f1",
+        "scope": "Historical exact coupled changes 86868576->75247e50, b497ad7e->56326b11, ef88bdb2->20eb66bd; old/new architecture preflight and #1011/#1018 single-pack rehearsal.",
+        "claim_ceiling": "Mechanical comparison of actual coupled candidates and preserved legacy contracts. No independent learning, decision quality, dependency cycle or universal validity."
       }
     }
   ],
@@ -1329,6 +1407,96 @@
       "evidence_refs": [
         "file:artifacts/history/2026-11-29-architectural-optionality-invariant-callers.md",
         "file:artifacts/history/2026-11-29-generative-source-reference-composition.md"
+      ]
+    },
+    {
+      "id": "rel:coupled-knowledge-codesign-decision",
+      "subject": "cap:coupled-prospective-knowledge-codesign",
+      "predicate": "decided_by",
+      "object": "decision:coupled-prospective-knowledge-codesign-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ]
+    },
+    {
+      "id": "rel:coupled-knowledge-codesign-prior",
+      "subject": "cap:coupled-prospective-knowledge-codesign",
+      "predicate": "references",
+      "object": "cap:existing-pack-source-knowledge-codesign",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ]
+    },
+    {
+      "id": "rel:coupled-knowledge-codesign-goal",
+      "subject": "cap:coupled-prospective-knowledge-codesign",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ]
+    },
+    {
+      "id": "rel:coupled-knowledge-codesign-method",
+      "subject": "decision:coupled-prospective-knowledge-codesign-20261129",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-29-premise-substitution",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ]
+    },
+    {
+      "id": "rel:coupled-knowledge-codesign-reconsideration",
+      "subject": "decision:coupled-prospective-knowledge-codesign-20261129",
+      "predicate": "references",
+      "object": "poss:existing-pack-source-knowledge-codesign",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ]
+    },
+    {
+      "id": "rel:actual-coupled-knowledge-codesign",
+      "subject": "observation:actual-coupled-knowledge-codesign-20261129",
+      "predicate": "references",
+      "object": "cap:coupled-prospective-knowledge-codesign",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:skills/repository-semantic-steward/references/knowledge-contract.md"
       ]
     }
   ]
