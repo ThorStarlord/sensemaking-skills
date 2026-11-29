@@ -1,0 +1,195 @@
+name: Actual intermediate architectural composition (execution only)
+on:
+  push:
+    branches: [claude/prospective-intermediate-architecture-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  actual-stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASE: "3a247510c1b5637090076ed6625228d59077ed1d"
+      CANDIDATE: "9a68e83dd1c0917c599639eaa59b14909b17c4c8"
+      PRECOMMIT: "980beaa8e8d9fac270a6a756f01d0e7266952db7"
+      OLD_ARCH: "3d6dbe70d6e5c4d94de304fa58a4a98c4d78faf8"
+      B: "2e90643ad91449e5631f37b0639ff17a4a5fbaed"
+      C: "0614847ace6e0409b8238d82aea6d9f7ba67d45f"
+      FULL_B: "21b0e76fe6c60c4ae4df8048716ec22c87bd33b6"
+      PACK: ".sensemaking/knowledge/prospective-source-knowledge-codesign.json"
+      ARCH_PACK: ".sensemaking/knowledge/committed-source-access-separation.json"
+      HISTORY: "artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md"
+      SOURCE: "src/sensemaking_skills/semantic_architecture/prospective_stage.py"
+      AUTHORED: "src/sensemaking_skills/semantic_architecture/authored_identity.py"
+      ACCESS: "src/sensemaking_skills/semantic_architecture/source_access.py"
+      REHEARSAL: "src/sensemaking_skills/patch_rehearsal.py"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse the actual feature and selected intermediate new-call contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/feature.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/feature.patch" --knowledge-update "$PACK" --call-contract-focus "$SOURCE#project_call_contract_stage" --call-contract-focus "$REHEARSAL#rehearse_patch" --call-contract-stage-path "$REHEARSAL" --claim-evidence cap:prospective-call-contract-set --include-claim-relation-delta --limit 100 --json > "$RUNNER_TEMP/feature.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          e=os.environ; p=Path(e["RUNNER_TEMP"])
+          q=json.loads((p/"feature.json").read_text())
+          assert len(q["files"])==6 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID",q.get("candidate_knowledge")
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          def digest(ref,path): return hashlib.sha256(blob(ref,path)).hexdigest()
+          for f in q["files"]:
+              assert f["after_sha256"]==digest(e["CANDIDATE"],f["path"])
+              if f["before_sha256"] is not None: assert f["before_sha256"]==digest(e["BASE"],f["path"])
+              if f["path"].endswith(".py"): assert f["python_syntax"]=="PASS"
+          assert q["candidate_claim_evidence"]["authored_record_assessment"]["authored_fields_changed"] is False
+          d=q["candidate_claim_relation_delta"]
+          assert d["status"]=="OBSERVED_AUTHORED_RELATION_DELTA" and d["counts"]["added"]==1
+          assert blob(e["PRECOMMIT"],e["HISTORY"])==blob(e["CANDIDATE"],e["HISTORY"])
+          stage=q["candidate_call_contract_stage"]
+          assert stage["focus_count"]==2 and stage["base_ref"]==e["BASE"] and stage["patch_sha256"]==q["patch_sha256"]
+          file=next(f for f in stage["file_versions"] if f["path"]==e["SOURCE"])
+          assert file["version"]=="BASE" and not file["source_present"] and file["source_sha256"] is None
+          focal=stage["focuses"][0]
+          assert focal["declaration"]["status"]=="NOT_ASSESSED" and focal["declaration"]["reason"]=="ABSENT_SOURCE"
+          assert len(focal["calls"])==1 and focal["calls"][0]["caller_path"]==e["REHEARSAL"]
+          assert focal["calls"][0]["assessment"]["status"]=="NOT_ASSESSED"
+          assert not any(stage[k] for k in ("intermediate_patch_applied","intermediate_syntax_validated","intermediate_knowledge_preflight_established","runtime_binding_established","action_authorized"))
+          print("ACTUAL_STAGE_FEATURE="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"relation_counts":d["counts"],"new_source_absence_preserved":True,"introduced_call_unassessed_in_selected_stage":True,"precommitted_decision_preserved":True,"no_authority":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Compare actual B and C file-version compositions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          for choice in B C FULL_B; do
+            git diff --no-ext-diff --no-textconv --no-renames "$OLD_ARCH" "${!choice}" -- > "$RUNNER_TEMP/$choice.patch"
+          done
+          for impl in BASE CANDIDATE; do
+            git checkout --detach "${!impl}"
+            IMPL="$impl" python - <<'PY'
+          import ast,hashlib,json,os,subprocess
+          from collections import Counter
+          from pathlib import Path
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          e=os.environ; p=Path(e["RUNNER_TEMP"]); root=p/"target"
+          producers=tuple("src/sensemaking_skills/"+x+".py" for x in ("decision_review","method_adaptation","possibility_synthesis"))
+          shared=(e["AUTHORED"],e["ACCESS"])
+          paths=(*shared,*producers)
+          focuses=(shared[0]+"#tracked_authored_claim_ids",shared[0]+"#iter_committed_authored_packs",shared[1]+"#contained_producer_path",shared[1]+"#producer_git_text")
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          def params(choice): return dict(repo=root,ref=e["OLD_ARCH"],patch_file=p/(choice+".patch"),limit=100,**({"knowledge_update":e["ARCH_PACK"]} if choice=="FULL_B" else {}))
+          result={}
+          for choice in ("B","C"):
+              common=params(choice)
+              result[choice+"_default"]=rehearse_patch(**common)
+              result[choice+"_set"]=rehearse_patch(**common,call_contract_focuses=focuses)
+              if e["IMPL"]=="CANDIDATE":
+                  from sensemaking_skills.semantic_architecture.prospective_stage import project_call_contract_stage
+                  # Reuse the one actual verified overlay's contract evidence;
+                  # independently obtain the exact committed file operands.
+                  ctx=result[choice+"_set"]["candidate_call_contract_set"]
+                  before={x:blob(e["OLD_ARCH"],x) for x in paths}
+                  after={x:blob(e[choice],x) for x in paths}
+                  cases={"shared_first":shared,"producers_first":producers,"authored_only":shared[:1],"all":paths}
+                  for name,selected in cases.items():
+                      result[choice+"_"+name]=project_call_contract_stage(ctx,before,after,selected)
+                  result[choice+"_integrated_shared_first"]=rehearse_patch(**common,call_contract_focuses=focuses,call_contract_stage_paths=shared)
+          if e["IMPL"]=="CANDIDATE":
+              result["full_co_design"]=rehearse_patch(**params("FULL_B"),call_contract_focuses=focuses,call_contract_stage_paths=producers,claim_evidence="cap:committed-source-access-separation",include_claim_relation_delta=True)
+              result["bounded"]=rehearse_patch(**{**params("B"),"limit":1},call_contract_focuses=focuses,call_contract_stage_paths=shared)
+              bad=[
+                  {"call_contract_stage_paths":shared},
+                  {"call_contract_focuses":focuses,"call_contract_stage_paths":(shared[0],shared[0])},
+                  {"call_contract_focuses":focuses,"call_contract_stage_paths":("docs/semantic-architecture/persistent-knowledge-cli.md",)},
+                  {"call_contract_focuses":focuses,"call_contract_stage_paths":("src/sensemaking_skills/semantic_architecture/knowledge_store.py",)},
+                  {"call_contract_focuses":focuses,"call_contract_stage_paths":("../outside.py",)},
+              ]
+              result["refusals"]=[]
+              for kwargs in bad:
+                  try: rehearse_patch(**params("B"),**kwargs)
+                  except ValueError as exc: result["refusals"].append(str(exc))
+                  else: raise AssertionError(kwargs)
+          (p/(e["IMPL"]+".stages.json")).write_text(json.dumps(result,sort_keys=True))
+          PY
+          done
+          python - <<'PY'
+          import ast,copy,hashlib,json,os,subprocess
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"])
+          a=json.loads((p/"BASE.stages.json").read_text()); b=json.loads((p/"CANDIDATE.stages.json").read_text())
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          def digest(ref,path): return hashlib.sha256(blob(ref,path)).hexdigest()
+          bind="BINDABLE_BY_DECLARATION"; mismatch="SHAPE_MISMATCH"; un="NOT_ASSESSED"
+          summaries={}
+          for choice in ("B","C"):
+              assert a[choice+"_default"]==b[choice+"_default"] and a[choice+"_set"]==b[choice+"_set"]
+              q=copy.deepcopy(b[choice+"_integrated_shared_first"]); stage=q.pop("candidate_call_contract_stage")
+              assert stage.pop("base_ref")==e["OLD_ARCH"] and stage.pop("patch_sha256")==q["patch_sha256"]
+              assert stage==b[choice+"_shared_first"] and q==b[choice+"_set"]
+              ctx=q["candidate_call_contract_set"]
+              summaries[choice]={}
+              for name in ("shared_first","producers_first","authored_only","all"):
+                  stage=b[choice+"_"+name]
+                  assert not any(stage[k] for k in ("intermediate_patch_applied","intermediate_syntax_validated","intermediate_knowledge_preflight_established","runtime_binding_established","action_authorized"))
+                  chosen=set(stage["candidate_paths"])
+                  origins={f["path"]:f["origin"] for f in stage["file_versions"]}
+                  assert len(origins)==5
+                  for f in stage["file_versions"]:
+                      ref=e[choice] if f["path"] in chosen else e["OLD_ARCH"]
+                      assert f["source_sha256"]==digest(ref,f["path"]) and f["source_present"]
+                  for row,focus in zip(stage["focuses"],ctx["focuses"],strict=True):
+                      assert row["path"]==focus["path"] and row["symbol"]==focus["symbol"]
+                      side="candidate" if row["path"] in chosen else "base"
+                      assert row["declaration"]==focus["context"]["signatures"][side]
+                      expected=[(g["origin"],c) for g in focus["context"]["call_groups"] for c in g["calls"] if origins[c["path"]]==g["origin"]]
+                      assert len(expected)==len(row["calls"])
+                      for call,(origin,prior) in zip(row["calls"],expected,strict=True):
+                          path=call["caller_path"]; ref=e[choice] if path in chosen else e["OLD_ARCH"]
+                          assert call["caller_origin"]==origin and call["assessment"]==prior["against_"+side]
+                          assert call["source_sha256"]==digest(ref,path)
+                          raw=blob(ref,path)
+                          hits=[n for n in ast.walk(ast.parse(raw)) if isinstance(n,ast.Call) and n.func.lineno==call["line"] and n.func.col_offset==call["column"] and ast.unparse(n.func)==call["callee"]]
+                          assert len(hits)==1
+                          assert call["call_shape"]["positional_argument_count"]==len(hits[0].args)
+                          assert call["call_shape"]["keyword_names"]==[k.arg for k in hits[0].keywords][:20]
+                      assert sum(row["assessment_counts"].values())==len(expected)
+                  first=stage["focuses"][0]
+                  assert first["reported_call_occurrences"]==3
+                  if name=="shared_first":
+                      assert first["assessment_counts"][bind if choice=="B" else mismatch]==3
+                  elif name=="producers_first":
+                      assert first["assessment_counts"][mismatch]==3
+                      assert all(c["assessment"]["issues"]==[{"kind":"MISSING_REQUIRED_PARAMETER","parameter":"resolve"}] for c in first["calls"])
+                      assert stage["focuses"][1]["assessment_counts"][un]==3
+                  elif name=="authored_only":
+                      assert stage["focuses"][3]["assessment_counts"][un]==2
+                  elif name=="all":
+                      assert stage["assessment_counts"][mismatch]==0 and stage["assessment_counts"][un]==0
+                  summaries[choice][name]={"tracked_id_calls":first["assessment_counts"],"all_focus_calls":stage["assessment_counts"]}
+          full=b["full_co_design"]
+          assert len(full["files"])==8 and full["candidate_knowledge"]["status"]=="MECHANICALLY_VALID"
+          assert full["candidate_claim_relation_delta"]["counts"]["added"]==1
+          assert not full["candidate_call_contract_stage"]["intermediate_knowledge_preflight_established"]
+          bounded=b["bounded"]["candidate_call_contract_stage"]
+          assert any(i["original_group_coverage"]=="VISIBLE_ONLY" for f in bounded["focuses"] for i in f["selected_inventories"])
+          assert len(b["refusals"])==5
+          print("ACTUAL_STAGE_RESULT="+json.dumps({"equal_prior_payloads":4,"integrated_stage_equivalences":2,"actual_file_mixtures":8,"results":summaries,"full_co_design_only":True,"bounded_inventory_preserved":True,"refusals":b["refusals"],"exact_source_witnesses":True,"no_authority":True}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-intermediate-architecture
+          path: ${{ runner.temp }}/*.json
