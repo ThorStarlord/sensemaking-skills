@@ -308,6 +308,27 @@
         "scope": "Three actual producer modules, no snapshot construction or producer-to-producer dependency. No changed authority or validated semantics inferred.",
         "claim_ceiling": "Source-inspected transformation; actual alternative and fixed-target replay pending."
       }
+    },
+    {
+      "id": "observation:actual-shared-producer-source-boundary-20261129",
+      "kind": "observation",
+      "statement": "Actual 46226414874 compared two actual source alternatives: all three original caller shapes fit B's candidate declaration and mismatch C's; all three migrated shapes fit both candidates but mismatch BASE. Eight-path co-design preflight passed, six historical producer payloads and six mature refusals matched, four historical projections and 405 tracked IDs preserved, extracted source helpers and aliases matched. Three new direct source-access witnesses, three retained authored-pack witnesses, and no reverse witnesses within bounds. Canonical checks passed.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py"
+      ],
+      "attributes": {
+        "source_revision": "21b0e76fe6c60c4ae4df8048716ec22c87bd33b6",
+        "scope": "Actual two-alternative source comparison, selected complete patch and fixed historical producer targets.",
+        "claim_ceiling": "Scoped source-shape and producer compatibility observations; no global runtime closure, comparative cognitive benefit or productivity claim."
+      }
     }
   ],
   "relations": [
@@ -679,6 +700,51 @@
         "file:src/sensemaking_skills/method_adaptation.py",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md",
         "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md"
+      ]
+    },
+    {
+      "id": "rel:actual-shared-producer-source-boundary-capability",
+      "subject": "observation:actual-shared-producer-source-boundary-20261129",
+      "predicate": "references",
+      "object": "cap:shared-producer-source-boundary",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py"
+      ]
+    },
+    {
+      "id": "rel:actual-shared-producer-source-boundary-decision",
+      "subject": "observation:actual-shared-producer-source-boundary-20261129",
+      "predicate": "references",
+      "object": "decision:shared-producer-source-boundary-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py"
+      ]
+    },
+    {
+      "id": "rel:actual-shared-producer-source-boundary-prospective",
+      "subject": "observation:actual-shared-producer-source-boundary-20261129",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py"
       ]
     }
   ]
