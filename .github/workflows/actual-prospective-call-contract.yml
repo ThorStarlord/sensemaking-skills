@@ -1,0 +1,164 @@
+name: Actual prospective call-contract coherence (execution only)
+on:
+  push:
+    branches: [claude/prospective-call-contract-coherence-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  actual-call-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "af7f997e13bb976a6bae65f6712a56576e4b6d4f"
+      CANDIDATE: "4e877720680026343e6f676c0b2f7760510cd69e"
+      PRECOMMIT: "a51442f9a291440f887f3d645c7cbf32952df739"
+      OLD_REVIEW: "051b872e5ebdd9b119469275d9bd81dbb496decc"
+      NEW_REVIEW: "26a00e84df457d7f2fd929a8086d00adeb758618"
+      IDENTITY_BASE: "a93d16a2a242045308b7d93c54664bfdc4501ab1"
+      IDENTITY_CANDIDATE: "3c065579c1aaa5186727dad962eac14929bbae34"
+      PACK: ".sensemaking/knowledge/prospective-source-knowledge-codesign.json"
+      HISTORY: "artifacts/history/2026-11-29-prospective-call-contract-coherence.md"
+      FOCAL: "src/sensemaking_skills/decision_review.py"
+      CONSUMER: "src/sensemaking_skills/semantic_cli.py"
+      FEATURE_FOCAL: "src/sensemaking_skills/semantic_architecture/prospective_source.py"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual source and knowledge co-design
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/feature.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/feature.patch" --knowledge-update "$PACK" --source-path "$FEATURE_FOCAL" --source-symbol build_unchanged_file_guard_consumer_context --include-call-contract --claim-evidence poss:existing-pack-source-knowledge-codesign --include-claim-relation-delta --limit 100 --json > "$RUNNER_TEMP/feature.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"feature.json").read_text())
+          assert len(q["files"])==6 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID",q.get("candidate_knowledge")
+          assert not q["candidate_knowledge"]["accepted"]
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          for f in q["files"]:
+              path=f["path"]
+              assert f["after_sha256"]==hashlib.sha256(blob(os.environ["CANDIDATE"],path)).hexdigest()
+              if f["before_sha256"] is not None:
+                  assert f["before_sha256"]==hashlib.sha256(blob(os.environ["BASE"],path)).hexdigest()
+              if path.endswith(".py"): assert f["python_syntax"]=="PASS"
+          assert q["candidate_claim_evidence"]["authored_record_assessment"]["authored_fields_changed"] is False
+          d=q["candidate_claim_relation_delta"]
+          assert d["status"]=="OBSERVED_AUTHORED_RELATION_DELTA" and d["counts"]["added"]==1
+          assert blob(os.environ["PRECOMMIT"],os.environ["HISTORY"])==blob(os.environ["CANDIDATE"],os.environ["HISTORY"])
+          ctx=q["candidate_behavior"]["call_contract_context"]
+          changed=[(g["origin"],c) for g in ctx["call_groups"] if g["scope"]=="OTHER_CHANGED_FILES" for c in g["calls"] if c["path"]=="src/sensemaking_skills/patch_rehearsal.py"]
+          assert len(changed)==2,changed
+          for origin,c in changed:
+              assert c["against_candidate"]["status"]=="BINDABLE_BY_DECLARATION"
+              if origin=="COMMITTED_BASE":
+                  assert c["against_base"]["status"]=="BINDABLE_BY_DECLARATION"
+              else:
+                  assert c["against_base"]["status"]=="SHAPE_MISMATCH"
+                  assert {"kind":"UNEXPECTED_KEYWORD","parameter":"include_verified_references"} in c["against_base"]["issues"]
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          print("ACTUAL_CALL_CONTRACT_FEATURE="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"relation_counts":d["counts"],"precommitted_decision_preserved":True,"actual_crossed_new_call_mismatch":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Compare actual historical declaration and call changes on one fixed checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          git diff --no-ext-diff --no-textconv --no-renames "$OLD_REVIEW" "$NEW_REVIEW" -- "$FOCAL" "$CONSUMER" > "$RUNNER_TEMP/forward.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$NEW_REVIEW" "$OLD_REVIEW" -- "$FOCAL" "$CONSUMER" > "$RUNNER_TEMP/reverse.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$OLD_REVIEW" "$NEW_REVIEW" -- "$FOCAL" > "$RUNNER_TEMP/definition_only.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$IDENTITY_BASE" "$IDENTITY_CANDIDATE" -- "$FOCAL" > "$RUNNER_TEMP/identity_only.patch"
+          for choice in BASE CANDIDATE; do
+            git checkout --detach "${!choice}"
+            CHOICE="$choice" python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          p=Path(os.environ["RUNNER_TEMP"])
+          root=p/"target"
+          cases={
+              "forward":os.environ["OLD_REVIEW"],
+              "reverse":os.environ["NEW_REVIEW"],
+              "definition_only":os.environ["OLD_REVIEW"],
+              "identity_only":os.environ["IDENTITY_BASE"],
+          }
+          result={}
+          for name,ref in cases.items():
+              params=dict(repo=root,ref=ref,patch_file=p/(name+".patch"),limit=100,source_path=os.environ["FOCAL"],source_symbol="record_decision_review",include_unchanged_consumers=True)
+              result[name]=rehearse_patch(**params)
+              if os.environ["CHOICE"]=="CANDIDATE":
+                  result[name+"_contract"]=rehearse_patch(**params,include_call_contract=True)
+          (p/(os.environ["CHOICE"]+".call-contract.json")).write_text(json.dumps(result,sort_keys=True))
+          PY
+          done
+          python - <<'PY'
+          import ast,hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          a=json.loads((p/"BASE.call-contract.json").read_text()); b=json.loads((p/"CANDIDATE.call-contract.json").read_text())
+          env=os.environ
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          def sha(ref,path): return hashlib.sha256(blob(ref,path)).hexdigest()
+          def context(name):
+              q=b[name+"_contract"]
+              body=q["candidate_behavior"].pop("call_contract_context")
+              assert q==b[name]==a[name],name
+              assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+              assert not body["runtime_binding_established"] and not body["action_authorized"]
+              return body
+          def one(ctx,scope,origin):
+              rows=[c for g in ctx["call_groups"] if g["scope"]==scope and g["origin"]==origin for c in g["calls"] if c["path"]==env["CONSUMER"] and c["callee"]=="record_decision_review"]
+              assert len(rows)==1,rows
+              return rows[0]
+          def verify_call(row,ref):
+              raw=blob(ref,env["CONSUMER"])
+              assert row["source_sha256"]==hashlib.sha256(raw).hexdigest()
+              calls=[n for n in ast.walk(ast.parse(raw)) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=="record_decision_review" and n.func.lineno==row["line"] and n.func.col_offset==row["column"]]
+              assert len(calls)==1
+              assert row["call_shape"]["positional_argument_count"]==len(calls[0].args)
+              assert row["call_shape"]["keyword_names"]==[k.arg for k in calls[0].keywords]
+          def shapes(row): return [row[k]["status"] for k in ("against_base","against_candidate")]
+          bind="BINDABLE_BY_DECLARATION"; mismatch="SHAPE_MISMATCH"
+          forward=context("forward")
+          assert forward["signatures"]["base"]["source_sha256"]==sha(env["OLD_REVIEW"],env["FOCAL"])
+          assert forward["signatures"]["candidate"]["source_sha256"]==sha(env["NEW_REVIEW"],env["FOCAL"])
+          old=one(forward,"OTHER_CHANGED_FILES","COMMITTED_BASE")
+          new=one(forward,"OTHER_CHANGED_FILES","DISPOSABLE_CANDIDATE_OVERLAY")
+          verify_call(old,env["OLD_REVIEW"]); verify_call(new,env["NEW_REVIEW"])
+          assert shapes(old)==[bind,bind] and shapes(new)==[mismatch,bind]
+          assert new["against_base"]["issues"]==[{"kind":"UNEXPECTED_KEYWORD","parameter":"draft_only"}]
+          reverse=context("reverse")
+          rold=one(reverse,"OTHER_CHANGED_FILES","COMMITTED_BASE")
+          rnew=one(reverse,"OTHER_CHANGED_FILES","DISPOSABLE_CANDIDATE_OVERLAY")
+          verify_call(rold,env["NEW_REVIEW"]); verify_call(rnew,env["OLD_REVIEW"])
+          assert shapes(rold)==[bind,mismatch] and shapes(rnew)==[bind,bind]
+          assert rold["against_candidate"]["issues"]==new["against_base"]["issues"]
+          invariant=context("definition_only")
+          unchanged=one(invariant,"OTHER_UNCHANGED_FILES","BYTE_IDENTICAL_BASE_AND_OVERLAY")
+          verify_call(unchanged,env["OLD_REVIEW"])
+          assert shapes(unchanged)==[bind,bind]
+          identity=context("identity_only")
+          same=one(identity,"OTHER_UNCHANGED_FILES","BYTE_IDENTICAL_BASE_AND_OVERLAY")
+          verify_call(same,env["IDENTITY_BASE"])
+          assert shapes(same)==[bind,bind]
+          def declaration(sig): return {k:v for k,v in sig.items() if k not in {"source_sha256","definition_evidence_ref"}}
+          assert declaration(identity["signatures"]["base"])==declaration(identity["signatures"]["candidate"])
+          assert identity["signatures"]["base"]["source_sha256"]!=identity["signatures"]["candidate"]["source_sha256"]
+          print("ACTUAL_CALL_CONTRACT_RESULT="+json.dumps({"compatible_prior_payloads":len(a),"opt_in_payloads_unchanged_except_contract":len(a),"forward":{"old":shapes(old),"new":shapes(new)},"reverse":{"old":shapes(rold),"new":shapes(rnew)},"definition_only_invariant":shapes(unchanged),"identity_only_invariant":shapes(same),"independent_source_and_call_shape_witnesses":True,"no_authority":True}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-prospective-call-contract
+          path: ${{ runner.temp }}/*.json
