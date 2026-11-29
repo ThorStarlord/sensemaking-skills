@@ -1,0 +1,60 @@
+name: Actual reconsideration final path (execution only)
+on:
+  push:
+    branches: [claude/review-reconsideration-final-path-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  exact-reviewed-record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CANDIDATE: "01bf473825c4a4bd3610e09885bd1a25c0016e64"
+      PACK: ".sensemaking/knowledge/detached-stewardship-reconsideration.json"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check actual final path and inspect both decision grounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          test "$(git hash-object "$PACK")" = 776f107602324c8eb381633c0d0ebacb59ddde38
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$PACK" --json > "$RUNNER_TEMP/final-preflight.json"
+          python - <<'PY'
+          import json,os,hashlib
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_workspace_query
+          p=Path(os.environ["RUNNER_TEMP"])
+          check=json.loads((p/"final-preflight.json").read_text())
+          assert check["code"]=="SEMANTIC_KNOWLEDGE_PROPOSAL_VALID"
+          assert not check["action_authorized"]
+          raw=Path(os.environ["PACK"]).read_bytes()
+          digest=hashlib.sha256(raw).hexdigest()
+          assert digest=="13f67fbfe29f47d777fe4c710a6bb2fbd75349c74dbd15980f48440916ac244d"
+          q=run_workspace_query(repo=Path.cwd(),ref=os.environ["CANDIDATE"],repository="ThorStarlord/sensemaking-skills",index_dir=p/"index",operation="possibility-ecology",subject="poss:detached-possibility-stewardship",limit=50)
+          (p/"final-ecology.json").write_text(json.dumps(q))
+          entry=next(e for e in q["possibility_ecology"]["value_feedback"]["entries"] if e["possibility_id"]=="poss:detached-possibility-stewardship")
+          reviews={v["record"]["id"]:v for v in entry["reviews"]}
+          old=reviews["decision:review-detached-stewardship-value-20261127"]
+          new=reviews["decision:review-detached-stewardship-reconsideration-20261129"]
+          def basis(x): return x["review_evidence_basis"]["consequences"][0]
+          assert entry["review_total"]==2 and entry["predictions"][0]["standing"]=="PARTIALLY_OBSERVED"
+          assert basis(old)["cited_active"]["total"]==1 and basis(old)["active_not_cited"]["total"]==1
+          assert basis(new)["cited_active"]["total"]==2 and basis(new)["active_not_cited"]["total"]==0
+          assert old["record"]["attributes"]["disposition"]==new["record"]["attributes"]["disposition"]=="retain_with_limitation"
+          assert not q["action_authorized"] and not q["semantic_truth_established"]
+          print("ACTUAL_RECONSIDERATION_FINAL_PATH="+json.dumps({"digest":digest,"preflight":check["code"],"reviews":entry["review_total"],"old_cited_active":1,"old_uncited_active":1,"new_cited_active":2,"new_uncited_active":0,"standing":"PARTIALLY_OBSERVED","disposition":"retain_with_limitation","no_authority":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-reconsideration-final-path
+          path: ${{ runner.temp }}/*.json
