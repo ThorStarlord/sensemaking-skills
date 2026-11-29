@@ -2332,12 +2332,22 @@ Python declaration foci instead of the single-focus source options.
 bounded same-file and changed-file direct syntactic caller evidence on one
 verified patch and BASE review. The per-focus reference limit is the existing
 `--limit`. The set retains separate declaration identities, source
-inventories, omissions and call-shape results. It does not rescan unchanged
-repository files or infer inter-contract dependencies, aggregate
-compatibility, migration order or runtime binding. Use the single-focus
-unchanged-consumer option for that separate inventory. Set nominations
-cannot be combined with single-focus or unchanged-consumer options. Existing
-patch admission, possibility and knowledge co-design modes remain unchanged.
+inventories, omissions and call-shape results. By default it does not rescan
+unchanged repository files or infer inter-contract dependencies, aggregate
+compatibility, migration order or runtime binding. Set nominations cannot
+be combined with the single-focus source/guard/unchanged-consumer options.
+Existing patch admission, possibility and knowledge co-design modes remain unchanged.
+
+With a set, opt into `--include-unchanged-contract-consumers` to obtain
+each focus's bounded committed BASE direct-reference inventory and retain
+only non-test CALL witnesses outside the complete patch whose source digest
+matches the contained overlay file. This performs separate BASE source
+inspections per existing focus and uses a shared overlay-read cache bounded
+to 2,000,000 bytes per file and 16 MiB total. Unavailable or omitted
+inventories and unverified calls remain disclosed. An absent BASE file
+has no BASE inventory; a zero witness count is not absence of consumers.
+No new candidate binding discovery, re-export or runtime resolution.
+The existing single-focus `--include-unchanged-consumers` remains separate.
 
 #### Opt-in prospective contract stage
 
@@ -2354,9 +2364,14 @@ This is an explicit file-version mixture, not a staged patch application.
 Only the full patch has been applied and checked, and any knowledge
 preflight concerns only that full patch. Counts concern visible focus-call
 occurrences, not unique runtime calls or complete caller coverage. Missing
-declarations remain NOT_ASSESSED, omitted references remain omitted, and
-unchanged/non-Python files are outside the stage projection. No inferred
-migration order, runtime compatibility, intermediate validity or authority.
+declarations remain NOT_ASSESSED and omitted references remain omitted.
+With the separate unchanged-contract-consumer option, byte-verified
+unchanged caller witnesses remain invariant across all selected stages
+and are assessed against the selected declaration. Their source
+verification is preserved and checked against overlay bytes; the changed
+file-version assignment is unchanged. Other unchanged/non-Python files
+are outside the projection. No inferred migration order, runtime
+compatibility, intermediate validity or authority.
 
 ### Opt-in prospective reviewed claim evidence
 
