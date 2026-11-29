@@ -35,7 +35,7 @@ jobs:
           from pathlib import Path
           e=os.environ;p=Path(e["RUNNER_TEMP"]);q=json.loads((p/"preflight.json").read_text())
           print("ACTUAL_PREFLIGHT_RESULT="+json.dumps(q))
-          assert q["status"]=="MECHANICALLY_VALID",q
+          assert q["code"]=="SEMANTIC_KNOWLEDGE_PROPOSAL_VALID" and q["valid"] is True,q
           assert (p/"target"/e["PACK"]).read_bytes()==subprocess.check_output(["git","show",e["CANDIDATE"]+":"+e["PACK"]])
           PY
           git -C "$RUNNER_TEMP/target" restore --worktree -- "$PACK" "$HISTORY"
