@@ -2637,7 +2637,12 @@ candidate, not a reviewed commit or a release; no target execution,
 active checkout modification or indexing occurs. Existing knowledge,
 review and exact clean committed build requirements remain. Recheck the
 patch and BASE before any later authorized application. Do not treat
-working input bytes as committed evidence.
+working input bytes as committed evidence. Disposable patch rehearsal and
+intervention construction refuse inherited Git repository, worktree,
+index, common/object-directory, namespace or shallow-file overrides before
+any Git operation; unset the named overrides and invoke with an explicit
+repository and revision. This protects the intended checkout/index routing,
+not a general sandbox guarantee.
 
 ## Source-qualified architectural routes
 

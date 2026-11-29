@@ -60,6 +60,19 @@ _LIMITS = (
 )
 
 
+def _require_unredirected_git_environment() -> None:
+    """Do not let inherited Git routing override the disposable checkout/index."""
+    overrides = (
+        "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR",
+        "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+        "GIT_NAMESPACE", "GIT_SHALLOW_FILE",
+    )
+    present = [name for name in overrides if name in os.environ]
+    if present:
+        raise ValueError("disposable patch operations require unset Git path overrides: "
+                         + ", ".join(present))
+
+
 def _apply_git(root: Path, patch: bytes, *args: str) -> bytes:
     """Run only the selected Git apply operation, without hooks or filters."""
     disabled = _configured_external_filters(root)
@@ -564,6 +577,7 @@ def rehearse_patch(
     knowledge_composition_paths: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Apply a bounded candidate patch and compose existing BASE review evidence."""
+    _require_unredirected_git_environment()
     if not 1 <= limit <= 100:
         raise ValueError("patch rehearsal requires limit 1..100")
     if (source_path is None) != (source_symbol is None):

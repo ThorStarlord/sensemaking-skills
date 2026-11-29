@@ -750,6 +750,45 @@
         "scope": "Actual historical source pairs 86868576->75247e50 (two partitions), b497ad7e->56326b11 and ef88bdb2->20eb66bd. Witness occurrences across configurations: 5 new endpoint, 12 new evidence-path and 1 changed evidence-path, not distinct global links.",
         "claim_ceiling": "Scoped representational and evidence-availability contrast, not causal benefit, impossibility of sequential admission, runtime behavior or independent cognition."
       }
+    },
+    {
+      "id": "cap:detached-knowledge-intervention-construction",
+      "kind": "capability",
+      "statement": "An agent can construct an external unreviewed source-and-knowledge intervention patch from explicitly nominated working source#destination mappings, including direct detached JSON drafts, against exact committed BASE. The producer verifies actual staged scope and bytes in a disposable checkout, independently rehearses the generated patch with ordinary single/joint preflight and optional partition comparison, and writes only a mechanically qualified candidate.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/knowledge_intervention.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Explicit 1..8 changed regular UTF-8 paths; existing BASE directories; 2,000,000 bytes per captured file and existing 256 KiB patch/pack limits. New or modified direct pack destinations require detached sources. No deletion, inferred nomination, reviewed admission, target execution or active index application.",
+        "claim_ceiling": "Observed four exact historical reconstructions with matching independent rehearsal and unchanged input checkouts in ordinary hosted Linux invocation; no universal platform or Git configuration guarantee, build equivalence, productivity or independent cognition."
+      }
+    },
+    {
+      "id": "observation:actual-detached-knowledge-intervention-construction-20261129",
+      "kind": "observation",
+      "statement": "Actual run 46318974896 at c74a2bac reconstructed #1011 and three #1094 historical patches from their actual source and detached pack bytes (6, 5, 4, 6 paths; one then three two-pack cases). All four full-index diffs byte-identical to exact committed historical changes, independent rehearsal payloads equal after disposable-path normalization, original dirty input status/index and captured bytes preserved. Recovered alternate partition both sides NOT_VALIDATED with joint valid. Missing actual evidence returned NOT_WRITTEN; seven scope/output refusals; external patch mode 0600 on Linux.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-detached-intervention-construction.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "source_revision": "c74a2bace9341d66e0b30999175435289e35f701",
+        "scope": "Exact historical source pairs c1f95ed5->44d2d695, 86868576->75247e50, b497ad7e->56326b11, ef88bdb2->20eb66bd. No active application, target execution or reviewed indexing.",
+        "claim_ceiling": "Actual scoped constructive equivalence, not causal product or cognitive benefit, general security isolation or semantic correctness."
+      }
     }
   ],
   "relations": [
@@ -1590,6 +1629,76 @@
         "file:artifacts/history/2026-11-29-developmental-intervention-composition.md",
         "file:src/sensemaking_skills/patch_rehearsal.py",
         "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:detached-intervention-construction-owner",
+      "subject": "cap:detached-knowledge-intervention-construction",
+      "predicate": "implemented_by",
+      "object": "component:detached-intervention-construction",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:detached-intervention-construction-joint",
+      "subject": "cap:detached-knowledge-intervention-construction",
+      "predicate": "references",
+      "object": "cap:coupled-prospective-knowledge-codesign",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:detached-intervention-construction-composition",
+      "subject": "cap:detached-knowledge-intervention-construction",
+      "predicate": "references",
+      "object": "cap:prospective-knowledge-intervention-composition",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:detached-intervention-construction-goal",
+      "subject": "cap:detached-knowledge-intervention-construction",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:actual-detached-intervention-construction",
+      "subject": "observation:actual-detached-knowledge-intervention-construction-20261129",
+      "predicate": "references",
+      "object": "cap:detached-knowledge-intervention-construction",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
         "file:src/sensemaking_skills/semantic_cli.py",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md"
       ]

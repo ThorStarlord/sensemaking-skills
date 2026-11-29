@@ -353,6 +353,27 @@
         "scope": "Exact actual A/B source patches, fixed historical workloads, actual current-source counterexample and correction; no target execution in rehearsal.",
         "claim_ceiling": "Observed source-route and sampled output/guard-evidence results, not generalized semantic or runtime equivalence, causal productivity or independent cognition."
       }
+    },
+    {
+      "id": "component:detached-intervention-construction",
+      "kind": "component",
+      "statement": "Detached intervention construction owns capture of explicitly mapped working bytes, contained disposable staging, external candidate publication and verification of the independently rehearsed patch identity; patch rehearsal owns the existing application, source review and preflight composition.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/knowledge_intervention.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "owned_paths": [
+          "src/sensemaking_skills/knowledge_intervention.py"
+        ],
+        "scope": "Construction only; no authority, automatic change selection or reviewed knowledge admission."
+      }
     }
   ],
   "relations": [
@@ -751,6 +772,20 @@
         "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
         "file:src/sensemaking_skills/semantic_architecture/verification_scenarios.py",
         "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:detached-intervention-construction-rehearsal",
+      "subject": "component:detached-intervention-construction",
+      "predicate": "references",
+      "object": "cap:prospective-intervention-rehearsal",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
       ]
     }
   ]
