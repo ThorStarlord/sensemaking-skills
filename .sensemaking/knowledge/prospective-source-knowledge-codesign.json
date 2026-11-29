@@ -711,6 +711,45 @@
         "scope": "Historical exact coupled changes 86868576->75247e50, b497ad7e->56326b11, ef88bdb2->20eb66bd; old/new architecture preflight and #1011/#1018 single-pack rehearsal.",
         "claim_ceiling": "Mechanical comparison of actual coupled candidates and preserved legacy contracts. No independent learning, decision quality, dependency cycle or universal validity."
       }
+    },
+    {
+      "id": "cap:prospective-knowledge-intervention-composition",
+      "kind": "capability",
+      "statement": "Explicit complementary changed-file partitions of one joint knowledge co-design patch can be separately materialized at the same committed BASE, with exact selected source versions and mechanical preflight compared to the full joint intervention. Direct bounded cross-partition authored endpoint and evidence-path witnesses retain exact candidate pack and target fingerprints.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/patch_rehearsal.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-intervention-composition.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Repeat --knowledge-composition-path within opt-in joint co-design; A is explicitly nominated, B exact complement, at least one nominated pack each. Same 8-path/256 KiB patch and pack limits; no inferred grouping, candidate indexing, execution or admission.",
+        "claim_ceiling": "Observed actual four partitions across three historical patches. NOT_VALIDATED includes unavailable checks; NOT_ASSESSED means partition verification unavailable. No general synergy, optimal sequencing, semantic truth, whole-snapshot equivalence or independent cognitive improvement."
+      }
+    },
+    {
+      "id": "observation:actual-developmental-intervention-composition-20261129",
+      "kind": "observation",
+      "statement": "Actual run 46317783643 at ec3f175c verified four complementary partitions across three historical coupled patches. Provider with supporting evidence mechanically valid in three; dependent alone NOT_VALIDATED for missing evidence twice and missing endpoint once. Alternate allocation of the original history to the dependent side produced NOT_VALIDATED on both isolated sides (provider missing evidence, dependent unresolved endpoint); the complete candidate still mechanically valid. Exact direct independent staged slices and preflights agreed, all four original joint payloads preserved after disposable-path normalization, six scope refusals and bound-one witness truncation verified.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-developmental-intervention-composition.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-intervention-composition.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "source_revision": "ec3f175c30c3b6524f13f95e33ef23217a9917f0",
+        "scope": "Actual historical source pairs 86868576->75247e50 (two partitions), b497ad7e->56326b11 and ef88bdb2->20eb66bd. Witness occurrences across configurations: 5 new endpoint, 12 new evidence-path and 1 changed evidence-path, not distinct global links.",
+        "claim_ceiling": "Scoped representational and evidence-availability contrast, not causal benefit, impossibility of sequential admission, runtime behavior or independent cognition."
+      }
     }
   ],
   "relations": [
@@ -1497,6 +1536,62 @@
         "file:src/sensemaking_skills/semantic_cli.py",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md",
         "file:skills/repository-semantic-steward/references/knowledge-contract.md"
+      ]
+    },
+    {
+      "id": "rel:intervention-composition-joint",
+      "subject": "cap:prospective-knowledge-intervention-composition",
+      "predicate": "references",
+      "object": "cap:coupled-prospective-knowledge-codesign",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-intervention-composition.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:intervention-composition-goal",
+      "subject": "cap:prospective-knowledge-intervention-composition",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-intervention-composition.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:actual-intervention-composition",
+      "subject": "observation:actual-developmental-intervention-composition-20261129",
+      "predicate": "references",
+      "object": "cap:prospective-knowledge-intervention-composition",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-intervention-composition.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:intervention-composition-prior-observation",
+      "subject": "observation:actual-developmental-intervention-composition-20261129",
+      "predicate": "references",
+      "object": "observation:actual-coupled-knowledge-codesign-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-intervention-composition.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
       ]
     }
   ]
