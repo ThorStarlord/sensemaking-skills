@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 10
     env:
       BASE: "9a95a17c3be74ff2dba2799a49fc5bb59ec111c8"
-      HISTORICAL: "bafa004b35b6f933d249608e9d0b9670ca015419"
+      HISTORICAL: "13bc8a2f9cdcac759778cc429dfdde1ef564ef9c"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,7 +55,8 @@ jobs:
                           item={"candidate":row["claim_id"],"negated":scenario["negated"],"scenario":scenario["id"],"exact_available":row["claim_id"] in exact}
                           partial_negatives.append(item)
                           if hit:hidden.append({**item,"hidden_witnesses":hit})
-                  summary={"ref":ref,"goal":goal,"candidates":contrast["candidate_count"],"assumptions":names,"partial_candidates":partial,"partial_negative_count":len(partial_negatives),"hidden_negated_witnesses":hidden,"partial_negative_examples":partial_negatives[:8],"shared_pairs":sum(len(g["pairs_without_direct_relation"]) for g in contrast["shared_assumptions"])}
+                  hidden_authored=[{"candidate":c["claim_id"],"missing": [w for w in exact.get(c["claim_id"],[]) if w["assumption"] not in {a["claim_id"] for a in c["assumptions"]}]} for c in contrast["candidates"] if c["claim_id"] in exact]
+                  summary={"hidden_authored_assumptions":[x for x in hidden_authored if x["missing"]],"ref":ref,"goal":goal,"candidates":contrast["candidate_count"],"assumptions":names,"partial_candidates":partial,"partial_negative_count":len(partial_negatives),"hidden_negated_witnesses":hidden,"partial_negative_examples":partial_negatives[:8],"shared_pairs":sum(len(g["pairs_without_direct_relation"]) for g in contrast["shared_assumptions"])}
                   out.append({"summary":summary,"scenarios":doc,"contrast":contrast,"exact_partial_assumptions":exact})
                   print("ACTUAL_ASSUMPTION_INQUIRY="+json.dumps(summary))
           (p/"assumption-inquiry.json").write_text(json.dumps(out,sort_keys=True))
