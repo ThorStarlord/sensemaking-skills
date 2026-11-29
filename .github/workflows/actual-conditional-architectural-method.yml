@@ -1,0 +1,84 @@
+name: Actual conditional architectural method materialization (execution only)
+on:
+  push:
+    branches: [claude/architectural-composition-method-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  method:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CANDIDATE: "2acca416fbb0821ef3fa07e0a8e28edaf22b96e5"
+      BASE: "6c357679e800b01d7d66111aa0cd4044418e73ce"
+      EPISODE: "artifacts/history/2026-11-29-guarantee-preserving-composition-episode.json"
+      DRAFT: "artifacts/history/2026-11-29-guarantee-preserving-composition-draft.json"
+      DEST: ".sensemaking/knowledge/guarantee-preserving-composition-method.json"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Actual method producer and separate mechanical preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from sensemaking_skills.method_adaptation import record_method_episode
+          e=os.environ
+          result=record_method_episode(Path.cwd(),e["EPISODE"],e["DRAFT"],draft_only=True)
+          assert result["code"]=="SEMANTIC_METHOD_PROPOSAL_CREATED" and result["review_state"]=="UNREVIEWED_DRAFT" and not result["method_learning_demonstrated"]
+          print("ACTUAL_METHOD_PRODUCER="+json.dumps(result))
+          PY
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$DRAFT" --destination "$DEST" --json > "$RUNNER_TEMP/method-draft-check.json"
+          cp "$DRAFT" "$DEST"
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$DEST" --json > "$RUNNER_TEMP/method-pack-check.json"
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"])
+          for name in ("method-draft-check","method-pack-check"):
+              q=json.loads((p/(name+".json")).read_text())
+              assert q["valid"] is True and q["code"]=="SEMANTIC_KNOWLEDGE_PROPOSAL_VALID",q
+              print("ACTUAL_METHOD_PREFLIGHT="+json.dumps({"name":name,"claims":q["claims_checked"],"relations":q["relations_checked"],"valid":q["valid"]}))
+          raw=Path(e["DEST"]).read_bytes()
+          assert raw==Path(e["DRAFT"]).read_bytes()
+          print("ACTUAL_METHOD_PACK_SHA="+hashlib.sha256(raw).hexdigest())
+          print("ACTUAL_METHOD_PACK="+json.dumps(json.loads(raw),ensure_ascii=False,separators=(",",":")))
+          PY
+      - name: Inspect actual repeated method evidence projection
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          python - <<'PY'
+          import collections,json,os
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture import knowledge_store as store
+          from sensemaking_skills.workspace_knowledge import run_method_context
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);calls=collections.Counter()
+          original=store._explain_selection
+          def counted(*a,**kw):
+              calls[kw["subject"]]+=1
+              return original(*a,**kw)
+          store._explain_selection=counted
+          question="How should we integrate exact nominated method recall without confusing source compatibility construction qualification or equivalent execution?"
+          nominees=("lesson:separate-construction-from-learning-qualification-gates","lesson:conditional-method-2026-11-27-equivalent-execution-substitution","lesson:conditional-method-2026-11-28-source-context-comparison-adaptation","lesson:method-adaptation-check-procedure-not-only-outcome")
+          q=run_method_context(repo=p/"target",ref=e["BASE"],question=question,limit=8,index_dir=p/"index",nominated_lesson_ids=nominees)
+          ranked=[c["id"] for c in q["method_candidates"]]
+          overlap=set(ranked)&set(nominees)
+          print("ACTUAL_METHOD_OVERLAP="+json.dumps({"ranked":ranked,"nominees":nominees,"overlap":sorted(overlap),"explain_calls":dict(calls),"repeated_explain_ids":sorted(k for k,v in calls.items() if v>1),"no_authority":not q["action_authorized"]}))
+          (p/"method-overlap.json").write_text(json.dumps(q,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-conditional-architectural-method
+          path: ${{ runner.temp }}/*.json
