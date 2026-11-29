@@ -430,7 +430,12 @@
         "file:docs/semantic-architecture/product-possibility-ontology.md",
         "file:src/sensemaking_skills/strategy_cli.py:line:344",
         "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
-        "file:src/sensemaking_skills/workspace_knowledge.py"
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/normal-use/2026-11-26-possibility-reconsiderations.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
       ],
       "attributes": {
         "concept": "ProductPossibility",
@@ -479,9 +484,23 @@
         ],
         "assessed_ref": "d0af33beb52e94b375d6a471e9990df11c8c424d",
         "value_hypothesis": "Reconsideration can reuse changes and strategy-assumption surfaces instead of a new query.",
-        "revisit_when": "A later change modifies the review-context condition evaluator or its consumer: file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py or file:src/sensemaking_skills/workspace_knowledge.py. Also revisit when an independent agent uses a structured condition to reconsider a retained possibility.",
+        "revisit_when": "A later change modifies the condition evaluator file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py or a named review consumer symbol:src/sensemaking_skills/workspace_knowledge.py#run_workspace_review_context or its projection symbol:src/sensemaking_skills/semantic_architecture/knowledge_store.py#query_review_projections. Inspect other changed helper dependencies and consider independent-agent use; neither transitive changes nor semantic relevance are inferred.",
         "claim_ceiling": "One review-context implementation, a mechanical fired condition and one follow-up optimization. Semantic consequence, automatic revival, decision influence, independent reuse and comparative benefit are not established.",
-        "counterevidence": "Most existing revisit_when values remain unstructured and are NOT_ASSESSED. The first fired condition was caused by a change to the evaluator itself, not an external product premise. A fired reference is a reconsideration prompt; the agent still judges whether the condition is semantically met."
+        "counterevidence": "Most existing revisit_when values remain unstructured and are NOT_ASSESSED. The first fired condition was caused by a change to the evaluator itself, not an external product premise. A fired reference is a reconsideration prompt; the agent still judges whether the condition is semantically met.",
+        "revisit_when_history": [
+          {
+            "condition": "A later change modifies the review-context condition evaluator or its consumer: file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py or file:src/sensemaking_skills/workspace_knowledge.py. Also revisit when an independent agent uses a structured condition to reconsider a retained possibility.",
+            "until": "2026-11-29",
+            "source": "docs/normal-use/2026-11-26-possibility-reconsiderations.md",
+            "reason": "Broad file reference remains valid as path overlap but cannot distinguish actual review-consumer edits from unrelated method-context edits in the same module."
+          }
+        ],
+        "condition_revision": {
+          "date": "2026-11-29",
+          "assessed_ref": "5c01a9ef7f3fb64596504198ac331a3fbc251346",
+          "source": "artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+          "claim_ceiling": "Source-grounded refined condition; historical execution of exact symbol references pending. Existing realization and disposition remain partial/selected; no independent benefit."
+        }
       }
     },
     {
@@ -1430,6 +1449,50 @@
         "value_hypothesis": "Future coding-agent explorations expose materially new, coherent option families by relating possibilities and their assumptions rather than merely recalling or ranking ideas.",
         "revisit_when": "A genuinely fresh coding agent uses the reviewed possibility and premise lineage in an authentic prospective product question; reassess the claimed distinctiveness and value against its actual output."
       }
+    },
+    {
+      "id": "decision:premise-sensitive-focal-reconsideration-20261129",
+      "kind": "decision",
+      "statement": "Refine the actual retained reconsideration condition from whole workspace module overlap to its named review consumer and store projection; repair symbol comparison to distinguish unique definition evidence from unrelated bounded context. Preserve previous condition, scope limits and agent-owned reconsideration.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/normal-use/2026-11-26-possibility-reconsiderations.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Existing structured symbol reference evaluation and one actual authored possibility. No transitive premise inference or disposition mutation.",
+        "method_ref": "lesson:conditional-method-2026-11-28-invariant-operand-lifting",
+        "counterevidence": "Broad file refs and manual source comparison remain useful; unchanged definition does not assess changed dependencies. Separate prior method scope concerns direct-call evidence, not an independent effect.",
+        "claim_ceiling": "Source-inspected selection; actual changed/invariant comparison pending."
+      }
+    },
+    {
+      "id": "cap:focal-definition-reconsideration",
+      "kind": "capability",
+      "statement": "Existing review-context structured symbol reconsideration qualifies the unique visible Python definition's reported behavior and exact definition source hash independently of wider file, caller and guard inventory bounds. Ambiguous, unavailable or locally incomplete comparisons remain unassessed; working bytes and transitive semantics are not evaluated.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/normal-use/2026-11-26-possibility-reconsiderations.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Existing symbol: condition, committed BASE/TARGET comparisons; source-only, no runtime, transitive dependency, applicability, selection or authority inference.",
+        "claim_ceiling": "Source-inspected repair; actual historical discrimination and compatibility pending."
+      }
     }
   ],
   "relations": [
@@ -2307,6 +2370,86 @@
       "attributes": {
         "scope": "Supporting evidence for underlying cross-episode synthesis, not necessary or sufficient evidence for specialized packaging."
       }
+    },
+    {
+      "id": "rel:focal-reconsideration-decision",
+      "subject": "cap:focal-definition-reconsideration",
+      "predicate": "decided_by",
+      "object": "decision:premise-sensitive-focal-reconsideration-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/normal-use/2026-11-26-possibility-reconsiderations.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:focal-reconsideration-goal",
+      "subject": "cap:focal-definition-reconsideration",
+      "predicate": "serves_goal",
+      "object": "goal:longterm-stewardship",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/normal-use/2026-11-26-possibility-reconsiderations.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:focal-reconsideration-implementation",
+      "subject": "cap:focal-definition-reconsideration",
+      "predicate": "implemented_by",
+      "object": "component:semantic-cli",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/normal-use/2026-11-26-possibility-reconsiderations.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:focal-reconsideration-possibility",
+      "subject": "decision:premise-sensitive-focal-reconsideration-20261129",
+      "predicate": "references",
+      "object": "poss:possibility-reconsideration-from-change",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/normal-use/2026-11-26-possibility-reconsiderations.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:focal-reconsideration-method",
+      "subject": "decision:premise-sensitive-focal-reconsideration-20261129",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-invariant-operand-lifting",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/normal-use/2026-11-26-possibility-reconsiderations.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
     }
   ]
 }

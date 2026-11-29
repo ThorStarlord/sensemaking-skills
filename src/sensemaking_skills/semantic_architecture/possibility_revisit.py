@@ -32,6 +32,8 @@ _LIMITS = (
     "A fired reference is a reconsideration prompt, not evidence that the possibility is stale, invalid or selected again.",
     "Claim comparison is a normalized record diff at the two revisions plus authority/evidence path changes; it does not establish semantic consequence.",
     "Symbol comparison is the existing source-level behavior surface, not runtime behavior, test evidence or semantic equivalence.",
+    "A named definition comparison requires one visible definition on each side with complete reported behavior fields. Unrelated file, caller and guard inventory truncation does not invalidate that narrower observation; it remains disclosed.",
+    "An unchanged named definition does not assess changes to helpers, imports, bindings or other dependencies. Unchanged file paths skip symbol inspection.",
     "Claim and symbol comparison read committed BASE/TARGET knowledge and source; uncommitted knowledge changes are NOT ASSESSED.",
     "Conditions with no structured reference, missing claims, unsupported symbol paths or unavailable comparisons remain NOT_ASSESSED.",
     "This surface does not rank possibilities, revive candidates, update records or authorize work.",
@@ -234,22 +236,56 @@ def _evaluate_ref(
         if behavior.get("presence") != "BOTH":
             result["reason"] = "SYMBOL_NOT_VISIBLE_BOTH"
             return result
-        if not str(comparison.get("comparison_status", "")).startswith("COMPLETE"):
+        behavior_status = behavior.get("comparison_status")
+        if behavior_status not in {"COMPLETE_FOR_REPORTED_BEHAVIOR", "PARTIAL"}:
             result["reason"] = "COMPARISON_PARTIAL"
-            result["detail"] = str(comparison.get("comparison_status"))
+            result["detail"] = behavior_status
             return result
-        if comparison.get("truncated"):
-            result["reason"] = "COMPARISON_TRUNCATED"
+        # The producer's PARTIAL symbol status can also reflect unrelated
+        # caller, re-export or guard lists. Qualify the exact definition
+        # operands separately, without claiming those wider lists complete.
+        definitions = []
+        for side_name in ("base", "target"):
+            side = comparison.get(side_name) or {}
+            relationships = side.get("relationships") or {}
+            symbol_context = relationships.get("symbol_context") or {}
+            if (side.get("status") != "REGULAR_FILE"
+                    or relationships.get("target_parse_error") is not None
+                    or (symbol_context.get("counts") or {}).get("definitions") != 1
+                    or len(symbol_context.get("definitions") or []) != 1):
+                result["reason"] = "COMPARISON_PARTIAL"
+                return result
+            surface = behavior.get(side_name)
+            if (not isinstance(surface, dict)
+                    or surface != symbol_context["definitions"][0].get("behavior")
+                    or surface.get("truncated") is not False):
+                result["reason"] = "COMPARISON_TRUNCATED"
+                return result
+            digest = surface.get("source_sha256")
+            if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+                result["reason"] = "COMPARISON_PARTIAL"
+                return result
+            definitions.append(digest)
+        changed_fields = behavior.get("changed_fields")
+        source_changed = behavior.get("source_changed")
+        if (not isinstance(changed_fields, list)
+                or not all(isinstance(field, str) for field in changed_fields)
+                or not isinstance(source_changed, bool)
+                or source_changed != (definitions[0] != definitions[1])):
+            result["reason"] = "COMPARISON_PARTIAL"
             return result
-        changed_fields = list(behavior.get("changed_fields") or [])
-        source_changed = bool(behavior.get("source_changed"))
+        result["detail"] = {
+            "comparison_scope": "UNIQUE_REPORTED_DEFINITION",
+            "changed_fields": changed_fields,
+            "source_changed": source_changed,
+            "base_source_sha256": definitions[0],
+            "target_source_sha256": definitions[1],
+            "symbol_context_comparison_status": behavior_status,
+            "wider_context_truncated": bool(comparison.get("truncated")),
+        }
         if changed_fields or source_changed:
             result["status"] = "FIRED"
             result["reason"] = "SYMBOL_BEHAVIOR_CHANGED"
-            result["detail"] = {
-                "changed_fields": changed_fields,
-                "source_changed": source_changed,
-            }
             return result
         if path in working_changed_paths:
             result["reason"] = "WORKTREE_SYMBOL_UNASSESSED"
