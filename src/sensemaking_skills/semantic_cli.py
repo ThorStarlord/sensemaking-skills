@@ -794,6 +794,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Compare visible explicit call shapes against both focal declarations")
     @click.option("--call-contract-focus", "call_contract_focuses", multiple=True,
                   help="Nominate 2..8 changed Python path#symbol contracts in one patch")
+    @click.option("--call-contract-stage-path", "call_contract_stage_paths", multiple=True,
+                  help="Select candidate bytes for 1..8 changed Python paths in a hypothetical contract-set stage")
     @click.option("--claim-evidence", default=None,
                   help="Partition one exact reviewed BASE claim's local source evidence against the patch")
     @click.option("--claim-set-evidence", multiple=True,
@@ -808,6 +810,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         knowledge_update: str | None, source_path: str | None,
         source_symbol: str | None, include_unchanged_consumers: bool,
         include_call_contract: bool, call_contract_focuses: tuple[str, ...],
+        call_contract_stage_paths: tuple[str, ...],
         claim_evidence: str | None, claim_set_evidence: tuple[str, ...],
         include_claim_relation_delta: bool,
     ) -> None:
@@ -823,6 +826,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 include_unchanged_consumers=include_unchanged_consumers,
                 include_call_contract=include_call_contract,
                 call_contract_focuses=call_contract_focuses,
+                call_contract_stage_paths=call_contract_stage_paths,
                 claim_evidence=claim_evidence, claim_evidence_set=claim_set_evidence,
                 include_claim_relation_delta=include_claim_relation_delta,
             )
