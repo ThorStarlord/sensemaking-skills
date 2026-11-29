@@ -1,0 +1,67 @@
+name: Actual claim continuity knowledge reconciliation (execution only)
+on:
+  push:
+    branches: [claude/retain-claim-continuity-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "738c3b0fda673bf43e2b1f20f1c691e85c2505c7"
+      CANDIDATE: "de2d4a1a4247cde6c5736777c498bdb2774d5be2"
+      PACK: ".sensemaking/knowledge/first-use-handoff.json"
+      HISTORY: "artifacts/history/2026-11-29-explicit-claim-continuity.md"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Actual reviewed pack preflight and exact committed recall
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          git -C "$RUNNER_TEMP/target" restore --source="$CANDIDATE" --worktree -- "$PACK" "$HISTORY"
+          sensemaking-skills semantic knowledge-proposal-check --repo "$RUNNER_TEMP/target" --proposal "$PACK" --json > "$RUNNER_TEMP/preflight.json"
+          python - <<'PY'
+          import json,os,hashlib,subprocess
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);q=json.loads((p/"preflight.json").read_text())
+          assert q["code"]=="SEMANTIC_KNOWLEDGE_PROPOSAL_VALID" and q["valid"] is True,q
+          raw=(p/"target"/e["PACK"]).read_bytes()
+          assert raw==subprocess.check_output(["git","show",e["CANDIDATE"]+":"+e["PACK"]])
+          print("ACTUAL_CLAIM_PREFLIGHT="+json.dumps({"claims":q["claims_checked"],"relations":q["relations_checked"],"affected_incoming_relations":q["affected_incoming_relations_checked"],"sha256":hashlib.sha256(raw).hexdigest(),"valid":True}))
+          PY
+          git -C "$RUNNER_TEMP/target" restore --worktree -- "$PACK" "$HISTORY"
+          git -C "$RUNNER_TEMP/target" checkout --detach "$CANDIDATE"
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+          sensemaking-skills semantic knowledge-build --repo "$RUNNER_TEMP/target" --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --db "$RUNNER_TEMP/knowledge.sqlite" --json > "$RUNNER_TEMP/build.json"
+          for subject in cap:explicit-claim-directed-continuity observation:actual-claim-directed-continuity-20261129 hyp:later-sessions-consult-knowledge; do
+            sensemaking-skills semantic knowledge-query --db "$RUNNER_TEMP/knowledge.sqlite" --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --operation explain --subject "$subject" --json > "$RUNNER_TEMP/${subject//:/-}.json"
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);b=json.loads((p/"build.json").read_text())
+          assert b["code"]=="SEMANTIC_KNOWLEDGE_INDEXED"
+          expected={"cap:explicit-claim-directed-continuity":"without a selected receipt or prepared semantic index","observation:actual-claim-directed-continuity-20261129":"40-of-62","hyp:later-sessions-consult-knowledge":"Separately started later sessions"}
+          for subject,phrase in expected.items():
+              q=json.loads((p/(subject.replace(":","-")+".json")).read_text())
+              row=next(c for c in q["claims"] if c["id"]==subject)
+              assert phrase in row["statement"],row
+              if subject.startswith("hyp:"): assert row["attributes"]["status_in_source"]=="NOT TESTED"
+          print("ACTUAL_CLAIM_RECONCILIATION="+json.dumps({"index_claims":b["claim_count"],"index_relations":b["relation_count"],"exact_revision":e["CANDIDATE"],"recovered":len(expected),"consultation_hypothesis":"NOT TESTED"}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-claim-continuity-knowledge
+          path: ${{ runner.temp }}/*.json
