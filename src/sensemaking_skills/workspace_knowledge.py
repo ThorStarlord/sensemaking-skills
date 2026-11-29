@@ -558,7 +558,14 @@ def run_method_context(
                 database=database, state=state, build_source=build_source, operation="search",
             )
 
+            # The raw explanation of an explicitly nominated lesson can also
+            # serve lexical discovery. Retain only successful nominated
+            # operands from this checked read scope, not a general query cache.
+            nominated_operands: dict[str, dict[str, Any]] = {}
+
             def explain(identifier: str) -> dict[str, Any]:
+                if identifier in nominated_operands:
+                    return nominated_operands[identifier]
                 return read("explain", identifier)
 
             path_contexts = {}
@@ -587,6 +594,7 @@ def run_method_context(
                             raise
                         nominations[identifier] = None
                         continue
+                    nominated_operands[identifier] = envelope
                     # Explain is exact and one-hop; enrich its exact subject using the
                     # same recall view as search without needing lexical corpus membership.
                     claims = {c["id"]: c for c in envelope.get("claims", [])}
