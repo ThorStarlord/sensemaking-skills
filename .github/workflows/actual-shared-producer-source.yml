@@ -1,0 +1,223 @@
+name: Actual shared producer source transformation (execution only)
+on:
+  push:
+    branches: [claude/shared-producer-source-boundary-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  actual-transformation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASE: "3d6dbe70d6e5c4d94de304fa58a4a98c4d78faf8"
+      B: "2e90643ad91449e5631f37b0639ff17a4a5fbaed"
+      C: "0614847ace6e0409b8238d82aea6d9f7ba67d45f"
+      CANDIDATE: "21b0e76fe6c60c4ae4df8048716ec22c87bd33b6"
+      PRECOMMIT: "505d288c07c1227e93101f9deb35f03554871e47"
+      PACK: ".sensemaking/knowledge/committed-source-access-separation.json"
+      HISTORY: "artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      FOCAL: "src/sensemaking_skills/semantic_architecture/authored_identity.py"
+      ACCESS: "src/sensemaking_skills/semantic_architecture/source_access.py"
+      REVIEW_TARGET: "af034081e02c47802517d601cc963216f20dafd9"
+      SYNTHESIS_TARGET: "e185bced4e365d1dbe50848673d1f9019143c206"
+      METHOD_TARGET: "e3938a2150ebf8870313ac4c907002911e5c9b9c"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare real alternative source contracts and complete co-design
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          for choice in B C; do
+            git diff --no-ext-diff --no-textconv --no-renames "$BASE" "${!choice}" -- "$FOCAL" "$ACCESS" src/sensemaking_skills/decision_review.py src/sensemaking_skills/possibility_synthesis.py src/sensemaking_skills/method_adaptation.py > "$RUNNER_TEMP/$choice.patch"
+            sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/$choice.patch" --source-path "$FOCAL" --source-symbol tracked_authored_claim_ids --include-unchanged-consumers --include-call-contract --limit 100 --json > "$RUNNER_TEMP/$choice.contract.json"
+          done
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/feature.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/feature.patch" --knowledge-update "$PACK" --source-path "$FOCAL" --source-symbol tracked_authored_claim_ids --include-call-contract --claim-evidence cap:committed-source-access-separation --include-claim-relation-delta --limit 100 --json > "$RUNNER_TEMP/feature.json"
+          python - <<'PY'
+          import ast,hashlib,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"]); env=os.environ
+          producers={"src/sensemaking_skills/"+x+".py" for x in ("decision_review","possibility_synthesis","method_adaptation")}
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          def digest(ref,path): return hashlib.sha256(blob(ref,path)).hexdigest()
+          def verify(q,ref,n):
+              assert len(q["files"])==n
+              for f in q["files"]:
+                  assert f["after_sha256"]==digest(ref,f["path"])
+                  if f["before_sha256"] is not None: assert f["before_sha256"]==digest(env["BASE"],f["path"])
+                  if f["path"].endswith(".py"): assert f["python_syntax"]=="PASS"
+              assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          outcomes={}
+          for choice in ("B","C"):
+              q=json.loads((p/(choice+".contract.json")).read_text())
+              verify(q,env[choice],5)
+              ctx=q["candidate_behavior"]["call_contract_context"]
+              assert ctx["signatures"]["base"]["source_sha256"]==digest(env["BASE"],env["FOCAL"])
+              assert ctx["signatures"]["candidate"]["source_sha256"]==digest(env[choice],env["FOCAL"])
+              rows={}
+              for group in ctx["call_groups"]:
+                  if group["scope"]!="OTHER_CHANGED_FILES": continue
+                  side="base" if group["origin"]=="COMMITTED_BASE" else "candidate"
+                  relevant=[c for c in group["calls"] if c["path"] in producers and c["callee"]=="tracked_authored_claim_ids"]
+                  assert len(relevant)==3 and {c["path"] for c in relevant}==producers,relevant
+                  for c in relevant:
+                      ref=env["BASE"] if side=="base" else env[choice]
+                      raw=blob(ref,c["path"])
+                      assert c["source_sha256"]==hashlib.sha256(raw).hexdigest()
+                      call=next(n for n in ast.walk(ast.parse(raw)) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=="tracked_authored_claim_ids" and n.func.lineno==c["line"] and n.func.col_offset==c["column"])
+                      assert c["call_shape"]["keyword_names"]==[k.arg for k in call.keywords]
+                      assert c["call_shape"]["positional_argument_count"]==len(call.args)==2
+                      if side=="base":
+                          assert c["against_base"]["status"]=="BINDABLE_BY_DECLARATION"
+                          if choice=="B": assert c["against_candidate"]["status"]=="BINDABLE_BY_DECLARATION"
+                          else: assert c["against_candidate"]=={"status":"SHAPE_MISMATCH","issues":[{"kind":"UNEXPECTED_KEYWORD","parameter":"resolve"}]}
+                      else:
+                          assert c["against_base"]=={"status":"SHAPE_MISMATCH","issues":[{"kind":"MISSING_REQUIRED_PARAMETER","parameter":"resolve"}]}
+                          assert c["against_candidate"]["status"]=="BINDABLE_BY_DECLARATION"
+                      rows[side+":"+c["path"]]=[c["against_base"]["status"],c["against_candidate"]["status"]]
+              assert len(rows)==6
+              outcomes[choice]={"patch_sha256":q["patch_sha256"],"actual_call_witnesses":rows}
+          q=json.loads((p/"feature.json").read_text())
+          verify(q,env["CANDIDATE"],8)
+          assert q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID" and not q["candidate_knowledge"]["accepted"],q["candidate_knowledge"]
+          assert q["candidate_claim_evidence"]["authored_record_assessment"]["authored_fields_changed"] is False
+          delta=q["candidate_claim_relation_delta"]
+          assert delta["status"]=="OBSERVED_AUTHORED_RELATION_DELTA" and delta["counts"]["added"]==1
+          assert blob(env["PRECOMMIT"],env["HISTORY"])==blob(env["CANDIDATE"],env["HISTORY"])
+          print("ACTUAL_PRODUCER_ALTERNATIVES="+json.dumps({"alternatives":outcomes,"selected_feature_paths":len(q["files"]),"selected_patch_sha256":q["patch_sha256"],"relation_counts":delta["counts"],"precommitted_decision_preserved":True,"no_authority":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Replay three genuine producers on fixed historical targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/review" "$REVIEW_TARGET"
+          git worktree add --detach "$RUNNER_TEMP/synthesis" "$SYNTHESIS_TARGET"
+          git worktree add --detach "$RUNNER_TEMP/method" "$METHOD_TARGET"
+          git worktree add --detach "$RUNNER_TEMP/mature" "$BASE"
+          for choice in BASE CANDIDATE; do
+            git checkout --detach "${!choice}"
+            CHOICE="$choice" python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          from sensemaking_skills import decision_review as dr,possibility_synthesis as ps,method_adaptation as ma
+          from sensemaking_skills.semantic_architecture.stewardship_validation import inspect_knowledge_proposal
+          p=Path(os.environ["RUNNER_TEMP"])
+          cases={
+              "review":(dr.record_decision_review,"artifacts/history/2026-11-28-focused-evolution-decision-review.json"),
+              "synthesis":(ps.record_possibility_synthesis,"artifacts/history/2026-11-27-detached-possibility-stewardship-synthesis.json"),
+              "method":(ma.record_method_episode,"artifacts/history/2026-11-28-source-context-comparison-method-episode.json"),
+          }
+          ordinary=".sensemaking/knowledge/actual-shared-source-replay.json"
+          detached="artifacts/history/actual-shared-source-replay-DRAFT.json"
+          def git(root,*args): return subprocess.check_output(["git","-C",str(root),*args])
+          def status(root): return git(root,"status","--porcelain","--untracked-files=all")
+          def produce(fn,root,episode,output,draft_only,preflight):
+              before=status(root); target=root/output
+              assert not target.exists()
+              try:
+                  try: receipt=fn(root,episode,output,draft_only=draft_only)
+                  except ValueError as exc:
+                      assert not target.exists()
+                      return {"refusal":str(exc)}
+                  raw=target.read_bytes()
+                  packet={"receipt":receipt,"sha256":hashlib.sha256(raw).hexdigest(),"pack":json.loads(raw)}
+                  if preflight:
+                      check=inspect_knowledge_proposal(root,Path(output),destination=Path(ordinary) if draft_only else None)
+                      assert check["code"]=="SEMANTIC_KNOWLEDGE_PROPOSAL_VALID" and not check["action_authorized"]
+                      packet["preflight"]=check
+                  return packet
+              finally:
+                  if target.exists(): target.unlink()
+                  assert status(root)==before
+          results={}
+          mature=p/"mature"
+          for name,(fn,episode) in cases.items():
+              root=p/name
+              for mode,output in (("ordinary",ordinary),("detached",detached)):
+                  result=produce(fn,root,episode,output,mode=="detached",True)
+                  assert "receipt" in result,(name,result)
+                  assert not result["receipt"]["action_authorized"]
+                  results[name+"_"+mode]=result
+                  result=produce(fn,mature,episode,output,mode=="detached",False)
+                  assert "refusal" in result,(name,result)
+                  results[name+"_mature_"+mode]=result
+              assert results[name+"_ordinary"]["sha256"]==results[name+"_detached"]["sha256"]
+              assert not status(root)
+          refs=[json.loads((p/name/ep).read_text())["source_revision"] for name,(fn,ep) in cases.items()]
+          refs.append(os.environ["BASE"])
+          results["projections"]={}
+          for ref in refs:
+              claims,rels=dr._knowledge_at_revision(mature,ref)
+              synth=ps._claims_at_revision(mature,ref)
+              kinds=ma._reviewed_claim_kinds(mature,ref)
+              assert claims==synth
+              assert kinds=={k:v["kind"] for k,v in claims.items()}
+              results["projections"][ref]={"claims":claims,"relations":rels,"kinds":kinds}
+          tracked=set(git(mature,"ls-files","-z").decode().rstrip(chr(0)).split(chr(0)))
+          results["tracked_ids"]=sorted(ps._known_claim_ids(mature,tracked))
+          assert set(results["tracked_ids"])==ma._known_claim_ids(mature,tracked)
+          if os.environ["CHOICE"]=="CANDIDATE":
+              from sensemaking_skills.semantic_architecture import source_access as sa,authored_identity as ai
+              for mod in (dr,ps,ma):
+                  assert mod._relative is sa.contained_producer_path and mod._git is sa.producer_git_text
+              assert set(results["tracked_ids"])==ai.tracked_authored_claim_ids(mature,tracked,resolve=dr._relative)
+              assert set(results["tracked_ids"])==ai.tracked_authored_claim_ids(mature,tracked)
+          (p/(os.environ["CHOICE"]+".producer-replay.json")).write_text(json.dumps(results,sort_keys=True))
+          assert not status(mature)
+          PY
+          done
+          python - <<'PY'
+          import ast,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          a=json.loads((p/"BASE.producer-replay.json").read_text())
+          b=json.loads((p/"CANDIDATE.producer-replay.json").read_text())
+          assert a==b
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          def fn(ref,path,name):
+              return next(n for n in ast.parse(blob(ref,path)).body if isinstance(n,ast.FunctionDef) and n.name==name)
+          names=[("review","decision_review"),("synthesis","possibility_synthesis"),("method","method_adaptation")]
+          for _,mod in names:
+              for old,new in (("_relative","contained_producer_path"),("_git","producer_git_text")):
+                  before=fn(os.environ["BASE"],"src/sensemaking_skills/"+mod+".py",old); before.name=new
+                  after=fn(os.environ["CANDIDATE"],os.environ["ACCESS"],new)
+                  assert ast.dump(before,include_attributes=False)==ast.dump(after,include_attributes=False)
+          print("ACTUAL_PRODUCER_REPLAY="+json.dumps({"equal_ordinary_detached_producer_payloads":6,"equal_mature_refusals":6,"equal_historical_projections":len(a["projections"]),"tracked_ids":len(a["tracked_ids"]),"shared_aliases_and_ASTs_preserved":True,"actual_digests":{name:a[name+"_ordinary"]["sha256"] for name,_ in names}}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Observe actual source-route transformation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture.source_relationships import build_source_route_comparison,build_source_route
+          env=os.environ; root=Path.cwd(); result={}
+          for mod in ("decision_review","possibility_synthesis","method_adaptation"):
+              path="src/sensemaking_skills/"+mod+".py"
+              result[mod]={}
+              for label,dest in (("source",env["ACCESS"]),("authored",env["FOCAL"])):
+                  q=build_source_route_comparison(root,env["BASE"],env["CANDIDATE"],path,dest,max_hops=6,max_files=250)
+                  assert q["target"]["status"]=="FOUND" and q["target"]["result"]["hop_count"]==1
+                  assert not q["action_authorized"] and not q["runtime_dependency_established"]
+                  result[mod][label]={"base_status":q["base"]["status"],"base_hops":q["base"]["result"]["hop_count"] if q["base"]["result"] else None,"target_hops":1}
+                  q=build_source_route(root,env["CANDIDATE"],dest,path,max_hops=6,max_files=250)
+                  assert q["status"]=="NO_ROUTE_FOUND_WITHIN_BOUNDS",q
+          print("ACTUAL_PRODUCER_ROUTES="+json.dumps({"routes":result,"reverse_witnesses_within_bounds":0,"no_runtime_closure_claim":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-shared-producer-source
+          path: ${{ runner.temp }}/*.json
