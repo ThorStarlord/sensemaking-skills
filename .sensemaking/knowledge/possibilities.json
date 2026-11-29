@@ -462,8 +462,17 @@
           "realization": {
             "value": "PARTIALLY_IMPLEMENTED",
             "establishment": "observed",
-            "basis": "At the 2026-11-26 seventh-episode revision, workspace-review-context --include-candidates parses explicit file:, claim: and symbol: references in revisit_when and reports FIRED, NO_MATCH or NOT_ASSESSED with evidence. A first structured fired use was observed at 403b8d38: the condition fired on a change to possibility_revisit.py, and the agent kept the possibility PARTIALLY_IMPLEMENTED. The surface is bounded to review context and does not infer semantic consequence, provide a general indexed-change trigger, or establish that a fired reference changes a decision. Earlier assessment at d0af33b: NOT_IMPLEMENTED because every revisit_when was free text naming no claim identifier.",
-            "observation_ref": "docs/normal-use/2026-11-26-possibility-reconsiderations.md"
+            "basis": "Actual #1070 execution 46218646690 distinguishes the changed named review definition in #1066 from the unchanged definition in #1068 despite wider inventory truncation. Missing/new definitions and working-only symbol changes remain unassessed; the revised authored condition is exercised through the public review. Scope remains partial: no transitive or semantic consequence inference, general trigger, independent use or comparative decision effect.",
+            "observation_ref": "artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+            "history": [
+              {
+                "value": "PARTIALLY_IMPLEMENTED",
+                "establishment": "observed",
+                "basis": "At the 2026-11-26 seventh-episode revision, workspace-review-context --include-candidates parses explicit file:, claim: and symbol: references in revisit_when and reports FIRED, NO_MATCH or NOT_ASSESSED with evidence. A first structured fired use was observed at 403b8d38: the condition fired on a change to possibility_revisit.py, and the agent kept the possibility PARTIALLY_IMPLEMENTED. The surface is bounded to review context and does not infer semantic consequence, provide a general indexed-change trigger, or establish that a fired reference changes a decision. Earlier assessment at d0af33b: NOT_IMPLEMENTED because every revisit_when was free text naming no claim identifier.",
+                "observation_ref": "docs/normal-use/2026-11-26-possibility-reconsiderations.md",
+                "assessed_ref": "20e60a2c4a0e996fa1ce3aceb67e7882cb93b9f5"
+              }
+            ]
           }
         },
         "disposition_history": [
@@ -1493,6 +1502,24 @@
         "scope": "Existing symbol: condition, committed BASE/TARGET comparisons; source-only, no runtime, transitive dependency, applicability, selection or authority inference.",
         "claim_ceiling": "Source-inspected repair; actual historical discrimination and compatibility pending."
       }
+    },
+    {
+      "id": "observation:actual-focal-definition-reconsideration-20261129",
+      "kind": "observation",
+      "statement": "Actual execution 46218646690 at dd9b13a8 distinguished a changed review definition in #1066 (FIRED, changed assertions and source hash) from the invariant review definition in #1068 (NO_MATCH despite wider truncation). Both previously returned COMPARISON_PARTIAL; broad path overlap fired on both. Exact independent Git-source hashes matched, newly introduced projection and working-only symbol remained NOT_ASSESSED, original condition and default review preserved. Canonical validation/distribution passed.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py"
+      ],
+      "attributes": {
+        "source_revision": "dd9b13a8eb73e3c109a38cab84920ecafa237ef5",
+        "scope": "Two actual historical committed transformations, exact focal definitions and public working-only condition. Prior condition history and existing disposition retained.",
+        "claim_ceiling": "Scoped discriminating source signals and compatibility, not semantic consequence, independent cognition, or general trigger efficacy."
+      }
     }
   ],
   "relations": [
@@ -2449,6 +2476,42 @@
         "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
         "file:docs/normal-use/2026-11-26-possibility-reconsiderations.md",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:actual-focal-definition-reconsideration-capability",
+      "subject": "observation:actual-focal-definition-reconsideration-20261129",
+      "predicate": "references",
+      "object": "cap:focal-definition-reconsideration",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py"
+      ]
+    },
+    {
+      "id": "rel:actual-focal-definition-reconsideration-decision",
+      "subject": "observation:actual-focal-definition-reconsideration-20261129",
+      "predicate": "references",
+      "object": "decision:premise-sensitive-focal-reconsideration-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py"
+      ]
+    },
+    {
+      "id": "rel:actual-focal-definition-reconsideration-possibility",
+      "subject": "observation:actual-focal-definition-reconsideration-20261129",
+      "predicate": "references",
+      "object": "poss:possibility-reconsideration-from-change",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py"
       ]
     }
   ]
