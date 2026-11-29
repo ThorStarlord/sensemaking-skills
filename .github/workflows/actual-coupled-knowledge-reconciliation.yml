@@ -1,0 +1,71 @@
+name: Actual joint co-design knowledge reconciliation (execution only)
+on:
+  push:
+    branches: [claude/retain-coupled-knowledge-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BASE: "e834a31aa1adce5829d083c638fa368c4a955cda"
+      CANDIDATE: "07715bdf100e8bd2000e6350e12567648c209db9"
+      PACK: ".sensemaking/knowledge/prospective-source-knowledge-codesign.json"
+      HISTORY: "artifacts/history/2026-11-29-coupled-knowledge-rehearsal.md"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Preflight exact proposal and recover the reconciled decision and method provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          git -C "$RUNNER_TEMP/target" restore --source="$CANDIDATE" --worktree -- "$PACK" "$HISTORY"
+          sensemaking-skills semantic knowledge-proposal-check --repo "$RUNNER_TEMP/target" --proposal "$PACK" --json > "$RUNNER_TEMP/preflight.json"
+          python - <<'PY'
+          import json,os,hashlib,subprocess
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);q=json.loads((p/"preflight.json").read_text())
+          assert q["code"]=="SEMANTIC_KNOWLEDGE_PROPOSAL_VALID" and q["valid"] is True,q
+          raw=(p/"target"/e["PACK"]).read_bytes()
+          assert raw==subprocess.check_output(["git","show",e["CANDIDATE"]+":"+e["PACK"]])
+          print("ACTUAL_COUPLED_KNOWLEDGE_PREFLIGHT="+json.dumps({"claims":q["claims_checked"],"relations":q["relations_checked"],"affected_incoming":q["affected_incoming_relations_checked"],"sha256":hashlib.sha256(raw).hexdigest(),"valid":True}))
+          PY
+          git -C "$RUNNER_TEMP/target" restore --worktree -- "$PACK" "$HISTORY"
+          git -C "$RUNNER_TEMP/target" checkout --detach "$CANDIDATE"
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+          sensemaking-skills semantic knowledge-build --repo "$RUNNER_TEMP/target" --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --db "$RUNNER_TEMP/knowledge.sqlite" --json > "$RUNNER_TEMP/build.json"
+          for subject in cap:coupled-prospective-knowledge-codesign decision:coupled-prospective-knowledge-codesign-20261129 poss:existing-pack-source-knowledge-codesign observation:actual-coupled-knowledge-codesign-20261129; do
+            sensemaking-skills semantic knowledge-query --db "$RUNNER_TEMP/knowledge.sqlite" --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --operation explain --subject "$subject" --json > "$RUNNER_TEMP/${subject//:/-}.json"
+          done
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);b=json.loads((p/"build.json").read_text())
+          assert b["code"]=="SEMANTIC_KNOWLEDGE_INDEXED"
+          ids=("cap:coupled-prospective-knowledge-codesign","decision:coupled-prospective-knowledge-codesign-20261129","poss:existing-pack-source-knowledge-codesign","observation:actual-coupled-knowledge-codesign-20261129")
+          for subject in ids:
+              q=json.loads((p/(subject.replace(":","-")+".json")).read_text())
+              row=next(c for c in q["claims"] if c["id"]==subject)
+              if subject==ids[1]:assert any(r["subject"]==subject and r["object"]=="lesson:conditional-method-2026-11-29-premise-substitution" for r in q["relations"])
+              if subject==ids[2]:
+                  old=json.loads(subprocess.check_output(["git","show",e["BASE"]+":"+e["PACK"]]))
+                  prior=next(c for c in old["claims"] if c["id"]==subject)
+                  assert row["statement"]==prior["statement"]
+                  assert row["attributes"]["dimensions"]==prior["attributes"]["dimensions"]
+                  assert row["attributes"]["revisit_when_history"][-1]["condition"]==prior["attributes"]["revisit_when"]
+          print("ACTUAL_COUPLED_KNOWLEDGE_RECALL="+json.dumps({"claims":b["claim_count"],"relations":b["relation_count"],"recovered":len(ids),"prior_statement_and_dimensions_preserved":True,"method_link_recovered":True}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-coupled-knowledge-reconciliation
+          path: ${{ runner.temp }}/*.json
