@@ -11,17 +11,33 @@ from typing import Any, Mapping
 
 from .source_syntax import (
     _SYMBOL, _import_bindings, _match_guard_consumer_references,
-    _module_for_path, _reference_nodes, _safe_path, _visible_call_sites,
+    _module_for_path, _parse_python_source, _reference_nodes, _safe_path, _visible_call_sites,
 )
 from .verification_scenarios import build_guard_scenarios, compare_guard_scenarios
 
 # Prospective-entrypoint bound is local for the same source-evidence contract.
 _MAX_LIMIT = 250
 
+# Only one contract-set composition owns this cache. Key by exact bytes and
+# path, not symbol, digest alone or moving repository state.
+_ParsedSourceCache = dict[tuple[str, bytes], tuple[str, ast.Module]]
+
+
+def _parse_source(
+    raw: bytes, path: str, parse_cache: _ParsedSourceCache | None,
+) -> tuple[str, ast.Module]:
+    if parse_cache is None:
+        return _parse_python_source(raw, path)
+    key = (path, raw)
+    if key not in parse_cache:
+        parse_cache[key] = _parse_python_source(raw, path)
+    return parse_cache[key]
+
 
 def _overlay_guard_side(
     raw: bytes | None, path: str, symbol: str, limit: int, origin: str,
     *, include_guards: bool = True,
+    parse_cache: _ParsedSourceCache | None = None,
 ) -> dict[str, Any]:
     """Inspect only the caller-verified bytes of a single file, not a checkout."""
     result: dict[str, Any] = {
@@ -36,8 +52,7 @@ def _overlay_guard_side(
     if raw is None:
         return result
     try:
-        source = raw.decode("utf-8-sig")
-        tree = ast.parse(source, filename=path)
+        source, tree = _parse_source(raw, path, parse_cache)
         guards = (
             build_guard_scenarios(tree, source, path, symbol, limit=limit)
             if include_guards else None
@@ -119,7 +134,7 @@ def build_overlay_guard_context(
 
 def _changed_file_reference_side(
     files: Mapping[str, bytes | None], path: str, symbol: str,
-    side: str, limit: int,
+    side: str, limit: int, *, parse_cache: _ParsedSourceCache | None = None,
 ) -> dict[str, Any]:
     """Inspect explicit direct-import syntax in the other changed Python files."""
     module = _module_for_path(path)
@@ -143,7 +158,7 @@ def _changed_file_reference_side(
             row["status"] = "EXCLUDED_TEST_PATH"
             continue
         try:
-            tree = ast.parse(raw.decode("utf-8-sig"), filename=other)
+            _, tree = _parse_source(raw, other, parse_cache)
             bindings: set[int] = set()
             names, modules, star = _import_bindings(
                 other, tree, module, symbol, binding_lines=bindings,
@@ -205,12 +220,20 @@ def build_changed_file_reference_context(
     path: str, symbol: str, *, limit: int = 25,
 ) -> dict[str, Any]:
     """Collect the bounded explicit caller syntax without requiring comparable guards."""
+    return _build_changed_file_reference_context(before, after, path, symbol, limit=limit)
+
+
+def _build_changed_file_reference_context(
+    before: Mapping[str, bytes | None], after: Mapping[str, bytes],
+    path: str, symbol: str, *, limit: int,
+    parse_cache: _ParsedSourceCache | None = None,
+) -> dict[str, Any]:
     if not 1 <= limit <= _MAX_LIMIT or not _SYMBOL.fullmatch(symbol):
         raise ValueError("invalid changed-file call focus or limit")
     if set(before) != set(after) or path not in after or not path.endswith(".py"):
         raise ValueError("changed-file call scope must contain the focal Python path on both sides")
     return {
-        side: _changed_file_reference_side(files, path, symbol, side, limit)
+        side: _changed_file_reference_side(files, path, symbol, side, limit, parse_cache=parse_cache)
         for side, files in (("base", before), ("target", after))
     }
 
@@ -378,7 +401,10 @@ def build_unchanged_file_guard_consumer_context(
     return context
 
 
-def _declared_signature(raw: bytes | None, path: str, symbol: str) -> dict[str, Any]:
+def _declared_signature(
+    raw: bytes | None, path: str, symbol: str, *,
+    parse_cache: _ParsedSourceCache | None = None,
+) -> dict[str, Any]:
     """Read a bounded, unevaluated signature from a unique top-level function."""
     result: dict[str, Any] = {
         "source_sha256": hashlib.sha256(raw).hexdigest() if raw is not None else None,
@@ -387,7 +413,7 @@ def _declared_signature(raw: bytes | None, path: str, symbol: str) -> dict[str, 
     if raw is None:
         return {**result, "reason": "ABSENT_SOURCE"}
     try:
-        tree = ast.parse(raw.decode("utf-8-sig"), filename=path)
+        _, tree = _parse_source(raw, path, parse_cache)
     except (UnicodeError, SyntaxError, ValueError, RecursionError):
         return {**result, "reason": "UNPARSEABLE_SOURCE"}
     definitions = [
@@ -477,9 +503,23 @@ def build_overlay_call_contract_context(
     invariant_reference_context: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Cross observed call shapes with both declarations, not inferred call identity."""
+    return _build_overlay_call_contract_context(
+        before, after, path, symbol, behavior,
+        changed_reference_context=changed_reference_context,
+        invariant_reference_context=invariant_reference_context,
+    )
+
+
+def _build_overlay_call_contract_context(
+    before: bytes | None, after: bytes, path: str, symbol: str,
+    behavior: Mapping[str, Any], *,
+    changed_reference_context: Mapping[str, Any] | None = None,
+    invariant_reference_context: Mapping[str, Any] | None = None,
+    parse_cache: _ParsedSourceCache | None = None,
+) -> dict[str, Any]:
     signatures = {
-        "base": _declared_signature(before, path, symbol),
-        "candidate": _declared_signature(after, path, symbol),
+        "base": _declared_signature(before, path, symbol, parse_cache=parse_cache),
+        "candidate": _declared_signature(after, path, symbol, parse_cache=parse_cache),
     }
     groups = []
 
@@ -580,16 +620,26 @@ def build_overlay_call_contract_set(
     if not 1 <= limit <= _MAX_LIMIT or set(before) != set(after):
         raise ValueError("invalid call-contract set scope or limit")
     results = []
+    parse_cache: _ParsedSourceCache = {}
     for path, symbol in focuses:
         if path != _safe_path(path) or path not in after or not path.endswith(".py") or not _SYMBOL.fullmatch(symbol):
             raise ValueError("call-contract set requires actual changed Python path#symbol focuses")
         sides = {
-            "base": _overlay_guard_side(before[path], path, symbol, limit, "COMMITTED_BASE", include_guards=False),
-            "target": _overlay_guard_side(after[path], path, symbol, limit, "DISPOSABLE_CANDIDATE_OVERLAY", include_guards=False),
+            "base": _overlay_guard_side(
+                before[path], path, symbol, limit, "COMMITTED_BASE",
+                include_guards=False, parse_cache=parse_cache,
+            ),
+            "target": _overlay_guard_side(
+                after[path], path, symbol, limit, "DISPOSABLE_CANDIDATE_OVERLAY",
+                include_guards=False, parse_cache=parse_cache,
+            ),
         }
-        inventory = build_changed_file_reference_context(before, after, path, symbol, limit=limit)
-        context = build_overlay_call_contract_context(
-            before[path], after[path], path, symbol, sides, changed_reference_context=inventory,
+        inventory = _build_changed_file_reference_context(
+            before, after, path, symbol, limit=limit, parse_cache=parse_cache,
+        )
+        context = _build_overlay_call_contract_context(
+            before[path], after[path], path, symbol, sides,
+            changed_reference_context=inventory, parse_cache=parse_cache,
         )
         results.append({"path": path, "symbol": symbol, "context": context})
     return {
