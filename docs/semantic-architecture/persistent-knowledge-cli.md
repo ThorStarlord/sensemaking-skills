@@ -2341,9 +2341,11 @@ Existing patch admission, possibility and knowledge co-design modes remain uncha
 With a set, opt into `--include-unchanged-contract-consumers` to obtain
 each focus's bounded committed BASE direct-reference inventory and retain
 only non-test CALL witnesses outside the complete patch whose source digest
-matches the contained overlay file. This performs separate BASE source
-inspections per existing focus and uses a shared overlay-read cache bounded
-to 2,000,000 bytes per file and 16 MiB total. Unavailable or omitted
+matches the contained overlay file. Existing focuses share one exact BASE
+checkout and streaming Python source inspection; each retains its own
+target-first bounded direct-reference order, counts and disclosures. This
+does not construct unrelated test, behavior or re-export views. The shared
+overlay-read cache remains bounded to 2,000,000 bytes per file and 16 MiB total. Unavailable or omitted
 inventories and unverified calls remain disclosed. An absent BASE file
 has no BASE inventory; a zero witness count is not absence of consumers.
 No new candidate binding discovery, re-export or runtime resolution.

@@ -31,7 +31,7 @@ from .semantic_architecture.prospective_source import (
     build_unchanged_call_reference_context, build_unchanged_file_guard_consumer_context,
 )
 from .semantic_architecture.prospective_stage import project_call_contract_stage
-from .semantic_architecture.source_relationships import build_source_relationships
+from .semantic_architecture.source_relationships import build_committed_direct_reference_set
 from .semantic_architecture.stewardship_validation import inspect_knowledge_proposal
 from .semantic_architecture.worktree_context import (
     _configured_external_filters, changed_paths_since_indexed_ref,
@@ -674,15 +674,20 @@ def rehearse_patch(
         if include_unchanged_contract_consumers:
             invariant_contexts, unchanged_sources = {}, {}
             read_overlay, _ = _claim_overlay_reader(checkout, tracked)
+            existing_focuses = [
+                (path, symbol) for path, symbol in contract_focuses if before[path] is not None
+            ]
+            base_inventories = (
+                build_committed_direct_reference_set(checkout, sha, existing_focuses, limit=limit)
+                if existing_focuses else {}
+            )
             for path, symbol in contract_focuses:
                 # Discover only committed BASE references; never scan the
                 # hypothetical overlay for new unchanged-file bindings.
                 base_symbol = None
                 reason = "ABSENT_BASE_SOURCE"
                 if before[path] is not None:
-                    base_relationships = build_source_relationships(
-                        checkout, sha, path, limit=limit, symbol=symbol,
-                    )
+                    base_relationships = base_inventories[(path, symbol)]
                     if base_relationships["target"]["sha256"] != hashlib.sha256(before[path]).hexdigest():
                         raise ValueError("unchanged contract inventory does not match BASE source")
                     base_symbol = base_relationships["symbol_context"]
