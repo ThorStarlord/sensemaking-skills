@@ -19,7 +19,8 @@ from .knowledge import (
     AUTHORED_SCHEMA_VERSIONS, KnowledgeClaim, KnowledgeSnapshot, read_authored_claim,
     read_authored_relation, stable_id, validate_snapshot,
 )
-from .knowledge_sources import _local_evidence_path, _source, _validate_authored_contract_flows
+from .authored_contract_validation import _validate_authored_contract_flows
+from .source_access import _local_evidence_path, _source
 from .worktree_context import GitReadError, guarded_git_text
 
 _LOCALE = locale.getpreferredencoding(False)  # the codec text=True used before
