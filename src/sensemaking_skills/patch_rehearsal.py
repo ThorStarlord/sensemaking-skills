@@ -30,6 +30,7 @@ from .semantic_architecture.prospective_source import (
     build_overlay_call_contract_context, build_overlay_call_contract_set, build_overlay_guard_context,
     build_unchanged_call_reference_context, build_unchanged_file_guard_consumer_context,
 )
+from .semantic_architecture.prospective_stage import project_call_contract_stage
 from .semantic_architecture.stewardship_validation import inspect_knowledge_proposal
 from .semantic_architecture.worktree_context import (
     _configured_external_filters, changed_paths_since_indexed_ref,
@@ -461,6 +462,7 @@ def rehearse_patch(
     include_unchanged_consumers: bool = False,
     include_call_contract: bool = False,
     call_contract_focuses: tuple[str, ...] = (),
+    call_contract_stage_paths: tuple[str, ...] = (),
     claim_evidence: str | None = None,
     claim_evidence_set: tuple[str, ...] = (),
     include_claim_relation_delta: bool = False,
@@ -485,6 +487,14 @@ def rehearse_patch(
             if not separator or not is_repository_file_path(path) or not path.endswith(".py") or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", symbol):
                 raise ValueError("--call-contract-focus requires a repository-relative .py path#symbol")
             contract_focuses.append((path, symbol))
+    if call_contract_stage_paths:
+        if not contract_focuses:
+            raise ValueError("--call-contract-stage-path requires --call-contract-focus nominations")
+        if (not 1 <= len(call_contract_stage_paths) <= _MAX_FILES
+                or len(set(call_contract_stage_paths)) != len(call_contract_stage_paths)
+                or any(not is_repository_file_path(path) or not path.endswith(".py")
+                       for path in call_contract_stage_paths)):
+            raise ValueError("--call-contract-stage-path requires 1..8 distinct changed Python paths")
     if claim_evidence is not None and not ID_PATTERN.fullmatch(claim_evidence):
         raise ValueError("--claim-evidence requires one exact claim ID")
     if claim_evidence_set and claim_evidence is not None:
@@ -532,6 +542,8 @@ def rehearse_patch(
             raise ValueError("--source-path must name an actual changed Python file in the patch")
         if any(path not in paths for path, _ in contract_focuses):
             raise ValueError("--call-contract-focus must name actual changed Python files in the patch")
+        if any(path not in paths for path in call_contract_stage_paths):
+            raise ValueError("--call-contract-stage-path must name actual changed Python files in the patch")
         before = {path: (None if path in added else _source(checkout, tracked, path).read_bytes())
                   for path in paths}
         # Only the disposable worktree's own index is modified in co-design.
@@ -659,6 +671,13 @@ def rehearse_patch(
                 candidate_python_sources, contract_focuses, limit=limit,
             ) if contract_focuses else None
         )
+        call_contract_stage = (
+            project_call_contract_stage(
+                call_contract_set,
+                {path: before[path] for path in candidate_python_sources},
+                candidate_python_sources, call_contract_stage_paths,
+            ) if call_contract_stage_paths and call_contract_set is not None else None
+        )
         possibility_context = (
             _possibility_rehearsal_context(
                 checkout, sha, label, possibility, files, limit,
@@ -743,6 +762,10 @@ def rehearse_patch(
                 **call_contract_set, "base_ref": sha,
                 "patch_sha256": hashlib.sha256(patch).hexdigest(),
             }} if call_contract_set is not None else {}),
+            **({"candidate_call_contract_stage": {
+                **call_contract_stage, "base_ref": sha,
+                "patch_sha256": hashlib.sha256(patch).hexdigest(),
+            }} if call_contract_stage is not None else {}),
             **({"possibility_context": possibility_context}
                if possibility is not None else {}),
             **({"candidate_claim_evidence": {

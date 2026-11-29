@@ -542,6 +542,71 @@
         "scope": "Actual historical forward/reverse architecture and definition-only reverse slice, fixed-target implementation comparison and complete feature rehearsal.",
         "claim_ceiling": "Scoped observed contract composition, not inferred interactions, runtime safety, independent cognitive benefit or general completeness."
       }
+    },
+    {
+      "id": "component:prospective-contract-stage-projection",
+      "kind": "component",
+      "statement": "Pure projection of one explicitly nominated file-version mixture over observed prospective call-contract-set evidence; checks selected source fingerprints and preserves per-focus inventory limitations without applying or executing an intermediate patch.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "owned_paths": [
+          "src/sensemaking_skills/semantic_architecture/prospective_stage.py"
+        ],
+        "scope": "Selected-file evidence projection only; source inspection, patch admission, guard comparison and knowledge preflight remain with their existing owners."
+      }
+    },
+    {
+      "id": "decision:prospective-call-contract-stage-20261129",
+      "kind": "decision",
+      "statement": "Compose one explicit selection of candidate file versions with the existing prospective contract set to compare observed callers against the selected declaration versions. Preserve exact digests, unknowns and limits; do not infer execution order, dependency completeness or intermediate safety.",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Bounded actual #1078 staged composition problem; manual crossing remains a fallback.",
+        "claim_ceiling": "Source-inspected architectural selection, actual mixed-version observation pending."
+      }
+    },
+    {
+      "id": "cap:prospective-call-contract-stage",
+      "kind": "capability",
+      "statement": "An agent can nominate a hypothetical mix of BASE and candidate changed Python file versions within one prospective contract set and recover conditional selected-side call-shape assessments with exact file identity, caller and declaration evidence and omission disclosures.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "One selection of 1..8 distinct changed Python paths, 2..8 nominated declaration foci, bounded direct syntactic calls. Not an intermediate checkout, build, execution or safety verdict.",
+        "claim_ceiling": "Source-inspected implementation; actual alternative and intermediate composition comparison pending."
+      }
     }
   ],
   "relations": [
@@ -1120,6 +1185,102 @@
         "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
         "file:src/sensemaking_skills/patch_rehearsal.py",
         "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-stage-owner",
+      "subject": "cap:prospective-call-contract-stage",
+      "predicate": "implemented_by",
+      "object": "component:prospective-contract-stage-projection",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-stage-layer",
+      "subject": "component:prospective-contract-stage-projection",
+      "predicate": "belongs_to",
+      "object": "layer:knowledge-plane",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-stage-goal",
+      "subject": "cap:prospective-call-contract-stage",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-stage-decision",
+      "subject": "cap:prospective-call-contract-stage",
+      "predicate": "decided_by",
+      "object": "decision:prospective-call-contract-stage-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-stage-prior",
+      "subject": "cap:prospective-call-contract-stage",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-set",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-stage-transformation",
+      "subject": "decision:prospective-call-contract-stage-20261129",
+      "predicate": "references",
+      "object": "cap:shared-producer-source-boundary",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-systemic-prospective-stage-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_stage.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
       ]
     }
   ]

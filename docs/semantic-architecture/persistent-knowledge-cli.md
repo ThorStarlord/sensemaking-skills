@@ -2339,6 +2339,25 @@ unchanged-consumer option for that separate inventory. Set nominations
 cannot be combined with single-focus or unchanged-consumer options. Existing
 patch admission, possibility and knowledge co-design modes remain unchanged.
 
+#### Opt-in prospective contract stage
+
+With a contract set, repeat `--call-contract-stage-path PATH` for 1..8
+distinct changed Python paths to select their candidate versions in a
+hypothetical intermediate architecture. Every other changed Python file
+selects its BASE version. `candidate_call_contract_stage` reuses the
+existing same-file and changed-file caller observations: each selected
+call is assessed against the selected declaration version. File identities,
+declaration and caller digests, selected inventory disclosures, and
+BINDABLE_BY_DECLARATION, SHAPE_MISMATCH or NOT_ASSESSED counts remain visible.
+
+This is an explicit file-version mixture, not a staged patch application.
+Only the full patch has been applied and checked, and any knowledge
+preflight concerns only that full patch. Counts concern visible focus-call
+occurrences, not unique runtime calls or complete caller coverage. Missing
+declarations remain NOT_ASSESSED, omitted references remain omitted, and
+unchanged/non-Python files are outside the stage projection. No inferred
+migration order, runtime compatibility, intermediate validity or authority.
+
 ### Opt-in prospective reviewed claim evidence
 
 Add `--claim-evidence CLAIM_ID` to inspect one exact authored BASE claim,
