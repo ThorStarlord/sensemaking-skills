@@ -21,6 +21,7 @@ _MAX_LIMIT = 250
 
 def _overlay_guard_side(
     raw: bytes | None, path: str, symbol: str, limit: int, origin: str,
+    *, include_guards: bool = True,
 ) -> dict[str, Any]:
     """Inspect only the caller-verified bytes of a single file, not a checkout."""
     result: dict[str, Any] = {
@@ -37,7 +38,10 @@ def _overlay_guard_side(
     try:
         source = raw.decode("utf-8-sig")
         tree = ast.parse(source, filename=path)
-        guards = build_guard_scenarios(tree, source, path, symbol, limit=limit)
+        guards = (
+            build_guard_scenarios(tree, source, path, symbol, limit=limit)
+            if include_guards else None
+        )
         references = _reference_nodes(tree, symbol, {symbol}, set())
         call_sites = _visible_call_sites(tree, references, limit, result["source_sha256"])
     except (UnicodeError, SyntaxError, ValueError, RecursionError) as exc:
@@ -113,9 +117,9 @@ def build_overlay_guard_context(
     }
 
 
-def _changed_file_consumer_side(
+def _changed_file_reference_side(
     files: Mapping[str, bytes | None], path: str, symbol: str,
-    comparison: Mapping[str, Any], side: str, limit: int,
+    side: str, limit: int,
 ) -> dict[str, Any]:
     """Inspect explicit direct-import syntax in the other changed Python files."""
     module = _module_for_path(path)
@@ -174,17 +178,40 @@ def _changed_file_consumer_side(
                 **({"call_site": calls[(line, column)]}
                    if kind == "CALL" and (line, column) in calls else {}),
             })
-    matched = _match_guard_consumer_references(
-        comparison, side, (("DIRECT_IMPORT_SYNTAX", row) for row in references),
-        references_partial=partial,
-    )
     return {
-        **matched,
         "origin": origin,
         "files": examined,
         "reference_total": total,
         "reference_omitted": total - len(references),
         "references": references,
+        "inventory_partial": partial,
+    }
+
+
+def _changed_file_consumer_side(
+    files: Mapping[str, bytes | None], path: str, symbol: str,
+    comparison: Mapping[str, Any], side: str, limit: int,
+) -> dict[str, Any]:
+    inventory = _changed_file_reference_side(files, path, symbol, side, limit)
+    matched = _match_guard_consumer_references(
+        comparison, side, (("DIRECT_IMPORT_SYNTAX", row) for row in inventory["references"]),
+        references_partial=inventory.pop("inventory_partial"),
+    )
+    return {**matched, **inventory}
+
+
+def build_changed_file_reference_context(
+    before: Mapping[str, bytes | None], after: Mapping[str, bytes],
+    path: str, symbol: str, *, limit: int = 25,
+) -> dict[str, Any]:
+    """Collect the bounded explicit caller syntax without requiring comparable guards."""
+    if not 1 <= limit <= _MAX_LIMIT or not _SYMBOL.fullmatch(symbol):
+        raise ValueError("invalid changed-file call focus or limit")
+    if set(before) != set(after) or path not in after or not path.endswith(".py"):
+        raise ValueError("changed-file call scope must contain the focal Python path on both sides")
+    return {
+        side: _changed_file_reference_side(files, path, symbol, side, limit)
+        for side, files in (("base", before), ("target", after))
     }
 
 
@@ -228,37 +255,15 @@ def build_changed_file_guard_consumer_context(
     return context
 
 
-def build_unchanged_file_guard_consumer_context(
+def build_unchanged_call_reference_context(
     base_symbol: Mapping[str, Any] | None,
     overlay_sources: Mapping[str, bytes | None],
     changed_paths: set[str],
-    comparison: Mapping[str, Any], *, include_verified_references: bool = False,
-) -> dict[str, Any]:
-    """Reuse visible committed direct calls only after overlay byte verification.
-
-    The caller owns exact patch scope and contained source reads. This projection
-    does not search for new references, resolve bindings or execute source.
-    """
-    context: dict[str, Any] = {
-        "scope": "OTHER_UNCHANGED_PYTHON_FILES_VISIBLE_BASE_DIRECT_CALLS",
-        "status": "NOT_COMPARABLE",
-        "base": None,
-        "target": None,
-        "files": [],
-        "verified_call_occurrences": 0,
-        "unverified_call_occurrences": 0,
-        "base_direct_reference_inventory_partial": None,
-        "limits": [
-            "Only visible committed BASE direct non-test cross-file CALL references outside every verified changed path are eligible.",
-            "The caller supplies contained overlay file bytes; each eligible CALL must have a committed source digest identical to the overlay digest before reuse.",
-            "The same verified call syntax is joined separately to BASE and overlay changed guard occurrences. File bytes are invariant; guard evidence is not.",
-            "This is not new overlay discovery: package re-exports, newly introduced bindings, changed import resolution, absent or hidden references and transitive consequences are NOT ASSESSED.",
-            "Incomplete BASE inventory, unavailable bytes, missing call detail or digest mismatch are disclosed; no match is not proof of safety or absence.",
-            "Positional/default/unpacked binding, expression values, runtime behavior and test coverage are NOT ASSESSED.",
-        ],
-    }
-    if comparison["comparison_status"] == "NOT_COMPARABLE" or base_symbol is None:
-        return context
+) -> dict[str, Any] | None:
+    """Qualify visible BASE call syntax by overlay byte identity, independently of guards."""
+    if base_symbol is None:
+        return None
+    context: dict[str, Any] = {"files": []}
     refs = base_symbol["direct_references"]
     counts = base_symbol["counts"]
     inventory_partial = bool(
@@ -311,6 +316,47 @@ def build_unchanged_file_guard_consumer_context(
         })
     context["verified_call_occurrences"] = len(verified)
     context["unverified_call_occurrences"] = unverified
+    context["verified_call_references"] = verified
+    return context
+
+
+def build_unchanged_file_guard_consumer_context(
+    base_symbol: Mapping[str, Any] | None,
+    overlay_sources: Mapping[str, bytes | None],
+    changed_paths: set[str],
+    comparison: Mapping[str, Any], *, include_verified_references: bool = False,
+) -> dict[str, Any]:
+    """Reuse visible committed direct calls only after overlay byte verification.
+
+    The caller owns exact patch scope and contained source reads. This projection
+    does not search for new references, resolve bindings or execute source.
+    """
+    context: dict[str, Any] = {
+        "scope": "OTHER_UNCHANGED_PYTHON_FILES_VISIBLE_BASE_DIRECT_CALLS",
+        "status": "NOT_COMPARABLE",
+        "base": None,
+        "target": None,
+        "files": [],
+        "verified_call_occurrences": 0,
+        "unverified_call_occurrences": 0,
+        "base_direct_reference_inventory_partial": None,
+        "limits": [
+            "Only visible committed BASE direct non-test cross-file CALL references outside every verified changed path are eligible.",
+            "The caller supplies contained overlay file bytes; each eligible CALL must have a committed source digest identical to the overlay digest before reuse.",
+            "The same verified call syntax is joined separately to BASE and overlay changed guard occurrences. File bytes are invariant; guard evidence is not.",
+            "This is not new overlay discovery: package re-exports, newly introduced bindings, changed import resolution, absent or hidden references and transitive consequences are NOT ASSESSED.",
+            "Incomplete BASE inventory, unavailable bytes, missing call detail or digest mismatch are disclosed; no match is not proof of safety or absence.",
+            "Positional/default/unpacked binding, expression values, runtime behavior and test coverage are NOT ASSESSED.",
+        ],
+    }
+    if comparison["comparison_status"] == "NOT_COMPARABLE" or base_symbol is None:
+        return context
+    inventory = build_unchanged_call_reference_context(base_symbol, overlay_sources, changed_paths)
+    assert inventory is not None
+    verified = inventory.pop("verified_call_references")
+    context.update(inventory)
+    inventory_partial = context["base_direct_reference_inventory_partial"]
+    unverified = context["unverified_call_occurrences"]
     if include_verified_references:
         context["verified_call_references"] = verified
     for side, origin in (
@@ -426,7 +472,9 @@ def _declared_call_shape(signature: Mapping[str, Any], call: Mapping[str, Any] |
 
 def build_overlay_call_contract_context(
     before: bytes | None, after: bytes, path: str, symbol: str,
-    behavior: Mapping[str, Any],
+    behavior: Mapping[str, Any], *,
+    changed_reference_context: Mapping[str, Any] | None = None,
+    invariant_reference_context: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Cross observed call shapes with both declarations, not inferred call identity."""
     signatures = {
@@ -462,7 +510,10 @@ def build_overlay_call_contract_context(
             "reported_calls": len(rows), "calls": rows,
         })
 
-    changed = behavior["changed_file_guard_consumer_context"]
+    changed = (
+        changed_reference_context if changed_reference_context is not None
+        else behavior["changed_file_guard_consumer_context"]
+    )
     for side in ("base", "target"):
         origin = behavior[side]["origin"]
         same = behavior[side]
@@ -483,7 +534,10 @@ def build_overlay_call_contract_context(
             add_group("OTHER_CHANGED_FILES", origin, item["references"],
                       "VISIBLE_ONLY" if partial else "REPORTED_INVENTORY")
 
-    invariant = behavior.get("unchanged_file_guard_consumer_context")
+    invariant = (
+        invariant_reference_context if invariant_reference_context is not None
+        else behavior.get("unchanged_file_guard_consumer_context")
+    )
     if invariant is not None:
         refs = invariant.get("verified_call_references")
         coverage = (
@@ -492,6 +546,10 @@ def build_overlay_call_contract_context(
             or invariant["unverified_call_occurrences"] else "REPORTED_INVENTORY"
         )
         add_group("OTHER_UNCHANGED_FILES", "BYTE_IDENTICAL_BASE_AND_OVERLAY", refs or [], coverage)
+        if invariant_reference_context is not None:
+            groups[-1]["source_verification"] = {
+                key: value for key, value in invariant.items() if key != "verified_call_references"
+            }
 
     return {
         "scope": "FOCAL_DECLARATION_AND_VISIBLE_CALL_SHAPES",
@@ -503,5 +561,44 @@ def build_overlay_call_contract_context(
             "Explicit positional/keyword shape, defaults by presence, positional-only, keyword-only and variadic declarations only; unpacking, omitted names and unavailable or bounded declarations remain NOT_ASSESSED.",
             "Reuse existing bounded same-file/changed-file direct references and optionally byte-verified unchanged BASE direct calls. Excluded tests, package re-exports, unreported calls and unscanned paths remain outside the assessment.",
             "A shape mismatch is not an observed runtime failure; a bindable shape is not proof of compatibility, safety, completeness or migration authority.",
+        ],
+    }
+
+
+
+def build_overlay_call_contract_set(
+    before: Mapping[str, bytes | None], after: Mapping[str, bytes],
+    focuses: list[tuple[str, str]], *, limit: int = 25,
+) -> dict[str, Any]:
+    """Compose explicitly nominated declaration/call views on one verified overlay."""
+    if not 2 <= len(focuses) <= 8 or len(set(focuses)) != len(focuses):
+        raise ValueError("call-contract set requires 2..8 distinct path#symbol focuses")
+    if not 1 <= limit <= _MAX_LIMIT or set(before) != set(after):
+        raise ValueError("invalid call-contract set scope or limit")
+    results = []
+    for path, symbol in focuses:
+        if path != _safe_path(path) or path not in after or not path.endswith(".py") or not _SYMBOL.fullmatch(symbol):
+            raise ValueError("call-contract set requires actual changed Python path#symbol focuses")
+        sides = {
+            "base": _overlay_guard_side(before[path], path, symbol, limit, "COMMITTED_BASE", include_guards=False),
+            "target": _overlay_guard_side(after[path], path, symbol, limit, "DISPOSABLE_CANDIDATE_OVERLAY", include_guards=False),
+        }
+        inventory = build_changed_file_reference_context(before, after, path, symbol, limit=limit)
+        context = build_overlay_call_contract_context(
+            before[path], after[path], path, symbol, sides, changed_reference_context=inventory,
+        )
+        results.append({"path": path, "symbol": symbol, "context": context})
+    return {
+        "scope": "EXPLICIT_CHANGED_PYTHON_CONTRACT_SET",
+        "per_focus_reference_limit": limit,
+        "focus_count": len(results),
+        "focuses": results,
+        "runtime_binding_established": False,
+        "action_authorized": False,
+        "limits": [
+            "One verified patch and committed BASE; 2..8 distinct nominated changed Python declarations. Each focus retains its own bounded same-file and other changed-file direct syntactic caller context.",
+            "This set does not scan unchanged files or resolve package re-exports or transitive calls. Use a single focal review with unchanged-consumer opt-in when needed.",
+            "A missing or unsupported declaration leaves that side NOT_ASSESSED; a readable declaration can still be compared with independently observed call shape. No guard comparability prerequisite.",
+            "No identity matching between different declarations or call occurrences, aggregate compatibility, migration order, runtime behavior or authorization is inferred.",
         ],
     }
