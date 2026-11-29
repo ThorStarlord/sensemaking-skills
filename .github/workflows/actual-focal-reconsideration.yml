@@ -1,0 +1,201 @@
+name: Actual premise-sensitive reconsideration (execution only)
+on:
+  push:
+    branches: [claude/premise-sensitive-focal-reconsideration-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  actual-focal-reconsideration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "5c01a9ef7f3fb64596504198ac331a3fbc251346"
+      CANDIDATE: "dd9b13a8eb73e3c109a38cab84920ecafa237ef5"
+      REVIEW_BASE: "d8a7a9a9c0e5b8536e47365c44f01044490e128a"
+      REVIEW_TARGET: "0ef3fad5b480f54813aeef2513014ac5153f25b6"
+      METHOD_BASE: "b4118200a7235c4d17ac0c3d8a8a87c8a705ff2b"
+      METHOD_TARGET: "284b1e47702278496723e1b687313932f32691c5"
+      PRECOMMIT: "c88c355b4b61ae8be0a99a9b38d87bf49454c589"
+      PACK: ".sensemaking/knowledge/possibilities.json"
+      HISTORY: "artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md"
+      FOCUS: "poss:possibility-reconsideration-from-change"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual condition and evaluator repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/feature.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/feature.patch" --knowledge-update "$PACK" --source-path src/sensemaking_skills/semantic_architecture/possibility_revisit.py --source-symbol build_candidate_reconsiderations --claim-evidence "$FOCUS" --include-claim-relation-delta --limit 100 --json > "$RUNNER_TEMP/feature.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"feature.json").read_text())
+          assert len(q["files"])==4 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID",q.get("candidate_knowledge")
+          assert not q["candidate_knowledge"]["accepted"]
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          for f in q["files"]:
+              path=f["path"]
+              assert f["after_sha256"]==hashlib.sha256(blob(os.environ["CANDIDATE"],path)).hexdigest()
+              if f["before_sha256"] is not None:
+                  assert f["before_sha256"]==hashlib.sha256(blob(os.environ["BASE"],path)).hexdigest()
+              if path.endswith(".py"): assert f["python_syntax"]=="PASS"
+          g=q["candidate_behavior"]["symbol_guard_comparison"]
+          assert g["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS" and g["matched_occurrences"]>0 and not g["changed_groups"],g
+          assert q["candidate_claim_evidence"]["authored_record_assessment"]["authored_fields_changed"] is True
+          d=q["candidate_claim_relation_delta"]
+          assert d["status"]=="OBSERVED_AUTHORED_RELATION_DELTA" and d["counts"]["added"]==1
+          assert blob(os.environ["PRECOMMIT"],os.environ["HISTORY"])==blob(os.environ["CANDIDATE"],os.environ["HISTORY"])
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          print("ACTUAL_FOCAL_RECONSIDERATION_FEATURE="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"matched_guards":g["matched_occurrences"],"relation_counts":d["counts"],"precommitted_decision_preserved":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Compare the actual named review definition across both historical transformations
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$CANDIDATE"
+          for choice in BASE CANDIDATE; do
+            git checkout --detach "${!choice}"
+            CHOICE="$choice" python - <<'PY'
+          import ast,hashlib,json,os,shutil,subprocess
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture import possibility_revisit as v
+          from sensemaking_skills.semantic_architecture.source_relationships import build_source_review_comparison
+          from sensemaking_skills.workspace_knowledge import run_workspace_review_context
+          p=Path(os.environ["RUNNER_TEMP"])
+          root=p/"target"; index=p/"review-index"
+          if index.exists(): shutil.rmtree(index)
+          def git(*args): return subprocess.check_output(["git","-C",str(root),*args])
+          def blob(rev,path): return git("show",rev+":"+path)
+          def claim(rev,identifier):
+              return next(c for c in json.loads(blob(rev,os.environ["PACK"]))["claims"] if c["id"]==identifier)
+          old=claim(os.environ["BASE"],os.environ["FOCUS"])
+          revised=claim(os.environ["CANDIDATE"],os.environ["FOCUS"])
+          assert revised["attributes"]["revisit_when_history"][-1]["condition"]==old["attributes"]["revisit_when"]
+          assert revised["attributes"]["dimensions"]==old["attributes"]["dimensions"]
+          assert revised["attributes"]["disposition_history"]==old["attributes"]["disposition_history"]
+          refs=v.parse_revisit_condition(revised["attributes"]["revisit_when"])["refs"]
+          assert len(refs)==3
+          evaluator,review,projection=refs
+          assert review["value"].endswith("#run_workspace_review_context")
+          assert projection["value"].endswith("#query_review_projections")
+          workspace,symbol=review["value"].split("#")
+          def source_hash(rev,path,sym):
+              source=blob(rev,path).decode("utf-8-sig")
+              nodes=[n for n in ast.parse(source).body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)) and n.name==sym]
+              if len(nodes)!=1: return None
+              return hashlib.sha256(ast.get_source_segment(source,nodes[0]).encode("utf-8")).hexdigest()
+          results={}
+          for name,base,target in (("review_change",os.environ["REVIEW_BASE"],os.environ["REVIEW_TARGET"]),("method_change",os.environ["METHOD_BASE"],os.environ["METHOD_TARGET"])):
+              changed=frozenset(git("diff","--no-ext-diff","--no-textconv","--no-renames","--name-only","-z",base,target,"--").decode().rstrip("\x00").split("\x00"))
+              assert workspace in changed
+              base_claims=v._claims_at_commit(root,base)
+              target_claims=v._claims_at_commit(root,target)
+              cache={}
+              def evaluate(ref,**extra):
+                  return v._evaluate_ref(ref,root=root,base_sha=base,target_sha=target,changed_paths=changed,base_claims=base_claims,target_claims=target_claims,symbol_cache=cache,**extra)
+              prior=v.parse_revisit_condition(old["attributes"]["revisit_when"])["refs"][1]
+              original=evaluate(prior)
+              focus=evaluate(review)
+              store=evaluate(projection)
+              assert original["status"]=="FIRED"
+              compare=cache[(workspace,symbol)]
+              assert "comparison_status" not in compare
+              rawhashes=[source_hash(base,workspace,symbol),source_hash(target,workspace,symbol)]
+              assert rawhashes[0] and rawhashes[1]
+              behavior=compare["symbol_behavior_comparison"]
+              assert [behavior["base"]["source_sha256"],behavior["target"]["source_sha256"]]==rawhashes
+              assert (rawhashes[0]!=rawhashes[1])==(name=="review_change")
+              scope=evaluate(review,explicit_paths=frozenset({evaluator["value"]}))
+              assert scope["reason"]=="REFERENCE_OUT_OF_SCOPE" and scope["status"]=="NOT_ASSESSED"
+              work=evaluate(review,working_changed_paths=frozenset({workspace}))
+              # Compare the existing actual goal-claim condition and file reference.
+              goal=next(c for c in base_claims.values() if c["id"]=="poss:domain-general-sensemaking")
+              claimref=next(ref for ref in v.parse_revisit_condition(goal["attributes"]["revisit_when"])["refs"] if ref["kind"]=="claim")
+              claimresult=evaluate(claimref)
+              results[name]={"original":original,"focal":focus,"projection":store,"excluded":scope,"working":work,"claim":claimresult,"raw_hashes":rawhashes,"wider_truncated":compare["truncated"],"behavior_status":behavior["comparison_status"]}
+          # A fixed-target ordinary public review retains its default output.
+          params={"repo":root,"base_ref":os.environ["REVIEW_BASE"],"ref":os.environ["REVIEW_TARGET"],"repository":"ThorStarlord/sensemaking-skills","index_dir":index,"limit":20,"max_paths":4}
+          results["default"]=run_workspace_review_context(**params)
+          results["old_condition_review"]=run_workspace_review_context(**params,include_candidates=True)
+          # The actually authored new condition is read through the public
+          # consumer at its committed candidate ref. Apply only the real
+          # historical method module patch in reverse to observe working names.
+          c=os.environ["CANDIDATE"]
+          own={"repo":root,"base_ref":c,"ref":c,"repository":"ThorStarlord/sensemaking-skills","index_dir":index,"limit":50,"include_candidates":True}
+          results["authored_no_delta"]=run_workspace_review_context(**own)
+          patch=p/"real-method-module.patch"
+          patch.write_bytes(git("diff","--no-ext-diff","--no-textconv","--no-renames",os.environ["METHOD_BASE"],os.environ["METHOD_TARGET"],"--",workspace))
+          subprocess.run(["git","-C",str(root),"apply","--reverse","--check",str(patch)],check=True)
+          subprocess.run(["git","-C",str(root),"apply","--reverse",str(patch)],check=True)
+          try:
+              results["authored_working"]=run_workspace_review_context(**own,include_worktree=True)
+          finally:
+              subprocess.run(["git","-C",str(root),"apply",str(patch)],check=True)
+          (p/(os.environ["CHOICE"]+".focal.json")).write_text(json.dumps(results,sort_keys=True))
+          PY
+          done
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          a=json.loads((p/"BASE.focal.json").read_text()); b=json.loads((p/"CANDIDATE.focal.json").read_text())
+          assert a["default"]==b["default"]
+          observed={}
+          for name,status in (("review_change","FIRED"),("method_change","NO_MATCH")):
+              old,new=a[name],b[name]
+              assert old["focal"]["status"]=="NOT_ASSESSED" and old["focal"]["reason"]=="COMPARISON_PARTIAL",old
+              assert new["focal"]["status"]==status,new
+              detail=new["focal"]["detail"]
+              assert detail["comparison_scope"]=="UNIQUE_REPORTED_DEFINITION"
+              assert [detail["base_source_sha256"],detail["target_source_sha256"]]==new["raw_hashes"]
+              assert detail["wider_context_truncated"]==new["wider_truncated"]
+              for field in ("original","excluded","claim","raw_hashes","behavior_status","wider_truncated"):
+                  assert old[field]==new[field],(name,field)
+              observed[name]={"before":old["focal"]["reason"],"after":new["focal"]["status"],"detail":detail,"projection":new["projection"]["status"]}
+          assert b["review_change"]["projection"]["status"]=="NOT_ASSESSED"
+          assert b["review_change"]["projection"]["reason"]=="SYMBOL_NOT_VISIBLE_BOTH"
+          assert b["method_change"]["projection"]["status"]=="NO_MATCH"
+          assert b["method_change"]["working"]["status"]=="NOT_ASSESSED"
+          assert b["method_change"]["working"]["reason"]=="WORKTREE_SYMBOL_UNASSESSED"
+          assert any(row["detail"]["wider_context_truncated"] for row in observed.values())
+          # The new disclosures are intentional; on the actual old condition
+          # no other candidate or review output is changed.
+          old,new=a["old_condition_review"],b["old_condition_review"]
+          limits=new["candidate_reconsiderations"]["explicit_limits"]
+          expected=[s for s in limits if not s.startswith(("A named definition comparison","An unchanged named definition"))]
+          assert old["candidate_reconsiderations"]["explicit_limits"]==expected
+          new["candidate_reconsiderations"]["explicit_limits"]=expected
+          old["explicit_limits"]=[s for s in old["explicit_limits"]]
+          new["explicit_limits"]=[s for s in new["explicit_limits"] if not s.startswith(("A named definition comparison","An unchanged named definition"))]
+          assert old==new
+          def actual(packet):
+              assert not packet["action_authorized"] and not packet["semantic_truth_established"]
+              return next(x for x in packet["candidate_reconsiderations"]["candidates"] if x["claim_id"]==os.environ["FOCUS"])
+          assert actual(b["authored_no_delta"])["assessment"]=="NO_MATCH"
+          work=actual(b["authored_working"])
+          assert work["assessment"]=="NOT_ASSESSED"
+          named=next(x for x in work["structured_refs"] if x["value"].endswith("#run_workspace_review_context"))
+          assert named["reason"]=="WORKTREE_SYMBOL_UNASSESSED" and not named["detail"]["source_changed"]
+          assert not b["authored_working"]["review_scope"]["working_changes_indexed"]
+          source="src/sensemaking_skills/semantic_architecture/source_relationships.py"
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          assert blob(os.environ["BASE"],source)==blob(os.environ["CANDIDATE"],source)
+          print("ACTUAL_FOCAL_RECONSIDERATION_RESULT="+json.dumps({"historical":observed,"default_equal":True,"old_condition_equal_except_disclosures":True,"working_only_unassessed":True,"original_condition_preserved":True,"source_comparison_unchanged":True,"no_authority":True}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-focal-reconsideration
+          path: ${{ runner.temp }}/*.json
