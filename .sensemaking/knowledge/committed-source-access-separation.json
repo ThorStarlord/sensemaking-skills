@@ -263,6 +263,51 @@
         "scope": "Actual same-target compatibility and exact varying-source bounded Python import-candidate and authored-record observations.",
         "claim_ceiling": "No general runtime independence, semantic truth, measured engineering efficiency or independent cognitive development."
       }
+    },
+    {
+      "id": "decision:shared-producer-source-boundary-20261129",
+      "kind": "decision",
+      "statement": "Centralize the three authorship producers' common guarded Git text and contained relative-path responsibility in source_access, and historical pack iteration in authored_identity. Preserve their distinct historical projection/admission policies and retain an optional explicit resolver while migrating actual callers to the shared default rather than removing the override.",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md"
+      ],
+      "attributes": {
+        "scope": "Source-grounded selection among retained duplication, shared boundary with compatible resolver default, removal alternative, and uniform snapshot reader. Actual candidate comparison pending.",
+        "counterevidence": "Existing producers work; no measured defect rate or comparative productivity improvement. Uniform validation or removal of explicit resolver may change existing behavior.",
+        "claim_ceiling": "Agent-owned bounded architectural selection, not independent cognitive improvement."
+      }
+    },
+    {
+      "id": "cap:shared-producer-source-boundary",
+      "kind": "capability",
+      "statement": "Decision review, possibility synthesis and method recording share guarded Git text, contained proposal path resolution and exact-revision authored pack traversal; their historical claim/relation/kind projections and current tracked-ID checks remain distinct. Existing explicit tracked-ID resolver and private source helper aliases are preserved.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/source_access.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md"
+      ],
+      "attributes": {
+        "scope": "Three actual producer modules, no snapshot construction or producer-to-producer dependency. No changed authority or validated semantics inferred.",
+        "claim_ceiling": "Source-inspected transformation; actual alternative and fixed-target replay pending."
+      }
     }
   ],
   "relations": [
@@ -532,6 +577,108 @@
       "epistemic_status": "declared",
       "evidence_refs": [
         "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ]
+    },
+    {
+      "id": "rel:shared-producer-source-boundary-owner",
+      "subject": "cap:shared-producer-source-boundary",
+      "predicate": "implemented_by",
+      "object": "component:committed-source-access",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md"
+      ]
+    },
+    {
+      "id": "rel:shared-producer-source-boundary-goal",
+      "subject": "cap:shared-producer-source-boundary",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md"
+      ]
+    },
+    {
+      "id": "rel:shared-producer-source-boundary-decision",
+      "subject": "cap:shared-producer-source-boundary",
+      "predicate": "decided_by",
+      "object": "decision:shared-producer-source-boundary-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md"
+      ]
+    },
+    {
+      "id": "rel:shared-producer-source-boundary-prior-boundary",
+      "subject": "cap:shared-producer-source-boundary",
+      "predicate": "references",
+      "object": "cap:committed-source-access-separation",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md"
+      ]
+    },
+    {
+      "id": "rel:shared-producer-source-boundary-identity",
+      "subject": "decision:shared-producer-source-boundary-20261129",
+      "predicate": "references",
+      "object": "cap:review-identity-continuity",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md"
+      ]
+    },
+    {
+      "id": "rel:shared-producer-source-boundary-prospective",
+      "subject": "decision:shared-producer-source-boundary-20261129",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md"
       ]
     }
   ]
