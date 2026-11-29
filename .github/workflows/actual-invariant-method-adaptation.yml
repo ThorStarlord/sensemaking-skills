@@ -1,0 +1,66 @@
+name: Actual invariant operand adaptation materialization (execution only)
+on:
+  push:
+    branches: [claude/invariant-operand-lifting-record-execution-20261128]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "cad9f82262cfa006d539a81d9c28ecc2f7b33087"
+      CANDIDATE: "b35d8fdbbc72e8232ddf1f5fc8aee66642889876"
+      PACK: .sensemaking/knowledge/invariant-consumer-rehearsal.json
+      EPISODE: artifacts/history/2026-11-28-invariant-operand-lifting-episode.json
+      DRAFT: artifacts/history/invariant-operand-lifting-method-draft.json
+      DESTINATION: .sensemaking/knowledge/invariant-operand-lifting-method.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual evidence retention and materialize authored adaptation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/update.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/update.patch" --knowledge-update "$PACK" --limit 100 --json > "$RUNNER_TEMP/rehearsal.json"
+          git checkout --detach "$CANDIDATE"
+          sensemaking-skills semantic workspace-query --repo . --ref "$CANDIDATE" --operation explain --subject observation:invariant-consumer-rehearsal-20261128 --limit 100 --json > "$RUNNER_TEMP/observed.json"
+          sensemaking-skills semantic method record --repo . --episode "$EPISODE" --output "$DRAFT" --draft-only --json > "$RUNNER_TEMP/record.json"
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$DRAFT" --destination "$DESTINATION" --json > "$RUNNER_TEMP/preflight.json"
+          python - <<'PY'
+          import json,hashlib,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(n): return json.loads((p/(n+".json")).read_text())
+          q=load("rehearsal"); k=q["candidate_knowledge"]
+          assert len(q["files"])==3 and k["status"]=="MECHANICALLY_VALID" and not k["accepted"]
+          assert k["proposal_sha256"]==hashlib.sha256(Path(os.environ["PACK"]).read_bytes()).hexdigest()
+          old=json.loads(subprocess.check_output(["git","show",os.environ["BASE"]+":"+os.environ["PACK"]]))
+          new=json.loads(Path(os.environ["PACK"]).read_text())
+          for key in ("claims","relations"): assert old[key]==new[key][:len(old[key])]
+          assert any(c["id"]=="observation:invariant-consumer-rehearsal-20261128" and c["epistemic_status"]=="observed" for c in load("observed")["claims"])
+          raw=Path(os.environ["DRAFT"]).read_bytes()
+          pack=json.loads(raw); v=load("preflight")
+          assert v["valid"] and not v["action_authorized"]
+          assert len(pack["claims"])==2 and len(pack["relations"])==4
+          lesson=next(c for c in pack["claims"] if c["kind"]=="lesson")
+          assert lesson["attributes"]["method_disposition"]=="adapt" and lesson["attributes"]["method"]!=lesson["attributes"]["method_before"]
+          assert lesson["attributes"]["prior_lesson_id"]=="lesson:conditional-method-2026-11-28-source-context-comparison-adaptation"
+          assert not Path(os.environ["DESTINATION"]).exists()
+          print("ACTUAL_INVARIANT_METHOD_ADAPTATION="+json.dumps({"pack_sha256":k["proposal_sha256"],"claims":len(new["claims"]),"relations":len(new["relations"]),"prior_claims":len(old["claims"]),"prior_relations":len(old["relations"]),"adaptation_sha256":hashlib.sha256(raw).hexdigest(),"adaptation_pack":pack,"adaptation_preflight":v}))
+          PY
+          cp "$DRAFT" "$RUNNER_TEMP/adaptation-draft.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-invariant-method-adaptation
+          path: ${{ runner.temp }}/*.json
+          retention-days: 14
