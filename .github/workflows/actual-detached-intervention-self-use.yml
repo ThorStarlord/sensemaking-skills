@@ -64,7 +64,11 @@ jobs:
           assert comp["all_source_versions_verified"] and comp["joint_status"]=="MECHANICALLY_VALID"
           assert comp["a"]["status"]=="MECHANICALLY_VALID" and comp["b"]["status"]=="NOT_VALIDATED",comp
           assert "component:detached-intervention-construction" in comp["b"]["reason"]
-          assert any(w["kind"]=="NEW_AUTHORED_ENDPOINT" and w["target_claim_id"]=="component:detached-intervention-construction" for w in comp["authored_witnesses"]["witnesses"])
+          witnesses=comp["authored_witnesses"]
+          endpoint_visible=any(w["kind"]=="NEW_AUTHORED_ENDPOINT" and w["target_claim_id"]=="component:detached-intervention-construction" for w in witnesses["witnesses"])
+          assert witnesses["counts"]["NEW_AUTHORED_ENDPOINT"]==1,witnesses
+          assert endpoint_visible or (witnesses["omitted"]>0 and witnesses["status"]=="PARTIAL"),witnesses
+          assert any(r["object"]=="component:detached-intervention-construction" and r["subject"]=="cap:detached-knowledge-intervention-construction" for r in json.loads(operands[k1])["relations"])
           assert git("status","--porcelain=v1","--untracked-files=all","-z",cwd=active)==status
           assert git("ls-files","--stage","-z",cwd=active)==index
           assert all((active/m.split("#")[0]).read_bytes()==operands[m.split("#")[1]] for m in mappings)
@@ -73,7 +77,7 @@ jobs:
           assert not q["active_checkout_changed"] and not q["candidate_bytes_indexed"] and not q["action_authorized"]
           result={"base":base,"draft_revision":e["DRAFT"],"patch_sha256":q["patch_sha256"],"patch_bytes":q["patch_bytes"],
                   "inputs":q["inputs"],"a":comp["a"]["status"],"b":comp["b"]["status"],"joint":comp["joint_status"],
-                  "witnesses":comp["authored_witnesses"]["counts"]}
+                  "witnesses":witnesses["counts"],"witnesses_omitted":witnesses["omitted"],"endpoint_visible":endpoint_visible}
           print("ACTUAL_SELF_USE_CONSTRUCTION="+json.dumps(result))
           (p/"self-use.json").write_text(json.dumps(result,sort_keys=True))
           with temporary_commit_checkout(root,base) as verified:
