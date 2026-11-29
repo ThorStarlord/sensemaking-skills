@@ -16,7 +16,7 @@ from typing import Any
 
 from . import __version__
 from .code_provenance import code_provenance_lines
-from .reentry_context import continuity_inventory, selected_receipts
+from .reentry_context import continuity_inventory, selected_committed_claims, selected_receipts
 from .harness_adapters import CANONICAL_HARNESS_TARGETS, get_harness_adapter
 from .semantic_architecture.worktree_context import guarded_git_text
 from .setup_skills import (
@@ -342,7 +342,8 @@ def _prompt(
     has_speculative_paths = bool(
         ci["detached_proposal_files"]["total"] or ci["historical_json_records"]["total"]
     )
-    if (continuity["selected_receipts"] or ci["receipt_files"]["total"]
+    if (continuity["selected_receipts"] or continuity.get("selected_claims")
+            or ci["receipt_files"]["total"]
             or ci["knowledge_files"]["total"] or ci["strategic_history"]["total"]
             or has_speculative_paths):
         lines.extend([
@@ -364,6 +365,16 @@ def _prompt(
             "When available, use the existing semantic workspace-query search for",
             "the current question (source-pinned lexical candidates, not relevance proof),",
             "and product-outline or method context only when decision-relevant.",
+        ])
+    if continuity.get("selected_claims"):
+        lines.extend([
+            "",
+            "Explicit claim-directed continuation: read selected_claims in handoff.json.",
+            "These are nominated committed records, not newly validated knowledge,",
+            "selected work, applicability or permission. Inspect the original pack at",
+            "its recorded target_ref, cited evidence and current source before use.",
+            "No prebuilt semantic index is required for these exact source anchors.",
+            "Missing, ambiguous or bounded claims are NOT_ASSESSED; read original sources.",
         ])
     if ci["receipt_files"].get("path_selection") == "LEXICOGRAPHIC_ENDS":
         lines.extend([
@@ -517,6 +528,11 @@ def _render_markdown(payload: dict[str, Any]) -> str:
         )
     for receipt in continuity["selected_receipts"]:
         lines.append(f"- Selected receipt: `{receipt['path']}` ({receipt['validation']})")
+    for record in continuity.get("selected_claims", []):
+        lines.append(
+            f"- Selected committed claim: `{record['path']}#{record['claim_id']}` "
+            f"at `{record['target_ref']}` ({record['status']})"
+        )
     lines.extend([
         "",
         "## How to use",
@@ -550,6 +566,7 @@ def prepare_handoff(
     skill_path: str | Path | None = None,
     expected_source_ref: str | None = None,
     resume_from: tuple[str, ...] = (),
+    resume_claims: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Write a verified handoff and return its payload."""
 
@@ -571,6 +588,11 @@ def prepare_handoff(
     )
     continuity = {"inventory": continuity_inventory(target),
                   "selected_receipts": selected_receipts(target, resume_from)}
+    git = _git_facts(target)
+    if resume_claims:
+        continuity["selected_claims"] = selected_committed_claims(
+            target, git["head"] or "", resume_claims,
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
     for name in ("handoff.json", "handoff.md"):
         destination = output_dir / name
@@ -586,7 +608,7 @@ def prepare_handoff(
         "continuity": continuity,
         "target": {
             "path": str(target),
-            "git": _git_facts(target),
+            "git": git,
             "inventory": _target_inventory(target, continuity["inventory"]),
         },
         "installed_skill": skill,
@@ -599,7 +621,9 @@ def prepare_handoff(
         "analysis_performed": False,
         "semantic_truth_established": False,
         "action_authorized": False,
-        "limits": list(_LIMITS),
+        "limits": list(_LIMITS) + ([
+            "Selected claims are bounded authored records from explicit regular pack paths at sampled target HEAD; no working-tree bytes or derived index. Pack-wide and cross-pack admission, cited evidence, relevance, semantic currentness and authority are not verified.",
+        ] if resume_claims else []),
     }
     payload["prompt"] = _prompt(
         skill, target, output_dir, question,
