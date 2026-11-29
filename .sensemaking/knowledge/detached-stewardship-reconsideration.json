@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "decision:review-detached-stewardship-reconsideration-20261129",
+      "kind": "decision",
+      "statement": "Consequence-informed decision review at a93d16a2a2: retain_with_limitation for poss:detached-possibility-stewardship. The original November 27 review remains warranted in its narrow scope. Actual later focused-evolution detached review production and preflight, the observed separate-checkout relative-path failure and the target-rooted repair augment the prior DTR evidence. The two active assessments remain PARTIALLY_OBSERVED. Retain the bounded capability and use existing producers for genuinely new attributed reviews rather than recreate the earlier decision. No broader promotion or new lifecycle engine is warranted.",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-detached-stewardship-reconsideration.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-stewardship-reconsideration.json",
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/detached-stewardship-value-review.json",
+        "file:.sensemaking/knowledge/possibility-value-feedback-detached-stewardship.json"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "concept": "DecisionReview",
+        "review_of": "poss:detached-possibility-stewardship",
+        "disposition": "retain_with_limitation",
+        "basis": "The original November 27 review remains warranted in its narrow scope. Actual later focused-evolution detached review production and preflight, the observed separate-checkout relative-path failure and the target-rooted repair augment the prior DTR evidence. The two active assessments remain PARTIALLY_OBSERVED. Retain the bounded capability and use existing producers for genuinely new attributed reviews rather than recreate the earlier decision. No broader promotion or new lifecycle engine is warranted.",
+        "conditions": "Use tracked detached draft, exact logical destination, explicit target repo, separate reviewed final-path preflight and authorization. Treat indexed assessment membership as a prompt, not a currentness verdict. Reconsider if actual consumers cannot recover/check a draft without active-namespace materialization or total overhead becomes disproportionate.",
+        "counterevidence": "Old contained absolute or target-CWD invocation worked; earlier agents knew exact draft paths. No independent later-agent use, comparative cost, accidental inclusion incidence or causal judgment benefit has been measured. Historical prediction and prior review retain their own evidence and identity.",
+        "claim_ceiling": "One attributable same-agent reconsideration with enriched grounds and unchanged scoped disposition, not independent cognition, measured productivity, causal benefit, policy promotion or authority.",
+        "source_revision": "a93d16a2a242045308b7d93c54664bfdc4501ab1",
+        "actor": "active ChatGPT coding agent",
+        "consequence_refs": [
+          "conseq:detached-stewardship-value"
+        ],
+        "assessment_refs": [
+          "observation:detached-stewardship-value-20261127",
+          "observation:detached-stewardship-later-review-preflight-20261129"
+        ],
+        "method_ref": "lesson:separate-construction-from-learning-qualification-gates",
+        "agent_owned": true
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:decision-review-detached-stewardship-reconsideration-20261129-references-possibility",
+      "subject": "decision:review-detached-stewardship-reconsideration-20261129",
+      "predicate": "references",
+      "object": "poss:detached-possibility-stewardship",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-stewardship-reconsideration.json",
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/detached-stewardship-value-review.json",
+        "file:.sensemaking/knowledge/possibility-value-feedback-detached-stewardship.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:decision-review-detached-stewardship-reconsideration-20261129-references-consequence-1",
+      "subject": "decision:review-detached-stewardship-reconsideration-20261129",
+      "predicate": "references",
+      "object": "conseq:detached-stewardship-value",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-stewardship-reconsideration.json",
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/detached-stewardship-value-review.json",
+        "file:.sensemaking/knowledge/possibility-value-feedback-detached-stewardship.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:decision-review-detached-stewardship-reconsideration-20261129-references-assessment-1",
+      "subject": "decision:review-detached-stewardship-reconsideration-20261129",
+      "predicate": "references",
+      "object": "observation:detached-stewardship-value-20261127",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-stewardship-reconsideration.json",
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/detached-stewardship-value-review.json",
+        "file:.sensemaking/knowledge/possibility-value-feedback-detached-stewardship.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:decision-review-detached-stewardship-reconsideration-20261129-references-assessment-2",
+      "subject": "decision:review-detached-stewardship-reconsideration-20261129",
+      "predicate": "references",
+      "object": "observation:detached-stewardship-later-review-preflight-20261129",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-stewardship-reconsideration.json",
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/detached-stewardship-value-review.json",
+        "file:.sensemaking/knowledge/possibility-value-feedback-detached-stewardship.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:decision-review-detached-stewardship-reconsideration-20261129-learned-from-method",
+      "subject": "decision:review-detached-stewardship-reconsideration-20261129",
+      "predicate": "learned_from",
+      "object": "lesson:separate-construction-from-learning-qualification-gates",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-detached-stewardship-reconsideration.json",
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/detached-stewardship-value-review.json",
+        "file:.sensemaking/knowledge/possibility-value-feedback-detached-stewardship.json"
+      ],
+      "epistemic_status": "declared"
+    }
+  ]
+}
