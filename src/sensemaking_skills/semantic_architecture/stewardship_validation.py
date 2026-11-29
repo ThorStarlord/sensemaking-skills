@@ -101,6 +101,25 @@ def inspect_knowledge_proposal(
     The result is a mechanical preflight, NEVER semantic review/acceptance.
     All referenced local evidence must be Git tracked even for dirty proposals.
     """
+    return _inspect_knowledge_proposals(repo_root, proposal, destination=destination)
+
+
+def inspect_knowledge_proposal_set(repo_root: Path, proposals: tuple[Path, ...]) -> dict:
+    """Validate an explicit set of working packs together, not a candidate commit."""
+    if not 2 <= len(proposals) <= 8:
+        raise ValueError("joint proposal preflight requires 2..8 distinct direct knowledge packs")
+    return _inspect_knowledge_proposals(
+        repo_root, proposals[0], additional_proposals=proposals[1:],
+    )
+
+
+def _inspect_knowledge_proposals(
+    repo_root: Path, proposal: Path, *, destination: Path | None = None,
+    additional_proposals: tuple[Path, ...] = (),
+) -> dict:
+    joint = bool(additional_proposals)
+    if joint and destination is not None:
+        raise ValueError("joint proposal preflight does not support detached destinations")
     root = repo_root.resolve()
     if not (root / ".git").exists():
         raise ValueError("target must be a Git checkout")
@@ -110,6 +129,12 @@ def inspect_knowledge_proposal(
         destination_path = path
     else:
         destination_path, relative = _safe_pack_path(root, destination)
+    selected = [(path, relative)]
+    if joint:
+        selected.extend(_safe_proposal(root, extra) for extra in additional_proposals)
+    selected_names = {name for _, name in selected}
+    if len(selected_names) != len(selected):
+        raise ValueError("joint proposal preflight requires distinct direct knowledge packs")
     target_ref = _git(root, "rev-parse", "HEAD")
     committed = set(filter(None, _git(root, "ls-tree", "-r", "-z", "--name-only", "HEAD").split(chr(0))))
     tracked = set(filter(None, _git(root, "ls-files", "-z").split("\0")))
@@ -125,19 +150,38 @@ def inspect_knowledge_proposal(
         if destination_path.exists() or any(conflicts(name) for name in committed | tracked):
             raise ValueError("detached draft requires a new unoccupied knowledge destination")
     worktree_clean = not bool(_git(root, "--no-optional-locks", "status", "--porcelain", "--untracked-files=all"))
-    proposal_bytes = path.read_bytes()
-    if len(proposal_bytes) > _MAX_PROPOSAL_BYTES:
-        raise ValueError("proposal exceeds 512 KiB")
-    data = json.loads(proposal_bytes.decode("utf-8"))
-    if not isinstance(data, dict) or set(data) != {"schema_version", "claims", "relations"}:
-        raise ValueError("proposal must contain exactly schema_version, claims and relations")
-    if data["schema_version"] not in AUTHORED_SCHEMA_VERSIONS or not isinstance(data["claims"], list) or not isinstance(data["relations"], list):
-        raise ValueError("proposal must use an authored semantic schema_version (1 or 2) with array records")
-    if len(data["claims"]) > 500 or len(data["relations"]) > 1000:
-        raise ValueError("proposal exceeds authored record limits")
-    version = data["schema_version"]
-    claims = [read_authored_claim(item, source_ref=f"file:{relative}", schema_version=version) for item in data["claims"]]
-    relations = [read_authored_relation(item, source_ref=f"file:{relative}", schema_version=version) for item in data["relations"]]
+    claims = []
+    relations = []
+    pack_records = []
+    proposal_bytes = b""
+    for selected_path, selected_relative in selected:
+        raw = selected_path.read_bytes()
+        if len(raw) > _MAX_PROPOSAL_BYTES:
+            raise ValueError("proposal exceeds 512 KiB")
+        if selected_relative == relative:
+            proposal_bytes = raw
+        data = json.loads(raw.decode("utf-8"))
+        if not isinstance(data, dict) or set(data) != {"schema_version", "claims", "relations"}:
+            raise ValueError("proposal must contain exactly schema_version, claims and relations")
+        if data["schema_version"] not in AUTHORED_SCHEMA_VERSIONS or not isinstance(data["claims"], list) or not isinstance(data["relations"], list):
+            raise ValueError("proposal must use an authored semantic schema_version (1 or 2) with array records")
+        if len(data["claims"]) > 500 or len(data["relations"]) > 1000:
+            raise ValueError("proposal exceeds authored record limits")
+        version = data["schema_version"]
+        claims.extend(read_authored_claim(
+            item, source_ref=f"file:{selected_relative}", schema_version=version,
+        ) for item in data["claims"])
+        relations.extend(read_authored_relation(
+            item, source_ref=f"file:{selected_relative}", schema_version=version,
+        ) for item in data["relations"])
+        if joint:
+            pack_records.append({
+                "proposal": selected_relative,
+                "proposal_sha256": hashlib.sha256(raw).hexdigest(),
+                "operation": "UPDATE_EXISTING" if selected_relative in committed else "ADD_NEW",
+                "claims_checked": len(data["claims"]),
+                "relations_checked": len(data["relations"]),
+            })
     evidence: set[str] = set()
     for item in [*claims, *relations]:
         for ref in item.evidence_refs:
@@ -153,9 +197,9 @@ def inspect_knowledge_proposal(
             _source(root, tracked, item.authority_ref)
             evidence.add(item.authority_ref)
 
-    # This is a SINGLE-PACK draft preflight, not a prospective commit.
-    # The selected file and referenced, index-tracked evidence use WORKTREE bytes;
-    # other authored packs use committed HEAD bytes (not their dirty overlays).
+    # This is a scoped draft preflight, not a prospective commit.
+    # Only explicitly selected files and referenced, index-tracked evidence
+    # use WORKTREE bytes; all other authored packs use committed HEAD bytes.
     candidate_ids = {item.id for item in claims}
     if len(candidate_ids) != len(claims):
         raise ValueError("duplicate authored claim ids")
@@ -190,11 +234,11 @@ def inspect_knowledge_proposal(
         if not name.startswith(".sensemaking/knowledge/") or not name.endswith(".json"):
             continue
         other = _head_pack(root, name)
-        if name == relative:
-            previous_ids = {
+        if name in selected_names:
+            previous_ids.update(
                 record["id"] for record in other["claims"]
                 if isinstance(record, dict) and isinstance(record.get("id"), str)
-            }
+            )
             continue
         for record in other["claims"]:
             if not isinstance(record, dict) or not isinstance(record.get("id"), str):
@@ -224,13 +268,13 @@ def inspect_knowledge_proposal(
     for item in claims:
         if item.id in external_claim_origins:
             raise ValueError(
-                f"duplicate claim id across packs: {item.id} in {relative} "
+                f"duplicate claim id across packs: {item.id} in {item.source_ref.removeprefix('file:')} "
                 f"conflicts with committed {external_claim_origins[item.id]}"
             )
     for item in relations:
         if item.id in external_relation_origins:
             raise ValueError(
-                f"duplicate relation id across packs: {item.id} in {relative} "
+                f"duplicate relation id across packs: {item.id} in {item.source_ref.removeprefix('file:')} "
                 f"conflicts with committed {external_relation_origins[item.id]}"
             )
 
@@ -309,9 +353,10 @@ def inspect_knowledge_proposal(
         root, "diff", "--cached", "--name-only", "-z", "--", ".sensemaking/knowledge",
     ).split(chr(0))))
     return {
-        "code": "SEMANTIC_KNOWLEDGE_PROPOSAL_VALID",
+        "code": ("SEMANTIC_KNOWLEDGE_PROPOSAL_SET_VALID" if joint
+                 else "SEMANTIC_KNOWLEDGE_PROPOSAL_VALID"),
         "valid": True,
-        "proposal": source_relative,
+        **({"proposals": pack_records} if joint else {"proposal": source_relative}),
         **({
             "proposed_destination": relative,
             "destination_state": "ABSENT_AT_INSPECTION",
@@ -320,11 +365,12 @@ def inspect_knowledge_proposal(
         } if destination is not None else {}),
         "head_sha": target_ref,
         "worktree_clean": worktree_clean,
-        "validation_scope": "single_proposed_pack_against_HEAD_packs_and_worktree_evidence",
+        "validation_scope": ("explicit_proposed_pack_set_against_HEAD_packs_and_worktree_evidence"
+                             if joint else "single_proposed_pack_against_HEAD_packs_and_worktree_evidence"),
         "proposal_bytes_source": "working_file_not_staged_blob",
         "other_packs_source": "committed_HEAD_only",
-        "staged_other_packs_ignored": sorted(staged_packs - {relative}),
-        "dirty_other_packs_ignored": sorted(dirty_packs - {relative}),
+        "staged_other_packs_ignored": sorted(staged_packs - selected_names),
+        "dirty_other_packs_ignored": sorted(dirty_packs - selected_names),
         "affected_incoming_relations_checked": len(incoming_relations),
         "structural_path_endpoints_only": sorted(
             (needed - candidate_ids) & (path_only_ids - set(external_kinds))
@@ -343,9 +389,11 @@ def inspect_knowledge_proposal(
                 "Detached draft bytes are checked as a new pack at the explicit destination; neither file is written, staged, moved or promoted.",
                 "The digest identifies the checked draft bytes only; recheck current evidence, HEAD, destination and final pack before review.",
             ] if destination is not None else []),
-            "Selected proposal and index-tracked cited evidence use CURRENT WORKTREE bytes, not staged content.",
+            ("Explicit selected proposals and index-tracked cited evidence use CURRENT WORKTREE bytes, not staged content."
+             if joint else "Selected proposal and index-tracked cited evidence use CURRENT WORKTREE bytes, not staged content."),
             "Other authored knowledge packs use committed HEAD bytes; dirty, deleted or untracked other packs are ignored.",
-            "Only relationships referencing this pack are checked across pack boundaries; unrelated pack defects are not assessed.",
+            ("Only relationships referencing the selected pack set are checked across pack boundaries; unrelated pack defects are not assessed."
+             if joint else "Only relationships referencing this pack are checked across pack boundaries; unrelated pack defects are not assessed."),
             "File/directory endpoint existence does not show that a chosen structural build indexes those records.",
             "No prospective commit, default/structural/import build configuration or SQLite persistence was validated.",
             "Schema/path checks are not semantic truth, owner intent or behavioral verification.",

@@ -2,8 +2,8 @@
 
 This composition applies bounded regular-file text modifications in a
 disposable exact-commit checkout. Explicit source/knowledge co-design admits
-new files and one proposed pack, without indexing or executing patched bytes.
-An explicit existing-pack update reuses the same disposable index.
+new files and explicit proposed packs, without indexing or executing patched bytes.
+Explicit single-pack or joint co-design reuses the same disposable index.
 """
 from __future__ import annotations
 
@@ -32,7 +32,9 @@ from .semantic_architecture.prospective_source import (
 )
 from .semantic_architecture.prospective_stage import project_call_contract_stage
 from .semantic_architecture.source_relationships import build_committed_direct_reference_set
-from .semantic_architecture.stewardship_validation import inspect_knowledge_proposal
+from .semantic_architecture.stewardship_validation import (
+    inspect_knowledge_proposal, inspect_knowledge_proposal_set,
+)
 from .semantic_architecture.worktree_context import (
     _configured_external_filters, changed_paths_since_indexed_ref,
     guarded_git_text,
@@ -110,9 +112,11 @@ def _check_candidate_filters(root: Path, paths: list[str]) -> None:
 def _patch_paths(
     root: Path, patch: bytes, tracked: set[str], sha: str, *,
     knowledge_proposal: str | None = None, existing_pack: bool = False,
+    knowledge_pack_set: tuple[str, ...] = (),
 ) -> tuple[list[str], set[str]]:
+    co_design = knowledge_proposal is not None or bool(knowledge_pack_set)
     summary = _apply_git(root, patch, "--summary").decode("utf-8").splitlines()
-    if summary and (knowledge_proposal is None or any(
+    if summary and (not co_design or any(
         not line.lstrip().startswith("create mode 100644 ") for line in summary
     )):
         raise ValueError("patch rehearsal supports text modifications only, not structural changes")
@@ -134,7 +138,7 @@ def _patch_paths(
             raise ValueError("patch rehearsal requires contained existing tracked non-control files")
         if path in tracked:
             _source(root, tracked, path)
-        elif knowledge_proposal is not None:
+        elif co_design:
             _new_file_path(root, path)
             added.add(path)
         else:
@@ -144,10 +148,13 @@ def _patch_paths(
         raise ValueError("patch rehearsal requires 1..8 distinct changed files")
     if len(summary) != len(added):
         raise ValueError("patch rehearsal could not reconcile new-file scope")
-    if knowledge_proposal is not None:
+    if co_design:
         pack_paths = {path for path in paths
                       if path.casefold().startswith(".sensemaking/knowledge/")}
-        if existing_pack:
+        if knowledge_pack_set:
+            if pack_paths != set(knowledge_pack_set):
+                raise ValueError("joint co-design requires exactly the explicit changed knowledge pack set")
+        elif existing_pack:
             if pack_paths != {knowledge_proposal} or knowledge_proposal in added:
                 raise ValueError("co-design update requires exactly one existing explicit knowledge pack")
         elif pack_paths != {knowledge_proposal} or knowledge_proposal not in added:
@@ -468,6 +475,7 @@ def rehearse_patch(
     claim_evidence: str | None = None,
     claim_evidence_set: tuple[str, ...] = (),
     include_claim_relation_delta: bool = False,
+    knowledge_pack_set: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Apply a bounded candidate patch and compose existing BASE review evidence."""
     if not 1 <= limit <= 100:
@@ -519,6 +527,17 @@ def rehearse_patch(
         raise ValueError("--knowledge-proposal and --knowledge-update are mutually exclusive")
     selected_pack = knowledge_update if knowledge_update is not None else knowledge_proposal
     updating = knowledge_update is not None
+    co_design = selected_pack is not None or bool(knowledge_pack_set)
+    if knowledge_pack_set:
+        if selected_pack is not None:
+            raise ValueError("--knowledge-pack is separate from the single-pack co-design options")
+        if not 2 <= len(knowledge_pack_set) <= _MAX_FILES or len(set(knowledge_pack_set)) != len(knowledge_pack_set):
+            raise ValueError("--knowledge-pack requires 2..8 distinct direct knowledge packs")
+        if any(not is_repository_file_path(path)
+               or len(path.split("/")) != 3
+               or path.split("/")[:2] != [".sensemaking", "knowledge"]
+               or not path.endswith(".json") for path in knowledge_pack_set):
+            raise ValueError("--knowledge-pack requires direct .sensemaking/knowledge/*.json paths")
     if include_claim_relation_delta and (
         selected_pack is None or (claim_evidence is None and not claim_evidence_set)
     ):
@@ -540,7 +559,7 @@ def rehearse_patch(
         checkout, tracked = verified_tracked_sources(checkout, sha)
         paths, added = _patch_paths(
             checkout, patch, tracked, sha, knowledge_proposal=selected_pack,
-            existing_pack=updating,
+            existing_pack=updating, knowledge_pack_set=knowledge_pack_set,
         )
         if source_path is not None and source_path not in paths:
             raise ValueError("--source-path must name an actual changed Python file in the patch")
@@ -552,13 +571,13 @@ def rehearse_patch(
                   for path in paths}
         # Only the disposable worktree's own index is modified in co-design.
         # Git may retain candidate blobs in the shared object store.
-        apply_options = ("--index",) if selected_pack is not None else ()
+        apply_options = ("--index",) if co_design else ()
         _apply_git(checkout, patch, *apply_options, "--check")
         _apply_git(checkout, patch, *apply_options)
         changes = changed_paths_since_indexed_ref(checkout, sha)
         if changes["paths"] != frozenset(paths) or changes["untracked"]:
             raise ValueError("rehearsed patch changed paths outside the declared scope")
-        if selected_pack is not None:
+        if co_design:
             if changes["staged"] != frozenset(paths) or changes["unstaged"]:
                 raise ValueError("co-design overlay differs from its verified disposable index")
             _verify_staged_scope(checkout, sha, paths, added)
@@ -579,7 +598,7 @@ def rehearse_patch(
                 "after_sha256": hashlib.sha256(raw).hexdigest(),
                 "python_syntax": "NOT_ASSESSED",
             }
-            if selected_pack is not None:
+            if co_design:
                 item["change_kind"] = "ADDED" if path in added else "MODIFIED"
             if item["after_sha256"] == item["before_sha256"]:
                 raise ValueError(f"rehearsed file has no byte change: {path}")
@@ -754,7 +773,50 @@ def rehearse_patch(
         review["workspace_index"]["index_path"] = None
         review["workspace_index"]["repository_identity_source"] = label_source
         candidate_knowledge = None
+        candidate_knowledge_set = None
         claim_relation_delta = None
+        if knowledge_pack_set:
+            pack_files = {item["path"]: item for item in files
+                          if item["path"] in knowledge_pack_set}
+            pack_records = [{
+                "proposal": name,
+                "operation": "ADD_NEW" if name in added else "UPDATE_EXISTING",
+                "base_proposal_sha256": pack_files[name]["before_sha256"],
+                "proposal_sha256": pack_files[name]["after_sha256"],
+            } for name in knowledge_pack_set]
+            candidate_knowledge_set = {
+                "proposals": pack_records, "status": "NOT_VALIDATED",
+                "validation": None, "reason": None,
+                "accepted": False, "action_authorized": False,
+            }
+            try:
+                validation = inspect_knowledge_proposal_set(
+                    checkout, tuple(Path(name) for name in knowledge_pack_set),
+                )
+            except (ValueError, OSError, UnicodeError, RuntimeError, TypeError, KeyError, subprocess.TimeoutExpired) as exc:
+                candidate_knowledge_set["reason"] = str(exc)[:500]
+            else:
+                witnesses = [
+                    (row["proposal"], row["proposal_sha256"], row["operation"])
+                    for row in validation["proposals"]
+                ]
+                expected = [
+                    (row["proposal"], row["proposal_sha256"], row["operation"])
+                    for row in pack_records
+                ]
+                if (validation["head_sha"] != sha or not validation["valid"]
+                        or validation["code"] != "SEMANTIC_KNOWLEDGE_PROPOSAL_SET_VALID"
+                        or validation["other_packs_source"] != "committed_HEAD_only"
+                        or validation["dirty_other_packs_ignored"]
+                        or validation["staged_other_packs_ignored"]
+                        or validation["action_authorized"] or witnesses != expected):
+                    raise ValueError("joint knowledge preflight did not preserve the intended scope")
+                candidate_knowledge_set["status"] = "MECHANICALLY_VALID"
+                candidate_knowledge_set["validation"] = validation
+            if (changed_paths_since_indexed_ref(checkout, sha) != changes
+                    or any(hashlib.sha256(_source(checkout, tracked, name).read_bytes()).hexdigest()
+                           != pack_files[name]["after_sha256"] for name in knowledge_pack_set)):
+                raise ValueError("co-design overlay changed during joint proposal preflight")
         if selected_pack is not None:
             selected_file = next(item for item in files if item["path"] == selected_pack)
             proposal_hash = selected_file["after_sha256"]
@@ -837,17 +899,23 @@ def rehearse_patch(
                 "disposable_index_used": True,
                 "candidate_objects_may_remain_in_shared_git_store": True}
                if selected_pack is not None else {}),
+            **({"candidate_knowledge_set": candidate_knowledge_set,
+                "disposable_index_used": True,
+                "candidate_objects_may_remain_in_shared_git_store": True}
+               if knowledge_pack_set else {}),
             "active_checkout_patch_applied": False,
             "target_code_executed": False, "tests_executed": False,
             "patched_bytes_indexed": False, "semantic_truth_established": False,
             "action_authorized": False, "explicit_limits": (
-                list(_LIMITS) if selected_pack is None else [
-                    ("Co-design update admits one existing direct knowledge pack and contained non-executable regular-file additions in existing directories, within the existing eight-path and 256 KiB budget." if updating else
+                list(_LIMITS) if not co_design else [
+                    ("Joint co-design admits exactly 2..8 nominated new or modified direct knowledge packs and contained non-executable regular-file additions in existing directories, within the existing eight-path and 256 KiB budget." if knowledge_pack_set else
+                     "Co-design update admits one existing direct knowledge pack and contained non-executable regular-file additions in existing directories, within the existing eight-path and 256 KiB budget." if updating else
                      "Co-design admits one new direct knowledge pack and contained non-executable regular-file additions in existing directories, within the existing eight-path and 256 KiB budget."),
                     "Deletion, rename, copy, mode change, binary, linked, Git control and filter-assigned candidate paths are refused.",
                     *list(_LIMITS[2:]),
                     "The candidate index and worktree are disposable; Git candidate objects may remain in the shared object store.",
-                    "Single-pack preflight reads candidate index-tracked evidence and committed HEAD packs only. MECHANICALLY_VALID is not accepted knowledge, a whole-candidate build or semantic correctness; NOT_VALIDATED includes unavailable checks.",
+                    ("Joint preflight reads only nominated candidate packs, candidate index-tracked evidence and other committed BASE packs. MECHANICALLY_VALID is not accepted knowledge, a whole-candidate build or semantic correctness; NOT_VALIDATED includes unavailable checks." if knowledge_pack_set else
+                     "Single-pack preflight reads candidate index-tracked evidence and committed HEAD packs only. MECHANICALLY_VALID is not accepted knowledge, a whole-candidate build or semantic correctness; NOT_VALIDATED includes unavailable checks."),
                 ]
             ),
         }
