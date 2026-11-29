@@ -343,12 +343,13 @@ def _prompt(
         ci["detached_proposal_files"]["total"] or ci["historical_json_records"]["total"]
     )
     if (continuity["selected_receipts"] or ci["receipt_files"]["total"]
-            or ci["knowledge_files"]["total"] or has_speculative_paths):
+            or ci["knowledge_files"]["total"] or ci["strategic_history"]["total"]
+            or has_speculative_paths):
         lines.extend([
             "",
             f"Returning engagement: inspect the continuity section of {output / 'handoff.json'}.",
-            "Read relevant original receipts and reviewed knowledge, recheck their",
-            "currentness, then re-warrant the strategic direction and responsibility.",
+            "Read relevant original receipts, strategic history and reviewed knowledge,",
+            "recheck their currentness, then re-warrant direction and responsibility.",
             "A valid prior receipt is historical evidence, not today's instructions",
             "or permission. Invalid/unavailable receipts require source recovery;",
             "do not silently treat them as absent or rewrite immutable history.",
@@ -371,6 +372,14 @@ def _prompt(
             "middle paths are omitted. Filename order is not chronology of updates,",
             "relevance, strategic precedence or authority. Enumerate the directory",
             "directly if the relevant path is missing; select receipts explicitly.",
+        ])
+    if ci["strategic_history"].get("path_selection") == "LEXICOGRAPHIC_ENDS":
+        lines.extend([
+            "",
+            "Strategic-history path hints show both filename-order ends within the path budget;",
+            "middle paths are omitted. Filename order is not chronology of updates,",
+            "relevance, strategic precedence or authority. Read the governing sources",
+            "and enumerate the history directory directly if the relevant path is missing.",
         ])
     if has_speculative_paths:
         lines.extend([
@@ -489,6 +498,7 @@ def _render_markdown(payload: dict[str, Any]) -> str:
         f"- Historical JSON records: {ci['historical_json_records']['total']} files",
         "- Speculative-record review state: NOT_ASSESSED (paths only; not a pending-work list)",
         f"- Receipt files: {ci['receipt_files']['total']} files",
+        f"- Strategic-history Markdown: {ci['strategic_history']['total']} files",
         "- Governing/strategic paths: " + (", ".join(ci["governing_paths"]) or "none detected"),
         "See handoff.json for bounded path lists and omissions.",
         "Explicit selected-receipt validation describes the current target, not historical truth.",
@@ -498,6 +508,12 @@ def _render_markdown(payload: dict[str, Any]) -> str:
             "- Receipt path hints: first and last 20 in filename order; "
             f"{ci['receipt_files']['omitted_count']} middle paths omitted. "
             "No relevance or chronology judgment."
+        )
+    if ci["strategic_history"].get("path_selection") == "LEXICOGRAPHIC_ENDS":
+        lines.append(
+            "- Strategic-history path hints: first and last 20 in filename order; "
+            f"{ci['strategic_history']['omitted_count']} middle paths omitted. "
+            "No relevance, chronology or strategic precedence judgment."
         )
     for receipt in continuity["selected_receipts"]:
         lines.append(f"- Selected receipt: `{receipt['path']}` ({receipt['validation']})")

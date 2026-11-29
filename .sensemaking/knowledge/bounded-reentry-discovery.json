@@ -75,6 +75,84 @@
         "scope": "One subsequent same-agent product-development choice using the prior prospective frame at exact canonical source.",
         "claim_ceiling": "Actual recovery and attributed decision-time consideration; not independent cognitive adaptation, causal decision improvement or comparative efficiency."
       }
+    },
+    {
+      "id": "conseq:bounded-strategic-history-discovery",
+      "kind": "hypothesis",
+      "statement": "A returning development agent can discover the two previously omitted November 29 reconstruction records through ordinary unselected handoff while preserving earlier governing history paths and the existing forty-path strategic-history budget, without automatic predecessor selection.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ],
+      "attributes": {
+        "concept": "ConsequenceHypothesis",
+        "source_possibility": "poss:verified-first-use-handoff",
+        "category": "benefit",
+        "analysis_ref": "artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "source_revision": "7804714db496d981c8d29229bb14bb0e72db1179",
+        "value_frame": {
+          "beneficiary": "Returning coding agent in sustained actual repository development.",
+          "criterion": "Remove the observed history-path omission at the existing forty-path category budget while preserving original governing history and no automatic selection.",
+          "comparison_baseline": "First-forty filename-order prefix of strategic Markdown history at the exact same committed target; ordinary directory enumeration remains viable.",
+          "expected_observation": "Same fixed BASE target and Skill, old prefix omits both recent reconstruction records; new first/last twenty of 56 contains both and original analysis/reconciliation, reports sixteen omitted, other inventories unchanged, zero auto-selected receipts and explicit valid selection preserved.",
+          "would_change_decision_if": "A decisive middle-range path is hidden, ordering suggests relevance/authority, or prior payloads regress.",
+          "cost_and_downside": "Replace twenty prefix hints with twenty tail hints at same bound; some formerly visible middle paths disappear."
+        },
+        "mechanism": "Reuse the existing two-ended date-prefixed path inventory for strategic-history Markdown; disclose omissions and invite governing-source inspection.",
+        "would_change_decision_if": "A decisive middle-range path is hidden, ordering suggests relevance/authority, or prior payloads regress.",
+        "claim_ceiling": "Distinct prospective historical-path criterion committed before construction; no observed or independent benefit yet."
+      }
+    },
+    {
+      "id": "decision:bounded-strategic-history-reentry-20261129",
+      "kind": "decision",
+      "statement": "Revise the prior receipt-only bounded re-entry choice: apply its existing two-ended path selection to strategic Markdown history after the previously untruncated inventory exceeded forty and omitted actual reconstruction records. Retain the earlier receipt result, other inventories, explicit receipt selection and generic locator rejection.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ],
+      "attributes": {
+        "scope": "Bounded engineering selection under ADR 0038 and existing Level-3 integrated lifecycle; history hints never select a predecessor.",
+        "decision_changed": "Earlier leave-other-inventories-unchanged scope is now revised specifically for strategic history; no change to general strategy or authority.",
+        "counterevidence": "Manual enumeration remains viable; middle paths can still be omitted; knowledge pack names are not date-prefixed, historical JSON not truncated at BASE.",
+        "claim_ceiling": "Source-grounded agent-owned reconsideration, not independently improved strategic judgment."
+      }
+    },
+    {
+      "id": "cap:bounded-strategic-history-reentry",
+      "kind": "capability",
+      "statement": "The existing returning handoff lists bounded first/last filename-order hints for both receipt and strategic-history Markdown inventories, with separate counts, omissions and no semantic predecessor selection; the prompt notices historical-only continuity.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/reentry_context.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md",
+        "file:GETTING_STARTED.md",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "At most forty path hints per category, no history contents read to select hints; other inventories, explicit receipt validation and authority boundaries unchanged.",
+        "claim_ceiling": "Source-inspected implementation; actual fixed-target consumer verification pending."
+      }
     }
   ],
   "relations": [
@@ -107,6 +185,111 @@
       "evidence_refs": [
         "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md"
       ]
+    },
+    {
+      "id": "rel:bounded-strategic-history-prediction",
+      "subject": "conseq:bounded-strategic-history-discovery",
+      "predicate": "references",
+      "object": "poss:verified-first-use-handoff",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ],
+      "epistemic_status": "hypothetical"
+    },
+    {
+      "id": "rel:bounded-strategic-history-prior-prediction",
+      "subject": "conseq:bounded-strategic-history-discovery",
+      "predicate": "references",
+      "object": "conseq:bounded-reentry-receipt-discovery",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:bounded-strategic-history-decision-prior-outcome",
+      "subject": "decision:bounded-strategic-history-reentry-20261129",
+      "predicate": "references",
+      "object": "observation:bounded-reentry-receipt-discovery-20261127",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:bounded-strategic-history-decision-prediction",
+      "subject": "decision:bounded-strategic-history-reentry-20261129",
+      "predicate": "references",
+      "object": "conseq:bounded-strategic-history-discovery",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:bounded-strategic-history-capability-decision",
+      "subject": "cap:bounded-strategic-history-reentry",
+      "predicate": "decided_by",
+      "object": "decision:bounded-strategic-history-reentry-20261129",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:bounded-strategic-history-capability-handoff",
+      "subject": "cap:bounded-strategic-history-reentry",
+      "predicate": "references",
+      "object": "cap:source-qualified-sustained-reentry",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:bounded-strategic-history-capability-goal",
+      "subject": "cap:bounded-strategic-history-reentry",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:artifacts/history/2026-11-27-experience-informed-strategic-selection.md",
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md",
+        "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
+      ],
+      "epistemic_status": "declared"
     }
   ]
 }

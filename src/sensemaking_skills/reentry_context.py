@@ -62,7 +62,7 @@ def _paths(
     truncated = len(paths) > _MAX_PATHS
     visible = paths[:_MAX_PATHS]
     if include_tail and truncated:
-        # Date-prefixed receipt names otherwise hide later-named records once
+        # Date-prefixed history names otherwise hide later-named records once
         # the prefix fills. Keep both ends within the original path budget.
         # Filename order is neither update chronology nor semantic relevance.
         prefix_count = _MAX_PATHS // 2
@@ -88,7 +88,9 @@ def continuity_inventory(target: Path) -> dict[str, Any]:
         "receipt_files": _paths(
             target, _RECEIPT_DIR, (".session.yaml", ".query.yaml"), include_tail=True,
         ),
-        "strategic_history": _paths(target, "artifacts/history", (".md",)),
+        "strategic_history": _paths(
+            target, "artifacts/history", (".md",), include_tail=True,
+        ),
         "governing_paths": [
             name for name in _GOVERNING
             if _contained(target, target / name) and (target / name).is_file()
