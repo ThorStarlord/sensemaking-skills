@@ -1,7 +1,8 @@
 """Read-only continuity inputs for the existing handoff.
 
-Only explicitly selected receipts are opened. Inventories describe working-tree
-paths, not a committed snapshot, relevance, authority or semantic adequacy.
+Only explicitly selected receipts and committed pack claims are opened.
+Inventories describe working-tree paths, not a committed snapshot, relevance,
+authority or semantic adequacy.
 Detached proposals and historical JSON records are path hints only: neither
 review nor pending work is inferred. The canonical validator owns receipt
 validity. No implicit history-wide content scan.
@@ -234,3 +235,113 @@ def selected_receipts(target: Path, names: tuple[str, ...]) -> list[dict[str, An
                 pass  # Original remains readable; no projection is claimed.
         records.append(record)
     return records
+
+
+# Claim-directed continuation is separate from receipt validation and path
+# inventory. It is deliberately a literal pack/claim address, not a locator
+# or a second semantic index.
+_MAX_CLAIM_PACK_BYTES = 512 * 1024
+_MAX_CLAIM_BYTES = 32 * 1024
+_PACK_PATH = re.compile(r"\.sensemaking/knowledge/[a-zA-Z0-9_.-]+\.json\Z")
+
+
+def selected_committed_claims(
+    target: Path, revision: str, addresses: tuple[str, ...],
+) -> list[dict[str, Any]]:
+    """Read only explicitly named claims from regular files at sampled HEAD.
+
+    Other pack identities, cross-pack relations and source truth are not
+    checked. Do not open a worktree file, detached draft or derived cache.
+    """
+    from .semantic_architecture.knowledge import (
+        AUTHORITY_KINDS, CLAIM_KINDS, EPISTEMIC_STATES, ID_PATTERN,
+        V2_CLAIM_KINDS, read_authored_claim,
+    )
+    from .semantic_architecture.source_access import committed_regular_file_status
+    from .semantic_architecture.worktree_context import guarded_git_text
+
+    if not 1 <= len(addresses) <= _MAX_SELECTED or len(set(addresses)) != len(addresses):
+        raise ValueError("select 1..5 distinct committed pack#claim addresses")
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("claim continuation requires an exact 40-character Git HEAD")
+    if Path(guarded_git_text(target, "rev-parse", "--show-toplevel").strip()).resolve() != target:
+        raise ValueError("claim continuation requires the target checkout root")
+    parsed = []
+    for address in addresses:
+        path, sep, identifier = address.partition("#")
+        if (not sep or not _PACK_PATH.fullmatch(path)
+                or not ID_PATTERN.fullmatch(identifier)):
+            raise ValueError("resume-claim must name .sensemaking/knowledge/PACK.json#CLAIM_ID")
+        parsed.append((path, identifier))
+
+    packs: dict[str, tuple[str, str | None, str | None, dict | None]] = {}
+    result = []
+    for path, identifier in parsed:
+        if path not in packs:
+            status = committed_regular_file_status(target, revision, path)
+            oid = digest = None
+            data = None
+            if status == "REGULAR_FILE":
+                oid = guarded_git_text(target, "rev-parse", f"{revision}:{path}").strip()
+                if not re.fullmatch(r"[0-9a-f]{40}", oid):
+                    raise ValueError("cannot establish committed pack blob identity")
+                size = int(guarded_git_text(target, "cat-file", "-s", oid).strip())
+                if size > _MAX_CLAIM_PACK_BYTES:
+                    status = "PACK_EXCEEDS_BOUND"
+                else:
+                    try:
+                        raw = guarded_git_text(target, "cat-file", "blob", oid, errors="strict")
+                        encoded = raw.encode("utf-8")
+                        if len(encoded) != size:
+                            raise ValueError("committed pack byte length mismatch")
+                        digest = hashlib.sha256(encoded).hexdigest()
+                        data = json.loads(raw)
+                        if (not isinstance(data, dict)
+                                or set(data) != {"schema_version", "claims", "relations"}
+                                or type(data["schema_version"]) is not int
+                                or data["schema_version"] not in (1, 2)
+                                or not isinstance(data["claims"], list)
+                                or not isinstance(data["relations"], list)):
+                            raise ValueError("invalid committed pack container")
+                    except (ValueError, UnicodeError, TypeError, RecursionError):
+                        status = "PACK_NOT_INSPECTABLE"
+                        data = None
+            packs[path] = status, oid, digest, data
+
+        status, oid, digest, data = packs[path]
+        record: dict[str, Any] = {
+            "path": path, "claim_id": identifier, "target_ref": revision,
+            "git_blob": oid, "sha256": digest,
+            "source_basis": "EXACT_COMMITTED_PACK",
+            "status": "NOT_ASSESSED", "reason": status,
+            "claim": None, "relevance_established": False,
+            "semantic_truth_established": False, "action_authorized": False,
+        }
+        if data is not None:
+            matches = [c for c in data["claims"]
+                       if isinstance(c, dict) and c.get("id") == identifier]
+            if len(matches) != 1:
+                record["reason"] = "CLAIM_NOT_FOUND" if not matches else "AMBIGUOUS_IN_PACK"
+            else:
+                try:
+                    claim = matches[0]
+                    parsed_claim = read_authored_claim(
+                        claim, source_ref="file:" + path,
+                        schema_version=data["schema_version"],
+                    )
+                    if (parsed_claim.kind not in CLAIM_KINDS | V2_CLAIM_KINDS
+                            or parsed_claim.epistemic_status not in EPISTEMIC_STATES
+                            or parsed_claim.authority_kind not in AUTHORITY_KINDS
+                            or not isinstance(parsed_claim.statement, str)
+                            or not parsed_claim.statement.strip()
+                            or not isinstance(parsed_claim.authority_ref, str)
+                            or not parsed_claim.authority_ref.strip()):
+                        raise ValueError("invalid selected authored claim fields")
+                    if len(json.dumps(claim, ensure_ascii=True, allow_nan=False).encode("utf-8")) > _MAX_CLAIM_BYTES:
+                        record["reason"] = "CLAIM_EXCEEDS_BOUND"
+                    else:
+                        record.update(status="PROJECTED", reason=None, claim=claim)
+                except (ValueError, TypeError, KeyError, RecursionError):
+                    record["reason"] = "CLAIM_NOT_INSPECTABLE"
+        result.append(record)
+    return result

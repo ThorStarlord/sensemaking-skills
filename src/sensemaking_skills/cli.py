@@ -253,8 +253,9 @@ def _history_payload(snapshot: CampaignSnapshot) -> dict[str, Any]:
 )
 @click.option("--expected-source-ref", default=None, help="Intended full Git commit ID for the Skill")
 @click.option("--resume-from", multiple=True, help="Select a target-relative session receipt (repeat up to five times)")
+@click.option("--resume-claim", "resume_claims", multiple=True, help="Select an exact committed .sensemaking/knowledge/PACK.json#CLAIM_ID (up to five)")
 @click.option("--json", "output_json", is_flag=True)
-def handoff(repo, output, question, harness, scope, skill_path, expected_source_ref, resume_from, output_json):
+def handoff(repo, output, question, harness, scope, skill_path, expected_source_ref, resume_from, resume_claims, output_json):
     """Prepare a first-use or returning handoff to the installed using-sensemaking Skill.
 
     The command verifies the installed entrypoint Skill, inventories the target
@@ -271,6 +272,7 @@ def handoff(repo, output, question, harness, scope, skill_path, expected_source_
             skill_path=skill_path,
             expected_source_ref=expected_source_ref,
             resume_from=resume_from,
+            resume_claims=resume_claims,
         )
     except (ValueError, OSError) as exc:
         raise click.ClickException(str(exc)) from exc
@@ -319,8 +321,9 @@ def handoff(repo, output, question, harness, scope, skill_path, expected_source_
 )
 @click.option("--expected-source-ref", default=None, help="Intended full Git commit ID for the Skill")
 @click.option("--resume-from", multiple=True, help="Select a target-relative session receipt (repeat up to five times)")
+@click.option("--resume-claim", "resume_claims", multiple=True, help="Select an exact committed .sensemaking/knowledge/PACK.json#CLAIM_ID (up to five)")
 @click.option("--json", "output_json", is_flag=True)
-def analyze(repo, output, question, harness, scope, skill_path, expected_source_ref, resume_from, output_json):
+def analyze(repo, output, question, harness, scope, skill_path, expected_source_ref, resume_from, resume_claims, output_json):
     """Compatibility alias for handoff; the CLI does not analyze semantics.
 
     The stable command name is retained for the Version 1.0 surface. Use
@@ -343,6 +346,7 @@ def analyze(repo, output, question, harness, scope, skill_path, expected_source_
             skill_path=skill_path,
             expected_source_ref=expected_source_ref,
             resume_from=resume_from,
+            resume_claims=resume_claims,
         )
     except (ValueError, OSError) as exc:
         raise click.ClickException(str(exc)) from exc
