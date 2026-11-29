@@ -1946,6 +1946,17 @@ For source-pinned indexing, commit the reviewed source/knowledge changes and reb
 
 ## Committed-change product and architecture review context
 
+For an authored `symbol:path/to/file.py#definition` revisit condition on a
+changed committed file, reconsideration uses the existing paired source
+comparison's unique, visible definition on each side with complete reported
+behavior fields. The nested comparison status and exact definition source
+hashes are qualified separately from unrelated file, caller and guard inventory
+limits; wider truncation remains disclosed. Ambiguous, unavailable or locally
+truncated definition comparisons remain NOT_ASSESSED. An equal definition is
+not evidence that its helpers, imported bindings or transitive behavior are
+unchanged. Working-only symbol changes are not inspected.
+
+
 The existing review command composes its product outline, committed and opt-in
 working-path overlap, and independently bounded file contexts from one checked
 BASE operand in one read transaction. Cache admission and separate committed
