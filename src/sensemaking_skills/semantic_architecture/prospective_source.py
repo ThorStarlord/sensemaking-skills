@@ -227,6 +227,7 @@ def build_changed_file_guard_consumer_context(
     )
     return context
 
+
 def build_unchanged_file_guard_consumer_context(
     base_symbol: Mapping[str, Any] | None,
     overlay_sources: Mapping[str, bytes | None],
@@ -288,7 +289,7 @@ def build_unchanged_file_guard_consumer_context(
         unverified += rejected
         context["files"].append({
             "path": path,
-            "origin": "COMMITTED_BASE_AND_VERIFIED_OVERLAY",
+            "origin": "COMMITTED_BASE_CALL_DIGEST_AND_OVERLAY_SOURCE_CHECK",
             "overlay_sha256": digest,
             "base_call_source_sha256": sorted({
                 call["source_sha256"] for ref in occurrences
@@ -327,4 +328,3 @@ def build_unchanged_file_guard_consumer_context(
         else "OBSERVED_SYNTAX"
     )
     return context
-
