@@ -194,6 +194,22 @@
         "source_revision": "9b9444fa48ba9eefe442f92f40dbac139afea221",
         "claim_ceiling": "Source-inspected historical authored entries, not semantic correctness or independent judgment benefit."
       }
+    },
+    {
+      "id": "observation:actual-prospective-claim-set-evidence-20261128",
+      "kind": "observation",
+      "statement": "Actual hosted execution 46209525500 verified two historical two-claim partitions against independent single-claim results and committed fingerprints/entries. Different unchanged packs: four invariant/three changed sources per claim, five shared paths, six uncached/two cached requests. Shared changed pack: five invariant/two changed per claim, seven shared paths, six uncached/six cached requests. All four authored fields unchanged, three fixed-target compatibility comparisons identical, 17 prior direct guards preserved, five invalid input combinations refused; bounded/absent/unsupported evidence remained explicit. Canonical validation/distribution passed at 9b9444fa.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-prospective-claim-set-evidence.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-claim-set-evidence.md"
+      ],
+      "attributes": {
+        "source_revision": "9b9444fa48ba9eefe442f92f40dbac139afea221",
+        "scope": "Actual hosted source/consumer verification of shared evidence projection and conditional invariant-operand reuse.",
+        "claim_ceiling": "Not measured elapsed-time improvement, independent intellectual superiority, semantic validity or cross-domain transfer."
+      }
     }
   ],
   "relations": [
@@ -465,6 +481,26 @@
       "epistemic_status": "declared",
       "evidence_refs": [
         "file:artifacts/history/2026-11-28-prospective-authored-relation-delta.md"
+      ]
+    },
+    {
+      "id": "rel:actual-prospective-claim-set-evidence-capability",
+      "subject": "observation:actual-prospective-claim-set-evidence-20261128",
+      "predicate": "references",
+      "object": "cap:prospective-reviewed-claim-set-evidence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-claim-set-evidence.md"
+      ]
+    },
+    {
+      "id": "rel:actual-prospective-claim-set-evidence-method",
+      "subject": "observation:actual-prospective-claim-set-evidence-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-invariant-operand-lifting",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-claim-set-evidence.md"
       ]
     }
   ]
