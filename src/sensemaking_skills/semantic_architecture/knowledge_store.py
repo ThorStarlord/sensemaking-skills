@@ -13,14 +13,14 @@ import sqlite3
 from pathlib import Path
 from urllib.parse import quote
 
-from .knowledge import KnowledgeSnapshot, fingerprint, record_dict, validate_snapshot, SCHEMA_VERSION
+from .knowledge import ID_PATTERN, KnowledgeSnapshot, fingerprint, record_dict, validate_snapshot, SCHEMA_VERSION
 from .consequence_standing import consequence_standing
 from .knowledge_architecture import (
     context_for, is_repository_file_path, orientation_summary, possibility_ecology,
     product_outline, rules_for, term,
 )
 from .knowledge_retrieval import (
-    assess_current_authored_record, bounded_kind_coverage, classify_indexed_changes,
+    assess_current_authored_record, bounded_kind_coverage, claim_evolution, classify_indexed_changes,
     context_workspace_overlap, lesson_recall_view, possibility_evolution, search_matches, validate_retrieval_options,
     workspace_source_overlap,
 )
@@ -222,6 +222,7 @@ def query_knowledge(
     include_candidates: bool = False,
     include_possibility_evolution: bool = False,
     possibility_focus: str | None = None,
+    claim_focus: str | None = None,
     candidate_changed_paths: frozenset[str] | None = None,
     workspace_changed_paths: frozenset[str] | None = None,
     workspace_untracked_directory_entries: frozenset[str] = frozenset(),
@@ -270,6 +271,10 @@ def query_knowledge(
         raise ValueError("possibility evolution requires changes")
     if possibility_focus is not None and not include_possibility_evolution:
         raise ValueError("possibility focus requires possibility evolution")
+    if claim_focus is not None and (
+        operation != "changes" or not ID_PATTERN.fullmatch(claim_focus)
+    ):
+        raise ValueError("claim focus requires changes and one exact claim ID")
     if operation == "changes" and not base_ref:
         raise ValueError("changes requires explicit base_ref")
     if base_db_path is not None and operation != "changes":
@@ -435,6 +440,12 @@ def query_knowledge(
                     focus=possibility_focus,
                 )
                 extra_truncated = extra_truncated or extra["possibility_evolution"]["truncated"]
+            if claim_focus is not None:
+                extra["claim_evolution"] = claim_evolution(
+                    old_claims, claims, old_relations, new_relations, limit=limit,
+                    focus=claim_focus,
+                )
+                extra_truncated = extra_truncated or extra["claim_evolution"]["truncated"]
             extra["comparison_limit"] = "Snapshot set differences only; repository ancestry and semantic effects are NOT established."
         elif operation == "workspace-impact":
             assert workspace_changed_paths is not None

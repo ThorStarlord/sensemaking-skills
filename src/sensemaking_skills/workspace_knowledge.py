@@ -600,6 +600,7 @@ def run_workspace_changes(
     refresh: bool = False, limit: int = 50, pr_merge_base: bool = False,
     include_possibility_evolution: bool = False,
     possibility_focus: str | None = None,
+    claim_focus: str | None = None,
 ) -> dict[str, Any]:
     """Compare two committed semantic snapshots without manual multi-revision setup.
 
@@ -638,7 +639,7 @@ def run_workspace_changes(
             database, repository=label, target_ref=sha, operation="changes",
             base_ref=base_sha, base_db_path=base_db if base_sha != sha else None,
             limit=limit, include_possibility_evolution=include_possibility_evolution,
-            possibility_focus=possibility_focus,
+            possibility_focus=possibility_focus, claim_focus=claim_focus,
         )
     except sqlite3.Error as exc:
         raise ValueError(

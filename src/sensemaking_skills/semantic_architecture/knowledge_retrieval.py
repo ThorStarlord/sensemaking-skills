@@ -586,12 +586,12 @@ def classify_indexed_changes(
     return entries, counts
 
 
-def possibility_evolution(
+def _authored_neighborhood_evolution(
     previous_claims: Mapping[str, dict], current_claims: Mapping[str, dict],
     previous_relations: Mapping[str, dict], current_relations: Mapping[str, dict],
-    *, limit: int, focus: str | None = None,
+    *, limit: int, focus: str | None, opportunity_scope: bool,
 ) -> dict:
-    """Compare authored opportunity records and their direct authored context.
+    """Compare selected authored records and their direct authored context.
 
     Read the complete indexed snapshots before applying display limits. The
     same ID is a record-comparison key, not a semantic identity proof.
@@ -601,31 +601,45 @@ def possibility_evolution(
 
     old_claims, new_claims = authored(previous_claims), authored(current_claims)
     old_edges, new_edges = authored(previous_relations), authored(current_relations)
-    old_opps = {key for key, row in old_claims.items() if row.get("kind") == "opportunity"}
-    new_opps = {key for key, row in new_claims.items() if row.get("kind") == "opportunity"}
-    opportunity_ids = old_opps | new_opps
+    if opportunity_scope:
+        old_foci = {key for key, row in old_claims.items() if row.get("kind") == "opportunity"}
+        new_foci = {key for key, row in new_claims.items() if row.get("kind") == "opportunity"}
+    else:
+        if focus is None:
+            raise ValueError("claim evolution requires an exact authored claim ID")
+        old_foci = {focus} if focus in old_claims else set()
+        new_foci = {focus} if focus in new_claims else set()
+    focal_ids = old_foci | new_foci
     if focus is not None:
-        if focus not in opportunity_ids:
-            raise ValueError("possibility focus must identify an authored opportunity at BASE or TARGET")
-        old_opps &= {focus}
-        new_opps &= {focus}
-        opportunity_ids = {focus}
+        if focus not in focal_ids:
+            if opportunity_scope:
+                raise ValueError("possibility focus must identify an authored opportunity at BASE or TARGET")
+            raise ValueError("claim focus must identify an authored claim at BASE or TARGET")
+        old_foci &= {focus}
+        new_foci &= {focus}
+        focal_ids = {focus}
 
-    def neighborhood(edges: Mapping[str, dict], opportunities: set[str]):
+    # Keep the existing opportunity payload spelling stable.
+    link_label = "opportunity" if opportunity_scope else "focus_claim"
+    links_before_key = f"linked_{link_label}_ids_before"
+    links_after_key = f"linked_{link_label}_ids_after"
+    link_counts_key = f"linked_{link_label}_counts"
+
+    def neighborhood(edges: Mapping[str, dict], foci: set[str]):
         incident = set()
         neighbors: dict[str, set[str]] = {}
         for rid, row in edges.items():
             subject, obj = row["subject"], row["object"]
-            if subject in opportunities or obj in opportunities:
+            if subject in foci or obj in foci:
                 incident.add(rid)
-            if subject in opportunities and obj not in opportunity_ids:
+            if subject in foci and obj not in focal_ids:
                 neighbors.setdefault(obj, set()).add(subject)
-            if obj in opportunities and subject not in opportunity_ids:
+            if obj in foci and subject not in focal_ids:
                 neighbors.setdefault(subject, set()).add(obj)
         return incident, neighbors
 
-    old_incident, old_neighbors = neighborhood(old_edges, old_opps)
-    new_incident, new_neighbors = neighborhood(new_edges, new_opps)
+    old_incident, old_neighbors = neighborhood(old_edges, old_foci)
+    new_incident, new_neighbors = neighborhood(new_edges, new_foci)
 
     def record_view(row: dict | None) -> dict | None:
         if row is None:
@@ -662,9 +676,9 @@ def possibility_evolution(
                 ),
             }
             if link_context:
-                row["linked_opportunity_ids_before"] = links_before[:limit]
-                row["linked_opportunity_ids_after"] = links_after[:limit]
-                row["linked_opportunity_counts"] = {
+                row[links_before_key] = links_before[:limit]
+                row[links_after_key] = links_after[:limit]
+                row[link_counts_key] = {
                     "before": len(links_before), "after": len(links_after),
                 }
                 if len(links_before) > limit or len(links_after) > limit:
@@ -678,7 +692,7 @@ def possibility_evolution(
             substantive = (
                 detail.get("authored_fields_changed") is True
                 or row["in_scope_before"] != row["in_scope_after"]
-                or row.get("linked_opportunity_ids_before") != row.get("linked_opportunity_ids_after")
+                or row.get(links_before_key) != row.get(links_after_key)
             )
             return (0 if substantive else 2 if detail.get("provenance_only") is True else 1,
                     row["id"])
@@ -692,18 +706,55 @@ def possibility_evolution(
             "truncated": link_context_truncated or any(count > limit for count in counts.values()),
         }
 
-    opportunities = delta(opportunity_ids, old_claims, new_claims,
-                          old_scope=old_opps, new_scope=new_opps)
+    focal_records = delta(focal_ids, old_claims, new_claims,
+                          old_scope=old_foci, new_scope=new_foci)
     relations = delta(old_incident | new_incident, old_edges, new_edges,
                       old_scope=old_incident, new_scope=new_incident)
     linked_claims = delta(set(old_neighbors) | set(new_neighbors), old_claims, new_claims,
                           old_scope=set(old_neighbors), new_scope=set(new_neighbors),
                           link_context=True)
+    if not opportunity_scope:
+        assert focus is not None
+        before, after = old_claims.get(focus), new_claims.get(focus)
+
+        def indexed_presence(authored: dict | None, records: Mapping[str, dict]) -> str:
+            if authored is not None:
+                return "AUTHORED_PRESENT"
+            return "NON_AUTHORED_INDEXED" if focus in records else "ABSENT_FROM_INDEX"
+
+        return {
+            "scope": "one selected authored claim and direct authored neighborhood",
+            "focus": {
+                "id": focus,
+                "base_presence": indexed_presence(before, previous_claims),
+                "target_presence": indexed_presence(after, current_claims),
+                "before": record_view(before), "after": record_view(after),
+                "indexed_payload_equal": before == after if before is not None and after is not None else None,
+                "classification": (
+                    _classify_record_change(before, after)
+                    if before is not None and after is not None and before != after else None
+                ),
+            },
+            "focal_records": focal_records,
+            "direct_authored_relations": relations,
+            "directly_linked_authored_claims": linked_claims,
+            "truncated": any(group["truncated"] for group in (focal_records, relations, linked_claims)),
+            "semantic_truth_established": False,
+            "action_authorized": False,
+            "explicit_limits": [
+                "One exact authored claim at either indexed revision, all its direct authored incident edges and directly linked authored claims only; no multi-hop or unindexed coverage.",
+                "Focus presence distinguishes authored, non-authored indexed and absent-from-index states. Same ID is a comparison key, not proof of semantic identity.",
+                "Added/removed describe presence in the authored snapshots, not global creation, deletion or invalidation. Scope flags distinguish membership from record existence.",
+                "Before/after show normalized authored fields and source pointers; existing classification compares indexed fingerprints, not current semantic validity.",
+                "Authored and membership changes are presented ahead of provenance-only changes. Each delta category is independently bounded; unchanged entries are counted, not returned.",
+                "Changes in linked claims or relations invite agent-owned reconsideration; no causal effect, truth, priority, decision revision or authority is inferred.",
+            ],
+        }
     focus_context = {}
     if focus is not None:
         before, after = old_claims.get(focus), new_claims.get(focus)
-        presence = ("BOTH" if focus in old_opps and focus in new_opps else
-                    "BASE_ONLY" if focus in old_opps else "TARGET_ONLY")
+        presence = ("BOTH" if focus in old_foci and focus in new_foci else
+                    "BASE_ONLY" if focus in old_foci else "TARGET_ONLY")
         focus_context = {
             "focus": {
                 "id": focus, "opportunity_presence": presence,
@@ -717,12 +768,12 @@ def possibility_evolution(
         }
     return {
         **focus_context,
-        "opportunities": opportunities,
+        "opportunities": focal_records,
         "direct_authored_relations": relations,
         "directly_linked_authored_claims": linked_claims,
-        "opportunity_count_before": len(old_opps),
-        "opportunity_count_after": len(new_opps),
-        "truncated": any(group["truncated"] for group in (opportunities, relations, linked_claims)),
+        "opportunity_count_before": len(old_foci),
+        "opportunity_count_after": len(new_foci),
+        "truncated": any(group["truncated"] for group in (focal_records, relations, linked_claims)),
         "explicit_limits": [
             "Only indexed Git-authored opportunities, incident authored relations and their directly linked authored claims are compared; no multi-hop or unindexed coverage.",
             "Added/removed mean record presence in these indexed authored snapshots, not discovery, realization, rejection or invalidation. Scope flags distinguish changing membership from record existence.",
@@ -736,3 +787,26 @@ def possibility_evolution(
             ] if focus is not None else []),
         ],
     }
+
+def possibility_evolution(
+    previous_claims: Mapping[str, dict], current_claims: Mapping[str, dict],
+    previous_relations: Mapping[str, dict], current_relations: Mapping[str, dict],
+    *, limit: int, focus: str | None = None,
+) -> dict:
+    """Compare authored opportunities and their direct authored context."""
+    return _authored_neighborhood_evolution(
+        previous_claims, current_claims, previous_relations, current_relations,
+        limit=limit, focus=focus, opportunity_scope=True,
+    )
+
+
+def claim_evolution(
+    previous_claims: Mapping[str, dict], current_claims: Mapping[str, dict],
+    previous_relations: Mapping[str, dict], current_relations: Mapping[str, dict],
+    *, limit: int, focus: str,
+) -> dict:
+    """Compare one exact authored claim regardless of claim kind."""
+    return _authored_neighborhood_evolution(
+        previous_claims, current_claims, previous_relations, current_relations,
+        limit=limit, focus=focus, opportunity_scope=False,
+    )

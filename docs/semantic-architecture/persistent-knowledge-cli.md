@@ -488,6 +488,40 @@ capability; decision benefit, independent agent uptake and semantic truth are
 not established by its presence. Use it to identify records meriting source
 inspection, not to replace that inspection.
 
+### Focal reviewed claim evolution
+
+When reconsidering a particular decision, capability, constraint or other
+authored claim through an actual transformation, use:
+
+```bash
+sensemaking-skills semantic workspace-changes --base-ref BASE --ref TARGET \
+  --claim-focus decision:ID --limit 25 --json
+```
+
+The additive `claim_evolution` projection uses the same two exact committed
+indexes and authored-neighborhood comparison kernel as opportunity evolution.
+The explicit focus must be an authored claim on at least one side; it can be
+of any claim kind. It is always returned before display limits, with
+normalized authored before/after entries, original source pointers, indexed
+payload equality when comparable and the existing authored-field/source
+fingerprint classification when the indexed payload changed. Presence on each
+side distinguishes AUTHORED_PRESENT, NON_AUTHORED_INDEXED and ABSENT_FROM_INDEX.
+
+Direct authored incident relations and their linked authored claims compare
+membership on both sides, including new links to an unchanged focal record
+and linked records changed despite a preserved edge. Each added/removed/
+changed list is independently limited; unchanged records are counted. Authored
+and scope-membership changes are presented before pack-only fingerprint noise,
+with explicit omission counts. Non-authored endpoints and indirect or
+unindexed context remain outside this projection.
+
+The original global delta and opportunity-evolution contract are unchanged
+without the option. The focus requires JSON output; invalid or missing-on-both
+authored IDs are refused. Compare indexed records, not runtime behavior,
+semantic truth, sufficiency, supersession or action authority. A changed
+supporting source or new relationship calls for source inspection and
+agent-owned judgment; an unchanged statement is not automatically current.
+
 ## Question-friendly lexical discovery (`--query-text`)
 
 When an agent has a question but not the exact claim ID or literal phrase, the
