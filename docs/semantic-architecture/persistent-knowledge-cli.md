@@ -1275,6 +1275,20 @@ lesson and proposal preflight. The review is a separate decision record:
 it never rewrites the possibility, its realization or disposition history.
 Architecture-option episodes and their existing result fields are unchanged.
 
+#### Shared producer source boundary
+
+Possibility synthesis, method-episode and decision-review producers use the
+same guarded Git text and contained relative-path helpers in
+`semantic_architecture/source_access.py` and committed authored-pack
+traversal in `semantic_architecture/authored_identity.py`. Each retains its
+existing historical claim/relation or kind projection and admission checks;
+current tracked worktree identity checks remain separate from historical
+committed evidence. The tracked-ID scan defaults to the common contained
+resolver, while an explicit resolver remains supported. Existing private
+producer helper names remain aliases for the shared source functions.
+No snapshot is built or queried by this traversal and no proposal is
+automatically reviewed, accepted or promoted.
+
 #### Decision review producer
 
 `semantic decision record` turns an agent-authored review into a new

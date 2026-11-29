@@ -16,7 +16,9 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from .worktree_context import _configured_external_filters, inspect_worktree_context
+from .worktree_context import (
+    _configured_external_filters, guarded_git_text, inspect_worktree_context,
+)
 
 
 def _git(root: Path, *args: str, timeout: int = 30) -> str:
@@ -30,6 +32,30 @@ def _git(root: Path, *args: str, timeout: int = 30) -> str:
     if proc.returncode:
         raise ValueError(f"Git snapshot inspection failed: {proc.stderr.strip()}")
     return proc.stdout.strip()
+
+
+def contained_producer_path(root: Path, raw: str, *, existing: bool) -> tuple[Path, str]:
+    if (not isinstance(raw, str) or not raw or "\\" in raw or
+            raw.startswith(("/", "-")) or ":" in raw or
+            any(part in ("", ".", "..") for part in raw.split("/"))):
+        raise ValueError("paths must be safe repository-relative paths without traversal")
+    target = root.joinpath(*raw.split("/"))
+    current = root
+    for part in raw.split("/"):
+        current = current / part
+        if current.is_symlink():
+            raise ValueError("symlink paths are not permitted")
+    if not target.resolve().is_relative_to(root):
+        raise ValueError("path escapes repository checkout")
+    if existing and not target.is_file():
+        raise ValueError(f"source file not found: {raw}")
+    return target, raw
+
+def producer_git_text(root: Path, *args: str) -> str:
+    try:
+        return guarded_git_text(root, *args).strip()
+    except (ValueError, OSError) as exc:
+        raise ValueError(f"safe Git source check failed: {exc}") from exc
 
 
 def verified_tracked_sources(repo_root: str | Path, target_ref: str) -> tuple[Path, set[str]]:
