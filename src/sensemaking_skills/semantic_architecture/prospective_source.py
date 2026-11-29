@@ -446,6 +446,14 @@ def build_overlay_call_contract_context(
                 "evidence_refs": ref.get("evidence_refs") or [ref["evidence_ref"]],
                 "source_sha256": call["source_sha256"] if call is not None else None,
                 "callee": call["callee"] if call is not None else None,
+                "call_shape": ({
+                    "positional_argument_count": call["positional_argument_count"],
+                    "starred_positional_count": call["starred_positional_count"],
+                    "keyword_argument_count": call["keyword_argument_count"],
+                    "keyword_unpacking_count": call["keyword_unpacking_count"],
+                    "keyword_names": [item["name"] for item in call["keyword_arguments"]],
+                    "keywords_omitted": call["keywords_omitted"],
+                } if call is not None else None),
                 "against_base": _declared_call_shape(signatures["base"], call),
                 "against_candidate": _declared_call_shape(signatures["candidate"], call),
             })
