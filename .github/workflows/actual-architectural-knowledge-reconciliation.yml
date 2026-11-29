@@ -1,0 +1,66 @@
+name: Actual architectural knowledge reconciliation (execution only)
+on:
+  push:
+    branches: [claude/reconcile-architectural-learning-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "f499bb7861a37ba6060cb45daab3dac59f7a1ce9"
+      CANDIDATE: "5fa36d6e84538797fea53174b134f4b0c82902fe"
+      PACK: ".sensemaking/knowledge/prospective-source-knowledge-codesign.json"
+      HISTORY: "artifacts/history/2026-11-29-generative-source-reference-composition.md"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Exact draft preflight and clean committed recall
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          git -C "$RUNNER_TEMP/target" restore --source="$CANDIDATE" --worktree -- "$PACK" "$HISTORY"
+          sensemaking-skills semantic knowledge-proposal-check --repo "$RUNNER_TEMP/target" --proposal "$PACK" --json > "$RUNNER_TEMP/preflight.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);q=json.loads((p/"preflight.json").read_text())
+          print("ACTUAL_PREFLIGHT_RESULT="+json.dumps(q))
+          assert q["status"]=="MECHANICALLY_VALID",q
+          assert (p/"target"/e["PACK"]).read_bytes()==subprocess.check_output(["git","show",e["CANDIDATE"]+":"+e["PACK"]])
+          PY
+          git -C "$RUNNER_TEMP/target" restore --worktree -- "$PACK" "$HISTORY"
+          git -C "$RUNNER_TEMP/target" checkout --detach "$CANDIDATE"
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+          sensemaking-skills semantic knowledge-build --repo "$RUNNER_TEMP/target" --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --db "$RUNNER_TEMP/knowledge.sqlite" --json > "$RUNNER_TEMP/build.json"
+          for subject in cap:prospective-call-contract-set cap:prospective-call-contract-stage observation:actual-invariant-reference-composition-20261129; do
+            sensemaking-skills semantic knowledge-query --db "$RUNNER_TEMP/knowledge.sqlite" --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --operation explain --subject "$subject" --json > "$RUNNER_TEMP/${subject//:/-}.json"
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);b=json.loads((p/"build.json").read_text())
+          print("ACTUAL_BUILD_RESULT="+json.dumps(b))
+          assert b["code"]=="SEMANTIC_KNOWLEDGE_INDEXED"
+          expected={"cap:prospective-call-contract-set":"byte-verified unchanged BASE direct callers","cap:prospective-call-contract-stage":"byte-verified invariant unchanged callers","observation:actual-invariant-reference-composition-20261129":"24520 to 3055"}
+          for subject,phrase in expected.items():
+              q=json.loads((p/(subject.replace(":","-")+".json")).read_text())
+              row=next(c for c in q["claims"] if c["id"]==subject)
+              assert phrase in row["statement"],row
+          print("ACTUAL_RECALL_RESULT="+json.dumps({"exact_revision":e["CANDIDATE"],"claims_recovered":len(expected),"current_knowledge_reconciled":True}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-architectural-knowledge-reconciliation
+          path: ${{ runner.temp }}/*.json
