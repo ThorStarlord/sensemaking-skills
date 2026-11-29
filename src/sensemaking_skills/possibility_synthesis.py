@@ -16,9 +16,14 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Mapping
 
-from .semantic_architecture.authored_identity import tracked_authored_claim_ids
+from .semantic_architecture.authored_identity import (
+    iter_committed_authored_packs, tracked_authored_claim_ids,
+)
 from .semantic_architecture.knowledge import read_authored_claim, read_authored_relation
-from .semantic_architecture.worktree_context import guarded_git_text
+from .semantic_architecture.source_access import (
+    contained_producer_path as _relative,
+    producer_git_text as _git,
+)
 
 _SLUG = re.compile(r"[a-z0-9][a-z0-9-]{2,70}\Z")
 _COMMIT = re.compile(r"[0-9a-f]{40}\Z")
@@ -54,45 +59,9 @@ def _string(
     return value.strip()
 
 
-def _relative(root: Path, raw: str, *, existing: bool) -> tuple[Path, str]:
-    if (
-        not isinstance(raw, str)
-        or not raw
-        or "\\" in raw
-        or raw.startswith(("/", "-"))
-        or ":" in raw
-        or any(part in ("", ".", "..") for part in raw.split("/"))
-    ):
-        raise ValueError("paths must be safe repository-relative paths without traversal")
-    target = root.joinpath(*raw.split("/"))
-    current = root
-    for part in raw.split("/"):
-        current = current / part
-        if current.is_symlink():
-            raise ValueError("symlink paths are not permitted")
-    if not target.resolve().is_relative_to(root):
-        raise ValueError("path escapes repository checkout")
-    if existing and not target.is_file():
-        raise ValueError(f"source file not found: {raw}")
-    return target, raw
-
-
-def _git(root: Path, *args: str) -> str:
-    try:
-        return guarded_git_text(root, *args).strip()
-    except (ValueError, OSError) as exc:
-        raise ValueError(f"safe Git source check failed: {exc}") from exc
-
-
 def _claims_at_revision(root: Path, revision: str) -> dict[str, dict]:
-    names = _git(
-        root, "ls-tree", "-r", "-z", "--name-only", revision, "--", ".sensemaking/knowledge"
-    ).split(chr(0))
     claims: dict[str, dict] = {}
-    for name in filter(None, names):
-        if not name.endswith(".json"):
-            continue
-        data = json.loads(_git(root, "show", revision + ":" + name))
+    for data in iter_committed_authored_packs(root, revision):
         for record in data.get("claims", []):
             identifier = record.get("id")
             if not isinstance(identifier, str) or not identifier:
@@ -108,7 +77,7 @@ def _tracked_paths(root: Path) -> set[str]:
 
 
 def _known_claim_ids(root: Path, tracked: set[str]) -> set[str]:
-    return tracked_authored_claim_ids(root, tracked, resolve=_relative)
+    return tracked_authored_claim_ids(root, tracked)
 
 
 def _refs(
