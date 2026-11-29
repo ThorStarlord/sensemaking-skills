@@ -883,6 +883,20 @@ disposition is agent-authored and does not prove that the method caused the
 outcome. A trial is not a ranking, method selector, mandatory stage or
 independent qualification.
 
+Both trial producers also accept `--draft-only` with an exclusive direct
+`.sensemaking/proposals/*.json` or `artifacts/history/*.json` output. They
+produce the same attributed pack bytes outside active knowledge; ordinary
+validation and the exact-commit/chronology/duplicate-close requirements
+remain. The output explicitly marks `detached_draft: true`,
+`inside_active_knowledge: false`, and `UNREVIEWED_DRAFT`. The existing
+producer result codes describe proposal materialization, not a reviewed
+trial state transition. Use `knowledge-proposal-check --proposal DRAFT
+--destination NEW_KNOWLEDGE_PACK`, review, copy the checked bytes, run the
+ordinary destination preflight and commit through the normal authority
+boundary. The reviewed open decision must still be committed before the
+trialed work; a detached draft is not an open trial or valid decision
+anchor. A detached result does not close the reviewed trial.
+
 ### Possibility ecology (`possibility-ecology`)
 
 Goal-level direct candidates remain a flat list. For prospective reasoning
