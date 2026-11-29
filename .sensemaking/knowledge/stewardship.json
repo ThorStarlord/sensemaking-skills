@@ -891,6 +891,23 @@
         "scope": "Exact indexed snapshot row checks and digest in insertion order; ID-ordered consumption. Separate query and historical/base verification remain. No new persistent cache, schema or authority.",
         "claim_ceiling": "Source-inspected implementation; fixed-target payload and read-count observation pending."
       }
+    },
+    {
+      "id": "observation:actual-verified-snapshot-consumption-20261129",
+      "kind": "observation",
+      "statement": "Actual execution 46214839918 at candidate 157a879e compared 13 equal public operation payloads on real fixed committed targets (418 claims, 645 relations). Eight-path context used 32 full-table SQL reads before versus 2 after, and eight connections versus one; two-path used 8 versus 2 reads. Separate revision integrity checks, executable checksum and row-field verification AST, read-only transaction AST and actual idempotent storage behavior were preserved. Canonical validation/distribution passed.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py"
+      ],
+      "attributes": {
+        "source_revision": "157a879ebef5d823c7e18e3c9632866d67ef93c0",
+        "scope": "Actual SQL trace and exact payload comparisons on selected existing operations and exact fixed targets; no synthetic corruption or timing benchmark.",
+        "claim_ceiling": "Observed complete-table read and connection reduction; no measured latency, independent cognition or comprehensive integrity qualification."
+      }
     }
   ],
   "relations": [
@@ -1770,6 +1787,28 @@
         "file:src/sensemaking_skills/workspace_knowledge.py",
         "file:src/sensemaking_skills/campaign_knowledge_context.py",
         "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:actual-verified-snapshot-consumption-capability",
+      "subject": "observation:actual-verified-snapshot-consumption-20261129",
+      "predicate": "references",
+      "object": "cap:verified-snapshot-operand-reuse",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py"
+      ]
+    },
+    {
+      "id": "rel:actual-verified-snapshot-consumption-decision",
+      "subject": "observation:actual-verified-snapshot-consumption-20261129",
+      "predicate": "references",
+      "object": "decision:verified-snapshot-operand-reuse-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py"
       ]
     }
   ]
