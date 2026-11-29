@@ -447,6 +447,28 @@ def _collect_package_reexport_uses(
                     })
 
 
+def _append_direct_reference_rows(
+    rows: list[dict[str, Any]], tree: ast.AST, path: str,
+    references: list[tuple[int, int, str]], limit: int, source_sha256: str,
+    *, is_target: bool,
+) -> int:
+    """Retain the existing bounded reference order and source-hashed call witnesses."""
+    remaining = limit - len(rows)
+    call_sites = _visible_call_sites(tree, references, remaining, source_sha256)
+    for line, column, kind in references[:remaining]:
+        rows.append({
+            "path": path,
+            "line": line,
+            "column": column,
+            "kind": kind,
+            "is_target_file": is_target,
+            "evidence_ref": f"file:{path}:line:{line}",
+            **({"call_site": call_sites[(line, column)]}
+               if (line, column) in call_sites and kind == "CALL" else {}),
+        })
+    return len(references)
+
+
 def _symbol_context(
     target_path: str, target_tree: ast.AST, target_source: str, target_module: str,
     target_exported: set[str] | None, tracked: set[str], checkout: Path,
@@ -482,20 +504,10 @@ def _symbol_context(
         target_path, target_module, symbol, definitions_total, tracked, checkout, limit,
     )
     target_refs = _reference_nodes(target_tree, symbol, {symbol}, set())
-    call_sites = _visible_call_sites(target_tree, target_refs, limit, target_sha256)
-    for line, column, kind in target_refs:
-        direct_total += 1
-        if len(direct_references) < limit:
-            direct_references.append({
-                "path": target_path,
-                "line": line,
-                "column": column,
-                "kind": kind,
-                "is_target_file": True,
-                "evidence_ref": f"file:{target_path}:line:{line}",
-                **({"call_site": call_sites[(line, column)]}
-                   if (line, column) in call_sites and kind == "CALL" else {}),
-            })
+    direct_total += _append_direct_reference_rows(
+        direct_references, target_tree, target_path, target_refs, limit, target_sha256,
+        is_target=True,
+    )
 
     for candidate in sorted(tracked):
         if not candidate.endswith(".py") or candidate == target_path:
@@ -519,22 +531,10 @@ def _symbol_context(
                 if len(test_candidates) < limit:
                     test_candidates.append(item)
         else:
-            call_sites = _visible_call_sites(
-                tree, references, limit - len(direct_references), source_sha256,
+            direct_total += _append_direct_reference_rows(
+                direct_references, tree, candidate, references, limit, source_sha256,
+                is_target=False,
             )
-            for line, column, kind in references:
-                direct_total += 1
-                if len(direct_references) < limit:
-                    direct_references.append({
-                        "path": candidate,
-                        "line": line,
-                        "column": column,
-                        "kind": kind,
-                        "is_target_file": False,
-                        "evidence_ref": f"file:{candidate}:line:{line}",
-                        **({"call_site": call_sites[(line, column)]}
-                           if (line, column) in call_sites and kind == "CALL" else {}),
-                    })
 
     package_reexports["consumer_reference_omitted"] = (
         package_reexports["consumer_reference_total"] - len(package_reexports["consumer_references"])
@@ -755,6 +755,87 @@ def build_source_relationships(
         "truncated": truncated,
         "limits": list(_LIMITS),
     }
+
+
+def build_committed_direct_reference_set(
+    root: str | Path, target_ref: str, focuses: list[tuple[str, str]],
+    *, limit: int = 50,
+) -> dict[tuple[str, str], dict[str, Any]]:
+    """Compose bounded direct-reference operands on one verified committed checkout.
+
+    Each focus retains the standalone target-first, then sorted-file inventory
+    order, counts and star/parse disclosures. Only the nominated target ASTs
+    and current scanned file are retained; no repository-wide syntax cache.
+    This is the direct-reference subset of the full source relationship view,
+    not a substitute for its behavior, test or package re-export observations.
+    """
+    if (not 1 <= len(focuses) <= 8 or len(set(focuses)) != len(focuses)
+            or not 1 <= limit <= _MAX_LIMIT):
+        raise ValueError("committed reference set requires 1..8 distinct focuses and limit 1..250")
+    if any(path != _safe_path(path) or not path.endswith(".py")
+           or not _SYMBOL.fullmatch(symbol) for path, symbol in focuses):
+        raise ValueError("committed reference set requires repository-relative Python path#symbol focuses")
+
+    results: dict[tuple[str, str], dict[str, Any]] = {}
+    active = []
+    with temporary_commit_checkout(Path(root).resolve(), target_ref) as checkout:
+        checkout, tracked = verified_tracked_sources(checkout, target_ref)
+        targets = {path for path, _ in focuses}
+        if not targets <= tracked:
+            raise ValueError("reference-set target path is not tracked at the selected revision")
+        parsed_targets = {
+            path: _parse(checkout, tracked, path) for path in sorted(targets)
+        }
+        for path, symbol in focuses:
+            tree, _, raw, error = parsed_targets[path]
+            if raw is None:
+                raise ValueError(f"target source could not be read: {error or path}")
+            digest = hashlib.sha256(raw).hexdigest()
+            context = None
+            if tree is not None:
+                rows: list[dict[str, Any]] = []
+                total = _append_direct_reference_rows(
+                    rows, tree, path, _reference_nodes(tree, symbol, {symbol}, set()),
+                    limit, digest, is_target=True,
+                )
+                context = {
+                    "direct_references": rows,
+                    "counts": {"direct_references": total, "parse_failures": 0},
+                    "star_import_observed": False,
+                }
+                active.append((path, symbol, _module_for_path(path), context))
+            results[(path, symbol)] = {
+                "target": {"path": path, "target_ref": target_ref, "sha256": digest},
+                "target_parse_error": error,
+                "symbol_context": context,
+            }
+
+        # Parse each non-focal source only once. Shared source bytes never
+        # escape this operation; individual focus bounds remain independent.
+        for candidate in sorted(tracked):
+            if not active or not candidate.endswith(".py"):
+                continue
+            tree, _, raw, error = (
+                parsed_targets[candidate] if candidate in parsed_targets
+                else _parse(checkout, tracked, candidate)
+            )
+            digest = hashlib.sha256(raw).hexdigest() if raw is not None else None
+            for path, symbol, module, context in active:
+                if candidate == path:
+                    continue
+                if error or tree is None or digest is None:
+                    context["counts"]["parse_failures"] += 1
+                    continue
+                aliases, module_aliases, star = _import_bindings(candidate, tree, module, symbol)
+                context["star_import_observed"] |= star
+                if candidate.startswith("tests/") or not (aliases or module_aliases):
+                    continue
+                references = _reference_nodes(tree, symbol, aliases, module_aliases)
+                context["counts"]["direct_references"] += _append_direct_reference_rows(
+                    context["direct_references"], tree, candidate, references, limit,
+                    digest, is_target=False,
+                )
+    return results
 
 
 def _review_side(
