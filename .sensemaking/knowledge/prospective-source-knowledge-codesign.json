@@ -523,6 +523,25 @@
         "scope": "Two to eight distinct path#symbol foci; same-file and changed-file direct syntax; optional unchanged BASE evidence remains single-focus. No runtime binding or aggregate safety.",
         "claim_ceiling": "Source-inspected implementation, actual historical comparison pending."
       }
+    },
+    {
+      "id": "observation:actual-prospective-call-contract-set-20261129",
+      "kind": "observation",
+      "statement": "Actual 46227930758 passed six-path co-design and recovered its introduced set-builder call; two default, nine legacy guard and two comparable single-focus payloads preserved, eight set member equivalents. Actual #1078 forward/reverse recovered 27 explicit changed-file call occurrences per direction across three introduced/retired declarations. Three byte-identical unchanged caller occurrences recovered on definition-only removal; limit and five refusals verified. Exact source witnesses, no authority and canonical checks passed.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ],
+      "attributes": {
+        "source_revision": "9ed7e0cfe1e12df10f9ceb15545ba5d0dcacfd0e",
+        "scope": "Actual historical forward/reverse architecture and definition-only reverse slice, fixed-target implementation comparison and complete feature rehearsal.",
+        "claim_ceiling": "Scoped observed contract composition, not inferred interactions, runtime safety, independent cognitive benefit or general completeness."
+      }
     }
   ],
   "relations": [
@@ -1062,6 +1081,45 @@
         "file:src/sensemaking_skills/semantic_cli.py",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md",
         "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ]
+    },
+    {
+      "id": "rel:actual-prospective-call-contract-set-capability",
+      "subject": "observation:actual-prospective-call-contract-set-20261129",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-set",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:actual-prospective-call-contract-set-decision",
+      "subject": "observation:actual-prospective-call-contract-set-20261129",
+      "predicate": "references",
+      "object": "decision:prospective-call-contract-set-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:actual-prospective-call-contract-set-transformation",
+      "subject": "observation:actual-prospective-call-contract-set-20261129",
+      "predicate": "references",
+      "object": "cap:shared-producer-source-boundary",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
       ]
     }
   ]
