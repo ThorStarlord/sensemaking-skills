@@ -21,6 +21,7 @@ SUPERSEDED_ASSESSMENT = "SUPERSEDED"
 
 _MAX_SOURCE_LIST = 8
 _MAX_REVIEW_LIST = 5
+_MAX_REVIEW_BASIS = 20
 _NO_ASSESSMENT_REASON = "NO_ASSESSMENT"
 _ASSESSMENT_SOURCES_CHANGED = "ASSESSMENT_SOURCES_CHANGED"
 _PREDICTION_SOURCES_CHANGED = "PREDICTION_SOURCES_CHANGED"
@@ -367,6 +368,96 @@ def consequence_standing(
 
 
 
+def _review_basis_comparison(
+    review_id: str, claims: Mapping[str, Mapping[str, Any]],
+    edges: list[Mapping[str, Any]],
+    references: Mapping[str, list[Mapping[str, Any]]],
+    linked: Mapping[str, Any],
+) -> dict:
+    """Compare explicit review citations with indexed assessment membership.
+
+    Use the same qualified assessment set and standing logic as the ordinary
+    value-feedback projection, independently of its display limits.
+    """
+    attrs = claims[review_id].get("attributes") or {}
+
+    def cited_ids(key: str) -> tuple[set[str], int]:
+        raw = attrs.get(key)
+        if not isinstance(raw, list):
+            return set(), 1
+        valid = {item for item in raw if isinstance(item, str) and item}
+        malformed = sum(1 for item in raw if not isinstance(item, str) or not item)
+        return valid, malformed
+
+    def explicitly_referenced(identifier: str) -> bool:
+        return any(edge.get("subject") == review_id for edge in references.get(identifier, ()))
+
+    def bounded(values: Iterable[str]) -> dict:
+        ids = sorted(set(values))
+        return {
+            "ids": ids[:_MAX_REVIEW_BASIS],
+            "total": len(ids),
+            "omitted": max(0, len(ids) - _MAX_REVIEW_BASIS),
+        }
+
+    consequences, malformed_consequences = cited_ids("consequence_refs")
+    assessments, malformed_assessments = cited_ids("assessment_refs")
+    eligible = sorted(cid for cid in consequences if cid in linked and explicitly_referenced(cid))
+    compared = eligible[:_MAX_REVIEW_BASIS]
+    scoped = {cid: claims[cid] for cid in compared}
+    for cid in compared:
+        for edge in references.get(cid, ()):
+            assessment = claims.get(edge["subject"]) or {}
+            if (_assessment_status(assessment) is not None
+                    and (assessment.get("attributes") or {}).get("consequence_ref") == cid):
+                scoped[edge["subject"]] = assessment
+
+    standing = consequence_standing(scoped, edges, currency={}, limit=max(1, len(compared)))
+    qualified_assessments: set[str] = set()
+    rows = []
+    for row in standing["consequences"]:
+        active = {item["assessment_id"] for item in row["assessment_history"] if item["active"]}
+        inactive = {item["assessment_id"] for item in row["assessment_history"] if not item["active"]}
+        cited = {
+            aid for aid in assessments & (active | inactive)
+            if explicitly_referenced(aid)
+        }
+        qualified_assessments.update(cited)
+        rows.append({
+            "consequence_id": row["consequence_id"],
+            "standing_at_indexed_revision": row["standing"],
+            "supersession_integrity": row["supersession_integrity"],
+            "cited_active": bounded(cited & active),
+            "cited_inactive": bounded(cited & inactive),
+            "active_not_cited": bounded(active - cited),
+        })
+
+    # A reference outside this bounded comparison is not an invalid citation.
+    unqualified = bounded(assessments - qualified_assessments)
+    unqualified_consequences = bounded(consequences - set(eligible))
+    omitted_predictions = len(eligible) - len(compared)
+    truncated = bool(
+        omitted_predictions or unqualified["omitted"] or unqualified_consequences["omitted"]
+        or any(row[key]["omitted"] for row in rows
+               for key in ("cited_active", "cited_inactive", "active_not_cited"))
+    )
+    return {
+        "scope": "explicitly cited eligible predictions and indexed assessment membership",
+        "review_source_revision": attrs.get("source_revision"),
+        "consequence_total": len(eligible),
+        "consequence_omitted": omitted_predictions,
+        "consequences": rows,
+        "unqualified_consequence_refs": unqualified_consequences,
+        "assessment_refs_not_qualified_in_scope": unqualified,
+        "malformed_consequence_refs": malformed_consequences,
+        "malformed_assessment_refs": malformed_assessments,
+        "truncated": truncated,
+        "source_currency": "NOT_ASSESSED",
+        "decision_currentness": "NOT_ASSESSED",
+        "reconsideration": "AGENT_OWNED",
+    }
+
+
 def possibility_value_feedback(
     claims: Mapping[str, Mapping[str, Any]],
     relations: Iterable[Mapping[str, Any]],
@@ -477,9 +568,12 @@ def possibility_value_feedback(
             selected_claims.add(rid)
             review_links = reviews_by_id[rid]
             selected_relations.update(edge["id"] for edge in review_links)
+            basis = _review_basis_comparison(rid, claims, edges, references, linked)
+            truncated = truncated or basis["truncated"]
             reviews.append({
                 "record": record(rid),
                 "possibility_reference_relation_ids": sorted(edge["id"] for edge in review_links),
+                "review_evidence_basis": basis,
             })
         prediction_omitted = len(prediction_ids) - len(predictions)
         review_omitted = len(reviews_by_id) - len(reviews)
@@ -507,6 +601,7 @@ def possibility_value_feedback(
             "Only conseq: hypotheses with source_possibility and an explicit references link are included.",
             "No prediction is NOT_ASSESSED, not evidence of no value. Standing reports authored observations, not proven benefit.",
             "Prediction, assessment and review order is deterministic, not ranking or chronology.",
+            "Review evidence basis compares authored citation attributes and actual references edges with indexed assessment membership for up to 20 cited eligible predictions, independently of displayed prediction/assessment records; each ID list is limited to 20. Uncited active or cited inactive evidence does not establish chronology, author ignorance, semantic adequacy, decision currentness or a reason to reverse the decision.",
             "No current source audit, causal inference, realization change, disposition, selection or authorization is performed.",
         ],
     }, sorted(selected_claims), sorted(selected_relations))

@@ -46,6 +46,70 @@
         "scope": "Actual same-agent DTR draft handling, scoped source-equivalent hosted preflight and subsequent re-entry.",
         "claim_ceiling": "Observed detached no-copy check and later explicit authorized materialization; does not establish safer behavior, comparative efficiency or cognitive benefit."
       }
+    },
+    {
+      "id": "observation:detached-stewardship-later-review-preflight-20261129",
+      "kind": "observation",
+      "statement": "Scoped later assessment (PARTIALLY_OBSERVED): A second actual detached workflow for the focused-evolution decision review produced ordinary/detached byte-identical records. Initial run 46107030403 failed relative proposal preflight from the implementation checkout; corrected run 46107084833 verified the actual draft against its absent logical destination and observed index exclusion before ordinary reviewed integration. Run 46108602938 reproduced the original failure on the same historical target and showed the target-rooted preflight repair yields exactly the old correct preflight from three caller directories while preserving draft bytes and absent destination.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/target-rooted-proposal-preflight.json"
+      ],
+      "attributes": {
+        "consequence_ref": "conseq:detached-stewardship-value",
+        "assessment_status": "PARTIALLY_OBSERVED",
+        "observed_effect": "A second actual detached workflow for the focused-evolution decision review produced ordinary/detached byte-identical records. Initial run 46107030403 failed relative proposal preflight from the implementation checkout; corrected run 46107084833 verified the actual draft against its absent logical destination and observed index exclusion before ordinary reviewed integration. Run 46108602938 reproduced the original failure on the same historical target and showed the target-rooted preflight repair yields exactly the old correct preflight from three caller directories while preserving draft bytes and absent destination.",
+        "assessed_at_revision": "ab056850f053c2165613a1bc6ee1ec8abb2d391d",
+        "scope": "Actual #1023/#1025 same-agent focused-evolution detached review lifecycle and fixed historical target path-boundary repair, separate from the earlier DTR case.",
+        "counterevidence": "Known exact draft path, old contained absolute invocation and changing to target CWD worked. No independent later agent, comparative cost or accidental-inclusion incident rate. The repair addressed a real front-end refusal; it did not make detached preflight semantically validating.",
+        "claim_ceiling": "Scoped additional observation against the original conditional no-copy hypothesis; later evidence does not prove overall value or invalidate the earlier review."
+      }
+    },
+    {
+      "id": "decision:experience-grounded-review-basis-20261129",
+      "kind": "decision",
+      "statement": "Retain the existing detached stewardship choice with limitation and add scoped later evidence against its original conditional prediction. Distinguish the earlier decision's actual citations from the present indexed assessment membership in the existing possibility feedback view.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/target-rooted-proposal-preflight.json",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "One real later assessment and one bounded review-basis projection. Do not rewrite earlier reviews, standing rules or opportunity disposition.",
+        "counterevidence": "Manual joins and original source review remain viable; uncited assessment is not proof of changed judgment, ignorance, or invalidity.",
+        "claim_ceiling": "Source-grounded same-agent reconsideration and bounded construction; actual consumer comparison pending."
+      }
+    },
+    {
+      "id": "cap:possibility-review-evidence-basis",
+      "kind": "capability",
+      "statement": "The possibility value-feedback view compares each visible authored review's qualified consequence and assessment citations to indexed active/inactive assessment membership over its cited predictions, independently of the ordinary display bounds. The view discloses uncited active and cited inactive evidence and unqualified references without deciding currentness or disposition.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/target-rooted-proposal-preflight.json",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Explicit references and existing consequence standing, up to 20 cited eligible predictions and 20 IDs per display group. No source audit, chronology, semantic adequacy, automatic review or selection.",
+        "claim_ceiling": "Source-inspected implementation; actual historical and new evidence consumer comparison pending."
+      }
     }
   ],
   "relations": [
@@ -68,6 +132,137 @@
       "evidence_refs": [
         "file:artifacts/history/2026-11-27-dtr-actual-consumption-and-promotion.md",
         "file:artifacts/history/2026-11-27-cumulative-strategic-creativity.md"
+      ]
+    },
+    {
+      "id": "rel:detached-stewardship-later-review-preflight-assessment",
+      "subject": "observation:detached-stewardship-later-review-preflight-20261129",
+      "predicate": "references",
+      "object": "conseq:detached-stewardship-value",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/target-rooted-proposal-preflight.json"
+      ]
+    },
+    {
+      "id": "rel:detached-stewardship-later-review-preflight-source",
+      "subject": "observation:detached-stewardship-later-review-preflight-20261129",
+      "predicate": "references",
+      "object": "observation:target-rooted-proposal-preflight-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/target-rooted-proposal-preflight.json"
+      ]
+    },
+    {
+      "id": "rel:experience-grounded-review-basis-decision",
+      "subject": "cap:possibility-review-evidence-basis",
+      "predicate": "decided_by",
+      "object": "decision:experience-grounded-review-basis-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/target-rooted-proposal-preflight.json",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:experience-grounded-review-basis-component",
+      "subject": "cap:possibility-review-evidence-basis",
+      "predicate": "implemented_by",
+      "object": "component:semantic-cli",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/target-rooted-proposal-preflight.json",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:experience-grounded-review-basis-goal",
+      "subject": "cap:possibility-review-evidence-basis",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/target-rooted-proposal-preflight.json",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:experience-grounded-review-basis-existing-feedback",
+      "subject": "cap:possibility-review-evidence-basis",
+      "predicate": "references",
+      "object": "cap:product-possibility-value-feedback",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/target-rooted-proposal-preflight.json",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:experience-grounded-review-basis-prior-review",
+      "subject": "decision:experience-grounded-review-basis-20261129",
+      "predicate": "references",
+      "object": "decision:review-detached-stewardship-value-20261127",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/target-rooted-proposal-preflight.json",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:experience-grounded-review-basis-assessment",
+      "subject": "decision:experience-grounded-review-basis-20261129",
+      "predicate": "references",
+      "object": "observation:detached-stewardship-later-review-preflight-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/target-rooted-proposal-preflight.json",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:experience-grounded-review-basis-method",
+      "subject": "decision:experience-grounded-review-basis-20261129",
+      "predicate": "references",
+      "object": "lesson:separate-construction-from-learning-qualification-gates",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-grounded-review-basis.md",
+        "file:artifacts/history/2026-11-28-evidence-grounded-strategic-judgment.md",
+        "file:artifacts/history/2026-11-28-beneficiary-consolidation-target-preflight.md",
+        "file:.sensemaking/knowledge/target-rooted-proposal-preflight.json",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
       ]
     }
   ]

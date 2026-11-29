@@ -1254,6 +1254,18 @@ evidence. The view does not perform a currency audit or infer realization,
 benefit, ranking, applicability or selection. It can be composed with
 `--method-question` and `--include-method-trials` at the same source revision.
 
+Each returned authored decision review in `value_feedback` also includes
+`review_evidence_basis`. It compares the review's declared consequence and
+assessment IDs, qualified by explicit references edges, with the existing
+indexed active/inactive assessment membership of up to 20 cited eligible
+predictions. This comparison is independent of the ordinary displayed
+prediction and assessment bounds; each ID list includes total and omitted
+counts (up to 20 returned). Unqualified and out-of-scope citations are
+disclosed. An active assessment not explicitly cited in a review can prompt
+agent-owned reconsideration, but it does not establish when the author knew
+about it, that the review is stale or mistaken, or that its disposition should
+change. Source currency and decision currentness remain NOT_ASSESSED.
+
 A tracked review episode for `semantic decision record` may use
 `source_possibility` **instead of** `source_option`. The producer requires
 the opportunity, each named consequence's explicit source link and any
