@@ -1,0 +1,138 @@
+name: Actual developmental intervention composition (execution only)
+on:
+  push:
+    branches: [claude/developmental-intervention-composition-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "4931fe233dc8968ef1504dec52819bd0998bd094"
+      CANDIDATE: "ec3f175c30c3b6524f13f95e33ef23217a9917f0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse real complementary interventions and independently check source and witness scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          python - <<'PY'
+          import json,hashlib,os,re,subprocess
+          from pathlib import Path
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          from sensemaking_skills.semantic_architecture.stewardship_validation import inspect_knowledge_proposal
+          from sensemaking_skills.semantic_architecture.source_access import temporary_commit_checkout
+          e=os.environ;root=Path.cwd();p=Path(e["RUNNER_TEMP"])
+          def git(*args,cwd=root):return subprocess.check_output(["git",*args],cwd=cwd)
+          def source(ref,path):
+              result=subprocess.run(["git","show",ref+":"+path],capture_output=True,cwd=root)
+              return None if result.returncode else result.stdout
+          def digest(raw):return None if raw is None else hashlib.sha256(raw).hexdigest()
+          def diff(before,after,paths=()):
+              return git("--literal-pathspecs","diff","--no-renames","--no-ext-diff","--no-textconv",before,after,"--",*paths)
+          def normalize(x):
+              if isinstance(x,dict):return {k:normalize(v) for k,v in x.items()}
+              if isinstance(x,list):return [normalize(v) for v in x]
+              if isinstance(x,str):return re.sub(r"/tmp/sensemaking-index-[A-Za-z0-9_-]+","/tmp/sensemaking-index-<disposable>",x)
+              return x
+          cases=[
+            ("868685766197e400ca1901a3863d22a6f3a4a54f","75247e50e343f77b1e1cff2f124421bfa83c6852",".sensemaking/knowledge/fixed-target-comparison-method.json",".sensemaking/knowledge/possibilities.json",["artifacts/history/2026-11-28-fixed-target-comparison-method-episode.json","artifacts/history/2026-11-28-premise-sensitive-developmental-reconsideration.md"],"lesson:conditional-method-2026-11-28-fixed-target-comparison",1),
+            ("b497ad7e0195cfb7d68dd551ec58ec43b5ea538f","56326b11590a241f67fef866ad74538190fcb810",".sensemaking/knowledge/stewardship.json",".sensemaking/knowledge/architecture.json",["docs/normal-use/2026-11-02-cross-episode-source-reentry-learning.md"],"lesson:source-anchored-context-reentry",2),
+            ("ef88bdb2ad864b2d80dca12cde87bd45142ce60e","20eb66bdff2ee843a6388bd616a09a95b2405b92",".sensemaking/knowledge/product.json",".sensemaking/knowledge/possibilities.json",["docs/adr/0034-ontology-first-adaptive-sensemaking.md"],"decision:ontology-first-adaptive-sensemaking",1),
+          ]
+          reports=[];guards=0;equivalent=0
+          for i,(before,after,provider,dependent,evidence,endpoint,endpoint_count) in enumerate(cases):
+              f=p/("coupled-"+str(i)+".patch");f.write_bytes(diff(before,after))
+              paths=sorted(git("diff","--name-only","--no-renames","-z",before,after).decode().strip("\0").split("\0"))
+              names=(provider,dependent)
+              for alternate in ([False,True] if i==0 else [False]):
+                  a_paths=sorted([provider]+([] if alternate else evidence))
+                  b_paths=sorted(set(paths)-set(a_paths))
+                  def run(limit,partition=None):
+                      args=["sensemaking-skills","semantic","patch-rehearsal","--repo",str(root),"--ref",before,"--patch-file",str(f),"--limit",str(limit),"--json","--knowledge-pack",provider,"--knowledge-pack",dependent]
+                      if partition is not None:
+                          args.extend(v for path in partition for v in ("--knowledge-composition-path",path))
+                      q=subprocess.run(args,capture_output=True,text=True)
+                      assert q.returncode==0,q.stdout+q.stderr
+                      return json.loads(q.stdout)
+                  q=run(100,a_paths);c=q["candidate_knowledge_composition"];w=c["authored_witnesses"]
+                  assert c["all_source_versions_verified"],c
+                  assert c["joint_status"]=="MECHANICALLY_VALID" and not c["action_authorized"] and not c["candidate_bytes_indexed"]
+                  for side,selected,pack in (("a",a_paths,provider),("b",b_paths,dependent)):
+                      row=c[side];assert row["selected_paths"]==selected and row["selected_packs"]==[pack]
+                      assert row["source_versions_verified"]
+                      for entry in row["files"]:
+                          assert entry["before_sha256"]==digest(source(before,entry["path"]))
+                          assert entry["after_sha256"]==digest(source(after,entry["path"]))
+                      with temporary_commit_checkout(root,before) as co:
+                          subprocess.run(["git","apply","--index","-"],input=diff(before,after,selected),cwd=co,check=True)
+                          actual=git("diff","--cached","--name-only","-z",before,cwd=co).decode().strip("\0").split("\0")
+                          assert sorted(actual)==selected
+                          for path in paths:
+                              expected=source(after if path in selected else before,path)
+                              assert ((co/path).read_bytes() if (co/path).is_file() else None)==expected
+                          try:val=inspect_knowledge_proposal(co,Path(pack))
+                          except ValueError as exc:
+                              assert row["status"]=="NOT_VALIDATED" and row["reason"]==str(exc)[:500],(row,str(exc))
+                          else:assert row["status"]=="MECHANICALLY_VALID" and row["validation"]==val,(row,val)
+                  assert c["a"]["status"]==("NOT_VALIDATED" if alternate else "MECHANICALLY_VALID"),c["a"]
+                  assert c["b"]["status"]=="NOT_VALIDATED",c["b"]
+                  if alternate:
+                      assert "source not tracked" in c["a"]["reason"] and "unresolved relationship endpoint" in c["b"]["reason"]
+                  elif i in (0,1):assert "source not tracked" in c["b"]["reason"],c["b"]
+                  else:assert "unresolved relationship endpoint" in c["b"]["reason"],c["b"]
+                  expected=[]
+                  for pack in names:
+                      data=json.loads(source(after,pack))
+                      for rel in data["relations"]:
+                          for field in ("subject","object"):
+                              if pack==dependent and rel[field]==endpoint:expected.append((rel["id"],field,endpoint))
+                  actual=[(x["record_id"],x["field"],x["target_claim_id"]) for x in w["witnesses"] if x["kind"]=="NEW_AUTHORED_ENDPOINT"]
+                  assert sorted(actual)==sorted(expected) and len(actual)==endpoint_count,(actual,expected)
+                  for witness in w["witnesses"]:
+                      assert witness["source_pack_sha256"]==digest(source(after,witness["source_pack"]))
+                      assert witness["target_sha256"]==digest(source(after,witness["target_path"]))
+                      assert witness["source_side"]!=witness["target_side"]
+                      if witness["kind"]!="NEW_AUTHORED_ENDPOINT":
+                          records=json.loads(source(after,witness["source_pack"]))["claims" if witness["record_kind"]=="CLAIM" else "relations"]
+                          record=next(rec for rec in records if rec["id"]==witness["record_id"])
+                          assert witness["evidence_ref"] in record["evidence_refs"]
+                          assert (source(before,witness["target_path"]) is None)==(witness["kind"]=="NEW_EVIDENCE_PATH")
+                  assert w["counts"]["NEW_AUTHORED_ENDPOINT"]==endpoint_count
+                  assert w["counts"]["NEW_EVIDENCE_PATH" if i in (0,1) else "CHANGED_EVIDENCE_PATH"]>0
+                  assert w["omitted"]==0,w
+                  no=run(100);q.pop("candidate_knowledge_composition")
+                  assert normalize(q)==normalize(no)
+                  equivalent+=1
+                  if i==0 and not alternate:
+                      limited=run(1,a_paths)["candidate_knowledge_composition"]["authored_witnesses"]
+                      assert limited["counts"]==w["counts"] and limited["omitted"]==sum(w["counts"].values())-1 and len(limited["witnesses"])==1
+                      assert limited["status"]=="PARTIAL" and limited["witnesses"]==w["witnesses"][:1]
+                      common=dict(repo=root,ref=before,patch_file=f,knowledge_pack_set=names)
+                      for invalid in ([provider,dependent],["STATUS.md"],[provider,provider],[provider,"not-a-real-path"],paths):
+                          try:rehearse_patch(**common,knowledge_composition_paths=tuple(invalid))
+                          except ValueError:guards+=1
+                          else:raise AssertionError(invalid)
+                      try:rehearse_patch(repo=root,ref=before,patch_file=f,knowledge_composition_paths=(provider,))
+                      except ValueError:guards+=1
+                      else:raise AssertionError("no-joint guard")
+                  report={"case":i,"alternate":alternate,"a":c["a"]["status"],"a_reason":c["a"]["reason"],"b":c["b"]["status"],"b_reason":c["b"]["reason"],"joint":c["joint_status"],"witnesses":w["counts"],"files_verified":len(paths),"a_paths":a_paths,"b_paths":b_paths}
+                  reports.append(report);print("ACTUAL_COMPOSITION_CASE="+json.dumps(report))
+                  (p/("composition-"+str(i)+"-"+str(alternate)+".json")).write_text(json.dumps(c,sort_keys=True))
+          assert git("status","--porcelain")==b""
+          print("ACTUAL_COMPOSITION_COMPLETE="+json.dumps({"partitions":len(reports),"joint_payloads_equal":equivalent,"guards":guards,"bounded_witnesses":True,"authority":False}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-developmental-intervention-composition
+          path: ${{ runner.temp }}/composition-*.json
