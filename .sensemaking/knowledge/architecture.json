@@ -1391,6 +1391,22 @@
         "scope": "Delegated ordinary construction under ADR 0038; original historical lexical decision preserved and current description linked; no thesis or authority change.",
         "claim_ceiling": "Agent-authored selection; no independent intellectual benefit or automatic semantic judgment."
       }
+    },
+    {
+      "id": "observation:actual-focused-claim-reconstruction-20261129",
+      "kind": "observation",
+      "statement": "Actual hosted execution 46210522470 verified the eight-path feature rehearsal and three prior direct guards, three identical default/opportunity/focused-opportunity compatibility payloads, four historical supporting-source fingerprint changes with unchanged authored lexical decision, actual reconstruction preserving original statement and limits with new current capability link, and #1049's newly linked observation. Exact explain, source hashes, target-only/same-ref distinctions and four invalid/unsupported refusals passed.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-reflective-claim-evolution.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "attributes": {
+        "source_revision": "9c6ea60bff59f71f32e5922ba9b822d132f72852",
+        "scope": "Actual historical and reconstructed committed focal records, explicit authored direct context, source-qualified fingerprints and fixed-target compatibility.",
+        "claim_ceiling": "No independent cognitive improvement, comparative efficiency, automated semantic validity or cross-domain transfer."
+      }
     }
   ],
   "relations": [
@@ -2381,6 +2397,36 @@
     {
       "id": "rel:focused-claim-evolution-method",
       "subject": "decision:focused-authored-claim-evolution-20261129",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-invariant-operand-lifting",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:actual-focused-claim-reconstruction-capability",
+      "subject": "observation:actual-focused-claim-reconstruction-20261129",
+      "predicate": "references",
+      "object": "cap:focused-authored-claim-evolution",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:actual-focused-claim-reconstruction-current-knowledge",
+      "subject": "observation:actual-focused-claim-reconstruction-20261129",
+      "predicate": "references",
+      "object": "cap:ranked-lexical-content-word-search",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-claim-evolution.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:actual-focused-claim-reconstruction-method",
+      "subject": "observation:actual-focused-claim-reconstruction-20261129",
       "predicate": "references",
       "object": "lesson:conditional-method-2026-11-28-invariant-operand-lifting",
       "evidence_refs": [
