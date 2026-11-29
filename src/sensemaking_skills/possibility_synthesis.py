@@ -16,6 +16,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Mapping
 
+from .semantic_architecture.authored_identity import tracked_authored_claim_ids
 from .semantic_architecture.knowledge import read_authored_claim, read_authored_relation
 from .semantic_architecture.worktree_context import guarded_git_text
 
@@ -107,18 +108,7 @@ def _tracked_paths(root: Path) -> set[str]:
 
 
 def _known_claim_ids(root: Path, tracked: set[str]) -> set[str]:
-    ids: set[str] = set()
-    for name in sorted(tracked):
-        if not name.startswith(".sensemaking/knowledge/") or not name.endswith(".json"):
-            continue
-        path, _ = _relative(root, name, existing=True)
-        data = json.loads(path.read_text(encoding="utf-8"))
-        for record in data.get("claims", []):
-            identifier = record.get("id")
-            if not isinstance(identifier, str) or identifier in ids:
-                raise ValueError("existing knowledge has an invalid or duplicate claim id")
-            ids.add(identifier)
-    return ids
+    return tracked_authored_claim_ids(root, tracked, resolve=_relative)
 
 
 def _refs(

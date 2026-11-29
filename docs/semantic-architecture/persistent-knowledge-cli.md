@@ -1294,7 +1294,13 @@ same-prediction supersession rule. It rejects an effectively superseded
 assessment even when the assessment retains an older authored status, rejects a
 legacy authored `SUPERSEDED` citation, and keeps supersession-cycle members
 active as consequence standing does. It also rejects a consequence that does
-not belong to the option.
+not belong to the option. A review ID must be absent from both its
+historical source revision and the current target's committed HEAD and
+index-tracked worktree knowledge. A new output filename cannot recreate an
+already integrated review identity. The tracked worktree scan checks
+collisions only, not historical evidence. Detached/untracked drafts,
+index-only contents and concurrent mutation are not assessed; normal
+proposal preflight and Git review remain necessary.
 
 ```bash
 sensemaking-skills semantic decision record \

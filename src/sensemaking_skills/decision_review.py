@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from .semantic_architecture.consequence_standing import assessment_supersession
+from .semantic_architecture.authored_identity import tracked_authored_claim_ids
 from .semantic_architecture.knowledge import read_authored_claim, read_authored_relation
 from .semantic_architecture.worktree_context import guarded_git_text
 
@@ -245,6 +246,15 @@ def record_decision_review(
 
     decision_id = "decision:review-" + review_id
     if decision_id in claims:
+        raise ValueError("decision review identifier already exists in reviewed knowledge")
+    # Historical evidence and the current destination are different operands.
+    # A later review must not recreate an already integrated identity even
+    # if the originating source revision predates that review.
+    head = _git(root, "rev-parse", "HEAD")
+    current_claims = claims if head == source_revision else _knowledge_at_revision(root, head)[0]
+    if decision_id in current_claims or decision_id in tracked_authored_claim_ids(
+        root, tracked, resolve=_relative,
+    ):
         raise ValueError("decision review identifier already exists in reviewed knowledge")
 
     source_paths = set(filter(None, _git(
