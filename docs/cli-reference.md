@@ -193,10 +193,15 @@ The additive `candidate_behavior.changed_file_guard_consumer_context`
 examines direct import and call syntax in other actual changed Python files
 on each side, with import citations, file digests, bounds and missing-side
 disclosure. The separate `review.source_relationship_comparison` still reads
-only BASE for committed cross-file source context. Unchanged-file candidate
-consumers, package re-exports in the overlay, runtime effects and test coverage
-are not assessed. Missing or unparseable contexts are not invented empty
-inventories.
+only BASE for committed cross-file source context. Add
+`--include-unchanged-consumers` with both focal options to reuse visible direct
+non-test BASE calls outside the verified changed paths, only after checking
+each caller's exact digest against contained overlay bytes. The separate
+unchanged-file context joins invariant call syntax to each guard side and
+discloses incomplete inventory and unverifiable calls. It does not re-resolve
+imports or establish unchanged behavior. Package re-exports in the overlay,
+runtime effects and test coverage remain outside scope. Missing or
+unparseable contexts are not invented empty inventories.
 By default it accepts at most eight existing tracked
 regular-file modifications and 256 KiB UTF-8 patch text; structural changes,
 links, binary changes and Git control files are refused. No target code/test

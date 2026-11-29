@@ -226,3 +226,105 @@ def build_changed_file_guard_consumer_context(
         else "OBSERVED_SYNTAX"
     )
     return context
+
+
+def build_unchanged_file_guard_consumer_context(
+    base_symbol: Mapping[str, Any] | None,
+    overlay_sources: Mapping[str, bytes | None],
+    changed_paths: set[str],
+    comparison: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Reuse visible committed direct calls only after overlay byte verification.
+
+    The caller owns exact patch scope and contained source reads. This projection
+    does not search for new references, resolve bindings or execute source.
+    """
+    context: dict[str, Any] = {
+        "scope": "OTHER_UNCHANGED_PYTHON_FILES_VISIBLE_BASE_DIRECT_CALLS",
+        "status": "NOT_COMPARABLE",
+        "base": None,
+        "target": None,
+        "files": [],
+        "verified_call_occurrences": 0,
+        "unverified_call_occurrences": 0,
+        "base_direct_reference_inventory_partial": None,
+        "limits": [
+            "Only visible committed BASE direct non-test cross-file CALL references outside every verified changed path are eligible.",
+            "The caller supplies contained overlay file bytes; each eligible CALL must have a committed source digest identical to the overlay digest before reuse.",
+            "The same verified call syntax is joined separately to BASE and overlay changed guard occurrences. File bytes are invariant; guard evidence is not.",
+            "This is not new overlay discovery: package re-exports, newly introduced bindings, changed import resolution, absent or hidden references and transitive consequences are NOT ASSESSED.",
+            "Incomplete BASE inventory, unavailable bytes, missing call detail or digest mismatch are disclosed; no match is not proof of safety or absence.",
+            "Positional/default/unpacked binding, expression values, runtime behavior and test coverage are NOT ASSESSED.",
+        ],
+    }
+    if comparison["comparison_status"] == "NOT_COMPARABLE" or base_symbol is None:
+        return context
+    refs = base_symbol["direct_references"]
+    counts = base_symbol["counts"]
+    inventory_partial = bool(
+        counts["direct_references"] != len(refs)
+        or counts["parse_failures"] or base_symbol["star_import_observed"]
+    )
+    context["base_direct_reference_inventory_partial"] = inventory_partial
+    candidates: dict[str, list[Mapping[str, Any]]] = {}
+    for ref in refs:
+        path = ref["path"]
+        if (ref["kind"] != "CALL" or ref["is_target_file"]
+                or path in changed_paths or path.startswith("tests/")
+                or not path.endswith(".py")):
+            continue
+        candidates.setdefault(path, []).append(ref)
+    verified = []
+    unverified = 0
+    for path, occurrences in sorted(candidates.items()):
+        raw = overlay_sources.get(path)
+        digest = hashlib.sha256(raw).hexdigest() if raw is not None else None
+        accepted = []
+        for ref in occurrences:
+            call = ref.get("call_site")
+            if digest is not None and call is not None and call.get("source_sha256") == digest:
+                accepted.append(ref)
+        rejected = len(occurrences) - len(accepted)
+        verified.extend(accepted)
+        unverified += rejected
+        context["files"].append({
+            "path": path,
+            "origin": "COMMITTED_BASE_CALL_DIGEST_AND_OVERLAY_SOURCE_CHECK",
+            "overlay_sha256": digest,
+            "base_call_source_sha256": sorted({
+                call["source_sha256"] for ref in occurrences
+                if (call := ref.get("call_site")) is not None
+                and isinstance(call.get("source_sha256"), str)
+            }),
+            "status": (
+                "BYTE_IDENTICAL" if not rejected else
+                "PARTIAL" if accepted else "NOT_ASSESSED"
+            ),
+            "reason": (
+                None if not rejected else
+                "OVERLAY_SOURCE_UNAVAILABLE" if raw is None else
+                "MISSING_OR_MISMATCHED_BASE_CALL_DIGEST"
+            ),
+            "visible_call_occurrences": len(occurrences),
+            "verified_call_occurrences": len(accepted),
+            "unverified_call_occurrences": rejected,
+        })
+    context["verified_call_occurrences"] = len(verified)
+    context["unverified_call_occurrences"] = unverified
+    for side, origin in (
+        ("base", "COMMITTED_BASE_GUARDS"),
+        ("target", "DISPOSABLE_CANDIDATE_OVERLAY_GUARDS"),
+    ):
+        context[side] = {
+            **_match_guard_consumer_references(
+                comparison, side, (("BYTE_IDENTICAL_DIRECT", ref) for ref in verified),
+                references_partial=bool(inventory_partial or unverified),
+            ),
+            "guard_origin": origin,
+            "consumer_origin": "BYTE_IDENTICAL_BASE_AND_OVERLAY",
+        }
+    context["status"] = (
+        "PARTIAL" if any(context[side]["status"] == "PARTIAL" for side in ("base", "target"))
+        else "OBSERVED_SYNTAX"
+    )
+    return context
