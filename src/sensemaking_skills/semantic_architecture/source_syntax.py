@@ -1,6 +1,7 @@
 """Pure Python source-syntax primitives shared by committed and prospective analysis.
 
-These functions consume paths, parsed syntax and supplied source fingerprints.
+These functions consume verified source bytes, paths, parsed syntax and supplied
+source fingerprints.
 They do not resolve a runtime binding, open a repository, index source or
 execute target code. Git/source access and semantic judgment remain separate.
 """
@@ -12,6 +13,12 @@ from pathlib import PurePosixPath
 from typing import Any, Iterable, Mapping
 
 _SYMBOL = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
+
+
+def _parse_python_source(raw: bytes, path: str) -> tuple[str, ast.Module]:
+    """Decode and parse supplied bytes without opening a path or evaluating code."""
+    source = raw.decode("utf-8-sig")
+    return source, ast.parse(source, filename=path)
 
 
 def _safe_path(path: str) -> str:
