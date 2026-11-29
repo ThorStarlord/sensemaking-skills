@@ -1,0 +1,69 @@
+name: Actual intervention composition knowledge reconciliation (execution only)
+on:
+  push:
+    branches: [claude/retain-intervention-composition-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "62eb506739aeb55825510b4540e4af7e93cdf736"
+      CANDIDATE: "3c041b4aad7d4c7a99c5e3c0076ec3edd05740e9"
+      PACK: ".sensemaking/knowledge/prospective-source-knowledge-codesign.json"
+      HISTORY: "artifacts/history/2026-11-29-developmental-intervention-composition.md"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify exact proposal and committed recall
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          git -C "$RUNNER_TEMP/target" restore --source="$CANDIDATE" --worktree -- "$PACK" "$HISTORY"
+          sensemaking-skills semantic knowledge-proposal-check --repo "$RUNNER_TEMP/target" --proposal "$PACK" --json > "$RUNNER_TEMP/preflight.json"
+          python - <<'PY'
+          import json,os,hashlib,subprocess
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);q=json.loads((p/"preflight.json").read_text())
+          assert q["code"]=="SEMANTIC_KNOWLEDGE_PROPOSAL_VALID" and q["valid"] is True,q
+          raw=(p/"target"/e["PACK"]).read_bytes()
+          assert raw==subprocess.check_output(["git","show",e["CANDIDATE"]+":"+e["PACK"]])
+          print("ACTUAL_COMPOSITION_PREFLIGHT="+json.dumps({"claims":q["claims_checked"],"relations":q["relations_checked"],"affected_incoming":q["affected_incoming_relations_checked"],"sha256":hashlib.sha256(raw).hexdigest(),"valid":True}))
+          PY
+          git -C "$RUNNER_TEMP/target" restore --worktree -- "$PACK" "$HISTORY"
+          git -C "$RUNNER_TEMP/target" checkout --detach "$CANDIDATE"
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+          sensemaking-skills semantic knowledge-build --repo "$RUNNER_TEMP/target" --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --db "$RUNNER_TEMP/knowledge.sqlite" --json > "$RUNNER_TEMP/build.json"
+          for subject in cap:prospective-knowledge-intervention-composition observation:actual-developmental-intervention-composition-20261129 cap:coupled-prospective-knowledge-codesign; do
+            sensemaking-skills semantic knowledge-query --db "$RUNNER_TEMP/knowledge.sqlite" --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --operation explain --subject "$subject" --json > "$RUNNER_TEMP/${subject//:/-}.json"
+          done
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);b=json.loads((p/"build.json").read_text())
+          assert b["code"]=="SEMANTIC_KNOWLEDGE_INDEXED"
+          ids=("cap:prospective-knowledge-intervention-composition","observation:actual-developmental-intervention-composition-20261129","cap:coupled-prospective-knowledge-codesign")
+          for ident in ids:
+              q=json.loads((p/(ident.replace(":","-")+".json")).read_text());row=next(c for c in q["claims"] if c["id"]==ident)
+              if ident==ids[0]:assert any(r["subject"]==ident and r["object"]==ids[2] for r in q["relations"])
+              if ident==ids[2]:
+                  old=json.loads(subprocess.check_output(["git","show",e["BASE"]+":"+e["PACK"]]))
+                  prior=next(c for c in old["claims"] if c["id"]==ident)
+                  assert row["statement"]==prior["statement"]
+                  assert row["attributes"]=={**prior["attributes"],"authority_verified":False}
+          print("ACTUAL_COMPOSITION_RECALL="+json.dumps({"claims":b["claim_count"],"relations":b["relation_count"],"recovered":len(ids),"prior_preserved":True,"lineage_recovered":True}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-intervention-composition-reconciliation
+          path: ${{ runner.temp }}/*.json
