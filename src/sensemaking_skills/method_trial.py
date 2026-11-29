@@ -138,20 +138,38 @@ def _lesson_at(
     return lesson
 
 
+def _trial_proposal_destination(
+    root: Path, output_path: str, *, draft_only: bool,
+) -> tuple[Path, str]:
+    """Check the explicit proposal boundary without creating any files."""
+    output_file, output_relative = _relative(root, output_path, existing=False)
+    parents = (
+        (root / ".sensemaking" / "proposals", root / "artifacts" / "history")
+        if draft_only else (root / ".sensemaking" / "knowledge",)
+    )
+    if output_file.parent not in parents or not output_relative.endswith(".json"):
+        if draft_only:
+            raise ValueError(
+                "draft-only output must be a new .sensemaking/proposals/*.json "
+                "or artifacts/history/*.json file"
+            )
+        raise ValueError("output must be a new .sensemaking/knowledge/*.json file")
+    if output_file.exists():
+        raise ValueError("output already exists; refusing to overwrite")
+    return output_file, output_relative
+
+
 def open_method_trial(
-    repo: Path, episode_path: str, output_path: str
+    repo: Path, episode_path: str, output_path: str, *, draft_only: bool = False,
 ) -> dict[str, Any]:
     """Create an unreviewed trial-decision proposal; do not select a method."""
 
     repo = Path(repo).expanduser().resolve()
     root = Path(_git(repo, "rev-parse", "--show-toplevel")).resolve()
     episode_file, episode_relative = _relative(root, episode_path, existing=True)
-    output_file, output_relative = _relative(root, output_path, existing=False)
-    if (output_file.parent != root / ".sensemaking" / "knowledge"
-            or not output_relative.endswith(".json")):
-        raise ValueError("output must be a new .sensemaking/knowledge/*.json file")
-    if output_file.exists():
-        raise ValueError("output already exists; refusing to overwrite")
+    output_file, output_relative = _trial_proposal_destination(
+        root, output_path, draft_only=draft_only,
+    )
     if episode_file.stat().st_size > 131072:
         raise ValueError("episode source exceeds the 128 KiB bounded input limit")
 
@@ -264,6 +282,8 @@ def open_method_trial(
         "decision_id": decision_id,
         "path": output_relative,
         "review_state": "UNREVIEWED_DRAFT",
+        **({"detached_draft": True, "inside_active_knowledge": False}
+           if draft_only else {}),
         "prior_lesson_id": prior or "NONE",
         "source_revision": source_revision,
         "trial_digest": trial_attributes["trial_digest"],
@@ -271,24 +291,27 @@ def open_method_trial(
         "method_effect_established": False,
         "semantic_truth_established": False,
         "action_authorized": False,
-        "next": "Review and commit the trial decision before the work; close it only with observed evidence.",
+        "next": (
+            "Preflight the detached proposal with an explicit new knowledge destination, "
+            "review and copy the exact checked bytes, then preflight at that destination. "
+            "Commit the reviewed trial decision before the work; a detached draft is not an open trial."
+            if draft_only else
+            "Review and commit the trial decision before the work; close it only with observed evidence."
+        ),
     }
 
 
 def close_method_trial(
-    repo: Path, episode_path: str, output_path: str
+    repo: Path, episode_path: str, output_path: str, *, draft_only: bool = False,
 ) -> dict[str, Any]:
     """Append an observed result to a committed, open trial decision."""
 
     repo = Path(repo).expanduser().resolve()
     root = Path(_git(repo, "rev-parse", "--show-toplevel")).resolve()
     episode_file, episode_relative = _relative(root, episode_path, existing=True)
-    output_file, output_relative = _relative(root, output_path, existing=False)
-    if (output_file.parent != root / ".sensemaking" / "knowledge"
-            or not output_relative.endswith(".json")):
-        raise ValueError("output must be a new .sensemaking/knowledge/*.json file")
-    if output_file.exists():
-        raise ValueError("output already exists; refusing to overwrite")
+    output_file, output_relative = _trial_proposal_destination(
+        root, output_path, draft_only=draft_only,
+    )
     if episode_file.stat().st_size > 131072:
         raise ValueError("episode source exceeds the 128 KiB bounded input limit")
 
@@ -448,10 +471,18 @@ def close_method_trial(
         "method_after": method_after or "NOT_RECORDED",
         "evidence_paths_not_in_source_revision": missing_at_source,
         "review_state": "UNREVIEWED_DRAFT",
+        **({"detached_draft": True, "inside_active_knowledge": False}
+           if draft_only else {}),
         "method_effect_established": False,
         "semantic_truth_established": False,
         "action_authorized": False,
-        "next": "Review and commit the result; the trial decision remains the predecision record.",
+        "next": (
+            "Preflight the detached result with an explicit new knowledge destination, "
+            "review and copy the exact checked bytes, then preflight at that destination. "
+            "Commit the reviewed result; a detached draft does not close the trial."
+            if draft_only else
+            "Review and commit the result; the trial decision remains the predecision record."
+        ),
     }
 
 def trial_ancestry(repo: Path) -> Callable[[str, str], str]:
