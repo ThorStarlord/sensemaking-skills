@@ -790,6 +790,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="One top-level Python symbol (requires --source-path)")
     @click.option("--include-unchanged-consumers", is_flag=True,
                   help="Reuse byte-verified unchanged direct BASE callers for focal guard comparison")
+    @click.option("--include-call-contract", is_flag=True,
+                  help="Compare visible explicit call shapes against both focal declarations")
     @click.option("--claim-evidence", default=None,
                   help="Partition one exact reviewed BASE claim's local source evidence against the patch")
     @click.option("--claim-set-evidence", multiple=True,
@@ -803,6 +805,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         knowledge_proposal: str | None, possibility: str | None,
         knowledge_update: str | None, source_path: str | None,
         source_symbol: str | None, include_unchanged_consumers: bool,
+        include_call_contract: bool,
         claim_evidence: str | None, claim_set_evidence: tuple[str, ...],
         include_claim_relation_delta: bool,
     ) -> None:
@@ -816,6 +819,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 knowledge_update=knowledge_update,
                 source_path=source_path, source_symbol=source_symbol,
                 include_unchanged_consumers=include_unchanged_consumers,
+                include_call_contract=include_call_contract,
                 claim_evidence=claim_evidence, claim_evidence_set=claim_set_evidence,
                 include_claim_relation_delta=include_claim_relation_delta,
             )
