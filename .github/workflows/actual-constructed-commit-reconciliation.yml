@@ -1,0 +1,71 @@
+name: Actual constructed intervention committed reconciliation (execution only)
+on:
+  push:
+    branches: [claude/constructed-intervention-recall-20261129]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "e87e3da5c69a7f96f66564d50ffcd346b7012be9"
+      CANDIDATE: "9e376f8e7d72a48f382e9499baba23ca31ac73cd"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual constructed patch and recover committed knowledge
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          e=os.environ;root=Path.cwd()
+          def git(*args):return subprocess.check_output(["git",*args])
+          paths=sorted(git("diff","--no-renames","--name-only","-z",e["BASE"],e["CANDIDATE"]).decode().strip("\0").split("\0"))
+          assert len(paths)==6,paths
+          raw=git("--literal-pathspecs","diff","--no-ext-diff","--no-textconv","--no-renames","--no-color","--no-relative","--full-index","--src-prefix=a/","--dst-prefix=b/",e["BASE"],e["CANDIDATE"],"--",*paths)
+          assert hashlib.sha256(raw).hexdigest()=="e5f3304b580e15b81b94225daa2556924e663abac980ba0e571fde6f0845ce54"
+          assert len(raw)==18484
+          for path,sha in [
+              (".sensemaking/knowledge/prospective-intervention-rehearsal.json","3c4299693bbe022b79d799bbc1839f3263f1bb9310f3dcfc655f6bf8ec95d332"),
+              (".sensemaking/knowledge/prospective-source-knowledge-codesign.json","7b6ed81020b051d07535bd4d6eb243067a3e729d1a9385fd22941cffa61e1fe2"),
+          ]:
+              assert hashlib.sha256((root/path).read_bytes()).hexdigest()==sha
+              old=json.loads(git("show",e["BASE"]+":"+path));new=json.loads((root/path).read_bytes())
+              assert new["claims"][:len(old["claims"])]==old["claims"]
+              assert new["relations"][:len(old["relations"])]==old["relations"]
+          assert not git("status","--porcelain")
+          print("ACTUAL_CONSTRUCTED_COMMIT="+json.dumps({"patch_sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"files":len(paths),"prior_records_preserved":True}))
+          PY
+          sensemaking-skills semantic knowledge-build --repo . --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --db "$RUNNER_TEMP/knowledge.sqlite" --json > "$RUNNER_TEMP/build.json"
+          for subject in cap:detached-knowledge-intervention-construction observation:actual-detached-knowledge-intervention-construction-20261129 component:detached-intervention-construction; do
+            sensemaking-skills semantic knowledge-query --db "$RUNNER_TEMP/knowledge.sqlite" --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --operation explain --subject "$subject" --json > "$RUNNER_TEMP/${subject//:/-}.json"
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"]);b=json.loads((p/"build.json").read_text())
+          assert b["code"]=="SEMANTIC_KNOWLEDGE_INDEXED",b
+          ids=("cap:detached-knowledge-intervention-construction","observation:actual-detached-knowledge-intervention-construction-20261129","component:detached-intervention-construction")
+          for ident in ids:
+              q=json.loads((p/(ident.replace(":","-")+".json")).read_text())
+              row=next(c for c in q["claims"] if c["id"]==ident)
+              if ident==ids[0]:
+                  assert any(r["subject"]==ident and r["object"]==ids[2] and r["predicate"]=="implemented_by" for r in q["relations"])
+              if ident==ids[2]:assert row["attributes"]["owned_paths"]==["src/sensemaking_skills/knowledge_intervention.py"]
+          print("ACTUAL_CONSTRUCTED_RECALL="+json.dumps({"claims":b["claim_count"],"relations":b["relation_count"],"recovered":len(ids),"cross_pack_ownership":True}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-constructed-commit-reconciliation
+          path: ${{ runner.temp }}/*.json
