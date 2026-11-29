@@ -711,8 +711,7 @@ def rehearse_patch(
             build_overlay_call_contract_set(
                 {path: before[path] for path in candidate_python_sources},
                 candidate_python_sources, contract_focuses, limit=limit,
-                **({"invariant_reference_contexts": invariant_contexts}
-                   if invariant_contexts is not None else {}),
+                invariant_reference_contexts=invariant_contexts,
             ) if contract_focuses else None
         )
         call_contract_stage = (
@@ -720,8 +719,7 @@ def rehearse_patch(
                 call_contract_set,
                 {path: before[path] for path in candidate_python_sources},
                 candidate_python_sources, call_contract_stage_paths,
-                **({"unchanged_sources": unchanged_sources}
-                   if unchanged_sources is not None else {}),
+                unchanged_sources=unchanged_sources,
             ) if call_contract_stage_paths and call_contract_set is not None else None
         )
         possibility_context = (
