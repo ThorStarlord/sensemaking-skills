@@ -2601,6 +2601,44 @@ automatic grouping, optimality, whole-candidate build, execution or
 admission is inferred.
 
 
+### Construct a detached intervention from explicit working drafts
+
+```bash
+sensemaking-skills semantic knowledge-intervention-draft --repo . --ref BASE \
+  --file artifacts/history/new-method-draft.json#.sensemaking/knowledge/new-method.json \
+  --file artifacts/history/possibilities-draft.json#.sensemaking/knowledge/possibilities.json \
+  --file artifacts/history/new-method-episode.json#artifacts/history/new-method-episode.json \
+  --output /outside/checkout/intervention.patch --json
+```
+
+Repeat `--file SOURCE#DESTINATION` for every actual changed file (1..8).
+Both paths are literal repository-relative paths. Knowledge destinations
+require a direct detached JSON source under `artifacts/history/` or
+`.sensemaking/proposals/`; active knowledge is not used as a draft source.
+Supporting code/evidence can use explicit same-path working files.
+Capture only named UTF-8 working bytes (2,000,000 bytes per file), not
+the entire dirty worktree. A detached exact-BASE checkout stages the
+captured bytes only, checks the regular-file/addition/filter guards and
+actual staged byte identity, produces a bounded Git diff using the same
+staged-patch provider as partition rehearsal, and independently rehearses
+that exact patch. One nominated pack uses the existing single-pack
+preflight; multiple use joint preflight. Optional
+`--knowledge-composition-path` supplies the explicit A partition.
+New files require existing BASE directories. Deletions, unchanged
+destinations, duplicate destinations, binary or transforming inputs are
+refused. The 8-path/256 KiB patch bound remains.
+
+Only a mechanically valid full rehearsal (and verified partition sources
+if requested) writes the new exclusive external `.patch` file.
+`NOT_WRITTEN` retains the diagnostic outcome without publishing a patch.
+The result carries captured source/destination digests, exact BASE,
+patch digest and complete ordinary rehearsal. The patch is a detached
+candidate, not a reviewed commit or a release; no target execution,
+active checkout modification or indexing occurs. Existing knowledge,
+review and exact clean committed build requirements remain. Recheck the
+patch and BASE before any later authorized application. Do not treat
+working input bytes as committed evidence.
+
 ## Source-qualified architectural routes
 
 ```bash

@@ -773,6 +773,35 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         _emit(payload, output_json=output_json)
 
 
+    @semantic_group.command(name="knowledge-intervention-draft")
+    @click.option("--repo", "repo_dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
+                  default=Path("."), show_default=True)
+    @click.option("--ref", default="HEAD", show_default=True, help="Exact committed intervention base")
+    @click.option("--file", "mappings", multiple=True, required=True,
+                  help="Explicit repository-relative source#destination; repeat 1..8 times")
+    @click.option("--output", "output_path", required=True, type=click.Path(dir_okay=False, path_type=Path),
+                  help="New exclusive .patch outside the target checkout")
+    @click.option("--knowledge-composition-path", "composition_paths", multiple=True,
+                  help="Optional explicit A partition for joint co-design")
+    @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_knowledge_intervention_draft(
+        repo_dir: Path, ref: str, mappings: tuple[str, ...], output_path: Path,
+        composition_paths: tuple[str, ...], limit: int, output_json: bool,
+    ) -> None:
+        """Construct and rehearse a detached source/knowledge intervention patch."""
+        from .knowledge_intervention import construct_knowledge_intervention
+
+        try:
+            payload = construct_knowledge_intervention(
+                repo=repo_dir, ref=ref, mappings=mappings, output_path=output_path,
+                composition_paths=composition_paths, limit=limit,
+            )
+        except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+
     @semantic_group.command(name="patch-rehearsal")
     @click.option("--repo", "repo_dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
                   default=Path("."), show_default=True)
