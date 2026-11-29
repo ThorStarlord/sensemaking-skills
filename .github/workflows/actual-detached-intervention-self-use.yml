@@ -1,0 +1,138 @@
+name: Actual detached intervention constructive self-use (execution only)
+on:
+  push:
+    branches: [claude/detached-intervention-self-use-20261129]
+permissions:
+  contents: read
+jobs:
+  construct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "e87e3da5c69a7f96f66564d50ffcd346b7012be9"
+      DRAFT: "262c78d8f59b32236bbcf81a9a491c71960583bb"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Construct the actual next code and knowledge contribution using the integrated producer
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/input" "$DRAFT"
+          python - <<'PY'
+          import hashlib,json,os,re,subprocess,sys
+          from pathlib import Path
+          from sensemaking_skills.knowledge_intervention import construct_knowledge_intervention
+          from sensemaking_skills.semantic_architecture.source_access import temporary_commit_checkout
+          from sensemaking_skills.semantic_architecture.stewardship_validation import inspect_knowledge_proposal
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);root=Path.cwd();active=p/"input"
+          base=e["BASE"]
+          k1=".sensemaking/knowledge/prospective-source-knowledge-codesign.json"
+          k2=".sensemaking/knowledge/prospective-intervention-rehearsal.json"
+          s1="src/sensemaking_skills/patch_rehearsal.py"
+          s2="src/sensemaking_skills/knowledge_intervention.py"
+          hist="artifacts/history/2026-11-29-detached-intervention-construction.md"
+          doc="docs/semantic-architecture/persistent-knowledge-cli.md"
+          mappings=("artifacts/history/2026-11-29-intervention-construction-codesign-draft.json#"+k1,
+                    "artifacts/history/2026-11-29-intervention-construction-architecture-draft.json#"+k2,
+                    s1+"#"+s1,s2+"#"+s2,hist+"#"+hist,doc+"#"+doc)
+          parts=(k2,s1,s2)
+          def git(*args,cwd=root,env=None):
+              return subprocess.check_output(["git",*args],cwd=cwd,env=env)
+          def digest(raw):return hashlib.sha256(raw).hexdigest()
+          def normalize(x):
+              if isinstance(x,dict):return {k:normalize(v) for k,v in x.items()}
+              if isinstance(x,list):return [normalize(v) for v in x]
+              if isinstance(x,str):return re.sub(r"/tmp/sensemaking-index-[A-Za-z0-9_-]+","/tmp/sensemaking-index-<disposable>",x)
+              return x
+          operands={m.split("#")[1]:(active/m.split("#")[0]).read_bytes() for m in mappings}
+          status=git("status","--porcelain=v1","--untracked-files=all","-z",cwd=active)
+          index=git("ls-files","--stage","-z",cwd=active)
+          assert not status
+          out=p/"actual-next-intervention.patch"
+          q=construct_knowledge_intervention(repo=active,ref=base,mappings=mappings,output_path=out,composition_paths=parts,limit=50)
+          assert q["status"]=="DRAFT_WRITTEN" and q["preflight_status"]=="MECHANICALLY_VALID",q
+          assert q["base_ref"]==base and q["patch_sha256"]==digest(out.read_bytes())
+          comp=q["rehearsal"]["candidate_knowledge_composition"]
+          assert comp["all_source_versions_verified"] and comp["joint_status"]=="MECHANICALLY_VALID"
+          assert comp["a"]["status"]=="MECHANICALLY_VALID" and comp["b"]["status"]=="NOT_VALIDATED",comp
+          assert "component:detached-intervention-construction" in comp["b"]["reason"]
+          assert any(w["kind"]=="NEW_AUTHORED_ENDPOINT" and w["target_claim_id"]=="component:detached-intervention-construction" for w in comp["authored_witnesses"]["witnesses"])
+          assert git("status","--porcelain=v1","--untracked-files=all","-z",cwd=active)==status
+          assert git("ls-files","--stage","-z",cwd=active)==index
+          assert all((active/m.split("#")[0]).read_bytes()==operands[m.split("#")[1]] for m in mappings)
+          assert (active/k1).read_bytes()==git("show",base+":"+k1)
+          assert (active/k2).read_bytes()==git("show",base+":"+k2)
+          assert not q["active_checkout_changed"] and not q["candidate_bytes_indexed"] and not q["action_authorized"]
+          result={"base":base,"draft_revision":e["DRAFT"],"patch_sha256":q["patch_sha256"],"patch_bytes":q["patch_bytes"],
+                  "inputs":q["inputs"],"a":comp["a"]["status"],"b":comp["b"]["status"],"joint":comp["joint_status"],
+                  "witnesses":comp["authored_witnesses"]["counts"]}
+          print("ACTUAL_SELF_USE_CONSTRUCTION="+json.dumps(result))
+          (p/"self-use.json").write_text(json.dumps(result,sort_keys=True))
+          with temporary_commit_checkout(root,base) as verified:
+              subprocess.run(["git","apply","--index",str(out)],cwd=verified,check=True)
+              for name,raw in operands.items():assert (verified/name).read_bytes()==raw
+              assert set(git("diff","--cached","--name-only","-z",base,cwd=verified).decode().strip("\0").split("\0"))==set(operands)
+              # Demonstrate actual Git index path routing without performing a redirected write.
+              actual_index=Path(git("rev-parse","--path-format=absolute","--git-path","index",cwd=active).decode().strip())
+              alt=p/"actual-index-copy";alt.write_bytes(actual_index.read_bytes());old=alt.read_bytes()
+              redirect={**e,"GIT_INDEX_FILE":str(alt)}
+              redirected=git("rev-parse","--path-format=absolute","--git-path","index",cwd=verified,env=redirect).decode().strip()
+              assert Path(redirected)==alt
+              # Now execute only the explicitly authored candidate implementation as a separate verification step.
+              program="""
+          import json,os
+          from pathlib import Path
+          from sensemaking_skills.knowledge_intervention import construct_knowledge_intervention
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          import sensemaking_skills.knowledge_intervention as module
+          e=os.environ
+          assert Path(module.__file__).is_relative_to(Path(e["VERIFY_ROOT"])/"src")
+          operands=tuple(json.loads(e["MAPPINGS"]))
+          parts=tuple(json.loads(e["PARTS"]))
+          repo=Path(e["INPUT"])
+          if "GIT_INDEX_FILE" in e:
+              refusals=[]
+              for call in (
+                  lambda: construct_knowledge_intervention(repo=repo,ref=e["BASE"],mappings=operands,output_path=e["NEW_OUTPUT"],composition_paths=parts),
+                  lambda: rehearse_patch(repo=repo,ref=e["BASE"],patch_file=e["ORIGINAL_PATCH"],knowledge_pack_set=tuple(sorted(m.split("#")[1] for m in operands if m.split("#")[1].startswith(".sensemaking/knowledge/")))),
+              ):
+                  try:call()
+                  except ValueError as exc:
+                      assert "GIT_INDEX_FILE" in str(exc),str(exc)
+                      refusals.append(str(exc))
+                  else:raise AssertionError("redirected Git operation was not refused")
+              assert not Path(e["NEW_OUTPUT"]).exists()
+              print("ACTUAL_GIT_ROUTING_REFUSED="+json.dumps({"refusals":refusals}))
+          else:
+              q=construct_knowledge_intervention(repo=repo,ref=e["BASE"],mappings=operands,output_path=e["NEW_OUTPUT"],composition_paths=parts,limit=50)
+              assert q["status"]=="DRAFT_WRITTEN"
+              print("ACTUAL_GUARDED_NORMAL="+json.dumps({"patch_sha256":q["patch_sha256"],"preflight":q["preflight_status"],"a":q["rehearsal"]["candidate_knowledge_composition"]["a"]["status"],"b":q["rehearsal"]["candidate_knowledge_composition"]["b"]["status"]}))
+          """
+              env={**e,"PYTHONPATH":str(verified/"src"),"VERIFY_ROOT":str(verified),
+                   "MAPPINGS":json.dumps(mappings),"PARTS":json.dumps(parts),"INPUT":str(active),
+                   "NEW_OUTPUT":str(p/"guarded-normal.patch"),"ORIGINAL_PATCH":str(out)}
+              proc=subprocess.run([sys.executable,"-c",program],env={**env,"GIT_INDEX_FILE":str(alt)},cwd=verified,capture_output=True,text=True)
+              print(proc.stdout);assert proc.returncode==0,proc.stderr
+              assert alt.read_bytes()==old and actual_index.read_bytes()==old
+              proc=subprocess.run([sys.executable,"-c",program],env=env,cwd=verified,capture_output=True,text=True)
+              print(proc.stdout);assert proc.returncode==0,proc.stderr
+              assert (p/"guarded-normal.patch").read_bytes()==out.read_bytes()
+          assert git("status","--porcelain=v1","--untracked-files=all","-z",cwd=active)==status
+          assert git("ls-files","--stage","-z",cwd=active)==index
+          print("ACTUAL_SELF_USE_COMPLETE="+json.dumps({"constructed_files":len(operands),"joint_packs":2,"actual_git_redirect_witness":True,"both_entrypoints_refused":True,"guarded_normal_patch_equal":True,"active_index_unchanged":True,"authority":False}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-next-detached-intervention
+          path: |
+            ${{ runner.temp }}/actual-next-intervention.patch
+            ${{ runner.temp }}/self-use.json
