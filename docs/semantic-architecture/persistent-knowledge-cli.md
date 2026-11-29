@@ -2282,6 +2282,27 @@ behavior, include package re-export routes, execute code or establish
 coverage. A missing or noncomparable focal contract remains NOT_COMPARABLE.
 Without the flag the prior rehearsal output is unchanged.
 
+#### Opt-in prospective call-contract coherence
+
+With both focal Python options, add `--include-call-contract` to examine
+`candidate_behavior.call_contract_context`. It reads the exact BASE and
+overlay declaration of one unique undecorated top-level function and
+independently compares each visible same-file and changed-file direct call
+shape against **both** declarations. With `--include-unchanged-consumers`,
+the already byte-verified unchanged direct BASE calls also participate.
+There is no additional repository scan or call-site identity matching.
+
+BINDABLE_BY_DECLARATION and SHAPE_MISMATCH describe explicit positional and
+keyword argument shape, including default presence, positional-only and
+keyword-only declarations and variadics; they are conditional on the
+syntactic reference actually targeting the declaration. Unpacking, omitted
+keyword names and unavailable, ambiguous, decorated or nonfunction
+declarations are NOT_ASSESSED. Source digests, scoped inventory status and
+specific mismatch reasons remain visible. Values, types, runtime binding,
+tests, re-export and transitive coverage, semantic behavior and safe
+migration order are not established. Neither code nor tests execute.
+Without this flag, previous output and patch admission are unchanged.
+
 ### Opt-in prospective reviewed claim evidence
 
 Add `--claim-evidence CLAIM_ID` to inspect one exact authored BASE claim,

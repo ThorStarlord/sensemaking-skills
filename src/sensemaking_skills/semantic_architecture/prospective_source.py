@@ -232,7 +232,7 @@ def build_unchanged_file_guard_consumer_context(
     base_symbol: Mapping[str, Any] | None,
     overlay_sources: Mapping[str, bytes | None],
     changed_paths: set[str],
-    comparison: Mapping[str, Any],
+    comparison: Mapping[str, Any], *, include_verified_references: bool = False,
 ) -> dict[str, Any]:
     """Reuse visible committed direct calls only after overlay byte verification.
 
@@ -311,6 +311,8 @@ def build_unchanged_file_guard_consumer_context(
         })
     context["verified_call_occurrences"] = len(verified)
     context["unverified_call_occurrences"] = unverified
+    if include_verified_references:
+        context["verified_call_references"] = verified
     for side, origin in (
         ("base", "COMMITTED_BASE_GUARDS"),
         ("target", "DISPOSABLE_CANDIDATE_OVERLAY_GUARDS"),
@@ -328,3 +330,178 @@ def build_unchanged_file_guard_consumer_context(
         else "OBSERVED_SYNTAX"
     )
     return context
+
+
+def _declared_signature(raw: bytes | None, path: str, symbol: str) -> dict[str, Any]:
+    """Read a bounded, unevaluated signature from a unique top-level function."""
+    result: dict[str, Any] = {
+        "source_sha256": hashlib.sha256(raw).hexdigest() if raw is not None else None,
+        "status": "NOT_ASSESSED", "reason": None,
+    }
+    if raw is None:
+        return {**result, "reason": "ABSENT_SOURCE"}
+    try:
+        tree = ast.parse(raw.decode("utf-8-sig"), filename=path)
+    except (UnicodeError, SyntaxError, ValueError, RecursionError):
+        return {**result, "reason": "UNPARSEABLE_SOURCE"}
+    definitions = [
+        node for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+        and node.name == symbol
+    ]
+    if len(definitions) != 1:
+        return {**result, "reason": "NONUNIQUE_OR_ABSENT_DEFINITION"}
+    node = definitions[0]
+    if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) or node.decorator_list:
+        return {**result, "reason": "DECORATED_OR_NONFUNCTION_DEFINITION"}
+    args = node.args
+    positional = [*args.posonlyargs, *args.args]
+    if len(positional) + len(args.kwonlyargs) > 128:
+        return {**result, "reason": "SIGNATURE_PARAMETER_BOUND_EXCEEDED"}
+    required_positional = len(positional) - len(args.defaults)
+    return {
+        **result, "status": "OBSERVED_DECLARATION",
+        "definition_evidence_ref": f"file:{path}:line:{node.lineno}",
+        "positional": [
+            {"name": arg.arg, "positional_only": i < len(args.posonlyargs),
+             "required": i < required_positional}
+            for i, arg in enumerate(positional)
+        ],
+        "keyword_only": [
+            {"name": arg.arg, "required": default is None}
+            for arg, default in zip(args.kwonlyargs, args.kw_defaults, strict=True)
+        ],
+        "variadic_positional": args.vararg.arg if args.vararg else None,
+        "variadic_keyword": args.kwarg.arg if args.kwarg else None,
+    }
+
+
+def _declared_call_shape(signature: Mapping[str, Any], call: Mapping[str, Any] | None) -> dict[str, Any]:
+    """Compare explicit argument shape only; never evaluate expressions."""
+    if signature["status"] != "OBSERVED_DECLARATION":
+        return {"status": "NOT_ASSESSED", "reason": "DECLARATION_UNAVAILABLE"}
+    if call is None:
+        return {"status": "NOT_ASSESSED", "reason": "CALL_DETAILS_UNAVAILABLE"}
+    if call["starred_positional_count"] or call["keyword_unpacking_count"]:
+        return {"status": "NOT_ASSESSED", "reason": "UNPACKED_ARGUMENTS"}
+    names = [item["name"] for item in call["keyword_arguments"]]
+    if (call["keywords_omitted"] or len(names) != call["keyword_argument_count"]
+            or any(not isinstance(name, str) for name in names)):
+        return {"status": "NOT_ASSESSED", "reason": "KEYWORD_NAMES_INCOMPLETE"}
+    count = call["positional_argument_count"]
+    positional = signature["positional"]
+    keyword_only = signature["keyword_only"]
+    accepted = {item["name"] for item in positional if not item["positional_only"]}
+    accepted.update(item["name"] for item in keyword_only)
+    positional_only = {item["name"] for item in positional if item["positional_only"]}
+    supplied = {item["name"] for item in positional[:count]}
+    issues: list[dict[str, Any]] = []
+    if count > len(positional) and signature["variadic_positional"] is None:
+        issues.append({"kind": "EXCESS_POSITIONAL_ARGUMENTS", "count": count - len(positional)})
+    seen: set[str] = set()
+    for name in names:
+        if name in seen:
+            issues.append({"kind": "DUPLICATE_KEYWORD", "parameter": name})
+            continue
+        seen.add(name)
+        if name in accepted:
+            if name in supplied:
+                issues.append({"kind": "MULTIPLE_VALUES", "parameter": name})
+            supplied.add(name)
+        elif signature["variadic_keyword"] is None:
+            issues.append({
+                "kind": "POSITIONAL_ONLY_AS_KEYWORD" if name in positional_only else "UNEXPECTED_KEYWORD",
+                "parameter": name,
+            })
+        # With **kwargs a positional-only name can be a separate keyword;
+        # it still does not satisfy a required positional-only parameter.
+    for item in [*positional, *keyword_only]:
+        if item["required"] and item["name"] not in supplied:
+            issues.append({"kind": "MISSING_REQUIRED_PARAMETER", "parameter": item["name"]})
+    return {
+        "status": "SHAPE_MISMATCH" if issues else "BINDABLE_BY_DECLARATION",
+        "issues": issues,
+    }
+
+
+def build_overlay_call_contract_context(
+    before: bytes | None, after: bytes, path: str, symbol: str,
+    behavior: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Cross observed call shapes with both declarations, not inferred call identity."""
+    signatures = {
+        "base": _declared_signature(before, path, symbol),
+        "candidate": _declared_signature(after, path, symbol),
+    }
+    groups = []
+
+    def add_group(name: str, origin: str, refs: list, coverage: str) -> None:
+        rows = []
+        for ref in refs:
+            if ref["kind"] != "CALL":
+                continue
+            call = ref.get("call_site")
+            rows.append({
+                "path": ref["path"], "line": ref["line"], "column": ref["column"],
+                "evidence_refs": ref.get("evidence_refs") or [ref["evidence_ref"]],
+                "source_sha256": call["source_sha256"] if call is not None else None,
+                "callee": call["callee"] if call is not None else None,
+                "call_shape": ({
+                    "positional_argument_count": call["positional_argument_count"],
+                    "starred_positional_count": call["starred_positional_count"],
+                    "keyword_argument_count": call["keyword_argument_count"],
+                    "keyword_unpacking_count": call["keyword_unpacking_count"],
+                    "keyword_names": [item["name"] for item in call["keyword_arguments"]],
+                    "keywords_omitted": call["keywords_omitted"],
+                } if call is not None else None),
+                "against_base": _declared_call_shape(signatures["base"], call),
+                "against_candidate": _declared_call_shape(signatures["candidate"], call),
+            })
+        groups.append({
+            "scope": name, "origin": origin, "inventory": coverage,
+            "reported_calls": len(rows), "calls": rows,
+        })
+
+    changed = behavior["changed_file_guard_consumer_context"]
+    for side in ("base", "target"):
+        origin = behavior[side]["origin"]
+        same = behavior[side]
+        refs = same["same_file_references"]
+        coverage = (
+            "NOT_ASSESSED" if same["status"] != "OBSERVED_SYNTAX" else
+            "VISIBLE_ONLY" if same["same_file_reference_total"] != len(refs) else "REPORTED_INVENTORY"
+        )
+        add_group("SAME_FILE", origin, refs, coverage)
+        item = changed[side]
+        if item is None:
+            add_group("OTHER_CHANGED_FILES", origin, [], "NOT_ASSESSED")
+        else:
+            partial = item["reference_omitted"] or any(
+                row["status"] == "NOT_ASSESSED" or row.get("star_import_observed")
+                or row.get("reference_omitted") for row in item["files"]
+            )
+            add_group("OTHER_CHANGED_FILES", origin, item["references"],
+                      "VISIBLE_ONLY" if partial else "REPORTED_INVENTORY")
+
+    invariant = behavior.get("unchanged_file_guard_consumer_context")
+    if invariant is not None:
+        refs = invariant.get("verified_call_references")
+        coverage = (
+            "NOT_ASSESSED" if refs is None else
+            "VISIBLE_ONLY" if invariant["base_direct_reference_inventory_partial"]
+            or invariant["unverified_call_occurrences"] else "REPORTED_INVENTORY"
+        )
+        add_group("OTHER_UNCHANGED_FILES", "BYTE_IDENTICAL_BASE_AND_OVERLAY", refs or [], coverage)
+
+    return {
+        "scope": "FOCAL_DECLARATION_AND_VISIBLE_CALL_SHAPES",
+        "signatures": signatures, "call_groups": groups,
+        "runtime_binding_established": False, "action_authorized": False,
+        "limits": [
+            "Each reported call occurrence is independently compared with both exact declarations; BASE and candidate calls are not paired by identity or line.",
+            "Binding is conditional on the syntactic reference actually targeting the unique undecorated top-level function; no import resolution, lexical rebinding, dynamic dispatch, types, values, decorator semantics or execution.",
+            "Explicit positional/keyword shape, defaults by presence, positional-only, keyword-only and variadic declarations only; unpacking, omitted names and unavailable or bounded declarations remain NOT_ASSESSED.",
+            "Reuse existing bounded same-file/changed-file direct references and optionally byte-verified unchanged BASE direct calls. Excluded tests, package re-exports, unreported calls and unscanned paths remain outside the assessment.",
+            "A shape mismatch is not an observed runtime failure; a bindable shape is not proof of compatibility, safety, completeness or migration authority.",
+        ],
+    }

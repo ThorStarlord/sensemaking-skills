@@ -26,8 +26,8 @@ from .semantic_architecture.source_access import (
     temporary_commit_checkout, verified_tracked_sources,
 )
 from .semantic_architecture.prospective_source import (
-    build_changed_file_guard_consumer_context, build_overlay_guard_context,
-    build_unchanged_file_guard_consumer_context,
+    build_changed_file_guard_consumer_context, build_overlay_call_contract_context,
+    build_overlay_guard_context, build_unchanged_file_guard_consumer_context,
 )
 from .semantic_architecture.stewardship_validation import inspect_knowledge_proposal
 from .semantic_architecture.worktree_context import (
@@ -458,6 +458,7 @@ def rehearse_patch(
     knowledge_update: str | None = None,
     source_path: str | None = None, source_symbol: str | None = None,
     include_unchanged_consumers: bool = False,
+    include_call_contract: bool = False,
     claim_evidence: str | None = None,
     claim_evidence_set: tuple[str, ...] = (),
     include_claim_relation_delta: bool = False,
@@ -469,6 +470,8 @@ def rehearse_patch(
         raise ValueError("--source-path and --source-symbol must be supplied together")
     if include_unchanged_consumers and source_path is None:
         raise ValueError("--include-unchanged-consumers requires --source-path and --source-symbol")
+    if include_call_contract and source_path is None:
+        raise ValueError("--include-call-contract requires --source-path and --source-symbol")
     if claim_evidence is not None and not ID_PATTERN.fullmatch(claim_evidence):
         raise ValueError("--claim-evidence requires one exact claim ID")
     if claim_evidence_set and claim_evidence is not None:
@@ -605,8 +608,21 @@ def rehearse_patch(
                 build_unchanged_file_guard_consumer_context(
                     base_symbol, overlay_sources, set(paths),
                     candidate_behavior["symbol_guard_comparison"],
+                    include_verified_references=include_call_contract,
                 )
             )
+        if include_call_contract and candidate_behavior is not None:
+            assert source_path is not None and source_symbol is not None
+            candidate_behavior["call_contract_context"] = build_overlay_call_contract_context(
+                before[source_path], candidate_python_sources[source_path],
+                source_path, source_symbol, candidate_behavior,
+            )
+            # The new projection carries the qualified call evidence; do not
+            # duplicate the intermediate reference list in the guard view.
+            if "unchanged_file_guard_consumer_context" in candidate_behavior:
+                candidate_behavior["unchanged_file_guard_consumer_context"].pop(
+                    "verified_call_references", None,
+                )
         possibility_context = (
             _possibility_rehearsal_context(
                 checkout, sha, label, possibility, files, limit,
