@@ -129,6 +129,24 @@
         "scope": "One internal scoped read, two fixed corpus searches, exact explanations and path contexts, existing source and omission semantics. Initial workspace metadata retained; optional path names observed once; separate outer checks unchanged.",
         "claim_ceiling": "Source-inspected construction; actual fixed-target method payload/read-count comparison pending."
       }
+    },
+    {
+      "id": "observation:actual-coherent-method-context-operand-20261129",
+      "kind": "observation",
+      "statement": "Actual execution 46218192291 at candidate c86e8d12 compared twelve equal parsed operation payloads and four equal refusals. Warm method context with three paths, four nominations, six ranked and two trial candidates reduced checked complete operands from 34 to 2 and cache admissions from 17 to 1; cold 21 to 1, historical 27 to 1, working 28 to 2, integrated outline and ecology each 18 to 4. Integrity/context/review ASTs and both method/trial source files preserved. Canonical validation/distribution passed.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py"
+      ],
+      "attributes": {
+        "source_revision": "c86e8d12be3a081e1c0e444c663255c764c9c4d5",
+        "scope": "Actual fixed-target method/outer consumers and SQL trace, including unchanged separate outer check; no concurrent worktree or latency evidence.",
+        "claim_ceiling": "Observed scoped read/admission economy and payload equivalence; no cognitive improvement or method effect."
+      }
     }
   ],
   "relations": [
@@ -443,6 +461,30 @@
         "file:src/sensemaking_skills/method_adaptation.py",
         "file:src/sensemaking_skills/method_trial.py",
         "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:actual-coherent-method-context-operand-capability",
+      "subject": "observation:actual-coherent-method-context-operand-20261129",
+      "predicate": "references",
+      "object": "cap:coherent-method-context-operand",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py"
+      ]
+    },
+    {
+      "id": "rel:actual-coherent-method-context-operand-decision",
+      "subject": "observation:actual-coherent-method-context-operand-20261129",
+      "predicate": "references",
+      "object": "decision:coherent-method-context-operand-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-integrated-methodological-reasoning.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py"
       ]
     }
   ]
