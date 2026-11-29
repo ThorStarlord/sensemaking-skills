@@ -31,6 +31,7 @@ from .semantic_architecture.prospective_source import (
     build_unchanged_call_reference_context, build_unchanged_file_guard_consumer_context,
 )
 from .semantic_architecture.prospective_stage import project_call_contract_stage
+from .semantic_architecture.source_relationships import build_source_relationships
 from .semantic_architecture.stewardship_validation import inspect_knowledge_proposal
 from .semantic_architecture.worktree_context import (
     _configured_external_filters, changed_paths_since_indexed_ref,
@@ -463,6 +464,7 @@ def rehearse_patch(
     include_call_contract: bool = False,
     call_contract_focuses: tuple[str, ...] = (),
     call_contract_stage_paths: tuple[str, ...] = (),
+    include_unchanged_contract_consumers: bool = False,
     claim_evidence: str | None = None,
     claim_evidence_set: tuple[str, ...] = (),
     include_claim_relation_delta: bool = False,
@@ -487,6 +489,8 @@ def rehearse_patch(
             if not separator or not is_repository_file_path(path) or not path.endswith(".py") or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", symbol):
                 raise ValueError("--call-contract-focus requires a repository-relative .py path#symbol")
             contract_focuses.append((path, symbol))
+    if include_unchanged_contract_consumers and not contract_focuses:
+        raise ValueError("--include-unchanged-contract-consumers requires --call-contract-focus nominations")
     if call_contract_stage_paths:
         if not contract_focuses:
             raise ValueError("--call-contract-stage-path requires --call-contract-focus nominations")
@@ -665,10 +669,50 @@ def rehearse_patch(
                 candidate_behavior["unchanged_file_guard_consumer_context"].pop(
                     "verified_call_references", None,
                 )
+        invariant_contexts = None
+        unchanged_sources: dict[str, bytes | None] | None = None
+        if include_unchanged_contract_consumers:
+            invariant_contexts, unchanged_sources = {}, {}
+            read_overlay, _ = _claim_overlay_reader(checkout, tracked)
+            for path, symbol in contract_focuses:
+                # Discover only committed BASE references; never scan the
+                # hypothetical overlay for new unchanged-file bindings.
+                base_symbol = None
+                reason = "ABSENT_BASE_SOURCE"
+                if before[path] is not None:
+                    base_relationships = build_source_relationships(
+                        checkout, sha, path, limit=limit, symbol=symbol,
+                    )
+                    if base_relationships["target"]["sha256"] != hashlib.sha256(before[path]).hexdigest():
+                        raise ValueError("unchanged contract inventory does not match BASE source")
+                    base_symbol = base_relationships["symbol_context"]
+                    reason = "BASE_SYMBOL_INVENTORY_UNAVAILABLE"
+                if base_symbol is None:
+                    invariant_contexts[(path, symbol)] = {
+                        "files": [], "verified_call_references": None,
+                        "base_direct_reference_inventory_partial": True,
+                        "verified_call_occurrences": 0, "unverified_call_occurrences": 0,
+                        "reason": reason,
+                    }
+                    continue
+                for ref_row in base_symbol["direct_references"]:
+                    other = ref_row["path"]
+                    if (ref_row["kind"] != "CALL" or ref_row["is_target_file"]
+                            or other in paths or other.startswith("tests/")
+                            or not other.endswith(".py") or other in unchanged_sources):
+                        continue
+                    unchanged_sources[other] = read_overlay(other)
+                context = build_unchanged_call_reference_context(
+                    base_symbol, unchanged_sources, set(paths),
+                )
+                assert context is not None
+                invariant_contexts[(path, symbol)] = context
         call_contract_set = (
             build_overlay_call_contract_set(
                 {path: before[path] for path in candidate_python_sources},
                 candidate_python_sources, contract_focuses, limit=limit,
+                **({"invariant_reference_contexts": invariant_contexts}
+                   if invariant_contexts is not None else {}),
             ) if contract_focuses else None
         )
         call_contract_stage = (
@@ -676,6 +720,8 @@ def rehearse_patch(
                 call_contract_set,
                 {path: before[path] for path in candidate_python_sources},
                 candidate_python_sources, call_contract_stage_paths,
+                **({"unchanged_sources": unchanged_sources}
+                   if unchanged_sources is not None else {}),
             ) if call_contract_stage_paths and call_contract_set is not None else None
         )
         possibility_context = (
