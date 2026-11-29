@@ -1,0 +1,138 @@
+name: Actual coupled knowledge rehearsal (execution only)
+on:
+  push:
+    branches: [claude/coupled-knowledge-rehearsal-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "654ee37f503102c211014589566ed598e25dd8b9"
+      CANDIDATE: "4f3aeee783e31c6537930941421c6d828a70b7f1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare old/new ordinary behavior and rehearse actual coupled historical changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          for impl in BASE CANDIDATE; do
+            git checkout --detach "${!impl}"
+            IMPL="$impl" python - <<'PY'
+          import json,hashlib,os,re,subprocess
+          from pathlib import Path
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          from sensemaking_skills.semantic_architecture.stewardship_validation import inspect_knowledge_proposal
+          from sensemaking_skills.semantic_architecture.source_access import temporary_commit_checkout
+          from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
+          e=os.environ;root=Path.cwd();p=Path(e["RUNNER_TEMP"])
+          def git(*args,cwd=root):
+              return subprocess.check_output(["git",*args],cwd=cwd)
+          def patch(before,after,path,paths=()):
+              path.write_bytes(git("diff","--no-renames","--no-ext-diff","--no-textconv",before,after,"--",*paths))
+              return path
+          def source(ref,path):
+              result=subprocess.run(["git","show",ref+":"+path],capture_output=True,cwd=root)
+              return None if result.returncode else result.stdout
+          def digest(raw):return None if raw is None else hashlib.sha256(raw).hexdigest()
+          def normalize(x):
+              if isinstance(x,dict):return {k:normalize(v) for k,v in x.items()}
+              if isinstance(x,list):return [normalize(v) for v in x]
+              if isinstance(x,str):return re.sub(r"/tmp/sensemaking-index-[A-Za-z0-9_-]+","/tmp/sensemaking-index-<disposable>",x)
+              return x
+          # Current same committed operand, plus actual previous new and existing pack patches.
+          with temporary_commit_checkout(root,e["BASE"]) as target:
+              baseline=inspect_knowledge_proposal(target,Path(".sensemaking/knowledge/architecture.json"))
+          fixed=[
+              ("c1f95ed50a0791a57faa4e96bba2e6415df446e8","44d2d695dc94e5cbf013292c201eb06e4a47bf15","knowledge_proposal",".sensemaking/knowledge/comparative-prospective-construction.json"),
+              ("ec75a460de4bbac9090158327fb55841fc8f00a1","bfa213c6617000df84f09a3a81486408e0000a3c","knowledge_update",".sensemaking/knowledge/possibility-directed-intervention-rehearsal.json"),
+          ]
+          payloads=[baseline]
+          for i,(before,after,key,name) in enumerate(fixed):
+              f=patch(before,after,p/("single-"+str(i)+".patch"))
+              q=rehearse_patch(repo=root,ref=before,patch_file=f,limit=25,**{key:name})
+              assert q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID",q["candidate_knowledge"]
+              payloads.append(normalize(q))
+          (p/(e["IMPL"]+".json")).write_text(json.dumps(payloads,sort_keys=True))
+          print("ACTUAL_SINGLE_CASES="+json.dumps({"implementation":e["IMPL"],"valid":len(payloads)}))
+          if e["IMPL"]=="CANDIDATE":
+              cases=[
+                ("868685766197e400ca1901a3863d22a6f3a4a54f","75247e50e343f77b1e1cff2f124421bfa83c6852",(".sensemaking/knowledge/fixed-target-comparison-method.json",".sensemaking/knowledge/possibilities.json"),"lesson:conditional-method-2026-11-28-fixed-target-comparison"),
+                ("b497ad7e0195cfb7d68dd551ec58ec43b5ea538f","56326b11590a241f67fef866ad74538190fcb810",(".sensemaking/knowledge/stewardship.json",".sensemaking/knowledge/architecture.json"),"lesson:source-anchored-context-reentry"),
+                ("ef88bdb2ad864b2d80dca12cde87bd45142ce60e","20eb66bdff2ee843a6388bd616a09a95b2405b92",(".sensemaking/knowledge/product.json",".sensemaking/knowledge/possibilities.json"),"decision:ontology-first-adaptive-sensemaking"),
+              ]
+              from sensemaking_skills.semantic_architecture.stewardship_validation import inspect_knowledge_proposal_set
+              reports=[]
+              for i,(before,after,names,endpoint) in enumerate(cases):
+                  f=patch(before,after,p/("joint-"+str(i)+".patch"))
+                  args=["sensemaking-skills","semantic","patch-rehearsal","--repo",str(root),"--ref",before,"--patch-file",str(f),"--limit","50","--json"]
+                  jointargs=[v for n in names for v in ("--knowledge-pack",n)]
+                  proc=subprocess.run(args+jointargs,capture_output=True,text=True)
+                  assert proc.returncode==0,proc.stdout+proc.stderr
+                  q=json.loads(proc.stdout);j=q["candidate_knowledge_set"]
+                  assert j["status"]=="MECHANICALLY_VALID",j
+                  assert [x["proposal"] for x in j["proposals"]]==list(names)
+                  paths=git("diff","--name-only","--no-renames","-z",before,after).decode().strip("\0").split("\0")
+                  assert {x["path"] for x in q["files"]}==set(paths)
+                  for x in q["files"]:
+                      assert x["before_sha256"]==digest(source(before,x["path"]))
+                      assert x["after_sha256"]==digest(source(after,x["path"]))
+                  for rec in j["proposals"]:
+                      assert rec["operation"]==("ADD_NEW" if source(before,rec["proposal"]) is None else "UPDATE_EXISTING")
+                  assert q["review"]["base_ref"]==q["review"]["target_ref"]==before
+                  assert not q["review"]["review_scope"]["working_changes_indexed"]
+                  assert not q["active_checkout_patch_applied"] and not q["patched_bytes_indexed"] and not q["target_code_executed"] and not q["action_authorized"]
+                  assert not j["accepted"] and not j["validation"]["build_equivalence_established"]
+                  with temporary_commit_checkout(root,before) as checkout:
+                      snap=build_knowledge_snapshot(checkout,repository="ThorStarlord/sensemaking-skills",target_ref=before)
+                      assert endpoint not in {x.id for x in snap.claims}
+                      subprocess.run(["git","apply","--index",str(f)],cwd=checkout,check=True)
+                      try:inspect_knowledge_proposal(checkout,Path(names[1]))
+                      except ValueError as ex:
+                          err=str(ex)
+                          assert "unresolved relationship endpoint" in err and endpoint in err,err
+                      else:raise AssertionError("dependent pack passed in isolation")
+                      direct=inspect_knowledge_proposal_set(checkout,tuple(map(Path,names)))
+                      assert direct==j["validation"],(direct,j["validation"])
+                  with temporary_commit_checkout(root,after) as checkout:
+                      snap=build_knowledge_snapshot(checkout,repository="ThorStarlord/sensemaking-skills",target_ref=after)
+                      assert endpoint in {x.id for x in snap.claims}
+                      committed_counts=[len(snap.claims),len(snap.relations)]
+                  refused=[]
+                  invalid=[("single",["--knowledge-update",names[1]]),("omitted",["--knowledge-pack",names[0]]),("duplicate",["--knowledge-pack",names[0],"--knowledge-pack",names[0]]),("extra",jointargs+["--knowledge-pack",".sensemaking/knowledge/first-use-handoff.json"])]
+                  if i==0:
+                      for label,extra in invalid:
+                          proc=subprocess.run(args+extra,capture_output=True,text=True)
+                          assert proc.returncode!=0,(label,proc.stdout,proc.stderr)
+                          refused.append(label)
+                      reverse=patch(after,before,p/"reverse.patch")
+                      proc=subprocess.run(["sensemaking-skills","semantic","patch-rehearsal","--repo",str(root),"--ref",after,"--patch-file",str(reverse),"--json",*jointargs],capture_output=True,text=True)
+                      assert proc.returncode!=0 and "structural" in proc.stderr
+                      refused.append("reverse_deletion")
+                  reports.append({"base":before,"target":after,"files":len(paths),"packs":len(names),"endpoint":endpoint,"single_pack_failure":err,"joint_claims":j["validation"]["claims_checked"],"joint_relations":j["validation"]["relations_checked"],"incoming":j["validation"]["affected_incoming_relations_checked"],"committed_counts":committed_counts,"refused":refused,"digests":True,"base_absence":True})
+                  print("ACTUAL_COUPLED_CASE="+json.dumps(reports[-1]))
+              print("ACTUAL_COUPLED_COMPLETE="+json.dumps({"cases":len(reports),"all_joint_valid":True,"all_dependent_single_refused":True,"authority":False}))
+          assert git("status","--porcelain")==b""
+          PY
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"]);a,b=[json.loads((p/(x+".json")).read_text()) for x in ("BASE","CANDIDATE")]
+          assert a==b,[i for i,(x,y) in enumerate(zip(a,b)) if x!=y]
+          print("ACTUAL_SINGLE_EQUIVALENCE="+json.dumps({"equal_payloads":len(a),"normalized_disposable_path":True}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-coupled-knowledge-rehearsal
+          path: ${{ runner.temp }}/*.json
