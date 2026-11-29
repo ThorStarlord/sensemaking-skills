@@ -9,7 +9,10 @@ import hashlib
 import json
 from typing import Any, Callable, Mapping
 
-from .knowledge import AUTHORED_SCHEMA_VERSIONS, ID_PATTERN, read_authored_relation, record_dict
+from .knowledge import (
+    AUTHORED_SCHEMA_VERSIONS, ID_PATTERN, read_authored_claim, read_authored_relation, record_dict,
+)
+from .source_access import _local_evidence_path
 from .knowledge_retrieval import (
     _authored_pack, _expected_local_fingerprints, _source_fingerprints,
     assess_current_authored_record,
@@ -308,5 +311,109 @@ def build_candidate_claim_relation_delta(
         "counts": counts, "changed_relation_total": len(changed_rows),
         "changed_relations_omitted": omitted, "relation_changes": changed_rows[:limit],
         "complete_for_nominated_selected_pack": complete,
+    })
+    return result
+
+
+def build_candidate_composition_witnesses(
+    pack_bytes: Mapping[str, tuple[bytes | None, bytes]],
+    a_paths: set[str], files: Mapping[str, dict[str, Any]], *,
+    preflight_status: str, limit: int,
+) -> dict[str, Any]:
+    """Project authored cross-partition witnesses, not causal dependencies."""
+    result: dict[str, Any] = {
+        "status": "NOT_ASSESSED", "reason": None, "counts": None,
+        "witnesses": [], "omitted": None, "complete_within_scope": False,
+        "semantic_truth_established": False, "action_authorized": False,
+        "limits": [
+            "Only nominated candidate packs and changed paths are inspected.",
+            "New endpoint means absent from all nominated BASE authored packs, not absent from every possible structural identity.",
+            "Cross-partition references are authored witnesses, not proof of causal necessity, runtime behavior or developmental benefit.",
+            "Only direct relation endpoints (including flows_to carries) and explicit local evidence references are projected.",
+        ],
+    }
+    if preflight_status != "MECHANICALLY_VALID":
+        result["reason"] = "JOINT_PREFLIGHT_NOT_VALIDATED"
+        return result
+    base_ids: set[str] = set()
+    candidate_ids: dict[str, str] = {}
+    records = []
+    try:
+        for path, (before, after) in sorted(pack_bytes.items()):
+            for raw, is_candidate in ((before, False), (after, True)):
+                if raw is None:
+                    continue
+                if len(raw) > _MAX_RELATION_PACK_BYTES:
+                    raise ValueError("pack exceeds byte bound")
+                data = json.loads(raw.decode("utf-8"))
+                if (not isinstance(data, dict)
+                        or set(data) != {"schema_version", "claims", "relations"}
+                        or type(data["schema_version"]) is not int
+                        or data["schema_version"] not in AUTHORED_SCHEMA_VERSIONS
+                        or not isinstance(data["claims"], list) or len(data["claims"]) > 500
+                        or not isinstance(data["relations"], list) or len(data["relations"]) > 1000):
+                    raise ValueError("unsupported pack")
+                claims = [read_authored_claim(
+                    item, source_ref=f"file:{path}", schema_version=data["schema_version"],
+                ) for item in data["claims"]]
+                if not is_candidate:
+                    base_ids.update(item.id for item in claims)
+                    continue
+                for item in claims:
+                    if item.id in candidate_ids:
+                        raise ValueError("ambiguous candidate claim identity")
+                    candidate_ids[item.id] = path
+                    records.append((path, "CLAIM", item))
+                records.extend((path, "RELATION", read_authored_relation(
+                    item, source_ref=f"file:{path}", schema_version=data["schema_version"],
+                )) for item in data["relations"])
+    except (ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        result["reason"] = "AUTHORED_PACK_UNAVAILABLE_OR_INVALID"
+        return result
+
+    def side(path: str) -> str:
+        return "A" if path in a_paths else "B"
+
+    witnesses = []
+    for path, kind, record in records:
+        common = {
+            "record_id": record.id, "record_kind": kind,
+            "source_pack": path, "source_side": side(path),
+            "source_pack_sha256": files[path]["after_sha256"],
+        }
+        if kind == "RELATION":
+            fields = [("subject", record.subject), ("object", record.object)]
+            if record.predicate == "flows_to":
+                fields.append(("carries", record.attributes.get("carries")))
+            for field, endpoint in fields:
+                provider = candidate_ids.get(endpoint)
+                if provider is not None and endpoint not in base_ids and side(provider) != side(path):
+                    witnesses.append({
+                        **common, "kind": "NEW_AUTHORED_ENDPOINT",
+                        "field": field, "target_claim_id": endpoint,
+                        "target_path": provider, "target_side": side(provider),
+                        "target_sha256": files[provider]["after_sha256"],
+                    })
+        for evidence in sorted(set(record.evidence_refs)):
+            target = _local_evidence_path(evidence)
+            if target in files and side(target) != side(path):
+                witnesses.append({
+                    **common, "kind": ("NEW_EVIDENCE_PATH" if files[target]["before_sha256"] is None
+                                       else "CHANGED_EVIDENCE_PATH"),
+                    "evidence_ref": evidence, "target_path": target,
+                    "target_side": side(target), "target_sha256": files[target]["after_sha256"],
+                })
+    witnesses.sort(key=lambda row: (
+        row["kind"], row["source_pack"], row["record_id"], row["target_path"],
+        row.get("field", row.get("evidence_ref", "")),
+    ))
+    counts = {kind: sum(row["kind"] == kind for row in witnesses) for kind in (
+        "NEW_AUTHORED_ENDPOINT", "NEW_EVIDENCE_PATH", "CHANGED_EVIDENCE_PATH",
+    )}
+    omitted = max(0, len(witnesses) - limit)
+    result.update({
+        "status": "PARTIAL" if omitted else "OBSERVED_AUTHORED_COMPOSITION_WITNESSES",
+        "counts": counts, "witnesses": witnesses[:limit], "omitted": omitted,
+        "complete_within_scope": not omitted,
     })
     return result
