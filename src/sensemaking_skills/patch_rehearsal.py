@@ -2,8 +2,8 @@
 
 This composition applies bounded regular-file text modifications in a
 disposable exact-commit checkout. Explicit source/knowledge co-design admits
-new files and one proposed pack, without indexing or executing patched bytes.
-An explicit existing-pack update reuses the same disposable index.
+new files and explicit proposed packs, without indexing or executing patched bytes.
+Explicit single-pack or joint co-design reuses the same disposable index.
 """
 from __future__ import annotations
 
@@ -793,7 +793,7 @@ def rehearse_patch(
                 validation = inspect_knowledge_proposal_set(
                     checkout, tuple(Path(name) for name in knowledge_pack_set),
                 )
-            except (ValueError, OSError, UnicodeError, RuntimeError, subprocess.TimeoutExpired) as exc:
+            except (ValueError, OSError, UnicodeError, RuntimeError, TypeError, KeyError, subprocess.TimeoutExpired) as exc:
                 candidate_knowledge_set["reason"] = str(exc)[:500]
             else:
                 witnesses = [
