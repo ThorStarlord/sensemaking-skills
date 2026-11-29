@@ -1,0 +1,128 @@
+name: Actual reflective strategic-history re-entry (execution only)
+on:
+  push:
+    branches: [claude/reflective-strategic-history-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  actual-strategic-reentry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "7804714db496d981c8d29229bb14bb0e72db1179"
+      CANDIDATE: "b082f5db213851337cc1d3bb7f22945c05c15554"
+      EARLIER: "d6758a2816c6269d7ad0b7b9e77e4cf51f029418"
+      PRECOMMIT: "fed0a5dc98488626a6d0431dd59fc2d38a86f804"
+      PACK: ".sensemaking/knowledge/bounded-reentry-discovery.json"
+      HISTORY: "artifacts/history/2026-11-29-reflective-strategic-history-reentry.md"
+      RECEIPT: ".sensemaking/receipts/2026-11-27-integrated-self-development.session.yaml"
+      FOCUS: "conseq:bounded-reentry-receipt-discovery"
+      PRED: "conseq:bounded-strategic-history-discovery"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual source and knowledge reconstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/feature.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/feature.patch" --knowledge-update "$PACK" --source-path src/sensemaking_skills/first_use.py --source-symbol prepare_handoff --claim-evidence "$FOCUS" --include-claim-relation-delta --limit 100 --json > "$RUNNER_TEMP/feature.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"feature.json").read_text())
+          assert len(q["files"])==7 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID",q.get("candidate_knowledge")
+          assert not q["candidate_knowledge"]["accepted"]
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          for f in q["files"]:
+              path=f["path"]
+              assert f["after_sha256"]==hashlib.sha256(blob(os.environ["CANDIDATE"],path)).hexdigest()
+              if f["before_sha256"] is not None:
+                  assert f["before_sha256"]==hashlib.sha256(blob(os.environ["BASE"],path)).hexdigest()
+              if path.endswith(".py"): assert f["python_syntax"]=="PASS"
+          g=q["candidate_behavior"]["symbol_guard_comparison"]
+          assert g["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS" and g["matched_occurrences"]>0 and not g["changed_groups"],g
+          assert q["candidate_claim_evidence"]["authored_record_assessment"]["authored_fields_changed"] is False
+          d=q["candidate_claim_relation_delta"]
+          assert d["status"]=="OBSERVED_AUTHORED_RELATION_DELTA" and d["counts"]["added"]==1
+          assert any(x["relation_id"]=="rel:bounded-strategic-history-prior-prediction" for x in d["relation_changes"])
+          assert blob(os.environ["PRECOMMIT"],os.environ["HISTORY"])==blob(os.environ["CANDIDATE"],os.environ["HISTORY"])
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          print("ACTUAL_HISTORY_FEATURE="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"matched_guards":g["matched_occurrences"],"relation_counts":d["counts"],"precommitted_decision_preserved":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Compare actual returning handoff on unchanged mature and earlier targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/earlier" "$EARLIER"
+          target="$RUNNER_TEMP/target"
+          earlier="$RUNNER_TEMP/earlier"
+          for choice in BASE CANDIDATE; do
+            git checkout --detach "${!choice}"
+            sensemaking-skills handoff --repo "$target" --output "$RUNNER_TEMP/handoff" --skill-path "$target/skills/using-sensemaking" --expected-source-ref "$BASE" --question "Recover the strategic history of reflective knowledge reconstruction and continue the warranted responsibility." --json > /dev/null
+            cp "$RUNNER_TEMP/handoff/handoff.json" "$RUNNER_TEMP/$choice.handoff.json"
+            cp "$RUNNER_TEMP/handoff/handoff.md" "$RUNNER_TEMP/$choice.handoff.md"
+            sensemaking-skills handoff --repo "$target" --output "$RUNNER_TEMP/handoff" --skill-path "$target/skills/using-sensemaking" --expected-source-ref "$BASE" --resume-from "$RECEIPT" --json > /dev/null
+            cp "$RUNNER_TEMP/handoff/handoff.json" "$RUNNER_TEMP/$choice.selected.json"
+            sensemaking-skills handoff --repo "$earlier" --output "$RUNNER_TEMP/earlier-handoff" --skill-path "$earlier/skills/using-sensemaking" --json > /dev/null
+            cp "$RUNNER_TEMP/earlier-handoff/handoff.json" "$RUNNER_TEMP/$choice.earlier.json"
+          done
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          def load(n): return json.loads((p/(n+".json")).read_text())
+          def inv(q): return q["continuity"]["inventory"]
+          def histories(ref):
+              names=subprocess.check_output(["git","ls-tree","--name-only",ref+":artifacts/history"],text=True).splitlines()
+              return sorted("artifacts/history/"+n for n in names if n.endswith(".md"))
+          def check_pair(a,b,ref,select=False):
+              assert a["target"]==b["target"] and a["target"]["git"]["head"]==ref
+              assert a["installed_skill"]==b["installed_skill"] and a["source_expectation"]==b["source_expectation"]
+              assert a["continuity"]["selected_receipts"]==b["continuity"]["selected_receipts"]
+              assert {k:v for k,v in inv(a).items() if k!="strategic_history"}=={k:v for k,v in inv(b).items() if k!="strategic_history"}
+              for q in (a,b):
+                  assert not q["analysis_performed"] and not q["semantic_truth_established"] and not q["action_authorized"]
+                  assert q["installed_skill"]["loaded_skill_identity"]=="NOT_OBSERVED"
+              if select:
+                  rs=b["continuity"]["selected_receipts"]
+                  assert len(rs)==1 and rs[0]["path"]==os.environ["RECEIPT"] and rs[0]["validation"]=="VALID"
+              else: assert not b["continuity"]["selected_receipts"]
+              return inv(a)["strategic_history"],inv(b)["strategic_history"]
+          a,b=load("BASE.handoff"),load("CANDIDATE.handoff")
+          old,new=check_pair(a,b,os.environ["BASE"])
+          names=histories(os.environ["BASE"])
+          assert len(names)==56 and old["total"]==new["total"]==56
+          assert old["paths"]==names[:40] and new["paths"]==names[:20]+names[-20:]
+          assert len(set(new["paths"]))==40 and new["omitted_count"]==16 and new["path_selection"]=="LEXICOGRAPHIC_ENDS"
+          required=["artifacts/history/2026-11-29-reflective-claim-evolution.md","artifacts/history/2026-11-29-authored-flow-validation-separation.md"]
+          assert all(x not in old["paths"] and x in new["paths"] for x in required)
+          assert "artifacts/history/2026-10-23-strategic-repository-analysis.md" in new["paths"]
+          assert "artifacts/history/2026-10-24-strategic-reconciliation.md" in new["paths"]
+          assert "Strategic-history path hints" in b["prompt"] and "strategic precedence or authority" in b["prompt"]
+          md=(p/"CANDIDATE.handoff.md").read_text()
+          assert "Strategic-history Markdown: 56 files" in md and "16 middle paths omitted" in md
+          u,v=check_pair(load("BASE.selected"),load("CANDIDATE.selected"),os.environ["BASE"],select=True)
+          assert u==old and v==new
+          e,f=check_pair(load("BASE.earlier"),load("CANDIDATE.earlier"),os.environ["EARLIER"])
+          earlier=histories(os.environ["EARLIER"])
+          assert len(earlier)==26 and e["paths"]==f["paths"]==earlier and f["path_selection"]=="ALL" and f["omitted_count"]==0
+          print("ACTUAL_HISTORY_REENTRY="+json.dumps({"historical_paths":len(names),"visible_before":len(old["paths"]),"visible_after":len(new["paths"]),"omitted":new["omitted_count"],"recovered":required,"newly_visible":len(set(new["paths"])-set(old["paths"])),"earlier_complete":len(earlier),"other_inventory_equal":True,"selected_receipt_valid":True,"no_auto_selection":True}))
+          PY
+          test -z "$(git -C "$target" status --porcelain)"
+          test -z "$(git -C "$earlier" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-reflective-strategic-history-reentry
+          path: ${{ runner.temp }}/*.json
