@@ -1,0 +1,67 @@
+name: Actual assumption coverage inquiry (execution only)
+on:
+  push:
+    branches: [claude/assumption-coverage-inquiry-20261129]
+permissions:
+  contents: read
+jobs:
+  inquiry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "9a95a17c3be74ff2dba2799a49fc5bb59ec111c8"
+      HISTORICAL: "bafa004b35b6f933d249608e9d0b9670ca015419"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Contrast existing authored scenarios and exact one-hop source records
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_workspace_query
+          from sensemaking_skills.possibility_contrast import build_possibility_contrast
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);out=[]
+          for ref in (e["BASE"],e["HISTORICAL"]):
+              for goal in ("goal:compounding-product-knowledge","goal:domain-general-cognitive-development"):
+                  kw=dict(repo=Path.cwd(),ref=ref,index_dir=p/"index",limit=100)
+                  q=run_workspace_query(**kw,operation="possibility-ecology",subject=goal)
+                  ecology=q["possibility_ecology"]
+                  base=build_possibility_contrast(ecology,{"scenarios":[{"id":"base"}]})
+                  names=[a["claim_id"] for a in base["assumptions"]]
+                  if not names:continue
+                  doc={"scenarios":[{"id":"s"+str(i),"negated":[a]} for i,a in enumerate(names[:12])]}
+                  contrast=build_possibility_contrast(ecology,doc)
+                  partial=[c["claim_id"] for c in contrast["candidates"] if c["assumption_coverage"]=="PARTIAL"]
+                  exact={}
+                  for identifier in partial:
+                      full=run_workspace_query(**kw,operation="explain",subject=identifier)
+                      if full["truncated"]:continue
+                      exact[identifier]=[{"assumption":r["object"],"relation_id":r["id"]} for r in full["relations"] if r["subject"]==identifier and r["predicate"]=="references" and str((r.get("attributes") or {}).get("conceptual_relation") or "").lower().startswith(("assumes","sharesassumption"))]
+                  partial_negatives=[];hidden=[]
+                  for scenario in contrast["scenario_results"]:
+                      for row in scenario["unaffected"]:
+                          if row["assumption_coverage"]!="PARTIAL":continue
+                          hit=[w for w in exact.get(row["claim_id"],[]) if w["assumption"] in scenario["negated"]]
+                          item={"candidate":row["claim_id"],"negated":scenario["negated"],"scenario":scenario["id"],"exact_available":row["claim_id"] in exact}
+                          partial_negatives.append(item)
+                          if hit:hidden.append({**item,"hidden_witnesses":hit})
+                  summary={"ref":ref,"goal":goal,"candidates":contrast["candidate_count"],"assumptions":names,"partial_candidates":partial,"partial_negative_count":len(partial_negatives),"hidden_negated_witnesses":hidden,"partial_negative_examples":partial_negatives[:8],"shared_pairs":sum(len(g["pairs_without_direct_relation"]) for g in contrast["shared_assumptions"])}
+                  out.append({"summary":summary,"scenarios":doc,"contrast":contrast,"exact_partial_assumptions":exact})
+                  print("ACTUAL_ASSUMPTION_INQUIRY="+json.dumps(summary))
+          (p/"assumption-inquiry.json").write_text(json.dumps(out,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-assumption-coverage-inquiry
+          path: ${{ runner.temp }}/assumption-inquiry.json
