@@ -2195,6 +2195,28 @@ behavior, include package re-export routes, execute code or establish
 coverage. A missing or noncomparable focal contract remains NOT_COMPARABLE.
 Without the flag the prior rehearsal output is unchanged.
 
+### Opt-in prospective reviewed claim evidence
+
+Add `--claim-evidence CLAIM_ID` to inspect one exact authored BASE claim,
+independently of focal Python options. The separate
+`candidate_claim_evidence` section reuses the same exact committed BASE
+review index and verified patch digests. It compares original local source
+fingerprints with the verified changed-file preimage/overlay digests, or
+bounded contained reads of paths outside the patch. It partitions the
+returned source paths into BYTE_IDENTICAL, CHANGED and NOT_ASSESSED, and
+distinguishes the original authored container from supporting sources.
+A byte-identical original pack preserves the indexed representation; for
+a verified changed pack, compare the selected entry with the existing
+normalized authored-record assessment, not a hypothetical new index.
+The original pack has first priority within the review limit. Contained
+overlay reads are bounded to 2,000,000 bytes per file and 16 MiB total;
+unavailable/mismatched bytes, missing fingerprints and omitted paths are
+disclosed. An absent or non-authored BASE claim is NOT_ASSESSED. A changed
+claim's newly cited sources are outside this BASE fingerprint projection.
+Neither unchanged fields nor unchanged bytes establish current validity,
+adequacy or acceptance. No candidate records are indexed; default output
+and patch-admission/preflight rules remain unchanged.
+
 Version 1 deliberately supports only UTF-8 unified patch text up to 256 KiB
 modifying 1..8 distinct, existing tracked regular files. It refuses binary,
 add/delete/rename/copy/mode changes, symlinks, submodules, Git control files,

@@ -1,0 +1,176 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "cap:prospective-reviewed-claim-evidence",
+      "kind": "capability",
+      "statement": "A focal prospective patch rehearsal can partition one exact indexed authored BASE claim's local evidence into byte-identical, changed and unassessed sources, distinguishing original authored pack and supporting sources and assessing original entry fields without indexing hypothetical knowledge.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-prospective-claim-evidence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py"
+      ],
+      "attributes": {
+        "scope": "One BASE claim, verified patch digests, bounded contained invariant reads and changed-pack entry comparison; not current semantic validity, new evidence, candidate acceptance or authority.",
+        "claim_ceiling": "Source-inspected candidate implementation, actual consumer/source verification pending."
+      }
+    },
+    {
+      "id": "decision:prospective-claim-evidence-20261128",
+      "kind": "decision",
+      "statement": "Apply the retained invariant-operand lifting procedure unchanged to reviewed claim source evidence; select exact claim partition with existing BASE index and normalized authored record comparison over manual assembly alone or hypothetical semantic indexing.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-prospective-claim-evidence.md",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-prospective-claim-evidence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py"
+      ],
+      "attributes": {
+        "selected": "B",
+        "alternatives": [
+          "A: manual source and authored-entry comparison",
+          "B: bounded prospective BASE claim evidence partition",
+          "C: full hypothetical knowledge index and validity assessment"
+        ],
+        "authority": "delegated ordinary engineering construction",
+        "claim_ceiling": "Recorded deliberate same-agent conditional application on a different engineering object; actual construction and later learning assessed separately."
+      }
+    },
+    {
+      "id": "observation:prospective-claim-evidence-gap-20261128",
+      "kind": "observation",
+      "statement": "Actual inquiry 46205432213 recovered retained invariant-operand lesson at 09117d44 and verified two actual transitions: #1049 unchanged selected authored fields with five invariant sources and two changed including original pack; #1048 unchanged selected fields and original pack with three invariant sources and four changed supports. Existing rehearsal supplied exact changed bytes and BASE context but not this focused partition.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-prospective-claim-evidence.md",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-prospective-claim-evidence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:.sensemaking/knowledge/method-composition-evidence.json",
+        "file:.sensemaking/knowledge/nominated-method-context.json"
+      ],
+      "attributes": {
+        "source_revision": "09117d446c777fa489d6c0b2fbbb2ef4904deb84",
+        "scope": "Actual two source-qualified historical transitions and same-agent recall, no candidate runtime or semantic validation.",
+        "claim_ceiling": "Observed source-evidence gap and actual recall; no independent cognition or measured benefit."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:prospective-claim-evidence-owner",
+      "subject": "cap:prospective-reviewed-claim-evidence",
+      "predicate": "implemented_by",
+      "object": "component:semantic-cli",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-prospective-claim-evidence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-claim-evidence-goal",
+      "subject": "cap:prospective-reviewed-claim-evidence",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-prospective-claim-evidence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-claim-evidence-decision",
+      "subject": "cap:prospective-reviewed-claim-evidence",
+      "predicate": "decided_by",
+      "object": "decision:prospective-claim-evidence-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-prospective-claim-evidence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-claim-evidence-baseline",
+      "subject": "decision:prospective-claim-evidence-20261128",
+      "predicate": "references",
+      "object": "observation:prospective-claim-evidence-gap-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-prospective-claim-evidence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-rehearsal-claim-evidence",
+      "subject": "cap:prospective-intervention-rehearsal",
+      "predicate": "references",
+      "object": "cap:prospective-reviewed-claim-evidence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-prospective-claim-evidence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-claim-evidence-opportunity",
+      "subject": "cap:prospective-reviewed-claim-evidence",
+      "predicate": "references",
+      "object": "poss:prospective-intervention-rehearsal",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/cli-reference.md",
+        "file:artifacts/history/2026-11-28-prospective-claim-evidence.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-claim-evidence-method",
+      "subject": "decision:prospective-claim-evidence-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-invariant-operand-lifting",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-claim-evidence.md"
+      ]
+    }
+  ]
+}

@@ -15,7 +15,9 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from .semantic_architecture.knowledge import ID_PATTERN
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
+from .semantic_architecture.prospective_knowledge import build_candidate_claim_evidence
 from .semantic_architecture.source_access import (
     _local_evidence_path, _source, committed_regular_file_status,
     temporary_commit_checkout, verified_tracked_sources,
@@ -361,12 +363,56 @@ def _possibility_rehearsal_context(
     }
 
 
+def _claim_evidence_rehearsal_context(
+    checkout: Path, tracked: set[str], sha: str, label: str, claim_id: str,
+    files: list[dict[str, Any]], limit: int, review_index_path: str,
+) -> dict[str, Any]:
+    """Retrieve the exact BASE record and reuse verified overlay evidence."""
+    record = None
+    try:
+        query = run_workspace_query(
+            repo=checkout, ref=sha, operation="explain", subject=claim_id,
+            repository=label, limit=limit, index_dir=checkout.parent / "rehearsal-index",
+        )
+    except ValueError as exc:
+        if str(exc) != "claim id not found in selected revision; NOT ASSESSED":
+            raise
+    else:
+        index = query["workspace_index"]
+        if (query["target_ref"] != sha or query["repository"] != label
+                or index["indexed_ref"] != sha or index["index_path"] != review_index_path):
+            raise ValueError("claim evidence context did not preserve the exact BASE review index")
+        record = next((row for row in query["claims"] if row["id"] == claim_id), None)
+        if record is None:
+            raise ValueError("exact claim evidence query omitted its requested subject")
+
+    remaining = 16 * 1024 * 1024
+    def read_overlay(path: str) -> bytes | None:
+        nonlocal remaining
+        bound = min(2_000_000, remaining)
+        if not bound:
+            return None
+        try:
+            source = _source(checkout, tracked, path)
+            with source.open("rb") as stream:
+                raw = stream.read(bound + 1)
+        except (ValueError, OSError):
+            return None
+        remaining = max(0, remaining - len(raw))
+        return raw if len(raw) <= bound else None
+
+    return build_candidate_claim_evidence(
+        claim_id, record, {item["path"]: item for item in files}, read_overlay, limit=limit,
+    )
+
+
 def rehearse_patch(
     *, repo: str | Path, ref: str, patch_file: str | Path, limit: int = 25,
     knowledge_proposal: str | None = None, possibility: str | None = None,
     knowledge_update: str | None = None,
     source_path: str | None = None, source_symbol: str | None = None,
     include_unchanged_consumers: bool = False,
+    claim_evidence: str | None = None,
 ) -> dict[str, Any]:
     """Apply a bounded candidate patch and compose existing BASE review evidence."""
     if not 1 <= limit <= 100:
@@ -375,6 +421,8 @@ def rehearse_patch(
         raise ValueError("--source-path and --source-symbol must be supplied together")
     if include_unchanged_consumers and source_path is None:
         raise ValueError("--include-unchanged-consumers requires --source-path and --source-symbol")
+    if claim_evidence is not None and not ID_PATTERN.fullmatch(claim_evidence):
+        raise ValueError("--claim-evidence requires one exact claim ID")
     if source_path is not None and (
         not is_repository_file_path(source_path) or not source_path.endswith(".py")
     ):
@@ -505,6 +553,12 @@ def rehearse_patch(
                 review["workspace_index"]["index_path"],
             ) if possibility is not None else None
         )
+        claim_context = (
+            _claim_evidence_rehearsal_context(
+                checkout, tracked, sha, label, claim_evidence, files, limit,
+                review["workspace_index"]["index_path"],
+            ) if claim_evidence is not None else None
+        )
         review["workspace_index"]["cache_lifetime"] = "DISPOSABLE_REHEARSAL"
         review["workspace_index"]["index_path"] = None
         review["workspace_index"]["repository_identity_source"] = label_source
@@ -552,6 +606,12 @@ def rehearse_patch(
             }} if candidate_behavior is not None else {}),
             **({"possibility_context": possibility_context}
                if possibility is not None else {}),
+            **({"candidate_claim_evidence": {
+                **claim_context, "base_ref": sha,
+                "patch_sha256": hashlib.sha256(patch).hexdigest(),
+                "overlay_read_limit_bytes_per_file": 2_000_000,
+                "overlay_read_budget_bytes": 16 * 1024 * 1024,
+            }} if claim_context is not None else {}),
             **({"candidate_knowledge": candidate_knowledge,
                 "disposable_index_used": True,
                 "candidate_objects_may_remain_in_shared_git_store": True}
