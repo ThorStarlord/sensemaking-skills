@@ -463,6 +463,19 @@ def _claim_evidence_rehearsal_context(
 
 
 
+def _staged_text_patch(checkout: Path, sha: str, paths: list[str]) -> bytes:
+    """Produce bounded exact text diff from explicitly selected staged paths."""
+    raw = guarded_git_text(
+        checkout, "--literal-pathspecs", "diff", "--cached",
+        "--no-ext-diff", "--no-textconv", "--no-renames", "--no-color",
+        "--no-relative", "--full-index", "--src-prefix=a/", "--dst-prefix=b/",
+        sha, "--", *paths, errors="strict",
+    ).encode("utf-8")
+    if not raw or len(raw) > _MAX_PATCH_BYTES or b"\x00" in raw:
+        raise ValueError("selected staged patch exceeds the existing text patch bound")
+    return raw
+
+
 def _rehearse_knowledge_partition(
     root: Path, full_checkout: Path, sha: str, paths: list[str],
     packs: tuple[str, ...], files: dict[str, dict[str, Any]],
@@ -477,14 +490,7 @@ def _rehearse_knowledge_partition(
     # The original staged overlay is the sole candidate operand. Do not
     # reconstruct patches by parsing the user diff or invent intermediate bytes.
     try:
-        raw = guarded_git_text(
-            full_checkout, "--literal-pathspecs", "diff", "--cached",
-            "--no-ext-diff", "--no-textconv", "--no-renames", "--no-color",
-            "--no-relative", "--full-index", "--src-prefix=a/", "--dst-prefix=b/",
-            sha, "--", *paths, errors="strict",
-        ).encode("utf-8")
-        if not raw or len(raw) > _MAX_PATCH_BYTES or b"\x00" in raw:
-            raise ValueError("partition patch exceeds the existing text patch bound")
+        raw = _staged_text_patch(full_checkout, sha, paths)
         result["partition_patch_sha256"] = hashlib.sha256(raw).hexdigest()
         with temporary_commit_checkout(root, sha) as checkout:
             checkout, tracked = verified_tracked_sources(checkout, sha)
