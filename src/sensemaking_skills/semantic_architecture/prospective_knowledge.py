@@ -323,13 +323,15 @@ def build_candidate_composition_witnesses(
     """Project authored cross-partition witnesses, not causal dependencies."""
     result: dict[str, Any] = {
         "status": "NOT_ASSESSED", "reason": None, "counts": None,
-        "witnesses": [], "omitted": None, "complete_within_scope": False,
+        "witnesses": [], "omitted": None, "omitted_by_kind": None,
+        "complete_within_scope": False,
         "semantic_truth_established": False, "action_authorized": False,
         "limits": [
             "Only nominated candidate packs and changed paths are inspected.",
             "New endpoint means absent from all nominated BASE authored packs, not absent from every possible structural identity.",
             "Cross-partition references are authored witnesses, not proof of causal necessity, runtime behavior or developmental benefit.",
             "Only direct relation endpoints (including flows_to carries) and explicit local evidence references are projected.",
+            "Detail order is new authored endpoints, new evidence paths, then modified evidence paths; omissions are counted by kind. This is a structural display order, not semantic priority or a causal assessment.",
         ],
     }
     if preflight_status != "MECHANICALLY_VALID":
@@ -403,17 +405,25 @@ def build_candidate_composition_witnesses(
                     "evidence_ref": evidence, "target_path": target,
                     "target_side": side(target), "target_sha256": files[target]["after_sha256"],
                 })
+    # New required identities and absent-at-BASE evidence are more useful
+    # structural witnesses of a separated intervention's missing operands.
+    # Preserve deterministic within-kind order; do not infer importance.
+    kinds = ("NEW_AUTHORED_ENDPOINT", "NEW_EVIDENCE_PATH", "CHANGED_EVIDENCE_PATH")
+    order = {kind: index for index, kind in enumerate(kinds)}
     witnesses.sort(key=lambda row: (
-        row["kind"], row["source_pack"], row["record_id"], row["target_path"],
+        order[row["kind"]], row["source_pack"], row["record_id"], row["target_path"],
         row.get("field", row.get("evidence_ref", "")),
     ))
-    counts = {kind: sum(row["kind"] == kind for row in witnesses) for kind in (
-        "NEW_AUTHORED_ENDPOINT", "NEW_EVIDENCE_PATH", "CHANGED_EVIDENCE_PATH",
-    )}
-    omitted = max(0, len(witnesses) - limit)
+    counts = {kind: sum(row["kind"] == kind for row in witnesses) for kind in kinds}
+    visible = witnesses[:limit]
+    omitted_by_kind = {
+        kind: counts[kind] - sum(row["kind"] == kind for row in visible)
+        for kind in kinds
+    }
+    omitted = sum(omitted_by_kind.values())
     result.update({
         "status": "PARTIAL" if omitted else "OBSERVED_AUTHORED_COMPOSITION_WITNESSES",
-        "counts": counts, "witnesses": witnesses[:limit], "omitted": omitted,
-        "complete_within_scope": not omitted,
+        "counts": counts, "witnesses": visible, "omitted": omitted,
+        "omitted_by_kind": omitted_by_kind, "complete_within_scope": not omitted,
     })
     return result
