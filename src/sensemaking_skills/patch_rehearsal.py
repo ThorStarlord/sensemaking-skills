@@ -22,6 +22,7 @@ from .semantic_architecture.source_access import (
 )
 from .semantic_architecture.prospective_source import (
     build_changed_file_guard_consumer_context, build_overlay_guard_context,
+    build_unchanged_file_guard_consumer_context,
 )
 from .semantic_architecture.stewardship_validation import inspect_knowledge_proposal
 from .semantic_architecture.worktree_context import (
@@ -365,12 +366,15 @@ def rehearse_patch(
     knowledge_proposal: str | None = None, possibility: str | None = None,
     knowledge_update: str | None = None,
     source_path: str | None = None, source_symbol: str | None = None,
+    include_unchanged_consumers: bool = False,
 ) -> dict[str, Any]:
     """Apply a bounded candidate patch and compose existing BASE review evidence."""
     if not 1 <= limit <= 100:
         raise ValueError("patch rehearsal requires limit 1..100")
     if (source_path is None) != (source_symbol is None):
         raise ValueError("--source-path and --source-symbol must be supplied together")
+    if include_unchanged_consumers and source_path is None:
+        raise ValueError("--include-unchanged-consumers requires --source-path and --source-symbol")
     if source_path is not None and (
         not is_repository_file_path(source_path) or not source_path.endswith(".py")
     ):
@@ -472,6 +476,29 @@ def rehearse_patch(
                 or review["review_scope"]["working_changes_indexed"]
                 or review["review_scope"]["worktree_changed_paths_total"] != len(paths)):
             raise ValueError("rehearsal review did not preserve the verified patch scope and BASE")
+        if include_unchanged_consumers and candidate_behavior is not None:
+            # Reuse the exact BASE direct-call inventory already returned by
+            # review; do not discover references from hypothetical source.
+            base_relationships = review["source_relationship_comparison"]["base"]["relationships"]
+            base_symbol = base_relationships["symbol_context"] if base_relationships else None
+            overlay_sources: dict[str, bytes | None] = {}
+            if base_symbol is not None:
+                for ref_row in base_symbol["direct_references"]:
+                    path = ref_row["path"]
+                    if (ref_row["kind"] != "CALL" or ref_row["is_target_file"]
+                            or path in paths or path.startswith("tests/")
+                            or not path.endswith(".py") or path in overlay_sources):
+                        continue
+                    try:
+                        overlay_sources[path] = _source(checkout, tracked, path).read_bytes()
+                    except (ValueError, OSError):
+                        overlay_sources[path] = None
+            candidate_behavior["unchanged_file_guard_consumer_context"] = (
+                build_unchanged_file_guard_consumer_context(
+                    base_symbol, overlay_sources, set(paths),
+                    candidate_behavior["symbol_guard_comparison"],
+                )
+            )
         possibility_context = (
             _possibility_rehearsal_context(
                 checkout, sha, label, possibility, files, limit,

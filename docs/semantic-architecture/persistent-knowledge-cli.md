@@ -2181,6 +2181,20 @@ patch admission, candidate preflight, BASE indexing, execution or authority
 boundaries. Without both focus options the previous output contract is
 unchanged. No target code or tests are executed.
 
+With the focal options, add `--include-unchanged-consumers` to request the
+separate `candidate_behavior.unchanged_file_guard_consumer_context`. It reuses
+only visible direct non-test CALL syntax from the already resolved BASE
+symbol inventory, outside every verified changed path. Each contained
+overlay file must match the committed call-site source digest before its
+call syntax can be joined to both BASE and overlay guard groups. File digest
+and guard origin remain separate. The view lists verified and unverified
+call occurrences, unavailable or mismatched source, and incomplete BASE
+direct-reference inventory; it is bounded by the existing review limit.
+It does not re-scan the overlay, re-resolve imports, infer unchanged
+behavior, include package re-export routes, execute code or establish
+coverage. A missing or noncomparable focal contract remains NOT_COMPARABLE.
+Without the flag the prior rehearsal output is unchanged.
+
 Version 1 deliberately supports only UTF-8 unified patch text up to 256 KiB
 modifying 1..8 distinct, existing tracked regular files. It refuses binary,
 add/delete/rename/copy/mode changes, symlinks, submodules, Git control files,
