@@ -175,6 +175,25 @@
         "scope": "Existing decision review producer, ordinary/detached output; collision scan does not treat working bytes as reviewed historical evidence. Untracked/detached drafts, index-only contents and concurrent mutation are not assessed.",
         "claim_ceiling": "Source-inspected repair; actual historical replay and mature-target refusal pending."
       }
+    },
+    {
+      "id": "observation:actual-review-identity-continuity-20261129",
+      "kind": "observation",
+      "statement": "Actual historical replay 46222048276 at 3c065579 reproduced the archived review digest on the preintegration target, preserved four historical/new ordinary/detached payloads and 398 tracked IDs, and refused six actual duplicate review proposals before writing, including staged and committed-removed cases. Old mature-target ordinary/detached proposals failed existing later preflight. New two-assessment reconsideration was generated and mechanically preflighted; canonical checks passed.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:artifacts/history/2026-11-29-detached-stewardship-reconsideration.json"
+      ],
+      "attributes": {
+        "source_revision": "3c065579c1aaa5186727dad962eac14929bbae34",
+        "scope": "Actual fixed historical and mature targets, archived and new real review episodes, existing preflight and producer identity guards.",
+        "claim_ceiling": "Scoped mechanical protection and historical replay; no race, detached/untracked/index-only uniqueness, independent cognition or decision efficacy."
+      }
     }
   ],
   "relations": [
@@ -442,6 +461,32 @@
         "file:docs/semantic-architecture/persistent-knowledge-cli.md",
         "file:artifacts/history/2026-11-27-detached-stewardship-value-review.json",
         "file:artifacts/history/2026-11-28-focused-evolution-decision-review.json"
+      ]
+    },
+    {
+      "id": "rel:actual-review-identity-continuity-capability",
+      "subject": "observation:actual-review-identity-continuity-20261129",
+      "predicate": "references",
+      "object": "cap:review-identity-continuity",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:artifacts/history/2026-11-29-detached-stewardship-reconsideration.json"
+      ]
+    },
+    {
+      "id": "rel:actual-review-identity-continuity-decision",
+      "subject": "observation:actual-review-identity-continuity-20261129",
+      "predicate": "references",
+      "object": "decision:review-identity-continuity-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:src/sensemaking_skills/decision_review.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:artifacts/history/2026-11-29-detached-stewardship-reconsideration.json"
       ]
     }
   ]
