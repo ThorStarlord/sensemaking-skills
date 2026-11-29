@@ -10,6 +10,8 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import quote
 
@@ -392,6 +394,51 @@ def _query_envelope(
     return envelope
 
 
+def _search_selection(
+    claims: dict[str, dict], relations: tuple[dict, ...], *,
+    subject: str | None, search_terms: tuple[str, ...] = (),
+    query_text: str | None = None, search_kinds: tuple[str, ...] = (),
+    limit: int,
+) -> tuple[list[dict], dict]:
+    found_claims, search_metadata = search_matches(
+        claims, subject=subject, search_terms=search_terms,
+        query_text=query_text, search_kinds=search_kinds, limit=limit,
+    )
+    found_claims = [
+        lesson_recall_view(claim, claims=claims, relations=relations)
+        if claim.get("kind") == "lesson" else claim
+        for claim in found_claims
+    ]
+    if any(claim.get("kind") == "lesson" for claim in found_claims):
+        search_metadata["recall_conditions_limit"] = (
+            "NOT_RECORDED means the reviewed record states no such condition; it does not show "
+            "that none applies. Applicability to the current question is NOT_ESTABLISHED: inspect "
+            "the cited source and any counterevidence before using a recalled lesson."
+        )
+        search_metadata["citing_records_limit"] = (
+            "citing_records lists reviewed incident, lesson and observation records at this revision "
+            "that link to the lesson (references, learned_from or contradicts). Whether each one "
+            "confirms, adapts, narrows or contests the lesson is NOT_ESTABLISHED until it is read, "
+            "for example with explain. An empty list does not show that the lesson was never used."
+        )
+    return found_claims, search_metadata
+
+
+def _explain_selection(
+    claims: dict[str, dict], relations: tuple[dict, ...], *,
+    subject: str, require_decision: bool = False,
+) -> tuple[list[dict], list[dict]]:
+    if subject not in claims:
+        raise ValueError("claim id not found in selected revision; NOT ASSESSED")
+    if require_decision and claims[subject]["kind"] != "decision":
+        raise ValueError("why requires a decision claim; no decision rationale inferred")
+    found_claims = [claims[subject]]
+    found_relations = [r for r in relations if r["subject"] == subject or r["object"] == subject]
+    connected = {r["subject"] for r in found_relations} | {r["object"] for r in found_relations}
+    found_claims.extend(claims[k] for k in sorted(connected - {subject}))
+    return found_claims, found_relations
+
+
 def query_knowledge(
     db_path: str | Path, *,
     repository: str, target_ref: str, operation: str,
@@ -482,37 +529,16 @@ def query_knowledge(
             extra["counts"] = {"claims": len(claims), "relations": len(relations)}
             extra["digest"] = snap["digest"]
         elif operation == "search":
-            found_claims, search_metadata = search_matches(
-                claims, subject=subject, search_terms=search_terms,
+            found_claims, search_metadata = _search_selection(
+                claims, relations, subject=subject, search_terms=search_terms,
                 query_text=query_text, search_kinds=search_kinds, limit=limit,
             )
-            found_claims = [
-                lesson_recall_view(claim, claims=claims, relations=relations)
-                if claim.get("kind") == "lesson" else claim
-                for claim in found_claims
-            ]
-            if any(claim.get("kind") == "lesson" for claim in found_claims):
-                search_metadata["recall_conditions_limit"] = (
-                    "NOT_RECORDED means the reviewed record states no such condition; it does not show "
-                    "that none applies. Applicability to the current question is NOT_ESTABLISHED: inspect "
-                    "the cited source and any counterevidence before using a recalled lesson."
-                )
-                search_metadata["citing_records_limit"] = (
-                    "citing_records lists reviewed incident, lesson and observation records at this revision "
-                    "that link to the lesson (references, learned_from or contradicts). Whether each one "
-                    "confirms, adapts, narrows or contests the lesson is NOT_ESTABLISHED until it is read, "
-                    "for example with explain. An empty list does not show that the lesson was never used."
-                )
             extra.update(search_metadata)
         elif operation in {"explain", "why"}:
-            if subject not in claims:
-                raise ValueError("claim id not found in selected revision; NOT ASSESSED")
-            if operation == "why" and claims[subject]["kind"] != "decision":
-                raise ValueError("why requires a decision claim; no decision rationale inferred")
-            found_claims = [claims[subject]]
-            found_relations = [r for r in relations if r["subject"] == subject or r["object"] == subject]
-            connected = {r["subject"] for r in found_relations} | {r["object"] for r in found_relations}
-            found_claims.extend(claims[k] for k in sorted(connected - {subject}))
+            assert subject is not None
+            found_claims, found_relations = _explain_selection(
+                claims, relations, subject=subject, require_decision=operation == "why",
+            )
         elif operation == "impact":
             if subject not in claims:
                 raise ValueError("claim id not found in selected revision; NOT ASSESSED")
@@ -685,6 +711,77 @@ def query_knowledge(
         conn.close()
 
 
+
+
+@contextmanager
+def method_context_reader(
+    db_path: str | Path, *, repository: str, target_ref: str,
+) -> Iterator[Callable[..., dict]]:
+    """Supply the existing method consumer's bounded projections from one checked operand.
+
+    This scope is internal to the caller's single method-context request. The
+    store neither selects methods nor interprets trial history. No caller can
+    supply unchecked record operands, and there is no persistent query cache.
+    """
+    conn = _read_only(db_path)
+    try:
+        snap, claims, relations = _verified_snapshot_records(conn, repository, target_ref)
+        active = True
+
+        def read(
+            operation: str, subject: str, *,
+            workspace_changed_paths: frozenset[str] | None = None,
+            workspace_untracked_directory_entries: frozenset[str] = frozenset(),
+            workspace_untracked_expansion: str = "file_paths",
+        ) -> dict:
+            if not active:
+                raise ValueError("method context read scope is closed")
+            limit = 250
+            found_relations: list[dict] = []
+            extra_truncated = False
+            if operation == "search" and subject in {"lesson:", "decision:method-trial-"}:
+                kind = "lesson" if subject == "lesson:" else "decision"
+                found_claims, extra = _search_selection(
+                    claims, relations, subject=subject, search_kinds=(kind,), limit=limit,
+                )
+            elif operation == "explain":
+                if not subject:
+                    raise ValueError("explain requires a claim identifier")
+                found_claims, found_relations = _explain_selection(
+                    claims, relations, subject=subject,
+                )
+                extra = {}
+            elif operation == "context-for":
+                if not subject:
+                    raise ValueError("context-for requires --subject <repository-relative file path>")
+                if not is_repository_file_path(subject):
+                    raise ValueError("context-for subject must be a repository-relative source path "
+                                     "(no globs, absolute paths, traversal or trailing slash)")
+                _validate_workspace_overlay(
+                    workspace_changed_paths, workspace_untracked_directory_entries,
+                    workspace_untracked_expansion,
+                )
+                context, found_claims, found_relations, extra_truncated = _context_selection(
+                    claims, relations, subject=subject, limit=limit,
+                    workspace_changed_paths=workspace_changed_paths,
+                    workspace_untracked_directory_entries=workspace_untracked_directory_entries,
+                    workspace_untracked_expansion=workspace_untracked_expansion,
+                )
+                extra = {"context": context}
+            else:
+                raise ValueError("unsupported method context projection")
+            return _query_envelope(
+                snap, repository=repository, target_ref=target_ref, operation=operation,
+                found_claims=found_claims, found_relations=found_relations,
+                extra=extra, extra_truncated=extra_truncated, limit=limit,
+            )
+
+        try:
+            yield read
+        finally:
+            active = False
+    finally:
+        conn.close()
 
 
 def query_review_projections(
