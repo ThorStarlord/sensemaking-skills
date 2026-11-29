@@ -1936,6 +1936,12 @@ For source-pinned indexing, commit the reviewed source/knowledge changes and reb
 
 ## Committed-change product and architecture review context
 
+The existing review command composes its product outline, committed and opt-in
+working-path overlap, and independently bounded file contexts from one checked
+BASE operand in one read transaction. Cache admission and separate committed
+source/candidate inquiries retain their own checks. No new inferred semantics,
+working-source indexing, or change to review selection and payload limits.
+
 When reviewing an actual committed change, an agent can obtain the baseline
 product intent and source-linked context for files changed between two commits
 without guessing paths or preparing a knowledge database:

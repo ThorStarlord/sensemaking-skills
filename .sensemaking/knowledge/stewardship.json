@@ -908,6 +908,47 @@
         "scope": "Actual SQL trace and exact payload comparisons on selected existing operations and exact fixed targets; no synthetic corruption or timing benchmark.",
         "claim_ceiling": "Observed complete-table read and connection reduction; no measured latency, independent cognition or comprehensive integrity qualification."
       }
+    },
+    {
+      "id": "decision:coherent-base-review-projections-20261129",
+      "kind": "decision",
+      "statement": "Reuse one checksum-verified BASE snapshot for the existing bounded workspace review composition rather than separately verifying the same operand for each outline, impact and file-context projection. Preserve the separate questions, path scopes, cache admission and source inquiries.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-compositional-economy-review-context.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-compositional-economy-review-context.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ],
+      "attributes": {
+        "scope": "Existing review-context consumer and exact BASE read operand; no new public query mode or general session cache.",
+        "counterevidence": "Independent verification is still needed for distinct operands and separate operations; cache admission remains separate; projection work and latency not measured.",
+        "claim_ceiling": "Source-grounded bounded selection, not independent cognitive improvement."
+      }
+    },
+    {
+      "id": "cap:coherent-base-review-projections",
+      "kind": "capability",
+      "statement": "The existing workspace review-context consumer composes product outline, committed and optional working-path overlap, and up to 32 independently bounded file contexts from one verified BASE read operand using the same projection and envelope semantics as single queries.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/workspace_knowledge.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-compositional-economy-review-context.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ],
+      "attributes": {
+        "scope": "One review projection transaction; cache admission and other source/candidate queries unchanged. No working bytes indexed, inference or authority.",
+        "claim_ceiling": "Source-inspected construction; exact fixed-target packet and SQL trace comparison pending."
+      }
     }
   ],
   "relations": [
@@ -1809,6 +1850,96 @@
       "evidence_refs": [
         "file:artifacts/history/2026-11-29-adaptive-value-verified-snapshot-consumption.md",
         "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py"
+      ]
+    },
+    {
+      "id": "rel:store-review-projection-decision",
+      "subject": "component:knowledge-store",
+      "predicate": "decided_by",
+      "object": "decision:coherent-base-review-projections-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-compositional-economy-review-context.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:review-projection-implementation",
+      "subject": "cap:coherent-base-review-projections",
+      "predicate": "implemented_by",
+      "object": "component:knowledge-store",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-compositional-economy-review-context.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:review-projection-goal",
+      "subject": "cap:coherent-base-review-projections",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-compositional-economy-review-context.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:review-projection-prior-outcome",
+      "subject": "decision:coherent-base-review-projections-20261129",
+      "predicate": "references",
+      "object": "observation:actual-verified-snapshot-consumption-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-compositional-economy-review-context.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:review-projection-reuses-operand",
+      "subject": "cap:coherent-base-review-projections",
+      "predicate": "references",
+      "object": "cap:verified-snapshot-operand-reuse",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-compositional-economy-review-context.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:review-projection-invariant",
+      "subject": "decision:coherent-base-review-projections-20261129",
+      "predicate": "references",
+      "object": "inv:bounded-query-disclosure",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-compositional-economy-review-context.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
       ]
     }
   ]

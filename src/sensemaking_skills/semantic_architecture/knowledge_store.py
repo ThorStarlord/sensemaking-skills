@@ -329,6 +329,69 @@ def _context_selection(
 _INDEX_EVIDENCE_LIMIT = "Knowledge records are declared/observed at the indexed revision, NOT semantic truth or action authority."
 
 
+def _impact_selection(
+    claims: dict[str, dict], relations: tuple[dict, ...], *,
+    workspace_changed_paths: frozenset[str], limit: int,
+    workspace_untracked_directory_entries: frozenset[str] = frozenset(),
+    workspace_untracked_expansion: str = "file_paths",
+) -> tuple[dict, list[dict], list[dict], bool]:
+    found_claims, found_relations, overlap = workspace_source_overlap(
+        claims, relations, changed_paths=workspace_changed_paths, limit=limit,
+        untracked_directory_entries=workspace_untracked_directory_entries,
+        untracked_expansion=workspace_untracked_expansion,
+    )
+    extra_truncated = (
+        overlap["affected_record_total"] > limit or overlap["uncited_changed_path_total"] > limit
+    )
+
+    return overlap, found_claims, found_relations, extra_truncated
+
+
+def _outline_selection(
+    claims: dict[str, dict], relations: tuple[dict, ...], *, limit: int,
+    include_candidates: bool, candidate_changed_paths: frozenset[str] | None,
+) -> tuple[dict, list[dict], list[dict], bool]:
+    outline, selected_ids, relation_ids = product_outline(
+        claims, relations, limit=limit, include_candidates=include_candidates,
+        candidate_changed_paths=candidate_changed_paths,
+    )
+    found_claims = [claims[cid] for cid in selected_ids]
+    related = set(relation_ids)
+    found_relations = [r for r in relations if r["id"] in related]
+    claim_omitted = max(0, len(found_claims) - limit)
+    relation_omitted = max(0, len(found_relations) - limit)
+    outline["envelope_reference_coverage"] = {
+        "selected_claim_total": len(found_claims),
+        "returned_claim_total": min(len(found_claims), limit),
+        "omitted_claim_total": claim_omitted,
+        "selected_relation_total": len(found_relations),
+        "returned_relation_total": min(len(found_relations), limit),
+        "omitted_relation_total": relation_omitted,
+        "note": "Outline references may not appear in the bounded top-level records; consult original sources.",
+    }
+    extra_truncated = outline["truncated"] or bool(claim_omitted or relation_omitted)
+
+    return outline, found_claims, found_relations, extra_truncated
+
+
+def _query_envelope(
+    snap: sqlite3.Row, *, repository: str, target_ref: str, operation: str,
+    found_claims: list[dict], found_relations: list[dict],
+    extra: dict, extra_truncated: bool, limit: int,
+) -> dict:
+    truncated = extra_truncated or len(found_claims) > limit or len(found_relations) > limit
+    envelope = {
+        "repository": repository, "target_ref": target_ref, "operation": operation,
+        "claims": found_claims[:limit], "relations": found_relations[:limit],
+        "truncated": truncated, "source_scope": json.loads(snap["source_scope"]),
+        "explicit_limits": [*json.loads(snap["limits"]),
+                            _INDEX_EVIDENCE_LIMIT],
+        "semantic_truth_established": False, "action_authorized": False,
+    }
+    envelope.update(extra)
+    return envelope
+
+
 def query_knowledge(
     db_path: str | Path, *,
     repository: str, target_ref: str, operation: str,
@@ -556,14 +619,10 @@ def query_knowledge(
             extra["comparison_limit"] = "Snapshot set differences only; repository ancestry and semantic effects are NOT established."
         elif operation == "workspace-impact":
             assert workspace_changed_paths is not None
-            found_claims, found_relations, overlap = workspace_source_overlap(
-                claims, relations, changed_paths=workspace_changed_paths, limit=limit,
-                untracked_directory_entries=workspace_untracked_directory_entries,
-                untracked_expansion=workspace_untracked_expansion,
-            )
-            extra["workspace_impact"] = overlap
-            extra_truncated = (
-                overlap["affected_record_total"] > limit or overlap["uncited_changed_path_total"] > limit
+            extra["workspace_impact"], found_claims, found_relations, extra_truncated = _impact_selection(
+                claims, relations, limit=limit, workspace_changed_paths=workspace_changed_paths,
+                workspace_untracked_directory_entries=workspace_untracked_directory_entries,
+                workspace_untracked_expansion=workspace_untracked_expansion,
             )
 
         elif operation == "rules-for":
@@ -607,46 +666,82 @@ def query_knowledge(
             found_relations = [r for r in relations if r["id"] in related]
             extra_truncated = extra["possibility_ecology"]["truncated"]
         elif operation == "product-outline":
-            extra["product_outline"], selected_ids, relation_ids = product_outline(
+            extra["product_outline"], found_claims, found_relations, extra_truncated = _outline_selection(
                 claims, relations, limit=limit, include_candidates=include_candidates,
                 candidate_changed_paths=candidate_changed_paths,
             )
-            found_claims = [claims[cid] for cid in selected_ids]
-            related = set(relation_ids)
-            found_relations = [r for r in relations if r["id"] in related]
-            claim_omitted = max(0, len(found_claims) - limit)
-            relation_omitted = max(0, len(found_relations) - limit)
-            extra["product_outline"]["envelope_reference_coverage"] = {
-                "selected_claim_total": len(found_claims),
-                "returned_claim_total": min(len(found_claims), limit),
-                "omitted_claim_total": claim_omitted,
-                "selected_relation_total": len(found_relations),
-                "returned_relation_total": min(len(found_relations), limit),
-                "omitted_relation_total": relation_omitted,
-                "note": "Outline references may not appear in the bounded top-level records; consult original sources.",
-            }
-            extra_truncated = extra["product_outline"]["truncated"] or bool(claim_omitted or relation_omitted)
 
         if expected_kinds:
             extra["bounded_coverage"] = bounded_kind_coverage(
                 found_claims, expected_kinds=expected_kinds, limit=limit,
             )
 
-        truncated = extra_truncated or len(found_claims) > limit or len(found_relations) > limit
-        envelope = {
-            "repository": repository, "target_ref": target_ref, "operation": operation,
-            "claims": found_claims[:limit], "relations": found_relations[:limit],
-            "truncated": truncated, "source_scope": json.loads(snap["source_scope"]),
-            "explicit_limits": [*json.loads(snap["limits"]),
-                                _INDEX_EVIDENCE_LIMIT],
-            "semantic_truth_established": False, "action_authorized": False,
-        }
-        envelope.update(extra)
-        return envelope
+        return _query_envelope(
+            snap, repository=repository, target_ref=target_ref, operation=operation,
+            found_claims=found_claims, found_relations=found_relations,
+            extra=extra, extra_truncated=extra_truncated, limit=limit,
+        )
     finally:
         conn.close()
 
 
+
+
+def query_review_projections(
+    db_path: str | Path, *, repository: str, target_ref: str,
+    paths: tuple[str, ...], limit: int, depth: int,
+    committed_changed_paths: frozenset[str],
+    working_changed_paths: frozenset[str] | None = None,
+    include_candidates: bool = False,
+) -> tuple[dict, dict, dict | None, list[dict]]:
+    """Compose existing review projections on one checked BASE read operand.
+
+    The review caller owns source identity, selection, changed-path observation
+    and assembly. No uncommitted bytes, persistent cache or new inference.
+    """
+    if not 1 <= limit <= 100 or not 0 <= depth <= 4:
+        raise ValueError("review projections require limit 1..100 and depth 0..4")
+    if len(paths) > 32 or len(set(paths)) != len(paths):
+        raise ValueError("review projections require at most 32 distinct paths")
+    if any(not is_repository_file_path(path) for path in paths):
+        raise ValueError("review projections require repository-relative file paths")
+    combined = committed_changed_paths | (working_changed_paths or frozenset())
+    conn = _read_only(db_path)
+    try:
+        snap, claims, relations = _verified_snapshot_records(conn, repository, target_ref)
+
+        def envelope(operation: str, field: str, selection: tuple[dict, list[dict], list[dict], bool]) -> dict:
+            projection, found_claims, found_relations, truncated = selection
+            return _query_envelope(
+                snap, repository=repository, target_ref=target_ref, operation=operation,
+                found_claims=found_claims, found_relations=found_relations,
+                extra={field: projection}, extra_truncated=truncated, limit=limit,
+            )
+
+        outline = envelope("product-outline", "product_outline", _outline_selection(
+            claims, relations, limit=limit, include_candidates=include_candidates,
+            candidate_changed_paths=combined if include_candidates else None,
+        ))
+        impact = envelope("workspace-impact", "workspace_impact", _impact_selection(
+            claims, relations, workspace_changed_paths=committed_changed_paths, limit=limit,
+        ))
+        working = None
+        if working_changed_paths is not None:
+            working = envelope("workspace-impact", "workspace_impact", _impact_selection(
+                claims, relations, workspace_changed_paths=working_changed_paths, limit=limit,
+            ))
+        contexts = [
+            envelope("context-for", "context", _context_selection(
+                claims, relations, subject=path, limit=limit,
+                workspace_changed_paths=combined,
+                workspace_untracked_directory_entries=frozenset(),
+                workspace_untracked_expansion="file_paths",
+            ))
+            for path in paths
+        ]
+        return outline, impact, working, contexts
+    finally:
+        conn.close()
 
 
 def query_context_paths(

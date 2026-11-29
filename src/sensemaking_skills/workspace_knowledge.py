@@ -21,7 +21,9 @@ from .semantic_architecture.knowledge import ID_PATTERN, KnowledgeSnapshot
 from .semantic_architecture.knowledge_sources import (
     build_knowledge_snapshot, temporary_commit_checkout, verified_tracked_sources,
 )
-from .semantic_architecture.knowledge_store import query_context_paths, query_knowledge, store_snapshot
+from .semantic_architecture.knowledge_store import (
+    query_context_paths, query_knowledge, query_review_projections, store_snapshot,
+)
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
 from .semantic_architecture.possibility_revisit import build_candidate_reconsiderations
 from .semantic_architecture.repository_bootstrap import orient_repository
@@ -839,19 +841,15 @@ def run_workspace_review_context(
         root, base_sha, label, clone_dir, database, refresh,
     )
     try:
-        outline = query_knowledge(
+        outline, impact, worktree_impact, path_results = query_review_projections(
             database, repository=label, target_ref=base_sha,
-            operation="product-outline", limit=limit,
+            paths=tuple(selected), limit=limit, depth=depth,
+            committed_changed_paths=committed_changed_paths,
+            working_changed_paths=working_changed_paths if include_worktree else None,
             include_candidates=include_candidates,
-            candidate_changed_paths=combined_changed_paths if include_candidates else None,
         )
-        # Reuse the same reviewed-source fingerprint overlap as workspace-impact.
-        # Here its changed paths come from TWO COMMITS, not the working overlay.
-        impact = query_knowledge(
-            database, repository=label, target_ref=base_sha,
-            operation="workspace-impact", limit=limit,
-            workspace_changed_paths=committed_changed_paths,
-        )
+        # The overlap operands are the committed diff and, only when selected,
+        # actual working path names. All projections use the same BASE records.
         committed_overlap = dict(impact["workspace_impact"])
         committed_overlap.pop("workspace_impact_limit", None)
         committed_overlap["source_ref"] = base_sha
@@ -865,11 +863,7 @@ def run_workspace_review_context(
         )
         working_overlap = None
         if include_worktree:
-            worktree_impact = query_knowledge(
-                database, repository=label, target_ref=base_sha,
-                operation="workspace-impact", limit=limit,
-                workspace_changed_paths=working_changed_paths,
-            )
+            assert worktree_impact is not None
             working_overlap = dict(worktree_impact["workspace_impact"])
             working_overlap.pop("workspace_impact_limit", None)
             working_overlap["source_ref"] = base_sha
@@ -881,12 +875,7 @@ def run_workspace_review_context(
                 "or architectural-violation verdict is established."
             )
         contexts = []
-        for path in selected:
-            result = query_knowledge(
-                database, repository=label, target_ref=base_sha,
-                operation="context-for", subject=path, limit=limit, depth=depth,
-                workspace_changed_paths=combined_changed_paths,
-            )
+        for path, result in zip(selected, path_results, strict=True):
             context = result["context"]
             relevance = context.pop("workspace_relevance")
             relevance["note"] = (
