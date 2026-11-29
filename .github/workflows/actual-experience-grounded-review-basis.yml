@@ -1,0 +1,156 @@
+name: Actual experience-grounded review basis (execution only)
+on:
+  push:
+    branches: [claude/experience-grounded-review-basis-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  actual-review-basis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "94cf8eed00b1e308cff42d06d3825826e1d25f1b"
+      CANDIDATE: "3759635a46b281c3844cf8dadeda0238c338aef7"
+      PRECOMMIT: "eec0cfdbbf670b935a53fd6d0b82ec5f5b208150"
+      PACK: ".sensemaking/knowledge/possibility-value-feedback-detached-stewardship.json"
+      HISTORY: "artifacts/history/2026-11-29-experience-grounded-review-basis.md"
+      FOCUS: "conseq:detached-stewardship-value"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual review-basis source and knowledge contribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- > "$RUNNER_TEMP/feature.patch"
+          sensemaking-skills semantic patch-rehearsal --repo . --ref "$BASE" --patch-file "$RUNNER_TEMP/feature.patch" --knowledge-update "$PACK" --source-path src/sensemaking_skills/semantic_architecture/consequence_standing.py --source-symbol consequence_standing --claim-evidence "$FOCUS" --include-claim-relation-delta --limit 100 --json > "$RUNNER_TEMP/feature.json"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"feature.json").read_text())
+          assert len(q["files"])==4 and q["candidate_knowledge"]["status"]=="MECHANICALLY_VALID",q.get("candidate_knowledge")
+          assert not q["candidate_knowledge"]["accepted"]
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          for f in q["files"]:
+              path=f["path"]
+              assert f["after_sha256"]==hashlib.sha256(blob(os.environ["CANDIDATE"],path)).hexdigest()
+              if f["before_sha256"] is not None:
+                  assert f["before_sha256"]==hashlib.sha256(blob(os.environ["BASE"],path)).hexdigest()
+              if path.endswith(".py"): assert f["python_syntax"]=="PASS"
+          g=q["candidate_behavior"]["symbol_guard_comparison"]
+          assert g["comparison_status"]=="COMPLETE_FOR_REPORTED_GUARDS" and g["matched_occurrences"]>0 and not g["changed_groups"],g
+          assert q["candidate_claim_evidence"]["authored_record_assessment"]["authored_fields_changed"] is False
+          d=q["candidate_claim_relation_delta"]
+          assert d["status"]=="OBSERVED_AUTHORED_RELATION_DELTA" and d["counts"]["added"]==1
+          assert blob(os.environ["PRECOMMIT"],os.environ["HISTORY"])==blob(os.environ["CANDIDATE"],os.environ["HISTORY"])
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","action_authorized"))
+          print("ACTUAL_REVIEW_BASIS_FEATURE="+json.dumps({"paths":len(q["files"]),"patch_sha256":q["patch_sha256"],"matched_guards":g["matched_occurrences"],"relation_counts":d["counts"],"precommitted_decision_preserved":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Recover the actual earlier decision and additional later evidence on fixed targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$CANDIDATE"
+          for choice in BASE CANDIDATE; do
+            git checkout --detach "${!choice}"
+            CHOICE="$choice" python - <<'PY'
+          import json,os,shutil
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_workspace_query
+          p=Path(os.environ["RUNNER_TEMP"])
+          root=p/"target"; index=p/"review-basis-index"
+          if index.exists(): shutil.rmtree(index)
+          cases=[
+              ("old_detached",os.environ["BASE"],"poss:detached-possibility-stewardship",50),
+              ("later_detached",os.environ["CANDIDATE"],"poss:detached-possibility-stewardship",50),
+              ("later_detached_small",os.environ["CANDIDATE"],"poss:detached-possibility-stewardship",1),
+              ("focused_review",os.environ["BASE"],"poss:focused-possibility-evolution",50),
+              ("no_review",os.environ["CANDIDATE"],"poss:target-rooted-proposal-preflight",50),
+              ("goal_family",os.environ["CANDIDATE"],"goal:domain-general-cognitive-development",50),
+              ("goal_family_small",os.environ["CANDIDATE"],"goal:domain-general-cognitive-development",1),
+          ]
+          payloads={}
+          for name,ref,subject,limit in cases:
+              payloads[name]=run_workspace_query(repo=root,ref=ref,repository="ThorStarlord/sensemaking-skills",index_dir=index,operation="possibility-ecology",subject=subject,limit=limit)
+          (p/(os.environ["CHOICE"]+".review-basis.json")).write_text(json.dumps(payloads,sort_keys=True))
+          PY
+          done
+          python - <<'PY'
+          import ast,json,os,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          a=json.loads((p/"BASE.review-basis.json").read_text()); b=json.loads((p/"CANDIDATE.review-basis.json").read_text())
+          def old_shape(obj):
+              if isinstance(obj,dict):
+                  return {k:old_shape(v) for k,v in obj.items() if k!="review_evidence_basis"}
+              if isinstance(obj,list):
+                  return [old_shape(x) for x in obj if not (isinstance(x,str) and x.startswith("Review evidence basis compares authored citation"))]
+              return obj
+          for name in a:
+              assert a[name]==old_shape(b[name]),name
+              assert not b[name]["semantic_truth_established"] and not b[name]["action_authorized"]
+          poss="poss:detached-possibility-stewardship"
+          rid="decision:review-detached-stewardship-value-20261127"
+          first="observation:detached-stewardship-value-20261127"
+          later="observation:detached-stewardship-later-review-preflight-20261129"
+          def entry(packet,identifier):
+              return next(e for e in packet["possibility_ecology"]["value_feedback"]["entries"] if e["possibility_id"]==identifier)
+          before=entry(b["old_detached"],poss); after=entry(b["later_detached"],poss)
+          assert before["prediction_total"]==after["prediction_total"]==1
+          assert before["review_total"]==after["review_total"]==1
+          assert before["predictions"][0]["prediction"]==after["predictions"][0]["prediction"]
+          assert before["predictions"][0]["standing"]==after["predictions"][0]["standing"]=="PARTIALLY_OBSERVED"
+          assert before["predictions"][0]["assessment_total"]==1 and after["predictions"][0]["assessment_total"]==2
+          assert {x["assessment_id"] for x in after["predictions"][0]["assessments"] if x["active"]}=={first,later}
+          prior_review=before["reviews"][0]; current_review=after["reviews"][0]
+          assert prior_review["record"]==current_review["record"] and current_review["record"]["id"]==rid
+          assert current_review["record"]["attributes"]["disposition"]=="retain_with_limitation"
+          def evidence(review):
+              basis=review["review_evidence_basis"]
+              assert basis["consequence_total"]==1 and not basis["truncated"]
+              assert basis["decision_currentness"]==basis["source_currency"]=="NOT_ASSESSED"
+              assert basis["reconsideration"]=="AGENT_OWNED"
+              assert basis["assessment_refs_not_qualified_in_scope"]["total"]==0
+              assert basis["unqualified_consequence_refs"]["total"]==0
+              return basis["consequences"][0]
+          x,y=evidence(prior_review),evidence(current_review)
+          assert x["cited_active"]["ids"]==y["cited_active"]["ids"]==[first]
+          assert x["cited_inactive"]["total"]==y["cited_inactive"]["total"]==0
+          assert x["active_not_cited"]["total"]==0 and y["active_not_cited"]["ids"]==[later]
+          assert entry(b["later_detached_small"],poss)["reviews"][0]["review_evidence_basis"]==current_review["review_evidence_basis"]
+          focused=entry(b["focused_review"],"poss:focused-possibility-evolution")["reviews"][0]
+          assert evidence(focused)["cited_active"]["ids"]==["observation:focused-possibility-evolution-20261128"]
+          assert evidence(focused)["active_not_cited"]["total"]==0
+          assert entry(b["no_review"],"poss:target-rooted-proposal-preflight")["reviews"]==[]
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          base,candidate=os.environ["BASE"],os.environ["CANDIDATE"]
+          old,new=(json.loads(blob(ref,os.environ["PACK"])) for ref in (base,candidate))
+          assert new["claims"][:len(old["claims"])]==old["claims"]
+          assert new["relations"][:len(old["relations"])]==old["relations"]
+          review_pack=".sensemaking/knowledge/detached-stewardship-value-review.json"
+          assert blob(base,review_pack)==blob(candidate,review_pack)
+          review=json.loads(blob(candidate,review_pack))
+          assert any(e["subject"]==rid and e["predicate"]=="references" and e["object"]==first for e in review["relations"])
+          assert any(e["subject"]==later and e["predicate"]=="references" and e["object"]==os.environ["FOCUS"] for e in new["relations"])
+          source="src/sensemaking_skills/semantic_architecture/consequence_standing.py"
+          def function(ref,name): return next(n for n in ast.parse(blob(ref,source)).body if isinstance(n,ast.FunctionDef) and n.name==name)
+          for name in ("consequence_standing","assessment_supersession"):
+              assert ast.dump(function(base,name),include_attributes=False)==ast.dump(function(candidate,name),include_attributes=False)
+          assert blob(base,"src/sensemaking_skills/decision_review.py")==blob(candidate,"src/sensemaking_skills/decision_review.py")
+          print("ACTUAL_REVIEW_BASIS_RESULT="+json.dumps({"compatible_payloads":len(a),"prior_active":x["cited_active"]["ids"],"prior_uncited_active":x["active_not_cited"]["total"],"later_active":after["predictions"][0]["assessment_total"],"later_uncited_active":y["active_not_cited"]["ids"],"standing":y["standing_at_indexed_revision"],"review_disposition":current_review["record"]["attributes"]["disposition"],"original_review_preserved":True,"small_limit_basis_equal":True,"standing_and_producer_unchanged":True,"decision_currentness":"NOT_ASSESSED","no_authority":True}))
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-experience-grounded-review-basis
+          path: ${{ runner.temp }}/*.json
