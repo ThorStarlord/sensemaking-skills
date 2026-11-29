@@ -1,0 +1,62 @@
+name: Actual coupled authored knowledge inquiry (execution only)
+on:
+  push:
+    branches: [claude/coupled-knowledge-inquiry-20261129]
+permissions:
+  contents: read
+jobs:
+  inquiry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: "654ee37f503102c211014589566ed598e25dd8b9"
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Recover method and actual coupled pack transformations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          python - <<'PY'
+          import os,json,subprocess
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_method_context
+          root=Path.cwd()
+          q=run_method_context(repo=root,ref="654ee37f503102c211014589566ed598e25dd8b9",repository="ThorStarlord/sensemaking-skills",index_dir=Path(os.environ["RUNNER_TEMP"])/"index",question="How can a prospective knowledge change involving dependent packs be examined before reviewed integration without weakening exact-source and admission guarantees?",nominated_lesson_ids=("lesson:conditional-method-2026-11-29-premise-substitution","lesson:conditional-method-2026-11-27-equivalent-execution-substitution","lesson:conditional-method-2026-11-29-guarantee-preserving-composition"))
+          print("ACTUAL_NOMINATED="+json.dumps([{"id":x["id"],"status":x["status"],"applicability":x["candidate"]["applicability_to_present_task"] if x["candidate"] else None} for x in q["nominated_methods"]["results"]]))
+          def git(*args):
+              return subprocess.check_output(["git",*args])
+          def pack(sha,path):
+              try:return json.loads(git("show",sha+":"+path))
+              except subprocess.CalledProcessError:return {"claims":[],"relations":[]}
+          # First-parent actual integrated changes, not fabricated proposals.
+          pairs=git("log","--first-parent","-n","650","--format=%H %P","654ee37f503102c211014589566ed598e25dd8b9").decode().splitlines()
+          found=[]
+          for row in pairs:
+              cols=row.split()
+              if len(cols)<2:continue
+              after,before=cols[:2]
+              paths=git("diff","--name-only","--no-renames","-z",before,after).decode().strip("\0").split("\0")
+              packs=[p for p in paths if p.startswith(".sensemaking/knowledge/") and p.endswith(".json") and p.count("/")==2]
+              if not 2<=len(packs)<=8 or len(paths)>8:continue
+              raw=git("diff","--no-renames",before,after)
+              if len(raw)>256*1024:continue
+              old={p:pack(before,p) for p in packs};new={p:pack(after,p) for p in packs}
+              new_ids={p:{c["id"] for c in new[p]["claims"]}-{c["id"] for c in old[p]["claims"]} for p in packs}
+              cross=[]
+              for p in packs:
+                  for rel in new[p]["relations"]:
+                      for other,ids in new_ids.items():
+                          if other!=p:
+                              for field in ("subject","object"):
+                                  if rel[field] in ids:cross.append({"pack":p,"relation":rel["id"],"endpoint":rel[field],"provider":other})
+              if cross:
+                  found.append({"base":before,"target":after,"paths":paths,"packs":packs,"cross":cross[:12],"patch_bytes":len(raw)})
+                  if len(found)>=4:break
+          print("ACTUAL_COUPLED="+json.dumps(found))
+          PY
