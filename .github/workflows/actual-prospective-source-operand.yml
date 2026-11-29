@@ -1,0 +1,165 @@
+name: Actual prospective source operand economy (execution only)
+on:
+  push:
+    branches: [claude/prospective-source-parse-economy-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  actual-operand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "8dfb8e99d01e578e89c5fd62cc71fda05c2e007d"
+      PROVIDER_STEP: "54ab84bb046728021f3e8e19a0d1a73d8200f03d"
+      CANDIDATE: "456831a5c468e84032167f83914059077669fc29"
+      OLD_ARCH: "3d6dbe70d6e5c4d94de304fa58a4a98c4d78faf8"
+      B: "2e90643ad91449e5631f37b0639ff17a4a5fbaed"
+      C: "0614847ace6e0409b8238d82aea6d9f7ba67d45f"
+      ABSENT_BASE: "3a247510c1b5637090076ed6625228d59077ed1d"
+      ABSENT_CANDIDATE: "9a68e83dd1c0917c599639eaa59b14909b17c4c8"
+      PROVIDER: "src/sensemaking_skills/semantic_architecture/source_syntax.py"
+      CONSUMER: "src/sensemaking_skills/semantic_architecture/prospective_source.py"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual contract compositions across the real construction path
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          for impl in BASE PROVIDER_STEP CANDIDATE; do
+            git checkout --detach "${!impl}"
+            IMPL="$impl" python - <<'PY'
+          import ast,hashlib,inspect,json,os,subprocess
+          from collections import Counter
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture import prospective_source as ps
+          e=os.environ; out=Path(e["RUNNER_TEMP"])
+          prefix="src/sensemaking_skills/"
+          authored=prefix+"semantic_architecture/authored_identity.py"
+          access=prefix+"semantic_architecture/source_access.py"
+          producers=tuple(prefix+x+".py" for x in ("decision_review","method_adaptation","possibility_synthesis"))
+          paths=(authored,access,*producers)
+          focuses=[(authored,"tracked_authored_claim_ids"),(authored,"iter_committed_authored_packs"),(access,"contained_producer_path"),(access,"producer_git_text")]
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          def sources(ref,paths): return {p:blob(ref,p) for p in paths}
+          def key(path,raw): return path,hashlib.sha256(raw.decode("utf-8-sig").encode("utf-8")).hexdigest()
+          def evaluate(before,after,foci,limit):
+              expected=Counter()
+              for path,_ in foci:
+                  for side in (before,after):
+                      for other,raw in side.items():
+                          if raw is None or (other!=path and other.startswith("tests/")): continue
+                          expected[key(other,raw)]+=2 if other==path else 1
+              actual=Counter(); original=ast.parse
+              def counted(source,filename="<unknown>",mode="exec",**kwargs):
+                  if filename in after:
+                      actual[(filename,hashlib.sha256(source.encode("utf-8")).hexdigest())]+=1
+                  return original(source,filename,mode,**kwargs)
+              ast.parse=counted
+              try: payload=ps.build_overlay_call_contract_set(before,after,foci,limit=limit)
+              finally: ast.parse=original
+              wanted=Counter({k:1 for k in expected}) if e["IMPL"]=="CANDIDATE" else expected
+              assert actual==wanted,(e["IMPL"],actual,wanted)
+              return payload,{"actual":sum(actual.values()),"legacy_expected":sum(expected.values()),"distinct_operands":len(expected)}
+          def standalone(before,after,foci,limit):
+              result=[]
+              for path,symbol in foci:
+                  guard=ps.build_overlay_guard_context(before[path],after[path],path,symbol,limit=limit)
+                  refs=ps.build_changed_file_reference_context(before,after,path,symbol,limit=limit)
+                  changed=ps.build_changed_file_guard_consumer_context(before,after,path,symbol,guard["symbol_guard_comparison"],limit=limit)
+                  ctx=ps.build_overlay_call_contract_context(before[path],after[path],path,symbol,guard,changed_reference_context=refs)
+                  result.append({"guard":guard,"references":refs,"changed_guard":changed,"contract":ctx})
+              return result
+          data={"payloads":{},"counts":{},"standalone":{},"signatures":{}}
+          old=sources(e["OLD_ARCH"],paths)
+          for alt in ("B","C"):
+              new=sources(e[alt],paths)
+              for direction,first,last in (("forward",old,new),("reverse",new,old)):
+                  for limit in (1,100):
+                      name=f"{alt}_{direction}_{limit}"
+                      data["payloads"][name],data["counts"][name]=evaluate(first,last,focuses,limit)
+              if alt=="B":
+                  data["standalone"][alt]=standalone(old,new,focuses,100)
+                  data["payloads"]["B_repeat"],data["counts"]["B_repeat"]=evaluate(old,new,focuses,100)
+          added=prefix+"semantic_architecture/prospective_stage.py"
+          rehearsal=prefix+"patch_rehearsal.py"
+          absence_paths=(added,rehearsal,prefix+"semantic_cli.py")
+          assert subprocess.run(["git","cat-file","-e",e["ABSENT_BASE"]+":"+added],capture_output=True).returncode!=0
+          absent_before={p:(None if p==added else blob(e["ABSENT_BASE"],p)) for p in absence_paths}
+          absent_after=sources(e["ABSENT_CANDIDATE"],absence_paths)
+          absence_focuses=[(added,"project_call_contract_stage"),(rehearsal,"rehearse_patch")]
+          data["payloads"]["actual_absent_base"],data["counts"]["actual_absent_base"]=evaluate(absent_before,absent_after,absence_focuses,100)
+          data["standalone"]["actual_absent_base"]=standalone(absent_before,absent_after,absence_focuses,100)
+          for name in ("build_overlay_guard_context","build_changed_file_reference_context","build_changed_file_guard_consumer_context","build_overlay_call_contract_context","build_overlay_call_contract_set"):
+              data["signatures"][name]=str(inspect.signature(getattr(ps,name)))
+          (out/(e["IMPL"]+".operand.json")).write_text(json.dumps(data,sort_keys=True))
+          PY
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          a,b,c=[json.loads((p/(name+".operand.json")).read_text()) for name in ("BASE","PROVIDER_STEP","CANDIDATE")]
+          for key in ("payloads","standalone","signatures"):
+              assert a[key]==b[key]==c[key],key
+          assert a["counts"]==b["counts"]
+          assert c["counts"]["B_forward_100"]["actual"]==10
+          assert a["counts"]["B_forward_100"]["actual"]==48
+          assert c["counts"]["B_repeat"]==c["counts"]["B_forward_100"]
+          print("ACTUAL_OPERAND_RESULT="+json.dumps({"equal_set_payloads":len(a["payloads"]),"equal_standalone_context_sets":len(a["standalone"]),"equal_public_signatures":len(a["signatures"]),"base_counts":a["counts"],"provider_counts":b["counts"],"candidate_counts":c["counts"],"no_cross_call_cache":True}))
+          PY
+      - name: Project the actual two-file intervention and check the real provider-first commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git checkout --detach "$CANDIDATE"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$CANDIDATE" -- "$PROVIDER" "$CONSUMER" > "$RUNNER_TEMP/operand.patch"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          from sensemaking_skills.semantic_architecture.prospective_stage import project_call_contract_stage
+          e=os.environ; root=Path.cwd(); out=Path(e["RUNNER_TEMP"])
+          provider,consumer=e["PROVIDER"],e["CONSUMER"]; paths=(provider,consumer)
+          def blob(ref,path): return subprocess.check_output(["git","show",ref+":"+path])
+          def digest(raw): return hashlib.sha256(raw).hexdigest()
+          before={p:blob(e["BASE"],p) for p in paths}
+          after={p:blob(e["CANDIDATE"],p) for p in paths}
+          focuses=(provider+"#_parse_python_source",consumer+"#_parse_source",consumer+"#_build_overlay_call_contract_context")
+          q=rehearse_patch(repo=root,ref=e["BASE"],patch_file=out/"operand.patch",limit=100,call_contract_focuses=focuses,call_contract_stage_paths=(provider,))
+          assert {f["path"] for f in q["files"]}==set(paths)
+          for f in q["files"]:
+              assert f["before_sha256"]==digest(before[f["path"]])
+              assert f["after_sha256"]==digest(after[f["path"]])
+              assert f["python_syntax"]=="PASS"
+          ctx=q["candidate_call_contract_set"]
+          stages={name:project_call_contract_stage(ctx,before,after,selected) for name,selected in (("provider_first",(provider,)),("consumer_first",(consumer,)),("complete",paths))}
+          integrated=dict(q["candidate_call_contract_stage"])
+          assert integrated.pop("base_ref")==e["BASE"]
+          assert integrated.pop("patch_sha256")==q["patch_sha256"]
+          assert integrated==stages["provider_first"]
+          for row in stages["provider_first"]["file_versions"]:
+              assert row["source_sha256"]==digest(blob(e["PROVIDER_STEP"],row["path"]))
+          assert stages["provider_first"]["focuses"][0]["reported_call_occurrences"]==0
+          assert stages["consumer_first"]["focuses"][0]["assessment_counts"]["NOT_ASSESSED"]==2
+          assert stages["complete"]["focuses"][0]["assessment_counts"]["BINDABLE_BY_DECLARATION"]==2
+          assert stages["complete"]["assessment_counts"]["SHAPE_MISMATCH"]==0
+          assert stages["complete"]["assessment_counts"]["NOT_ASSESSED"]==0
+          for stage in stages.values():
+              assert not any(stage[k] for k in ("intermediate_patch_applied","intermediate_syntax_validated","intermediate_knowledge_preflight_established","runtime_binding_established","action_authorized"))
+          (out/"actual-path.json").write_text(json.dumps({"rehearsal":q,"stages":stages},sort_keys=True))
+          print("ACTUAL_PATH_RESULT="+json.dumps({"patch_sha256":q["patch_sha256"],"real_provider_commit_bytes":True,"integrated_equivalent":True,"stages":{k:v["assessment_counts"] for k,v in stages.items()},"provider_focus_counts":{k:v["focuses"][0]["assessment_counts"] for k,v in stages.items()},"no_authority":True}))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-source-operand-economy
+          path: ${{ runner.temp }}/*.json
