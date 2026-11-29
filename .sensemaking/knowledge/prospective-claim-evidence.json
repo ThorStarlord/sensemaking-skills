@@ -210,6 +210,22 @@
         "scope": "Actual hosted source/consumer verification of shared evidence projection and conditional invariant-operand reuse.",
         "claim_ceiling": "Not measured elapsed-time improvement, independent intellectual superiority, semantic validity or cross-domain transfer."
       }
+    },
+    {
+      "id": "observation:actual-prospective-authored-relation-delta-20261128",
+      "kind": "observation",
+      "statement": "Actual hosted execution 46209833478 verified seven-path feature rehearsal, 19 preserved and two new guards, three identical fixed-target compatibility payloads, and two historical relationship transformations. Existing pack: exactly two added and ten unchanged direct incident entries, preserved authored focal fields; new pack: one added direct entry incident on an existing capability and explicit BASE pack absence. Exact relation identities, endpoint membership, pack digests, bounded/missing cases and two prerequisite refusals verified; canonical validation/distribution passed at a861d0ab and after #1056.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-prospective-authored-relation-delta.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-authored-relation-delta.md"
+      ],
+      "attributes": {
+        "source_revision": "a861d0ab341af88631a5f6100201e12ed2d271c4",
+        "scope": "Two actual historical addition cases and compatibility; removal/field-change output source-inspected but not directly exercised here.",
+        "claim_ceiling": "Not semantic validity, causal consequence, elapsed-time efficiency or independent cognitive improvement."
+      }
     }
   ],
   "relations": [
@@ -501,6 +517,26 @@
       "epistemic_status": "declared",
       "evidence_refs": [
         "file:artifacts/history/2026-11-28-prospective-claim-set-evidence.md"
+      ]
+    },
+    {
+      "id": "rel:actual-prospective-authored-relation-delta-capability",
+      "subject": "observation:actual-prospective-authored-relation-delta-20261128",
+      "predicate": "references",
+      "object": "cap:prospective-authored-claim-relation-delta",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-authored-relation-delta.md"
+      ]
+    },
+    {
+      "id": "rel:actual-prospective-authored-relation-delta-method",
+      "subject": "observation:actual-prospective-authored-relation-delta-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-invariant-operand-lifting",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-authored-relation-delta.md"
       ]
     }
   ]
