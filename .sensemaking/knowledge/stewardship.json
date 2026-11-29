@@ -949,6 +949,24 @@
         "scope": "One review projection transaction; cache admission and other source/candidate queries unchanged. No working bytes indexed, inference or authority.",
         "claim_ceiling": "Source-inspected construction; exact fixed-target packet and SQL trace comparison pending."
       }
+    },
+    {
+      "id": "observation:actual-coherent-base-review-projections-20261129",
+      "kind": "observation",
+      "statement": "Actual execution 46217378101 at candidate e16fffd7 compared eleven equal parsed operation payloads on fixed committed targets. Complete checked operand reads including unchanged warm admission: broad eight-path 10 to 1, cold four-path 6 to 1, warm four-path 7 to 2, six-path working review 10 to 2; focal, bounded and no-delta comparisons also passed. Integrity and per-path context ASTs unchanged; canonical validation/distribution passed.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-compositional-economy-review-context.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-compositional-economy-review-context.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py"
+      ],
+      "attributes": {
+        "source_revision": "e16fffd72324a6e9576d22496c3b742dd80f7645",
+        "scope": "Observed actual fixed-target review and SQL traces; distinct warm cache admission, optional working-path names, and source/candidate inquiry retained.",
+        "claim_ceiling": "Scoped complete operand read reduction and payload equivalence; no measured latency or independent cognition."
+      }
     }
   ],
   "relations": [
@@ -1940,6 +1958,30 @@
         "file:docs/semantic-architecture/persistent-knowledge-cli.md",
         "file:src/sensemaking_skills/patch_rehearsal.py",
         "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:actual-coherent-base-review-projections-capability",
+      "subject": "observation:actual-coherent-base-review-projections-20261129",
+      "predicate": "references",
+      "object": "cap:coherent-base-review-projections",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-compositional-economy-review-context.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py"
+      ]
+    },
+    {
+      "id": "rel:actual-coherent-base-review-projections-decision",
+      "subject": "observation:actual-coherent-base-review-projections-20261129",
+      "predicate": "references",
+      "object": "decision:coherent-base-review-projections-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-compositional-economy-review-context.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py"
       ]
     }
   ]
