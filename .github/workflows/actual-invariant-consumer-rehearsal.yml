@@ -68,7 +68,10 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
           target="$RUNNER_TEMP/target"
           git diff --no-ext-diff --no-textconv --no-renames "$OLD" "$FIX" -- > "$RUNNER_TEMP/repair.patch"
-          git diff --no-ext-diff --no-textconv --no-renames "$CHANGED_BASE" "$CHANGED_TARGET" -- > "$RUNNER_TEMP/changed.patch"
+          # Historical #1035 full diff contains an added history file; retain the exact three existing Python modifications.
+          git diff --no-ext-diff --no-textconv --no-renames "$CHANGED_BASE" "$CHANGED_TARGET" -- "$FOCUS" "$CLI" "$CALLER" > "$RUNNER_TEMP/changed.patch"
+          echo "Actual #1035 existing-Python-path slice (not full historical patch)"
+          git diff --name-only "$CHANGED_BASE" "$CHANGED_TARGET" -- "$FOCUS" "$CLI" "$CALLER"
           git diff --no-ext-diff --no-textconv --no-renames "$NOMINATION_BASE" "$NOMINATION_TARGET" -- > "$RUNNER_TEMP/nomination.patch"
           rehearse() { sensemaking-skills semantic patch-rehearsal --repo "$target" --json "$@"; }
           for choice in BASE CANDIDATE; do
