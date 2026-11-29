@@ -153,6 +153,28 @@
         "scope": "At most forty path hints per category, no history contents read to select hints; other inventories, explicit receipt validation and authority boundaries unchanged.",
         "claim_ceiling": "Source-inspected implementation; actual fixed-target consumer verification pending."
       }
+    },
+    {
+      "id": "observation:bounded-strategic-history-discovery-20261129",
+      "kind": "observation",
+      "statement": "Scoped outcome assessment (OBSERVED_CONSISTENT): Actual fixed-target handoff on 56 strategic Markdown records exposed both previously omitted reconstruction paths, retained the governing analysis/reconciliation paths, kept forty unique hints and disclosed sixteen omitted middle paths; sixteen previously hidden paths became visible. The earlier 26-record target remained complete, all other inventories and explicitly selected valid receipt payloads matched, and zero receipts were selected automatically.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py"
+      ],
+      "attributes": {
+        "consequence_ref": "conseq:bounded-strategic-history-discovery",
+        "assessment_status": "OBSERVED_CONSISTENT",
+        "observed_effect": "Actual fixed-target handoff on 56 strategic Markdown records exposed both previously omitted reconstruction paths, retained the governing analysis/reconciliation paths, kept forty unique hints and disclosed sixteen omitted middle paths; sixteen previously hidden paths became visible. The earlier 26-record target remained complete, all other inventories and explicitly selected valid receipt payloads matched, and zero receipts were selected automatically.",
+        "assessed_at_revision": "b082f5db213851337cc1d3bb7f22945c05c15554",
+        "counterevidence": "The same agent already knew the paths; direct directory enumeration remains viable. Sixteen formerly visible paths are now omitted. No independent discovery, changed beneficiary judgment or comparative efficiency established.",
+        "scope": "Exact mature and historical fixed committed targets; actual old/new handoff with explicit fixed Skill and selected receipt.",
+        "claim_ceiling": "Observed path visibility, bounded omissions and preserved selected receipt behavior only."
+      }
     }
   ],
   "relations": [
@@ -290,6 +312,30 @@
         "file:artifacts/history/2026-11-29-authored-flow-validation-separation.md"
       ],
       "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:bounded-strategic-history-observed",
+      "subject": "observation:bounded-strategic-history-discovery-20261129",
+      "predicate": "references",
+      "object": "conseq:bounded-strategic-history-discovery",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py"
+      ]
+    },
+    {
+      "id": "rel:bounded-strategic-history-observed-capability",
+      "subject": "observation:bounded-strategic-history-discovery-20261129",
+      "predicate": "references",
+      "object": "cap:bounded-strategic-history-reentry",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-reflective-strategic-history-reentry.md",
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/first_use.py"
+      ]
     }
   ]
 }
