@@ -186,8 +186,14 @@ def construct_knowledge_intervention(
     if written:
         # Recheck exclusivity and containment before publication. No overwrite.
         output = _external_output(root, output)
-        with output.open("xb") as stream:
-            stream.write(patch)
+        # A draft can contain unpublished work; do not grant group/other access.
+        fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        try:
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(patch)
+        except OSError:
+            output.unlink(missing_ok=True)
+            raise
     return {
         "code": "SEMANTIC_KNOWLEDGE_INTERVENTION_DRAFT",
         "status": "DRAFT_WRITTEN" if written else "NOT_WRITTEN",
