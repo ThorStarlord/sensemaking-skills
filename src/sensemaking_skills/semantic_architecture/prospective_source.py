@@ -533,6 +533,10 @@ def build_overlay_call_contract_context(
             )
             add_group("OTHER_CHANGED_FILES", origin, item["references"],
                       "VISIBLE_ONLY" if partial else "REPORTED_INVENTORY")
+            if changed_reference_context is not None:
+                groups[-1]["source_inventory"] = {
+                    key: value for key, value in item.items() if key != "references"
+                }
 
     invariant = (
         invariant_reference_context if invariant_reference_context is not None

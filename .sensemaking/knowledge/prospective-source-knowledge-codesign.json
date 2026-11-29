@@ -482,6 +482,47 @@
         "counterevidence": "Manual direct source review viable. Other syntax cases, unreported consumers, runtime and comparative/independent benefit unassessed.",
         "claim_ceiling": "Scoped mechanical consequence, not a general interface compatibility or safe migration verdict."
       }
+    },
+    {
+      "id": "decision:prospective-call-contract-set-20261129",
+      "kind": "decision",
+      "statement": "Separate direct syntactic call reference acquisition from guard comparability and compose two to eight explicitly nominated changed Python contracts in one verified patch. Preserve focal guard output, independently qualify readable declaration sides and retain single-focus unchanged-consumer inspection as a separate opt-in.",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ],
+      "attributes": {
+        "scope": "Bounded architectural composition based on the actual #1078 introduced and revised shared functions; no whole-repository graph or inferred migration order.",
+        "counterevidence": "Manual separate focal inspections remain viable; set deliberately excludes unchanged consumers, re-export routes and callback binding.",
+        "claim_ceiling": "Source-inspected selection; actual comparative use pending."
+      }
+    },
+    {
+      "id": "cap:prospective-call-contract-set",
+      "kind": "capability",
+      "statement": "Prospective patch rehearsal can compose a nominated set of changed Python call contracts on one verified patch and BASE review, preserving each declaration's separately bounded observed call syntax and assessments. Single-focus call contracts can recover independently observed references when guard comparison is unavailable.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_source.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ],
+      "attributes": {
+        "scope": "Two to eight distinct path#symbol foci; same-file and changed-file direct syntax; optional unchanged BASE evidence remains single-focus. No runtime binding or aggregate safety.",
+        "claim_ceiling": "Source-inspected implementation, actual historical comparison pending."
+      }
     }
   ],
   "relations": [
@@ -931,6 +972,96 @@
         "file:artifacts/history/2026-11-29-prospective-call-contract-coherence.md",
         "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
         "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-set-component",
+      "subject": "cap:prospective-call-contract-set",
+      "predicate": "implemented_by",
+      "object": "component:prospective-source-byte-analysis",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-set-goal",
+      "subject": "cap:prospective-call-contract-set",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-set-decision",
+      "subject": "cap:prospective-call-contract-set",
+      "predicate": "decided_by",
+      "object": "decision:prospective-call-contract-set-20261129",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-set-prior",
+      "subject": "cap:prospective-call-contract-set",
+      "predicate": "references",
+      "object": "cap:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-set-transformation",
+      "subject": "decision:prospective-call-contract-set-20261129",
+      "predicate": "references",
+      "object": "cap:shared-producer-source-boundary",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-call-contract-set-prior-possibility",
+      "subject": "decision:prospective-call-contract-set-20261129",
+      "predicate": "references",
+      "object": "poss:prospective-call-contract-coherence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-architectural-composition-contract-set.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_source.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-29-architectural-transformation-producer-source-boundary.md"
       ]
     }
   ]

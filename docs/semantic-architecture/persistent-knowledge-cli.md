@@ -2317,6 +2317,28 @@ tests, re-export and transitive coverage, semantic behavior and safe
 migration order are not established. Neither code nor tests execute.
 Without this flag, previous output and patch admission are unchanged.
 
+Call-shape inspection does not require comparable guards. If a focal
+declaration is introduced or removed, the separate call-contract view
+retains independently observed changed-file references and, when requested,
+byte-verified unchanged BASE references. The older guard comparison remains
+NOT_COMPARABLE; the unavailable declaration side is NOT_ASSESSED rather
+than an inferred mismatch.
+
+#### Opt-in prospective contract set
+
+Repeat `--call-contract-focus PATH#SYMBOL` for 2..8 distinct actual changed
+Python declaration foci instead of the single-focus source options.
+`candidate_call_contract_set` combines each exact declaration and its
+bounded same-file and changed-file direct syntactic caller evidence on one
+verified patch and BASE review. The per-focus reference limit is the existing
+`--limit`. The set retains separate declaration identities, source
+inventories, omissions and call-shape results. It does not rescan unchanged
+repository files or infer inter-contract dependencies, aggregate
+compatibility, migration order or runtime binding. Use the single-focus
+unchanged-consumer option for that separate inventory. Set nominations
+cannot be combined with single-focus or unchanged-consumer options. Existing
+patch admission, possibility and knowledge co-design modes remain unchanged.
+
 ### Opt-in prospective reviewed claim evidence
 
 Add `--claim-evidence CLAIM_ID` to inspect one exact authored BASE claim,
