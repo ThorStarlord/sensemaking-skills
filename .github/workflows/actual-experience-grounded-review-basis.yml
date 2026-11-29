@@ -106,12 +106,33 @@ jobs:
           before=entry(b["old_detached"],poss); after=entry(b["later_detached"],poss)
           assert before["prediction_total"]==after["prediction_total"]==1
           assert before["review_total"]==after["review_total"]==1
-          assert before["predictions"][0]["prediction"]==after["predictions"][0]["prediction"]
+          # Authored records are unchanged, but the containing pack digest is
+          # expected to change. Verify the actual index provenance instead of
+          # equating it to the authored fields.
+          import hashlib
+          from sensemaking_skills.semantic_architecture.knowledge_retrieval import _authored_fields
+          prior_pred=before["predictions"][0]["prediction"]
+          later_pred=after["predictions"][0]["prediction"]
+          assert _authored_fields(prior_pred)==_authored_fields(later_pred)
+          assert prior_pred["source_ref"]==later_pred["source_ref"]
+          def verify_fingerprints(record,rev):
+              fingerprints=record["attributes"]["source_sha256"]
+              for path,digest in fingerprints.items():
+                  assert digest==hashlib.sha256(subprocess.check_output(["git","show",rev+":"+path])).hexdigest(),(rev,path)
+              return fingerprints
+          prior_hashes=verify_fingerprints(prior_pred,os.environ["BASE"])
+          later_hashes=verify_fingerprints(later_pred,os.environ["CANDIDATE"])
+          assert set(prior_hashes)==set(later_hashes)
+          assert {path for path in prior_hashes if prior_hashes[path]!=later_hashes[path]}=={os.environ["PACK"]}
+          print("ACTUAL_PREDICTION_PROVENANCE="+json.dumps({"authored_equal":True,"changed_paths":[os.environ["PACK"]],"before":prior_hashes[os.environ["PACK"]],"after":later_hashes[os.environ["PACK"]]}))
           assert before["predictions"][0]["standing"]==after["predictions"][0]["standing"]=="PARTIALLY_OBSERVED"
           assert before["predictions"][0]["assessment_total"]==1 and after["predictions"][0]["assessment_total"]==2
           assert {x["assessment_id"] for x in after["predictions"][0]["assessments"] if x["active"]}=={first,later}
           prior_review=before["reviews"][0]; current_review=after["reviews"][0]
-          assert prior_review["record"]==current_review["record"] and current_review["record"]["id"]==rid
+          assert _authored_fields(prior_review["record"])==_authored_fields(current_review["record"]) and current_review["record"]["id"]==rid
+          assert prior_review["record"]["source_ref"]==current_review["record"]["source_ref"]
+          verify_fingerprints(prior_review["record"],os.environ["BASE"])
+          verify_fingerprints(current_review["record"],os.environ["CANDIDATE"])
           assert current_review["record"]["attributes"]["disposition"]=="retain_with_limitation"
           def evidence(review):
               basis=review["review_evidence_basis"]
