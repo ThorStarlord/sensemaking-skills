@@ -131,6 +131,69 @@
         ],
         "claim_ceiling": "Delegated bounded implementation choice; no further method adaptation or comparative benefit asserted."
       }
+    },
+    {
+      "id": "cap:prospective-authored-claim-relation-delta",
+      "kind": "capability",
+      "statement": "A prospective co-design rehearsal can compare direct normalized authored relations incident on nominated exact BASE claims in one mechanically preflighted selected knowledge pack, showing added, removed and changed entries with explicit before/after endpoint membership and bounded omissions without indexing candidate knowledge.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/cli-reference.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-prospective-authored-relation-delta.md"
+      ],
+      "attributes": {
+        "scope": "One verified co-design pack, supported exact BASE nominations, normalized authored relations only. No graph-wide addition/removal, inferred effects, truth or acceptance.",
+        "claim_ceiling": "Source-inspected implementation; actual historical consumer verification pending."
+      }
+    },
+    {
+      "id": "decision:prospective-authored-claim-relation-delta-20261128",
+      "kind": "decision",
+      "statement": "Select direct selected-pack authored relation delta for nominated exact BASE claims over raw manual diff alone or a hypothetical knowledge index; preserve separate source and authored-record assessments and do not infer revised validity from new relationships.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-prospective-authored-relation-delta.md",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/cli-reference.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-prospective-authored-relation-delta.md"
+      ],
+      "attributes": {
+        "selected": "B",
+        "alternatives": [
+          "A: manually inspect raw pack or hypothetical commit",
+          "B: bounded authored incident relation delta",
+          "C: candidate graph or automated validity inference"
+        ],
+        "claim_ceiling": "Delegated bounded construction; no independent cognitive or causal benefit."
+      }
+    },
+    {
+      "id": "observation:prospective-authored-relation-delta-gap-20261128",
+      "kind": "observation",
+      "statement": "Direct inspection of actual #1049 pack revisions ac97cc4c and 6182c3a3 found three unchanged existing authored claims, one added observation and five added relations, including rel:actual-integrated-composition-capability and rel:actual-integrated-composition-decision incoming to unchanged focal claims. The prior prospective evidence partition excludes candidate relations and single-pack preflight returns counts.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-28-prospective-authored-relation-delta.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-authored-relation-delta.md",
+        "file:.sensemaking/knowledge/method-composition-evidence.json",
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py"
+      ],
+      "attributes": {
+        "source_revision": "9b9444fa48ba9eefe442f92f40dbac139afea221",
+        "claim_ceiling": "Source-inspected historical authored entries, not semantic correctness or independent judgment benefit."
+      }
     }
   ],
   "relations": [
@@ -322,6 +385,86 @@
       "epistemic_status": "declared",
       "evidence_refs": [
         "file:artifacts/history/2026-11-28-prospective-claim-set-evidence.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-authored-relation-delta-owner",
+      "subject": "cap:prospective-authored-claim-relation-delta",
+      "predicate": "implemented_by",
+      "object": "component:semantic-cli",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/cli-reference.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-prospective-authored-relation-delta.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-authored-relation-delta-goal",
+      "subject": "cap:prospective-authored-claim-relation-delta",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/cli-reference.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-prospective-authored-relation-delta.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-authored-relation-delta-decision",
+      "subject": "cap:prospective-authored-claim-relation-delta",
+      "predicate": "decided_by",
+      "object": "decision:prospective-authored-claim-relation-delta-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/cli-reference.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-prospective-authored-relation-delta.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-authored-relation-delta-gap",
+      "subject": "decision:prospective-authored-claim-relation-delta-20261128",
+      "predicate": "references",
+      "object": "observation:prospective-authored-relation-delta-gap-20261128",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-authored-relation-delta.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-authored-relation-delta-claim-set",
+      "subject": "cap:prospective-authored-claim-relation-delta",
+      "predicate": "references",
+      "object": "cap:prospective-reviewed-claim-set-evidence",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/cli-reference.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:artifacts/history/2026-11-28-prospective-authored-relation-delta.md"
+      ]
+    },
+    {
+      "id": "rel:prospective-authored-relation-delta-method",
+      "subject": "decision:prospective-authored-claim-relation-delta-20261128",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-invariant-operand-lifting",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-28-prospective-authored-relation-delta.md"
       ]
     }
   ]

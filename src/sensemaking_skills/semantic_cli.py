@@ -790,6 +790,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Partition one exact reviewed BASE claim's local source evidence against the patch")
     @click.option("--claim-set-evidence", multiple=True,
                   help="Nominate 2..8 distinct exact BASE claims (repeat option) for shared evidence")
+    @click.option("--include-claim-relation-delta", is_flag=True,
+                  help="Inspect direct authored relation changes for nominated claims in the co-design pack")
     @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
     @click.option("--json", "output_json", is_flag=True)
     def semantic_patch_rehearsal(
@@ -798,6 +800,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         knowledge_update: str | None, source_path: str | None,
         source_symbol: str | None, include_unchanged_consumers: bool,
         claim_evidence: str | None, claim_set_evidence: tuple[str, ...],
+        include_claim_relation_delta: bool,
     ) -> None:
         """Rehearse an explicit text patch and inspect BASE-only review context."""
         from .patch_rehearsal import rehearse_patch
@@ -810,6 +813,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 source_path=source_path, source_symbol=source_symbol,
                 include_unchanged_consumers=include_unchanged_consumers,
                 claim_evidence=claim_evidence, claim_evidence_set=claim_set_evidence,
+                include_claim_relation_delta=include_claim_relation_delta,
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc

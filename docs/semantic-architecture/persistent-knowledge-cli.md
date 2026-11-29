@@ -2246,6 +2246,39 @@ or unsupported nominated claim is retained as NOT_ASSESSED; the batch is
 PARTIAL when some nominations are incomplete, or NOT_ASSESSED when all are.
 No automatic nomination, acceptance or candidate indexing.
 
+#### Prospective authored relation changes around preserved understanding
+
+```bash
+sensemaking-skills semantic patch-rehearsal --repo . --ref BASE \
+  --patch-file proposed.patch --knowledge-update .sensemaking/knowledge/NAME.json \
+  --claim-set-evidence cap:FIRST --claim-set-evidence decision:SECOND \
+  --include-claim-relation-delta --json
+```
+
+The flag requires either `--knowledge-update` or `--knowledge-proposal` and
+one existing `--claim-evidence` nomination or a `--claim-set-evidence` set.
+The separate `candidate_claim_relation_delta` uses verified before/overlay
+bytes of that selected pack after successful single-pack mechanical preflight.
+For a newly proposed pack the BASE pack is explicitly absent; for an updated
+pack the BASE bytes are parsed with the same authored relation reader as the
+candidate. Both sides are bounded by the 512 KiB and authored record limits.
+
+Compare normalized relation entries by exact relation ID, restricted to
+relations incident on at least one supported nominated BASE claim on either
+side. Report added/removed/field-changed entries with both endpoint fields,
+before/after incident nomination IDs, original and candidate representation,
+and per-nomination and union counts. Unchanged relations are counted; changed
+rows are sorted by relation ID and bounded by the review limit. Missing or
+unsupported BASE claims remain NOT_ASSESSED. Failed preflight or unavailable
+pack representation is NOT_ASSESSED, not an empty neighborhood.
+
+Addition/removal concerns the selected pack only, never graph-wide creation,
+deletion or movement. Other authored packs, inferred routes, evidence
+sufficiency, the validity of a proposed observation and semantic effects of
+relations are outside this projection. Candidate entries remain proposals,
+not indexed or accepted knowledge. Default and existing opt-in payloads are
+unchanged when this additional flag is absent.
+
 Version 1 deliberately supports only UTF-8 unified patch text up to 256 KiB
 modifying 1..8 distinct, existing tracked regular files. It refuses binary,
 add/delete/rename/copy/mode changes, symlinks, submodules, Git control files,
