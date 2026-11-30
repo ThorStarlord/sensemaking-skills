@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 10
     env:
       BASE: "2e77c8286897d7bed008b06a28c663e48f1bb939"
-      CANDIDATE: "65eccd3f9f05ca9c3af706ed1ec6bb83b2317d7c"
+      CANDIDATE: "bcbc0e622e6cedb90a780b37f3cbd56770ccf139"
       PACK: .sensemaking/knowledge/first-use-handoff.json
       HISTORY: artifacts/history/2026-11-29-constrained-cognitive-continuity.md
     steps:
@@ -29,6 +29,7 @@ jobs:
           python -m pip install -e .
           git worktree add --detach "$RUNNER_TEMP/preflight" "$BASE"
           git -C "$RUNNER_TEMP/preflight" restore --source="$CANDIDATE" --worktree -- "$PACK" "$HISTORY" skills/repository-semantic-steward/SKILL.md skills/repository-semantic-steward/references/recall.md skills/using-sensemaking/references/long-horizon-strategic-development-v1.md
+          git -C "$RUNNER_TEMP/preflight" add -- "$HISTORY"
           sensemaking-skills semantic knowledge-proposal-check --repo "$RUNNER_TEMP/preflight" --proposal "$PACK" --json > "$RUNNER_TEMP/preflight.json"
           sensemaking-skills semantic knowledge-build --repo . --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --db "$RUNNER_TEMP/knowledge.sqlite" --json > "$RUNNER_TEMP/build.json"
           for subject in observation:actual-uninstalled-source-continuity-20261129 cap:explicit-package-source-handoff cap:source-qualified-sustained-reentry lesson:conditional-method-2026-11-29-premise-substitution; do
