@@ -1,0 +1,96 @@
+name: Actual fired reconsideration operand comparison
+on:
+  push:
+    branches:
+      - claude/actual-fired-reconsideration-reuse-20261130
+permissions:
+  contents: read
+jobs:
+  actual-comparison:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compare prior and optimized implementation on the actual PR 1106 transition
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/prior-source" 1b59cfb34b089e17ae341582a7edb1abc64eb669
+          git worktree add --detach "$RUNNER_TEMP/new-source" c7096dcaca056035475a314c3b621c53032bb92c
+          git worktree add --detach "$RUNNER_TEMP/fixed-target" c7096dcaca056035475a314c3b621c53032bb92c
+          cat > "$RUNNER_TEMP/compare.py" <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture import possibility_revisit as module
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "fixed-target"
+          original = module.guarded_git_text
+          reads = []
+          def traced(root, *args, **kwargs):
+              if args[0] == "show" and ":.sensemaking/knowledge/" in args[-1]:
+                  reads.append(args[-1])
+              return original(root, *args, **kwargs)
+          module.guarded_git_text = traced
+          base = "1b59cfb34b089e17ae341582a7edb1abc64eb669"
+          target = "c7096dcaca056035475a314c3b621c53032bb92c"
+          path = "src/sensemaking_skills/semantic_architecture/possibility_revisit.py"
+          def git(*args):
+              return subprocess.check_output(["git", "-C", str(root), *args]).decode("utf-8")
+          assert git("rev-parse", f"{base}:.sensemaking/knowledge") == git("rev-parse", f"{target}:.sensemaking/knowledge")
+          packs = [p for p in git("ls-tree", "-r", "-z", "--name-only", base, "--", ".sensemaking/knowledge").split("\0") if p.endswith(".json")]
+          assert len(packs) == 63, len(packs)
+          cases = [
+              ("forward", base, target, None),
+              ("reverse", target, base, None),
+              ("explicit-path", base, target, frozenset({path})),
+              ("same-ref", target, target, None),
+          ]
+          results = {}
+          for case, before, after, explicit in cases:
+              changed = frozenset(filter(None, git("diff", "--name-only", "-z", before, after).split("\0")))
+              assert changed == (frozenset() if before == after else frozenset({path})), changed
+              if explicit is not None:
+                  changed &= explicit
+              reads.clear()
+              result = module.build_candidate_reconsiderations(root, before, after, changed, explicit_paths=explicit, limit=50)
+              assert result["counts"]["omitted"] == 0, result["counts"]
+              focal = next(c for c in result["candidates"] if c["claim_id"] == "poss:possibility-reconsideration-from-change")
+              ref = next(r for r in focal["structured_refs"] if r["kind"] == "file" and r["value"] == path)
+              expected = "NO_MATCH" if before == after else "FIRED"
+              assert focal["assessment"] == ref["status"] == expected, focal
+              assert ref["reason"] == ("PATH_UNCHANGED" if before == after else "CHANGED_PATH"), ref
+              assert ref["evidence_refs"] == [f"file:{path}"], ref
+              assert focal["realization"] == "PARTIALLY_IMPLEMENTED", focal
+              assert all(r["status"] == ("NOT_ASSESSED" if explicit else "NO_MATCH") for r in focal["structured_refs"] if r["kind"] == "symbol"), focal
+              if expected == "FIRED":
+                  assert result["counts"]["fired"] >= 1, result["counts"]
+              else:
+                  assert result["counts"]["fired"] == 0, result["counts"]
+              results[case] = {"payload": result, "pack_reads": len(reads)}
+              print(case, len(reads), result["counts"], json.dumps(focal, sort_keys=True), flush=True)
+          Path(os.environ["RESULT"]).write_text(json.dumps(results, sort_keys=True))
+          PY
+          RESULT="$RUNNER_TEMP/prior.json" PYTHONPATH="$RUNNER_TEMP/prior-source/src" python "$RUNNER_TEMP/compare.py"
+          RESULT="$RUNNER_TEMP/new.json" PYTHONPATH="$RUNNER_TEMP/new-source/src" python "$RUNNER_TEMP/compare.py"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          a = json.loads((root / "prior.json").read_text())
+          b = json.loads((root / "new.json").read_text())
+          for case, expected in {"forward": (126, 63), "reverse": (126, 63), "explicit-path": (63, 63), "same-ref": (63, 63)}.items():
+              assert a[case]["payload"] == b[case]["payload"], case
+              actual = a[case]["pack_reads"], b[case]["pack_reads"]
+              assert actual == expected, (case, actual, expected)
+              print(f"{case}: complete candidate payload identical; pack reads {actual[0]} -> {actual[1]}")
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/fixed-target" status --porcelain)"
