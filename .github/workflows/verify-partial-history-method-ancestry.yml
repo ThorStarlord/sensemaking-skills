@@ -1,0 +1,91 @@
+name: Verify actual method-trial ancestry scope
+on:
+  push:
+    branches:
+      - claude/verify-partial-history-method-ancestry-20261130
+permissions:
+  contents: read
+jobs:
+  actual-comparison:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reassess genuine retained history with both incomplete and sufficient paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          anchor=fc297357f4978d0bcde1413a9347f18a6a557467
+          result=5db217e8ac3cc385bb4bd4954b8603adca743dad
+          git init -q "$RUNNER_TEMP/limited"
+          git -C "$RUNNER_TEMP/limited" fetch --no-tags --depth=1 "$GITHUB_WORKSPACE" "$anchor" "$result"
+          git -C "$RUNNER_TEMP/limited" checkout --detach "$result"
+          git init -q "$RUNNER_TEMP/connected"
+          git -C "$RUNNER_TEMP/connected" fetch --no-tags --depth=3 "$GITHUB_WORKSPACE" "$result"
+          git -C "$RUNNER_TEMP/connected" checkout --detach "$result"
+          for root in "$RUNNER_TEMP/limited" "$RUNNER_TEMP/connected"; do
+            git -C "$root" cat-file -e "$anchor^{commit}"
+            git -C "$root" cat-file -e "$result^{commit}"
+            test "$(git -C "$root" rev-parse --is-shallow-repository)" = true
+          done
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+          from sensemaking_skills.method_trial import trial_ancestry, trial_commitment_anchor, build_method_trial_view, close_method_trial
+          full = Path(os.environ["GITHUB_WORKSPACE"])
+          limited = Path(os.environ["RUNNER_TEMP"]) / "limited"
+          connected = Path(os.environ["RUNNER_TEMP"]) / "connected"
+          anchor = "fc297357f4978d0bcde1413a9347f18a6a557467"
+          result = "5db217e8ac3cc385bb4bd4954b8603adca743dad"
+          parent = "80bd0a7eac39910330a620e0bdb80958c76fe16b"
+          focal = "decision:method-trial-anchored-close"
+          revision = "55df91154825d9c582611cac12dc1a308cf07d19"
+          def blob(path):
+              return subprocess.check_output(["git", "-C", str(full), "show", revision + ":" + path])
+          a = json.loads(blob(".sensemaking/knowledge/method-trial-anchored-close.json"))
+          b = json.loads(blob(".sensemaking/knowledge/method-trial-anchored-close-result.json"))
+          claims = a["claims"] + b["claims"]
+          relations = a["relations"] + b["relations"]
+          digest = a["claims"][0]["attributes"]["trial_digest"]
+          views = {}
+          for name, root, expected in (("full", full, "ANCESTOR"), ("limited", limited, "UNAVAILABLE"), ("connected", connected, "ANCESTOR")):
+              assert trial_commitment_anchor(root)(anchor, focal, digest) == "MATCH"
+              status = trial_ancestry(root)(anchor, result)
+              assert status == expected, (name, status)
+              view = build_method_trial_view(focal, claims, relations, ancestry=trial_ancestry(root), commitment_anchor=trial_commitment_anchor(root))
+              assert view["predecision_commitment_preserved"] == (expected == "ANCESTOR"), view
+              assert view["trial_chronology"] == ("VERIFIED" if expected == "ANCESTOR" else "NOT_ASSESSED"), view
+              assert view["decision_anchor_status"] == ("MATCH" if expected == "ANCESTOR" else "NOT_ASSESSED"), view
+              if expected == "UNAVAILABLE":
+                  assert view["preservation_reasons"] == ["CHRONOLOGY_NOT_ASSESSED"], view
+              print(name, "ancestry", status, "chronology", view["trial_chronology"], "preserved", view["predecision_commitment_preserved"], flush=True)
+              views[name] = view
+          assert views["full"] == views["connected"], "connected shallow history must preserve the complete view"
+          assert trial_ancestry(full)(result, anchor) == "NOT_ANCESTOR"
+          assert trial_ancestry(limited)(result, anchor) == "UNAVAILABLE"
+          assert trial_ancestry(connected)(parent, result) == "UNAVAILABLE"
+          print("Full-history negative preserved; shallow negative and unavailable historical object remain unassessed.")
+          episode = "artifacts/history/2026-11-24-method-trial-anchored-close-result.json"
+          destination = "artifacts/history/actual-replayed-close.json"
+          for name, root in (("limited", limited), ("connected", connected)):
+              (root / episode).write_bytes(blob(episode))
+              subprocess.run(["git", "-C", str(root), "add", "--", episode], check=True)
+              try:
+                  receipt = close_method_trial(root, episode, destination, draft_only=True)
+              except ValueError as exc:
+                  assert name == "limited" and "ancestry is unavailable" in str(exc), (name, str(exc))
+                  assert not (root / destination).exists()
+                  print(name, "producer refuses unavailable ancestry:", str(exc))
+              else:
+                  assert name == "connected", receipt
+                  assert json.loads((root / destination).read_text()) == b
+                  print(name, "producer reconstructed genuine historical closing proposal exactly")
+          PY
