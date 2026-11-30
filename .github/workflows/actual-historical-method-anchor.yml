@@ -1,0 +1,104 @@
+name: Actual historical method commitment anchor
+on:
+  push:
+    branches:
+      - claude/actual-historical-method-anchor-20261130
+permissions:
+  contents: read
+jobs:
+  actual-comparison:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compare real retained trial views and historical source operands
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/prior" c7096dcaca056035475a314c3b621c53032bb92c
+          git worktree add --detach "$RUNNER_TEMP/new" 7d7b2efcdebad3cadafcac0e653ac09d2bb7a4a6
+          git worktree add --detach "$RUNNER_TEMP/target" c7096dcaca056035475a314c3b621c53032bb92c
+          cat > "$RUNNER_TEMP/check.py" <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+          from sensemaking_skills import method_trial as mt
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "target"
+          rev = "c7096dcaca056035475a314c3b621c53032bb92c"
+          anchor = "fc297357f4978d0bcde1413a9347f18a6a557467"
+          parent = "80bd0a7eac39910330a620e0bdb80958c76fe16b"
+          result_rev = "5db217e8ac3cc385bb4bd4954b8603adca743dad"
+          focal = "decision:method-trial-anchored-close"
+          legacy = "decision:method-trial-discovery-surface"
+          def run(*args):
+              return json.loads(subprocess.check_output(
+                  [sys.executable, "-m", "sensemaking_skills", "semantic", *args, "--repo", str(root), "--json"], text=True))
+          def show(identifier, ref):
+              return run("method", "trial", "show", "--trial", identifier, "--ref", ref)
+          def fields(view):
+              return {k: view[k] for k in (
+                  "trial_decision", "closed", "result", "trial_digest_match", "result_digest_match",
+                  "trial_chronology", "predecision_commitment_preserved", "preservation_reasons",
+                  "method_effect_established", "semantic_truth_established", "action_authorized")}
+          views = {
+              "anchored": show(focal, rev),
+              "legacy": show(legacy, rev),
+              "open": show(focal, anchor),
+          }
+          assert views["anchored"]["predecision_commitment_preserved"] is True, views["anchored"]
+          assert views["legacy"]["predecision_commitment_preserved"] is False, views["legacy"]
+          assert views["open"]["closed"] is False and views["open"]["predecision_commitment_preserved"] is False
+          question = "Should method trial anchored close enforce chronology and decision content or choose discovery surface?"
+          context = run("method", "context", "--question", question, "--include-trials", "--ref", rev)
+          entries = {row["id"]: row for row in context["trial_precedents"]["trial_candidates"]}
+          for identifier, name in [(focal, "anchored"), (legacy, "legacy")]:
+              assert entries[identifier]["projection_status"] == "PROJECTED"
+              assert fields(entries[identifier]["trial"]) == fields(views[name])
+          result = {name: fields(view) for name, view in views.items()}
+          if hasattr(mt, "trial_commitment_anchor"):
+              check = mt.trial_commitment_anchor(root)
+              digest = views["anchored"]["trial_decision"]["trial_digest"]
+              statuses = {name: view["decision_anchor_status"] for name, view in views.items()}
+              assert statuses == {"anchored": "MATCH", "legacy": "NOT_ASSESSED", "open": "NOT_ASSESSED"}, statuses
+              assert entries[focal]["trial"]["decision_anchor_status"] == "MATCH"
+              assert entries[legacy]["trial"]["decision_anchor_status"] == "NOT_ASSESSED"
+              assert check(anchor, focal, digest) == "MATCH"
+              assert check(result_rev, focal, digest) == "MATCH"
+              assert check(parent, focal, digest) == "MISSING"
+              assert check(anchor, legacy, digest) == "MISMATCH"
+              print("actual historical source operands: MATCH at decision and result revision; MISSING at real parent; MISMATCH for real unanchored legacy record against focal digest")
+              print("direct and discovered trial anchor statuses", statuses)
+              # Counterfactual reference substitution using unchanged real trial records:
+              # only the cited commit changes to the actual parent that lacks the decision.
+              payload = mt._reviewed_claims(root, rev)
+              actual_decision = payload[focal]
+              actual_result = payload["observation:method-trial-anchored-close-result"]
+              import copy
+              substituted = copy.deepcopy(actual_result)
+              substituted["attributes"]["decision_commit"] = parent
+              rels = json.loads(subprocess.check_output(
+                  ["git", "-C", str(root), "show", rev + ":.sensemaking/knowledge/method-trial-anchored-close-result.json"], text=True))["relations"]
+              view = mt.build_method_trial_view(focal, [actual_decision, substituted], rels,
+                                               ancestry=mt.trial_ancestry(root), commitment_anchor=check)
+              assert view["trial_chronology"] == "VERIFIED"
+              assert view["decision_anchor_status"] == "MISSING"
+              assert not view["predecision_commitment_preserved"]
+              assert view["preservation_reasons"] == ["DECISION_ANCHOR_MISSING"]
+              print("actual-parent reference substitution: chronology VERIFIED, preservation correctly false (not an observed bad authored record)")
+          print("actual retained trial fields", {name: {k: view[k] for k in ("closed", "trial_digest_match", "result_digest_match", "trial_chronology", "predecision_commitment_preserved")} for name, view in views.items()})
+          Path(os.environ["OUTPUT"]).write_text(json.dumps(result, sort_keys=True))
+          PY
+          OUTPUT="$RUNNER_TEMP/old.json" PYTHONPATH="$RUNNER_TEMP/prior/src" python "$RUNNER_TEMP/check.py"
+          OUTPUT="$RUNNER_TEMP/new.json" PYTHONPATH="$RUNNER_TEMP/new/src" python "$RUNNER_TEMP/check.py"
+          cmp "$RUNNER_TEMP/old.json" "$RUNNER_TEMP/new.json"
+          echo 'All previously reported retained trial decision/result/preservation fields identical.'
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
