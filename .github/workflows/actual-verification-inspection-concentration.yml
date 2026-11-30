@@ -1,0 +1,38 @@
+name: Actual verification inspection concentration
+on:
+  push:
+    branches:
+      - claude/actual-verification-inspection-concentration-20261130
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Inspect actual symbol verification plans
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          python - <<'PY'
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_verification_plan
+          root = Path.cwd()
+          for name, ref, path, symbol in [
+              ("original", "6acc0fe9163d40736d3603be5575a05457ad5b62", "src/sensemaking_skills/semantic_architecture/knowledge_sources.py", "build_knowledge_snapshot"),
+              ("current", "16c9c51bbe7c247af154d3d247cc0f2aa75148aa", "src/sensemaking_skills/semantic_architecture/source_relationships.py", "build_source_relationships"),
+              ("public_interface", "16c9c51bbe7c247af154d3d247cc0f2aa75148aa", "src/sensemaking_skills/semantic_architecture/probes.py", "probe_python_imports"),
+          ]:
+              plan = run_verification_plan(repo=root, ref=ref, path=path, symbol=symbol, limit=50)
+              print("ACTUAL", name, "counts", plan["counts"], "truncated", plan["truncated"], flush=True)
+              print("SUBSUMED", name, plan["suggested_pytest"]["subsumed_function_candidates"], flush=True)
+              for item in plan["pytest_candidates"]:
+                  print("CANDIDATE", name, item["pytest_target"], [x["kind"] for x in item["sources"]], [x.get("claim_id") for x in item["sources"] if x.get("claim_id")], flush=True)
+              print("GAPS", name, [(x["category"], x["status"]) for x in plan["gaps"]], flush=True)
+          PY
