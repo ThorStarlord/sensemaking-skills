@@ -62,8 +62,9 @@ sensemaking-skills semantic verification-plan --repo . --ref HEAD \
   --path src/sensemaking_skills/<module>.py --symbol <name> --json
 ```
 
-The plan merges test targets from `context.verification_refs` and
-`symbol_context.test_candidates` into deduplicated `pytest_candidates`
+The plan merges test targets from `context.verification_refs`,
+`symbol_context.test_candidates`, and the separate one-hop package re-export
+test candidates into deduplicated `pytest_candidates`
 (`tests/test_x.py` or `tests/test_x.py::test_name`), suggests a non-executed
 pytest invocation whose function targets are not subsumed by a file candidate,
 keeps guard scenarios as non-executable `scenario_candidates`, lists authored
@@ -73,6 +74,16 @@ coverage, pass status, test analysis, semantic truth or authorization. Authored
 verification records remain file-level unless the record itself names a test
 node; a candidate target is not proof that pytest collects it, that it exercises
 the symbol or that it passes.
+
+When the decision concerns **which test bodies to inspect**, rather than an
+invocation, add `--inspection-focus --json`. The focused view separates
+returned direct and one-hop package re-export test nodes from other authored
+test nodes and broader file candidates, retaining all candidate provenance,
+guard scenarios, gaps, and scope disclosures. A focal node may still merit
+inspection when its invocation is subsumed by a whole-file candidate. Do not
+infer coverage, sufficient inspection, or that broader verification can be
+omitted. An empty or bounded focal group does not clear a verification
+obligation. Use the ordinary plan when invocation candidates are needed.
 
 ## Committed-change review
 
