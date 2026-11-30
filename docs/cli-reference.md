@@ -21,7 +21,7 @@ sensemaking-skills [--version] <command> ...
 | --- | --- | --- |
 | `setup-skills` | Copy packaged Skill trees to an explicitly chosen harness discovery root. No harness auto-detection. | `docs/harness-adapters.md`, `INSTALLATION.md` |
 | `validate` | Validate a repository sensemaking brief or workflow plan (`--artifact`, `--json`). | `docs/validation-workflow.md` |
-| `handoff` | Verify an installed `using-sensemaking` Skill, inventory a target repository, and write a ready-to-use handoff prompt (`--repo`, `--output`, `--question`, `--harness`, `--scope`, `--skill-path`, `--expected-source-ref`, `--resume-from`, `--json`). Does not analyze semantics. | `docs/cli-reference.md` (below) |
+| `handoff` | Select an installed or explicit package `using-sensemaking` source, inventory a target repository, and write a ready-to-use handoff prompt (`--repo`, `--output`, `--question`, `--harness`, `--scope`, `--skill-path`, `--package-skill`, `--expected-source-ref`, `--resume-from`, `--resume-claim`, `--json`). Does not analyze semantics. | `docs/cli-reference.md` (below) |
 | `analyze` | Compatibility alias for `handoff`; retained for the Version 1.0 command surface. | `docs/public-surface-v1.0.md` |
 | `test` | Shadow-mode validation automation over sample repositories (`--repos`). | `docs/archive/phase-reports/` (historical) |
 | `campaign` | Durable Campaign state, handoff/resume, execution companions, lineage, bundles, multi-target, provenance. | `docs/campaign-cli.md` |
