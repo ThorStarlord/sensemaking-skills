@@ -201,7 +201,10 @@ def committed_file_entries(
     if not paths:
         return result
     raw = guarded_git_text(
-        root, "--literal-pathspecs", "ls-tree", "-z", "--full-tree", ref, "--", *paths,
+        # When a directory and its descendant are both nominated, Git may
+        # descend without emitting the directory itself. Retain tree entries
+        # and filter the result to the exact requested names below.
+        root, "--literal-pathspecs", "ls-tree", "-t", "-z", "--full-tree", ref, "--", *paths,
     )
     seen: set[str] = set()
     for entry in filter(None, raw.split("\0")):
