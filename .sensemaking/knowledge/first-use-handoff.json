@@ -64,7 +64,7 @@
         "synthesis_basis": "Combines the installed-Skill setup and install-record surface, the single using-sensemaking entrypoint and the observed false affordance in the public analyze command. The handoff is a mechanical bridge, not a second semantic controller.",
         "value_hypothesis": "A verified first-use handoff reduces failed installation-to-Skill transitions and stale-Skill load, helping a first-time agent reach a source-grounded answer faster.",
         "revisit_when": "An independent first-time user reports whether the handoff reached a source-grounded answer, or the handoff implementation changes: file:src/sensemaking_skills/first_use.py or file:src/sensemaking_skills/cli.py.",
-        "counterevidence": "The real semantic entrypoint remains the Skill; the handoff may be unnecessary for users who already follow GETTING_STARTED. The fresh-context answer was produced by manually reading the Skill, not by host-native loading, and it is not a controlled comparison. The command depends on an installed copy or an explicit --skill-path, and the install record can lag the source tree.",
+        "counterevidence": "The real semantic entrypoint remains the Skill; the handoff may be unnecessary for users who already follow GETTING_STARTED. The fresh-context answer was produced by manually reading the Skill, not by host-native loading, and it is not a controlled comparison. The command depends on an installed copy or an explicit --skill-path, and the install record can lag the source tree. Subsequent explicit package-source selection (#1102) removes the installed-copy prerequisite where the executing CLI's Skill tree is accessible to the agent; it still requires a compatible CLI or other available source, and does not establish native loading or benefit. See the actual source/wheel observation.",
         "claim_ceiling": "One handoff implementation, one local run, one external-premise condition firing and one same-agent fresh-context use. Host-native Skill loading, independent user benefit, answer-quality improvement, comparative value and longitudinal development are not established.",
         "agent_owned": true,
         "library_ref": "docs/idea-library.md"
@@ -131,6 +131,45 @@
         "source_revision": "cc603d2ad8fa35433dc1c13c45e192b7e2118306",
         "scope": "Current and earlier actual target, historical dirty overlay, fixed explicit Skill, exact Git source witness, default behavior and refusal checks.",
         "claim_ceiling": "Observed mechanical source-qualified handoff, not evidence that later agents consulted, understood or benefited from the record."
+      }
+    },
+    {
+      "id": "cap:explicit-package-source-handoff",
+      "kind": "capability",
+      "statement": "An agent may explicitly select the executing Sensemaking package's available using-sensemaking entry source (editable/source checkout or wheel-bundled tree) through handoff or analyze, without discovering, installing or replacing harness copies. The handoff reports the entry-tree fingerprint and source kind separately from requested commit, install-record and loaded identity, preserving selected receipt and exact committed claim continuity.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/first_use.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-package-source-continuity.md",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:GETTING_STARTED.md",
+        "file:setup.py"
+      ],
+      "attributes": {
+        "scope": "Opt-in --package-skill only; mutually exclusive with --skill-path, --harness and user/project scope. The legacy installed_skill field identifies the explicit selected source. No default fallback, no installation or source fetch, no inference that a host can read/load the tree.",
+        "claim_ceiling": "Observed exact source/wheel entry-tree identity and same real receipt/claim continuation on hosted Linux. CLI availability and source accessibility remain prerequisites; independent host-native use, benefit and requested commit standing from package bytes alone are not established."
+      }
+    },
+    {
+      "id": "observation:actual-package-source-continuity-20261129",
+      "kind": "observation",
+      "statement": "Actual run 46331684262 at 2585dfff executed source checkout and independently installed built wheel in isolated home environments against fixed actual b04ddbf6 target. Both default generic user-scope discovery refused absent installation; explicit package-source selection recovered the same 29-file entry tree, digest fa9b4c9652f60c7d498dfcab3ce0fcccc34bb455abb2c55de0c925b165f2430a, validated the actual 2026-11-27-integrated-self-development receipt and projected the actual #1101 continuity observation. Explicit-path continuity and analyze alias equal in each mode; six conflicting selections refused; home and target unchanged. Source checkout requested-ref comparison MATCHES_COMMITTED_TREE; wheel NOT_ESTABLISHED despite externally verified byte equality.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-package-source-continuity.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-package-source-continuity.md",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:GETTING_STARTED.md",
+        "file:setup.py"
+      ],
+      "attributes": {
+        "source_revision": "2585dfff71bc1bf06edd9d78f01dcb7226a0bcd6",
+        "scope": "Real pinned source and wheel, exact prior receipt and claim, isolated absent harness installation, ordinary CLI execution.",
+        "claim_ceiling": "Mechanical explicit source entry and continuity only; loaded identity NOT_OBSERVED. No independent host user, absent-CLI solution, broad platform, installation-currentness or productivity claim."
       }
     }
   ],
@@ -306,6 +345,62 @@
         "file:src/sensemaking_skills/cli.py",
         "file:docs/cli-reference.md",
         "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:explicit-package-source-realizes-handoff",
+      "subject": "poss:verified-first-use-handoff",
+      "predicate": "implemented_by",
+      "object": "cap:explicit-package-source-handoff",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-package-source-continuity.md",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:GETTING_STARTED.md",
+        "file:setup.py"
+      ]
+    },
+    {
+      "id": "rel:explicit-package-source-reentry",
+      "subject": "cap:explicit-package-source-handoff",
+      "predicate": "references",
+      "object": "cap:source-qualified-sustained-reentry",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-package-source-continuity.md",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:GETTING_STARTED.md",
+        "file:setup.py"
+      ]
+    },
+    {
+      "id": "rel:explicit-package-source-goal",
+      "subject": "cap:explicit-package-source-handoff",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-package-source-continuity.md",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:GETTING_STARTED.md",
+        "file:setup.py"
+      ]
+    },
+    {
+      "id": "rel:actual-package-source-continuity",
+      "subject": "observation:actual-package-source-continuity-20261129",
+      "predicate": "references",
+      "object": "cap:explicit-package-source-handoff",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-package-source-continuity.md",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:GETTING_STARTED.md",
+        "file:setup.py"
       ]
     }
   ]
