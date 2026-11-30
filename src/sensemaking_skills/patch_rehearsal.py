@@ -22,7 +22,7 @@ from .semantic_architecture.prospective_knowledge import (
     build_candidate_claim_set_evidence, build_candidate_composition_witnesses,
 )
 from .semantic_architecture.source_access import (
-    _local_evidence_path, _source, committed_regular_file_status,
+    _local_evidence_path, _source, committed_file_entries,
     temporary_commit_checkout, verified_tracked_sources,
 )
 from .semantic_architecture.prospective_source import (
@@ -358,9 +358,10 @@ def _possibility_rehearsal_context(
                          component["implemented_by_relation_evidence_refs"])
 
     path_context = []
+    base_entries = committed_file_entries(checkout, sha, tuple(item["path"] for item in files))
     for item in files:
         path = item["path"]
-        status = committed_regular_file_status(checkout, sha, path)
+        status = base_entries[path]["status"]
         expected = "ABSENT_FROM_TREE" if item["before_sha256"] is None else "REGULAR_FILE"
         if status != expected:
             raise ValueError("possibility context BASE tree status disagrees with verified patch scope")

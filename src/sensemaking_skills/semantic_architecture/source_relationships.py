@@ -22,7 +22,8 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Mapping
 
 from .source_access import (
-    _source, committed_regular_file_status, temporary_commit_checkout, verified_tracked_sources,
+    _source, committed_file_entries, committed_regular_file_status,
+    temporary_commit_checkout, verified_tracked_sources,
 )
 from .source_syntax import (
     _SYMBOL, _import_bindings, _import_from_base,
@@ -1271,9 +1272,10 @@ def build_source_route(
 def _route_comparison_side(
     root: Path, ref: str, start: str, destination: str, max_hops: int, max_files: int,
 ) -> dict[str, Any]:
+    entries = committed_file_entries(root, ref, (start, destination))
     endpoints = {
-        "from_path": committed_regular_file_status(root, ref, start),
-        "to_path": committed_regular_file_status(root, ref, destination),
+        "from_path": entries[start]["status"],
+        "to_path": entries[destination]["status"],
     }
     if any(status != "REGULAR_FILE" for status in endpoints.values()):
         return {"ref": ref, "endpoint_status": endpoints,
