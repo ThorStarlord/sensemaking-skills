@@ -1,0 +1,53 @@
+name: Actual directional source identity inquiry
+on:
+  push:
+    branches:
+      - claude/actual-directional-identity-inquiry-20261130
+permissions:
+  contents: read
+jobs:
+  actual-inquiry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Inspect real architectural transformation and bounded identity inventories
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          python - <<'PY'
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture.source_relationships import build_source_review_comparison
+          root = Path.cwd()
+          cases = [
+              ("shared-source-boundary", "3d6dbe70d6e5c4d94de304fa58a4a98c4d78faf8", "21b0e76fe6c60c4ae4df8048716ec22c87bd33b6", "src/sensemaking_skills/semantic_architecture/source_access.py", "direct_importers"),
+              ("ancestry-repair-source-imports", "7d7b2efcdebad3cadafcac0e653ac09d2bb7a4a6", "55df91154825d9c582611cac12dc1a308cf07d19", "src/sensemaking_skills/method_trial.py", "direct_imports"),
+          ]
+          for name, base, target, path, field in cases:
+              full = build_source_review_comparison(root, base, target, path, limit=250)
+              f = full["identity_comparisons"][field]
+              assert f["base_list_complete"] and f["target_list_complete"], (name, f)
+              counts = [full[side]["relationships"]["counts"][field] for side in ("base","target")]
+              bound = min(counts)
+              assert 1 <= bound < max(counts) < 250, (name, counts)
+              limited = build_source_review_comparison(root, base, target, path, limit=bound)
+              b = limited["identity_comparisons"][field]
+              assert b["base_list_complete"] != b["target_list_complete"], (name,b)
+              assert b["comparison_status"] == "VISIBLE_ONLY", b
+              # A witnessed identity on a partial side is enough if the opposite
+              # list is complete for this literal scanner's identity question.
+              directional = {
+                  "base_only_qualified": b["base_only"] if b["target_list_complete"] else [],
+                  "target_only_qualified": b["target_only"] if b["base_list_complete"] else [],
+                  "base_only_unassessed": [] if b["target_list_complete"] else b["base_only"],
+                  "target_only_unassessed": [] if b["base_list_complete"] else b["target_only"],
+              }
+              assert set(directional["base_only_qualified"]) <= set(f["base_only"])
+              assert set(directional["target_only_qualified"]) <= set(f["target_only"])
+              print("ACTUAL_CASE", name, "counts", counts, "limit", bound, "bounded", b, "directional", directional, "full", f, flush=True)
+          PY
