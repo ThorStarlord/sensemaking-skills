@@ -256,8 +256,9 @@ def _history_payload(snapshot: CampaignSnapshot) -> dict[str, Any]:
 @click.option("--resume-from", multiple=True, help="Select a target-relative session receipt (repeat up to five times)")
 @click.option("--resume-claim", "resume_claims", multiple=True, help="Select an exact committed .sensemaking/knowledge/PACK.json#CLAIM_ID (up to five)")
 @click.option("--compare-resume", is_flag=True, help="Compare selected receipt end revisions with sampled target HEAD")
+@click.option("--compare-resume-knowledge", is_flag=True, help="Also compare indexed direct neighborhoods of nominated claims")
 @click.option("--json", "output_json", is_flag=True)
-def handoff(repo, output, question, harness, scope, skill_path, expected_source_ref, resume_from, resume_claims, output_json, package_skill, compare_resume):
+def handoff(repo, output, question, harness, scope, skill_path, expected_source_ref, resume_from, resume_claims, output_json, package_skill, compare_resume, compare_resume_knowledge):
     """Prepare a first-use or returning handoff to the installed using-sensemaking Skill.
 
     The command verifies the installed entrypoint Skill, inventories the target
@@ -277,6 +278,7 @@ def handoff(repo, output, question, harness, scope, skill_path, expected_source_
             resume_claims=resume_claims,
             package_skill=package_skill,
             compare_resume=compare_resume,
+            compare_resume_knowledge=compare_resume_knowledge,
         )
     except (ValueError, OSError) as exc:
         raise click.ClickException(str(exc)) from exc
@@ -329,8 +331,9 @@ def handoff(repo, output, question, harness, scope, skill_path, expected_source_
 @click.option("--resume-from", multiple=True, help="Select a target-relative session receipt (repeat up to five times)")
 @click.option("--resume-claim", "resume_claims", multiple=True, help="Select an exact committed .sensemaking/knowledge/PACK.json#CLAIM_ID (up to five)")
 @click.option("--compare-resume", is_flag=True, help="Compare selected receipt end revisions with sampled target HEAD")
+@click.option("--compare-resume-knowledge", is_flag=True, help="Also compare indexed direct neighborhoods of nominated claims")
 @click.option("--json", "output_json", is_flag=True)
-def analyze(repo, output, question, harness, scope, skill_path, expected_source_ref, resume_from, resume_claims, output_json, package_skill, compare_resume):
+def analyze(repo, output, question, harness, scope, skill_path, expected_source_ref, resume_from, resume_claims, output_json, package_skill, compare_resume, compare_resume_knowledge):
     """Compatibility alias for handoff; the CLI does not analyze semantics.
 
     The stable command name is retained for the Version 1.0 surface. Use
@@ -356,6 +359,7 @@ def analyze(repo, output, question, harness, scope, skill_path, expected_source_
             resume_claims=resume_claims,
             package_skill=package_skill,
             compare_resume=compare_resume,
+            compare_resume_knowledge=compare_resume_knowledge,
         )
     except (ValueError, OSError) as exc:
         raise click.ClickException(str(exc)) from exc

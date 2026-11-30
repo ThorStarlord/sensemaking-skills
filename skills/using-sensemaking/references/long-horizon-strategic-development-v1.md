@@ -39,7 +39,10 @@ historical/current record comparison without a full semantic index. Interpret
 committed path and record changes as original-source re-inspection cues;
 check receipt anchoring, ancestry, unavailable evidence and omissions. A valid
 receipt, an unchanged file or a changed claim does not settle applicability or
-continuation. Fall back to direct source comparison when the CLI is unavailable.
+continuation. For several related selected records, optionally add
+`--compare-resume-knowledge` to compare the union of their indexed direct
+neighborhoods, preserving the independent source-only result and explicit
+unassessed cases. Fall back to direct source comparison when the CLI is unavailable.
 
 ## A durable lifecycle, not a fixed sequence
 

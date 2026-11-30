@@ -530,6 +530,10 @@ semantic truth, sufficiency, supersession or action authority. A changed
 supporting source or new relationship calls for source inspection and
 agent-owned judgment; an unchanged statement is not automatically current.
 
+### Composed reviewed claim-set evolution
+
+For several related decisions, capabilities or opportunities, repeat `--claim-set-focus ID` (1..5 distinct IDs, with `--json`) instead of `--claim-focus`. The `claim_set_evolution` section compares the union of the nominated direct authored neighborhoods over the same two verified indexes, with every focus before display limits. It retains direct edges between nominated claims and deduplicates shared incident relations and external linked claims; linked records disclose which nominated IDs link to them on each side. Missing or non-authored IDs on both sides are individually unassessed, not a refusal of the remaining focus set. Added/removed, scope membership, source fingerprints, omissions and no-semantic-verdict limits retain the existing kernel's meaning. The default and single-focus behavior remain unchanged. This is not a transitive impact or ranking query. A returning handoff may explicitly request the same composed projection with `--compare-resume-knowledge` for already anchored selected receipt revisions.
+
 ## Question-friendly lexical discovery (`--query-text`)
 
 When an agent has a question but not the exact claim ID or literal phrase, the

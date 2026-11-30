@@ -265,3 +265,65 @@ def compare_selected_receipts(
         "action_authorized": False,
         "limits": list(_LIMITS),
     }
+
+
+def compare_selected_knowledge(
+    root: Path, comparison: dict[str, Any], claims: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Optional indexed enrichment of already anchored historical comparisons.
+
+    One existing workspace-changes call per distinct committed pair. Do not
+    require indexed knowledge for the literal source/receipt comparison.
+    """
+    from .workspace_knowledge import run_workspace_changes
+
+    identifiers = tuple(dict.fromkeys(row["claim_id"] for row in claims))
+    target = comparison["target_ref"]
+    grouped: dict[str, list[str]] = {}
+    skipped = []
+    for row in comparison["receipts"]:
+        # Entry comparison can fail independently of the exact operand
+        # anchors. Permit indexed recovery when those anchors were available.
+        if row["status"] == "OBSERVED" or row["reason"] == "COMMITTED_ENTRY_COMPARISON_UNAVAILABLE":
+            grouped.setdefault(row["base_ref"], []).append(row["receipt_path"])
+        else:
+            skipped.append({"receipt_path": row["receipt_path"], "reason": row["reason"]})
+    pairs = []
+    for base, receipt_paths in grouped.items():
+        item: dict[str, Any] = {
+            "base_ref": base, "target_ref": target,
+            "receipt_paths": receipt_paths, "status": "NOT_ASSESSED",
+            "evolution": None,
+        }
+        pairs.append(item)
+        try:
+            payload = run_workspace_changes(
+                repo=root, base_ref=base, ref=target,
+                claim_set_focus=identifiers, limit=25,
+            )
+            if (payload["workspace_comparison"]["base_ref"] != base
+                    or payload["workspace_comparison"]["target_ref"] != target):
+                raise ValueError("indexed comparison operand identity mismatch")
+            item.update(
+                status="OBSERVED", evolution=payload["claim_set_evolution"],
+                base_index=payload["workspace_base_index"],
+                target_index=payload["workspace_index"],
+                partial=bool(payload["claim_set_evolution"]["truncated"]
+                             or payload["claim_set_evolution"]["unassessed_focus_ids"]),
+            )
+        except (ValueError, OSError, UnicodeError) as exc:
+            item.update(reason="INDEXED_COMPARISON_UNAVAILABLE", detail=str(exc)[:240])
+    return {
+        "basis": "EXPLICIT_CLAIM_IDS_OVER_ANCHORED_COMMITTED_INDEX_PAIRS",
+        "requested_claim_ids": list(identifiers),
+        "per_delta_limit": 25, "comparisons": pairs, "skipped_receipts": skipped,
+        "semantic_truth_established": False, "action_authorized": False,
+        "limits": [
+            "Optional full committed semantic index build/reuse; independent of the no-index literal source comparison.",
+            "Same nominated ID is compared across the indexed repository, not restricted to its original pack address.",
+            "Selected receipt anchors supply operand identities, not proof of chronological continuity or historical correctness.",
+            "Union of direct authored neighborhoods only. Changed links and supporting sources invite re-inspection, not automatic invalidation.",
+            "Unassessed IDs, skipped receipts, unavailable indexes and omitted rows are not clearance. No worktree source bytes are indexed.",
+            "No semantic truth, current applicability, automatic selection or action authority is established.",
+        ],
+    }

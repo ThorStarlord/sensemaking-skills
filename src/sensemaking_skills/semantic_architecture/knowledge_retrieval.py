@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 
 from .knowledge import (
-    AUTHORED_SCHEMA_VERSIONS, CLAIM_KINDS, V2_CLAIM_KINDS,
+    AUTHORED_SCHEMA_VERSIONS, CLAIM_KINDS, ID_PATTERN, V2_CLAIM_KINDS,
     read_authored_claim, read_authored_relation, record_dict,
 )
 from .knowledge_architecture import lesson_citing_records
@@ -590,6 +590,7 @@ def _authored_neighborhood_evolution(
     previous_claims: Mapping[str, dict], current_claims: Mapping[str, dict],
     previous_relations: Mapping[str, dict], current_relations: Mapping[str, dict],
     *, limit: int, focus: str | None, opportunity_scope: bool,
+    requested_foci: tuple[str, ...] = (),
 ) -> dict:
     """Compare selected authored records and their direct authored context.
 
@@ -604,12 +605,15 @@ def _authored_neighborhood_evolution(
     if opportunity_scope:
         old_foci = {key for key, row in old_claims.items() if row.get("kind") == "opportunity"}
         new_foci = {key for key, row in new_claims.items() if row.get("kind") == "opportunity"}
+    elif requested_foci:
+        old_foci = set(requested_foci) & old_claims.keys()
+        new_foci = set(requested_foci) & new_claims.keys()
     else:
         if focus is None:
             raise ValueError("claim evolution requires an exact authored claim ID")
         old_foci = {focus} if focus in old_claims else set()
         new_foci = {focus} if focus in new_claims else set()
-    focal_ids = old_foci | new_foci
+    focal_ids = set(requested_foci) if requested_foci else old_foci | new_foci
     if focus is not None:
         if focus not in focal_ids:
             if opportunity_scope:
@@ -714,18 +718,16 @@ def _authored_neighborhood_evolution(
                           old_scope=set(old_neighbors), new_scope=set(new_neighbors),
                           link_context=True)
     if not opportunity_scope:
-        assert focus is not None
-        before, after = old_claims.get(focus), new_claims.get(focus)
+        def focus_view(identifier: str) -> dict:
+            before, after = old_claims.get(identifier), new_claims.get(identifier)
 
-        def indexed_presence(authored: dict | None, records: Mapping[str, dict]) -> str:
-            if authored is not None:
-                return "AUTHORED_PRESENT"
-            return "NON_AUTHORED_INDEXED" if focus in records else "ABSENT_FROM_INDEX"
+            def indexed_presence(authored: dict | None, records: Mapping[str, dict]) -> str:
+                if authored is not None:
+                    return "AUTHORED_PRESENT"
+                return "NON_AUTHORED_INDEXED" if identifier in records else "ABSENT_FROM_INDEX"
 
-        return {
-            "scope": "one selected authored claim and direct authored neighborhood",
-            "focus": {
-                "id": focus,
+            return {
+                "id": identifier,
                 "base_presence": indexed_presence(before, previous_claims),
                 "target_presence": indexed_presence(after, current_claims),
                 "before": record_view(before), "after": record_view(after),
@@ -734,7 +736,40 @@ def _authored_neighborhood_evolution(
                     _classify_record_change(before, after)
                     if before is not None and after is not None and before != after else None
                 ),
-            },
+            }
+
+        if requested_foci:
+            unassessed = [identifier for identifier in requested_foci
+                          if identifier not in old_foci and identifier not in new_foci]
+            return {
+                "scope": "explicit selected claim set and union of direct authored neighborhoods",
+                "focuses": [focus_view(identifier) for identifier in requested_foci],
+                "focus_counts": {
+                    "requested": len(requested_foci),
+                    "authored_at_base": len(old_foci), "authored_at_target": len(new_foci),
+                    "unassessed": len(unassessed),
+                },
+                "unassessed_focus_ids": unassessed,
+                "focal_records": focal_records,
+                "direct_authored_relations": relations,
+                "directly_linked_authored_claims": linked_claims,
+                "truncated": any(group["truncated"] for group in (focal_records, relations, linked_claims)),
+                "semantic_truth_established": False,
+                "action_authorized": False,
+                "explicit_limits": [
+                    "All nominated IDs are projected before display limits; missing or non-authored on both sides is unassessed, not global absence.",
+                    "The union of direct authored neighborhoods is compared once. Relations among focal claims remain incident edges; nominated claims are not also listed as external linked claims.",
+                    "External linked claims carry the exact nominated IDs linked on each side, not inferred semantic association or transitive influence.",
+                    "Added/removed describe indexed authored record presence; scope flags distinguish membership from record existence. Same ID is a comparison key, not semantic identity proof.",
+                    "Before/after show normalized authored fields and source pointers; classification compares indexed fingerprints, not current validity.",
+                    "Each delta category and returned link-ID list is independently bounded. Unchanged entries are counted, not returned; an absent delta is not a completeness or sufficiency verdict.",
+                    "No ranking, multi-hop closure, unindexed coverage, causal effect, strategic revision, semantic truth or authority is inferred.",
+                ],
+            }
+        assert focus is not None
+        return {
+            "scope": "one selected authored claim and direct authored neighborhood",
+            "focus": focus_view(focus),
             "focal_records": focal_records,
             "direct_authored_relations": relations,
             "directly_linked_authored_claims": linked_claims,
@@ -809,4 +844,20 @@ def claim_evolution(
     return _authored_neighborhood_evolution(
         previous_claims, current_claims, previous_relations, current_relations,
         limit=limit, focus=focus, opportunity_scope=False,
+    )
+
+
+def claim_set_evolution(
+    previous_claims: Mapping[str, dict], current_claims: Mapping[str, dict],
+    previous_relations: Mapping[str, dict], current_relations: Mapping[str, dict],
+    *, limit: int, focuses: tuple[str, ...],
+) -> dict:
+    """Compare the union of explicitly nominated direct authored neighborhoods."""
+    if (not 1 <= len(focuses) <= 5 or len(set(focuses)) != len(focuses)
+            or any(not isinstance(identifier, str) or not ID_PATTERN.fullmatch(identifier)
+                   for identifier in focuses)):
+        raise ValueError("claim set focus requires 1..5 distinct exact claim IDs")
+    return _authored_neighborhood_evolution(
+        previous_claims, current_claims, previous_relations, current_relations,
+        limit=limit, focus=None, opportunity_scope=False, requested_foci=focuses,
     )
