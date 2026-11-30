@@ -1,0 +1,54 @@
+name: Actual constrained source continuity reconciliation (execution only)
+on:
+  push:
+    branches: [claude/constrained-cognitive-continuity-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "2e77c8286897d7bed008b06a28c663e48f1bb939"
+      CANDIDATE: "65eccd3f9f05ca9c3af706ed1ec6bb83b2317d7c"
+      PACK: .sensemaking/knowledge/first-use-handoff.json
+      HISTORY: artifacts/history/2026-11-29-constrained-cognitive-continuity.md
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify exact actual knowledge reconciliation and original source links
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/preflight" "$BASE"
+          git -C "$RUNNER_TEMP/preflight" restore --source="$CANDIDATE" --worktree -- "$PACK" "$HISTORY" skills/repository-semantic-steward/SKILL.md skills/repository-semantic-steward/references/recall.md skills/using-sensemaking/references/long-horizon-strategic-development-v1.md
+          sensemaking-skills semantic knowledge-proposal-check --repo "$RUNNER_TEMP/preflight" --proposal "$PACK" --json > "$RUNNER_TEMP/preflight.json"
+          sensemaking-skills semantic knowledge-build --repo . --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --db "$RUNNER_TEMP/knowledge.sqlite" --json > "$RUNNER_TEMP/build.json"
+          for subject in observation:actual-uninstalled-source-continuity-20261129 cap:explicit-package-source-handoff cap:source-qualified-sustained-reentry lesson:conditional-method-2026-11-29-premise-substitution; do
+            sensemaking-skills semantic knowledge-query --db "$RUNNER_TEMP/knowledge.sqlite" --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --operation explain --subject "$subject" --json > "$RUNNER_TEMP/${subject//:/-}.json"
+          done
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);root=Path.cwd();pack=e["PACK"]
+          old=json.loads(subprocess.check_output(["git","show",e["BASE"]+":"+pack]));new=json.loads((root/pack).read_bytes())
+          assert old["claims"]==new["claims"][:-1] and old["relations"]==new["relations"][:-3]
+          pre=json.loads((p/"preflight.json").read_text());build=json.loads((p/"build.json").read_text())
+          assert pre["valid"] and build["code"]=="SEMANTIC_KNOWLEDGE_INDEXED",(pre,build)
+          obs=new["claims"][-1]["id"]
+          ids=(obs,"cap:explicit-package-source-handoff","cap:source-qualified-sustained-reentry","lesson:conditional-method-2026-11-29-premise-substitution")
+          for ident in ids:
+              q=json.loads((p/(ident.replace(":","-")+".json")).read_text())
+              row=next(c for c in q["claims"] if c["id"]==ident)
+              if ident==obs:
+                  assert all(any(r["subject"]==obs and r["predicate"]=="references" and r["object"]==endpoint for r in q["relations"]) for endpoint in ids[1:])
+          assert not subprocess.check_output(["git","status","--porcelain"])
+          print("ACTUAL_CONSTRAINED_RECONCILIATION="+json.dumps({"pack_sha256":hashlib.sha256((root/pack).read_bytes()).hexdigest(),"preflight_claims":pre["claims_checked"],"preflight_relations":pre["relations_checked"],"affected_incoming":pre["affected_incoming_relations_checked"],"indexed_claims":build["claim_count"],"indexed_relations":build["relation_count"],"recovered":len(ids),"prior_records_preserved":True}))
+          PY
