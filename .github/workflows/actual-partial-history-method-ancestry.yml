@@ -1,0 +1,68 @@
+name: Actual trial ancestry under partial history
+on:
+  push:
+    branches:
+      - claude/actual-partial-history-method-ancestry-20261130
+permissions:
+  contents: read
+jobs:
+  actual-comparison:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Inspect the real anchored trial under two history scopes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          anchor=fc297357f4978d0bcde1413a9347f18a6a557467
+          result=5db217e8ac3cc385bb4bd4954b8603adca743dad
+          git init -q "$RUNNER_TEMP/limited"
+          git -C "$RUNNER_TEMP/limited" fetch --no-tags --depth=1 "$GITHUB_WORKSPACE" "$anchor" "$result"
+          git -C "$RUNNER_TEMP/limited" checkout --detach "$result"
+          git -C "$RUNNER_TEMP/limited" cat-file -e "$anchor^{commit}"
+          git -C "$RUNNER_TEMP/limited" cat-file -e "$result^{commit}"
+          test "$(git -C "$RUNNER_TEMP/limited" rev-parse --is-shallow-repository)" = true
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+          from sensemaking_skills.method_trial import trial_ancestry, trial_commitment_anchor, build_method_trial_view
+          full = Path(os.environ["GITHUB_WORKSPACE"])
+          limited = Path(os.environ["RUNNER_TEMP"]) / "limited"
+          anchor = "fc297357f4978d0bcde1413a9347f18a6a557467"
+          result = "5db217e8ac3cc385bb4bd4954b8603adca743dad"
+          focal = "decision:method-trial-anchored-close"
+          revision = "7d7b2efcdebad3cadafcac0e653ac09d2bb7a4a6"
+          def pack(name):
+              return json.loads(subprocess.check_output(["git", "-C", str(full), "show", revision + ":.sensemaking/knowledge/" + name], text=True))
+          a = pack("method-trial-anchored-close.json")
+          b = pack("method-trial-anchored-close-result.json")
+          claims = a["claims"] + b["claims"]
+          relations = a["relations"] + b["relations"]
+          digest = a["claims"][0]["attributes"]["trial_digest"]
+          assert trial_commitment_anchor(full)(anchor, focal, digest) == "MATCH"
+          assert trial_commitment_anchor(limited)(anchor, focal, digest) == "MATCH"
+          for root in (full, limited):
+              proc = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", anchor, result], capture_output=True)
+              status = trial_ancestry(root)(anchor, result)
+              print(root.name, "git status", proc.returncode, "reader", status, "historical decision anchor MATCH")
+              try:
+                  view = build_method_trial_view(focal, claims, relations, ancestry=trial_ancestry(root), commitment_anchor=trial_commitment_anchor(root))
+              except ValueError as exc:
+                  print(root.name, "trial projection refused:", str(exc))
+                  assert root == limited and "later descendant" in str(exc)
+              else:
+                  assert root == full and view["predecision_commitment_preserved"] is True
+              assert proc.returncode == (0 if root == full else 1)
+              assert status == ("ANCESTOR" if root == full else "NOT_ANCESTOR")
+          assert trial_ancestry(full)(result, anchor) == "NOT_ANCESTOR"
+          print("Full-history reverse direction is a genuine negative; shallow negative on the real forward relation is not.")
+          PY
