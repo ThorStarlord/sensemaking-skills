@@ -1,0 +1,82 @@
+name: Actual streaming full source evidence composition
+on:
+  push:
+    branches:
+      - claude/verify-stream-full-source-relationship-composition-20261130
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compare fixed-target actual source and patch operands
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          export OLD="$RUNNER_TEMP/old"
+          git worktree add --detach "$OLD" 52807b650744d94d2f70074b4006d31a09edc1b3
+          git diff 472da3dfe54db5d0770f600734127a4ca5cfcf51 9e3b984cae040ce0def4c57943dda864a9e78e92 -- > "$RUNNER_TEMP/actual.patch"
+          cat > "$RUNNER_TEMP/compare.py" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          import sensemaking_skills.semantic_architecture.source_relationships as m
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          root=Path(os.environ["OLD"])
+          tmp=Path(os.environ["RUNNER_TEMP"])
+          src="src/sensemaking_skills/semantic_architecture/"
+          p=src+"source_access.py"
+          q=src+"source_relationships.py"
+          rr="src/sensemaking_skills/patch_rehearsal.py"
+          current="52807b650744d94d2f70074b4006d31a09edc1b3"
+          historical="e920a6e90d40959c7412c8068c728917fab596f9"
+          cases=[
+              ("current",current,[(p,"committed_regular_file_status"),(p,"committed_file_entries"),(q,"build_source_relationships"),(rr,"_possibility_rehearsal_context")],25),
+              ("bounded",current,[(p,"committed_file_entries"),(q,"build_source_relationships")],1),
+              ("historical",historical,[(q,"_symbol_context"),(q,"build_source_relationships")],25)
+          ]
+          count=0
+          original=m._parse
+          def counted(*args,**kwargs):
+              global count
+              count+=1
+              return original(*args,**kwargs)
+          m._parse=counted
+          result={}
+          for name,ref,focuses,limit in cases:
+              count=0
+              singles=[m.build_source_relationships(root,ref,path,symbol=symbol,limit=limit) for path,symbol in focuses]
+              direct_count=count
+              result[name]={"payloads":singles,"single_parses":direct_count}
+              if sys.argv[1]=="new":
+                  count=0
+                  composed=m.build_source_relationship_set(root,ref,focuses,limit=limit)
+                  assert [composed[f] for f in focuses]==singles
+                  assert count<direct_count,(name,count,direct_count)
+                  result[name]["composed_parses"]=count
+                  print("ACTUAL_FULL_STREAM",name,len(focuses),direct_count,"->",count,flush=True)
+          result["file_only"]=m.build_source_relationships(root,current,q,limit=25)
+          count=0
+          rehearse=rehearse_patch(repo=root,ref="472da3dfe54db5d0770f600734127a4ca5cfcf51",patch_file=tmp/"actual.patch",call_contract_focuses=(p+"#committed_regular_file_status",q+"#_route_comparison_side",rr+"#_possibility_rehearsal_context"),include_unchanged_contract_consumers=True,include_verification_plan=True,limit=25)
+          result["rehearsal"]={k:rehearse[k] for k in ("candidate_call_contract_set","candidate_verification_set")}
+          result["rehearsal_parses"]=count
+          if sys.argv[1]=="old":
+              (tmp/"old.json").write_text(json.dumps(result))
+          else:
+              old=json.loads((tmp/"old.json").read_text())
+              for name,_,_,_ in cases:
+                  assert old[name]["payloads"]==result[name]["payloads"],name
+              assert old["file_only"]==result["file_only"]
+              assert old["rehearsal"]==result["rehearsal"]
+              assert result["rehearsal_parses"]<old["rehearsal_parses"]
+              print("ACTUAL_REHEARSAL_STREAM",old["rehearsal_parses"],"->",result["rehearsal_parses"],"equal_payloads",True,flush=True)
+          PY
+          PYTHONPATH="$OLD/src" python "$RUNNER_TEMP/compare.py" old
+          PYTHONPATH="$GITHUB_WORKSPACE/src" python "$RUNNER_TEMP/compare.py" new
