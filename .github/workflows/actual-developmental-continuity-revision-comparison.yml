@@ -82,7 +82,11 @@ jobs:
                            "src/sensemaking_skills/semantic_architecture/source_relationships.py",
                            ".github/workflows/semantic-context-reentry.yml"]:
                   assert paths[path]["status"] == "CHANGED_AT_PATH", (path,paths[path])
-              assert paths["docs/normal-use/2026-11-25-verification-scenarios.md"]["status"] == "UNCHANGED_AT_PATH"
+              # The original report itself gained clarification between the
+              # two real receipt revisions. Its later bytes are unchanged.
+              report = paths["docs/normal-use/2026-11-25-verification-scenarios.md"]
+              assert report["status"] == ("CHANGED_AT_PATH" if idx == 0 else "UNCHANGED_AT_PATH"), report
+              assert paths["docs/normal-use/2026-11-25-symbol-usage-context.md"]["status"] == "UNCHANGED_AT_PATH"
               for row in paths.values():
                   for side,ref in [("base",expected[idx]),("target","2d4de53f77e9d3234200179f44e493652be563a3")]:
                       entry = row[side]
