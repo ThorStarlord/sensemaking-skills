@@ -23,7 +23,7 @@ from .knowledge_architecture import (
 )
 from .knowledge_retrieval import (
     assess_current_authored_record, bounded_kind_coverage, claim_evolution, claim_set_evolution, classify_indexed_changes,
-    context_workspace_overlap, lesson_recall_view, possibility_evolution, search_matches, validate_retrieval_options,
+    context_workspace_overlap, goal_opportunity_evolution, lesson_recall_view, possibility_evolution, search_matches, validate_retrieval_options,
     workspace_source_overlap,
 )
 
@@ -452,6 +452,7 @@ def query_knowledge(
     possibility_focus: str | None = None,
     claim_focus: str | None = None,
     claim_set_focus: tuple[str, ...] = (),
+    goal_opportunity_focus: str | None = None,
     candidate_changed_paths: frozenset[str] | None = None,
     workspace_changed_paths: frozenset[str] | None = None,
     workspace_untracked_directory_entries: frozenset[str] = frozenset(),
@@ -511,6 +512,11 @@ def query_knowledge(
                for identifier in claim_set_focus)
     ):
         raise ValueError("claim set focus requires changes and 1..5 distinct exact claim IDs, without claim_focus")
+    if goal_opportunity_focus is not None and (
+        operation != "changes" or not isinstance(goal_opportunity_focus, str)
+        or not ID_PATTERN.fullmatch(goal_opportunity_focus)
+    ):
+        raise ValueError("goal opportunity focus requires changes and one exact goal ID")
     if operation == "changes" and not base_ref:
         raise ValueError("changes requires explicit base_ref")
     if base_db_path is not None and operation != "changes":
@@ -657,6 +663,12 @@ def query_knowledge(
                     focuses=claim_set_focus,
                 )
                 extra_truncated = extra_truncated or extra["claim_set_evolution"]["truncated"]
+            if goal_opportunity_focus is not None:
+                extra["goal_opportunity_evolution"] = goal_opportunity_evolution(
+                    old_claims, claims, old_relations, new_relations, limit=limit,
+                    goal=goal_opportunity_focus,
+                )
+                extra_truncated = extra_truncated or extra["goal_opportunity_evolution"]["truncated"]
             extra["comparison_limit"] = "Snapshot set differences only; repository ancestry and semantic effects are NOT established."
         elif operation == "workspace-impact":
             assert workspace_changed_paths is not None

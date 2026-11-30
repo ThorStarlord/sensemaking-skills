@@ -618,13 +618,15 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Compare one exact authored BASE or TARGET claim and its direct context (requires --json)")
     @click.option("--claim-set-focus", multiple=True,
                   help="Compare a union of 1..5 nominated direct claim neighborhoods (requires --json)")
+    @click.option("--goal-opportunity-focus", default=None,
+                  help="Compare direct and one-specialized-goal opportunity membership (requires --json)")
     @click.option("--json", "output_json", is_flag=True)
     def semantic_workspace_changes(
         base_ref: str, ref: str, repo_dir: Path, repository_label: str | None,
         index_dir: Path | None, refresh: bool, limit: int, pr_merge_base: bool,
         include_possibility_evolution: bool, output_json: bool,
         possibility_focus: str | None, claim_focus: str | None,
-        claim_set_focus: tuple[str, ...],
+        claim_set_focus: tuple[str, ...], goal_opportunity_focus: str | None,
     ) -> None:
         """Compare reviewed semantic knowledge at two commits without preparing a database."""
         if include_possibility_evolution and not output_json:
@@ -637,6 +639,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             raise click.UsageError("--claim-set-focus requires --json")
         if claim_set_focus and claim_focus is not None:
             raise click.UsageError("--claim-set-focus cannot be combined with --claim-focus")
+        if goal_opportunity_focus is not None and not output_json:
+            raise click.UsageError("--goal-opportunity-focus requires --json")
         from .workspace_knowledge import run_workspace_changes
 
         try:
@@ -646,7 +650,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 refresh=refresh, limit=limit, pr_merge_base=pr_merge_base,
                 include_possibility_evolution=include_possibility_evolution,
                 possibility_focus=possibility_focus, claim_focus=claim_focus,
-                claim_set_focus=claim_set_focus,
+                claim_set_focus=claim_set_focus, goal_opportunity_focus=goal_opportunity_focus,
             )
         except (ValueError, OSError, UnicodeError) as exc:
             raise click.ClickException(str(exc)) from exc

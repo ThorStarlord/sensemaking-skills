@@ -861,3 +861,150 @@ def claim_set_evolution(
         previous_claims, current_claims, previous_relations, current_relations,
         limit=limit, focus=None, opportunity_scope=False, requested_foci=focuses,
     )
+
+
+def goal_opportunity_evolution(
+    previous_claims: Mapping[str, dict], current_claims: Mapping[str, dict],
+    previous_relations: Mapping[str, dict], current_relations: Mapping[str, dict],
+    *, limit: int, goal: str,
+) -> dict:
+    """Compare explicit goal membership before bounding the displayed deltas.
+
+    Direct candidate links and one explicit specialized-goal hop are the same
+    documentary reach as possibility ecology. Preserve both routes when a
+    candidate has both; scope entry is not necessarily record creation.
+    """
+    if not 1 <= limit <= 250 or not ID_PATTERN.fullmatch(goal):
+        raise ValueError("goal opportunity evolution requires an exact goal ID and limit 1..250")
+
+    def presence(records: Mapping[str, dict], identifier: str, kind: str) -> str:
+        row = records.get(identifier)
+        if row is None:
+            return "ABSENT_FROM_INDEX"
+        if _authored_pack(row) is None:
+            return "NON_AUTHORED_INDEXED"
+        return "AUTHORED_" + kind.upper() if row["kind"] == kind else "AUTHORED_OTHER_KIND"
+
+    def routes(records: Mapping[str, dict], relations: Mapping[str, dict]) -> dict:
+        if presence(records, goal, "goal") != "AUTHORED_GOAL":
+            return {}
+        children: dict[str, list[dict]] = {}
+        for edge in relations.values():
+            if (_authored_pack(edge) is not None and edge["predicate"] == "serves_goal"
+                    and edge["object"] == goal and edge["subject"] != goal
+                    and presence(records, edge["subject"], "goal") == "AUTHORED_GOAL"):
+                children.setdefault(edge["subject"], []).append(edge)
+        result: dict[str, dict] = {}
+        for edge in relations.values():
+            if (_authored_pack(edge) is None or edge["predicate"] != "candidate_opportunity_for"
+                    or presence(records, edge["subject"], "opportunity") != "AUTHORED_OPPORTUNITY"):
+                continue
+            destination = edge["object"]
+            if destination == goal:
+                result.setdefault(edge["subject"], {})[("", edge["id"], "")] = (edge,)
+            else:
+                for via in children.get(destination, ()):
+                    result.setdefault(edge["subject"], {})[(destination, edge["id"], via["id"])] = (edge, via)
+        return result
+
+    old_routes = routes(previous_claims, previous_relations)
+    new_routes = routes(current_claims, current_relations)
+    old_goal = presence(previous_claims, goal, "goal")
+    new_goal = presence(current_claims, goal, "goal")
+    if "AUTHORED_GOAL" not in {old_goal, new_goal}:
+        raise ValueError("goal opportunity focus must identify an authored goal at BASE or TARGET")
+
+    def record_view(records: Mapping[str, dict], identifier: str, kind: str) -> dict:
+        status = presence(records, identifier, kind)
+        if status != "AUTHORED_" + kind.upper():
+            return {"presence": status, "record": None}
+        row = records[identifier]
+        return {
+            "presence": status,
+            "record": {
+                "id": identifier, "statement": row["statement"],
+                "epistemic_status": row["epistemic_status"],
+                "authority_kind": row["authority_kind"], "authority_ref": row["authority_ref"],
+                "source_ref": row["source_ref"], "evidence_refs": row["evidence_refs"],
+                "realization": (row.get("attributes", {}).get("dimensions") or {}).get("realization"),
+            },
+        }
+
+    def authored_change(old: dict | None, new: dict | None) -> bool | None:
+        if old is None or new is None or _authored_pack(old) is None or _authored_pack(new) is None:
+            return None
+        return _authored_fields(old) != _authored_fields(new)
+
+    def witness(edge: dict) -> dict:
+        return {key: edge[key] for key in (
+            "id", "subject", "predicate", "object", "epistemic_status", "source_ref", "evidence_refs",
+        )}
+
+    def side(records: Mapping[str, dict], identifier: str, selected: dict) -> dict:
+        direct = any(not key[0] for key in selected)
+        indirect = any(bool(key[0]) for key in selected)
+        scope = ("DIRECT_AND_DESCENDANT" if direct and indirect else "DIRECT_ONLY" if direct
+                 else "DESCENDANT_ONLY" if indirect else "OUTSIDE_GOAL_SCOPE")
+        # Each returned route carries all of its exact authored edges. The
+        # membership decision uses the entire route set, not this bounded list.
+        visible = sorted(selected)[:min(limit, 8)]
+        return {
+            **record_view(records, identifier, "opportunity"), "scope": scope,
+            "routes": [
+                {"via_goal": key[0] or None, "relations": [witness(edge) for edge in selected[key]]}
+                for key in visible
+            ],
+            "route_total": len(selected), "route_omitted": len(selected) - len(visible),
+        }
+
+    groups: dict[str, list[dict]] = {"entered": [], "exited": [], "changed": []}
+    unchanged = 0
+    for identifier in sorted(old_routes.keys() | new_routes.keys()):
+        old, new = old_routes.get(identifier, {}), new_routes.get(identifier, {})
+        route_identity_changed = old.keys() != new.keys()
+        route_fields_changed = any(
+            _authored_fields(a) != _authored_fields(b)
+            for key in old.keys() & new.keys()
+            for a, b in zip(old[key], new[key], strict=True)
+        )
+        record_changed = authored_change(previous_claims.get(identifier), current_claims.get(identifier))
+        if old and new and not (route_identity_changed or route_fields_changed or record_changed):
+            unchanged += 1
+            continue
+        group = "entered" if not old else "exited" if not new else "changed"
+        groups[group].append({
+            "claim_id": identifier,
+            "before": side(previous_claims, identifier, old),
+            "after": side(current_claims, identifier, new),
+            "route_identity_changed": route_identity_changed,
+            "shared_route_authored_fields_changed": route_fields_changed,
+            "opportunity_authored_fields_changed": record_changed,
+        })
+    visible_groups = {name: rows[:limit] for name, rows in groups.items()}
+    omitted = {name: len(rows) - len(visible_groups[name]) for name, rows in groups.items()}
+    route_truncated = any(
+        row[side_name]["route_omitted"]
+        for rows in visible_groups.values() for row in rows for side_name in ("before", "after")
+    )
+    return {
+        "scope": "ONE_AUTHORED_GOAL_AND_EXPLICIT_SPECIALIZED_GOAL_OPPORTUNITY_ROUTES",
+        "goal": {
+            "id": goal,
+            "before": record_view(previous_claims, goal, "goal"),
+            "after": record_view(current_claims, goal, "goal"),
+            "authored_fields_changed": authored_change(previous_claims.get(goal), current_claims.get(goal)),
+        },
+        **visible_groups,
+        "counts": {"base_members": len(old_routes), "target_members": len(new_routes),
+                   **{name: len(rows) for name, rows in groups.items()}, "unchanged": unchanged},
+        "omitted": omitted, "truncated": bool(any(omitted.values()) or route_truncated),
+        "semantic_truth_established": False, "action_authorized": False,
+        "explicit_limits": [
+            "Only Git-authored goal/opportunity records and explicit candidate_opportunity_for links directly to the goal or through exactly one authored specialized-goal serves_goal link are in scope.",
+            "Entered/exited describe membership in this documentary route scope, not creation/deletion of an opportunity. Each side reports authored record presence separately; a missing goal or opportunity is not global absence.",
+            "Direct and descendant routes may coexist; each route retains original relation identities and evidence. No inferred or transitive hierarchy, causal relation, priority, feasibility or selection.",
+            "Changed means route identity, shared route authored fields, or the member opportunity's authored fields differ; pack fingerprint-only changes do not create deltas. Inspect the ordinary change classification for source currency and other changed claims.",
+            "Independent delta groups are limited after full membership comparison; each displayed side retains at most eight routes (or the smaller requested limit). Unchanged members are counted, not listed.",
+            "No unindexed coverage, semantic impact, opportunity realization, authority or strategic revision is inferred.",
+        ],
+    }

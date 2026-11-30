@@ -534,6 +534,31 @@ agent-owned judgment; an unchanged statement is not automatically current.
 
 For several related decisions, capabilities or opportunities, repeat `--claim-set-focus ID` (1..5 distinct IDs, with `--json`) instead of `--claim-focus`. The `claim_set_evolution` section compares the union of the nominated direct authored neighborhoods over the same two verified indexes, with every focus before display limits. It retains direct edges between nominated claims and deduplicates shared incident relations and external linked claims; linked records disclose which nominated IDs link to them on each side. Missing or non-authored IDs on both sides are individually unassessed, not a refusal of the remaining focus set. Added/removed, scope membership, source fingerprints, omissions and no-semantic-verdict limits retain the existing kernel's meaning. The default and single-focus behavior remain unchanged. This is not a transitive impact or ranking query. A returning handoff may explicitly request the same composed projection with `--compare-resume-knowledge` for already anchored selected receipt revisions.
 
+### Goal-oriented opportunity evolution
+
+```bash
+sensemaking-skills semantic workspace-changes --base-ref BASE --ref TARGET \
+  --goal-opportunity-focus goal:ID --limit 25 --json
+```
+
+The additive `goal_opportunity_evolution` compares the union of authored opportunity
+members associated with one authored goal at either revision. It follows direct
+`candidate_opportunity_for` links and exactly one explicit specialized-goal
+`serves_goal` hop, before applying display limits. Entered/exited describe
+membership, not record creation/removal; each side independently identifies
+record presence. Direct and descendant routes can coexist and preserve the
+exact original relation IDs, source pointers and evidence. Changed members
+report route identity changes, changed authored fields of shared routes or
+changed authored opportunity fields; pack-only fingerprint changes remain in
+the ordinary change classification. The goal itself is returned on both sides.
+Each delta list is independently limited, with at most eight routes per displayed
+side (or the lower requested limit); omitted routes and entries are disclosed.
+Unchanged members are counted. Use this alongside possibility ecology and
+ordinary source comparison when revisiting a strategic goal. It is not inferred
+hierarchy, semantic consequence, priority, selection or action authority.
+Missing goals on both sides are refused. Default workspace-changes output and
+other focused projections remain unchanged without the option.
+
 ## Question-friendly lexical discovery (`--query-text`)
 
 When an agent has a question but not the exact claim ID or literal phrase, the
