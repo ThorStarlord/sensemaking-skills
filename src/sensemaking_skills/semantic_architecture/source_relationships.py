@@ -19,7 +19,7 @@ import hashlib
 import re
 from collections import deque
 from pathlib import Path
-from typing import Any, Callable, Iterable, Iterator, Mapping
+from typing import Any, Callable, Iterable, Mapping
 
 from .source_access import (
     _source, committed_file_entries, committed_regular_file_status,
