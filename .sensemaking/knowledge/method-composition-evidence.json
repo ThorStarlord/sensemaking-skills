@@ -147,6 +147,26 @@
         "scope": "Actual fixed-target method/outer consumers and SQL trace, including unchanged separate outer check; no concurrent worktree or latency evidence.",
         "claim_ceiling": "Observed scoped read/admission economy and payload equivalence; no cognitive improvement or method effect."
       }
+    },
+    {
+      "id": "observation:actual-immutable-reconsideration-operand-reuse-20261129",
+      "kind": "observation",
+      "statement": "Actual runs 46340961270 and 46341674025 compared six equal reconsideration helper payloads on a fixed target using the historical and #1106 implementations. Forward and reverse one-changed-pack transitions reduced pack-show requests from 126 to 64; unchanged-pack recall and actual evaluator-change transitions from 126 to 63; same-ref and explicit-path stayed 63. Both implementations fired the existing possibility-reconsideration condition on the actual evaluator file change. Canonical #1106 workflows passed. The outcome is retrospectively compatible with two retained conditional methods, not evidence of a new or independently applied method.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-adaptive-methodological-investment.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-methodological-investment.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:.sensemaking/knowledge/invariant-operand-lifting-method.json",
+        "file:.sensemaking/knowledge/guarantee-preserving-composition-method.json",
+        "file:.sensemaking/knowledge/possibilities.json"
+      ],
+      "attributes": {
+        "source_revision": "c7096dcaca056035475a314c3b621c53032bb92c",
+        "scope": "Exact fixed-target helper comparison and actual Git entry identity; retrospective comparison of existing method conditions after construction. Initial comparison had zero fired conditions; the expanded comparison added the actual positive witness. No predecision exact-lesson encounter is claimed.",
+        "claim_ceiling": "Scoped observed pack-read economy and helper-payload equivalence, including one actual fired path condition. No latency, all-input integrity, full assembled-review equivalence, causal method effect, independent cognitive benefit or semantic consequence established."
+      }
     }
   ],
   "relations": [
@@ -486,6 +506,48 @@
         "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
         "file:src/sensemaking_skills/workspace_knowledge.py"
       ]
+    },
+    {
+      "id": "rel:actual-immutable-reconsideration-operand-lifting",
+      "subject": "observation:actual-immutable-reconsideration-operand-reuse-20261129",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-invariant-operand-lifting",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-methodological-investment.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py"
+      ],
+      "attributes": {
+        "scope": "Retrospective compatibility: verify immutable operands and reassess changed relationships; not an attributed predecision lesson application."
+      }
+    },
+    {
+      "id": "rel:actual-immutable-reconsideration-operand-composition",
+      "subject": "observation:actual-immutable-reconsideration-operand-reuse-20261129",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-29-guarantee-preserving-composition",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-methodological-investment.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py"
+      ],
+      "attributes": {
+        "scope": "Retrospective compatibility: share acquisition while preserving separate validation/projection obligations; no causal attribution or method promotion."
+      }
+    },
+    {
+      "id": "rel:actual-immutable-reconsideration-operand-possibility",
+      "subject": "observation:actual-immutable-reconsideration-operand-reuse-20261129",
+      "predicate": "references",
+      "object": "poss:possibility-reconsideration-from-change",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-adaptive-methodological-investment.md",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py"
+      ],
+      "attributes": {
+        "scope": "Actual evaluator-change condition fires with identical payload and reduced pack reads; realization remains partial and agent-owned."
+      }
     }
   ]
 }
