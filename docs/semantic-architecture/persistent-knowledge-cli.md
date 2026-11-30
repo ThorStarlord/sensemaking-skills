@@ -2428,6 +2428,25 @@ file-version assignment is unchanged. Other unchanged/non-Python files
 are outside the projection. No inferred migration order, runtime
 compatibility, intermediate validity or authority.
 
+#### Opt-in independent source-addition rehearsal
+
+Use `--allow-source-additions` to rehearse contained non-executable regular
+text-file additions in existing non-linked directories without a knowledge
+proposal. The existing eight-path / 256 KiB bounds, literal path and filter
+guards, exact BASE source checks and verified disposable staged-mode
+contract are retained. It cannot be combined with knowledge co-design;
+changes under `.sensemaking/knowledge/` are refused in this mode. Deletion,
+rename, copy, executable additions and mode changes remain outside scope.
+
+The result identifies `candidate_source_additions.paths` and discloses
+`knowledge_preflight: NOT_REQUESTED`, disposable index use and possible
+retained candidate Git objects. Added files have absent BASE bytes and
+distinct candidate hashes. The existing contract, prospective verification
+and claim-evidence projections may be used within their existing bounds.
+No new knowledge is accepted, candidate bytes indexed, target code executed,
+or action authorized. Ordinary patch rehearsal and knowledge co-design
+remain unchanged without the option.
+
 #### Opt-in prospective verification composition
 
 Add `--include-verification-plan` with a single source path/symbol or a

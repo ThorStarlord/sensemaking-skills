@@ -131,10 +131,12 @@ def _patch_paths(
     root: Path, patch: bytes, tracked: set[str], sha: str, *,
     knowledge_proposal: str | None = None, existing_pack: bool = False,
     knowledge_pack_set: tuple[str, ...] = (),
+    allow_source_additions: bool = False,
 ) -> tuple[list[str], set[str]]:
     co_design = knowledge_proposal is not None or bool(knowledge_pack_set)
+    structural = co_design or allow_source_additions
     summary = _apply_git(root, patch, "--summary").decode("utf-8").splitlines()
-    if summary and (not co_design or any(
+    if summary and (not structural or any(
         not line.lstrip().startswith("create mode 100644 ") for line in summary
     )):
         raise ValueError("patch rehearsal supports text modifications only, not structural changes")
@@ -156,7 +158,7 @@ def _patch_paths(
             raise ValueError("patch rehearsal requires contained existing tracked non-control files")
         if path in tracked:
             _source(root, tracked, path)
-        elif co_design:
+        elif structural:
             _new_file_path(root, path)
             added.add(path)
         else:
@@ -177,6 +179,11 @@ def _patch_paths(
                 raise ValueError("co-design update requires exactly one existing explicit knowledge pack")
         elif pack_paths != {knowledge_proposal} or knowledge_proposal not in added:
             raise ValueError("co-design requires exactly one new explicit knowledge pack")
+    if allow_source_additions and any(
+        path.casefold().startswith(".sensemaking/knowledge/") for path in paths
+    ):
+        raise ValueError("source-addition rehearsal excludes knowledge pack changes; use explicit co-design")
+    if structural:
         _check_candidate_filters(root, paths)
     existing = [path for path in paths if path not in added]
     tree = (guarded_git_text(root, "--literal-pathspecs", "ls-tree", "-r", "-z",
@@ -577,6 +584,7 @@ def rehearse_patch(
     call_contract_stage_paths: tuple[str, ...] = (),
     include_unchanged_contract_consumers: bool = False,
     include_verification_plan: bool = False,
+    allow_source_additions: bool = False,
     claim_evidence: str | None = None,
     claim_evidence_set: tuple[str, ...] = (),
     include_claim_relation_delta: bool = False,
@@ -637,6 +645,9 @@ def rehearse_patch(
     selected_pack = knowledge_update if knowledge_update is not None else knowledge_proposal
     updating = knowledge_update is not None
     co_design = selected_pack is not None or bool(knowledge_pack_set)
+    if allow_source_additions and co_design:
+        raise ValueError("--allow-source-additions is separate from knowledge co-design")
+    structural = co_design or allow_source_additions
     if knowledge_pack_set:
         if selected_pack is not None:
             raise ValueError("--knowledge-pack is separate from the single-pack co-design options")
@@ -676,6 +687,7 @@ def rehearse_patch(
         paths, added = _patch_paths(
             checkout, patch, tracked, sha, knowledge_proposal=selected_pack,
             existing_pack=updating, knowledge_pack_set=knowledge_pack_set,
+            allow_source_additions=allow_source_additions,
         )
         if knowledge_composition_paths:
             a_paths = set(knowledge_composition_paths)
@@ -690,17 +702,17 @@ def rehearse_patch(
             raise ValueError("--call-contract-stage-path must name actual changed Python files in the patch")
         before = {path: (None if path in added else _source(checkout, tracked, path).read_bytes())
                   for path in paths}
-        # Only the disposable worktree's own index is modified in co-design.
+        # Structural admission modifies only the disposable worktree's index.
         # Git may retain candidate blobs in the shared object store.
-        apply_options = ("--index",) if co_design else ()
+        apply_options = ("--index",) if structural else ()
         _apply_git(checkout, patch, *apply_options, "--check")
         _apply_git(checkout, patch, *apply_options)
         changes = changed_paths_since_indexed_ref(checkout, sha)
         if changes["paths"] != frozenset(paths) or changes["untracked"]:
             raise ValueError("rehearsed patch changed paths outside the declared scope")
-        if co_design:
+        if structural:
             if changes["staged"] != frozenset(paths) or changes["unstaged"]:
-                raise ValueError("co-design overlay differs from its verified disposable index")
+                raise ValueError("structural overlay differs from its verified disposable index")
             _verify_staged_scope(checkout, sha, paths, added)
             tracked = set(filter(None, guarded_git_text(checkout, "ls-files", "-z").split("\0")))
         elif changes["staged"] or guarded_git_text(
@@ -719,7 +731,7 @@ def rehearse_patch(
                 "after_sha256": hashlib.sha256(raw).hexdigest(),
                 "python_syntax": "NOT_ASSESSED",
             }
-            if co_design:
+            if structural:
                 item["change_kind"] = "ADDED" if path in added else "MODIFIED"
             if item["after_sha256"] == item["before_sha256"]:
                 raise ValueError(f"rehearsed file has no byte change: {path}")
@@ -1114,6 +1126,15 @@ def rehearse_patch(
                 **claim_relation_delta, "base_ref": sha,
                 "patch_sha256": hashlib.sha256(patch).hexdigest(),
             }} if claim_relation_delta is not None else {}),
+            **({"candidate_source_additions": {
+                    "paths": sorted(added),
+                    "status": "MECHANICALLY_REHEARSED",
+                    "knowledge_preflight": "NOT_REQUESTED",
+                    "action_authorized": False,
+                },
+                "disposable_index_used": True,
+                "candidate_objects_may_remain_in_shared_git_store": True,
+            } if allow_source_additions else {}),
             **({"candidate_knowledge": candidate_knowledge,
                 "disposable_index_used": True,
                 "candidate_objects_may_remain_in_shared_git_store": True}
@@ -1128,7 +1149,12 @@ def rehearse_patch(
             "target_code_executed": False, "tests_executed": False,
             "patched_bytes_indexed": False, "semantic_truth_established": False,
             "action_authorized": False, "explicit_limits": (
-                list(_LIMITS) if not co_design else [
+                [
+                    "Explicit source-addition mode admits contained non-executable regular text files in existing directories and ordinary tracked text modifications, within the existing eight-path and 256 KiB budget.",
+                    "Knowledge pack changes, deletions, renames, copies, mode changes, binary, linked, Git control and filter-assigned candidate paths are refused.",
+                    *list(_LIMITS[2:]),
+                    "The candidate index and worktree are disposable; Git candidate objects may remain in the shared object store. No knowledge proposal preflight was requested.",
+                ] if allow_source_additions else list(_LIMITS) if not co_design else [
                     ("Joint co-design admits exactly 2..8 nominated new or modified direct knowledge packs and contained non-executable regular-file additions in existing directories, within the existing eight-path and 256 KiB budget." if knowledge_pack_set else
                      "Co-design update admits one existing direct knowledge pack and contained non-executable regular-file additions in existing directories, within the existing eight-path and 256 KiB budget." if updating else
                      "Co-design admits one new direct knowledge pack and contained non-executable regular-file additions in existing directories, within the existing eight-path and 256 KiB budget."),
