@@ -1,0 +1,101 @@
+name: Actual goal-oriented opportunity evolution
+on:
+  push:
+    branches: [verify/goal-opportunity-evolution-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - name: Compare actual goal membership, route evidence and retained realization
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json, subprocess
+          from sensemaking_skills.workspace_knowledge import run_workspace_changes, run_workspace_query
+          root = Path.cwd()
+          base = "75247e50e343f77b1e1cff2f124421bfa83c6852"
+          target = "2707b29a295cc49dc8b4df856f857cc2e9d351f0"
+          later = "051b872e5ebdd9b119469275d9bd81dbb496decc"
+          before_goal = "f20547fa7888b96ec45f06945c9103854bb8faf1"
+          after_goal = "01f372382b7e266b2e1a6c63f6fbb62a1d94183b"
+          goal = "goal:domain-general-cognitive-development"
+          candidate = "poss:focused-possibility-evolution"
+          existing = "poss:cross-episode-possibility-synthesis"
+          def git(*args):
+              return subprocess.check_output(["git", *args], cwd=root)
+          def comparison(a,b,limit=100,**kw):
+              return run_workspace_changes(repo=root,base_ref=a,ref=b,limit=limit,goal_opportunity_focus=goal,**kw)
+          def ecology(ref):
+              data=run_workspace_query(repo=root,ref=ref,operation="possibility-ecology",subject=goal,limit=100)["possibility_ecology"]
+              return {row["claim_id"] for key in ("candidates","descendant_goal_candidates") for row in data[key]}
+          def row_in(data,group,identifier):
+              return next(row for row in data[group] if row["claim_id"]==identifier)
+          def route_ids(side):
+              return {edge["id"] for route in side["routes"] for edge in route["relations"]}
+          combined=comparison(base,target,claim_focus=goal)
+          data=combined["goal_opportunity_evolution"]
+          old,new=ecology(base),ecology(target)
+          assert data["counts"]["base_members"]==len(old)
+          assert data["counts"]["target_members"]==len(new)
+          assert {row["claim_id"] for row in data["entered"]}==new-old
+          assert {row["claim_id"] for row in data["exited"]}==old-new
+          row=row_in(data,"entered",candidate)
+          assert row["before"]["presence"]=="ABSENT_FROM_INDEX"
+          assert row["after"]["scope"]=="DESCENDANT_ONLY"
+          assert route_ids(row["after"])=={"rel:focused-possibility-evolution-goal","rel:compounding-knowledge-serves-domain-general-goal"}
+          original=run_workspace_changes(repo=root,base_ref=base,ref=target,limit=100,claim_focus=goal)
+          for key in ("claim_delta","relation_delta","claim_evolution","change_classification"):
+              assert combined[key]==original[key],key
+          assert "goal_opportunity_evolution" not in original
+          print("ACTUAL_GOAL_MEMBERS",data["counts"]["base_members"],data["counts"]["target_members"])
+          print("ACTUAL_NEW_DESCENDANT",candidate,sorted(route_ids(row["after"])))
+          print("ACTUAL_DEFAULT_PROJECTIONS_PRESERVED",4)
+          reverse=comparison(target,base)["goal_opportunity_evolution"]
+          assert row_in(reverse,"exited",candidate)["before"]==row["after"]
+          assert reverse["counts"]["base_members"]==len(new)
+          same=comparison(target,target)["goal_opportunity_evolution"]
+          assert same["counts"]["unchanged"]==len(new)
+          assert all(same["counts"][k]==0 for k in ("entered","exited","changed"))
+          print("ACTUAL_REVERSE_AND_SAME_REF",reverse["counts"],same["counts"])
+          changed=comparison(target,later)["goal_opportunity_evolution"]
+          change=row_in(changed,"changed",candidate)
+          assert change["opportunity_authored_fields_changed"]
+          assert not change["route_identity_changed"]
+          assert change["before"]["record"]["realization"]["value"]=="HYPOTHETICAL"
+          assert change["after"]["record"]["realization"]["value"]=="PARTIALLY_IMPLEMENTED"
+          print("ACTUAL_RETAINED_OPPORTUNITY_REALIZATION","HYPOTHETICAL","PARTIALLY_IMPLEMENTED")
+          introduced=comparison(before_goal,after_goal)["goal_opportunity_evolution"]
+          assert introduced["goal"]["before"]["presence"]=="ABSENT_FROM_INDEX"
+          assert introduced["goal"]["after"]["presence"]=="AUTHORED_GOAL"
+          expected=ecology(after_goal)
+          assert introduced["counts"]["base_members"]==0
+          assert {r["claim_id"] for r in introduced["entered"]}==expected
+          entry=row_in(introduced,"entered",existing)
+          assert entry["before"]["presence"]=="AUTHORED_OPPORTUNITY"
+          assert entry["before"]["scope"]=="OUTSIDE_GOAL_SCOPE"
+          assert entry["after"]["scope"]=="DESCENDANT_ONLY"
+          assert not entry["opportunity_authored_fields_changed"]
+          print("ACTUAL_EXISTING_OPPORTUNITY_ENTERS_NEW_GOAL",existing,introduced["counts"]["entered"])
+          limited=comparison(before_goal,after_goal,limit=1)["goal_opportunity_evolution"]
+          assert limited["counts"]==introduced["counts"]
+          assert limited["omitted"]["entered"]==len(expected)-1
+          assert len(limited["entered"])==1 and limited["truncated"]
+          print("ACTUAL_BOUNDED_MEMBERSHIP_OMISSIONS",limited["omitted"]["entered"])
+          # Exercise the installed CLI route, not only its Python consumer.
+          cli=json.loads(subprocess.check_output(["sensemaking-skills","semantic","workspace-changes","--base-ref",base,"--ref",target,"--goal-opportunity-focus",goal,"--limit","100","--json"],cwd=root))
+          assert cli["goal_opportunity_evolution"]==data
+          refused=subprocess.run(["sensemaking-skills","semantic","workspace-changes","--base-ref",base,"--ref",target,"--goal-opportunity-focus",goal],capture_output=True,cwd=root)
+          assert refused.returncode and b"requires --json" in refused.stderr
+          assert not git("status","--porcelain").strip()
+          print("ACTUAL_CLI_EQUIVALENT","ACTIVE_CHECKOUT_UNCHANGED")
+          PY
