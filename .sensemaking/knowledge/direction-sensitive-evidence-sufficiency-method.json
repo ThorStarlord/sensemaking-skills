@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "observation:method-episode-2026-11-30-direction-sensitive-evidence-sufficiency",
+      "kind": "observation",
+      "statement": "Agent-authored method episode: Actual inquiry 46353270603 held the genuine anchored-close decision fc297357 and result 5db217e8 fixed. Both complete and shallow repositories had both exact commit objects and a matching historical decision digest, but Git returned 0 versus 1; the #1107 reader returned ANCESTOR versus NOT_ANCESTOR and refused the shallow trial. The full-history reverse was a real negative. PR #1108 changed the procedure to preserve the positive path, qualify negatives by history availability and distinguish Git failures. Actual run 46353432178 returned VERIFIED/preserved true for full and connected shallow history with identical complete views, and NOT_ASSESSED/preserved false for disconnected shallow history; full reverse remained negative and missing/shallow negative remained unassessed. The producer refused unavailable ancestry and reconstructed the genuine historical close proposal exactly when sufficient connecting history was present.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-30-direction-sensitive-evidence-sufficiency-episode.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-direction-sensitive-evidence-sufficiency-episode.json",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_architecture/worktree_context.py",
+        "file:skills/using-sensemaking/references/method-trial-v1.md",
+        "file:.sensemaking/knowledge/method-trial-anchored-close.json",
+        "file:.sensemaking/knowledge/method-trial-anchored-close-result.json",
+        "file:.sensemaking/knowledge/fixed-target-comparison-method.json",
+        "file:.sensemaking/knowledge/invariant-operand-lifting-method.json",
+        "file:.sensemaking/knowledge/guarantee-preserving-composition-method.json",
+        "file:.sensemaking/knowledge/stewardship.json"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "actor": "active ChatGPT coding agent",
+        "source_revision": "55df91154825d9c582611cac12dc1a308cf07d19",
+        "evidence_paths_not_in_source_revision": [
+          "artifacts/history/2026-11-30-direction-sensitive-evidence-sufficiency-episode.json"
+        ],
+        "decision": "When comparing a consequential relationship across repository execution contexts, is exact identity of both endpoints enough to interpret a negative result, or must the evidence-producing path be qualified independently?",
+        "method_disposition": "adapt",
+        "procedure_before": "The #1107 documented construction and fixed-target comparison kept the actual target and historical operands constant, checked the present digests, Git ancestry and the cited historical decision content, and compared genuine retained trial outputs plus a counterfactual anchor substitution. This controlled implementation compatibility and the actual anchor, but did not exercise an environment with identical available endpoints and incomplete connecting history. The existing fixed-target lesson permits varying intended operands and explicitly limits its environmental conclusions; this is a scope extension of use rather than a claim that the prior lesson was wrong.",
+        "procedure_after": "For a decision-changing relationship inquiry, distinguish immutable endpoint identity from the sufficiency of the relationship-producing context. Preserve a fixed-target comparison when testing implementation compatibility. If the contemplated conclusion may rely on absence or a negative relationship in a bounded or substituted context, add a narrowly controlled scope comparison before generalizing: hold endpoint identity and the question fixed, vary the relevant evidence availability, and independently inspect the observation boundary. Separate a witnessed positive relationship, a negative supported by sufficient coverage, and an unavailable or incomplete observation. Do not demand a globally complete context for a locally sufficient positive witness, or infer refutation merely from available endpoints or a failed command. Recover only the missing context if worthwhile and authorized; otherwise narrow or withhold the conclusion. Preserve all independent guarantees required by the consumer.",
+        "scope": "Same-agent Git ancestry and method-trial source verification where endpoints remain exact but relation-producing history can be incomplete. The direction-sensitive coverage distinction is a conditional method candidate for related bounded source inquiries, not established across other graph or knowledge domains.",
+        "counterevidence": "The existing fixed-target method already warns about environmental variables; the invariant-operand lifting and guarantee-preserving composition lessons already require relevant evidence dependencies and independent guarantees, and lesson:query-completeness-is-evidence already warns against interpreting bounded misses as absence. The new distinction specializes their use; no independent superiority is established. A full-history checkout or manual review may be cheaper. The construction conservatively withholds all shallow negatives even when a particular boundary may be irrelevant; it is not a proof of global graph completeness or arbitrary Git configuration equivalence.",
+        "claim_ceiling": "One same-agent documented before/after verification procedure and actual Git history-scope comparison with a retained product repair. Conditional method adaptation candidate; no independent later-agent use, measured cognitive improvement, comparative method superiority, causal effect, universal transfer or shared-policy promotion.",
+        "prior_lesson_id": "lesson:conditional-method-2026-11-28-fixed-target-comparison",
+        "decision_ref": "NONE"
+      }
+    },
+    {
+      "id": "lesson:conditional-method-2026-11-30-direction-sensitive-evidence-sufficiency",
+      "kind": "lesson",
+      "statement": "Conditional method candidate from episode 2026-11-30-direction-sensitive-evidence-sufficiency: For a decision-changing relationship inquiry, distinguish immutable endpoint identity from the sufficiency of the relationship-producing context. Preserve a fixed-target comparison when testing implementation compatibility. If the contemplated conclusion may rely on absence or a negative relationship in a bounded or substituted context, add a narrowly controlled scope comparison before generalizing: hold endpoint identity and the question fixed, vary the relevant evidence availability, and independently inspect the observation boundary. Separate a witnessed positive relationship, a negative supported by sufficient coverage, and an unavailable or incomplete observation. Do not demand a globally complete context for a locally sufficient positive witness, or infer refutation merely from available endpoints or a failed command. Recover only the missing context if worthwhile and authorized; otherwise narrow or withhold the conclusion. Preserve all independent guarantees required by the consumer.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-30-direction-sensitive-evidence-sufficiency-episode.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-direction-sensitive-evidence-sufficiency-episode.json",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_architecture/worktree_context.py",
+        "file:skills/using-sensemaking/references/method-trial-v1.md",
+        "file:.sensemaking/knowledge/method-trial-anchored-close.json",
+        "file:.sensemaking/knowledge/method-trial-anchored-close-result.json",
+        "file:.sensemaking/knowledge/fixed-target-comparison-method.json",
+        "file:.sensemaking/knowledge/invariant-operand-lifting-method.json",
+        "file:.sensemaking/knowledge/guarantee-preserving-composition-method.json",
+        "file:.sensemaking/knowledge/stewardship.json"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "method": "For a decision-changing relationship inquiry, distinguish immutable endpoint identity from the sufficiency of the relationship-producing context. Preserve a fixed-target comparison when testing implementation compatibility. If the contemplated conclusion may rely on absence or a negative relationship in a bounded or substituted context, add a narrowly controlled scope comparison before generalizing: hold endpoint identity and the question fixed, vary the relevant evidence availability, and independently inspect the observation boundary. Separate a witnessed positive relationship, a negative supported by sufficient coverage, and an unavailable or incomplete observation. Do not demand a globally complete context for a locally sufficient positive witness, or infer refutation merely from available endpoints or a failed command. Recover only the missing context if worthwhile and authorized; otherwise narrow or withhold the conclusion. Preserve all independent guarantees required by the consumer.",
+        "method_before": "The #1107 documented construction and fixed-target comparison kept the actual target and historical operands constant, checked the present digests, Git ancestry and the cited historical decision content, and compared genuine retained trial outputs plus a counterfactual anchor substitution. This controlled implementation compatibility and the actual anchor, but did not exercise an environment with identical available endpoints and incomplete connecting history. The existing fixed-target lesson permits varying intended operands and explicitly limits its environmental conclusions; this is a scope extension of use rather than a claim that the prior lesson was wrong.",
+        "actor": "active ChatGPT coding agent",
+        "source_revision": "55df91154825d9c582611cac12dc1a308cf07d19",
+        "scope": "Same-agent Git ancestry and method-trial source verification where endpoints remain exact but relation-producing history can be incomplete. The direction-sensitive coverage distinction is a conditional method candidate for related bounded source inquiries, not established across other graph or knowledge domains.",
+        "conditions": "Use when a material conclusion depends on a positive or negative relationship between source-qualified operands and an observation boundary, scope, substitution, truncation or incomplete history could change the result. Identify the actual relationship witness and required coverage; add a controlled context comparison only when it could change action or claim. Retain positive witness limits and independently required evidence obligations.",
+        "counterevidence": "The existing fixed-target method already warns about environmental variables; the invariant-operand lifting and guarantee-preserving composition lessons already require relevant evidence dependencies and independent guarantees, and lesson:query-completeness-is-evidence already warns against interpreting bounded misses as absence. The new distinction specializes their use; no independent superiority is established. A full-history checkout or manual review may be cheaper. The construction conservatively withholds all shallow negatives even when a particular boundary may be irrelevant; it is not a proof of global graph completeness or arbitrary Git configuration equivalence.",
+        "revisit_when": "A later consequential relationship inquiry has bounded history, retrieval, import/call coverage, or another constrained observation context; a reliable local negative can be qualified without global completeness, or a positive witness is invalidated by an unassessed dependency. Compare with existing procedures and adapt, apply, reject or omit as warranted.",
+        "original_outcome": "Actual inquiry 46353270603 held the genuine anchored-close decision fc297357 and result 5db217e8 fixed. Both complete and shallow repositories had both exact commit objects and a matching historical decision digest, but Git returned 0 versus 1; the #1107 reader returned ANCESTOR versus NOT_ANCESTOR and refused the shallow trial. The full-history reverse was a real negative. PR #1108 changed the procedure to preserve the positive path, qualify negatives by history availability and distinguish Git failures. Actual run 46353432178 returned VERIFIED/preserved true for full and connected shallow history with identical complete views, and NOT_ASSESSED/preserved false for disconnected shallow history; full reverse remained negative and missing/shallow negative remained unassessed. The producer refused unavailable ancestry and reconstructed the genuine historical close proposal exactly when sufficient connecting history was present.",
+        "claim_ceiling": "One same-agent documented before/after verification procedure and actual Git history-scope comparison with a retained product repair. Conditional method adaptation candidate; no independent later-agent use, measured cognitive improvement, comparative method superiority, causal effect, universal transfer or shared-policy promotion.",
+        "method_disposition": "adapt",
+        "prior_lesson_id": "lesson:conditional-method-2026-11-28-fixed-target-comparison",
+        "decision_ref": "NONE"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:method-episode-2026-11-30-direction-sensitive-evidence-sufficiency-references-prior",
+      "subject": "observation:method-episode-2026-11-30-direction-sensitive-evidence-sufficiency",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-fixed-target-comparison",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-direction-sensitive-evidence-sufficiency-episode.json",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_architecture/worktree_context.py",
+        "file:skills/using-sensemaking/references/method-trial-v1.md",
+        "file:.sensemaking/knowledge/method-trial-anchored-close.json",
+        "file:.sensemaking/knowledge/method-trial-anchored-close-result.json",
+        "file:.sensemaking/knowledge/fixed-target-comparison-method.json",
+        "file:.sensemaking/knowledge/invariant-operand-lifting-method.json",
+        "file:.sensemaking/knowledge/guarantee-preserving-composition-method.json",
+        "file:.sensemaking/knowledge/stewardship.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:method-episode-2026-11-30-direction-sensitive-evidence-sufficiency-learned-from",
+      "subject": "lesson:conditional-method-2026-11-30-direction-sensitive-evidence-sufficiency",
+      "predicate": "learned_from",
+      "object": "observation:method-episode-2026-11-30-direction-sensitive-evidence-sufficiency",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-direction-sensitive-evidence-sufficiency-episode.json",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_architecture/worktree_context.py",
+        "file:skills/using-sensemaking/references/method-trial-v1.md",
+        "file:.sensemaking/knowledge/method-trial-anchored-close.json",
+        "file:.sensemaking/knowledge/method-trial-anchored-close-result.json",
+        "file:.sensemaking/knowledge/fixed-target-comparison-method.json",
+        "file:.sensemaking/knowledge/invariant-operand-lifting-method.json",
+        "file:.sensemaking/knowledge/guarantee-preserving-composition-method.json",
+        "file:.sensemaking/knowledge/stewardship.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:method-episode-2026-11-30-direction-sensitive-evidence-sufficiency-revises-candidate",
+      "subject": "lesson:conditional-method-2026-11-30-direction-sensitive-evidence-sufficiency",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-fixed-target-comparison",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-direction-sensitive-evidence-sufficiency-episode.json",
+        "file:src/sensemaking_skills/method_trial.py",
+        "file:src/sensemaking_skills/semantic_architecture/worktree_context.py",
+        "file:skills/using-sensemaking/references/method-trial-v1.md",
+        "file:.sensemaking/knowledge/method-trial-anchored-close.json",
+        "file:.sensemaking/knowledge/method-trial-anchored-close-result.json",
+        "file:.sensemaking/knowledge/fixed-target-comparison-method.json",
+        "file:.sensemaking/knowledge/invariant-operand-lifting-method.json",
+        "file:.sensemaking/knowledge/guarantee-preserving-composition-method.json",
+        "file:.sensemaking/knowledge/stewardship.json"
+      ],
+      "epistemic_status": "declared"
+    }
+  ]
+}
