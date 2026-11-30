@@ -492,10 +492,44 @@ def trial_ancestry(repo: Path) -> Callable[[str, str], str]:
     return lambda ancestor, descendant: _ancestry_status(root, ancestor, descendant)
 
 
+def trial_commitment_anchor(repo: Path) -> Callable[[str, str, str], str]:
+    """Check the actual reviewed decision content at its cited Git commit.
+
+    The reader must not infer historical content from ancestry and two
+    present-day digest fields. Reuse the producer's committed claim reader,
+    rather than consulting a mutable workspace or an unrelated index.
+    """
+    root = Path(_git(repo, "rev-parse", "--show-toplevel")).resolve()
+
+    def check(revision: str, decision_id: str, digest: str) -> str:
+        if not _COMMIT.fullmatch(revision):
+            return "NOT_ASSESSED"
+        try:
+            if _git(root, "rev-parse", "--verify", "--quiet", f"{revision}^{{commit}}") != revision:
+                return "NOT_ASSESSED"
+            record = _reviewed_claims(root, revision).get(decision_id)
+        except (ValueError, OSError, UnicodeError, TypeError, AttributeError):
+            return "NOT_ASSESSED"
+        if record is None:
+            return "MISSING"
+        attributes = record.get("attributes") or {}
+        if (record.get("kind") != "decision"
+                or not isinstance(attributes, dict)
+                or attributes.get("trial_status") != "OPEN"
+                or decision_id != "decision:method-trial-" + str(attributes.get("trial_id"))
+                or attributes.get("trial_digest") != digest
+                or _trial_digest(attributes) != digest):
+            return "MISMATCH"
+        return "MATCH"
+
+    return check
+
+
 def method_trial_context(
     question: str, initial: Mapping[str, Any],
     explain: Callable[[str], Mapping[str, Any]], *, limit: int = 8,
     ancestry: Callable[[str, str], str] | None = None,
+    commitment_anchor: Callable[[str, str, str], str] | None = None,
 ) -> dict[str, Any]:
     """Find authored method-trial precedents by question, then inspect each pair.
 
@@ -547,6 +581,7 @@ def method_trial_context(
                 item["trial"] = build_method_trial_view(
                     identifier, envelope.get("claims", []),
                     envelope.get("relations", []), ancestry=ancestry,
+                    commitment_anchor=commitment_anchor,
                 )
             except ValueError as exc:
                 item["projection_reason"] = str(exc)
@@ -579,13 +614,15 @@ def build_method_trial_view(
     relations: list[Mapping[str, Any]],
     *,
     ancestry: Callable[[str, str], str] | None = None,
+    commitment_anchor: Callable[[str, str, str], str] | None = None,
 ) -> dict[str, Any]:
     """Project a trial decision and its optional closing observation.
 
     Ambiguity fails closed: more than one closing relation, a missing closing
     observation, or a closing record whose trial identity does not match raises
     instead of selecting a first match. Preservation is computed from the
-    recorded digest and, when available, verified Git ancestry.
+    recorded digests, verified Git ancestry and the actual decision at its
+    cited historical commit, when those operands are available.
     """
 
     trial = next((item for item in claims if item.get("id") == trial_id), None)
@@ -618,6 +655,7 @@ def build_method_trial_view(
     result = None
     result_digest_match = "NOT_ASSESSED"
     chronology = "NOT_ASSESSED"
+    decision_anchor_status = "NOT_ASSESSED"
     if closing_relations:
         relation = closing_relations[0]
         closing_id = relation.get("subject")
@@ -657,6 +695,11 @@ def build_method_trial_view(
                 chronology = "NOT_ASSESSED"
         if chronology == "FAILED":
             raise ValueError("closing result is not at a later descendant revision")
+        if (decision_digest_match == result_digest_match == "MATCH"
+                and chronology == "VERIFIED" and commitment_anchor is not None):
+            decision_anchor_status = commitment_anchor(
+                decision_commit, trial_id, stored_digest,
+            )
         result = {
             "id": closing.get("id"),
             "statement": closing.get("statement"),
@@ -685,6 +728,8 @@ def build_method_trial_view(
             preservation_reasons.append("RESULT_DIGEST_" + result_digest_match)
         if chronology != "VERIFIED":
             preservation_reasons.append("CHRONOLOGY_" + chronology)
+        if not preservation_reasons and decision_anchor_status != "MATCH":
+            preservation_reasons.append("DECISION_ANCHOR_" + decision_anchor_status)
 
     return {
         "code": "SEMANTIC_METHOD_TRIAL",
@@ -712,6 +757,7 @@ def build_method_trial_view(
         "trial_digest_match": decision_digest_match,
         "result_digest_match": result_digest_match,
         "trial_chronology": chronology,
+        "decision_anchor_status": decision_anchor_status,
         "predecision_commitment_preserved": not preservation_reasons,
         "preservation_reasons": preservation_reasons,
         "method_effect_established": False,
@@ -719,7 +765,8 @@ def build_method_trial_view(
         "action_authorized": False,
         "explicit_limits": [
             "The trial decision is the predecision record; the result is a later authored observation.",
-            "Preservation requires matching digests and verified later Git ancestry, not just a closing relation.",
+            "Preservation requires matching digests, verified later Git ancestry and the matching reviewed decision at the cited commit.",
+            "A matching historical anchor does not establish that the decision preceded every action or caused the result.",
             "The disposition is agent-authored and does not prove that the method caused the outcome.",
             "No ranking, method selection or action authorization is performed.",
         ],

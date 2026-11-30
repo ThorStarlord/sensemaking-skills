@@ -1413,7 +1413,9 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         repo_dir: Path, ref: str, trial_id: str, limit: int, output_json: bool,
     ) -> None:
         """Show the predecision commitment and its optional observed result."""
-        from .method_trial import build_method_trial_view, trial_ancestry
+        from .method_trial import (
+            build_method_trial_view, trial_ancestry, trial_commitment_anchor,
+        )
         from .workspace_knowledge import run_workspace_query
 
         try:
@@ -1429,6 +1431,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             view = build_method_trial_view(
                 trial_id, payload.get("claims", []), payload.get("relations", []),
                 ancestry=trial_ancestry(repo_dir),
+                commitment_anchor=trial_commitment_anchor(repo_dir),
             )
         except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
             raise click.ClickException(str(exc)) from exc
