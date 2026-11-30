@@ -470,7 +470,7 @@ def _append_direct_reference_rows(
     return len(references)
 
 
-def _prepare_symbol_projection(
+def _symbol_context(
     target_path: str, target_tree: ast.AST, target_source: str, target_module: str,
     target_exported: set[str] | None, tracked: set[str], checkout: Path,
     symbol: str, limit: int, target_sha256: str,
@@ -697,7 +697,7 @@ def _prepare_file_relationship_projection(
                 })
 
     symbol_projection = (
-        _prepare_symbol_projection(
+        _symbol_context(
             target_path, target_tree, target_source or "", target_module,
             exported, tracked, checkout, symbol, limit, target_sha256,
         ) if symbol is not None and target_tree is not None else None
