@@ -160,7 +160,36 @@ def _skill_candidate(
 
 def _select_skill(
     target: Path, *, harness: str | None, scope: str, skill_path: Path | None,
+    package_skill: bool = False,
 ) -> dict[str, Any]:
+    if package_skill:
+        if skill_path is not None or harness is not None or scope != "any":
+            raise ValueError("--package-skill is separate from --skill-path, --harness and installed scope selection")
+        source, fingerprint = _package_source()
+        if source is None or fingerprint is None:
+            raise ValueError("executing package has no readable using-sensemaking Skill source")
+        # This is a deliberate explicit source load, not an installed harness
+        # copy. Do not consult install records or discover/modify installations.
+        return {
+            "entry_skill": ENTRY_SKILL,
+            "harness": None,
+            "scope": "package",
+            "explicit": True,
+            "selection_basis": "EXECUTING_PACKAGE_SOURCE",
+            "source_kind": "packaged" if source.parent.name == "skill_trees" else "source_checkout",
+            "root": str(source.parent),
+            "skill_dir": str(source),
+            "skill_md": str(source / "SKILL.md"),
+            "record_path": None,
+            "record_problem": None,
+            "recorded": None,
+            "currency": "CURRENT_WITH_PACKAGE_SOURCE",
+            "tree_sha256": _tree_digest(fingerprint),
+            "source_comparison": {"available": True, "path": str(source), "matches": True},
+            "version_mismatch": False,
+            "recorded_tree_matches": False,
+            "loaded_skill_identity": "NOT_OBSERVED",
+        }
     if skill_path is not None:
         candidate_path = skill_path.expanduser().resolve()
         if candidate_path.is_file():
@@ -186,7 +215,7 @@ def _select_skill(
         raise ValueError(
             "no installed using-sensemaking Skill found. Run "
             "`sensemaking-skills setup-skills --target <harness>` first, or pass "
-            "--skill-path."
+            "--skill-path or --package-skill for explicit source loading."
         )
     if len(candidates) > 1:
         listing = "; ".join(
@@ -301,8 +330,11 @@ def _prompt(
         "Perform a bounded repository orientation and identify the most "
         "consequential open question worth pursuing."
     )
+    package_selected = skill.get("selection_basis") == "EXECUTING_PACKAGE_SOURCE"
     lines = [
-        f"Use the installed Sensemaking entrypoint Skill at {skill['skill_md']}.",
+        (f"Explicitly load the Sensemaking entrypoint Skill from the executing package source at {skill['skill_md']}."
+         if package_selected else
+         f"Use the installed Sensemaking entrypoint Skill at {skill['skill_md']}."),
         "Verify actual loaded Skill identity where the host exposes it; otherwise disclose unknown.",
         f"Target repository: {target}",
     ]
@@ -316,6 +348,13 @@ def _prompt(
         f"Question: {asked}",
         "",
     ])
+    if package_selected:
+        lines.extend([
+            "This source is not a harness-installed or automatically loaded Skill.",
+            "Use the named source and its available sibling Skill references explicitly.",
+            "If the host cannot read/load that source, disclose the limitation; do not claim native invocation.",
+            "",
+        ])
     entry_documents = inventory.get("entry_documents") or []
     if entry_documents:
         lines.append("Start with these entry documents: " + ", ".join(entry_documents))
@@ -468,10 +507,13 @@ def _render_markdown(payload: dict[str, Any]) -> str:
         "",
         f"Sensemaking knowledge pack: {'present' if inventory['sensemaking_knowledge_present'] else 'absent'}",
         "",
-        "## Installed Skill",
+        ("## Explicit package Skill source" if skill.get("selection_basis") == "EXECUTING_PACKAGE_SOURCE"
+         else "## Installed Skill"),
         "",
         f"- Path: `{skill['skill_md']}`",
-        f"- Harness: `{skill['harness']}` ({skill['scope']})",
+        (f"- Source kind: `{skill['source_kind']}`; no harness installation selected"
+         if skill.get("selection_basis") == "EXECUTING_PACKAGE_SOURCE"
+         else f"- Harness: `{skill['harness']}` ({skill['scope']})"),
         f"- Currency: `{skill['currency']}`",
         f"- Package version: `{__version__}`",
     ])
@@ -567,6 +609,7 @@ def prepare_handoff(
     expected_source_ref: str | None = None,
     resume_from: tuple[str, ...] = (),
     resume_claims: tuple[str, ...] = (),
+    package_skill: bool = False,
 ) -> dict[str, Any]:
     """Write a verified handoff and return its payload."""
 
@@ -585,6 +628,7 @@ def prepare_handoff(
         harness=harness,
         scope=scope,
         skill_path=Path(skill_path) if skill_path is not None else None,
+        package_skill=package_skill,
     )
     continuity = {"inventory": continuity_inventory(target),
                   "selected_receipts": selected_receipts(target, resume_from)}
@@ -623,7 +667,9 @@ def prepare_handoff(
         "action_authorized": False,
         "limits": list(_LIMITS) + ([
             "Selected claims are bounded authored records from explicit regular pack paths at sampled target HEAD; no working-tree bytes or derived index. Pack-wide and cross-pack admission, cited evidence, relevance, semantic currentness and authority are not verified.",
-        ] if resume_claims else []),
+        ] if resume_claims else []) + ([
+            "Explicit package-source selection is not harness installation or native loading. The legacy installed_skill field identifies the selected source in this mode; its digest describes the available entry tree, not a verified commit or loaded bytes.",
+        ] if package_skill else []),
     }
     payload["prompt"] = _prompt(
         skill, target, output_dir, question,
