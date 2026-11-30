@@ -1,0 +1,267 @@
+"""Explicit two-tree developmental re-entry over selected historical evidence.
+
+A valid receipt is a historical assertion. Compare its declared end commit
+with the sampled target only when its current committed bytes match the
+validated receipt. This does not establish historical completion, current
+applicability, verification, strategic precedence or permission.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+import re
+from typing import Any
+
+from .reentry_context import selected_committed_claims
+from .semantic_architecture.knowledge_architecture import is_repository_file_path
+from .semantic_architecture.source_access import (
+    _local_evidence_path, commit_ancestry_status, committed_file_entries,
+)
+from .semantic_architecture.worktree_context import guarded_git_text
+
+_MAX_PATHS = 40
+_MAX_RECEIPT_BYTES = 256 * 1024
+_COMMIT = re.compile(r"[0-9a-f]{40}\Z")
+_ABSENT_AT_ADDRESS = {"ABSENT_FROM_TREE", "CLAIM_NOT_FOUND"}
+_LIMITS = (
+    "Receipt validation is against the target working tree; comparison requires identical bytes at sampled TARGET.",
+    "The receipt's declared end_ref identifies the BASE operand, not proof that its assertions describe that revision.",
+    "Ancestry and two-tree entry comparison are independent. Missing or shallow history is not a negative ancestry witness.",
+    "Only selected receipt references and explicitly nominated claim evidence/authority paths are compared.",
+    "Entry identity compares committed Git object IDs and file modes, not file contents, diff meaning or runtime behavior.",
+    "Claim comparison uses the same literal pack#ID address. Absence there is not repository-wide removal or relocation evidence.",
+    "Unreturned receipt fields, paths beyond the bound, unsupported references, nonregular entries and unavailable source are not assessed.",
+    "No automatic selection, re-warrant, current applicability, historical verification, semantic truth or action authorization.",
+)
+
+
+def _receipt_anchor(root: Path, target_ref: str, receipt: dict[str, Any]) -> str:
+    if receipt["validation"] != "VALID" or receipt["projection_status"] != "AVAILABLE":
+        return "RECEIPT_NOT_VALIDATED"
+    try:
+        entry = committed_file_entries(root, target_ref, (receipt["path"],))[receipt["path"]]
+        if entry["status"] != "REGULAR_FILE":
+            return str(entry["status"])
+        oid = entry["git_object"]
+        size = int(guarded_git_text(root, "cat-file", "-s", oid).strip())
+        if size > _MAX_RECEIPT_BYTES:
+            return "COMMITTED_RECEIPT_EXCEEDS_BOUND"
+        raw = guarded_git_text(root, "cat-file", "blob", oid, errors="strict").encode("utf-8")
+        if len(raw) != size:
+            return "COMMITTED_RECEIPT_NOT_INSPECTABLE"
+        return "MATCH" if hashlib.sha256(raw).hexdigest() == receipt["sha256"] else "MISMATCH"
+    except (OSError, ValueError, UnicodeError):
+        return "NOT_ASSESSED"
+
+
+def _literal_reference(value: Any, *, authored_evidence: bool = False) -> str | None:
+    if not isinstance(value, str):
+        return None
+    if value.startswith("file:"):
+        path = _local_evidence_path(value)
+    elif authored_evidence:
+        return None
+    else:
+        path = value
+    if (not path or len(path) > 1024 or not is_repository_file_path(path)
+            or any(ord(ch) < 32 or 0xD800 <= ord(ch) <= 0xDFFF for ch in path)
+            or "#" in path):
+        return None
+    return path
+
+
+def _compare_claim(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
+    status = "NOT_ASSESSED"
+    fields = None
+    if before["status"] == after["status"] == "PROJECTED":
+        old, new = before["claim"], after["claim"]
+        # Compare JSON representations, including type and missing-field
+        # distinctions; do not confuse a pack digest with a focal record.
+        fields = [
+            key for key in sorted(set(old) | set(new))
+            if key not in old or key not in new
+            or json.dumps(old[key], sort_keys=True) != json.dumps(new[key], sort_keys=True)
+        ]
+        status = "AUTHORED_FIELDS_CHANGED" if fields else "AUTHORED_FIELDS_UNCHANGED"
+    elif before["status"] == "PROJECTED" and after["reason"] in _ABSENT_AT_ADDRESS:
+        status = "BASE_ONLY_AT_ADDRESS"
+    elif after["status"] == "PROJECTED" and before["reason"] in _ABSENT_AT_ADDRESS:
+        status = "TARGET_ONLY_AT_ADDRESS"
+    return {
+        "address": after["path"] + "#" + after["claim_id"],
+        "status": status, "changed_authored_fields": fields,
+        "base": before,
+        "target": {key: after[key] for key in (
+            "target_ref", "git_blob", "sha256", "status", "reason",
+        )},
+    }
+
+
+def _reference_inventory(
+    projection: dict[str, Any], claim_rows: list[tuple[str, dict[str, Any]]],
+) -> tuple[dict[str, list[dict[str, str]]], list[dict[str, Any]], dict[str, Any]]:
+    paths: dict[str, list[dict[str, str]]] = {}
+    unsupported: list[dict[str, Any]] = []
+
+    def add(value: Any, origin: str, *, authored_evidence: bool = False) -> None:
+        if value is None:
+            return
+        path = _literal_reference(value, authored_evidence=authored_evidence)
+        if path is None:
+            unsupported.append({"origin": origin, "reference": value})
+            return
+        witness = {"origin": origin, "reference": value}
+        group = paths.setdefault(path, [])
+        if witness not in group:
+            group.append(witness)
+
+    # Explicit nominated records receive the first slots. Preserve both
+    # versions' cited paths, even when the current record drops a reference.
+    for side, row in claim_rows:
+        if row["status"] != "PROJECTED":
+            continue
+        claim = row["claim"]
+        origin = side + ":" + row["claim_id"]
+        for ref in claim.get("evidence_refs", []):
+            add(ref, origin + ":evidence_ref", authored_evidence=True)
+        if claim.get("authority_kind") in {"policy", "code", "test"}:
+            add(claim.get("authority_ref"), origin + ":authority_ref")
+
+    omissions = {
+        key: projection.get(key + "_omitted", 0)
+        for key in ("responsibilities", "findings", "open_questions")
+    }
+    omissions["responsibility_artifact_refs"] = 0
+    omissions["finding_evidence_refs"] = 0
+    for row in projection["responsibilities"]:
+        omissions["responsibility_artifact_refs"] += row["artifact_refs_omitted"]
+        for ref in row["artifact_refs"]:
+            add(ref, "responsibility:" + str(row["id"]))
+    for row in projection["findings"]:
+        omissions["finding_evidence_refs"] += row["evidence_refs_omitted"]
+        for ref in row["evidence_refs"]:
+            add(ref, "finding:" + str(row["id"]))
+    for row in projection["open_questions"]:
+        add(row["durable_ref"], "question:" + str(row["id"]))
+    # goal.source_ref can be an issue or other source rather than a path.
+    # Do not guess its interpretation or include it in this path inventory.
+    return paths, unsupported, omissions
+
+
+def _path_comparison(
+    path: str, origins: list[dict[str, str]], before: dict[str, Any], after: dict[str, Any],
+) -> dict[str, Any]:
+    status = "NOT_ASSESSED"
+    blob_changed = mode_changed = None
+    old, new = before["status"], after["status"]
+    if old == new == "REGULAR_FILE":
+        blob_changed = before["git_object"] != after["git_object"]
+        mode_changed = before["mode"] != after["mode"]
+        status = "CHANGED_AT_PATH" if blob_changed or mode_changed else "UNCHANGED_AT_PATH"
+    elif old == "REGULAR_FILE" and new == "ABSENT_FROM_TREE":
+        status = "BASE_ONLY_AT_PATH"
+    elif new == "REGULAR_FILE" and old == "ABSENT_FROM_TREE":
+        status = "TARGET_ONLY_AT_PATH"
+    elif old == new == "ABSENT_FROM_TREE":
+        status = "ABSENT_FROM_BOTH_TREES"
+    return {
+        "path": path, "origins": origins, "status": status,
+        "base": before, "target": after,
+        "blob_changed": blob_changed, "mode_changed": mode_changed,
+    }
+
+
+def compare_selected_receipts(
+    root: Path, target_ref: str, receipts: list[dict[str, Any]],
+    claims: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Compose selected receipt, claim and source-entry evidence without an index."""
+    if not isinstance(target_ref, str) or not _COMMIT.fullmatch(target_ref):
+        raise ValueError("resume comparison requires an exact target Git HEAD")
+    if Path(guarded_git_text(root, "rev-parse", "--show-toplevel").strip()).resolve() != root:
+        raise ValueError("resume comparison requires the target checkout root")
+    results = []
+    for receipt in receipts:
+        anchor = _receipt_anchor(root, target_ref, receipt)
+        projection = receipt["historical_projection"]
+        base = (projection or {}).get("source_identity", {}).get("end_ref")
+        result: dict[str, Any] = {
+            "receipt_path": receipt["path"], "receipt_sha256": receipt["sha256"],
+            "receipt_at_target": anchor, "base_ref": base, "target_ref": target_ref,
+            "ancestry_status": "UNAVAILABLE", "status": "NOT_ASSESSED",
+            "reason": None, "claim_comparisons": [], "path_comparisons": [],
+        }
+        results.append(result)
+        if anchor != "MATCH":
+            result["reason"] = "RECEIPT_COMMITTED_ANCHOR_UNAVAILABLE"
+            continue
+        if (projection["state"] != "final" or not isinstance(base, str)
+                or not _COMMIT.fullmatch(base)):
+            result["reason"] = "FINAL_RECEIPT_END_REF_REQUIRED"
+            continue
+        try:
+            if guarded_git_text(root, "cat-file", "-t", base).strip() != "commit":
+                raise ValueError("historical ref is not a commit")
+        except (ValueError, OSError):
+            result["reason"] = "HISTORICAL_COMMIT_UNAVAILABLE"
+            continue
+        result["ancestry_status"] = (
+            "SAME_COMMIT" if base == target_ref else commit_ancestry_status(root, base, target_ref)
+        )
+        prior_claims: list[dict[str, Any]] = []
+        claim_status = "NOT_REQUESTED"
+        if claims:
+            addresses = tuple(row["path"] + "#" + row["claim_id"] for row in claims)
+            try:
+                prior_claims = claims if base == target_ref else selected_committed_claims(root, base, addresses)
+                result["claim_comparisons"] = [
+                    _compare_claim(before, after)
+                    for before, after in zip(prior_claims, claims, strict=True)
+                ]
+                claim_status = "OBSERVED"
+            except (ValueError, OSError, UnicodeError):
+                claim_status = "NOT_ASSESSED"
+        result["claim_comparison_status"] = claim_status
+        paths, unsupported, omissions = _reference_inventory(
+            projection, [("BASE", row) for row in prior_claims]
+            + [("TARGET", row) for row in claims],
+        )
+        selected = tuple(paths)[:_MAX_PATHS]
+        result["reference_scope"] = {
+            "path_total": len(paths), "returned_path_count": len(selected),
+            "omitted_path_count": len(paths) - len(selected),
+            "omitted_path_sample": list(paths)[_MAX_PATHS:_MAX_PATHS + 12],
+            "unsupported_reference_count": len(unsupported),
+            "unsupported_reference_sample": unsupported[:12],
+            "receipt_projection_omissions": omissions,
+            "selection_order": "NOMINATED_CLAIM_REFERENCES_THEN_RECEIPT_REFERENCES",
+        }
+        try:
+            before = committed_file_entries(root, base, selected)
+            after = before if base == target_ref else committed_file_entries(root, target_ref, selected)
+        except (ValueError, OSError, UnicodeError):
+            result["reason"] = "COMMITTED_ENTRY_COMPARISON_UNAVAILABLE"
+            continue
+        rows = [_path_comparison(path, paths[path], before[path], after[path]) for path in selected]
+        result["path_comparisons"] = rows
+        counts: dict[str, int] = {}
+        for row in rows:
+            counts[row["status"]] = counts.get(row["status"], 0) + 1
+        result["path_status_counts"] = counts
+        result["status"] = "OBSERVED"
+        # Successful inspection does not imply complete historical evidence.
+        result["partial"] = bool(
+            any(omissions.values()) or len(paths) > len(selected) or unsupported
+            or any(row["status"] == "NOT_ASSESSED" for row in rows)
+            or claim_status == "NOT_ASSESSED"
+            or any(row["status"] == "NOT_ASSESSED" for row in result["claim_comparisons"])
+        )
+    return {
+        "basis": "EXPLICIT_RECEIPT_END_REF_AND_SAMPLED_TARGET_COMMITTED_TREES",
+        "target_ref": target_ref, "receipts": results,
+        "semantic_currentness_established": False,
+        "historical_verification_established": False,
+        "action_authorized": False,
+        "limits": list(_LIMITS),
+    }
