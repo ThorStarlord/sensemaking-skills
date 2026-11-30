@@ -29,7 +29,7 @@ from .source_syntax import (
     _SYMBOL, _import_bindings, _import_from_base,
     _match_guard_consumer_references, _module_for_path,
     _package_for_path as _package_for_path,
-    _reference_nodes, _safe_path, _visible_call_sites,
+    _parse_python_source, _reference_nodes, _safe_path, _visible_call_sites,
 )
 from .verification_scenarios import build_guard_scenarios, compare_guard_scenarios
 
@@ -318,6 +318,142 @@ def _test_reference_candidates(
             item["kinds"].append(kind)
         item["evidence_refs"].append(f"file:{path}:line:{line}")
     return list(by_scope.values())
+
+
+def build_changed_test_reference_set(
+    before: Mapping[str, bytes | None], after: Mapping[str, bytes],
+    focuses: Iterable[tuple[str, str]], *, limit: int,
+) -> dict[str, Any]:
+    """Inspect direct test syntax in supplied, verified changed Python files only.
+
+    Reuse the committed test-scope grouping and import/reference primitives.
+    No repository acquisition, indexing, collection or execution is performed.
+    BASE and candidate observations are independent, not inferred coverage.
+    """
+    if not 1 <= limit <= _MAX_LIMIT or set(before) != set(after):
+        raise ValueError("changed test evidence requires matching bounded source operands")
+    selected = list(focuses)
+    if (not 1 <= len(selected) <= 8 or len(set(selected)) != len(selected)
+            or any(path not in after or not _SYMBOL.fullmatch(symbol)
+                   for path, symbol in selected)):
+        raise ValueError("changed test evidence requires distinct changed source focuses")
+    test_paths = sorted(path for path in after if path.startswith("tests/") and path.endswith(".py"))
+    cache: dict[tuple[str, bytes], tuple[ast.Module | None, str | None]] = {}
+
+    def parsed(path: str, raw: bytes) -> tuple[ast.Module | None, str | None]:
+        key = (path, raw)
+        if key not in cache:
+            try:
+                _, tree = _parse_python_source(raw, path)
+            except (UnicodeError, SyntaxError, ValueError, RecursionError) as exc:
+                cache[key] = (None, str(exc)[:240])
+            else:
+                cache[key] = (tree, None)
+        return cache[key]
+
+    def side(files: Mapping[str, bytes | None], path: str, symbol: str,
+             origin: str) -> dict[str, Any]:
+        raw = files[path]
+        target_status = "ABSENT_SOURCE"
+        target_reason = None
+        module = _module_for_path(path)
+        if raw is not None:
+            tree, target_reason = parsed(path, raw)
+            if tree is None:
+                target_status = "NOT_ASSESSED"
+            elif not module or sum(
+                isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+                and node.name == symbol for node in tree.body
+            ) != 1:
+                target_status = "TARGET_DEFINITION_NOT_UNIQUE"
+            else:
+                target_status = "OBSERVED_SYNTAX"
+        candidates: list[dict[str, Any]] = []
+        inventory: list[dict[str, Any]] = []
+        total = 0
+        partial = False
+        for other in test_paths:
+            test_raw = files[other]
+            digest = hashlib.sha256(test_raw).hexdigest() if test_raw is not None else None
+            row: dict[str, Any] = {"path": other, "source_sha256": digest}
+            inventory.append(row)
+            if test_raw is None:
+                row["status"] = "ABSENT_SOURCE"
+                continue
+            if other == path:
+                row["status"] = "FOCAL_FILE_EXCLUDED"
+                continue
+            if target_status != "OBSERVED_SYNTAX":
+                row["status"] = "TARGET_NOT_ASSESSED"
+                continue
+            test_tree, reason = parsed(other, test_raw)
+            if test_tree is None:
+                row.update(status="NOT_ASSESSED", reason=reason)
+                partial = True
+                continue
+            bindings: set[int] = set()
+            names, modules, star = _import_bindings(
+                other, test_tree, module, symbol, binding_lines=bindings,
+            )
+            refs = _reference_nodes(test_tree, symbol, names, modules)
+            found = _test_reference_candidates(other, test_tree, refs)
+            total += len(found)
+            row.update(
+                status="OBSERVED_SYNTAX", star_import_observed=star,
+                consumer_import_lines=sorted(bindings)[:limit],
+                consumer_import_line_total=len(bindings),
+                test_candidate_total=len(found),
+            )
+            partial = partial or star or len(bindings) > limit
+            for item in found[:max(0, limit - len(candidates))]:
+                lines = item["reference_lines"]
+                evidence = list(dict.fromkeys(item["evidence_refs"]))
+                clipped = len(lines) > limit or len(evidence) > limit
+                partial = partial or clipped
+                candidates.append({
+                    **item,
+                    "reference_lines": lines[:limit],
+                    "evidence_refs": evidence[:limit],
+                    "reference_line_total": len(lines),
+                    "truncated": clipped,
+                    "source_sha256": digest,
+                    "origin": origin,
+                    "pytest_target": f'{other}::{item["test_name"]}',
+                    "execution_status": "NOT_RUN",
+                })
+        truncated = total > len(candidates)
+        partial = partial or truncated
+        status = ("NOT_ASSESSED" if target_status != "OBSERVED_SYNTAX" else
+                  "PARTIAL" if partial else "OBSERVED_SYNTAX")
+        return {
+            "origin": origin,
+            "target_source_sha256": hashlib.sha256(raw).hexdigest() if raw is not None else None,
+            "target_status": target_status, "target_reason": target_reason,
+            "status": status, "files": inventory, "test_candidates": candidates,
+            "test_candidate_total": total if target_status == "OBSERVED_SYNTAX" else None,
+            "test_candidate_omitted": total - len(candidates) if target_status == "OBSERVED_SYNTAX" else None,
+            "truncated": truncated or any(item["truncated"] for item in candidates),
+        }
+
+    return {
+        "scope": "NOMINATED_FOCUSES_CHANGED_TEST_FILE_SYNTAX",
+        "changed_test_paths": test_paths,
+        "focuses": [
+            {"path": path, "symbol": symbol,
+             "base": side(before, path, symbol, "COMMITTED_BASE"),
+             "candidate": side(after, path, symbol, "DISPOSABLE_CANDIDATE_OVERLAY")}
+            for path, symbol in selected
+        ],
+        "tests_executed": False, "coverage_established": False,
+        "candidate_bytes_indexed": False, "action_authorized": False,
+        "limits": [
+            "Only supplied changed tests/*.py descendants and distinct nominated changed Python source definitions are inspected; unchanged tests are outside this projection.",
+            "Named imports and simple alias references grouped within existing lexical test function/method ranges are syntactic candidates, not pytest collection, runtime binding or behavior.",
+            "No package re-export, star-import resolution, fixture, helper, parameterization, dynamic dispatch or guard-to-test mapping is established; missing candidates are not evidence of no verification obligation.",
+            "Each side retains its own target and test-file fingerprints. No inference of equivalence, removal, coverage or sufficient verification across sides.",
+            "Candidate pytest node labels are inspection pointers only; the existing BASE verification invocation is unchanged. No tests or candidate code are executed.",
+        ],
+    }
 
 
 def _package_reexport_routes(

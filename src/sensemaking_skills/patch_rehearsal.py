@@ -32,7 +32,8 @@ from .semantic_architecture.prospective_source import (
 )
 from .semantic_architecture.prospective_stage import project_call_contract_stage
 from .semantic_architecture.source_relationships import (
-    build_committed_direct_reference_set, build_source_relationship_set,
+    build_changed_test_reference_set, build_committed_direct_reference_set,
+    build_source_relationship_set,
 )
 from .semantic_architecture.verification_plan import (
     build_prospective_verification_set, build_verification_plan,
@@ -822,6 +823,7 @@ def rehearse_patch(
                     "verified_call_references", None,
                 )
         verification_set = None
+        changed_test_evidence = None
         verification_sources = {}
         if include_verification_plan:
             selected_focuses = (
@@ -874,6 +876,13 @@ def rehearse_patch(
                     "guard_comparison": guard["symbol_guard_comparison"],
                 })
             verification_set = build_prospective_verification_set(verification_rows)
+            if any(path.startswith("tests/") for path in candidate_python_sources):
+                changed_test_evidence = build_changed_test_reference_set(
+                    {path: before[path] for path in candidate_python_sources},
+                    candidate_python_sources,
+                    [(row["path"], row["symbol"]) for row in verification_rows],
+                    limit=limit,
+                )
         invariant_contexts = None
         unchanged_sources: dict[str, bytes | None] | None = None
         if include_unchanged_contract_consumers:
@@ -1108,6 +1117,10 @@ def rehearse_patch(
                 **verification_set, "base_ref": sha,
                 "patch_sha256": hashlib.sha256(patch).hexdigest(),
             }} if verification_set is not None else {}),
+            **({"candidate_changed_test_evidence": {
+                **changed_test_evidence, "base_ref": sha,
+                "patch_sha256": hashlib.sha256(patch).hexdigest(),
+            }} if changed_test_evidence is not None else {}),
             **({"possibility_context": possibility_context}
                if possibility is not None else {}),
             **({"candidate_claim_evidence": {

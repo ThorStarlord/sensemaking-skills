@@ -2465,10 +2465,26 @@ membership. The optional invocation subsumes function candidates under
 returned file targets without erasing the per-focus evidence. A newly added
 file has no BASE source plan; its candidate guards and review context remain
 available. Missing symbols, partial guard comparisons, truncation and every
-BASE plan's own gaps remain explicit. No candidate test discovery, test
-generation, execution, coverage, sufficiency, migration order, semantic
-truth or authority is inferred. Use the union for inspection and candidate
-selection, not as a mandatory or complete verification set.
+BASE plan's own gaps remain explicit. The BASE verification union does not
+discover candidate tests or infer test generation, execution, coverage,
+sufficiency, migration order, semantic truth or authority. Use the union
+for inspection and candidate selection, not as a mandatory or complete
+verification set.
+
+When the verified patch also changes Python files under `tests/`, the
+same option returns a separate `candidate_changed_test_evidence` projection.
+Each nominated changed Python focus retains independent BASE and candidate
+target fingerprints, definition availability, changed test-file fingerprints
+and bounded direct named-import/alias references grouped within lexical
+test function/method ranges. A new source or test file has explicitly absent
+BASE bytes. Missing/ambiguous definitions, unparseable files, star imports
+and bounded omissions are disclosed; absence of returned references is not
+absence of verification obligations. Unchanged tests, package re-exports,
+fixtures, indirect behavior and pytest collection are outside this projection.
+Candidate node labels are source inspection pointers, not executable tests or
+coverage; the existing BASE plan and its suggested invocation remain unchanged.
+No candidate bytes are indexed or executed. Patches with no changed Python
+test files omit this additional section.
 
 ### Opt-in prospective reviewed claim evidence
 
