@@ -51,6 +51,7 @@ jobs:
           raw = Path(sys.argv[1]).read_bytes()
           check = json.loads(Path(sys.argv[2]).read_bytes())
           assert check["code"] == "SEMANTIC_KNOWLEDGE_PROPOSAL_VALID", check
-          assert check["proposal_sha256"] == hashlib.sha256(raw).hexdigest()
+          assert check["claims_checked"] == 2 and check["relations_checked"] == 3, check
+          assert raw == Path("artifacts/history/direction-sensitive-evidence-draft.json").read_bytes()
           print("FINAL_PREFLIGHT", json.dumps({"sha256": hashlib.sha256(raw).hexdigest(), "claims": check["claims_checked"], "relations": check["relations_checked"]}), flush=True)
           PY
