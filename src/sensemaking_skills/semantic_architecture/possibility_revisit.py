@@ -96,20 +96,41 @@ def parse_revisit_condition(condition: str) -> dict[str, Any]:
     }
 
 
-def _claims_at_commit(root: Path, sha: str) -> dict[str, dict[str, Any]]:
-    names = guarded_git_text(
-        root, "ls-tree", "-r", "-z", "--name-only", sha, "--", ".sensemaking/knowledge"
+def _claims_at_commit(
+    root: Path, sha: str, *,
+    pack_cache: dict[tuple[str, str], Any] | None = None,
+) -> dict[str, dict[str, Any]]:
+    entries = guarded_git_text(
+        root, "ls-tree", "-r", "-z", sha, "--", ".sensemaking/knowledge"
     ).split("\x00")
     claims: dict[str, dict[str, Any]] = {}
-    for name in filter(None, names):
+    for entry in filter(None, entries):
+        metadata, separator, name = entry.partition("\t")
+        if not separator:
+            raise ValueError(f"invalid committed knowledge tree entry at {sha}")
         if not name.endswith(".json"):
             continue
-        raw = guarded_git_text(root, "show", f"{sha}:{name}")
-        try:
-            data = json.loads(raw)
-        except json.JSONDecodeError as exc:
-            raise ValueError(f"knowledge file is not valid JSON at {sha}: {name}") from exc
-        for record in data.get("claims", []) if isinstance(data, dict) else []:
+        # Reuse only an exact regular-file blob at the same literal path in
+        # this comparison. Unusual tree entries keep the original read path.
+        # Neither a changed-path list nor a matching claim ID proves identity.
+        key = (name, metadata)
+        reusable = pack_cache is not None and re.fullmatch(
+            r"100(?:644|755) blob (?:[0-9a-f]{40}|[0-9a-f]{64})", metadata,
+        ) is not None
+        if reusable and pack_cache is not None and key in pack_cache:
+            records = pack_cache[key]
+        else:
+            raw = guarded_git_text(root, "show", f"{sha}:{name}")
+            try:
+                data = json.loads(raw)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"knowledge file is not valid JSON at {sha}: {name}") from exc
+            records = data.get("claims", []) if isinstance(data, dict) else []
+            if reusable and pack_cache is not None:
+                pack_cache[key] = records
+        # Always reconstruct and check the full claim inventory per revision.
+        # The cached decoded records are read-only operands, never admissions.
+        for record in records:
             identifier = record.get("id")
             if not isinstance(identifier, str) or not identifier:
                 raise ValueError(f"knowledge file has an invalid claim id at {sha}: {name}")
@@ -312,11 +333,14 @@ def build_candidate_reconsiderations(
         path for path in (_normalized_path(str(item)) for item in changed_paths)
         if path is not None
     )
-    base_claims = _claims_at_commit(root, base_sha)
-    target_claims = (
-        base_claims if base_sha == target_sha or explicit_paths is not None
-        else _claims_at_commit(root, target_sha)
-    )
+    if base_sha == target_sha or explicit_paths is not None:
+        base_claims = target_claims = _claims_at_commit(root, base_sha)
+    else:
+        # A comparison-local cache avoids repeat Git reads and JSON decoding
+        # of immutable shared pack operands, without sharing revision indexes.
+        pack_cache: dict[tuple[str, str], Any] = {}
+        base_claims = _claims_at_commit(root, base_sha, pack_cache=pack_cache)
+        target_claims = _claims_at_commit(root, target_sha, pack_cache=pack_cache)
     symbol_cache: dict[tuple[str, str], dict[str, Any]] = {}
     evaluations: list[dict[str, Any]] = []
     unconditioned = 0
