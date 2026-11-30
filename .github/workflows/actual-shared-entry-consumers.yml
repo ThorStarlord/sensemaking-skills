@@ -1,0 +1,71 @@
+name: Actual shared committed entry consumers
+on:
+  push:
+    branches:
+      - claude/verify-shared-entry-acquisition-20261130
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compare existing consumers over actual committed history
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          export TARGET="$RUNNER_TEMP/target"
+          git worktree add --detach "$TARGET" 472da3dfe54db5d0770f600734127a4ca5cfcf51
+          git diff 16c9c51bbe7c247af154d3d247cc0f2aa75148aa 9c72f8b29227aa57cb71c49a63d7cb9752134b5f -- > "$RUNNER_TEMP/actual.patch"
+          cat > "$RUNNER_TEMP/check.py" <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture.source_access import committed_regular_file_status, committed_file_entries
+          from sensemaking_skills.semantic_architecture.source_relationships import build_source_route_comparison, build_source_review_comparison
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          root=Path(os.environ["TARGET"])
+          tmp=Path(os.environ["RUNNER_TEMP"])
+          b="6a89e6cd7c1e138f7e04cbcd16c90b03b421f73e"
+          t="7eae25dbf5f29280b1c1473d0c41c43839f7b034"
+          src="src/sensemaking_skills/semantic_architecture/"
+          paths=(src+"source_access.py",src+"knowledge_sources.py",src+"source_relationships.py",src.rstrip("/"),"README.md")
+          entries={}
+          for ref in (b,t):
+              expected={p:committed_regular_file_status(root,ref,p) for p in paths}
+              got=committed_file_entries(root,ref,paths)
+              for path, row in got.items():
+                  raw=subprocess.check_output(["git","-C",str(root),"--literal-pathspecs","ls-tree","-z","--full-tree",ref,"--",path])
+                  expected_tree="ABSENT_FROM_TREE" if not raw else ("REGULAR_FILE" if raw.split(b" ",2)[0] in (b"100644",b"100755") else "NOT_REGULAR_FILE")
+                  assert row["status"]==expected[path]==expected_tree,(ref,path,row,expected_tree)
+              entries[ref]=got
+          assert entries[b][paths[0]]["status"]=="ABSENT_FROM_TREE"
+          assert entries[t][paths[0]]["status"]=="REGULAR_FILE"
+          routes=[build_source_route_comparison(root,b,t,src+"source_relationships.py",src+"source_access.py"),build_source_route_comparison(root,b,t,src+"source_relationships.py",src+"knowledge_sources.py"),build_source_route_comparison(root,t,t,src+"source_relationships.py",src+"source_access.py")]
+          reviews=[build_source_review_comparison(root,b,t,src+"source_access.py",limit=10),build_source_review_comparison(root,b,t,src+"source_relationships.py",limit=10,symbol="build_source_relationships")]
+          rehearsal=rehearse_patch(repo=root,ref="16c9c51bbe7c247af154d3d247cc0f2aa75148aa",patch_file=tmp/"actual.patch",possibility="poss:verification-plan-from-direct-references",limit=20)
+          def normalize(value):
+              if isinstance(value, dict):
+                  return {k:normalize(v) for k,v in value.items() if k not in ("index_path","index_state","build_source","source_checkout","repo_root","root")}
+              if isinstance(value, list):
+                  return [normalize(v) for v in value]
+              if isinstance(value,str):
+                  import re
+                  return re.sub(r"/tmp/sensemaking-index-[^/]+","/tmp/sensemaking-index-<run>",value)
+              return value
+          out=normalize({"entries":entries,"routes":routes,"reviews":reviews,"rehearsal":rehearsal})
+          (tmp/(sys.argv[1]+".json")).write_text(json.dumps(out,sort_keys=True))
+          if sys.argv[1]=="new":
+              old=json.loads((tmp/"old.json").read_text())
+              assert old==out, [k for k in old if old[k]!=out[k]]
+              print("ACTUAL_SHARED_ENTRY_COMPATIBILITY",len(entries)*len(paths),len(routes),len(reviews),len(rehearsal["files"]),flush=True)
+              print("REAL_ROUTE_STATUSES",[x["comparison_status"] for x in routes],flush=True)
+          PY
+          PYTHONPATH="$TARGET/src" python "$RUNNER_TEMP/check.py" old
+          PYTHONPATH="$GITHUB_WORKSPACE/src" python "$RUNNER_TEMP/check.py" new
