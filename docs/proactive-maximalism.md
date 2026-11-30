@@ -327,9 +327,48 @@ a new orchestration layer, default router, policy hierarchy, score, master
 artifact or mandatory approval procedure. Ordinary construction remains the
 default outside an explicitly selected experimental epic.
 
-This record establishes an owner-approved proposal for experimental use,
-not an executed epic, successful trial, measured cost advantage, independent
-cognitive benefit or accepted methodology revision.
+The original owner endorsement established permission to try this posture,
+not its empirical qualification. The subsequent experience is recorded below.
+
+## 8. First three-epic reconciliation (2026-11-30)
+
+The [comparative experience and reconciliation](../artifacts/history/2026-11-30-proactive-maximalism-three-epic-reconciliation.md)
+records the first three construction epics and their local reviews:
+developmental continuity, generative architectural development and autonomous
+strategic discovery. Actual returning use, prospective verification
+composition, shared source acquisition and independent source-addition
+rehearsal were realized and exercised on repository history. A previously
+undetected batch-entry omission was corrected. In one three-focus rehearsal
+the corresponding evidence payloads were preserved while parse calls fell
+from 9234 to 3120; this is a mechanical observation, not total development
+cost or causal benefit.
+
+**Experimental disposition:** retain the principles with the following
+conditional refinements, without promoting them to default methodology:
+
+- Optimize the largest coherent warranted transformation, not maximal
+  activity or scope. Reconsider the adjacent possible after actual use, and
+  preserve a cheap direct path when it dominates.
+- When composition changes the evidence-acquisition boundary, compare
+  consequential interacting selections with independently qualified source
+  observations. Preserve unknowns; omitted observations are not absence.
+- Remove unnecessary prerequisites where actual use reveals them; never
+  manufacture knowledge or learning artifacts as admission requirements for
+  otherwise warranted domain construction.
+- Evaluate repeated mechanical work separately from total cost and net
+  developmental value. Reconcile material consequences during an epic,
+  compare experiences where useful, and stop when further scope lacks warrant.
+
+The three epics are related experiences by the same assistant in one
+repository, not a controlled comparative trial. A rival explanation remains
+that the observed progress is good Value-Directed Continuous Construction
+over a longer horizon. Independent beneficiary improvement, comparative
+decision quality, total cost advantage and generalization remain unqualified.
+There is no required number of epics, new controller or canonical Skill
+promotion. Future explicit use should record a credible narrower alternative
+before a consequential scope choice when useful and feasible, then retain
+actual outcomes and counterevidence.
+
 
 ---
 
