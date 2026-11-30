@@ -26,7 +26,8 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
           python -m venv "$RUNNER_TEMP/source-env"
           "$RUNNER_TEMP/source-env/bin/python" -m pip install 'click==8.1.8' 'PyYAML==6.0.2'
-          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheel" .
+          git worktree add --detach "$RUNNER_TEMP/wheel-source" "$BASE"
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheel" "$RUNNER_TEMP/wheel-source"
           python - <<'PY'
           import hashlib,json,os,re,subprocess
           from pathlib import Path
@@ -63,8 +64,8 @@ jobs:
               assert h["installed_skill"]["selection_basis"]=="EXECUTING_PACKAGE_SOURCE"
               assert not h["action_authorized"] and not h["semantic_truth_established"]
               assert q["possibility_ecology"]["focus"]["claim_id"]=="poss:verified-first-use-handoff"
-              print("ACTUAL_SOURCE_KEYS="+json.dumps({"mode":mode,"query_keys":sorted(q),"method_keys":sorted(q.get("method_context",{}))}))
-              method=q.get("method_context") or q.get("decision_method_context")
+              print("ACTUAL_SOURCE_KEYS="+json.dumps({"mode":mode,"query_keys":sorted(q),"method_keys":sorted(q.get("method_precedents",{}))}))
+              method=q["method_precedents"]
               assert isinstance(method,dict),q.keys()
               nominated=method["nominated_methods"]["results"][0]
               assert nominated["status"]=="PROJECTED",nominated
