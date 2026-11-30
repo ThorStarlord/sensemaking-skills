@@ -2073,8 +2073,13 @@ a behavior-surface difference is not proof of semantic change.
 Missing/non-regular tree entries and unavailable
 symbol contexts are not compared as empty inventories. Per-side source
 truncation propagates to the review packet. The comparison reads committed
-bytes only, including when `--include-worktree` is enabled. No new dependency
-resolution, runtime call graph, semantic diff or impact verdict is produced.
+bytes only, including when `--include-worktree` is enabled. Within each
+revision, the file-level and selected-symbol projections consume one streamed
+Python source scan, retaining their independent counts, bounds and evidence.
+The separate package re-export discovery prepass remains necessary to know
+the routes before inspecting consumers; there is no repository-wide AST cache.
+No new dependency resolution, runtime call graph, semantic diff or impact
+verdict is produced.
 
 For **prospective** review, opt in to the already reviewed goal-linked candidate
 opportunities without promoting them to existing capabilities or selected work:
