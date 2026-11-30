@@ -1,0 +1,45 @@
+name: Actual returning development context
+on:
+  push:
+    branches:
+      - claude/verify-returning-developmental-use-20261130
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Recover selected historical verification and developmental knowledge
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" 472da3dfe54db5d0770f600734127a4ca5cfcf51
+          export TARGET="$RUNNER_TEMP/target"
+          sensemaking-skills handoff --repo "$TARGET" --skill-path "$TARGET/skills/using-sensemaking" --output "$RUNNER_TEMP/handoff" --question "Which real engineering intervention can use the retained verification and developmental continuity evidence?" --resume-from .sensemaking/receipts/2026-11-30-proactive-maximalism-developmental-continuity.session.yaml --resume-from .sensemaking/receipts/2026-11-28-verification-plan.session.yaml --resume-claim .sensemaking/knowledge/developmental-continuity.json#cap:revision-aware-developmental-reentry --resume-claim .sensemaking/knowledge/developmental-continuity.json#cap:composed-developmental-knowledge-evolution --resume-claim .sensemaking/knowledge/verification-plan.json#poss:verification-plan-from-direct-references --resume-claim .sensemaking/knowledge/source-context-verification-route.json#verification:source-relationship-guard-hosted-reentry --compare-resume --compare-resume-knowledge --json > "$RUNNER_TEMP/result.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=json.loads((Path(os.environ["RUNNER_TEMP"])/"result.json").read_text())
+          c=p["continuity"]
+          for row in c["revision_comparison"]["receipts"]:
+              print("RETURNING_SOURCE",json.dumps({k:row.get(k) for k in ("receipt_path","receipt_at_target","base_ref","ancestry_status","status","path_status_counts","partial")}),flush=True)
+              print("RETURNING_CHANGED_PATHS",json.dumps([r["path"] for r in row["path_comparisons"] if r["status"]!="UNCHANGED_AT_PATH"]),flush=True)
+          for row in c["indexed_claim_evolution"]["comparisons"]:
+              print("RETURNING_EVOLUTION",json.dumps({k:row.get(k) for k in ("base_ref","status","partial")}),flush=True)
+              if row["evolution"]:
+                  e=row["evolution"]
+                  print("RETURNING_FOCUS",json.dumps(e["focus_counts"]),flush=True)
+                  print("RETURNING_ADDED_RELATIONS",json.dumps([(r["id"],r["after"]["subject"],r["after"]["object"]) for r in e["direct_authored_relations"]["added"]]),flush=True)
+          from sensemaking_skills.workspace_knowledge import run_verification_plan
+          for path,symbol in [("src/sensemaking_skills/semantic_architecture/source_relationships.py","build_source_relationships"),("src/sensemaking_skills/semantic_architecture/source_access.py","committed_file_entries"),("src/sensemaking_skills/semantic_architecture/source_access.py","committed_regular_file_status")]:
+              x=run_verification_plan(repo=os.environ["TARGET"],ref="472da3dfe54db5d0770f600734127a4ca5cfcf51",path=path,symbol=symbol,inspection_focus=True,limit=50)
+              print("RETURNING_VERIFICATION",json.dumps({"path":path,"symbol":symbol,"counts":x["counts"],"inspection_counts":x["inspection_focus"]["counts"],"workflow_paths":[r["path"] for r in x["workflow_candidates"]]}),flush=True)
+          PY
