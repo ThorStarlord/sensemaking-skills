@@ -135,6 +135,10 @@ even when unchanged, with authored versus non-authored indexed presence,
 existing fingerprint classifications and independently bounded context deltas.
 The original global comparison and optional opportunity evolution are preserved;
 the result supports reinspection, not a verdict or authorization.
+`workspace-changes --base-ref OLD --ref NEW --goal-opportunity-focus goal:ID --json`
+compares authored direct and one-specialized-goal opportunity membership,
+retaining route evidence, separate record presence and independently bounded
+entry, exit and change lists. It does not infer strategic impact or selection.
 For `knowledge-query` and `workspace-query`, `--operation search --query-text TEXT`
 provides opt-in ranked lexical question matching; it never infers semantic
 relevance. Existing `--subject` literal and `--term` OR search are unchanged.

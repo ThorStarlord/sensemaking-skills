@@ -374,6 +374,8 @@ actual outcomes and counterevidence.
 
 The [first Comparative Developmental Judgment observation](../artifacts/history/2026-11-30-proactive-maximalism-comparative-developmental-judgment.md) records a narrower manual-inspection alternative and the actual additional changed-test syntax evidence exposed by a retained prospective verification extension. It distinguishes a source-level opportunity-omission comparison from a controlled comparison of agent judgment or total development costs. The experimental disposition remains unchanged.
 
+The [second comparative observation](../artifacts/history/2026-11-30-proactive-maximalism-generative-strategic-reframing.md) records actual use that redirected an initial reconsideration objective toward goal-oriented opportunity evolution. It distinguishes authored possibility creation, scope membership and realization change, without claiming that the experimental posture caused better judgment.
+
 
 ---
 
