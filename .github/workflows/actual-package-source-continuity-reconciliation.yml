@@ -1,0 +1,60 @@
+name: Actual package-source continuity reconciliation (execution only)
+on:
+  push:
+    branches: [claude/retain-package-source-continuity-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "ec54350d6a5366ec150c9b19bbaf93d8df4d9f80"
+      CANDIDATE: "3ecceb2460eceb425a2dbb8c0f98e086833603fa"
+      PACK: .sensemaking/knowledge/first-use-handoff.json
+      HISTORY: artifacts/history/2026-11-29-package-source-continuity.md
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Exact proposal preflight and committed continuity recall
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/preflight" "$BASE"
+          git -C "$RUNNER_TEMP/preflight" restore --source="$CANDIDATE" --worktree -- "$PACK" "$HISTORY"
+          sensemaking-skills semantic knowledge-proposal-check --repo "$RUNNER_TEMP/preflight" --proposal "$PACK" --json > "$RUNNER_TEMP/preflight.json"
+          sensemaking-skills semantic knowledge-build --repo . --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --db "$RUNNER_TEMP/knowledge.sqlite" --json > "$RUNNER_TEMP/build.json"
+          for subject in poss:verified-first-use-handoff cap:explicit-package-source-handoff observation:actual-package-source-continuity-20261129 cap:source-qualified-sustained-reentry; do
+            sensemaking-skills semantic knowledge-query --db "$RUNNER_TEMP/knowledge.sqlite" --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --operation explain --subject "$subject" --json > "$RUNNER_TEMP/${subject//:/-}.json"
+          done
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);root=Path.cwd();pack=e["PACK"]
+          old=json.loads(subprocess.check_output(["git","show",e["BASE"]+":"+pack]));new=json.loads((root/pack).read_bytes())
+          a,b=[next(c for c in d["claims"] if c["id"]=="poss:verified-first-use-handoff") for d in (old,new)]
+          assert b["attributes"]["counterevidence"].startswith(a["attributes"]["counterevidence"])
+          assert a=={**b,"attributes":{**b["attributes"],"counterevidence":a["attributes"]["counterevidence"]}}
+          assert [x for x in old["claims"] if x["id"]!=a["id"]]==[x for x in new["claims"][:-2] if x["id"]!=a["id"]]
+          assert old["relations"]==new["relations"][:len(old["relations"])]
+          pre=json.loads((p/"preflight.json").read_text());build=json.loads((p/"build.json").read_text())
+          assert pre["valid"] and build["code"]=="SEMANTIC_KNOWLEDGE_INDEXED",(pre,build)
+          ids=(a["id"],new["claims"][-2]["id"],new["claims"][-1]["id"],"cap:source-qualified-sustained-reentry")
+          for ident in ids:
+              q=json.loads((p/(ident.replace(":","-")+".json")).read_text())
+              row=next(c for c in q["claims"] if c["id"]==ident)
+              if ident==a["id"]:
+                  assert row["attributes"]["counterevidence"]==b["attributes"]["counterevidence"]
+                  assert any(r["subject"]==ident and r["predicate"]=="implemented_by" and r["object"]==ids[1] for r in q["relations"])
+              if ident==ids[1]:
+                  assert any(r["subject"]==ident and r["predicate"]=="references" and r["object"]==ids[3] for r in q["relations"])
+          assert not subprocess.check_output(["git","status","--porcelain"])
+          print("ACTUAL_PACKAGE_RECONCILIATION="+json.dumps({"pack_sha256":hashlib.sha256((root/pack).read_bytes()).hexdigest(),"preflight_claims":pre["claims_checked"],"preflight_relations":pre["relations_checked"],"affected_incoming":pre["affected_incoming_relations_checked"],"indexed_claims":build["claim_count"],"indexed_relations":build["relation_count"],"recovered":len(ids),"prior_records_preserved":True}))
+          PY
