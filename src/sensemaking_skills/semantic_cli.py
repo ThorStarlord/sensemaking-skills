@@ -571,20 +571,25 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Derived cache directory outside the checkout (default: per-user cache)")
     @click.option("--refresh", is_flag=True,
                   help="Delete the cached snapshot file for this commit and rebuild it")
+    @click.option("--inspection-focus", is_flag=True,
+                  help="Separate focal test-body syntax from broader authored verification candidates (requires --json)")
     @click.option("--json", "output_json", is_flag=True)
     def semantic_verification_plan(
         source_path: str, symbol: str, limit: int, repo_dir: Path, ref: str,
         repository_label: str | None, index_dir: Path | None, refresh: bool,
-        output_json: bool,
+        output_json: bool, inspection_focus: bool,
     ) -> None:
         """Compose authored verification, direct tests and guard scenarios."""
         from .workspace_knowledge import run_verification_plan
 
+        if inspection_focus and not output_json:
+            raise click.UsageError("--inspection-focus requires --json")
         try:
             payload = run_verification_plan(
                 repo=repo_dir, ref=ref, path=source_path, symbol=symbol,
                 limit=limit, repository=repository_label,
                 index_dir=index_dir, refresh=refresh,
+                inspection_focus=inspection_focus,
             )
         except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
             raise click.ClickException(str(exc)) from exc
