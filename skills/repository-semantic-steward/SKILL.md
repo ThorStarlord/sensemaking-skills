@@ -120,7 +120,7 @@ Use the same exact module invocation for available receipt, knowledge and
 method commands. In this mode the existing canonical validator can use the
 framework checkout's scripts; do not substitute an arbitrary target script.
 If the dependencies, local source, Python, Git, or relevant permissions are
-missing, use the source-only RECALL procedure below rather than installing
+missing, use the [source-only RECALL procedure](references/recall.md#when-no-semantic-command-can-run) rather than installing
 anything without authority or claiming mechanical validation. Neither the
 module route nor the pinned installed route is a mandatory gate to reasoning.
 
