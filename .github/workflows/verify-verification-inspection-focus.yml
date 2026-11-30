@@ -1,0 +1,101 @@
+name: Verify actual focal verification inspection
+on:
+  push:
+    branches:
+      - claude/verify-verification-inspection-focus-20261130
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compare actual verification plans and focused inspection evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/prior" 16c9c51bbe7c247af154d3d247cc0f2aa75148aa
+          git worktree add --detach "$RUNNER_TEMP/target" 16c9c51bbe7c247af154d3d247cc0f2aa75148aa
+          cat > "$RUNNER_TEMP/compare.py" <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_verification_plan
+          root = Path(os.environ["RUNNER_TEMP"]) / "target"
+          index = Path(os.environ["RUNNER_TEMP"]) / "index"
+          current = "16c9c51bbe7c247af154d3d247cc0f2aa75148aa"
+          original = "6acc0fe9163d40736d3603be5575a05457ad5b62"
+          arch = "src/sensemaking_skills/semantic_architecture/"
+          cases = [
+              ("original", original, arch+"knowledge_sources.py", "build_knowledge_snapshot", 50),
+              ("current", current, arch+"source_relationships.py", "build_source_relationships", 50),
+              ("reexport", current, arch+"probes.py", "probe_python_imports", 50),
+              ("bounded", original, arch+"knowledge_sources.py", "build_knowledge_snapshot", 1),
+              ("bounded_reexport", current, arch+"probes.py", "probe_python_imports", 1),
+          ]
+          new = os.environ["NEW"] == "1"
+          results = {}
+          for name, ref, path, symbol, limit in cases:
+              args = dict(repo=root, ref=ref, path=path, symbol=symbol, limit=limit, index_dir=index)
+              plan = run_verification_plan(**args)
+              results[name] = plan
+              if new:
+                  focused = run_verification_plan(**args, inspection_focus=True)
+                  f = focused["inspection_focus"]
+                  groups = [f["focal_test_nodes"], f["other_authored_test_nodes"], f["broader_test_files"]]
+                  partition = [row for group in groups for row in group]
+                  assert len(partition) == len(plan["pytest_candidates"])
+                  assert len({row["pytest_target"] for row in partition}) == len(partition)
+                  assert sorted(partition, key=lambda x:x["pytest_target"]) == sorted(plan["pytest_candidates"], key=lambda x:x["pytest_target"])
+                  assert not any(k in focused for k in ("suggested_pytest","pytest_candidates"))
+                  assert focused["code"] == "SEMANTIC_VERIFICATION_INSPECTION"
+                  assert focused["artifact"] == "change_verification_inspection"
+                  assert focused["limits"][:len(plan["limits"])] == plan["limits"]
+                  for key,value in plan.items():
+                      if key not in {"artifact","code","pytest_candidates","suggested_pytest","limits"}:
+                          assert focused[key] == value, (name,key)
+                  syntax = {"DIRECT_TEST_FUNCTION","PACKAGE_REEXPORT_TEST_FUNCTION"}
+                  assert all(any(s["kind"] in syntax for s in row["sources"]) for row in groups[0])
+                  assert all(not any(s["kind"] in syntax for s in row["sources"]) for row in groups[1])
+                  assert all(row["scope"] == "FILE" for row in groups[2])
+                  expected_overlap = [row["pytest_target"] for row in groups[0] if row["pytest_target"] in plan["suggested_pytest"]["subsumed_function_candidates"]]
+                  assert f["focal_nodes_also_in_file_candidates"] == expected_overlap
+                  counts = [len(group) for group in groups] + [len(expected_overlap)]
+                  expected = {"original":[6,0,6,2],"current":[0,0,2,0],"reexport":[2,0,2,0]}
+                  if name in expected:
+                      assert counts == expected[name], (name,counts)
+                  if name.startswith("bounded"):
+                      assert focused["truncated"], name
+                  for key in ("tests_executed","test_analysis_established","test_results_established","coverage_established","semantic_truth_established","action_authorized"):
+                      assert focused[key] is False, (name,key)
+                  print("ACTUAL_FOCUS",name,counts,"guards",len(focused["scenario_candidates"]),"truncated",focused["truncated"],flush=True)
+              print("PLAN",name,"complete",flush=True)
+          Path(os.environ["OUT"]).write_text(json.dumps(results,sort_keys=True))
+          PY
+          NEW=0 OUT="$RUNNER_TEMP/old.json" PYTHONPATH="$RUNNER_TEMP/prior/src" python "$RUNNER_TEMP/compare.py"
+          NEW=1 OUT="$RUNNER_TEMP/new.json" PYTHONPATH="$GITHUB_WORKSPACE/src" python "$RUNNER_TEMP/compare.py"
+          cmp "$RUNNER_TEMP/old.json" "$RUNNER_TEMP/new.json"
+          echo "FIVE_DEFAULT_PLANS_IDENTICAL"
+          PYTHONPATH="$GITHUB_WORKSPACE/src" python -m sensemaking_skills.cli semantic verification-plan --repo "$RUNNER_TEMP/target" --ref 16c9c51bbe7c247af154d3d247cc0f2aa75148aa --index-dir "$RUNNER_TEMP/index" --path src/sensemaking_skills/semantic_architecture/probes.py --symbol probe_python_imports --inspection-focus --json > "$RUNNER_TEMP/public.json"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          p=json.loads((Path(os.environ["RUNNER_TEMP"])/"public.json").read_text())
+          assert p["code"] == "SEMANTIC_VERIFICATION_INSPECTION"
+          assert p["inspection_focus"]["counts"]["focal_test_nodes"] == 2
+          assert p["action_authorized"] is False and "suggested_pytest" not in p
+          print("PUBLIC_FOCUS_VERIFIED")
+          PY
+          if PYTHONPATH="$GITHUB_WORKSPACE/src" python -m sensemaking_skills.cli semantic verification-plan --repo "$RUNNER_TEMP/target" --ref 16c9c51bbe7c247af154d3d247cc0f2aa75148aa --path src/sensemaking_skills/semantic_architecture/probes.py --symbol probe_python_imports --inspection-focus > "$RUNNER_TEMP/refusal" 2>&1; then
+            echo "Expected JSON-only refusal"; exit 1
+          fi
+          grep -F -- "--inspection-focus requires --json" "$RUNNER_TEMP/refusal"
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
