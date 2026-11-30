@@ -19,7 +19,7 @@ import hashlib
 import re
 from collections import deque
 from pathlib import Path
-from typing import Any, Callable, Iterable, Mapping
+from typing import Any, Callable, Iterable, Iterator, Mapping
 
 from .source_access import (
     _source, committed_regular_file_status, temporary_commit_checkout, verified_tracked_sources,
@@ -473,6 +473,7 @@ def _symbol_context(
     target_path: str, target_tree: ast.AST, target_source: str, target_module: str,
     target_exported: set[str] | None, tracked: set[str], checkout: Path,
     symbol: str, limit: int, target_sha256: str,
+    sources: Iterable[tuple[str, ast.AST | None, bytes | None, str | None]],
 ) -> dict[str, Any]:
     definitions: list[dict[str, Any]] = []
     definitions_total = 0
@@ -509,10 +510,7 @@ def _symbol_context(
         is_target=True,
     )
 
-    for candidate in sorted(tracked):
-        if not candidate.endswith(".py") or candidate == target_path:
-            continue
-        tree, _, raw, error = _parse(checkout, tracked, candidate)
+    for candidate, tree, raw, error in sources:
         if error or tree is None or raw is None:
             parse_failures.append(error or f"{candidate}: source could not be parsed")
             continue
@@ -637,15 +635,6 @@ def build_source_relationships(
                 target_tree, limit, exported,
             )
 
-        symbol_context = None
-        # A malformed target must not suppress authored context or imply that
-        # the requested symbol is absent. Preserve the target parse disclosure.
-        if symbol is not None and target_tree is not None:
-            symbol_context = _symbol_context(
-                target_path, target_tree, target_source or "", target_module,
-                exported, tracked, checkout, symbol, limit, target_sha256,
-            )
-
         importers: list[dict[str, Any]] = []
         test_references: list[dict[str, Any]] = []
         leading_underscore_imports: list[dict[str, Any]] = []
@@ -653,13 +642,14 @@ def build_source_relationships(
         importers_total = 0
         tests_total = 0
         leading_underscore_imports_total = 0
-        for candidate in sorted(tracked):
-            if not candidate.endswith(".py") or candidate == target_path:
-                continue
-            tree, source, _, error = _parse(checkout, tracked, candidate)
+
+        def observe_file(
+            candidate: str, tree: ast.AST | None, source: str | None, error: str | None,
+        ) -> None:
+            nonlocal importers_total, tests_total, leading_underscore_imports_total
             if error or tree is None or source is None:
                 parse_failures.append(error or f"{candidate}: source could not be parsed")
-                continue
+                return
             matches: list[tuple[str, int, tuple[str, ...]]] = []
             for node in ast.walk(tree):
                 if not isinstance(node, (ast.Import, ast.ImportFrom)):
@@ -700,7 +690,7 @@ def build_source_relationships(
                     importers_total += 1
                     if len(importers) < limit:
                         importers.append(item)
-                continue
+                return
             if is_test and (target_path in source or target_module in source):
                 tests_total += 1
                 if len(test_references) < limit:
@@ -716,6 +706,32 @@ def build_source_relationships(
                         "imported_names": [],
                         "evidence_refs": [f"file:{candidate}:line:{line}"],
                     })
+
+        def scan_sources() -> Iterator[tuple[str, ast.AST | None, bytes | None, str | None]]:
+            # The file and symbol projections have independent bounds, but
+            # consume the same parsed bytes from this verified checkout.
+            # Do not retain a repository-wide AST cache. Package route discovery
+            # remains a separate prepass before symbol consumers are inspected.
+            for candidate in sorted(tracked):
+                if not candidate.endswith(".py") or candidate == target_path:
+                    continue
+                tree, source, raw, error = _parse(checkout, tracked, candidate)
+                observe_file(candidate, tree, source, error)
+                yield candidate, tree, raw, error
+
+        symbol_context = None
+        # A malformed target must not suppress authored context or imply that
+        # the requested symbol is absent. Preserve the target parse disclosure.
+        if symbol is not None and target_tree is not None:
+            symbol_context = _symbol_context(
+                target_path, target_tree, target_source or "", target_module,
+                exported, tracked, checkout, symbol, limit, target_sha256,
+                scan_sources(),
+            )
+        else:
+            # Exhaust the same scan for file-level observations alone.
+            for _ in scan_sources():
+                pass
 
     truncated = (
         direct_imports_total > len(direct_imports)
