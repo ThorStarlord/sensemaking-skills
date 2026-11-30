@@ -79,3 +79,49 @@ jobs:
           assert not git("status", "--porcelain").strip()
           print("ACTUAL_BASE_PLAN_UNCHANGED_EMPTY", "CANDIDATE_NOT_EXECUTED", "ACTIVE_CHECKOUT_UNCHANGED")
           PY
+
+      - name: Rehearse actual modified source and test files
+        shell: bash
+        run: |
+          git diff 53b667c17c3e2e65ef2e344ccedfc60296f8d7cd 28ea341a0e8a563ca53a54552cd04839a7b53bbc -- src/sensemaking_skills/semantic_architecture/knowledge_architecture.py tests/test_architecture_queries.py > /tmp/modified.patch
+          python - <<'PY'
+          from pathlib import Path
+          import ast, hashlib, subprocess
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          root = Path.cwd()
+          base = "53b667c17c3e2e65ef2e344ccedfc60296f8d7cd"
+          target = "28ea341a0e8a563ca53a54552cd04839a7b53bbc"
+          src = "src/sensemaking_skills/semantic_architecture/knowledge_architecture.py"
+          test = "tests/test_architecture_queries.py"
+          def git(*args):
+              return subprocess.check_output(["git", *args], cwd=root)
+          def expected(ref):
+              tree = ast.parse(git("show", ref + ":" + test))
+              result = {}
+              for node in tree.body:
+                  if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
+                      calls = sorted({child.lineno for child in ast.walk(node)
+                                      if isinstance(child, ast.Call) and isinstance(child.func, ast.Name)
+                                      and child.func.id == "context_for"})
+                      if calls:
+                          result[test+"::"+node.name] = calls
+              return result
+          report = rehearse_patch(repo=root, ref=base, patch_file=Path("/tmp/modified.patch"),
+                                  source_path=src, source_symbol="context_for",
+                                  include_verification_plan=True, limit=50)
+          evidence = report["candidate_changed_test_evidence"]["focuses"][0]
+          for side, ref in (("base", base), ("candidate", target)):
+              data = evidence[side]
+              assert data["target_status"] == "OBSERVED_SYNTAX"
+              assert data["target_source_sha256"] == hashlib.sha256(git("show", ref+":"+src)).hexdigest()
+              assert data["files"][0]["source_sha256"] == hashlib.sha256(git("show", ref+":"+test)).hexdigest()
+              observed = {row["pytest_target"]: sorted(row["reference_lines"]) for row in data["test_candidates"]}
+              assert observed == expected(ref), (side, observed, expected(ref))
+              print("ACTUAL_MODIFIED_TEST_NODES", side, len(observed))
+          assert evidence["base"]["test_candidate_total"] == 0
+          assert evidence["candidate"]["test_candidate_total"] == 11
+          assert report["candidate_verification_set"]["focuses"][0]["base_plan"]["target"]["sha256"] == evidence["base"]["target_source_sha256"]
+          assert not report["tests_executed"] and not report["patched_bytes_indexed"]
+          assert not git("status", "--porcelain").strip()
+          print("ACTUAL_MODIFIED_SOURCE_IDENTITIES", 4, "BASE_PLAN_PRESERVED")
+          PY
