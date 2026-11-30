@@ -2057,11 +2057,19 @@ and test candidates (path::test-name). Each identity comparison discloses
 `comparison_status`. When `--source-symbol` is present, the optional
 `symbol_behavior_comparison` also pairs source-level signature, decorators,
 docstring summary/hash, direct raises/asserts and exact definition source hash,
-and reports `changed_fields`, `presence` and `source_changed`. Read
-`VISIBLE_ONLY` differences as returned-list differences, not established
-additions or removals; even complete identities remain limited to the
-syntactic scanner. A shared identity is not proof of unchanged code or
-behavior; a behavior-surface difference is not proof of semantic change.
+and reports `changed_fields`, `presence` and `source_changed`. Read the
+original `VISIBLE_ONLY` lists as returned-list differences, not an established
+change set. Each comparison also reports `directional_membership` within
+`REPORTED_SYNTACTIC_IDENTITIES`: a visible `base_only` identity belongs to
+`base_only_qualified` if the TARGET list is complete, otherwise to
+`base_only_unassessed`; `target_only_qualified` and
+`target_only_unassessed` use BASE completeness. A partial witness-side list
+does not disqualify a visible identity when the opposing inventory is complete.
+These subsets do not establish that all differences are visible, or broaden
+the scanner to unresolved, dynamic, indirect or runtime relationships.
+Even complete identities remain limited to the syntactic scanner.
+A shared identity is not proof of unchanged code or behavior;
+a behavior-surface difference is not proof of semantic change.
 Missing/non-regular tree entries and unavailable
 symbol contexts are not compared as empty inventories. Per-side source
 truncation propagates to the review packet. The comparison reads committed

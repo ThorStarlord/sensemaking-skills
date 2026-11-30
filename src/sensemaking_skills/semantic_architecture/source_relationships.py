@@ -866,9 +866,14 @@ def _compare_identities(
     right = {identity(row) for row in target_rows}
     base_complete = base_parsed and base["counts"][field] == len(base_rows)
     target_complete = target_parsed and target["counts"][field] == len(target_rows)
+    base_only = sorted(left - right)
+    target_only = sorted(right - left)
+    # Presence needs a visible witness; absence needs a complete opposing
+    # inventory for this particular identity question. The witness side may
+    # itself be bounded. This does not broaden the syntactic scanner's scope.
     return {
-        "base_only": sorted(left - right),
-        "target_only": sorted(right - left),
+        "base_only": base_only,
+        "target_only": target_only,
         "both": sorted(left & right),
         "base_list_complete": base_complete,
         "target_list_complete": target_complete,
@@ -876,6 +881,13 @@ def _compare_identities(
             "COMPLETE_FOR_REPORTED_IDENTITIES" if base_complete and target_complete
             else "VISIBLE_ONLY"
         ),
+        "directional_membership": {
+            "scope": "REPORTED_SYNTACTIC_IDENTITIES",
+            "base_only_qualified": base_only if target_complete else [],
+            "base_only_unassessed": [] if target_complete else base_only,
+            "target_only_qualified": target_only if base_complete else [],
+            "target_only_unassessed": [] if base_complete else target_only,
+        },
     }
 
 
@@ -1081,7 +1093,8 @@ def build_source_review_comparison(
             "Only this focal path receives paired committed source context. Other paths are not compared.",
             "Membership compares returned module, file, kind:name or test identities, not line positions, signatures or full source bodies.",
             "Both means visible at both revisions, not unchanged behavior or identical source.",
-            "VISIBLE_ONLY differences are returned-list differences, not established additions or removals.",
+            "VISIBLE_ONLY differences are returned-list differences, not established additions or removals as a whole.",
+            "Directional membership qualifies a visible one-sided identity only when the opposite inventory is complete for the reported syntactic identity; otherwise absence on that side is unassessed. Qualified entries do not imply an exhaustive change set or runtime dependency change.",
             "Even complete identity lists are limited to the underlying syntactic scanner; missing runtime or semantic relationships are NOT ASSESSED.",
             "Absent or non-regular tree entries and unavailable symbol contexts are not compared as empty inventories.",
             "Symbol behavior compares source-level signature, decorators, docstring summary/hash, direct raises/asserts and exact definition source hash; semantic or runtime behavioral equivalence is NOT ASSESSED.",
