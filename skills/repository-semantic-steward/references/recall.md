@@ -69,6 +69,41 @@ RECALL is lightweight by default. It does not decide whether a task is warranted
 12. When the decision specifically turns on cross-session learning (whether earlier retained knowledge or a receipt was reused, helped or changed a decision), return the relevant retained claims together with the source, history and receipt or PR records needed to interpret them, and list the links that remain NOT ASSESSED. Do not rank that evidence, classify it as product benefit, or select the engineering responsibility. The active agent synthesizes the longitudinal picture (`../../using-sensemaking/references/ontology-first-entry-v1.md` section 4).
 13. Read `context.relevance_candidates` after the `context-for` categories. It lists reviewed records that reach the file only through a capability its owner implements or by citing the file, each with its route and `applicability: NOT_ESTABLISHED`. A candidate is a record to open and judge, not an obligation and not clearance: check its original source, whether the capability has other implementing components, and its entry in `workspace_relevance.relevance_candidates` when a cited source changed. Report a candidate you relied on as a candidate. A category that is `NOT_ASSESSED` stays `NOT_ASSESSED` when candidates exist; if a candidate does apply, RECONCILE can anchor it to the owner. An `owner_verification / NOT_ASSESSED` gap means the returned tests belong to applicable rules, not to the owning component.
 
+
+### When no semantic command can run
+
+Use the same authored knowledge and original evidence rather than inventing a
+second knowledge store. This fallback also applies in a repository connector
+or read-only host with no shell:
+
+- Pin the target revision using the available repository/connector identity;
+  if only a working file or partial export is accessible, name that limitation
+  instead. Keep intended Skill revision, target revision and actual loaded
+  content separate.
+- Start with governing product sources and the task. For an already known
+  claim ID, inspect the exact direct `.sensemaking/knowledge/PACK.json` file
+  at the pinned target revision; otherwise use available literal repository
+  search or bounded enumeration of that directory and check original files.
+  A search result, partial pack or missing match is not full coverage.
+- Read the original claim, epistemic status, authority and evidence refs.
+  For decision-relevant relations, inspect explicit subject/object IDs in
+  the relevant packs and follow only material endpoints. For a retained
+  lesson or possibility, also read conditions, counterevidence, observation
+  and disposition history where present. An authored edge is not a verified
+  dependency; check the original cited code, docs or evidence at the relevant
+  revision. Do not infer cross-pack validity or semantic admission.
+- Preserve the narrow result in the normal response or authorized existing
+  record: source revision, pack path and exact IDs; verified original sources,
+  interpretation, conflicting or missing evidence, and what remains
+  NOT_ASSESSED. No derived-index query, mechanical validation, source hash
+  or receipt PASS is claimed unless actually obtained. Withheld knowledge
+  write permission does not prevent this read-only recovery; do not write
+  active knowledge or report it as updated.
+
+This is ordinary agent-owned source inspection, not an equivalent lexical,
+graph, audit or method-context query. Resume normal indexed recall or review
+when its distinct guarantees are needed and available.
+
 ## Situation-aware historical lesson recall (optional)
 
 Use this when the current engineering question involves a consequential assumption, repeated failure, historical architectural choice, misleading missing evidence, or a source file whose past incident could change the decision. The active agent decides whether consultation is warranted; a routine local edit does not require a lesson search.

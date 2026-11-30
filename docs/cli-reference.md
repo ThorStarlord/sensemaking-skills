@@ -21,7 +21,7 @@ sensemaking-skills [--version] <command> ...
 | --- | --- | --- |
 | `setup-skills` | Copy packaged Skill trees to an explicitly chosen harness discovery root. No harness auto-detection. | `docs/harness-adapters.md`, `INSTALLATION.md` |
 | `validate` | Validate a repository sensemaking brief or workflow plan (`--artifact`, `--json`). | `docs/validation-workflow.md` |
-| `handoff` | Verify an installed `using-sensemaking` Skill, inventory a target repository, and write a ready-to-use handoff prompt (`--repo`, `--output`, `--question`, `--harness`, `--scope`, `--skill-path`, `--expected-source-ref`, `--resume-from`, `--json`). Does not analyze semantics. | `docs/cli-reference.md` (below) |
+| `handoff` | Select an installed or explicit package `using-sensemaking` source, inventory a target repository, and write a ready-to-use handoff prompt (`--repo`, `--output`, `--question`, `--harness`, `--scope`, `--skill-path`, `--package-skill`, `--expected-source-ref`, `--resume-from`, `--resume-claim`, `--json`). Does not analyze semantics. | `docs/cli-reference.md` (below) |
 | `analyze` | Compatibility alias for `handoff`; retained for the Version 1.0 command surface. | `docs/public-surface-v1.0.md` |
 | `test` | Shadow-mode validation automation over sample repositories (`--repos`). | `docs/archive/phase-reports/` (historical) |
 | `campaign` | Durable Campaign state, handoff/resume, execution companions, lineage, bundles, multi-target, provenance. | `docs/campaign-cli.md` |
@@ -311,7 +311,7 @@ verify GitHub PR identity, complete ancestry, semantic truth or Skill quality.
 
 `sensemaking-skills handoff --repo TARGET [--output DIR] [--question TEXT]
 [--harness generic|claude|codex|opencode] [--scope any|user|project]
-[--skill-path PATH] [--expected-source-ref SHA] [--resume-from RECEIPT ...] [--resume-claim PACK#CLAIM_ID ...] [--json]` verifies an installed `using-sensemaking` Skill,
+[--skill-path PATH | --package-skill] [--expected-source-ref SHA] [--resume-from RECEIPT ...] [--resume-claim PACK#CLAIM_ID ...] [--json]` selects an installed or explicitly available `using-sensemaking` Skill source,
 inventories the target repository's paths, manifests and entry documents, and
 writes `handoff.json` and `handoff.md` with a ready-to-use prompt. It does not
 analyze repository semantics, select work or authorize action. It fails closed
@@ -320,6 +320,20 @@ if no installed copy is found or multiple copies are ambiguous; pass
 installed tree with the packaged source or the install record; a stale or
 unrecorded copy is reported, not silently trusted. `analyze` is a compatibility
 alias with the same options.
+
+`--package-skill` explicitly selects the executing package's available Skill
+source (bundled wheel or framework checkout), without harness discovery or
+installation. It is separate from `--skill-path`, `--harness` and installed
+user/project scope selection. The legacy `installed_skill` field identifies
+the selected source in this mode; the source kind and entry-tree fingerprint
+do not establish an installed or host-loaded Skill. Requested-source commit
+comparison and executable provenance remain distinct.
+
+All command examples may also use the existing
+`python -m sensemaking_skills.cli` entrypoint with a verified source checkout
+on a process-local `PYTHONPATH` and compatible Python/dependencies. See
+[the explicit source route](../skills/repository-semantic-steward/SKILL.md#use-an-available-pinned-source-checkout-without-installing-sensemaking).
+No package installation or new CLI surface is required by that route.
 
 The additive handoff fields expose executable code provenance, expected source comparison (direct committed Skill tree when available, otherwise digest-linked record), bounded continuity path inventories and (only on explicit selection) validated prior session receipt projections. `--resume-from` accepts up to five distinct direct repository-relative `.sensemaking/receipts/*.session.yaml` paths. It uses the existing canonical validator against the current target, not a new format or automatic resume selector. Invalid/unavailable receipts are reported without a historical projection. The receipt and strategic-history Markdown path inventories each return all paths when at most forty are present; otherwise each returns the first and last twenty in filename order (`path_selection: LEXICOGRAPHIC_ENDS`, with `omitted_count`). No content is opened to choose these hints. Filename order is not update chronology, relevance, strategic precedence or authority; inspect governing sources and enumerate the relevant directory directly for omitted paths. History paths are not selected analyses. Other bounded inventories and explicit receipt selection are unchanged. The selected historical projection includes bounded authored responsibilities, reasons, artifact refs and validation entries (command and recorded PASS, FAIL or NOT_RUN result, each with omission counts) alongside goal, stop rationale, next and claim ceiling so an agent can examine consequential continuation without treating a previous stop as a current verdict. Each responsibility projects at most twelve validation entries, with `validation_omitted`; a receipt-level `VALID` is a representation check, not proof that its recorded commands ran or passed. Handoff does not run those commands, aggregate their results or establish present verification. The continuity inventory separately lists bounded direct JSON paths in `.sensemaking/proposals/` and `artifacts/history/` without reading their contents. `speculative_record_review_state: NOT_ASSESSED` means no draft validity, unresolved status, relevance, review or authority is inferred, including for previously promoted historical drafts. The handoff is not a snapshot and does not prove loaded Skill identity, relevance, currentness or permission. See [returning engagement](../GETTING_STARTED.md#re-enter-sustained-development).
 
