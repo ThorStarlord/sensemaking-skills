@@ -523,3 +523,59 @@ def build_verification_plan(
         "semantic_truth_established": False,
         "action_authorized": False,
     }
+
+
+def build_verification_inspection_view(plan: Mapping[str, Any]) -> dict[str, Any]:
+    """Concentrate a returned plan on symbol-specific source inspection.
+
+    Invocation subsumption is not evidence subsumption. Partition every
+    returned candidate once, without reranking, broadening or refetching the
+    underlying evidence. Broader authored candidates and unresolved gaps
+    remain visible; a focal reference does not establish coverage.
+    """
+    focal_nodes: list[dict[str, Any]] = []
+    other_nodes: list[dict[str, Any]] = []
+    broad_files: list[dict[str, Any]] = []
+    focal_kinds = {"DIRECT_TEST_FUNCTION", "PACKAGE_REEXPORT_TEST_FUNCTION"}
+    for candidate in plan["pytest_candidates"]:
+        if candidate["scope"] == "FILE":
+            broad_files.append(candidate)
+        elif any(source["kind"] in focal_kinds for source in candidate["sources"]):
+            focal_nodes.append(candidate)
+        else:
+            other_nodes.append(candidate)
+    file_targets = {item["pytest_target"] for item in broad_files}
+    focal_file_overlap = [
+        item["pytest_target"] for item in focal_nodes
+        if item["pytest_target"].split("::", 1)[0] in file_targets
+    ]
+    return {
+        "artifact": "change_verification_inspection",
+        "code": "SEMANTIC_VERIFICATION_INSPECTION",
+        **{key: value for key, value in plan.items()
+           if key not in {"artifact", "code", "pytest_candidates", "suggested_pytest", "limits"}},
+        "inspection_focus": {
+            "scope": "RETURNED_SYMBOL_SPECIFIC_TEST_SYNTAX",
+            "focal_test_nodes": focal_nodes,
+            "other_authored_test_nodes": other_nodes,
+            "broader_test_files": broad_files,
+            "focal_nodes_also_in_file_candidates": focal_file_overlap,
+            "counts": {
+                "focal_test_nodes": len(focal_nodes),
+                "other_authored_test_nodes": len(other_nodes),
+                "broader_test_files": len(broad_files),
+                "focal_nodes_also_in_file_candidates": len(focal_file_overlap),
+            },
+            "note": "Focal nodes have direct or one-hop package re-export syntax for the selected "
+                    "symbol, not demonstrated behavior or coverage. Other authored nodes and "
+                    "broader files may still be consequential; they are not clearance or a "
+                    "recommendation to omit them. This view supplies no invocation.",
+        },
+        "limits": [
+            *plan["limits"],
+            "The inspection view partitions returned candidates only. It does not recover omitted "
+            "records, rank test relevance, map guards to tests, establish sufficient inspection "
+            "or authorize execution. Use the ordinary verification-plan for invocation candidates.",
+            "Top-level counts describe the underlying returned plan, including its invocation candidates.",
+        ],
+    }

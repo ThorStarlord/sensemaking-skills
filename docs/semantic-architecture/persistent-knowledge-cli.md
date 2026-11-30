@@ -1636,6 +1636,22 @@ lexical-binding resolution are not assessed.
   and a non-executed `argv` (`null` when no target exists). `execution_status`
   is `NOT_RUN`; the invocation is not proof of collection, pass status or
   coverage.
+
+For a decision about **which test bodies to inspect**, add
+`--inspection-focus --json` to the same command. The opt-in
+`SEMANTIC_VERIFICATION_INSPECTION` view replaces `pytest_candidates` and
+`suggested_pytest` with `inspection_focus`: the full returned candidate rows
+are partitioned into focal test nodes (direct or one-hop package re-export
+syntax), other authored test nodes, and broader test files. The
+`focal_nodes_also_in_file_candidates` list retains the distinction between
+a useful test-body witness and a function subsumed by whole-file invocation.
+All candidate provenance, guard scenarios, workflow candidates, unmapped
+records, source identity, original counts, gaps and truncation remain.
+No invocation is supplied in this view. It neither prioritizes execution
+nor proves coverage, sufficient inspection or that broader records can be
+ignored. It cannot recover evidence omitted by upstream bounds. Omit the
+flag for the original plan and its invocation candidates.
+
 - `scenario_candidates` carries direct guard-derived conditions with
   `pytest_target: null`, `test_mapping: NOT_ASSESSED` and
   `execution_status: NOT_RUN`. No test is generated or mapped to a scenario.
