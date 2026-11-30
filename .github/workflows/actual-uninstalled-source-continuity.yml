@@ -1,0 +1,88 @@
+name: Actual uninstalled source continuity inquiry (execution only)
+on:
+  push:
+    branches: [claude/uninstalled-source-continuity-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  source-continuity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "2e77c8286897d7bed008b06a28c663e48f1bb939"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run actual pinned source without installed Sensemaking package
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          python -m venv "$RUNNER_TEMP/source-env"
+          "$RUNNER_TEMP/source-env/bin/python" -m pip install 'click==8.1.8' 'PyYAML==6.0.2'
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheel" .
+          python - <<'PY'
+          import hashlib,json,os,re,subprocess
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"]);root=Path.cwd();target=p/"target";venv=p/"source-env";python=venv/"bin/python"
+          base=os.environ["BASE"];home=p/"isolated-home";home.mkdir()
+          env={**os.environ,"HOME":str(home),"XDG_CONFIG_HOME":str(home/"config"),"XDG_DATA_HOME":str(home/"data"),"PYTHONNOUSERSITE":"1","PYTHONDONTWRITEBYTECODE":"1","PYTHONPATH":str(root/"src")}
+          env["PATH"]=str(venv/"bin")+os.pathsep+"/usr/bin"+os.pathsep+"/bin"
+          receipt=".sensemaking/receipts/2026-11-27-integrated-self-development.session.yaml"
+          pack=".sensemaking/knowledge/first-use-handoff.json"
+          claim="observation:actual-package-source-continuity-20261129"
+          lesson="lesson:conditional-method-2026-11-29-premise-substitution"
+          wanted=next(c for c in json.loads((target/pack).read_bytes())["claims"] if c["id"]==claim)
+          no_install=subprocess.run([str(python),"-c","import shutil,importlib.metadata as m; assert shutil.which('sensemaking-skills') is None; assert not any(d.metadata['Name'].lower().replace('_','-')=='sensemaking-skills' for d in m.distributions()); import sensemaking_skills as s; print(s.__file__); print(s.__version__)"],cwd=p,env=env,capture_output=True,text=True)
+          assert no_install.returncode==0,no_install.stderr
+          assert str(root/"src"/"sensemaking_skills"/"__init__.py") in no_install.stdout and "0+unknown" in no_install.stdout
+          def call(args,mode="source",expect_json=True):
+              args=[str(python),"-m","sensemaking_skills.cli",*args] if mode=="source" else [str(venv/"bin/sensemaking-skills"),*args]
+              active={**env}
+              if mode=="wheel":active.pop("PYTHONPATH",None)
+              q=subprocess.run(args,cwd=p,env=active,capture_output=True,text=True)
+              assert q.returncode==0,q.stdout+q.stderr
+              return json.loads(q.stdout) if expect_json else q.stdout
+          def run(mode):
+              out=p/("handoff-"+mode);idx=p/("index-"+mode)
+              version=call(["--version"],mode,False)
+              h=call(["handoff","--repo",str(target),"--package-skill","--expected-source-ref",base,"--output",str(out),"--resume-from",receipt,"--resume-claim",pack+"#"+claim,"--question","Which prior evidence and method constrain continued reliable cognitive entry?","--json"],mode)
+              v=call(["validate","--artifact",str(target/receipt),"--target-repo",str(target),"--json"],mode)
+              q=call(["semantic","workspace-query","--repo",str(target),"--ref",base,"--repository","ThorStarlord/sensemaking-skills","--index-dir",str(idx),"--operation","possibility-ecology","--subject","poss:verified-first-use-handoff","--method-question","How should we preserve correct source identity and continuity when an intended execution premise is unavailable?","--method-lesson",lesson,"--json"],mode)
+              c=h["continuity"]["selected_claims"][0];s=h["continuity"]["selected_receipts"][0]
+              assert c["status"]=="PROJECTED" and c["claim"]==wanted and c["target_ref"]==base
+              assert c["sha256"]==hashlib.sha256((target/pack).read_bytes()).hexdigest()
+              assert s["validation"]=="VALID" and s["projection_status"]=="AVAILABLE"
+              assert v["valid"] is True
+              assert h["installed_skill"]["selection_basis"]=="EXECUTING_PACKAGE_SOURCE"
+              assert not h["action_authorized"] and not h["semantic_truth_established"]
+              assert q["possibility_ecology"]["focus"]["claim_id"]=="poss:verified-first-use-handoff"
+              print("ACTUAL_SOURCE_KEYS="+json.dumps({"mode":mode,"query_keys":sorted(q),"method_keys":sorted(q.get("method_context",{}))}))
+              method=q.get("method_context") or q.get("decision_method_context")
+              assert isinstance(method,dict),q.keys()
+              nominated=method["nominated_methods"]["results"][0]
+              assert nominated["status"]=="PROJECTED",nominated
+              # Retain method record and applicability in actual returned data.
+              print("ACTUAL_SOURCE_CONTINUITY="+json.dumps({"mode":mode,"version":version.strip(),"source_kind":h["installed_skill"]["source_kind"],"expected_ref":h["source_expectation"]["status"],"receipt":s["validation"],"claim":c["status"],"method":nominated["status"],"validator":v.get("validator"),"tree_sha256":h["installed_skill"]["tree_sha256"]}))
+              return h,q,method
+          a,b,m=run("source")
+          assert a["source_expectation"]["status"]=="MATCHES_COMMITTED_TREE"
+          assert "code commit: "+base in a["generator_identity"]["code_provenance"][1]
+          subprocess.run([str(python),"-m","pip","install","--no-deps",str(next((p/"wheel").glob("*.whl")))],check=True,cwd=p,env={k:v for k,v in env.items() if k!="PYTHONPATH"})
+          c,d,n=run("wheel")
+          assert c["source_expectation"]["status"]=="NOT_ESTABLISHED"
+          assert a["continuity"]==c["continuity"] and a["target"]==c["target"]
+          assert a["installed_skill"]["tree_sha256"]==c["installed_skill"]["tree_sha256"]
+          assert b["possibility_ecology"]==d["possibility_ecology"]
+          # Method context contains workspace/provenance metadata; compare authored
+          # selected method and candidate view without temporary cache paths.
+          assert m["nominated_methods"]==n["nominated_methods"]
+          assert subprocess.check_output(["git","-C",str(target),"status","--porcelain"])==b""
+          print("ACTUAL_SOURCE_COMPLETE="+json.dumps({"uninstalled_package_invocation":True,"receipt_and_claim_continuity_equal":True,"possibility_ecology_equal":True,"nominated_method_equal":True,"entry_digest_equal":True,"independent_host_use":False}))
+          PY
