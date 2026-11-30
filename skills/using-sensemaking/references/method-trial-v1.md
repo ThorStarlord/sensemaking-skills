@@ -100,7 +100,11 @@ observed result        != a new shared method
    cited decision commit matches its digest (`decision_anchor_status: MATCH`).
    Missing or mismatched historical decisions cannot establish preservation;
    unavailable historical source and legacy trials without anchors remain
-   `NOT_ASSESSED` and `false`. A matching anchor establishes recorded content
+   `NOT_ASSESSED` and `false`. A witnessed ancestry path suffices even in a
+   shallow checkout; a negative ancestry check in shallow history or a Git
+   inspection failure is unavailable evidence, not a proven contradiction.
+   Closing a trial still requires verified ancestry, and does not proceed on
+   unavailable history. A matching anchor establishes recorded content
    at that commit, not the timing of every action. `method_effect_established`
    remains false.
 7. **Reconcile only if warranted.** If the result supports a reusable
