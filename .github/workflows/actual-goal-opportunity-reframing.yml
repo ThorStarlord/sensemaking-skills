@@ -1,0 +1,46 @@
+name: Actual goal opportunity reframing
+on:
+  push:
+    branches: [verify/goal-opportunity-reframing-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - name: Compare existing root and specialized goal projections
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_workspace_changes, run_workspace_query
+          root = Path.cwd()
+          base = "75247e50e343f77b1e1cff2f124421bfa83c6852"
+          target = "2707b29a295cc49dc8b4df856f857cc2e9d351f0"
+          goal = "goal:domain-general-cognitive-development"
+          child = "goal:compounding-product-knowledge"
+          candidate = "poss:focused-possibility-evolution"
+          opts = dict(repo=root, base_ref=base, ref=target, limit=100)
+          old = run_workspace_changes(**opts, claim_focus=goal)["claim_evolution"]
+          sub = run_workspace_changes(**opts, claim_focus=child)["claim_evolution"]
+          def delta_contains(payload, identifier):
+              return any(row["id"] == identifier for key in ("added","removed","changed")
+                         for row in payload["directly_linked_authored_claims"][key])
+          assert not delta_contains(old, candidate)
+          assert delta_contains(sub, candidate)
+          print("ACTUAL_ROOT_FOCUS_MISSES_NEW_DESCENDANT", candidate)
+          print("ACTUAL_CHILD_FOCUS_RECOVERS", child)
+          def ecology(ref):
+              data = run_workspace_query(repo=root, ref=ref, operation="possibility-ecology", subject=goal, limit=100)["possibility_ecology"]
+              return {row["claim_id"] for row in data["descendant_goal_candidates"]}
+          before, after = ecology(base), ecology(target)
+          assert candidate not in before and candidate in after
+          print("ACTUAL_DESCENDANT_MEMBERSHIP", len(before), len(after), sorted(after-before))
+          PY
