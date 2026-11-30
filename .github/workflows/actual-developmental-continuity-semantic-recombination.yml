@@ -1,0 +1,114 @@
+name: Actual developmental continuity semantic recombination
+on:
+  push:
+    branches:
+      - claude/verify-developmental-continuity-semantic-recombination-20261130
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compare actual retained knowledge over the historical receipt operands
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          export TARGET="$RUNNER_TEMP/target"
+          export OLD="$RUNNER_TEMP/old"
+          export OUT="$RUNNER_TEMP/handoff"
+          git worktree add --detach "$TARGET" 2d4de53f77e9d3234200179f44e493652be563a3
+          git worktree add --detach "$OLD" 4d3c04a41cd9acad76a5c2d37a99192511e0268d
+          args=(--repo "$TARGET" --skill-path "$TARGET/skills/using-sensemaking" --output "$OUT"
+            --resume-from .sensemaking/receipts/2026-11-25-verification-scenarios.session.yaml
+            --resume-from .sensemaking/receipts/2026-11-28-verification-plan.session.yaml
+            --resume-claim .sensemaking/knowledge/architecture.json#decision:ranked-lexical-question-search
+            --resume-claim .sensemaking/knowledge/verification-plan.json#poss:verification-plan-from-direct-references
+            --resume-claim .sensemaking/knowledge/source-context-verification-route.json#verification:source-relationship-guard-hosted-reentry
+            --compare-resume --json)
+          PYTHONPATH="$OLD/src" python -m sensemaking_skills.cli handoff "${args[@]}" > "$RUNNER_TEMP/source.json"
+          PYTHONPATH="$GITHUB_WORKSPACE/src" python -m sensemaking_skills.cli handoff "${args[@]}" --compare-resume-knowledge > "$RUNNER_TEMP/indexed.json"
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          s=json.loads((t/"source.json").read_text())
+          n=json.loads((t/"indexed.json").read_text())
+          c=n["continuity"]
+          assert {k:v for k,v in c.items() if k!="indexed_claim_evolution"}==s["continuity"]
+          x=c["indexed_claim_evolution"]
+          assert not x["skipped_receipts"] and len(x["comparisons"])==2
+          assert not x["semantic_truth_established"] and not x["action_authorized"]
+          for i,row in enumerate(x["comparisons"]):
+              assert row["status"]=="OBSERVED",row
+              e=row["evolution"]
+              assert e["focus_counts"]=={"requested":3,"authored_at_base":i+1,"authored_at_target":3,"unassessed":0},e["focus_counts"]
+              assert not e["semantic_truth_established"] and not e["action_authorized"]
+              assert any(r["id"]=="rel:lexical-current-capability-original-decision" for r in e["direct_authored_relations"]["added"]),e["direct_authored_relations"]
+              assert any(r["id"]=="cap:ranked-lexical-content-word-search" for r in e["directly_linked_authored_claims"]["added"]),e["directly_linked_authored_claims"]
+              print("ACTUAL_REENTRY_EVOLUTION",row["base_ref"],e["focus_counts"],e["direct_authored_relations"]["counts"],e["directly_linked_authored_claims"]["counts"],"partial",row["partial"],flush=True)
+          assert "Indexed claim-set evolution" in (Path(os.environ["OUT"])/"handoff.md").read_text()
+          assert not n["action_authorized"] and not n["semantic_truth_established"] and not n["analysis_performed"]
+          print("SOURCE_ONLY_CONTINUITY_PRESERVED; EXISTING_RECEIPTS_RECOMBINED",flush=True)
+          PY
+          cat > "$RUNNER_TEMP/compare.py" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_workspace_changes
+          t=Path(os.environ["RUNNER_TEMP"])
+          b="3d4c25fe19de135c393501e393804e2039a85051"
+          h="2d4de53f77e9d3234200179f44e493652be563a3"
+          d="decision:ranked-lexical-question-search"
+          c="cap:ranked-lexical-content-word-search"
+          p="poss:verification-plan-from-direct-references"
+          f="poss:verified-first-use-handoff"
+          v="verification:source-relationship-guard-hosted-reentry"
+          ids=(d,c,p,f,v)
+          def run(**kw):
+              return run_workspace_changes(repo=os.environ["TARGET"],base_ref=b,ref=h,index_dir=t/"compare-cache",limit=250,**kw)
+          def normalize(x):
+              return {k:v for k,v in x.items() if k not in ("workspace_index","workspace_base_index")}
+          default=normalize(run())
+          singles={i:normalize(run(claim_focus=i)) for i in ids}
+          (t/(sys.argv[1]+".json")).write_text(json.dumps({"default":default,"singles":singles}))
+          if sys.argv[1]=="old":
+              sys.exit()
+          old=json.loads((t/"old.json").read_text())
+          assert old["default"]==default
+          assert old["singles"]==singles
+          multi=run(claim_set_focus=ids)["claim_set_evolution"]
+          assert not multi["truncated"], multi["focus_counts"]
+          assert multi["focuses"]==[singles[i]["claim_evolution"]["focus"] for i in ids]
+          def changed_rows(g):
+              return [r for kind in ("added","removed","changed") for r in g[kind]]
+          edges=changed_rows(multi["direct_authored_relations"])
+          external=changed_rows(multi["directly_linked_authored_claims"])
+          assert len({r["id"] for r in edges})==len(edges)
+          assert len({r["id"] for r in external})==len(external)
+          assert sum(r["id"]=="rel:lexical-current-capability-original-decision" for r in edges)==1
+          assert not {r["id"] for r in external}.intersection(ids)
+          shared=next(r for r in external if r["id"]=="goal:compounding-product-knowledge")
+          assert {p,f}.issubset(shared["linked_focus_claim_ids_after"]),shared
+          absent=run_workspace_changes(repo=os.environ["TARGET"],base_ref=b,ref="7b496d096c3f5f6bd2ce1fc3ea440b455626e7b1",index_dir=t/"compare-cache",limit=250,claim_set_focus=(d,v))["claim_set_evolution"]
+          assert absent["unassessed_focus_ids"]==[v],absent
+          assert absent["focuses"][1]["base_presence"]==absent["focuses"][1]["target_presence"]=="ABSENT_FROM_INDEX"
+          print("ACTUAL_COMPOSED_UNION",multi["focus_counts"],"unique_changed_edges",len(edges),"unique_changed_external",len(external),"shared_goal",shared["linked_focus_claim_ids_after"],flush=True)
+          print("DEFAULT_AND_SINGLE_FOCUS_EQUIVALENT; ABSENT_FOCUS_QUALIFIED",flush=True)
+          PY
+          PYTHONPATH="$OLD/src" python "$RUNNER_TEMP/compare.py" old
+          PYTHONPATH="$GITHUB_WORKSPACE/src" python "$RUNNER_TEMP/compare.py" new
+          PYTHONPATH="$GITHUB_WORKSPACE/src" python -m sensemaking_skills.cli semantic workspace-changes --repo "$TARGET" --base-ref 3d4c25fe19de135c393501e393804e2039a85051 --ref 2d4de53f77e9d3234200179f44e493652be563a3 --claim-set-focus decision:ranked-lexical-question-search --claim-set-focus poss:verification-plan-from-direct-references --json > "$RUNNER_TEMP/cli.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          x=json.loads((Path(os.environ["RUNNER_TEMP"])/"cli.json").read_text())
+          assert x["claim_set_evolution"]["focus_counts"]["requested"]==2
+          print("PUBLIC_CLAIM_SET_PROJECTION_OBSERVED",flush=True)
+          PY
