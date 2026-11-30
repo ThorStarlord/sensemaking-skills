@@ -1,0 +1,83 @@
+name: Verify actual retained source context verification route
+on:
+  push:
+    branches:
+      - claude/verify-source-context-verification-route-20261130
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Preflight exact authored bytes and compare actual source-context plans
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/BASE" 020703aea1246997f268b6f058356bde1755adbf
+          cd "$RUNNER_TEMP/BASE"
+          DRAFT="artifacts/history/source-context-verification-route-DRAFT.json"
+          DEST=".sensemaking/knowledge/source-context-verification-route.json"
+          git show 56bf339a0bcf79465a0caea4fe0f9da40bcdf58e:"$DEST" > "$DRAFT"
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$DRAFT" --destination "$DEST" --json > "$RUNNER_TEMP/detached.json"
+          cp "$DRAFT" "$DEST"
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$DEST" --json > "$RUNNER_TEMP/final.json"
+          cmp "$DRAFT" "$DEST"
+          sha256sum "$DEST"
+          cd "$GITHUB_WORKSPACE"
+          test "$(git diff --name-only 020703aea1246997f268b6f058356bde1755adbf 56bf339a0bcf79465a0caea4fe0f9da40bcdf58e)" = "$DEST"
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_workspace_query, run_verification_plan
+          base, candidate = "020703aea1246997f268b6f058356bde1755adbf", "56bf339a0bcf79465a0caea4fe0f9da40bcdf58e"
+          temp = Path(os.environ["RUNNER_TEMP"])
+          root = Path.cwd()
+          path = "src/sensemaking_skills/semantic_architecture/source_relationships.py"
+          workflow = ".github/workflows/semantic-context-reentry.yml"
+          claim = "verification:source-relationship-guard-hosted-reentry"
+          for name in ("detached","final"):
+              check = json.loads((temp/(name+".json")).read_text())
+              print("PREFLIGHT",name,check,flush=True)
+          raw = subprocess.check_output(["git","show",candidate+":.sensemaking/knowledge/source-context-verification-route.json"])
+          assert raw == (temp/"BASE"/".sensemaking/knowledge/source-context-verification-route.json").read_bytes()
+          assert raw == (temp/"BASE"/"artifacts/history/source-context-verification-route-DRAFT.json").read_bytes()
+          print("EXACT_PACK_SHA256",hashlib.sha256(raw).hexdigest(),flush=True)
+          args = dict(repo=root,path=path,symbol="build_source_relationships",limit=50,index_dir=temp/"index",inspection_focus=True)
+          old = run_verification_plan(**args,ref=base)
+          new = run_verification_plan(**args,ref=candidate)
+          assert old["workflow_candidates"] == []
+          assert len(new["workflow_candidates"]) == 1
+          route = new["workflow_candidates"][0]
+          assert route["path"] == workflow
+          assert route["inspection_status"] == "NOT_ASSESSED" and route["execution_status"] == "NOT_RUN"
+          assert [x["claim_id"] for x in route["sources"]] == [claim]
+          assert new["target"]["sha256"] == old["target"]["sha256"]
+          for key in ("inspection_focus","scenario_candidates","selection_basis","truncated"):
+              assert new[key] == old[key], key
+          assert new["inspection_focus"]["counts"]["focal_test_nodes"] == 0
+          assert new["counts"]["authored_verification_records"] == old["counts"]["authored_verification_records"] + 1
+          assert new["counts"]["authored_verification_mapped_to_workflow"] == 1
+          assert new["counts"]["pytest_candidates"] == old["counts"]["pytest_candidates"] == 2
+          assert len(new["scenario_candidates"]) == 5
+          assert any(x["claim_id"] == claim for x in new["unmapped_authored_verification"])
+          for key in ("tests_executed","test_analysis_established","test_results_established","coverage_established","semantic_truth_established","action_authorized"):
+              assert old[key] is new[key] is False, key
+          p = run_workspace_query(repo=root,ref=candidate,operation="context-for",paths=(path,),limit=50,index_dir=temp/"index")
+          assert p["context"]["ownership"]["components"] == []
+          record = next(x for x in p["context"]["verification_refs"] if x["claim_id"] == claim)
+          assert "evidence_ref: this file is cited in this verification claim's evidence" in record["matched_by"]
+          print("ACTUAL_ROUTE_DELTA",len(old["workflow_candidates"]),"->",len(new["workflow_candidates"]),"focal_nodes",0,"pytest",2,"guards",5,"source_sha256",new["target"]["sha256"],flush=True)
+          print("RETAINED_ROUTE",json.dumps(route,sort_keys=True),flush=True)
+          print("OWNERSHIP_PRESERVED",p["context"]["ownership"],flush=True)
+          PY
