@@ -616,12 +616,15 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Focus the evolution projection on one BASE or TARGET authored opportunity")
     @click.option("--claim-focus", default=None,
                   help="Compare one exact authored BASE or TARGET claim and its direct context (requires --json)")
+    @click.option("--claim-set-focus", multiple=True,
+                  help="Compare a union of 1..5 nominated direct claim neighborhoods (requires --json)")
     @click.option("--json", "output_json", is_flag=True)
     def semantic_workspace_changes(
         base_ref: str, ref: str, repo_dir: Path, repository_label: str | None,
         index_dir: Path | None, refresh: bool, limit: int, pr_merge_base: bool,
         include_possibility_evolution: bool, output_json: bool,
         possibility_focus: str | None, claim_focus: str | None,
+        claim_set_focus: tuple[str, ...],
     ) -> None:
         """Compare reviewed semantic knowledge at two commits without preparing a database."""
         if include_possibility_evolution and not output_json:
@@ -630,6 +633,10 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             raise click.UsageError("--possibility requires --include-possibility-evolution")
         if claim_focus is not None and not output_json:
             raise click.UsageError("--claim-focus requires --json")
+        if claim_set_focus and not output_json:
+            raise click.UsageError("--claim-set-focus requires --json")
+        if claim_set_focus and claim_focus is not None:
+            raise click.UsageError("--claim-set-focus cannot be combined with --claim-focus")
         from .workspace_knowledge import run_workspace_changes
 
         try:
@@ -639,6 +646,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 refresh=refresh, limit=limit, pr_merge_base=pr_merge_base,
                 include_possibility_evolution=include_possibility_evolution,
                 possibility_focus=possibility_focus, claim_focus=claim_focus,
+                claim_set_focus=claim_set_focus,
             )
         except (ValueError, OSError, UnicodeError) as exc:
             raise click.ClickException(str(exc)) from exc

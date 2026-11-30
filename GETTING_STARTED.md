@@ -150,6 +150,8 @@ Explicitly selected receipts use the existing bundled validator against the targ
 
 For a consequential returning engagement, add `--compare-resume` to the same explicitly selected receipt command. It compares the receipt's declared end commit with sampled HEAD, qualifies ancestry, and reports committed entry identities for bounded cited paths. Add `--resume-claim .sensemaking/knowledge/PACK.json#CLAIM_ID` to carry both versions of a nominated record at that literal address and its source evidence. Inspect changed source, unassessed references and omitted paths before re-warranting prior conclusions; the comparison neither establishes current applicability nor validates historical execution. It works without a prepared knowledge index and does not choose a receipt or expand authority.
 
+When the next decision depends on how several nominated records' direct relationships evolved, also add `--compare-resume-knowledge`. This is a separate opt-in to the existing committed index build/reuse and claim-set evolution, not a prerequisite for the literal source comparison. Read linked-record changes as candidates for source inspection and independent judgment.
+
 For direct validation without a handoff, use `sensemaking-skills validate --artifact <receipt-path> --target-repo <target-root> --json`. Wheels already bundle the canonical validator.
 
 If the console command is missing but an exact trusted framework checkout and

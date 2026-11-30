@@ -17,7 +17,7 @@ from typing import Any
 from . import __version__
 from .code_provenance import code_provenance_lines
 from .reentry_context import continuity_inventory, selected_committed_claims, selected_receipts
-from .continuity_revision import compare_selected_receipts
+from .continuity_revision import compare_selected_knowledge, compare_selected_receipts
 from .harness_adapters import CANONICAL_HARNESS_TARGETS, get_harness_adapter
 from .semantic_architecture.worktree_context import guarded_git_text
 from .setup_skills import (
@@ -425,6 +425,14 @@ def _prompt(
             "Read original changed evidence, unassessed anchors, ancestry and omissions before",
             "re-warranting the next responsibility. Unchanged bytes do not establish applicability.",
         ])
+    if continuity.get("indexed_claim_evolution"):
+        lines.extend([
+            "",
+            "Indexed knowledge evolution: inspect continuity.indexed_claim_evolution in handoff.json.",
+            "Reconsider changes in direct authored relationships and linked records together.",
+            "Use literal source comparison and original evidence separately; an indexed ID",
+            "match, an absent delta or an unavailable index is not a semantic verdict.",
+        ])
     if ci["receipt_files"].get("path_selection") == "LEXICOGRAPHIC_ENDS":
         lines.extend([
             "",
@@ -599,6 +607,23 @@ def _render_markdown(payload: dict[str, Any]) -> str:
             if record.get("reason"):
                 lines.append("  - Reason: " + record["reason"])
         lines.append("See handoff.json for selected claim comparisons, source identities, omissions and limits.")
+    if continuity.get("indexed_claim_evolution"):
+        indexed = continuity["indexed_claim_evolution"]
+        lines.extend(["", "### Indexed claim-set evolution", ""])
+        for item in indexed["comparisons"]:
+            lines.append(f"- BASE `{item['base_ref']}`: {item['status']}")
+            if item["evolution"] is not None:
+                counts = item["evolution"]["focus_counts"]
+                lines.append(
+                    f"  - Nominated IDs: {counts['requested']}; "
+                    f"authored BASE: {counts['authored_at_base']}; "
+                    f"authored TARGET: {counts['authored_at_target']}; "
+                    f"unassessed: {counts['unassessed']}"
+                )
+            elif item.get("reason"):
+                lines.append("  - Reason: " + item["reason"])
+        lines.append(f"- Skipped receipts: {len(indexed['skipped_receipts'])}")
+        lines.append("Read the exact paired index provenance, direct relationship deltas and limits in handoff.json.")
     lines.extend([
         "",
         "## How to use",
@@ -635,6 +660,7 @@ def prepare_handoff(
     resume_claims: tuple[str, ...] = (),
     package_skill: bool = False,
     compare_resume: bool = False,
+    compare_resume_knowledge: bool = False,
 ) -> dict[str, Any]:
     """Write a verified handoff and return its payload."""
 
@@ -642,6 +668,8 @@ def prepare_handoff(
         raise ValueError("expected source ref must be a full lowercase Git commit ID")
     if compare_resume and not resume_from:
         raise ValueError("--compare-resume requires --resume-from")
+    if compare_resume_knowledge and (not compare_resume or not resume_claims):
+        raise ValueError("--compare-resume-knowledge requires --compare-resume and --resume-claim")
     if scope not in {"any", "user", "project"}:
         raise ValueError("scope must be any, user or project")
     target = Path(repo).expanduser().resolve()
@@ -668,6 +696,10 @@ def prepare_handoff(
         continuity["revision_comparison"] = compare_selected_receipts(
             target, git["head"] or "", continuity["selected_receipts"],
             continuity.get("selected_claims", []),
+        )
+    if compare_resume_knowledge:
+        continuity["indexed_claim_evolution"] = compare_selected_knowledge(
+            target, continuity["revision_comparison"], continuity["selected_claims"],
         )
     output_dir.mkdir(parents=True, exist_ok=True)
     for name in ("handoff.json", "handoff.md"):
@@ -701,7 +733,8 @@ def prepare_handoff(
             "Selected claims are bounded authored records from explicit regular pack paths at sampled target HEAD; no working-tree bytes or derived index. Pack-wide and cross-pack admission, cited evidence, relevance, semantic currentness and authority are not verified.",
         ] if resume_claims else []) + ([
             "Explicit package-source selection is not harness installation or native loading. The legacy installed_skill field identifies the selected source in this mode; its digest describes the available entry tree, not a verified commit or loaded bytes.",
-        ] if package_skill else []) + (continuity["revision_comparison"]["limits"] if compare_resume else []),
+        ] if package_skill else []) + (continuity["revision_comparison"]["limits"] if compare_resume else [])
+        + (continuity["indexed_claim_evolution"]["limits"] if compare_resume_knowledge else []),
     }
     payload["prompt"] = _prompt(
         skill, target, output_dir, question,
