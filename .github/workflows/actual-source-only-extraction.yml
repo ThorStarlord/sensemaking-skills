@@ -1,0 +1,75 @@
+name: Actual source-only extraction rehearsal
+on:
+  push:
+    branches: [verify/source-only-extraction-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - name: Rehearse actual historical source extraction
+        shell: bash
+        run: |
+          git diff 6a89e6cd7c1e138f7e04cbcd16c90b03b421f73e 7eae25dbf5f29280b1c1473d0c41c43839f7b034 -- src > /tmp/source.patch
+          git diff 6a89e6cd7c1e138f7e04cbcd16c90b03b421f73e 7eae25dbf5f29280b1c1473d0c41c43839f7b034 -- . ':!STATUS.md' > /tmp/codesign.patch
+          git diff 7eae25dbf5f29280b1c1473d0c41c43839f7b034 6a89e6cd7c1e138f7e04cbcd16c90b03b421f73e -- src > /tmp/reverse.patch
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess, hashlib
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          root = Path.cwd()
+          base = "6a89e6cd7c1e138f7e04cbcd16c90b03b421f73e"
+          target = "7eae25dbf5f29280b1c1473d0c41c43839f7b034"
+          new = "src/sensemaking_skills/semantic_architecture/source_access.py"
+          def git(*args):
+              return subprocess.check_output(["git", *args], cwd=root)
+          focuses = (
+              new + "#_source",
+              "src/sensemaking_skills/semantic_architecture/knowledge_sources.py#_source",
+              "src/sensemaking_skills/semantic_architecture/source_relationships.py#build_source_relationships",
+          )
+          opts = dict(call_contract_focuses=focuses, include_verification_plan=True, include_unchanged_contract_consumers=True, limit=25)
+          def replay(patch, **kwargs):
+              return rehearse_patch(repo=root, ref=base, patch_file=Path(patch), **kwargs)
+          independent = replay("/tmp/source.patch", allow_source_additions=True, **opts)
+          assert independent["candidate_source_additions"]["paths"] == [new]
+          assert independent["candidate_source_additions"]["knowledge_preflight"] == "NOT_REQUESTED"
+          assert not independent["patched_bytes_indexed"] and not independent["target_code_executed"]
+          assert "candidate_knowledge" not in independent
+          print("ACTUAL_SOURCE_ADDITION", independent["candidate_source_additions"])
+          print("ACTUAL_FILE_FIELDS", independent["files"][0].keys())
+          paths = git("diff", "--name-only", base, target, "--", "src").decode().splitlines()
+          files = {f["path"]: f for f in independent["files"]}
+          assert set(paths) == set(files)
+          for path, f in files.items():
+              assert f["after_sha256"] == hashlib.sha256(git("show", target + ":" + path)).hexdigest(), path
+              assert f["before_sha256"] == (None if path == new else hashlib.sha256(git("show", base + ":" + path)).hexdigest()), path
+          assert files[new]["change_kind"] == "ADDED"
+          print("ACTUAL_EXACT_SOURCE_IDENTITIES", len(files))
+          pack = next(p for p in git("diff","--name-only",base,target).decode().splitlines() if p.startswith(".sensemaking/knowledge/"))
+          combined = replay("/tmp/codesign.patch", knowledge_proposal=pack, **opts)
+          for key in ("candidate_call_contract_set", "candidate_verification_set"):
+              a,b = independent[key].copy(), combined[key].copy()
+              a.pop("patch_sha256",None); b.pop("patch_sha256",None)
+              assert a == b, key
+              print("ACTUAL_EQUAL_PROJECTION", key)
+          print("ACTUAL_VERIFICATION_SET", str(independent["candidate_verification_set"])[:3000])
+          def refused(label, fn):
+              try: fn()
+              except ValueError as e: print("ACTUAL_REFUSED",label,str(e))
+              else: raise AssertionError(label)
+          refused("ordinary addition", lambda: replay("/tmp/source.patch"))
+          refused("knowledge in source-only", lambda: replay("/tmp/codesign.patch", allow_source_additions=True))
+          refused("combined modes", lambda: replay("/tmp/codesign.patch", allow_source_additions=True, knowledge_proposal=pack))
+          refused("reverse removal", lambda: rehearse_patch(repo=root,ref=target,patch_file=Path("/tmp/reverse.patch"),allow_source_additions=True))
+          assert not git("status","--porcelain").strip()
+          print("ACTUAL_SOURCE_ONLY_COMPLETE")
+          PY
