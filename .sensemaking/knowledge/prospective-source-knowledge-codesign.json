@@ -64,10 +64,24 @@
         "assessed_ref": "a175b9d925ae724030146e7dfc1061cc4da94ee7",
         "synthesis_basis": "Recombine disposable exact-source patch rehearsal, definition-level source comparison and single-pack semantic stewardship. A separate disposable index contains the explicit candidate's new evidence; BASE knowledge remains committed-only and the proposed pack is checked separately, never promoted.",
         "value_hypothesis": "A coding agent can rehearse the source change and proposed accompanying knowledge as one concrete intervention, mechanically checking the new pack against its actual candidate evidence while keeping the reviewed baseline separate.",
-        "revisit_when": "A real candidate requires more than one pack or a structural change outside the admitted scope, or file:src/sensemaking_skills/patch_rehearsal.py changes, or later actual use makes the workflow redundant.",
+        "revisit_when": "Reconsider a scope extension only if an actual candidate cannot be expressed using the existing bounded source/knowledge constructor or joint rehearsal, or if later authorized consumer use warrants a different mechanism. Reinspect if file:src/sensemaking_skills/patch_rehearsal.py or file:src/sensemaking_skills/knowledge_intervention.py changes. Do not infer broader structural support, runtime correctness or independent benefit from historical reconstruction.",
         "counterevidence": "Manual isolated composition remains viable. One historical complete candidate and its pack-only slice do not establish comparative efficiency, independent selection or runtime behavior. Shared Git objects may remain; the worktree is not a security sandbox.",
         "claim_ceiling": "Observed bounded candidate co-design and evidence-dependent preflight; independent benefit, general structural support, semantic correctness and runtime effects remain unestablished.",
-        "agent_owned": true
+        "agent_owned": true,
+        "revisit_when_history": [
+          {
+            "condition": "A real candidate requires more than one pack or a structural change outside the admitted scope, or file:src/sensemaking_skills/patch_rehearsal.py changes, or later actual use makes the workflow redundant.",
+            "until": "2026-11-29",
+            "source": "artifacts/history/2026-11-29-detached-intervention-construction.md",
+            "reason": "Actual multi-pack co-design, partitioned rehearsal and detached construction have been established; #1099 used these for a real subsequent contribution. Preserve original historical realization and disposition."
+          }
+        ],
+        "condition_revision": {
+          "date": "2026-11-29",
+          "assessed_ref": "72e4dd1f352a472f5112e35cac50e8fd217e6d96",
+          "source": "artifacts/history/2026-11-29-experience-directed-developmental-autonomy.md",
+          "claim_ceiling": "Actual constructive self-use and scoped fixed-target projection correction; earlier realization and disposition retained. No independent cognition, general construction feasibility or automatic authorization."
+        }
       }
     },
     {
@@ -788,6 +802,26 @@
         "source_revision": "c74a2bace9341d66e0b30999175435289e35f701",
         "scope": "Exact historical source pairs c1f95ed5->44d2d695, 86868576->75247e50, b497ad7e->56326b11, ef88bdb2->20eb66bd. No active application, target execution or reviewed indexing.",
         "claim_ceiling": "Actual scoped constructive equivalence, not causal product or cognitive benefit, general security isolation or semantic correctness."
+      }
+    },
+    {
+      "id": "observation:actual-experience-directed-construction-continuity-20261129",
+      "kind": "observation",
+      "statement": "Actual #1099 self-use 46319323773 generated a six-file, two-pack 18484-byte patch against e87e3da5, with A valid, B missing a new component identity, and joint valid; exact committed match/recall 46319422357 and canonical CI passed. The first self-use verification wrapper failed because its bounded 50-row witness prefix hid the only new endpoint behind 91 changed evidence references. Actual #1100 fixed-target comparison 46322434468 held exact prior candidate and historical alternate partitions constant: seven bound comparisons preserved all non-presentation outcomes, two complete witness inventories and two default joint payloads; new endpoint visible first at each tested limit. Per-kind omissions checked. Portable builder guidance now exposes optional construction/transfer and exact committed reconciliation.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-experience-directed-developmental-autonomy.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-directed-developmental-autonomy.md",
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:skills/using-sensemaking/references/portable-construction-loop-v1.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Actual same-agent repository construction and scoped mechanical output repair. #1099 original and corrected wrapper used identical candidate bytes; #1100 changes only witness ordering, per-kind omission and disclosure in optional composition output.",
+        "claim_ceiling": "No proof of independent fresh-host Skill loading, causal cognitive benefit, optimal semantic ranking, universal availability or cross-domain transfer."
       }
     }
   ],
@@ -1700,6 +1734,66 @@
         "file:src/sensemaking_skills/knowledge_intervention.py",
         "file:src/sensemaking_skills/patch_rehearsal.py",
         "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:source-knowledge-codesign-actual-constructor",
+      "subject": "poss:prospective-source-knowledge-codesign",
+      "predicate": "implemented_by",
+      "object": "cap:detached-knowledge-intervention-construction",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-directed-developmental-autonomy.md",
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:skills/using-sensemaking/references/portable-construction-loop-v1.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:actual-continuity-construction",
+      "subject": "observation:actual-experience-directed-construction-continuity-20261129",
+      "predicate": "references",
+      "object": "cap:detached-knowledge-intervention-construction",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-directed-developmental-autonomy.md",
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:skills/using-sensemaking/references/portable-construction-loop-v1.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:actual-continuity-witness-projection",
+      "subject": "observation:actual-experience-directed-construction-continuity-20261129",
+      "predicate": "references",
+      "object": "cap:prospective-knowledge-intervention-composition",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-directed-developmental-autonomy.md",
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:skills/using-sensemaking/references/portable-construction-loop-v1.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:actual-continuity-reconsideration",
+      "subject": "observation:actual-experience-directed-construction-continuity-20261129",
+      "predicate": "references",
+      "object": "poss:prospective-source-knowledge-codesign",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-experience-directed-developmental-autonomy.md",
+        "file:artifacts/history/2026-11-29-detached-intervention-construction.md",
+        "file:src/sensemaking_skills/semantic_architecture/prospective_knowledge.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:skills/using-sensemaking/references/portable-construction-loop-v1.md",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md"
       ]
     }
