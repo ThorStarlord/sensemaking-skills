@@ -251,11 +251,12 @@ def _history_payload(snapshot: CampaignSnapshot) -> dict[str, Any]:
     default=None,
     help="Explicit installed using-sensemaking Skill directory or SKILL.md",
 )
+@click.option("--package-skill", is_flag=True, help="Explicitly use the executing package's Skill source without harness installation")
 @click.option("--expected-source-ref", default=None, help="Intended full Git commit ID for the Skill")
 @click.option("--resume-from", multiple=True, help="Select a target-relative session receipt (repeat up to five times)")
 @click.option("--resume-claim", "resume_claims", multiple=True, help="Select an exact committed .sensemaking/knowledge/PACK.json#CLAIM_ID (up to five)")
 @click.option("--json", "output_json", is_flag=True)
-def handoff(repo, output, question, harness, scope, skill_path, expected_source_ref, resume_from, resume_claims, output_json):
+def handoff(repo, output, question, harness, scope, skill_path, expected_source_ref, resume_from, resume_claims, output_json, package_skill):
     """Prepare a first-use or returning handoff to the installed using-sensemaking Skill.
 
     The command verifies the installed entrypoint Skill, inventories the target
@@ -273,6 +274,7 @@ def handoff(repo, output, question, harness, scope, skill_path, expected_source_
             expected_source_ref=expected_source_ref,
             resume_from=resume_from,
             resume_claims=resume_claims,
+            package_skill=package_skill,
         )
     except (ValueError, OSError) as exc:
         raise click.ClickException(str(exc)) from exc
@@ -282,7 +284,8 @@ def handoff(repo, output, question, harness, scope, skill_path, expected_source_
     skill = payload["installed_skill"]
     click.echo(f"Handoff: {payload['output']['markdown']}")
     click.echo(f"JSON: {payload['output']['json']}")
-    click.echo(f"Installed Skill: {skill['skill_dir']} ({skill['currency']})")
+    label = "Explicit package Skill source" if package_skill else "Installed Skill"
+    click.echo(f"{label}: {skill['skill_dir']} ({skill['currency']})")
     click.echo("Next: give the prompt in handoff.md to a coding agent that can load the Skill.")
 
 
@@ -319,11 +322,12 @@ def handoff(repo, output, question, harness, scope, skill_path, expected_source_
     default=None,
     help="Explicit installed using-sensemaking Skill directory or SKILL.md",
 )
+@click.option("--package-skill", is_flag=True, help="Explicitly use the executing package's Skill source without harness installation")
 @click.option("--expected-source-ref", default=None, help="Intended full Git commit ID for the Skill")
 @click.option("--resume-from", multiple=True, help="Select a target-relative session receipt (repeat up to five times)")
 @click.option("--resume-claim", "resume_claims", multiple=True, help="Select an exact committed .sensemaking/knowledge/PACK.json#CLAIM_ID (up to five)")
 @click.option("--json", "output_json", is_flag=True)
-def analyze(repo, output, question, harness, scope, skill_path, expected_source_ref, resume_from, resume_claims, output_json):
+def analyze(repo, output, question, harness, scope, skill_path, expected_source_ref, resume_from, resume_claims, output_json, package_skill):
     """Compatibility alias for handoff; the CLI does not analyze semantics.
 
     The stable command name is retained for the Version 1.0 surface. Use
@@ -347,6 +351,7 @@ def analyze(repo, output, question, harness, scope, skill_path, expected_source_
             expected_source_ref=expected_source_ref,
             resume_from=resume_from,
             resume_claims=resume_claims,
+            package_skill=package_skill,
         )
     except (ValueError, OSError) as exc:
         raise click.ClickException(str(exc)) from exc
@@ -356,7 +361,8 @@ def analyze(repo, output, question, harness, scope, skill_path, expected_source_
     skill = payload["installed_skill"]
     click.echo(f"Handoff: {payload['output']['markdown']}")
     click.echo(f"JSON: {payload['output']['json']}")
-    click.echo(f"Installed Skill: {skill['skill_dir']} ({skill['currency']})")
+    label = "Explicit package Skill source" if package_skill else "Installed Skill"
+    click.echo(f"{label}: {skill['skill_dir']} ({skill['currency']})")
 
 
 def _artifact_result_error(artifact_path: Path, message: str, *, validator_error: bool) -> dict[str, Any]:

@@ -101,6 +101,32 @@ The command verifies the installed `using-sensemaking` Skill, inventories the ta
 
 If multiple installed copies exist, pass `--harness`, `--scope` or `--skill-path`. A stale or unrecorded copy is reported rather than silently trusted. `analyze` remains a compatibility alias with the same options.
 
+If a coding agent can explicitly read Skill source but a harness installation
+is unavailable, divergent, or inappropriate to change, select the executing
+CLI's own bundled/source-checkout entry tree:
+
+```bash
+sensemaking-skills handoff --repo /path/to/target \
+  --package-skill --output /path/to/handoff \
+  --question "Which next responsibility advances the product purpose?"
+```
+
+This explicit alternative does not discover, create, update or replace a
+harness installation. It uses the existing package Skill-source resolver;
+a source checkout uses its available `skills/` tree, a wheel uses its
+bundled `skill_trees/` tree. It is mutually exclusive with `--skill-path`,
+`--harness` and an installed user/project scope. The handoff labels the
+source and its entry-tree digest, leaves install records absent and loaded
+identity unobserved, and tells the recipient to read the named source and
+available sibling Skill references explicitly. Native host discovery/loading
+is not established. With `--expected-source-ref`, a local committed tree
+comparison may establish an entry-tree match; without independent commit
+evidence, matching the executing package's own bytes is not proof of the
+requested ref. If the host cannot access the named source or the CLI is
+unavailable, use the intended explicit Skill source where accessible and
+report the remaining limitation. Existing default installed discovery and
+explicit `--skill-path` behavior are unchanged.
+
 ### Re-enter sustained development
 
 Use the same handoff for a returning agent. It inventories bounded working-tree paths for reviewed knowledge, receipts and strategy. Select relevant prior sessions yourself rather than automatically following the latest receipt:
