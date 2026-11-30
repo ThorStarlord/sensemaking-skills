@@ -1,0 +1,102 @@
+name: Actual explicit package-source handoff (execution only)
+on:
+  push:
+    branches: [claude/package-source-handoff-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  source-and-wheel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "b04ddbf65fbc4fb5aacf6a08670a87f275af5206"
+      CANDIDATE: "2585dfff71bc1bf06edd9d78f01dcb7226a0bcd6"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Actual source and packaged entry, without changing any harness installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheel" .
+          python -m venv "$RUNNER_TEMP/isolated"
+          "$RUNNER_TEMP/isolated/bin/python" -m pip install "$RUNNER_TEMP"/wheel/*.whl
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);root=Path.cwd();target=p/"target"
+          receipt=".sensemaking/receipts/2026-11-27-integrated-self-development.session.yaml"
+          pack=".sensemaking/knowledge/prospective-source-knowledge-codesign.json"
+          claim="observation:actual-experience-directed-construction-continuity-20261129"
+          wanted=next(x for x in json.loads((target/pack).read_bytes())["claims"] if x["id"]==claim)
+          def git(*args,cwd=target):return subprocess.check_output(["git",*args],cwd=cwd)
+          def tree(path):
+              return {str(x.relative_to(path)):hashlib.sha256(x.read_bytes()).hexdigest() for x in path.rglob("*") if x.is_file() and "__pycache__" not in x.parts and x.suffix not in (".pyc",".pyo")}
+          def digest(mapping):
+              h=hashlib.sha256()
+              for name,value in sorted(mapping.items()):
+                  h.update(name.encode());h.update(b"\0");h.update(value.encode());h.update(b"\n")
+              return h.hexdigest()
+          original=tree(root/"skills"/"using-sensemaking")
+          result={}
+          for mode,python in (("source",Path(os.sys.executable)),("wheel",p/"isolated/bin/python")):
+              home=p/("home-"+mode);home.mkdir()
+              env={**e,"HOME":str(home),"XDG_CONFIG_HOME":str(home/"config"),"XDG_DATA_HOME":str(home/"data"),"PYTHONNOUSERSITE":"1"}
+              env.pop("PYTHONPATH",None)
+              cwd=p
+              executable=python.parent/"sensemaking-skills"
+              assert executable.is_file(),executable
+              out=p/(mode+"-handoff")
+              common=["--repo",str(target),"--output",str(out),"--expected-source-ref",e["CANDIDATE"],"--resume-from",receipt,"--resume-claim",pack+"#"+claim,"--question","Resume actual sustained development and inspect the retained construction continuity evidence.","--json"]
+              def run(args,verb="handoff"):
+                  return subprocess.run([str(executable),verb,*common,*args],env=env,cwd=cwd,capture_output=True,text=True)
+              failure=run(["--harness","generic","--scope","user"])
+              assert failure.returncode!=0 and "no installed using-sensemaking Skill found" in failure.stderr,failure.stderr
+              assert not out.exists()
+              before=tree(home)
+              q=run(["--package-skill"]);assert q.returncode==0,q.stderr
+              payload=json.loads(q.stdout);skill=payload["installed_skill"]
+              assert skill["selection_basis"]=="EXECUTING_PACKAGE_SOURCE"
+              assert skill["source_kind"]==("packaged" if mode=="wheel" else "source_checkout"),skill
+              assert skill["harness"] is None and skill["record_path"] is None and skill["recorded"] is None
+              assert skill["loaded_skill_identity"]=="NOT_OBSERVED"
+              assert not payload["analysis_performed"] and not payload["semantic_truth_established"] and not payload["action_authorized"]
+              assert tree(Path(skill["skill_dir"]))==original
+              assert skill["tree_sha256"]==digest(original)
+              assert payload["source_expectation"]["status"]==("MATCHES_COMMITTED_TREE" if mode=="source" else "NOT_ESTABLISHED"),payload["source_expectation"]
+              assert "Explicitly load" in payload["prompt"] and "not a harness-installed" in payload["prompt"]
+              assert "## Explicit package Skill source" in (out/"handoff.md").read_text()
+              projected=payload["continuity"]["selected_receipts"][0]
+              assert projected["validation"]=="VALID" and projected["projection_status"]=="AVAILABLE",projected
+              assert projected["sha256"]==hashlib.sha256((target/receipt).read_bytes()).hexdigest()
+              selected=payload["continuity"]["selected_claims"][0]
+              assert selected["status"]=="PROJECTED" and selected["claim"]==wanted
+              assert selected["target_ref"]==e["BASE"] and selected["sha256"]==hashlib.sha256((target/pack).read_bytes()).hexdigest()
+              assert not projected["action_authorized"] and not selected["action_authorized"]
+              q=run(["--skill-path",skill["skill_dir"]]);assert q.returncode==0,q.stderr
+              explicit=json.loads(q.stdout)
+              assert explicit["continuity"]==payload["continuity"] and explicit["target"]==payload["target"]
+              assert explicit["source_expectation"]==payload["source_expectation"]
+              assert explicit["installed_skill"]["tree_sha256"]==skill["tree_sha256"]
+              assert "selection_basis" not in explicit["installed_skill"]
+              q=run(["--package-skill"],"analyze");assert q.returncode==0,q.stderr
+              alias=json.loads(q.stdout);alias.pop("generated_at");same=dict(payload);same.pop("generated_at")
+              assert alias==same
+              for extra in (["--skill-path",skill["skill_dir"]],["--harness","generic"],["--scope","user"]):
+                  q=run(["--package-skill",*extra]);assert q.returncode!=0 and "--package-skill is separate" in q.stderr,q.stderr
+              assert tree(home)==before
+              assert git("status","--porcelain")==b""
+              report={"mode":mode,"source_kind":skill["source_kind"],"tree_sha256":skill["tree_sha256"],"source_files":len(original),"expected_ref":payload["source_expectation"]["status"],"receipt":projected["validation"],"claim":selected["status"],"no_install_changes":True,"default_refused":True,"alias_equal":True,"explicit_continuity_equal":True,"conflicts_refused":3}
+              result[mode]=report
+              print("ACTUAL_PACKAGE_SOURCE="+json.dumps(report))
+          assert result["source"]["tree_sha256"]==result["wheel"]["tree_sha256"]
+          print("ACTUAL_PACKAGE_SOURCE_COMPLETE="+json.dumps({"source_and_wheel":2,"exact_entry_tree_equal":True,"receipt_and_claim_equal":True,"harness_loading":"NOT_OBSERVED"}))
+          PY
