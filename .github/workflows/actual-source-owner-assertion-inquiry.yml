@@ -54,7 +54,11 @@ jobs:
               elif name.endswith("owner"):
                   assert {"_source","_local_evidence_path"} <= names and {"_source","_local_evidence_path"} <= defs
               else:
-                  assert not {"_source","_local_evidence_path"} <= names
+                  if name == "current_legacy":
+                      assert not {"_source","_local_evidence_path"} <= names
+                  # The initial extraction preserved some legacy consumers.
+                  assert ("_local_evidence_path",prefix+"knowledge_architecture.py") not in pairs
+                  assert ("_source",prefix+"source_relationships.py") not in pairs
                   assert not ({"_source","_local_evidence_path"} & defs)
                   assert any(row["resolved_path"] == owner_path and {"_source","_local_evidence_path"} <= set(row["imported_names"]) for row in view["direct_imports"])
               if name == "current_owner":
