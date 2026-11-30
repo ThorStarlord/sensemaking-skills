@@ -1,0 +1,84 @@
+name: Verify directional source membership on actual history
+on:
+  push:
+    branches:
+      - claude/verify-directional-source-identity-review-20261130
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compare real historical architectural source reviews
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/prior" a112fe07c3148c00ac3c57b63a515f8e72ee519f
+          git worktree add --detach "$RUNNER_TEMP/target" a112fe07c3148c00ac3c57b63a515f8e72ee519f
+          cat > "$RUNNER_TEMP/compare.py" <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture.source_relationships import build_source_review_comparison
+          from sensemaking_skills.workspace_knowledge import run_workspace_review_context
+          root = Path(os.environ["RUNNER_TEMP"]) / "target"
+          a, b = "3d6dbe70d6e5c4d94de304fa58a4a98c4d78faf8", "21b0e76fe6c60c4ae4df8048716ec22c87bd33b6"
+          source = "src/sensemaking_skills/semantic_architecture/source_access.py"
+          method = "src/sensemaking_skills/method_trial.py"
+          cases = [
+              ("forward", a, b, source, 8, "direct_importers"),
+              ("reverse", b, a, source, 8, "direct_importers"),
+              ("complete", a, b, source, 250, "direct_importers"),
+              ("tight", a, b, source, 1, "direct_importers"),
+              ("same", a, a, source, 8, "direct_importers"),
+              ("method", "7d7b2efcdebad3cadafcac0e653ac09d2bb7a4a6", "55df91154825d9c582611cac12dc1a308cf07d19", method, 10, "direct_imports"),
+          ]
+          new = os.environ["NEW"] == "1"
+          results = {}
+          for name, base, target, path, limit, focal in cases:
+              view = build_source_review_comparison(root, base, target, path, limit=limit)
+              if new:
+                  for field, item in view["identity_comparisons"].items():
+                      d = item.pop("directional_membership")
+                      assert d["scope"] == "REPORTED_SYNTACTIC_IDENTITIES"
+                      for side, other in (("base", "target"), ("target", "base")):
+                          only = item[side + "_only"]
+                          qualified = d[side + "_only_qualified"]
+                          unassessed = d[side + "_only_unassessed"]
+                          assert qualified == (only if item[other + "_list_complete"] else [])
+                          assert unassessed == ([] if item[other + "_list_complete"] else only)
+                      if field == focal:
+                          q = [len(d[x]) for x in ("base_only_qualified", "target_only_qualified", "base_only_unassessed", "target_only_unassessed")]
+                          if name in {"forward", "reverse", "complete", "same", "method"}:
+                              expected = {"forward":[0,4,4,0], "reverse":[4,0,0,4], "complete":[0,4,0,0], "same":[0,0,0,0], "method":[0,1,1,0]}[name]
+                              assert q == expected, (name, q, expected)
+                          if name == "tight":
+                              assert not item["base_list_complete"] and not item["target_list_complete"]
+                              assert q[:2] == [0,0]
+                          print("DIRECTIONAL", name, q, "shared", len(item["both"]), flush=True)
+                  # Normalize only the intentionally changed explanation, retaining all other fields.
+                  view["limits"] = [x.replace("not established additions or removals as a whole.", "not established additions or removals.") for x in view["limits"] if not x.startswith("Directional membership qualifies")]
+              results[name] = view
+              print("CASE", name, "complete", flush=True)
+          Path(os.environ["OUT"]).write_text(json.dumps(results, sort_keys=True))
+          if new:
+              public = run_workspace_review_context(repo=root, base_ref=a, ref=b, source_path=source, explicit_paths=(source,), limit=8)
+              d = public["source_relationship_comparison"]["identity_comparisons"]["direct_importers"]["directional_membership"]
+              assert len(d["target_only_qualified"]) == len(d["base_only_unassessed"]) == 4
+              assert not d["base_only_qualified"] and not d["target_only_unassessed"]
+              assert public["action_authorized"] is False
+              print("PUBLIC_REVIEW_DIRECTIONAL_4_4", flush=True)
+          PY
+          NEW=0 OUT="$RUNNER_TEMP/old.json" PYTHONPATH="$RUNNER_TEMP/prior/src" python "$RUNNER_TEMP/compare.py"
+          NEW=1 OUT="$RUNNER_TEMP/new.json" PYTHONPATH="$GITHUB_WORKSPACE/src" python "$RUNNER_TEMP/compare.py"
+          cmp "$RUNNER_TEMP/old.json" "$RUNNER_TEMP/new.json"
+          echo "Six actual historical payloads identical after removing only the additive projection and normalizing its explanation."
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
