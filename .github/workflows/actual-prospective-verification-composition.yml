@@ -1,0 +1,91 @@
+name: Actual prospective verification composition
+on:
+  push:
+    branches:
+      - claude/verify-prospective-verification-composition-20261130
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compose verification for actual multi-file source transformations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git diff 472da3dfe54db5d0770f600734127a4ca5cfcf51 9e3b984cae040ce0def4c57943dda864a9e78e92 -- > "$RUNNER_TEMP/shared.patch"
+          git diff 6a89e6cd7c1e138f7e04cbcd16c90b03b421f73e 7eae25dbf5f29280b1c1473d0c41c43839f7b034 -- . ':!STATUS.md' > "$RUNNER_TEMP/extraction.patch"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          from sensemaking_skills.workspace_knowledge import run_verification_plan
+          root=Path.cwd()
+          temp=Path(os.environ["RUNNER_TEMP"])
+          b="472da3dfe54db5d0770f600734127a4ca5cfcf51"
+          t="9e3b984cae040ce0def4c57943dda864a9e78e92"
+          src="src/sensemaking_skills/semantic_architecture/"
+          focuses=(src+"source_access.py#committed_regular_file_status",src+"source_relationships.py#_route_comparison_side","src/sensemaking_skills/patch_rehearsal.py#_possibility_rehearsal_context")
+          args=dict(repo=root,ref=b,patch_file=temp/"shared.patch",call_contract_focuses=focuses,include_unchanged_contract_consumers=True,limit=25)
+          old=rehearse_patch(**args)
+          new=rehearse_patch(**args,include_verification_plan=True)
+          def normalize(v):
+              if isinstance(v,dict):
+                  return {k:normalize(x) for k,x in v.items() if k not in {"index_state","build_source"}}
+              if isinstance(v,list):
+                  return [normalize(x) for x in v]
+              return v
+          assert normalize(old)==normalize({k:v for k,v in new.items() if k!="candidate_verification_set"}),[k for k in old if normalize(old[k])!=normalize(new[k])]
+          x=new["candidate_verification_set"]
+          assert x["counts"]["base_plans"]==3
+          expected_pytest={}
+          expected_workflows={}
+          for row in x["focuses"]:
+              p,s=row["path"],row["symbol"]
+              name=p+"#"+s
+              base_sha=hashlib.sha256(subprocess.check_output(["git","show",b+":"+p])).hexdigest()
+              target_sha=hashlib.sha256(subprocess.check_output(["git","show",t+":"+p])).hexdigest()
+              assert row["base_source_sha256"]==base_sha==row["base_plan"]["target"]["sha256"]
+              assert row["candidate_source"]["source_sha256"]==target_sha
+              direct=run_verification_plan(repo=root,ref=b,path=p,symbol=s,limit=25,index_dir=temp/"direct")
+              direct={k:v for k,v in direct.items() if k not in {"code","repository","target_ref","source_profile","workspace_context"}}
+              assert direct==row["base_plan"],(name,[k for k in direct if direct[k]!=row["base_plan"][k]])
+              for item in direct["pytest_candidates"]:
+                  expected_pytest.setdefault(item["pytest_target"],[]).append(name)
+              for item in direct["workflow_candidates"]:
+                  expected_workflows.setdefault(item["path"],[]).append(name)
+          assert {r["pytest_target"]:r["focuses"] for r in x["pytest_membership"]}==expected_pytest
+          assert {r["path"]:r["focuses"] for r in x["workflow_membership"]}==expected_workflows
+          assert not x["candidate_bytes_indexed"] and not x["tests_executed"] and not x["coverage_established"] and not x["action_authorized"]
+          print("ACTUAL_VERIFICATION_COMPOSITION",x["counts"],"partial",x["partial_focuses"],flush=True)
+          print("ACTUAL_SHARED_TARGETS",sum(len(v)>1 for v in expected_pytest.values()),"base_plan_equality",3,"prior_payload_equal",True,flush=True)
+          added=rehearse_patch(repo=root,ref="6a89e6cd7c1e138f7e04cbcd16c90b03b421f73e",patch_file=temp/"extraction.patch",knowledge_proposal=".sensemaking/knowledge/committed-source-access-separation.json",call_contract_focuses=(src+"source_access.py#contained_producer_path",src+"knowledge_sources.py#build_knowledge_snapshot"),include_verification_plan=True,limit=25)
+          y=added["candidate_verification_set"]
+          first,second=y["focuses"]
+          assert first["base_plan"] is None and first["base_source_status"]=="ABSENT_BASE_SOURCE"
+          assert first["candidate_source"]["verification_scenarios"] is not None
+          assert second["base_plan"] is not None
+          assert y["counts"]["base_plans"]==1
+          print("ACTUAL_ADDED_SOURCE_QUALIFIED",y["counts"],"candidate_guard_count",first["candidate_source"]["verification_scenarios"]["counts"]["guards"],flush=True)
+          PY
+          sensemaking-skills semantic patch-rehearsal --repo . --ref 472da3dfe54db5d0770f600734127a4ca5cfcf51 --patch-file "$RUNNER_TEMP/shared.patch" --source-path src/sensemaking_skills/semantic_architecture/source_access.py --source-symbol committed_regular_file_status --include-verification-plan --json > "$RUNNER_TEMP/single.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=json.loads((Path(os.environ["RUNNER_TEMP"])/"single.json").read_text())
+          assert p["candidate_verification_set"]["counts"]["focuses"]==1
+          assert p["candidate_behavior"]["target"]["verification_scenarios"]==p["candidate_verification_set"]["focuses"][0]["candidate_source"]["verification_scenarios"]
+          print("ACTUAL_SINGLE_FOCUS_REUSE",flush=True)
+          PY
+          if sensemaking-skills semantic patch-rehearsal --repo . --ref 472da3dfe54db5d0770f600734127a4ca5cfcf51 --patch-file "$RUNNER_TEMP/shared.patch" --include-verification-plan --json; then
+            echo "unexpected acceptance without nominated focus"
+            exit 1
+          fi
