@@ -41,7 +41,7 @@ jobs:
           legacy = "decision:method-trial-discovery-surface"
           def run(*args):
               return json.loads(subprocess.check_output(
-                  [sys.executable, "-m", "sensemaking_skills", "semantic", *args, "--repo", str(root), "--json"], text=True))
+                  [sys.executable, "-m", "sensemaking_skills.cli", "semantic", *args, "--repo", str(root), "--json"], text=True))
           def show(identifier, ref):
               return run("method", "trial", "show", "--trial", identifier, "--ref", ref)
           def fields(view):
