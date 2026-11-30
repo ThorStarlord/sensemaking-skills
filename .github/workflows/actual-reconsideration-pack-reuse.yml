@@ -42,7 +42,9 @@ jobs:
           r0 = "2e77c8286897d7bed008b06a28c663e48f1bb939"
           r1 = "c32cb4288cd7a39b38856e9ddabb4fb72bdf959c"
           r2 = "1b59cfb34b089e17ae341582a7edb1abc64eb669"
+          r3 = "c7096dcaca056035475a314c3b621c53032bb92c"
           cases = [
+              ("actual-evaluator-change", r2, r3, None),
               ("portability", r0, r1, None),
               ("recall", r1, r2, None),
               ("reverse-portability", r1, r0, None),
@@ -61,6 +63,11 @@ jobs:
               result = module.build_candidate_reconsiderations(
                   root, before, after, changed, explicit_paths=explicit
               )
+              if name == "actual-evaluator-change":
+                  focal = next(row for row in result["candidates"] if row["claim_id"] == "poss:possibility-reconsideration-from-change")
+                  assert focal["assessment"] == "FIRED", focal
+                  assert any(ref["kind"] == "file" and ref["value"] == "src/sensemaking_skills/semantic_architecture/possibility_revisit.py" and ref["status"] == "FIRED" for ref in focal["structured_refs"]), focal
+                  print("Actual retained condition:", focal["claim_id"], focal["assessment"], focal["reasons"], flush=True)
               results[name] = {"payload": result, "pack_reads": len(pack_reads)}
               print(name, len(pack_reads), result["counts"], flush=True)
           Path(os.environ["RESULT"]).write_text(json.dumps(results, sort_keys=True))
@@ -74,7 +81,8 @@ jobs:
           root = Path(os.environ["RUNNER_TEMP"])
           a = json.loads((root / "prior.json").read_text())
           b = json.loads((root / "new.json").read_text())
-          expected = {"portability": (126, 64), "recall": (126, 63),
+          expected = {"actual-evaluator-change": (126, 63),
+                      "portability": (126, 64), "recall": (126, 63),
                       "reverse-portability": (126, 64), "same-ref": (63, 63),
                       "explicit-path": (63, 63)}
           for case, counts in expected.items():
