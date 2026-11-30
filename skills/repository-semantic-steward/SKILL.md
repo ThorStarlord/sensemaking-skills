@@ -88,11 +88,47 @@ separate pins. Use the same `uv tool run --from ... sensemaking-skills semantic`
 prefix for `knowledge-build`, `knowledge-query`, `knowledge-audit`, and
 `knowledge-proposal-check` when the resolved global executable lacks them.
 
+### Use an available pinned source checkout without installing Sensemaking
+
+If the installed command is missing or unsuitable and an authorized, trusted
+framework source checkout is already accessible, the existing Python module
+entrypoint is another explicit route. It does not require installing
+Sensemaking or copying Skills into a harness. It **does** require a compatible
+Python (3.11+) with the runtime dependencies from that source's
+`pyproject.toml`, and Git for exact committed semantic operations. Resolve
+the framework SHA separately from the target SHA. Inspect source currentness;
+do not run arbitrary repository code or a validator from an untrusted target.
+
+From a neutral working directory, use absolute paths. For POSIX shells:
+
+```bash
+# FRAMEWORK and TARGET identify separate source roles, even in self-development.
+# PYTHON is the intended compatible Python executable; REF is the target commit.
+PYTHONPATH="$FRAMEWORK/src" "$PYTHON" -m sensemaking_skills.cli --version
+PYTHONPATH="$FRAMEWORK/src" "$PYTHON" -m sensemaking_skills.cli semantic --help
+PYTHONPATH="$FRAMEWORK/src" "$PYTHON" -m sensemaking_skills.cli semantic workspace-query \
+  --repo "$TARGET" --ref "$REF" --operation product-outline --include-candidates --json
+```
+
+On other shells, set the source-only `PYTHONPATH` for the selected child
+process or an isolated temporary shell and restore the prior environment.
+Do not permanently alter the user's import path or another active install.
+Check the imported package location and reported code commit in `--version`
+against the intended source; a package-version string (which may be
+`0+unknown` without distribution metadata) is not revision evidence.
+Use the same exact module invocation for available receipt, knowledge and
+method commands. In this mode the existing canonical validator can use the
+framework checkout's scripts; do not substitute an arbitrary target script.
+If the dependencies, local source, Python, Git, or relevant permissions are
+missing, use the source-only RECALL procedure below rather than installing
+anything without authority or claiming mechanical validation. Neither the
+module route nor the pinned installed route is a mandatory gate to reasoning.
+
 ## CLI interfaces
 
-The examples below use the `sensemaking-skills` executable name. Apply the
-verified pinned `uv tool run` prefix above when the active environment's
-executable does not expose these commands.
+The examples below use the `sensemaking-skills` executable name. Substitute
+the verified pinned `uv tool run` prefix or explicit module invocation above
+when the active environment's executable is unsuitable.
 
 ```bash
 REF="$(git rev-parse HEAD)"
