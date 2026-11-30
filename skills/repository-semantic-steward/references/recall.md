@@ -108,11 +108,24 @@ when its distinct guarantees are needed and available.
 
 Use this when the current engineering question involves a consequential assumption, repeated failure, historical architectural choice, misleading missing evidence, or a source file whose past incident could change the decision. The active agent decides whether consultation is warranted; a routine local edit does not require a lesson search.
 
-1. **Enter from the current question or file, not a remembered lesson ID.** When an exact-commit index exists, prefer `context-for` for the file so reviewed owning-component `references`/`learned_from`/`contradicts` links can surface an `incident`, `lesson` or `observation` in `context.history`. If a relevant owner relationship is missing, the category can say `NOT_ASSESSED` even though a lesson exists elsewhere. Inspect the original code and authored packs before inferring historical absence. A context item's `recorded_conditions` (the record's own stated scope, claim ceiling, known limits and revisit condition) are the limits to test in step 3, not proof that the record applies here. A lesson item's `citing_records` names records that link to the lesson but not to the file, such as a later adaptation; read them too.
+**Allocate recall to the current decision.** Under the existing
+[Inquiry Policy](../../using-sensemaking/references/inquiry-policy-v0.md) and
+[Metareasoning Policy](../../using-sensemaking/references/metareasoning-policy-v0.md),
+identify what an earlier lesson could change (the question, method, evidence
+requirement, responsibility or stop). Start with the smallest source-grounded
+route that can discriminate that choice. If the relevant exact lesson is
+already known, `explain` plus the original authority and decisive outcome may
+suffice; if it is unknown, use path or question-based discovery. Use richer
+method context when competing procedures, linked later outcomes or composition
+could change the choice. Do not widen recall simply because more records are
+available. Expand when relevant evidence, a changed condition, a contradiction
+or a meaningful coverage omission could overturn the present judgment.
+
+1. **Enter from the current question or file, not a remembered lesson ID.** When an exact-commit index exists, prefer `context-for` for the file so reviewed owning-component `references`/`learned_from`/`contradicts` links can surface an `incident`, `lesson` or `observation` in `context.history`. If a relevant owner relationship is missing, the category can say `NOT_ASSESSED` even though a lesson exists elsewhere. Inspect the original code and authored packs before inferring historical absence. A context item's `recorded_conditions` (the record's own stated scope, claim ceiling, known limits and revisit condition) are the limits to test in step 3, not proof that the record applies here. A lesson item's `citing_records` names records that link to the lesson but not to the file, such as a later adaptation; inspect those links for material supporting, narrowing or contrary evidence and open the relevant originals.
 2. **Search narrowly when the path route is incomplete.** The existing `search --term` is literal, not semantic. Try important failure/contract terms and the `lesson:` prefix when useful; inspect reviewed `.sensemaking/knowledge/*.json` and source reports as fallback. For a known `lesson:` ID, use `explain`, then open the `authority_ref` and episode/PR/revision evidence. Neither text similarity nor a link alone proves applicability.
-   When the question is about historical lessons but the lesson ID is unknown, an optional `search --query-text "..." --search-kind lesson` in `semantic workspace-query` (or `knowledge-query`) can limit lexical discovery to reviewed lesson claims. This is **not** semantic applicability ranking or a required lookup. Zero filtered matches are NOT ASSESSED outside the indexed lexical scope; source verification and contextual refusal remain necessary. Each returned lesson lists `citing_records`: the reviewed observations, incidents and lessons that link to it. Read them (`explain` on the lesson shows them) before step 3, because they may adapt, narrow or contest it. An empty list does not show that the lesson was never used.
+   When the question is about historical lessons but the lesson ID is unknown, an optional `search --query-text "..." --search-kind lesson` in `semantic workspace-query` (or `knowledge-query`) can limit lexical discovery to reviewed lesson claims. This is **not** semantic applicability ranking or a required lookup. Zero filtered matches are NOT ASSESSED outside the indexed lexical scope; source verification and contextual refusal remain necessary. Each returned lesson lists `citing_records`: the reviewed observations, incidents and lessons that link to it. Inspect the returned links (`explain` on the lesson shows them), then follow those that could adapt, narrow, corroborate or contest the proposed use. An empty list does not show that the lesson was never used. Do not treat a bounded or omitted neighborhood as complete; if a missing record could change the decision, seek it or retain the uncertainty.
 3. **Compare conditions.** Reconstruct the earlier engineering question, belief or design option, evidence, actual result, source revision, interpreted lesson, and stated claim ceiling. Check the present repository's governing decisions, current source implementation, failure mechanism, context differences, and counterexamples. An incident is not automatically a rule, and one failure may have multiple plausible causes.
-4. **Return a bounded precedent packet.** Give the active agent the historically verified lesson, applicability conditions, reason to apply/narrow/reject it now, most relevant original sources, remaining `NOT_ASSESSED` areas and what a wrong analogy would risk. Do not decide the engineering responsibility or treat a previous agent's interpretation as owner authority.
+4. **Return a bounded precedent packet.** Give the active agent the historically verified lesson, applicability conditions, reason to apply/narrow/reject it now, most relevant original sources, remaining `NOT_ASSESSED` areas and what a wrong analogy would risk. Once the decision is sufficiently supported, stop expanding the precedent, even if additional sources exist. This is decision-relative sufficiency, not a claim of comprehensive history or absence of counterevidence. Preserve all indispensable source/authority checks and material unresolved contrary evidence; when these remain unresolved, qualify or defer the affected conclusion. Do not decide the engineering responsibility or treat a previous agent's interpretation as owner authority.
 5. **Observe use separately from retrieval.** If the active agent later makes a consequential decision, distinguish lesson available, retrieved, source-verified, materially applied or rejected, outcome observed and genuinely fresh-agent reuse. Record only actually evidenced classes; source inspection or the CLI alone cannot establish that the lesson improved the result.
 
 Example: for work on `knowledge_retrieval.py`, `lesson:query-completeness-is-evidence` is a *candidate precedent* because `docs/normal-use/semantic-stewardship-episode-a-2026-10-15.md` reports a historical bounded-query disclosure failure. The agent must still inspect the current query and actual truncation/coverage semantics. It must not infer that the repaired historical defect remains present, that the retrieved lesson is complete, or that merely reading it helped.
@@ -122,6 +135,17 @@ Example: for work on `knowledge_retrieval.py`, `lesson:query-completeness-is-evi
 Use this when **authentic engineering work** raises a consequential choice of intellectual procedure, or when new evidence could change a prior conditional method. It does not activate for routine edits, mere technical-fact correction, or an effort to fill learning quotas. The host agent retains semantic control.
 
 **Before a method choice, when historical procedure could matter:**
+
+When an exact precedent and its decisive source answer the current question, use
+that narrow recall rather than invoking the full method-context view. When
+method discovery or linked historical comparison could change the choice, use
+existing method context; repeat `--lesson lesson:ID` (up to eight) for explicitly
+selected candidates when their related evidence or composition matters, without
+raising the ranked discovery limit merely to recover known IDs. Use
+`--include-trials` only if trial history could change the choice. The same
+judgment applies to source-only recall: unavailable indexed search does not
+require reading every authored pack. No automatic relevance or stopping
+criterion follows from a query result.
 
 ```bash
 sensemaking-skills semantic method context \
