@@ -32,6 +32,15 @@ Determine the repository, exact source revision, actual loaded Skill path/versio
 
 Recover the user's governing purpose and existing product authorities; distinguish stated goals, inferred intent, strategic discretion and protected commitments. For a sustained mission establish explicit knowledge-edit authority as part of the delegation envelope, independently of code-write and merge rights. If withheld, perform read-only recall and provisional modeling and identify the affected stewardship responsibility. Do not treat the absence of that permission as a global construction freeze. The owner may delegate ordinary strategic selection, knowledge review and canonical integration within an agreed scope without approving each task.
 
+When a consequential return depends on what changed after a specific prior session,
+use the existing handoff with explicit `--resume-from` and `--compare-resume`
+when the CLI is available. The optional `--resume-claim` addresses add focal
+historical/current record comparison without a full semantic index. Interpret
+committed path and record changes as original-source re-inspection cues;
+check receipt anchoring, ancestry, unavailable evidence and omissions. A valid
+receipt, an unchanged file or a changed claim does not settle applicability or
+continuation. Fall back to direct source comparison when the CLI is unavailable.
+
 ## A durable lifecycle, not a fixed sequence
 
 | Surface | Producer / creation trigger | Consumer / use | Update / omission |

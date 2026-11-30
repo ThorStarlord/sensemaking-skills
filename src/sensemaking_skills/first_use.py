@@ -17,6 +17,7 @@ from typing import Any
 from . import __version__
 from .code_provenance import code_provenance_lines
 from .reentry_context import continuity_inventory, selected_committed_claims, selected_receipts
+from .continuity_revision import compare_selected_receipts
 from .harness_adapters import CANONICAL_HARNESS_TARGETS, get_harness_adapter
 from .semantic_architecture.worktree_context import guarded_git_text
 from .setup_skills import (
@@ -415,6 +416,15 @@ def _prompt(
             "No prebuilt semantic index is required for these exact source anchors.",
             "Missing, ambiguous or bounded claims are NOT_ASSESSED; read original sources.",
         ])
+    if continuity.get("revision_comparison"):
+        lines.extend([
+            "",
+            "Revision-aware continuation: inspect continuity.revision_comparison in handoff.json.",
+            "Compare the selected receipt's declared end revision with the sampled target.",
+            "Changed committed paths and authored fields are re-inspection candidates, not stale verdicts.",
+            "Read original changed evidence, unassessed anchors, ancestry and omissions before",
+            "re-warranting the next responsibility. Unchanged bytes do not establish applicability.",
+        ])
     if ci["receipt_files"].get("path_selection") == "LEXICOGRAPHIC_ENDS":
         lines.extend([
             "",
@@ -575,6 +585,20 @@ def _render_markdown(payload: dict[str, Any]) -> str:
             f"- Selected committed claim: `{record['path']}#{record['claim_id']}` "
             f"at `{record['target_ref']}` ({record['status']})"
         )
+    if continuity.get("revision_comparison"):
+        lines.extend(["", "### Explicit revision comparison", ""])
+        for record in continuity["revision_comparison"]["receipts"]:
+            lines.append(
+                f"- `{record['receipt_path']}`: {record['status']} "
+                f"(anchor: {record['receipt_at_target']}; ancestry: {record['ancestry_status']}; "
+                f"BASE: {record['base_ref'] or 'unavailable'}; TARGET: {record['target_ref']})"
+            )
+            if record.get("path_status_counts") is not None:
+                counts = ", ".join(f"{key}: {value}" for key, value in sorted(record["path_status_counts"].items()))
+                lines.append("  - Committed path evidence: " + (counts or "none selected"))
+            if record.get("reason"):
+                lines.append("  - Reason: " + record["reason"])
+        lines.append("See handoff.json for selected claim comparisons, source identities, omissions and limits.")
     lines.extend([
         "",
         "## How to use",
@@ -610,11 +634,14 @@ def prepare_handoff(
     resume_from: tuple[str, ...] = (),
     resume_claims: tuple[str, ...] = (),
     package_skill: bool = False,
+    compare_resume: bool = False,
 ) -> dict[str, Any]:
     """Write a verified handoff and return its payload."""
 
     if expected_source_ref is not None and not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", expected_source_ref):
         raise ValueError("expected source ref must be a full lowercase Git commit ID")
+    if compare_resume and not resume_from:
+        raise ValueError("--compare-resume requires --resume-from")
     if scope not in {"any", "user", "project"}:
         raise ValueError("scope must be any, user or project")
     target = Path(repo).expanduser().resolve()
@@ -636,6 +663,11 @@ def prepare_handoff(
     if resume_claims:
         continuity["selected_claims"] = selected_committed_claims(
             target, git["head"] or "", resume_claims,
+        )
+    if compare_resume:
+        continuity["revision_comparison"] = compare_selected_receipts(
+            target, git["head"] or "", continuity["selected_receipts"],
+            continuity.get("selected_claims", []),
         )
     output_dir.mkdir(parents=True, exist_ok=True)
     for name in ("handoff.json", "handoff.md"):
@@ -669,7 +701,7 @@ def prepare_handoff(
             "Selected claims are bounded authored records from explicit regular pack paths at sampled target HEAD; no working-tree bytes or derived index. Pack-wide and cross-pack admission, cited evidence, relevance, semantic currentness and authority are not verified.",
         ] if resume_claims else []) + ([
             "Explicit package-source selection is not harness installation or native loading. The legacy installed_skill field identifies the selected source in this mode; its digest describes the available entry tree, not a verified commit or loaded bytes.",
-        ] if package_skill else []),
+        ] if package_skill else []) + (continuity["revision_comparison"]["limits"] if compare_resume else []),
     }
     payload["prompt"] = _prompt(
         skill, target, output_dir, question,

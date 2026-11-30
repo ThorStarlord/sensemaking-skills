@@ -17,7 +17,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from .worktree_context import (
-    _configured_external_filters, guarded_git_text, inspect_worktree_context,
+    GitReadError, _configured_external_filters, guarded_git_text, inspect_worktree_context,
 )
 
 
@@ -56,6 +56,38 @@ def producer_git_text(root: Path, *args: str) -> str:
         return guarded_git_text(root, *args).strip()
     except (ValueError, OSError) as exc:
         raise ValueError(f"safe Git source check failed: {exc}") from exc
+
+
+def commit_ancestry_status(root: Path, ancestor: str, descendant: str) -> str:
+    """Distinguish a witnessed ancestry path, a qualified negative, and uncertainty.
+
+    Both endpoint objects can exist in a shallow checkout while the path
+    connecting them is unavailable. A positive path still suffices, but
+    a negative in shallow history is not evidence of non-ancestry.
+    """
+    for revision in (ancestor, descendant):
+        if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
+            return "UNAVAILABLE"
+        try:
+            producer_git_text(root, "cat-file", "-e", f"{revision}^{{commit}}")
+        except ValueError:
+            return "UNAVAILABLE"
+    try:
+        guarded_git_text(root, "merge-base", "--is-ancestor", ancestor, descendant)
+    except GitReadError as exc:
+        if exc.returncode != 1:
+            return "UNAVAILABLE"
+        try:
+            shallow = producer_git_text(root, "rev-parse", "--is-shallow-repository")
+        except ValueError:
+            return "UNAVAILABLE"
+        # Conservatively withhold every negative in shallow history; the
+        # shallow boundary might not affect this particular relationship.
+        return "NOT_ANCESTOR" if shallow == "false" else "UNAVAILABLE"
+    except (ValueError, OSError):
+        return "UNAVAILABLE"
+    return "ANCESTOR"
+
 
 
 def verified_tracked_sources(repo_root: str | Path, target_ref: str) -> tuple[Path, set[str]]:
@@ -139,6 +171,59 @@ def temporary_commit_checkout(repo_root: str | Path, target_ref: str) -> Iterato
         except ValueError:
             pass
         shutil.rmtree(parent, ignore_errors=True)
+
+
+def committed_file_entries(
+    root: Path, ref: str, paths: tuple[str, ...],
+) -> dict[str, dict[str, str | None]]:
+    """Read exact literal regular-file identities in one committed tree.
+
+    No file contents or working-tree state are read. A missing entry in a
+    successfully inspected tree is distinct from an unreadable tree. Nonregular
+    entries (including directory, symlink and submodule) remain explicit.
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}", ref):
+        raise ValueError("committed entry comparison requires an exact Git SHA")
+    if len(paths) > 250 or len(set(paths)) != len(paths):
+        raise ValueError("select at most 250 distinct literal source paths")
+    for path in paths:
+        if (not isinstance(path, str) or not path or len(path) > 1024
+                or path.startswith(("/", "~")) or "\\" in path or ":" in path
+                or any(part in ("", ".", "..") for part in path.split("/"))
+                or any(ord(ch) < 32 or 0xD800 <= ord(ch) <= 0xDFFF for ch in path)):
+            raise ValueError("committed entry comparison requires literal repository-relative paths")
+    if guarded_git_text(root, "cat-file", "-t", ref).strip() != "commit":
+        raise ValueError("committed entry comparison requires a local commit object")
+    result: dict[str, dict[str, str | None]] = {
+        path: {"status": "ABSENT_FROM_TREE", "mode": None, "git_object": None}
+        for path in paths
+    }
+    if not paths:
+        return result
+    raw = guarded_git_text(
+        root, "--literal-pathspecs", "ls-tree", "-z", "--full-tree", ref, "--", *paths,
+    )
+    seen: set[str] = set()
+    for entry in filter(None, raw.split("\0")):
+        metadata, sep, path = entry.partition("\t")
+        fields = metadata.split()
+        if not sep or len(fields) != 3:
+            raise ValueError("cannot establish committed source entry identity")
+        if path not in result:
+            # A directory pathspec can include descendants. Only exact named
+            # paths are eligible; never turn this into a recursive inventory.
+            continue
+        mode, kind, oid = fields
+        if path in seen or not re.fullmatch(r"[0-9a-f]{40}", oid):
+            raise ValueError("cannot establish unique committed source entry identity")
+        seen.add(path)
+        result[path] = {
+            "status": "REGULAR_FILE" if kind == "blob" and mode in {"100644", "100755"}
+                      else "NOT_REGULAR_FILE",
+            "mode": mode,
+            "git_object": oid,
+        }
+    return result
 
 
 def committed_regular_file_status(root: Path, ref: str, path: str) -> str:

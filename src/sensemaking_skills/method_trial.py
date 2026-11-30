@@ -23,7 +23,7 @@ from .method_adaptation import (
     _string,
 )
 from .semantic_architecture.knowledge import read_authored_claim, read_authored_relation
-from .semantic_architecture.worktree_context import GitReadError, guarded_git_text
+from .semantic_architecture.source_access import commit_ancestry_status as _ancestry_status
 from .semantic_architecture.lexical_recall import (
     _FUNCTION_WORDS, _match_content_words, _query_tokens,
 )
@@ -106,37 +106,6 @@ def _source_revision(root: Path, data: Mapping[str, Any]) -> str:
     if _git(root, "rev-parse", "--verify", "--quiet", f"{revision}^{{commit}}") != revision:
         raise ValueError("source_revision is not an available exact local commit")
     return revision
-
-
-def _ancestry_status(root: Path, ancestor: str, descendant: str) -> str:
-    """Distinguish a witnessed ancestry path, a qualified negative, and uncertainty.
-
-    Both endpoint objects can exist in a shallow checkout while the path
-    connecting them is unavailable. A positive path still suffices, but
-    a negative in shallow history is not evidence of non-ancestry.
-    """
-    for revision in (ancestor, descendant):
-        if not isinstance(revision, str) or not _COMMIT.fullmatch(revision):
-            return "UNAVAILABLE"
-        try:
-            _git(root, "cat-file", "-e", f"{revision}^{{commit}}")
-        except ValueError:
-            return "UNAVAILABLE"
-    try:
-        guarded_git_text(root, "merge-base", "--is-ancestor", ancestor, descendant)
-    except GitReadError as exc:
-        if exc.returncode != 1:
-            return "UNAVAILABLE"
-        try:
-            shallow = _git(root, "rev-parse", "--is-shallow-repository")
-        except ValueError:
-            return "UNAVAILABLE"
-        # Conservatively withhold every negative in shallow history; the
-        # shallow boundary might not affect this particular relationship.
-        return "NOT_ANCESTOR" if shallow == "false" else "UNAVAILABLE"
-    except (ValueError, OSError):
-        return "UNAVAILABLE"
-    return "ANCESTOR"
 
 
 def _lesson_at(

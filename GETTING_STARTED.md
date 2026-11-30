@@ -148,6 +148,8 @@ Returning handoff inventories also separate direct JSON paths under `.sensemakin
 
 Explicitly selected receipts use the existing bundled validator against the target working tree. Valid bounded historical projections, invalid results and unavailable validation are distinguished. Read the original receipt for full evidence, authority, blockers and omitted fields. A prior receipt is never authority, strategic selection or proof of currentness. Keep outputs local when they contain private domain context. Read original sources and the [integrated lifecycle](skills/using-sensemaking/references/long-horizon-strategic-development-v1.md).
 
+For a consequential returning engagement, add `--compare-resume` to the same explicitly selected receipt command. It compares the receipt's declared end commit with sampled HEAD, qualifies ancestry, and reports committed entry identities for bounded cited paths. Add `--resume-claim .sensemaking/knowledge/PACK.json#CLAIM_ID` to carry both versions of a nominated record at that literal address and its source evidence. Inspect changed source, unassessed references and omitted paths before re-warranting prior conclusions; the comparison neither establishes current applicability nor validates historical execution. It works without a prepared knowledge index and does not choose a receipt or expand authority.
+
 For direct validation without a handoff, use `sensemaking-skills validate --artifact <receipt-path> --target-repo <target-root> --json`. Wheels already bundle the canonical validator.
 
 If the console command is missing but an exact trusted framework checkout and
