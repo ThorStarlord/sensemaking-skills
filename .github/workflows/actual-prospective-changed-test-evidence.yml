@@ -1,0 +1,81 @@
+name: Actual prospective changed-test evidence
+on:
+  push:
+    branches: [verify/prospective-changed-test-evidence-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - name: Rehearse actual historical implementation and test additions
+        shell: bash
+        run: |
+          git diff 6acc0fe9163d40736d3603be5575a05457ad5b62 7b496d096c3f5f6bd2ce1fc3ea440b455626e7b1 -- src/sensemaking_skills/semantic_architecture/verification_plan.py tests/test_semantic_verification_plan.py > /tmp/actual.patch
+          python - <<'PY'
+          from pathlib import Path
+          import ast, hashlib, subprocess
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          root = Path.cwd()
+          base = "6acc0fe9163d40736d3603be5575a05457ad5b62"
+          target = "7b496d096c3f5f6bd2ce1fc3ea440b455626e7b1"
+          src = "src/sensemaking_skills/semantic_architecture/verification_plan.py"
+          test = "tests/test_semantic_verification_plan.py"
+          def git(*args):
+              return subprocess.check_output(["git", *args], cwd=root)
+          def historical(path):
+              return git("show", target + ":" + path)
+          def digest(path):
+              return hashlib.sha256(historical(path)).hexdigest()
+          opts = dict(repo=root, ref=base, patch_file=Path("/tmp/actual.patch"), allow_source_additions=True, limit=25)
+          single = rehearse_patch(**opts, source_path=src, source_symbol="build_verification_plan", include_verification_plan=True)
+          report = single["candidate_changed_test_evidence"]
+          assert report["changed_test_paths"] == [test]
+          assert single["candidate_source_additions"]["paths"] == sorted([src, test])
+          focus = report["focuses"][0]
+          assert focus["base"]["target_status"] == "ABSENT_SOURCE"
+          assert focus["base"]["files"][0]["status"] == "ABSENT_SOURCE"
+          assert focus["base"]["test_candidate_total"] is None
+          assert focus["candidate"]["target_source_sha256"] == digest(src)
+          assert focus["candidate"]["files"][0]["source_sha256"] == digest(test)
+          assert focus["candidate"]["status"] == "OBSERVED_SYNTAX"
+          tree = ast.parse(historical(test))
+          expected = {}
+          for node in tree.body:
+              if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
+                  calls = sorted({child.lineno for child in ast.walk(node)
+                                  if isinstance(child, ast.Call) and isinstance(child.func, ast.Name)
+                                  and child.func.id == "build_verification_plan"})
+                  if calls:
+                      expected[test + "::" + node.name] = calls
+          observed = {row["pytest_target"]: sorted(row["reference_lines"])
+                      for row in focus["candidate"]["test_candidates"]}
+          assert observed == expected and len(observed) == 7, (observed, expected)
+          assert all(row["source_sha256"] == digest(test) and row["execution_status"] == "NOT_RUN"
+                     for row in focus["candidate"]["test_candidates"])
+          print("ACTUAL_NEW_FILE_TEST_NODES", len(observed), observed)
+          assert single["candidate_verification_set"]["focuses"][0]["base_plan"] is None
+          assert single["candidate_verification_set"]["suggested_pytest"]["argv"] is None
+          for key in ("tests_executed", "coverage_established", "candidate_bytes_indexed", "action_authorized"):
+              assert report[key] is False
+          multi = rehearse_patch(**opts, call_contract_focuses=(src+"#build_verification_plan", src+"#_test_target"), include_verification_plan=True)
+          assert multi["candidate_changed_test_evidence"]["focuses"][0] == focus
+          assert multi["candidate_changed_test_evidence"]["focuses"][1]["candidate"]["test_candidate_total"] == 0
+          print("ACTUAL_INDEPENDENT_FOCUS_EVIDENCE", 2)
+          limited = rehearse_patch(**{**opts, "limit": 2}, source_path=src, source_symbol="build_verification_plan", include_verification_plan=True)
+          candidate = limited["candidate_changed_test_evidence"]["focuses"][0]["candidate"]
+          assert candidate["status"] == "PARTIAL" and candidate["test_candidate_total"] == 7
+          assert len(candidate["test_candidates"]) == 2 and candidate["test_candidate_omitted"] == 5
+          print("ACTUAL_BOUNDED_OMISSIONS", candidate["test_candidate_omitted"])
+          unselected = rehearse_patch(**opts, source_path=src, source_symbol="build_verification_plan")
+          assert "candidate_changed_test_evidence" not in unselected
+          assert not git("status", "--porcelain").strip()
+          print("ACTUAL_BASE_PLAN_UNCHANGED_EMPTY", "CANDIDATE_NOT_EXECUTED", "ACTIVE_CHECKOUT_UNCHANGED")
+          PY
