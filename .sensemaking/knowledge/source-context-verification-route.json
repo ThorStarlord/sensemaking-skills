@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "verification:source-relationship-guard-hosted-reentry",
+      "kind": "verification",
+      "statement": "The committed Semantic Context Re-entry workflow's Read committed source relationships for a path (mechanics only) step specifies a source-pinned query for build_source_relationships, assertions on returned direct guard scenarios, expected exception names, boundary hints and source locations, and non-Python/untracked-path CLI refusal checks. This is a source-observed hosted verification procedure, not evidence of current execution or complete coverage.",
+      "authority_kind": "test",
+      "authority_ref": ".github/workflows/semantic-context-reentry.yml",
+      "evidence_refs": [
+        "file:.github/workflows/semantic-context-reentry.yml",
+        "file:src/sensemaking_skills/semantic_architecture/source_relationships.py",
+        "file:docs/normal-use/2026-11-25-verification-scenarios.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "The named hosted step and its selected source-context guard-scenario and CLI refusal procedure. The earlier actual PR runs 46366984985 and 46367902703 stopped at a preceding stale private-import expectation, before the focal guard assertions and refusal checks; PR #1114 relocates the private-import evidence to the actual source owner while preserving the focal procedure.",
+        "claim_ceiling": "Source-observed verification route only. Inspect the exact current workflow, relevant step and exact-revision execution outcome before selecting or crediting verification. A CLI refusal is not by itself proof that a specific internal guard executed. No pass status, complete coverage, test sufficiency, change safety or authority is established.",
+        "revisit_when": "The named workflow step, the selected source relationship function or the CLI refusal boundary changes; or a current execution stops before the relevant assertions."
+      }
+    }
+  ],
+  "relations": []
+}
