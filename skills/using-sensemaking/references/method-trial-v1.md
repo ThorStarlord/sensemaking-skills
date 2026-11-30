@@ -95,9 +95,14 @@ observed result        != a new shared method
    `show` refuses a truncated explain envelope; raise `--limit` (default 50)
    rather than treating missing records as absence. It also refuses ambiguous
    or mismatched closure. `predecision_commitment_preserved` is true only when
-   the decision digest matches, the result digest matches and Git ancestry
-   confirms a later descendant. Legacy trials without anchors report
-   `NOT_ASSESSED` and `false`. `method_effect_established` remains false.
+   the decision digest matches, the result digest matches, Git ancestry
+   confirms a later descendant, and the actual reviewed decision at the
+   cited decision commit matches its digest (`decision_anchor_status: MATCH`).
+   Missing or mismatched historical decisions cannot establish preservation;
+   unavailable historical source and legacy trials without anchors remain
+   `NOT_ASSESSED` and `false`. A matching anchor establishes recorded content
+   at that commit, not the timing of every action. `method_effect_established`
+   remains false.
 7. **Reconcile only if warranted.** If the result supports a reusable
    adaptation, use the existing method-record producer. A one-off trial and a
    justified `NO_MODEL_CHANGE` are valid.

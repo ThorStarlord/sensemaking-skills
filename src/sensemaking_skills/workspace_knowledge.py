@@ -615,14 +615,17 @@ def run_method_context(
                 nominated_explanations=nominations,
             )
             if include_trials:
-                from .method_trial import method_trial_context, trial_ancestry
+                from .method_trial import (
+                    method_trial_context, trial_ancestry, trial_commitment_anchor,
+                )
 
                 trials = read("search", "decision:method-trial-")
                 if trials["target_ref"] != pinned_ref:
                     raise ValueError("method trial context source revision mismatch")
                 result["trial_precedents"] = method_trial_context(
                     question, trials, explain, limit=limit,
-                    ancestry=trial_ancestry(Path(repo).expanduser().resolve()),
+                    ancestry=trial_ancestry(root),
+                    commitment_anchor=trial_commitment_anchor(root),
                 )
             return result
 
