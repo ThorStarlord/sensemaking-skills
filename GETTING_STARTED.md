@@ -148,7 +148,25 @@ Returning handoff inventories also separate direct JSON paths under `.sensemakin
 
 Explicitly selected receipts use the existing bundled validator against the target working tree. Valid bounded historical projections, invalid results and unavailable validation are distinguished. Read the original receipt for full evidence, authority, blockers and omitted fields. A prior receipt is never authority, strategic selection or proof of currentness. Keep outputs local when they contain private domain context. Read original sources and the [integrated lifecycle](skills/using-sensemaking/references/long-horizon-strategic-development-v1.md).
 
-For direct validation without a handoff, use `sensemaking-skills validate --artifact <receipt-path> --target-repo <target-root> --json`. Wheels already bundle the canonical validator. If the CLI is missing, explicitly load the intended Skill source and use the existing source-checkout validator where available; report NOT_RUN otherwise.
+For direct validation without a handoff, use `sensemaking-skills validate --artifact <receipt-path> --target-repo <target-root> --json`. Wheels already bundle the canonical validator.
+
+If the console command is missing but an exact trusted framework checkout and
+compatible Python/dependencies are already available, use
+[`python -m sensemaking_skills.cli` with the explicit source import path](skills/repository-semantic-steward/SKILL.md#use-an-available-pinned-source-checkout-without-installing-sensemaking).
+The same handoff, receipt validator and semantic commands are available from
+the source when their actual prerequisites hold; check imported code
+provenance first. This avoids a Sensemaking package installation, not the
+need for a compatible runtime. Use `--package-skill` for explicit entry-source
+selection if no harness installation should be touched.
+
+If no command can run, explicitly load the intended Skill source where
+accessible, inspect relevant original Git-authored knowledge, receipts and
+cited evidence directly, and use the existing source-checkout validator only
+if it can actually execute. See
+[bounded source-only RECALL](skills/repository-semantic-steward/references/recall.md#when-no-semantic-command-can-run).
+Report NOT_RUN for unavailable verification; do not claim equivalent indexing,
+validated receipts, native loading or retained knowledge merely from source
+reading.
 
 ## Optional decision transparency
 
