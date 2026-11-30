@@ -1693,8 +1693,16 @@ jobs:
           assert relationships["limits"]
           assert result["action_authorized"] is False
           private = load("change-context-private.json")["source_relationships"]
-          private_names = {item["name"] for item in private["leading_underscore_imports"]}
-          assert {"_source", "_local_evidence_path"} <= private_names
+          # PR #1014 transferred the implementation and direct consumers to
+          # source_access. The legacy snapshot-builder surface still imports
+          # both names, but it need not retain all former direct importers.
+          legacy_private = {(item["name"], item["importer"]) for item in private["leading_underscore_imports"]}
+          assert ("_source", "src/sensemaking_skills/semantic_cli.py") in legacy_private, legacy_private
+          assert any(
+              row["resolved_path"] == "src/sensemaking_skills/semantic_architecture/source_access.py"
+              and {"_source", "_local_evidence_path"} <= set(row["imported_names"])
+              for row in private["direct_imports"]
+          ), private["direct_imports"]
           assert private["test_reference_scope"] == "FILE_LEVEL"
           assert private["target_parse_error"] is None
           symbol = load("change-context-symbol.json")["source_relationships"]["symbol_context"]
@@ -1720,6 +1728,18 @@ jobs:
           )
           owner = load("change-context-symbol-owner.json")["source_relationships"]
           assert owner["target"]["path"] == "src/sensemaking_skills/semantic_architecture/source_access.py"
+          owner_private = {(item["name"], item["importer"]) for item in owner["leading_underscore_imports"]}
+          assert {
+              ("_source", "src/sensemaking_skills/semantic_architecture/source_relationships.py"),
+              ("_source", "src/sensemaking_skills/semantic_architecture/refactor_preview.py"),
+              ("_local_evidence_path", "src/sensemaking_skills/semantic_architecture/knowledge_architecture.py"),
+              ("_local_evidence_path", "src/sensemaking_skills/patch_rehearsal.py"),
+          } <= owner_private, owner_private
+          assert {"_source", "_local_evidence_path"} <= {
+              item["name"] for item in owner["top_level_symbols"] if item["leading_underscore"]
+          }, owner["top_level_symbols"]
+          assert owner["test_reference_scope"] == "FILE_LEVEL"
+          assert owner["target_parse_error"] is None
           defined = owner["symbol_context"]
           assert defined["defined_in_target"] is True
           assert defined["counts"]["definitions"] == 1
