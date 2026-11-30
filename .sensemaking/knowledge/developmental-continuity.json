@@ -1,0 +1,174 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "cap:revision-aware-developmental-reentry",
+      "kind": "capability",
+      "statement": "A returning agent can explicitly compare a validated selected receipt's declared end commit with sampled target HEAD, inspect qualified ancestry, bounded cited committed path identities and nominated literal pack-address changes without preparing an index.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/continuity_revision.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-continuity.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Opt-in --compare-resume, exact target receipt byte anchor, selected receipt end revision, up to forty cited paths per receipt, up to five nominated claim addresses, explicit unknowns and omissions. No inferred current applicability or historical execution.",
+        "claim_ceiling": "Actual mechanical historical comparisons and qualified ancestry; no independent receiver use or decision benefit."
+      }
+    },
+    {
+      "id": "cap:composed-developmental-knowledge-evolution",
+      "kind": "capability",
+      "statement": "An agent can compare the union of direct authored neighborhoods of up to five nominated claim IDs across committed semantic indexes, preserving internal edges, shared external link membership and unassessed IDs. A revision-aware handoff can optionally project the same evidence once per distinct anchored revision pair.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-continuity.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ],
+      "attributes": {
+        "scope": "Explicit claim-set focus and optional indexed handoff enrichment. Existing verified indexes and delta kernel; no multi-hop closure, automatic selection, truth inference, or prerequisite index for source-only continuity.",
+        "claim_ceiling": "Actual scoped authored-neighborhood union and compatible prior projections, not evidence of semantic applicability or improved reasoning."
+      }
+    },
+    {
+      "id": "observation:actual-revision-aware-reentry-20261130",
+      "kind": "observation",
+      "statement": "Actual run 46495958751 compared two retained verification-development receipts at fixed target 2d4de53f: 11 changed/1 unchanged/1 newly present and 10 changed/6 unchanged paths, with three nominated claims each. Exact Git entry witnesses, edited receipt withholding, four history cases and default compatibility passed.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-30-proactive-maximalism-developmental-continuity.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-continuity.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "source_revision": "4d3c04a41cd9acad76a5c2d37a99192511e0268d",
+        "scope": "Actual committed operands and existing receipts; initial incorrect report-stability expectation corrected using Git blobs.",
+        "claim_ceiling": "Observed mechanical evidence only, not historical correctness or independent longitudinal development."
+      }
+    },
+    {
+      "id": "observation:actual-composed-developmental-evolution-20261130",
+      "kind": "observation",
+      "statement": "Actual run 46496794001 enriched the two anchored receipt comparisons and recovered the newer lexical capability link. A separate five-focus union returned 23 distinct changed incident relations and 16 changed external records; shared goal membership, internal edge deduplication, absent focus qualification and prior projection equivalence passed.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-30-proactive-maximalism-developmental-continuity.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-continuity.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ],
+      "attributes": {
+        "source_revision": "35593ac42e6e178dee494b5f4b5115fcafb03d96",
+        "scope": "Actual reviewed records at fixed earlier target and real historical revisions; no truncation in the observed selected union.",
+        "claim_ceiling": "Observed composition and compatibility, not measured cost reduction, independent cognitive use or comparative maximalism benefit."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:revision-aware-developmental-reentry-parent",
+      "subject": "cap:revision-aware-developmental-reentry",
+      "predicate": "references",
+      "object": "cap:source-qualified-sustained-reentry",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-continuity.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:docs/cli-reference.md"
+      ]
+    },
+    {
+      "id": "rel:revision-aware-developmental-reentry-claim-address",
+      "subject": "cap:revision-aware-developmental-reentry",
+      "predicate": "references",
+      "object": "cap:explicit-claim-directed-continuity",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-continuity.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:docs/cli-reference.md"
+      ]
+    },
+    {
+      "id": "rel:composed-developmental-evolution-reentry",
+      "subject": "cap:composed-developmental-knowledge-evolution",
+      "predicate": "references",
+      "object": "cap:revision-aware-developmental-reentry",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-continuity.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:composed-developmental-evolution-goal",
+      "subject": "cap:composed-developmental-knowledge-evolution",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-continuity.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    },
+    {
+      "id": "rel:actual-revision-aware-developmental-reentry",
+      "subject": "observation:actual-revision-aware-reentry-20261130",
+      "predicate": "references",
+      "object": "cap:revision-aware-developmental-reentry",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-continuity.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:docs/cli-reference.md"
+      ]
+    },
+    {
+      "id": "rel:actual-composed-developmental-evolution",
+      "subject": "observation:actual-composed-developmental-evolution-20261130",
+      "predicate": "references",
+      "object": "cap:composed-developmental-knowledge-evolution",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-continuity.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/semantic_cli.py"
+      ]
+    }
+  ]
+}
