@@ -171,6 +171,28 @@
         "scope": "Real pinned source and wheel, exact prior receipt and claim, isolated absent harness installation, ordinary CLI execution.",
         "claim_ceiling": "Mechanical explicit source entry and continuity only; loaded identity NOT_OBSERVED. No independent host user, absent-CLI solution, broad platform, installation-currentness or productivity claim."
       }
+    },
+    {
+      "id": "observation:actual-uninstalled-source-continuity-20261129",
+      "kind": "observation",
+      "statement": "Actual run 46335512568 on exact 2e77c828 in isolated Python with Click 8.1.8/PyYAML 6.0.2 but no Sensemaking distribution metadata or console executable used the existing source module CLI. It reported version 0+unknown and exact source commit, selected the explicit package source, validated the real historical receipt, projected the exact #1103 committed observation, and recovered the nominated premise-substitution lesson through integrated possibility ecology. A wheel built from a separate checkout at the same revision and installed afterward returned equal receipt/claim continuity, possibility ecology, nominated method and entry-tree digest; wheel requested-ref status NOT_ESTABLISHED. Target clean. Earlier inquiry 46335486438 failed its no-install assertion after a same-source wheel build; corrected execution separated build metadata and used the actual method_precedents key.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-29-constrained-cognitive-continuity.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-constrained-cognitive-continuity.md",
+        "file:src/sensemaking_skills/cli.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:src/sensemaking_skills/campaigns/artifacts.py",
+        "file:skills/repository-semantic-steward/SKILL.md",
+        "file:skills/repository-semantic-steward/references/recall.md",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ],
+      "attributes": {
+        "source_revision": "2e77c8286897d7bed008b06a28c663e48f1bb939",
+        "scope": "Actual exact source and wheel CLI execution against fixed reviewed target and actual receipt/claim/possibility/lesson. Source-only direct reading remains a separate unvalidated fallback.",
+        "claim_ceiling": "Observed bounded existing module invocation without Sensemaking installation, not absence of runtime dependencies or Git, command-wide equivalence, independent host load/use, comparative productivity, or cognitive improvement."
+      }
     }
   ],
   "relations": [
@@ -401,6 +423,54 @@
         "file:src/sensemaking_skills/cli.py",
         "file:GETTING_STARTED.md",
         "file:setup.py"
+      ]
+    },
+    {
+      "id": "rel:actual-uninstalled-source-entry",
+      "subject": "observation:actual-uninstalled-source-continuity-20261129",
+      "predicate": "references",
+      "object": "cap:explicit-package-source-handoff",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-constrained-cognitive-continuity.md",
+        "file:src/sensemaking_skills/cli.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:src/sensemaking_skills/campaigns/artifacts.py",
+        "file:skills/repository-semantic-steward/SKILL.md",
+        "file:skills/repository-semantic-steward/references/recall.md",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:actual-uninstalled-source-reentry",
+      "subject": "observation:actual-uninstalled-source-continuity-20261129",
+      "predicate": "references",
+      "object": "cap:source-qualified-sustained-reentry",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-constrained-cognitive-continuity.md",
+        "file:src/sensemaking_skills/cli.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:src/sensemaking_skills/campaigns/artifacts.py",
+        "file:skills/repository-semantic-steward/SKILL.md",
+        "file:skills/repository-semantic-steward/references/recall.md",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:actual-uninstalled-source-method",
+      "subject": "observation:actual-uninstalled-source-continuity-20261129",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-29-premise-substitution",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-29-constrained-cognitive-continuity.md",
+        "file:src/sensemaking_skills/cli.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:src/sensemaking_skills/campaigns/artifacts.py",
+        "file:skills/repository-semantic-steward/SKILL.md",
+        "file:skills/repository-semantic-steward/references/recall.md",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
       ]
     }
   ]
