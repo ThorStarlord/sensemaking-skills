@@ -1,0 +1,141 @@
+name: Actual developmental continuity revision comparison
+on:
+  push:
+    branches:
+      - claude/verify-developmental-continuity-revision-aware-20261130
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Re-enter actual retained engineering episodes against a fixed target
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          TARGET="$RUNNER_TEMP/target"
+          OUT="$RUNNER_TEMP/handoff"
+          git worktree add --detach "$TARGET" 2d4de53f77e9d3234200179f44e493652be563a3
+          args=(--repo "$TARGET" --skill-path "$TARGET/skills/using-sensemaking" --output "$OUT"
+            --resume-from .sensemaking/receipts/2026-11-25-verification-scenarios.session.yaml
+            --resume-from .sensemaking/receipts/2026-11-28-verification-plan.session.yaml
+            --resume-claim .sensemaking/knowledge/architecture.json#decision:ranked-lexical-question-search
+            --resume-claim .sensemaking/knowledge/verification-plan.json#poss:verification-plan-from-direct-references
+            --resume-claim .sensemaking/knowledge/source-context-verification-route.json#verification:source-relationship-guard-hosted-reentry
+            --json)
+          PYTHONPATH="$TARGET/src" python -m sensemaking_skills.cli handoff "${args[@]}" > "$RUNNER_TEMP/old.json"
+          PYTHONPATH="$GITHUB_WORKSPACE/src" python -m sensemaking_skills.cli handoff "${args[@]}" > "$RUNNER_TEMP/new.json"
+          PYTHONPATH="$GITHUB_WORKSPACE/src" python -m sensemaking_skills.cli handoff "${args[@]}" --compare-resume > "$RUNNER_TEMP/comparison.json"
+          export TARGET OUT
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          root = Path(os.environ["TARGET"])
+          temp = Path(os.environ["RUNNER_TEMP"])
+          old = json.loads((temp/"old.json").read_text())
+          new = json.loads((temp/"new.json").read_text())
+          compared = json.loads((temp/"comparison.json").read_text())
+          assert old["continuity"] == new["continuity"]
+          assert old["target"] == new["target"] == compared["target"]
+          assert old["question"] == new["question"] == compared["question"]
+          assert {k:v for k,v in compared["continuity"].items() if k != "revision_comparison"} == old["continuity"]
+          assert all(r["validation"] == "VALID" for r in compared["continuity"]["selected_receipts"])
+          assert all(r["status"] == "PROJECTED" for r in compared["continuity"]["selected_claims"])
+          comparison = compared["continuity"]["revision_comparison"]
+          assert comparison["target_ref"] == "2d4de53f77e9d3234200179f44e493652be563a3"
+          assert not comparison["semantic_currentness_established"] and not comparison["historical_verification_established"] and not comparison["action_authorized"]
+          assert not compared["semantic_truth_established"] and not compared["analysis_performed"] and not compared["action_authorized"]
+          assert "Revision-aware continuation" in compared["prompt"]
+          assert "Explicit revision comparison" in (Path(os.environ["OUT"])/"handoff.md").read_text()
+          expected = ["3d4c25fe19de135c393501e393804e2039a85051","7b496d096c3f5f6bd2ce1fc3ea440b455626e7b1"]
+          def git(*args):
+              return subprocess.check_output(["git","-C",str(root),*args],text=True).strip()
+          for idx, item in enumerate(comparison["receipts"]):
+              assert item["status"] == "OBSERVED", item
+              assert item["receipt_at_target"] == "MATCH" and item["ancestry_status"] == "ANCESTOR", item
+              assert item["base_ref"] == expected[idx]
+              assert item["claim_comparison_status"] == "OBSERVED"
+              claims = {r["address"].split("#",1)[1]:r for r in item["claim_comparisons"]}
+              lexical = claims["decision:ranked-lexical-question-search"]
+              assert lexical["status"] == "AUTHORED_FIELDS_CHANGED" and lexical["changed_authored_fields"] == ["attributes"], lexical
+              assert claims["verification:source-relationship-guard-hosted-reentry"]["status"] == "TARGET_ONLY_AT_ADDRESS"
+              plan = claims["poss:verification-plan-from-direct-references"]
+              if idx == 0:
+                  assert plan["status"] == "TARGET_ONLY_AT_ADDRESS", plan
+              else:
+                  assert plan["status"] in {"AUTHORED_FIELDS_UNCHANGED", "AUTHORED_FIELDS_CHANGED"}, plan
+              for claim in item["claim_comparisons"]:
+                  before = claim["base"]
+                  if before["status"] == "PROJECTED":
+                      actual = json.loads(git("show",expected[idx]+":"+before["path"]))
+                      assert before["claim"] == next(x for x in actual["claims"] if x["id"]==before["claim_id"])
+              paths = {r["path"]:r for r in item["path_comparisons"]}
+              for path in ["src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+                           "src/sensemaking_skills/semantic_architecture/source_relationships.py",
+                           ".github/workflows/semantic-context-reentry.yml"]:
+                  assert paths[path]["status"] == "CHANGED_AT_PATH", (path,paths[path])
+              assert paths["docs/normal-use/2026-11-25-verification-scenarios.md"]["status"] == "UNCHANGED_AT_PATH"
+              for row in paths.values():
+                  for side,ref in [("base",expected[idx]),("target","2d4de53f77e9d3234200179f44e493652be563a3")]:
+                      entry = row[side]
+                      line = git("--literal-pathspecs","ls-tree","--full-tree",ref,"--",row["path"])
+                      if entry["status"] == "REGULAR_FILE":
+                          assert line.split("\t",1)[0].split() == [entry["mode"],"blob",entry["git_object"]], row
+                      elif entry["status"] == "ABSENT_FROM_TREE":
+                          assert not line, row
+                  assert row["origins"], row
+              print("ACTUAL_CONTINUITY", item["receipt_path"], item["path_status_counts"], "partial",item["partial"],
+                    "claims",[(k,v["status"]) for k,v in claims.items()],flush=True)
+          assert git("status","--porcelain") == ""
+          print("DEFAULT_CONTINUITY_UNCHANGED; BOTH_HISTORICAL_RECEIPTS_COMPARED; SOURCE_OBJECTS_VERIFIED",flush=True)
+          PY
+          # A real committed receipt with a working-tree line-ending edit is
+          # still historical content, but does not match its committed bytes.
+          RECEIPT="$TARGET/.sensemaking/receipts/2026-11-25-verification-scenarios.session.yaml"
+          printf '\n' >> "$RECEIPT"
+          PYTHONPATH="$GITHUB_WORKSPACE/src" python -m sensemaking_skills.cli analyze --repo "$TARGET" --skill-path "$TARGET/skills/using-sensemaking" --output "$OUT" --resume-from .sensemaking/receipts/2026-11-25-verification-scenarios.session.yaml --compare-resume --json > "$RUNNER_TEMP/dirty.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=json.loads((Path(os.environ["RUNNER_TEMP"])/"dirty.json").read_text())
+          row=p["continuity"]["revision_comparison"]["receipts"][0]
+          assert row["receipt_at_target"]=="MISMATCH" and row["status"]=="NOT_ASSESSED" and not row["path_comparisons"], row
+          print("ACTUAL_EDITED_RECEIPT_ANCHOR_WITHHELD",flush=True)
+          PY
+          git -C "$TARGET" restore -- .sensemaking/receipts/2026-11-25-verification-scenarios.session.yaml
+          if PYTHONPATH="$GITHUB_WORKSPACE/src" python -m sensemaking_skills.cli handoff --repo "$TARGET" --skill-path "$TARGET/skills/using-sensemaking" --output "$OUT" --compare-resume --json; then
+            echo "comparison without selected receipt unexpectedly accepted"
+            exit 1
+          fi
+      - name: Verify the shared ancestry responsibility against real history scopes
+        shell: bash
+        run: |
+          set -euo pipefail
+          a=fc297357f4978d0bcde1413a9347f18a6a557467
+          d=5db217e8ac3cc385bb4bd4954b8603adca743dad
+          mkdir "$RUNNER_TEMP/shallow"
+          git -C "$RUNNER_TEMP/shallow" init -q
+          git -C "$RUNNER_TEMP/shallow" fetch -q --depth=1 "$GITHUB_WORKSPACE" "$a" "$d"
+          export a d
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from sensemaking_skills.method_trial import _ancestry_status
+          from sensemaking_skills.semantic_architecture.source_access import commit_ancestry_status
+          a,d=os.environ["a"],os.environ["d"]
+          assert _ancestry_status is commit_ancestry_status
+          full=Path.cwd()
+          shallow=Path(os.environ["RUNNER_TEMP"])/"shallow"
+          results=[commit_ancestry_status(full,a,d),commit_ancestry_status(full,d,a),
+                   commit_ancestry_status(shallow,a,d),commit_ancestry_status(shallow,d,a)]
+          assert results==["ANCESTOR","NOT_ANCESTOR","UNAVAILABLE","UNAVAILABLE"], results
+          print("ACTUAL_ANCESTRY_RESPONSIBILITY",results,flush=True)
+          PY
