@@ -1,0 +1,48 @@
+name: Actual retained developmental continuity admission
+on:
+  push:
+    branches:
+      - claude/verify-retained-developmental-continuity-20261130
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Preflight exact retained pack and validate actual session receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          PACK=.sensemaking/knowledge/developmental-continuity.json
+          RECEIPT=.sensemaking/receipts/2026-11-30-proactive-maximalism-developmental-continuity.session.yaml
+          git worktree add --detach "$RUNNER_TEMP/base" b75b31be007e16d68b8fa2243ae0719758df6395
+          cd "$RUNNER_TEMP/base"
+          git show 2b21a9f2d9628fa33f853156f14a6b5c58669605:"$PACK" > artifacts/history/developmental-continuity-DRAFT.json
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal artifacts/history/developmental-continuity-DRAFT.json --destination "$PACK" --json
+          cp artifacts/history/developmental-continuity-DRAFT.json "$PACK"
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$PACK" --json
+          cmp artifacts/history/developmental-continuity-DRAFT.json "$PACK"
+          sha256sum "$PACK"
+          cd "$GITHUB_WORKSPACE"
+          sensemaking-skills validate --artifact "$RECEIPT" --target-repo . --json
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_workspace_changes
+          b="35593ac42e6e178dee494b5f4b5115fcafb03d96"
+          h="029f1879d4d7ce2c7bfd649065e5ce608831d7d1"
+          ids=("cap:revision-aware-developmental-reentry","cap:composed-developmental-knowledge-evolution","observation:actual-revision-aware-reentry-20261130","observation:actual-composed-developmental-evolution-20261130")
+          p=run_workspace_changes(repo=Path.cwd(),base_ref=b,ref=h,claim_set_focus=ids,index_dir=Path(os.environ["RUNNER_TEMP"])/"index",limit=50)
+          x=p["claim_set_evolution"]
+          assert x["focus_counts"]=={"requested":4,"authored_at_base":0,"authored_at_target":4,"unassessed":0},x
+          assert len(x["direct_authored_relations"]["added"])==6
+          print("RETAINED_CONTINUITY_ADMITTED",x["focus_counts"],"new_direct_relations",len(x["direct_authored_relations"]["added"]),flush=True)
+          PY
