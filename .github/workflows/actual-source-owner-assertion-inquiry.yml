@@ -29,7 +29,7 @@ jobs:
           from sensemaking_skills.workspace_knowledge import run_workspace_query, run_verification_plan
           root = Path.cwd()
           before = "6a89e6cd7c1e138f7e04cbcd16c90b03b421f73e"
-          after = "7e81e25dbf5f29280b1c1473d0c41c43839f7b034"
+          after = "7eae25dbf5f29280b1c1473d0c41c43839f7b034"
           current = "ae97312ba89e325c95a5c9e5f5c30b7a69476306"
           prefix = "src/sensemaking_skills/semantic_architecture/"
           old_path = prefix+"knowledge_sources.py"
