@@ -579,3 +579,77 @@ def build_verification_inspection_view(plan: Mapping[str, Any]) -> dict[str, Any
             "Top-level counts describe the underlying returned plan, including its invocation candidates.",
         ],
     }
+
+
+def build_prospective_verification_set(focuses: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compose returned BASE plans and candidate guards without claiming coverage.
+
+    Per-focus source identities and evidence remain available. Invocation
+    subsumption across focuses never erases a symbol's test-node evidence.
+    """
+    if not 1 <= len(focuses) <= 8:
+        raise ValueError("prospective verification requires 1..8 nominated focuses")
+    names = [row["path"] + "#" + row["symbol"] for row in focuses]
+    if len(set(names)) != len(names):
+        raise ValueError("prospective verification requires distinct focuses")
+    pytest_membership: dict[str, list[str]] = {}
+    workflow_membership: dict[str, list[str]] = {}
+    partial = []
+    for name, row in zip(names, focuses, strict=True):
+        plan = row["base_plan"]
+        candidate = row["candidate_source"]
+        comparison = row["guard_comparison"]
+        scenarios = candidate["verification_scenarios"]
+        if (plan is None or plan["truncated"] or not plan["target"]["symbol_defined"]
+                or candidate["status"] != "OBSERVED_SYNTAX" or scenarios is None
+                or scenarios["truncated"] or comparison["comparison_status"] != "COMPLETE_FOR_REPORTED_GUARDS"):
+            partial.append(name)
+        if plan is None:
+            continue
+        for item in plan["pytest_candidates"]:
+            pytest_membership.setdefault(item["pytest_target"], []).append(name)
+        for item in plan["workflow_candidates"]:
+            workflow_membership.setdefault(item["path"], []).append(name)
+    files = sorted(target for target in pytest_membership if "::" not in target)
+    file_set = set(files)
+    nodes = sorted(target for target in pytest_membership if "::" in target)
+    subsumed = [target for target in nodes if target.split("::", 1)[0] in file_set]
+    invoked = files + [target for target in nodes if target not in subsumed]
+    return {
+        "scope": "NOMINATED_PATCH_FOCUSES_BASE_VERIFICATION_AND_CANDIDATE_GUARDS",
+        "focuses": focuses,
+        "pytest_membership": [
+            {"pytest_target": target, "focuses": pytest_membership[target]}
+            for target in [*files, *nodes]
+        ],
+        "workflow_membership": [
+            {"path": path, "focuses": workflow_membership[path]}
+            for path in sorted(workflow_membership)
+        ],
+        "suggested_pytest": {
+            "argv": ["python", "-m", "pytest", *invoked] if invoked else None,
+            "subsumed_function_candidates": subsumed,
+            "execution_status": "NOT_RUN",
+        },
+        "counts": {
+            "focuses": len(focuses),
+            "base_plans": sum(row["base_plan"] is not None for row in focuses),
+            "unique_pytest_targets": len(pytest_membership),
+            "unique_workflows": len(workflow_membership),
+            "suggested_pytest_targets": len(invoked),
+        },
+        "partial_focuses": partial,
+        "candidate_bytes_indexed": False,
+        "tests_executed": False,
+        "coverage_established": False,
+        "semantic_truth_established": False,
+        "action_authorized": False,
+        "limits": [
+            "Nominated changed Python focuses only. BASE plans reuse the rehearsal review's committed authored context and exact BASE symbol evidence.",
+            "A new file has no BASE source plan; inspect its returned review context separately. Missing/ambiguous symbols, truncated evidence and unavailable guard comparisons are disclosed per focus.",
+            "Candidate guard scenarios derive only from verified overlay bytes of the nominated file. No candidate test discovery, execution, indexing or guard-to-test mapping is performed.",
+            "Target membership deduplicates returned BASE candidates, not verification obligations. Invocation subsumption preserves focal node evidence; no coverage, adequacy or readiness verdict.",
+            "partial_focuses describes incomplete returned source/guard comparison operands, not all possible verification gaps. Read each BASE plan's gaps and limits.",
+            "No workflow is executed or selected as sufficient. Agent-owned inspection and decision remain necessary.",
+        ],
+    }

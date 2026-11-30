@@ -2428,6 +2428,28 @@ file-version assignment is unchanged. Other unchanged/non-Python files
 are outside the projection. No inferred migration order, runtime
 compatibility, intermediate validity or authority.
 
+#### Opt-in prospective verification composition
+
+Add `--include-verification-plan` with a single source path/symbol or a
+contract set. The `candidate_verification_set` joins each nominated focus's
+BASE verification plan to its candidate guard scenarios and guard delta,
+with exact BASE and overlay source digests. Existing review contexts supply
+authored verification evidence; the single-focus BASE source view is reused.
+For a contract set the full committed symbol views are acquired separately
+per existing focus (bounded to eight), and are reused for unchanged direct
+callers if requested. The ordinary cheaper direct-reference-only path
+remains unchanged when verification composition is not selected.
+
+Unique returned pytest nodes/files and workflow paths retain their focus
+membership. The optional invocation subsumes function candidates under
+returned file targets without erasing the per-focus evidence. A newly added
+file has no BASE source plan; its candidate guards and review context remain
+available. Missing symbols, partial guard comparisons, truncation and every
+BASE plan's own gaps remain explicit. No candidate test discovery, test
+generation, execution, coverage, sufficiency, migration order, semantic
+truth or authority is inferred. Use the union for inspection and candidate
+selection, not as a mandatory or complete verification set.
+
 ### Opt-in prospective reviewed claim evidence
 
 Add `--claim-evidence CLAIM_ID` to inspect one exact authored BASE claim,

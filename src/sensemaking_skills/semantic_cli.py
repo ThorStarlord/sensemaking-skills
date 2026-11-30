@@ -842,6 +842,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Nominate 2..8 changed Python path#symbol contracts in one patch")
     @click.option("--include-unchanged-contract-consumers", is_flag=True,
                   help="Include bounded byte-verified unchanged BASE caller evidence for each contract focus")
+    @click.option("--include-verification-plan", is_flag=True,
+                  help="Compose BASE verification candidates and candidate guard comparisons for nominated focuses")
     @click.option("--call-contract-stage-path", "call_contract_stage_paths", multiple=True,
                   help="Select candidate bytes for 1..8 changed Python paths in a hypothetical contract-set stage")
     @click.option("--claim-evidence", default=None,
@@ -859,7 +861,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         source_symbol: str | None, include_unchanged_consumers: bool,
         include_call_contract: bool, call_contract_focuses: tuple[str, ...],
         call_contract_stage_paths: tuple[str, ...],
-        include_unchanged_contract_consumers: bool,
+        include_unchanged_contract_consumers: bool, include_verification_plan: bool,
         claim_evidence: str | None, claim_set_evidence: tuple[str, ...],
         include_claim_relation_delta: bool, knowledge_pack_set: tuple[str, ...],
         knowledge_composition_paths: tuple[str, ...],
@@ -878,6 +880,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 call_contract_focuses=call_contract_focuses,
                 call_contract_stage_paths=call_contract_stage_paths,
                 include_unchanged_contract_consumers=include_unchanged_contract_consumers,
+                include_verification_plan=include_verification_plan,
                 claim_evidence=claim_evidence, claim_evidence_set=claim_set_evidence,
                 include_claim_relation_delta=include_claim_relation_delta,
                 knowledge_pack_set=knowledge_pack_set,

@@ -31,7 +31,12 @@ from .semantic_architecture.prospective_source import (
     build_unchanged_call_reference_context, build_unchanged_file_guard_consumer_context,
 )
 from .semantic_architecture.prospective_stage import project_call_contract_stage
-from .semantic_architecture.source_relationships import build_committed_direct_reference_set
+from .semantic_architecture.source_relationships import (
+    build_committed_direct_reference_set, build_source_relationships,
+)
+from .semantic_architecture.verification_plan import (
+    build_prospective_verification_set, build_verification_plan,
+)
 from .semantic_architecture.stewardship_validation import (
     inspect_knowledge_proposal, inspect_knowledge_proposal_set,
 )
@@ -571,6 +576,7 @@ def rehearse_patch(
     call_contract_focuses: tuple[str, ...] = (),
     call_contract_stage_paths: tuple[str, ...] = (),
     include_unchanged_contract_consumers: bool = False,
+    include_verification_plan: bool = False,
     claim_evidence: str | None = None,
     claim_evidence_set: tuple[str, ...] = (),
     include_claim_relation_delta: bool = False,
@@ -600,6 +606,8 @@ def rehearse_patch(
             contract_focuses.append((path, symbol))
     if include_unchanged_contract_consumers and not contract_focuses:
         raise ValueError("--include-unchanged-contract-consumers requires --call-contract-focus nominations")
+    if include_verification_plan and source_path is None and not contract_focuses:
+        raise ValueError("--include-verification-plan requires a focal source symbol or contract focuses")
     if call_contract_stage_paths:
         if not contract_focuses:
             raise ValueError("--call-contract-stage-path requires --call-contract-focus nominations")
@@ -801,6 +809,51 @@ def rehearse_patch(
                 candidate_behavior["unchanged_file_guard_consumer_context"].pop(
                     "verified_call_references", None,
                 )
+        verification_set = None
+        verification_sources = {}
+        if include_verification_plan:
+            selected_focuses = (
+                [(source_path, source_symbol)] if source_path is not None else contract_focuses
+            )
+            review_contexts = {row["path"]: row["context"] for row in review["contexts"]}
+            verification_rows = []
+            for path, symbol in selected_focuses:
+                assert path is not None and symbol is not None
+                guard = (
+                    candidate_behavior if source_path is not None else
+                    build_overlay_guard_context(
+                        before[path], candidate_python_sources[path], path, symbol, limit=limit,
+                    )
+                )
+                assert guard is not None
+                base_plan = None
+                if before[path] is not None:
+                    relationships = (
+                        review["source_relationship_comparison"]["base"]["relationships"]
+                        if source_path is not None else
+                        build_source_relationships(checkout, sha, path, symbol=symbol, limit=limit)
+                    )
+                    if (relationships is None or relationships["target"]["path"] != path
+                            or relationships["target"]["target_ref"] != sha
+                            or relationships["target"]["sha256"] != hashlib.sha256(before[path]).hexdigest()):
+                        raise ValueError("prospective verification did not preserve BASE source identity")
+                    verification_sources[(path, symbol)] = relationships
+                    base_plan = build_verification_plan(
+                        review_contexts[path], relationships, symbol=symbol, limit=limit,
+                    )
+                verification_rows.append({
+                    "path": path, "symbol": symbol,
+                    "base_source_status": "REGULAR_FILE" if before[path] is not None else "ABSENT_BASE_SOURCE",
+                    "base_plan": base_plan,
+                    "candidate_source": {
+                        key: guard["target"][key] for key in (
+                            "origin", "source_sha256", "status", "reason", "verification_scenarios",
+                        )
+                    },
+                    "base_source_sha256": guard["base"]["source_sha256"],
+                    "guard_comparison": guard["symbol_guard_comparison"],
+                })
+            verification_set = build_prospective_verification_set(verification_rows)
         invariant_contexts = None
         unchanged_sources: dict[str, bytes | None] | None = None
         if include_unchanged_contract_consumers:
@@ -809,7 +862,11 @@ def rehearse_patch(
             existing_focuses = [
                 (path, symbol) for path, symbol in contract_focuses if before[path] is not None
             ]
+            # Full BASE symbol views already acquired for verification also
+            # carry the needed bounded direct-call inventories. Otherwise
+            # retain the cheaper streaming direct-reference-only operation.
             base_inventories = (
+                verification_sources if include_verification_plan else
                 build_committed_direct_reference_set(checkout, sha, existing_focuses, limit=limit)
                 if existing_focuses else {}
             )
@@ -1027,6 +1084,10 @@ def rehearse_patch(
                 **call_contract_stage, "base_ref": sha,
                 "patch_sha256": hashlib.sha256(patch).hexdigest(),
             }} if call_contract_stage is not None else {}),
+            **({"candidate_verification_set": {
+                **verification_set, "base_ref": sha,
+                "patch_sha256": hashlib.sha256(patch).hexdigest(),
+            }} if verification_set is not None else {}),
             **({"possibility_context": possibility_context}
                if possibility is not None else {}),
             **({"candidate_claim_evidence": {
