@@ -32,7 +32,7 @@ from .semantic_architecture.prospective_source import (
 )
 from .semantic_architecture.prospective_stage import project_call_contract_stage
 from .semantic_architecture.source_relationships import (
-    build_committed_direct_reference_set, build_source_relationships,
+    build_committed_direct_reference_set, build_source_relationship_set,
 )
 from .semantic_architecture.verification_plan import (
     build_prospective_verification_set, build_verification_plan,
@@ -816,6 +816,14 @@ def rehearse_patch(
                 [(source_path, source_symbol)] if source_path is not None else contract_focuses
             )
             review_contexts = {row["path"]: row["context"] for row in review["contexts"]}
+            if source_path is None:
+                existing_verification_focuses = [
+                    (path, symbol) for path, symbol in contract_focuses if before[path] is not None
+                ]
+                if existing_verification_focuses:
+                    verification_sources = build_source_relationship_set(
+                        checkout, sha, existing_verification_focuses, limit=limit,
+                    )
             verification_rows = []
             for path, symbol in selected_focuses:
                 assert path is not None and symbol is not None
@@ -831,7 +839,7 @@ def rehearse_patch(
                     relationships = (
                         review["source_relationship_comparison"]["base"]["relationships"]
                         if source_path is not None else
-                        build_source_relationships(checkout, sha, path, symbol=symbol, limit=limit)
+                        verification_sources[(path, symbol)]
                     )
                     if (relationships is None or relationships["target"]["path"] != path
                             or relationships["target"]["target_ref"] != sha

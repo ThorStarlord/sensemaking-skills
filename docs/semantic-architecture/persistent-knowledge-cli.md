@@ -2435,9 +2435,10 @@ contract set. The `candidate_verification_set` joins each nominated focus's
 BASE verification plan to its candidate guard scenarios and guard delta,
 with exact BASE and overlay source digests. Existing review contexts supply
 authored verification evidence; the single-focus BASE source view is reused.
-For a contract set the full committed symbol views are acquired separately
-per existing focus (bounded to eight), and are reused for unchanged direct
-callers if requested. The ordinary cheaper direct-reference-only path
+For a contract set the full committed symbol views share one exact BASE
+checkout and streaming source scan (bounded to eight focuses), retaining
+independent bounds and package re-export prepasses. Those views are reused
+for unchanged direct callers if requested. The ordinary cheaper direct-reference-only path
 remains unchanged when verification composition is not selected.
 
 Unique returned pytest nodes/files and workflow paths retain their focus

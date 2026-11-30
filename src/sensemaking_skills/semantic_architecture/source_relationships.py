@@ -19,7 +19,7 @@ import hashlib
 import re
 from collections import deque
 from pathlib import Path
-from typing import Any, Callable, Iterable, Iterator, Mapping
+from typing import Any, Callable, Iterable, Mapping
 
 from .source_access import (
     _source, committed_file_entries, committed_regular_file_status,
@@ -474,8 +474,7 @@ def _symbol_context(
     target_path: str, target_tree: ast.AST, target_source: str, target_module: str,
     target_exported: set[str] | None, tracked: set[str], checkout: Path,
     symbol: str, limit: int, target_sha256: str,
-    sources: Iterable[tuple[str, ast.AST | None, bytes | None, str | None]],
-) -> dict[str, Any]:
+) -> tuple[Callable[..., None], Callable[[], dict[str, Any]]]:
     definitions: list[dict[str, Any]] = []
     definitions_total = 0
     for node in target_tree.body:
@@ -511,10 +510,11 @@ def _symbol_context(
         is_target=True,
     )
 
-    for candidate, tree, raw, error in sources:
+    def observe(candidate: str, tree: ast.AST | None, raw: bytes | None, error: str | None) -> None:
+        nonlocal direct_total, test_total, star_import
         if error or tree is None or raw is None:
             parse_failures.append(error or f"{candidate}: source could not be parsed")
-            continue
+            return
         source_sha256 = hashlib.sha256(raw).hexdigest()
         _collect_package_reexport_uses(package_reexports, candidate, tree, limit, source_sha256)
         symbol_aliases, module_aliases, candidate_star = _import_bindings(
@@ -523,7 +523,7 @@ def _symbol_context(
         star_import = star_import or candidate_star
         references = _reference_nodes(tree, symbol, symbol_aliases, module_aliases)
         if not references:
-            continue
+            return
         if candidate.startswith("tests/"):
             for item in _test_reference_candidates(candidate, tree, references):
                 test_total += 1
@@ -535,65 +535,224 @@ def _symbol_context(
                 is_target=False,
             )
 
-    package_reexports["consumer_reference_omitted"] = (
-        package_reexports["consumer_reference_total"] - len(package_reexports["consumer_references"])
-    )
-    package_reexports["test_candidate_omitted"] = (
-        package_reexports["test_candidate_total"] - len(package_reexports["test_candidates"])
-    )
-    package_reexports["consumer_parse_failures"] = len(parse_failures)
-    package_reexports["truncated"] = bool(
-        package_reexports["truncated"] or package_reexports["consumer_reference_omitted"]
-        or package_reexports["test_candidate_omitted"]
-    )
-    if package_reexports["status"] == "OBSERVED_SYNTAX" and (
-        package_reexports["truncated"] or parse_failures
-    ):
-        package_reexports["status"] = "PARTIAL"
+    def finish() -> dict[str, Any]:
+        package_reexports["consumer_reference_omitted"] = (
+            package_reexports["consumer_reference_total"] - len(package_reexports["consumer_references"])
+        )
+        package_reexports["test_candidate_omitted"] = (
+            package_reexports["test_candidate_total"] - len(package_reexports["test_candidates"])
+        )
+        package_reexports["consumer_parse_failures"] = len(parse_failures)
+        package_reexports["truncated"] = bool(
+            package_reexports["truncated"] or package_reexports["consumer_reference_omitted"]
+            or package_reexports["test_candidate_omitted"]
+        )
+        if package_reexports["status"] == "OBSERVED_SYNTAX" and (
+            package_reexports["truncated"] or parse_failures
+        ):
+            package_reexports["status"] = "PARTIAL"
 
-    behavior_truncated = any(
-        item["behavior"].get("truncated") for item in definitions
+        behavior_truncated = any(
+            item["behavior"].get("truncated") for item in definitions
+        )
+        scenario_context = build_guard_scenarios(
+            target_tree, target_source, target_path, symbol, limit=limit,
+        )
+        truncated = (
+            definitions_total > len(definitions)
+            or direct_total > len(direct_references)
+            or test_total > len(test_candidates)
+            or behavior_truncated
+            or scenario_context["truncated"]
+            or package_reexports["truncated"]
+        )
+        return {
+            "symbol": symbol,
+            "defined_in_target": definitions_total > 0,
+            "definitions": definitions,
+            "direct_references": direct_references,
+            "test_candidates": test_candidates,
+            "package_reexport_context": package_reexports,
+            "counts": {
+                "definitions": definitions_total,
+                "direct_references": direct_total,
+                "test_candidates": test_total,
+                "parse_failures": len(parse_failures),
+                "behavior_truncated": behavior_truncated,
+                "verification_scenarios": scenario_context["counts"]["scenarios"],
+            },
+            "star_import_observed": star_import,
+            "test_candidate_scope": "TEST_FUNCTION_LEVEL",
+            "verification_scenarios": scenario_context,
+            "truncated": truncated,
+            "limits": [
+                *scenario_context["limits"],
+                "Symbol references are direct syntactic names/attributes only; dotted import chains without an alias, star imports, dynamic dispatch, inheritance and runtime calls are NOT ASSESSED.",
+                "Test candidates are test functions/methods that directly mention the symbol in their own body; fixture, helper and indirect coverage is NOT ASSESSED.",
+                "Aliases are collected across each file; lexical scope and rebinding are NOT ASSESSED.",
+                "A reference is not proof of execution, and a test candidate is not proof that the test covers the symbol.",
+                "One-hop package re-export syntax candidates are separate from direct references; no transitive closure or impact verdict is produced.",
+                "Non-test CALL references may retain source-hashed call_site syntax: lexical container, argument counts and at most 20 keyword expressions of 240 characters each. A lexical container is not a runtime caller. Positional/default/** binding and expression values are NOT ASSESSED.",
+            ],
+        }
+
+    return observe, finish
+
+
+def _prepare_file_relationship_projection(
+    target_path: str, target_ref: str, target_tree: ast.AST | None,
+    target_source: str | None, target_raw: bytes, target_error: str | None,
+    tracked: set[str], checkout: Path, module_paths: dict[str, str],
+    limit: int, symbol: str | None,
+) -> tuple[Callable[..., None], Callable[[], dict[str, Any]]]:
+    """Retain independent focal projections over caller-provided parsed sources."""
+    target_module = _module_for_path(target_path)
+    target_is_package = target_path.endswith("/__init__.py") or target_path == "__init__.py"
+    target_sha256 = hashlib.sha256(target_raw).hexdigest()
+    exported = _module_all(target_tree) if target_tree is not None else None
+
+    if target_tree is None:
+        direct_imports: list[dict[str, Any]] = []
+        direct_imports_total = 0
+        top_level_symbols: list[dict[str, Any]] = []
+        top_level_symbols_total = 0
+    else:
+        direct_imports, direct_imports_total = _direct_imports(
+            target_tree, target_path, module_paths, limit,
+        )
+        top_level_symbols, top_level_symbols_total = _top_level_symbols(
+            target_tree, limit, exported,
+        )
+
+    importers: list[dict[str, Any]] = []
+    test_references: list[dict[str, Any]] = []
+    leading_underscore_imports: list[dict[str, Any]] = []
+    parse_failures: list[str] = []
+    importers_total = 0
+    tests_total = 0
+    leading_underscore_imports_total = 0
+
+    def observe_file(
+        candidate: str, tree: ast.AST | None, source: str | None, error: str | None,
+    ) -> None:
+        nonlocal importers_total, tests_total, leading_underscore_imports_total
+        if error or tree is None or source is None:
+            parse_failures.append(error or f"{candidate}: source could not be parsed")
+            return
+        matches: list[tuple[str, int, tuple[str, ...]]] = []
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.Import, ast.ImportFrom)):
+                continue
+            for module, line, names in _import_candidates(candidate, node):
+                if _matches_target(module, target_module, target_is_package):
+                    matches.append((module, line, names))
+        is_test = candidate.startswith("tests/")
+        if matches:
+            first = matches[0]
+            name_lines: dict[str, int] = {}
+            for _, line, names in matches:
+                for name in names:
+                    if name.startswith("_"):
+                        name_lines.setdefault(name, line)
+            for name, line in sorted(name_lines.items()):
+                leading_underscore_imports_total += 1
+                if len(leading_underscore_imports) < limit:
+                    leading_underscore_imports.append({
+                        "name": name,
+                        "importer": candidate,
+                        "line": line,
+                        "is_test": is_test,
+                        "evidence_ref": f"file:{candidate}:line:{line}",
+                    })
+            item = {
+                "path": candidate,
+                "line": first[1],
+                "derivations": ["IMPORT"],
+                "imported_names": sorted({name for _, _, names in matches for name in names}),
+                "evidence_refs": [f"file:{candidate}:line:{line}" for _, line, _ in matches[:limit]],
+            }
+            if is_test:
+                tests_total += 1
+                if len(test_references) < limit:
+                    test_references.append(item)
+            else:
+                importers_total += 1
+                if len(importers) < limit:
+                    importers.append(item)
+            return
+        if is_test and (target_path in source or target_module in source):
+            tests_total += 1
+            if len(test_references) < limit:
+                line = 1
+                for number, text in enumerate(source.splitlines(), 1):
+                    if target_path in text or target_module in text:
+                        line = number
+                        break
+                test_references.append({
+                    "path": candidate,
+                    "line": line,
+                    "derivations": ["PATH_MENTION"],
+                    "imported_names": [],
+                    "evidence_refs": [f"file:{candidate}:line:{line}"],
+                })
+
+    symbol_projection = (
+        _symbol_context(
+            target_path, target_tree, target_source or "", target_module,
+            exported, tracked, checkout, symbol, limit, target_sha256,
+        ) if symbol is not None and target_tree is not None else None
     )
-    scenario_context = build_guard_scenarios(
-        target_tree, target_source, target_path, symbol, limit=limit,
-    )
-    truncated = (
-        definitions_total > len(definitions)
-        or direct_total > len(direct_references)
-        or test_total > len(test_candidates)
-        or behavior_truncated
-        or scenario_context["truncated"]
-        or package_reexports["truncated"]
-    )
-    return {
-        "symbol": symbol,
-        "defined_in_target": definitions_total > 0,
-        "definitions": definitions,
-        "direct_references": direct_references,
-        "test_candidates": test_candidates,
-        "package_reexport_context": package_reexports,
-        "counts": {
-            "definitions": definitions_total,
-            "direct_references": direct_total,
-            "test_candidates": test_total,
-            "parse_failures": len(parse_failures),
-            "behavior_truncated": behavior_truncated,
-            "verification_scenarios": scenario_context["counts"]["scenarios"],
-        },
-        "star_import_observed": star_import,
-        "test_candidate_scope": "TEST_FUNCTION_LEVEL",
-        "verification_scenarios": scenario_context,
-        "truncated": truncated,
-        "limits": [
-            *scenario_context["limits"],
-            "Symbol references are direct syntactic names/attributes only; dotted import chains without an alias, star imports, dynamic dispatch, inheritance and runtime calls are NOT ASSESSED.",
-            "Test candidates are test functions/methods that directly mention the symbol in their own body; fixture, helper and indirect coverage is NOT ASSESSED.",
-            "Aliases are collected across each file; lexical scope and rebinding are NOT ASSESSED.",
-            "A reference is not proof of execution, and a test candidate is not proof that the test covers the symbol.",
-            "One-hop package re-export syntax candidates are separate from direct references; no transitive closure or impact verdict is produced.",
-            "Non-test CALL references may retain source-hashed call_site syntax: lexical container, argument counts and at most 20 keyword expressions of 240 characters each. A lexical container is not a runtime caller. Positional/default/** binding and expression values are NOT ASSESSED.",
-        ],
-    }
+
+    def observe(
+        candidate: str, tree: ast.AST | None, source: str | None,
+        raw: bytes | None, error: str | None,
+    ) -> None:
+        observe_file(candidate, tree, source, error)
+        if symbol_projection is not None:
+            symbol_projection[0](candidate, tree, raw, error)
+
+    def finish() -> dict[str, Any]:
+        symbol_context = symbol_projection[1]() if symbol_projection is not None else None
+        truncated = (
+            direct_imports_total > len(direct_imports)
+            or top_level_symbols_total > len(top_level_symbols)
+            or importers_total > len(importers) or tests_total > len(test_references)
+            or leading_underscore_imports_total > len(leading_underscore_imports)
+            or (symbol_context is not None and symbol_context["truncated"])
+        )
+        coverage_status = (
+            "PARTIAL" if parse_failures or truncated or target_error
+            else "COMPLETE_FOR_PYTHON_AST"
+        )
+        return {
+            "target": {
+                "path": target_path,
+                "target_ref": target_ref,
+                "sha256": target_sha256,
+            },
+            "counts": {
+                "direct_imports": direct_imports_total,
+                "direct_importers": importers_total,
+                "test_references": tests_total,
+                "top_level_symbols": top_level_symbols_total,
+                "leading_underscore_imports": leading_underscore_imports_total,
+                "parse_failures": len(parse_failures),
+            },
+            "direct_imports": direct_imports,
+            "direct_importers": importers,
+            "test_references": test_references,
+            "test_reference_scope": "FILE_LEVEL",
+            "top_level_symbols": top_level_symbols,
+            "leading_underscore_imports": leading_underscore_imports,
+            "symbol_context": symbol_context,
+            "target_parse_error": target_error,
+            "parse_failures": parse_failures[:limit],
+            "coverage_status": coverage_status,
+            "truncated": truncated,
+            "limits": list(_LIMITS),
+        }
+
+    return observe, finish
 
 
 def build_source_relationships(
@@ -617,161 +776,60 @@ def build_source_relationships(
         target_tree, target_source, target_raw, target_error = _parse(checkout, tracked, target_path)
         if target_raw is None:
             raise ValueError(f"target source could not be read: {target_error or target_path}")
+        observe, finish = _prepare_file_relationship_projection(
+            target_path, target_ref, target_tree, target_source, target_raw,
+            target_error, tracked, checkout, _module_index(tracked), limit, symbol,
+        )
+        for candidate in sorted(tracked):
+            if not candidate.endswith(".py") or candidate == target_path:
+                continue
+            observe(candidate, *_parse(checkout, tracked, candidate))
+        return finish()
+
+
+def build_source_relationship_set(
+    root: str | Path, target_ref: str, focuses: list[tuple[str, str]],
+    *, limit: int = 50,
+) -> dict[tuple[str, str], dict[str, Any]]:
+    """Stream one exact committed source corpus into independent full focal views.
+
+    Each focus retains its standalone bounds, target-first references, package
+    re-export prepass and disclosures. Only nominated target ASTs, per-focus
+    bounded projections and the current scanned file are retained.
+    """
+    if (not 1 <= len(focuses) <= 8 or len(set(focuses)) != len(focuses)
+            or not 1 <= limit <= _MAX_LIMIT):
+        raise ValueError("source relationship set requires 1..8 distinct focuses and limit 1..250")
+    if any(path != _safe_path(path) or not path.endswith(".py")
+           or not _SYMBOL.fullmatch(symbol) for path, symbol in focuses):
+        raise ValueError("source relationship set requires repository-relative Python path#symbol focuses")
+    with temporary_commit_checkout(Path(root).resolve(), target_ref) as checkout:
+        checkout, tracked = verified_tracked_sources(checkout, target_ref)
+        targets = {path for path, _ in focuses}
+        if not targets <= tracked:
+            raise ValueError("source relationship set target is not tracked at the selected revision")
+        parsed_targets = {path: _parse(checkout, tracked, path) for path in sorted(targets)}
         module_paths = _module_index(tracked)
-        target_module = _module_for_path(target_path)
-        target_is_package = target_path.endswith("/__init__.py") or target_path == "__init__.py"
-        target_sha256 = hashlib.sha256(target_raw).hexdigest()
-        exported = _module_all(target_tree) if target_tree is not None else None
-
-        if target_tree is None:
-            direct_imports: list[dict[str, Any]] = []
-            direct_imports_total = 0
-            top_level_symbols: list[dict[str, Any]] = []
-            top_level_symbols_total = 0
-        else:
-            direct_imports, direct_imports_total = _direct_imports(
-                target_tree, target_path, module_paths, limit,
+        projections = {}
+        for path, symbol in focuses:
+            tree, source, raw, error = parsed_targets[path]
+            if raw is None:
+                raise ValueError(f"target source could not be read: {error or path}")
+            projections[(path, symbol)] = _prepare_file_relationship_projection(
+                path, target_ref, tree, source, raw, error, tracked, checkout,
+                module_paths, limit, symbol,
             )
-            top_level_symbols, top_level_symbols_total = _top_level_symbols(
-                target_tree, limit, exported,
+        for candidate in sorted(tracked):
+            if not candidate.endswith(".py"):
+                continue
+            parsed = (
+                parsed_targets[candidate] if candidate in parsed_targets
+                else _parse(checkout, tracked, candidate)
             )
-
-        importers: list[dict[str, Any]] = []
-        test_references: list[dict[str, Any]] = []
-        leading_underscore_imports: list[dict[str, Any]] = []
-        parse_failures: list[str] = []
-        importers_total = 0
-        tests_total = 0
-        leading_underscore_imports_total = 0
-
-        def observe_file(
-            candidate: str, tree: ast.AST | None, source: str | None, error: str | None,
-        ) -> None:
-            nonlocal importers_total, tests_total, leading_underscore_imports_total
-            if error or tree is None or source is None:
-                parse_failures.append(error or f"{candidate}: source could not be parsed")
-                return
-            matches: list[tuple[str, int, tuple[str, ...]]] = []
-            for node in ast.walk(tree):
-                if not isinstance(node, (ast.Import, ast.ImportFrom)):
-                    continue
-                for module, line, names in _import_candidates(candidate, node):
-                    if _matches_target(module, target_module, target_is_package):
-                        matches.append((module, line, names))
-            is_test = candidate.startswith("tests/")
-            if matches:
-                first = matches[0]
-                name_lines: dict[str, int] = {}
-                for _, line, names in matches:
-                    for name in names:
-                        if name.startswith("_"):
-                            name_lines.setdefault(name, line)
-                for name, line in sorted(name_lines.items()):
-                    leading_underscore_imports_total += 1
-                    if len(leading_underscore_imports) < limit:
-                        leading_underscore_imports.append({
-                            "name": name,
-                            "importer": candidate,
-                            "line": line,
-                            "is_test": is_test,
-                            "evidence_ref": f"file:{candidate}:line:{line}",
-                        })
-                item = {
-                    "path": candidate,
-                    "line": first[1],
-                    "derivations": ["IMPORT"],
-                    "imported_names": sorted({name for _, _, names in matches for name in names}),
-                    "evidence_refs": [f"file:{candidate}:line:{line}" for _, line, _ in matches[:limit]],
-                }
-                if is_test:
-                    tests_total += 1
-                    if len(test_references) < limit:
-                        test_references.append(item)
-                else:
-                    importers_total += 1
-                    if len(importers) < limit:
-                        importers.append(item)
-                return
-            if is_test and (target_path in source or target_module in source):
-                tests_total += 1
-                if len(test_references) < limit:
-                    line = 1
-                    for number, text in enumerate(source.splitlines(), 1):
-                        if target_path in text or target_module in text:
-                            line = number
-                            break
-                    test_references.append({
-                        "path": candidate,
-                        "line": line,
-                        "derivations": ["PATH_MENTION"],
-                        "imported_names": [],
-                        "evidence_refs": [f"file:{candidate}:line:{line}"],
-                    })
-
-        def scan_sources() -> Iterator[tuple[str, ast.AST | None, bytes | None, str | None]]:
-            # The file and symbol projections have independent bounds, but
-            # consume the same parsed bytes from this verified checkout.
-            # Do not retain a repository-wide AST cache. Package route discovery
-            # remains a separate prepass before symbol consumers are inspected.
-            for candidate in sorted(tracked):
-                if not candidate.endswith(".py") or candidate == target_path:
-                    continue
-                tree, source, raw, error = _parse(checkout, tracked, candidate)
-                observe_file(candidate, tree, source, error)
-                yield candidate, tree, raw, error
-
-        symbol_context = None
-        # A malformed target must not suppress authored context or imply that
-        # the requested symbol is absent. Preserve the target parse disclosure.
-        if symbol is not None and target_tree is not None:
-            symbol_context = _symbol_context(
-                target_path, target_tree, target_source or "", target_module,
-                exported, tracked, checkout, symbol, limit, target_sha256,
-                scan_sources(),
-            )
-        else:
-            # Exhaust the same scan for file-level observations alone.
-            for _ in scan_sources():
-                pass
-
-    truncated = (
-        direct_imports_total > len(direct_imports)
-        or top_level_symbols_total > len(top_level_symbols)
-        or importers_total > len(importers) or tests_total > len(test_references)
-        or leading_underscore_imports_total > len(leading_underscore_imports)
-        or (symbol_context is not None and symbol_context["truncated"])
-    )
-    coverage_status = (
-        "PARTIAL" if parse_failures or truncated or target_error
-        else "COMPLETE_FOR_PYTHON_AST"
-    )
-    return {
-        "target": {
-            "path": target_path,
-            "target_ref": target_ref,
-            "sha256": target_sha256,
-        },
-        "counts": {
-            "direct_imports": direct_imports_total,
-            "direct_importers": importers_total,
-            "test_references": tests_total,
-            "top_level_symbols": top_level_symbols_total,
-            "leading_underscore_imports": leading_underscore_imports_total,
-            "parse_failures": len(parse_failures),
-        },
-        "direct_imports": direct_imports,
-        "direct_importers": importers,
-        "test_references": test_references,
-        "test_reference_scope": "FILE_LEVEL",
-        "top_level_symbols": top_level_symbols,
-        "leading_underscore_imports": leading_underscore_imports,
-        "symbol_context": symbol_context,
-        "target_parse_error": target_error,
-        "parse_failures": parse_failures[:limit],
-        "coverage_status": coverage_status,
-        "truncated": truncated,
-        "limits": list(_LIMITS),
-    }
+            for (path, _), (observe, _) in projections.items():
+                if candidate != path:
+                    observe(candidate, *parsed)
+        return {focus: finish() for focus, (_, finish) in projections.items()}
 
 
 def build_committed_direct_reference_set(
