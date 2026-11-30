@@ -54,6 +54,40 @@ RECALL is lightweight by default. It does not decide whether a task is warranted
    `context.change_relevance`. It refuses a target ref other than the current
    checkout's HEAD. Absence of a matching path/record is not clearance; use
    actual source and Git diff to understand behavior.
+### When no semantic command can run
+
+Use the same authored knowledge and original evidence rather than inventing a
+second knowledge store. This fallback also applies in a repository connector
+or read-only host with no shell:
+
+- Pin the target revision using the available repository/connector identity;
+  if only a working file or partial export is accessible, name that limitation
+  instead. Keep intended Skill revision, target revision and actual loaded
+  content separate.
+- Start with governing product sources and the task. For an already known
+  claim ID, inspect the exact direct `.sensemaking/knowledge/PACK.json` file
+  at the pinned target revision; otherwise use available literal repository
+  search or bounded enumeration of that directory and check original files.
+  A search result, partial pack or missing match is not full coverage.
+- Read the original claim, epistemic status, authority and evidence refs.
+  For decision-relevant relations, inspect explicit subject/object IDs in
+  the relevant packs and follow only material endpoints. For a retained
+  lesson or possibility, also read conditions, counterevidence, observation
+  and disposition history where present. An authored edge is not a verified
+  dependency; check the original cited code, docs or evidence at the relevant
+  revision. Do not infer cross-pack validity or semantic admission.
+- Preserve the narrow result in the normal response or authorized existing
+  record: source revision, pack path and exact IDs; verified original sources,
+  interpretation, conflicting or missing evidence, and what remains
+  NOT_ASSESSED. No derived-index query, mechanical validation, source hash
+  or receipt PASS is claimed unless actually obtained. Withheld knowledge
+  write permission does not prevent this read-only recovery; do not write
+  active knowledge or report it as updated.
+
+This is ordinary agent-owned source inspection, not an equivalent lexical,
+graph, audit or method-context query. Resume normal indexed recall or review
+when its distinct guarantees are needed and available.
+
 4. Open the cited original source and verify applicability at current SHA. Run `knowledge-audit` against historical index when drift may matter. History order is indexing order, not automatically Git ancestry.
 5. Distinguish validated contemporaneous evidence, historically correct but now superseded rationale, contested interpretation and unknown coverage. On `explain` or `why` use `--expect-kind alternative --expect-kind verification` when decision-relevant. Its `bounded_coverage` describes which kinds appear in the returned one-hop neighborhood, which are omitted by limit, and which were NOT ASSESSED **within that neighborhood**. It does not establish global decision completeness. Ask whether the retrieved sources cover the **specific engineering decision**, not merely whether their claims are correct within the modeled area. Name the smallest decision-relevant **NOT ASSESSED** area (for example, an alternative backend, an acceptance owner, or a dependency) and inspect its actual sources only when it could change the handoff.
 6. When evidence appears to establish **BLOCKED**, **NO EXECUTION PATH**, or **NO DEFECT**, distinguish a missing particular dependency from absence of *all* authorized alternatives. Check the smallest relevant original architectural decision and owning implementation before passing on such a conclusion. Example from Auteur: missing direct-provider credentials do not alone rule out its documented host-agent-first handoff; the handoff's source existence does not prove the active host runtime can execute it. The active agent or `using-sensemaking` decides whether to inquire, act, or stop; Steward does not select a provider, authorize a model call, or become a second planner.
