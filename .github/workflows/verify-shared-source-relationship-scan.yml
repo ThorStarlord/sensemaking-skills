@@ -1,0 +1,93 @@
+name: Verify shared source acquisition on actual repository history
+on:
+  push:
+    branches:
+      - claude/verify-shared-source-relationship-scan-20261130
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compare actual file and symbol inventories and count acquired sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/prior" cbace68bf40ad81406938aaadf8c97ed6a30af59
+          git worktree add --detach "$RUNNER_TEMP/target" cbace68bf40ad81406938aaadf8c97ed6a30af59
+          cat > "$RUNNER_TEMP/compare.py" <<'PY'
+          import json
+          import os
+          from collections import Counter
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture import source_relationships as sr
+          root = Path(os.environ["RUNNER_TEMP"]) / "target"
+          current = "cbace68bf40ad81406938aaadf8c97ed6a30af59"
+          before = "3d6dbe70d6e5c4d94de304fa58a4a98c4d78faf8"
+          after = "21b0e76fe6c60c4ae4df8048716ec22c87bd33b6"
+          prefix = "src/sensemaking_skills/"
+          arch = prefix + "semantic_architecture/"
+          original = sr._parse
+          counter = Counter()
+          def counted(checkout, tracked, relative):
+              counter[relative] += 1
+              return original(checkout, tracked, relative)
+          sr._parse = counted
+          results = {}
+          for name, ref, path, symbol, limit in [
+              ("file_only", current, arch+"source_access.py", None, 50),
+              ("shared_source", current, arch+"source_access.py", "producer_git_text", 50),
+              ("public_reexport", current, arch+"probes.py", "probe_python_imports", 50),
+              ("bounded_reexport", current, arch+"probes.py", "probe_python_imports", 1),
+              ("historical_method", "55df91154825d9c582611cac12dc1a308cf07d19", prefix+"method_trial.py", "trial_ancestry", 25),
+              ("package_target", current, arch+"__init__.py", None, 8),
+              ("historical_absence", before, arch+"source_access.py", "producer_git_text", 8),
+          ]:
+              counter.clear()
+              payload = sr.build_source_relationships(root, ref, path, symbol=symbol, limit=limit)
+              results[name] = {"payload":payload,"reads":dict(counter)}
+              print("ACTUAL", name, "parses", sum(counter.values()), "unique", len(counter), flush=True)
+              if name == "public_reexport":
+                  reexports = payload["symbol_context"]["package_reexport_context"]
+                  assert reexports["route_total"] > 0 and reexports["consumer_reference_total"] > 0, reexports
+              if name == "historical_absence":
+                  assert not payload["symbol_context"]["defined_in_target"]
+          counter.clear()
+          payload = sr.build_source_review_comparison(root, before, after, arch+"source_access.py", symbol="producer_git_text", limit=8)
+          results["historical_review"] = {"payload":payload,"reads":dict(counter)}
+          print("ACTUAL historical_review parses",sum(counter.values()),"unique",len(counter),flush=True)
+          Path(os.environ["OUT"]).write_text(json.dumps(results, sort_keys=True))
+          PY
+          OUT="$RUNNER_TEMP/old.json" PYTHONPATH="$RUNNER_TEMP/prior/src" python "$RUNNER_TEMP/compare.py"
+          OUT="$RUNNER_TEMP/new.json" PYTHONPATH="$GITHUB_WORKSPACE/src" python "$RUNNER_TEMP/compare.py"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"])
+          old, new = [json.loads((p / (n+".json")).read_text()) for n in ("old","new")]
+          for name, prior in old.items():
+              updated = new[name]
+              assert prior["payload"] == updated["payload"], name
+              a,b = prior["reads"], updated["reads"]
+              assert set(a) == set(b), name
+              if name in {"file_only","package_target"}:
+                  assert a == b
+              elif name != "historical_review":
+                  focus = prior["payload"]["target"]["path"]
+                  assert a[focus] == b[focus] == 1
+                  assert all(a[path]-b[path] == 1 for path in a if path != focus), name
+              else:
+                  assert sum(a.values()) > sum(b.values())
+              print("EQUAL_PAYLOAD",name,"parse acquisitions",sum(a.values()),"->",sum(b.values()),flush=True)
+          print("ALL_ACTUAL_PAYLOADS_EQUAL",len(old),flush=True)
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
