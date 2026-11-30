@@ -1,0 +1,61 @@
+name: Actual developmental continuity knowledge reconciliation (execution only)
+on:
+  push:
+    branches: [claude/retain-developmental-continuity-execution-20261129]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: "72e4dd1f352a472f5112e35cac50e8fd217e6d96"
+      CANDIDATE: "0e03ae3fbbac4f502f9995e98bd2c00dfa492b8a"
+      PACK: .sensemaking/knowledge/prospective-source-knowledge-codesign.json
+      HISTORY: artifacts/history/2026-11-29-experience-directed-developmental-autonomy.md
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Exact actual proposal preflight and committed recall
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/preflight" "$BASE"
+          git -C "$RUNNER_TEMP/preflight" restore --source="$CANDIDATE" --worktree -- "$PACK" "$HISTORY"
+          sensemaking-skills semantic knowledge-proposal-check --repo "$RUNNER_TEMP/preflight" --proposal "$PACK" --json > "$RUNNER_TEMP/preflight.json"
+          sensemaking-skills semantic knowledge-build --repo . --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --db "$RUNNER_TEMP/knowledge.sqlite" --json > "$RUNNER_TEMP/build.json"
+          for subject in poss:prospective-source-knowledge-codesign observation:actual-experience-directed-construction-continuity-20261129 cap:detached-knowledge-intervention-construction; do
+            sensemaking-skills semantic knowledge-query --db "$RUNNER_TEMP/knowledge.sqlite" --repository ThorStarlord/sensemaking-skills --target-ref "$CANDIDATE" --operation explain --subject "$subject" --json > "$RUNNER_TEMP/${subject//:/-}.json"
+          done
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          e=os.environ;p=Path(e["RUNNER_TEMP"]);pack=e["PACK"];root=Path.cwd()
+          old=json.loads(subprocess.check_output(["git","show",e["BASE"]+":"+pack]))
+          new=json.loads((root/pack).read_bytes())
+          a,b=[next(c for c in data["claims"] if c["id"]=="poss:prospective-source-knowledge-codesign") for data in (old,new)]
+          for key in ("statement","kind","authority_kind","authority_ref","epistemic_status","evidence_refs"):assert a[key]==b[key]
+          assert a["attributes"]["dimensions"]==b["attributes"]["dimensions"]
+          assert a["attributes"]["disposition_history"]==b["attributes"]["disposition_history"]
+          assert b["attributes"]["revisit_when_history"][-1]["condition"]==a["attributes"]["revisit_when"]
+          assert [x for x in old["claims"] if x["id"]!=a["id"]]==[x for x in new["claims"][:-1] if x["id"]!=a["id"]]
+          assert old["relations"]==new["relations"][:len(old["relations"])]
+          pre=json.loads((p/"preflight.json").read_text());build=json.loads((p/"build.json").read_text())
+          assert pre["valid"] and build["code"]=="SEMANTIC_KNOWLEDGE_INDEXED",(pre,build)
+          ids=(a["id"],new["claims"][-1]["id"],"cap:detached-knowledge-intervention-construction")
+          for i in ids:
+              q=json.loads((p/(i.replace(":","-")+".json")).read_text())
+              row=next(c for c in q["claims"] if c["id"]==i)
+              if i==a["id"]:
+                  assert row["attributes"]["revisit_when"]==b["attributes"]["revisit_when"]
+                  assert any(r["subject"]==i and r["predicate"]=="implemented_by" and r["object"]==ids[2] for r in q["relations"])
+          assert not subprocess.check_output(["git","status","--porcelain"])
+          print("ACTUAL_RECONCILIATION="+json.dumps({"pack_sha256":hashlib.sha256((root/pack).read_bytes()).hexdigest(),"preflight_claims":pre["claims_checked"],"preflight_relations":pre["relations_checked"],"affected_incoming":pre["affected_incoming_relations_checked"],"indexed_claims":build["claim_count"],"indexed_relations":build["relation_count"],"recovered":len(ids),"prior_records_preserved":True}))
+          PY
