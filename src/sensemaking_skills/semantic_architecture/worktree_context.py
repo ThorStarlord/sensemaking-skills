@@ -17,9 +17,12 @@ class GitReadError(ValueError):
     keep its own wording without losing the reason.
     """
 
-    def __init__(self, message: str, detail: str = "") -> None:
+    def __init__(
+        self, message: str, detail: str = "", *, returncode: int | None = None,
+    ) -> None:
         super().__init__(message)
         self.detail = detail
+        self.returncode = returncode
 
 
 def _git(
@@ -41,7 +44,10 @@ def _git(
         )
         if result.returncode and not (no_match_ok and result.returncode == 1):
             detail = result.stderr.decode("utf-8", "replace").strip()
-            raise GitReadError("cannot inspect local Git repository worktree", detail=detail)
+            raise GitReadError(
+                "cannot inspect local Git repository worktree", detail=detail,
+                returncode=result.returncode,
+            )
         return result.stdout
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise GitReadError("cannot inspect local Git repository worktree", detail=str(exc)) from exc

@@ -23,6 +23,7 @@ from .method_adaptation import (
     _string,
 )
 from .semantic_architecture.knowledge import read_authored_claim, read_authored_relation
+from .semantic_architecture.worktree_context import GitReadError, guarded_git_text
 from .semantic_architecture.lexical_recall import (
     _FUNCTION_WORDS, _match_content_words, _query_tokens,
 )
@@ -107,23 +108,35 @@ def _source_revision(root: Path, data: Mapping[str, Any]) -> str:
     return revision
 
 
-def _is_ancestor(root: Path, ancestor: str, descendant: str) -> bool:
-    try:
-        _git(root, "merge-base", "--is-ancestor", ancestor, descendant)
-        return True
-    except ValueError:
-        return False
-
-
 def _ancestry_status(root: Path, ancestor: str, descendant: str) -> str:
-    """Return ANCESTOR, NOT_ANCESTOR or UNAVAILABLE for two commits."""
+    """Distinguish a witnessed ancestry path, a qualified negative, and uncertainty.
 
+    Both endpoint objects can exist in a shallow checkout while the path
+    connecting them is unavailable. A positive path still suffices, but
+    a negative in shallow history is not evidence of non-ancestry.
+    """
     for revision in (ancestor, descendant):
+        if not isinstance(revision, str) or not _COMMIT.fullmatch(revision):
+            return "UNAVAILABLE"
         try:
             _git(root, "cat-file", "-e", f"{revision}^{{commit}}")
         except ValueError:
             return "UNAVAILABLE"
-    return "ANCESTOR" if _is_ancestor(root, ancestor, descendant) else "NOT_ANCESTOR"
+    try:
+        guarded_git_text(root, "merge-base", "--is-ancestor", ancestor, descendant)
+    except GitReadError as exc:
+        if exc.returncode != 1:
+            return "UNAVAILABLE"
+        try:
+            shallow = _git(root, "rev-parse", "--is-shallow-repository")
+        except ValueError:
+            return "UNAVAILABLE"
+        # Conservatively withhold every negative in shallow history; the
+        # shallow boundary might not affect this particular relationship.
+        return "NOT_ANCESTOR" if shallow == "false" else "UNAVAILABLE"
+    except (ValueError, OSError):
+        return "UNAVAILABLE"
+    return "ANCESTOR"
 
 
 def _lesson_at(
@@ -343,8 +356,11 @@ def close_method_trial(
         raise ValueError("decision_commit is not an available exact local commit")
     if decision_commit == source_revision:
         raise ValueError("source_revision must be later than decision_commit")
-    if not _is_ancestor(root, decision_commit, source_revision):
+    ancestry = _ancestry_status(root, decision_commit, source_revision)
+    if ancestry == "NOT_ANCESTOR":
         raise ValueError("source_revision must descend from decision_commit")
+    if ancestry != "ANCESTOR":
+        raise ValueError("source_revision ancestry is unavailable; verify with sufficient Git history")
     method_after = _string(data, "method_after", required=False)
     if disposition == "ADAPTED" and not method_after:
         raise ValueError("ADAPTED requires an explicit method_after")
