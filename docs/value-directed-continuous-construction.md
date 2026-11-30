@@ -8,6 +8,14 @@
 
 **Document roles:** This page states this repository's value-directed construction philosophy and operating preference. The **portable** [using-sensemaking Skill](../skills/using-sensemaking/SKILL.md) and its [construction reference](../skills/using-sensemaking/references/portable-construction-loop-v1.md) now define the reusable Architect -> Builder -> Reconcile capability **without requiring this or any other target-repository document**. The [local agent build-loop profile](agents/build-loop.md) connects that capability to this repository's goals and owner conventions. `CLAUDE.md` supplies local triggers and branch/verification/merge instructions. No document here is a portable installation prerequisite.
 
+**Experimental extension:** [Proactive Maximalism](proactive-maximalism.md)
+documents the owner-endorsed exploration of a more ambitious, epic-oriented
+development posture. It is available for explicitly delegated long-horizon
+development experiments, not a replacement for this default guidance or a new
+authority source. Its central principle is **Maximize Cumulative Development**;
+it retains Continuous Construction is the Probe, the existing product thesis,
+and the repository's verification and integration boundaries.
+
 ## 1. Build toward product value, not activity volume
 
 The selected Level-4 purpose is **Long-Horizon Adaptive Strategic Development** (ADR 0038): reciprocal domain and cognitive development through sustained valuable work. Persistent Semantic Stewardship (ADR 0031) is a foundational specialization. The [portable integrated lifecycle](../skills/using-sensemaking/references/long-horizon-strategic-development-v1.md) connects durable understanding, strategic selection, AMS and SCL without requiring every local task to run a full strategic procedure.
