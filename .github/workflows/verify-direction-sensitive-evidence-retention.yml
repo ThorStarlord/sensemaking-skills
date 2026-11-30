@@ -1,0 +1,56 @@
+name: Retain observed direction-sensitive method adaptation
+on:
+  push:
+    branches:
+      - claude/verify-direction-sensitive-evidence-retention-20261130
+permissions:
+  contents: read
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Materialize and preflight the observed method episode
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          episode=artifacts/history/2026-11-30-direction-sensitive-evidence-sufficiency-episode.json
+          draft=artifacts/history/direction-sensitive-evidence-draft.json
+          destination=.sensemaking/knowledge/direction-sensitive-evidence-sufficiency-method.json
+          sensemaking-skills semantic method record --repo . --episode "$episode" --output "$draft" --draft-only --json
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$draft" --destination "$destination" --json > "$RUNNER_TEMP/preflight.json"
+          python - "$draft" "$RUNNER_TEMP/preflight.json" <<'PY'
+          import hashlib
+          import json
+          import sys
+          from pathlib import Path
+          raw = Path(sys.argv[1]).read_bytes()
+          check = json.loads(Path(sys.argv[2]).read_bytes())
+          pack = json.loads(raw)
+          assert check["code"] == "SEMANTIC_KNOWLEDGE_PROPOSAL_VALID", check
+          assert check["proposal_sha256"] == hashlib.sha256(raw).hexdigest()
+          assert check["claims_checked"] == 2 and check["relations_checked"] == 3, check
+          assert len(pack["claims"]) == 2 and len(pack["relations"]) == 3
+          print("DETACHED_PREFLIGHT", json.dumps({"sha256": hashlib.sha256(raw).hexdigest(), "claims": check["claims_checked"], "relations": check["relations_checked"]}), flush=True)
+          print("MATERIALIZED_PACK_TEXT", json.dumps(raw.decode("utf-8"), ensure_ascii=True), flush=True)
+          PY
+          cp "$draft" "$destination"
+          sensemaking-skills semantic knowledge-proposal-check --repo . --proposal "$destination" --json > "$RUNNER_TEMP/final-preflight.json"
+          python - "$destination" "$RUNNER_TEMP/final-preflight.json" <<'PY'
+          import hashlib
+          import json
+          import sys
+          from pathlib import Path
+          raw = Path(sys.argv[1]).read_bytes()
+          check = json.loads(Path(sys.argv[2]).read_bytes())
+          assert check["code"] == "SEMANTIC_KNOWLEDGE_PROPOSAL_VALID", check
+          assert check["proposal_sha256"] == hashlib.sha256(raw).hexdigest()
+          print("FINAL_PREFLIGHT", json.dumps({"sha256": hashlib.sha256(raw).hexdigest(), "claims": check["claims_checked"], "relations": check["relations_checked"]}), flush=True)
+          PY
