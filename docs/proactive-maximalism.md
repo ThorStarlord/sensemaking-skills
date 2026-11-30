@@ -370,6 +370,11 @@ before a consequential scope choice when useful and feasible, then retain
 actual outcomes and counterevidence.
 
 
+### Subsequent comparative observation
+
+The [first Comparative Developmental Judgment observation](../artifacts/history/2026-11-30-proactive-maximalism-comparative-developmental-judgment.md) records a narrower manual-inspection alternative and the actual additional changed-test syntax evidence exposed by a retained prospective verification extension. It distinguishes a source-level opportunity-omission comparison from a controlled comparison of agent judgment or total development costs. The experimental disposition remains unchanged.
+
+
 ---
 
 *Proactive Maximalism is not maximizing construction; it is maximizing cumulative development.*
