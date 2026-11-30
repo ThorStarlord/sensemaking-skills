@@ -1,0 +1,75 @@
+name: Actual source owner assertion inquiry
+on:
+  push:
+    branches:
+      - claude/actual-source-owner-assertion-inquiry-20261130
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compare actual architectural owner transition and current verification context
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          python - <<'PY'
+          import ast
+          import subprocess
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture.source_relationships import build_source_relationships
+          from sensemaking_skills.workspace_knowledge import run_workspace_query, run_verification_plan
+          root = Path.cwd()
+          before = "6a89e6cd7c1e138f7e04cbcd16c90b03b421f73e"
+          after = "7e81e25dbf5f29280b1c1473d0c41c43839f7b034"
+          current = "ae97312ba89e325c95a5c9e5f5c30b7a69476306"
+          prefix = "src/sensemaking_skills/semantic_architecture/"
+          old_path = prefix+"knowledge_sources.py"
+          owner_path = prefix+"source_access.py"
+          for name, rev, path in [
+              ("before",before,old_path),
+              ("after_legacy",after,old_path),
+              ("after_owner",after,owner_path),
+              ("current_legacy",current,old_path),
+              ("current_owner",current,owner_path),
+          ]:
+              view = build_source_relationships(root,rev,path,limit=50)
+              rows = view["leading_underscore_imports"]
+              pairs = {(row["name"],row["importer"]) for row in rows}
+              names = {row["name"] for row in rows}
+              tree = ast.parse(subprocess.check_output(["git","show",f"{rev}:{path}"],text=True))
+              defs = {n.name for n in tree.body if isinstance(n,ast.FunctionDef)}
+              print("ACTUAL_OWNER",name,"names",sorted(names),"pairs",sorted(pairs),"definitions",sorted(defs & {"_source","_local_evidence_path"}),"parse_failures",view["counts"]["parse_failures"],flush=True)
+              if name == "before":
+                  assert {"_source","_local_evidence_path"} <= names
+                  assert {"_source","_local_evidence_path"} <= defs
+              elif name.endswith("owner"):
+                  assert {"_source","_local_evidence_path"} <= names and {"_source","_local_evidence_path"} <= defs
+              else:
+                  assert not {"_source","_local_evidence_path"} <= names
+                  assert not ({"_source","_local_evidence_path"} & defs)
+                  assert any(row["resolved_path"] == owner_path and {"_source","_local_evidence_path"} <= set(row["imported_names"]) for row in view["direct_imports"])
+              if name == "current_owner":
+                  assert ("_source",prefix+"source_relationships.py") in pairs
+                  assert ("_local_evidence_path",prefix+"knowledge_architecture.py") in pairs
+              for row in rows:
+                  if row["name"] not in {"_source","_local_evidence_path"}:
+                      continue
+                  t = ast.parse(subprocess.check_output(["git","show",f"{rev}:{row['importer']}"],text=True))
+                  assert any(isinstance(n,ast.ImportFrom) and n.lineno == row["line"] and any(a.name == row["name"] for a in n.names) for n in ast.walk(t)), row
+          path = prefix+"source_relationships.py"
+          view = run_workspace_query(repo=root,ref=current,operation="context-for",paths=(path,),include_source_relationships=True,symbol="build_source_relationships",limit=50)
+          ctx = view["context"]
+          plan = run_verification_plan(repo=root,ref=current,path=path,symbol="build_source_relationships",inspection_focus=True,limit=50)
+          print("ACTUAL_BASELINE_CONTEXT",ctx["ownership"],[(x["claim_id"],x["authority_ref"]) for x in ctx["verification_refs"]],flush=True)
+          print("ACTUAL_BASELINE_INSPECTION",plan["inspection_focus"]["counts"],"workflows",len(plan["workflow_candidates"]),"guards",len(plan["scenario_candidates"]),"file_references",view["source_relationships"]["counts"]["test_references"],flush=True)
+          assert not plan["workflow_candidates"], plan["workflow_candidates"]
+          PY
