@@ -665,6 +665,7 @@ def run_workspace_changes(
     claim_set_focus: tuple[str, ...] = (),
     goal_opportunity_focus: str | None = None,
     include_goal_capability_evolution: bool = False,
+    capability_opportunity_focus: str | None = None,
 ) -> dict[str, Any]:
     """Compare two committed semantic snapshots without manual multi-revision setup.
 
@@ -706,6 +707,7 @@ def run_workspace_changes(
                 possibility_focus=possibility_focus, claim_focus=claim_focus,
                 claim_set_focus=claim_set_focus, goal_opportunity_focus=goal_opportunity_focus,
                 include_goal_capability_evolution=include_goal_capability_evolution,
+                capability_opportunity_focus=capability_opportunity_focus,
                 _read_scope=scope, _base_read_scope=base_scope if base_sha != sha else None,
             )
     except sqlite3.Error as exc:
