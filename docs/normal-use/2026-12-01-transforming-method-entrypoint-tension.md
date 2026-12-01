@@ -68,9 +68,9 @@ compare smaller text, source availability and actual use separately.
 The actual source operand is `skills/using-sensemaking/SKILL.md`.
 Using JavaScript string lengths, the BASE contains 61,635
 characters; the proposed revision contains 61,369
-characters, 266 fewer. The reference table changes from 40
-to 36 rows plus four direct generative-method pointers. All
-36 other original reference table rows remain verbatim.
+characters, 266 fewer. The reference table changes from 36
+to 32 rows plus four direct generative-method pointers. All
+32 other original reference table rows remain verbatim.
 The preceding method-design pointer remains; all four paths remain
 direct. The new family block is conditional, not a required reference
 or an additional routing stage. These are actual source-text comparisons
