@@ -152,6 +152,8 @@ For a consequential returning engagement, add `--compare-resume` to the same exp
 
 When the next decision depends on how several nominated records' direct relationships evolved, also add `--compare-resume-knowledge`. This is a separate opt-in to the existing committed index build/reuse and claim-set evolution, not a prerequisite for the literal source comparison. Read linked-record changes as candidates for source inspection and independent judgment.
 
+For a capability-centered returning engagement, select an exact capability with `--resume-claim PACK#cap:ID` and add `--resume-capability-opportunity-focus cap:ID` to the indexed comparison. The handoff describes how the documented possible futures around that capability evolved (origin-only, prerequisite-only, both, or outside scope), with entry/exit and retained authored-field changes. Read the exact per-pair evidence and omissions in `handoff.json`; neither a new connection nor an unchanged role establishes value, necessity, applicability or authority. Goal and capability focuses may be composed when both are explicitly nominated.
+
 For direct validation without a handoff, use `sensemaking-skills validate --artifact <receipt-path> --target-repo <target-root> --json`. Wheels already bundle the canonical validator.
 
 If the console command is missing but an exact trusted framework checkout and

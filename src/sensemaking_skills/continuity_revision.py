@@ -271,6 +271,7 @@ def compare_selected_receipts(
 def compare_selected_knowledge(
     root: Path, comparison: dict[str, Any], claims: list[dict[str, Any]],
     *, goal_opportunity_focus: str | None = None,
+    capability_opportunity_focus: str | None = None,
 ) -> dict[str, Any]:
     """Optional indexed enrichment of already anchored historical comparisons.
 
@@ -286,6 +287,11 @@ def compare_selected_knowledge(
         and (row.get("claim") or {}).get("kind") == "goal" for row in claims
     ):
         raise ValueError("resume goal opportunity focus requires an explicitly nominated committed goal claim")
+    if capability_opportunity_focus is not None and not any(
+        row["claim_id"] == capability_opportunity_focus and row["status"] == "PROJECTED"
+        and (row.get("claim") or {}).get("kind") == "capability" for row in claims
+    ):
+        raise ValueError("resume capability opportunity focus requires an explicitly nominated committed capability claim")
     target = comparison["target_ref"]
     grouped: dict[str, list[str]] = {}
     skipped = []
@@ -310,7 +316,9 @@ def compare_selected_knowledge(
                 payload = run_workspace_changes(
                     repo=root, base_ref=base, ref=target,
                     claim_set_focus=identifiers, limit=25,
-                    _shared_target=shared_target,
+                    **({"_shared_target": shared_target} if shared_target is not None else {}),
+                    **({"capability_opportunity_focus": capability_opportunity_focus}
+                       if capability_opportunity_focus is not None else {}),
                     **({"goal_opportunity_focus": goal_opportunity_focus,
                         "include_goal_capability_evolution": True}
                        if goal_opportunity_focus is not None else {}),
@@ -328,6 +336,9 @@ def compare_selected_knowledge(
                 if goal_opportunity_focus is not None:
                     item["goal_opportunity_evolution"] = payload["goal_opportunity_evolution"]
                     item["partial"] = bool(item["partial"] or item["goal_opportunity_evolution"]["truncated"])
+                if capability_opportunity_focus is not None:
+                    item["capability_opportunity_evolution"] = payload["capability_opportunity_evolution"]
+                    item["partial"] = bool(item["partial"] or item["capability_opportunity_evolution"]["truncated"])
             except (ValueError, OSError, UnicodeError) as exc:
                 item.update(reason="INDEXED_COMPARISON_UNAVAILABLE", detail=str(exc)[:240])
     return {
@@ -335,6 +346,8 @@ def compare_selected_knowledge(
         "requested_claim_ids": list(identifiers),
         **({"goal_opportunity_focus": goal_opportunity_focus}
            if goal_opportunity_focus is not None else {}),
+        **({"capability_opportunity_focus": capability_opportunity_focus}
+           if capability_opportunity_focus is not None else {}),
         "per_delta_limit": 25, "comparisons": pairs, "skipped_receipts": skipped,
         "semantic_truth_established": False, "action_authorized": False,
         "limits": [
@@ -347,5 +360,8 @@ def compare_selected_knowledge(
         ] + ([
             "Explicitly nominated goal: additionally compare authored direct and one-specialized-goal opportunity membership and retained-member required-capability routes within the same indexed pair.",
             "Membership and documentary route changes are distinct reinspection signals, not creation, feasibility, enabling effect, realization or selection verdicts. Read the scoped counts, omissions and limits separately.",
-        ] if goal_opportunity_focus is not None else []),
+        ] if goal_opportunity_focus is not None else []) + ([
+            "Explicitly nominated capability: additionally compare the authored origin and prerequisite roles of linked opportunities within the same indexed pair.",
+            "Role membership, authored field changes, and capability/record presence are distinct reinspection signals, not inferred emergence, causal enablement, necessity, feasibility, realization or authority.",
+        ] if capability_opportunity_focus is not None else []),
     }
