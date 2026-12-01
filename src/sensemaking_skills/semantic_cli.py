@@ -620,6 +620,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Compare a union of 1..5 nominated direct claim neighborhoods (requires --json)")
     @click.option("--goal-opportunity-focus", default=None,
                   help="Compare direct and one-specialized-goal opportunity membership (requires --json)")
+    @click.option("--include-goal-capability-evolution", is_flag=True,
+                  help="Compare retained goal members' explicit required capability routes (requires --goal-opportunity-focus and --json)")
     @click.option("--json", "output_json", is_flag=True)
     def semantic_workspace_changes(
         base_ref: str, ref: str, repo_dir: Path, repository_label: str | None,
@@ -627,6 +629,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         include_possibility_evolution: bool, output_json: bool,
         possibility_focus: str | None, claim_focus: str | None,
         claim_set_focus: tuple[str, ...], goal_opportunity_focus: str | None,
+        include_goal_capability_evolution: bool,
     ) -> None:
         """Compare reviewed semantic knowledge at two commits without preparing a database."""
         if include_possibility_evolution and not output_json:
@@ -641,6 +644,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             raise click.UsageError("--claim-set-focus cannot be combined with --claim-focus")
         if goal_opportunity_focus is not None and not output_json:
             raise click.UsageError("--goal-opportunity-focus requires --json")
+        if include_goal_capability_evolution and (goal_opportunity_focus is None or not output_json):
+            raise click.UsageError("--include-goal-capability-evolution requires --goal-opportunity-focus and --json")
         from .workspace_knowledge import run_workspace_changes
 
         try:
@@ -651,6 +656,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 include_possibility_evolution=include_possibility_evolution,
                 possibility_focus=possibility_focus, claim_focus=claim_focus,
                 claim_set_focus=claim_set_focus, goal_opportunity_focus=goal_opportunity_focus,
+                include_goal_capability_evolution=include_goal_capability_evolution,
             )
         except (ValueError, OSError, UnicodeError) as exc:
             raise click.ClickException(str(exc)) from exc

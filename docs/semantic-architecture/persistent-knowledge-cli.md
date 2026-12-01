@@ -559,6 +559,27 @@ hierarchy, semantic consequence, priority, selection or action authority.
 Missing goals on both sides are refused. Default workspace-changes output and
 other focused projections remain unchanged without the option.
 
+### Required-capability evolution for retained goal members
+
+Add `--include-goal-capability-evolution` to a JSON `workspace-changes` call
+with `--goal-opportunity-focus goal:ID`. The separate
+`goal_opportunity_evolution.required_capability_evolution` projection examines
+all opportunities in the goal's explicit route scope at both revisions,
+including those whose own fields and goal routes are unchanged. It reuses the
+possibility-ecology requirement/component route acquisition to compare authored
+`requires_capability` links and their explicit capability `implemented_by`
+component routes before limits. Requirement, capability, relation and component
+authored-field changes retain before/after records and original source pointers.
+Added/removed refer to the scoped route, not necessarily creation or deletion of
+records. Parent membership entries/exits remain separate. Each delta group is
+independently bounded; nested implementation delta groups return at most eight
+entries (or the lower limit) with exact counts and omissions. Unchanged routes
+are counted. Pack-fingerprint-only changes do not create route deltas. Missing
+links are not assessed; a new implementation link does not establish actual
+implementation, necessity, enabling effects, readiness, priority or authority.
+Without the opt-in, existing goal evolution and static ecology payloads remain
+unchanged.
+
 ## Question-friendly lexical discovery (`--query-text`)
 
 When an agent has a question but not the exact claim ID or literal phrase, the

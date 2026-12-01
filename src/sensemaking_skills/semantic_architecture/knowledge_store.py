@@ -453,6 +453,7 @@ def query_knowledge(
     claim_focus: str | None = None,
     claim_set_focus: tuple[str, ...] = (),
     goal_opportunity_focus: str | None = None,
+    include_goal_capability_evolution: bool = False,
     candidate_changed_paths: frozenset[str] | None = None,
     workspace_changed_paths: frozenset[str] | None = None,
     workspace_untracked_directory_entries: frozenset[str] = frozenset(),
@@ -517,6 +518,8 @@ def query_knowledge(
         or not ID_PATTERN.fullmatch(goal_opportunity_focus)
     ):
         raise ValueError("goal opportunity focus requires changes and one exact goal ID")
+    if include_goal_capability_evolution and goal_opportunity_focus is None:
+        raise ValueError("goal capability evolution requires goal opportunity focus")
     if operation == "changes" and not base_ref:
         raise ValueError("changes requires explicit base_ref")
     if base_db_path is not None and operation != "changes":
@@ -667,6 +670,7 @@ def query_knowledge(
                 extra["goal_opportunity_evolution"] = goal_opportunity_evolution(
                     old_claims, claims, old_relations, new_relations, limit=limit,
                     goal=goal_opportunity_focus,
+                    include_capability_evolution=include_goal_capability_evolution,
                 )
                 extra_truncated = extra_truncated or extra["goal_opportunity_evolution"]["truncated"]
             extra["comparison_limit"] = "Snapshot set differences only; repository ancestry and semantic effects are NOT established."

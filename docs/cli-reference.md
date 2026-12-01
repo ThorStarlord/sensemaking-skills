@@ -139,6 +139,10 @@ the result supports reinspection, not a verdict or authorization.
 compares authored direct and one-specialized-goal opportunity membership,
 retaining route evidence, separate record presence and independently bounded
 entry, exit and change lists. It does not infer strategic impact or selection.
+Add `--include-goal-capability-evolution` to compare explicit required capability
+and implementation-component routes of retained goal members, separately from
+membership changes. The new projection preserves source pointers and scoped
+route deltas; it is not a feasibility or implementation verdict.
 For `knowledge-query` and `workspace-query`, `--operation search --query-text TEXT`
 provides opt-in ranked lexical question matching; it never infers semantic
 relevance. Existing `--subject` literal and `--term` OR search are unchanged.
