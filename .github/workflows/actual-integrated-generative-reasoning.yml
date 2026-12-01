@@ -1,0 +1,93 @@
+name: Actual integrated generative reasoning (execution only)
+on:
+  push:
+    branches: [claude/actual-integrated-generative-reasoning-execution-20261201]
+permissions:
+  contents: read
+jobs:
+  actual-method-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "04ba34d55883284f4c35d7ce60b708527555dfb5"
+      CANDIDATE: "3421e8ca10bdb9439d88b45ec01401b9bdbb9d68"
+      EARLIER: "868685766197e400ca1901a3863d22a6f3a4a54f"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual nominated method context at one committed target
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          python - <<'PY'
+          import json, os, subprocess
+          from collections import defaultdict
+          from pathlib import Path
+          target=Path(os.environ["RUNNER_TEMP"])/"target"
+          base=os.environ["BASE"]
+          question="How should we integrate exact nominated methods while distinguishing shared evidence references and independent support?"
+          packs=[
+              "execution-substitution-method",
+              "fixed-target-comparison-method",
+              "source-context-comparison-method",
+              "guarantee-preserving-composition-method",
+              "direction-sensitive-evidence-sufficiency-method",
+          ]
+          ids=[]; refs={}; groups=defaultdict(list)
+          for pack in packs:
+              data=json.loads((target/".sensemaking/knowledge"/(pack+".json")).read_text())
+              lessons=[c for c in data["claims"] if c["kind"]=="lesson" and isinstance(c.get("attributes",{}).get("method"),str)]
+              assert len(lessons)==1,pack
+              c=lessons[0]; ident=c["id"]; ids.append(ident); refs[ident]=c["evidence_refs"]
+              for ref in dict.fromkeys(c["evidence_refs"]): groups[ref].append(ident)
+          expected=sorted([{"evidence_ref":r,"nominated_lesson_ids":members} for r,members in groups.items() if len(members)>=2],key=lambda g:(-len(g["nominated_lesson_ids"]),g["evidence_ref"]))
+          assert len(expected)==4 and all(len(g["nominated_lesson_ids"])==2 for g in expected),expected
+          def run(operation, revision=base, *args):
+              if operation=="method":
+                  cmd=["sensemaking-skills","semantic","method","context","--repo",str(target),"--ref",revision,"--question",question,"--limit","1","--json"]
+              else:
+                  cmd=["sensemaking-skills","semantic","workspace-query","--repo",str(target),"--ref",revision,"--operation",operation,"--method-question",question,"--method-limit","1","--limit","100","--json"]
+                  if operation=="possibility-ecology": cmd.extend(["--subject","goal:domain-general-cognitive-development"])
+                  if operation=="product-outline": cmd.append("--include-candidates")
+              return json.loads(subprocess.check_output(cmd+list(args),text=True))
+          def nomination_args(flag, members):
+              return [value for ident in members for value in (flag,ident)]
+          nominees=nomination_args("--lesson",ids)
+          integrated=nomination_args("--method-lesson",ids)
+          run("method")
+          before={"method":run("method"),"nominated":run("method",base,*nominees),"outline":run("product-outline"),"ecology":run("possibility-ecology")}
+          subprocess.run(["git","checkout","--detach",os.environ["CANDIDATE"]],check=True)
+          after={"method":run("method"),"nominated":run("method",base,*nominees),"outline":run("product-outline"),"ecology":run("possibility-ecology")}
+          for label in ("method","outline","ecology"):
+              assert before[label]==after[label],(label,[k for k in set(before[label])|set(after[label]) if before[label].get(k)!=after[label].get(k)])
+          result=after["nominated"]
+          nomination=result["nominated_methods"]
+          comp=nomination["composition_evidence"]
+          overlap=comp["authored_evidence_overlap"]
+          assert nomination["requested_ids"]==ids
+          assert overlap["projected_lesson_ids"]==ids and not overlap["unavailable_lesson_ids"]
+          assert overlap["complete_for_nominated_direct_refs"] and overlap["shared_evidence_refs"]==expected
+          assert overlap["shared_evidence_ref_count"]==4 and overlap["shared_evidence_refs_omitted"]==0 and overlap["unqualified_reference_count"]==0
+          assert not overlap["historical_source_equivalence_established"] and not overlap["independent_evidence_established"]
+          for item in nomination["results"]:
+              assert item["candidate"]["evidence_refs"]==refs[item["id"]]
+          for label in ("product-outline","possibility-ecology"):
+              envelope=run(label,base,*integrated)
+              assert envelope["method_precedents"]["nominated_methods"]==nomination,label
+          single=run("method",base,"--lesson",ids[0])["nominated_methods"]["composition_evidence"]["authored_evidence_overlap"]
+          assert single["shared_evidence_ref_count"]==0 and single["complete_for_nominated_direct_refs"]
+          partial=run("method",os.environ["EARLIER"],"--lesson",ids[0],"--lesson",ids[-1])["nominated_methods"]["composition_evidence"]["authored_evidence_overlap"]
+          assert ids[-1] in partial["unavailable_lesson_ids"] and not partial["complete_for_nominated_direct_refs"]
+          del comp["authored_evidence_overlap"]
+          assert before["nominated"]==result,[k for k in set(before["nominated"])|set(result) if before["nominated"].get(k)!=result.get(k)]
+          assert not subprocess.check_output(["git","-C",str(target),"status","--porcelain"],text=True).strip()
+          print("ACTUAL_GENERATIVE_OVERLAP="+json.dumps({"target_ref":base,"nominees":ids,"reference_counts":[len(refs[i]) for i in ids],"shared":expected,"equal_defaults":3,"existing_nomination_equal":True,"integrated_equal":2,"single_shared":single["shared_evidence_ref_count"],"historical_unavailable":partial["unavailable_lesson_ids"],"target_clean":True}))
+          PY
