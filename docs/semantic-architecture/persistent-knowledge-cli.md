@@ -179,6 +179,16 @@ an index of commit `53b667c1` run at commit `baaec6b9`: 442 of 442 records
 reported changed from such a clone, against 139 of 442 from a worktree of the
 repository itself.
 
+Within a single exact clean-source snapshot build, the grounding, ADR, authored,
+structural, import-syntax and manifest projections share the SHA-256 digest of
+each validated source path. Every projection retains its own source checks,
+reference mapping, bounds and output semantics; only the underlying fingerprint
+read is reused. The memo retains digests, not file bytes, and is discarded when
+the build ends. No cache entry crosses a build or revision. This does not provide
+concurrent-edit isolation; use the existing exact-clean or temporary-checkout
+source contract. It does not change the snapshot/index schema or establish
+semantic correctness.
+
 Other operations: snapshot, search, contradictions, history, changes and
 workspace-impact (see active-workspace recall below).
 Changes also requires --base-ref with a *previously indexed* revision.

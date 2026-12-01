@@ -8,11 +8,11 @@ clean, exact Git HEAD through verified_tracked_sources.
 
 from __future__ import annotations
 
-import hashlib
 from collections import Counter
 from pathlib import Path
 
 from .knowledge import KnowledgeClaim, KnowledgeRelation, stable_id
+from .source_access import _source_fingerprint
 
 _SOURCE_ROOTS = frozenset({
     "src", "lib", "app", "apps", "packages", "backend", "frontend",
@@ -165,6 +165,7 @@ def orient_repository(
 def structural_records(
     root: Path, tracked: set[str], *,
     max_structural_files: int = 600,
+    _fingerprint_memo: dict[Path, str] | None = None,
 ) -> tuple[list[KnowledgeClaim], list[KnowledgeRelation], bool]:
     """Create evidence-backed file/directory placement edges, not dependencies.
 
@@ -187,7 +188,7 @@ def structural_records(
     relations: dict[str, KnowledgeRelation] = {}
     for path in selected:
         source = _safe_file(root, path)
-        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        digest = _source_fingerprint(source, memo=_fingerprint_memo)
         file_id = stable_id("file", path)
         reference = f"file:{path}"
         claims[file_id] = KnowledgeClaim(

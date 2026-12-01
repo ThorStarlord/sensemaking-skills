@@ -8,6 +8,7 @@ are preserved; a temporary worktree is not a security sandbox.
 
 from __future__ import annotations
 
+import hashlib
 import re
 import shutil
 import subprocess
@@ -255,6 +256,25 @@ def _source(root: Path, tracked: set[str], relative: str) -> Path:
         if part.is_symlink():
             raise ValueError(f"symlink source refused: {relative}")
     return candidate
+
+
+def _source_fingerprint(
+    validated_path: Path, *, memo: dict[Path, str] | None = None,
+) -> str:
+    """Hash already-validated source bytes, optionally once in a single build.
+
+    Callers must perform their own tracked-file, containment, symlink and any
+    size checks before calling, including on a memo hit. A memo belongs to one
+    exact clean-source build only; it is not a persistent or cross-revision
+    cache, a substitute for source validation, or concurrent-edit isolation.
+    Only the digest is retained, never source bytes or semantic records.
+    """
+    if memo is not None and validated_path in memo:
+        return memo[validated_path]
+    digest = hashlib.sha256(validated_path.read_bytes()).hexdigest()
+    if memo is not None:
+        memo[validated_path] = digest
+    return digest
 
 
 def _local_evidence_path(reference: str) -> str | None:
