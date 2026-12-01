@@ -88,8 +88,21 @@ before the nominated rehearsal. Corrected execution-only commit
 `f81bef2873141c82e832a7fdf864eab1e4d4990f`
 preserves every ordinary payload field and asserts that intended cache
 contract. [Corrected run 46591921330](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46591921330)
-was in progress at preparation; prospective actual qualification remains open
-until the returned observation is inspected.
+passed, job 142451599595. The actual patch SHA-256 was
+`0e3a5fee6381b1757b2c39e5fe1202dab1cd132ef54fb549ebe5a7229e97e5e0`.
+All four before/after source-byte pairs matched their exact Git versions
+and all four Python files parsed. The complete default rehearsal payload
+was equal across implementations without normalization. The nominated
+payload preserved the prior review apart from the explicit additive
+decision-focus fields and limits. Its four direct relations, four exact
+observation routes and two distinct observations matched the earlier
+committed-review result; committed overlap was zero, working patch
+scope contained four paths, and 14 affected records cited the two changed
+evidence sources semantic_cli.py and workspace_knowledge.py. The
+nondecision nomination refused. The disposable cache path remained null,
+the original target checkout stayed clean, and no patched bytes were
+indexed or candidate code executed. The initial harness failure remains
+part of the evidence history; no product-code change was needed.
 
 ## Reconciliation
 
