@@ -939,11 +939,11 @@ def possibility_ecology(
         item["relationships_not_assessed"] = total == 0
         item["candidate_scope"] = "direct"
         if focus_kind == "capability":
-            links = capability_links[cid]
+            role_links = capability_links[cid]
             role_context = {}
             for predicate, role in (("derived_from", "origin"),
                                     ("requires_capability", "prerequisite")):
-                role_edges = links[predicate]
+                role_edges = role_links[predicate]
                 visible = role_edges[:8]
                 omitted = len(role_edges) - len(visible)
                 capability_relation_omitted += omitted
