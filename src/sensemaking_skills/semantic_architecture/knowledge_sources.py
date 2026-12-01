@@ -7,7 +7,6 @@ We never synthesize owner intent, semantic dependencies or test guarantees.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 from pathlib import Path
@@ -27,6 +26,7 @@ from .source_access import (
     _git as _git,
     _local_evidence_path as _local_evidence_path,
     _source as _source,
+    _source_fingerprint,
     temporary_commit_checkout as temporary_commit_checkout,
     verified_tracked_sources as verified_tracked_sources,
 )
@@ -49,18 +49,28 @@ def _check_authored_evidence(root: Path, tracked: set[str], refs: tuple[str, ...
             _source(root, tracked, path)
 
 
-def _source_hashes(root: Path, tracked: set[str], refs: tuple[str, ...]) -> dict[str, str]:
-    """Hash supported, tracked evidence so a changed cited file is visible in a later snapshot."""
+def _source_hashes(
+    root: Path, tracked: set[str], refs: tuple[str, ...], *,
+    fingerprint_memo: dict[Path, str] | None = None,
+) -> dict[str, str]:
+    """Hash supported, tracked evidence so changed cited bytes remain visible.
+
+    Each reference still undergoes its original source validation. Reuse only
+    the digest for the same validated path within the enclosing snapshot build.
+    Each record gets its own sorted mapping, preserving source attribution.
+    """
     hashes: dict[str, str] = {}
     for ref in refs:
         local = _local_evidence_path(ref)
         if local is not None:
-            data = _source(root, tracked, local).read_bytes()
-            hashes[local] = hashlib.sha256(data).hexdigest()
+            source = _source(root, tracked, local)
+            hashes[local] = _source_fingerprint(source, memo=fingerprint_memo)
     return dict(sorted(hashes.items()))
 
 
-def _grounding_claims(root: Path, tracked: set[str]) -> list[KnowledgeClaim]:
+def _grounding_claims(
+    root: Path, tracked: set[str], *, fingerprint_memo: dict[Path, str] | None = None,
+) -> list[KnowledgeClaim]:
     paths = [* _GROUNDING, *(p for p in sorted(tracked) if p.startswith(".sensemaking/decisions/") and p.endswith(".md"))]
     found: list[KnowledgeClaim] = []
     for path in paths:
@@ -86,9 +96,9 @@ def _grounding_claims(root: Path, tracked: set[str]) -> list[KnowledgeClaim]:
                     present = True
                 except ValueError:
                     present = False
-            hashes = _source_hashes(root, tracked, (source_ref,))
+            hashes = _source_hashes(root, tracked, (source_ref,), fingerprint_memo=fingerprint_memo)
             if present is True and referenced:
-                hashes.update(_source_hashes(root, tracked, (f"file:{referenced}",)))
+                hashes.update(_source_hashes(root, tracked, (f"file:{referenced}",), fingerprint_memo=fingerprint_memo))
             found.append(KnowledgeClaim(
                 id=stable_id("pack", path, str(line_num), statement, authority),
                 kind=kind, statement=statement,
@@ -124,7 +134,9 @@ def _adr_excerpts(lines: list[str], max_chars: int = 1600) -> dict[str, str]:
     return result
 
 
-def _adr_claims(root: Path, tracked: set[str]) -> list[KnowledgeClaim]:
+def _adr_claims(
+    root: Path, tracked: set[str], *, fingerprint_memo: dict[Path, str] | None = None,
+) -> list[KnowledgeClaim]:
     result = []
     for p in sorted(tracked):
         if not re.fullmatch(r"docs/adr/\d{3,4}-[^/]+\.md", p):
@@ -147,14 +159,16 @@ def _adr_claims(root: Path, tracked: set[str]) -> list[KnowledgeClaim]:
             authority_kind="document", authority_ref=p,
             source_ref=source_ref, evidence_refs=(source_ref,),
             attributes={"declared_adr_status": state, "authority_verified": False,
-                        "source_sha256": _source_hashes(root, tracked, (source_ref,)),
+                        "source_sha256": _source_hashes(root, tracked, (source_ref,), fingerprint_memo=fingerprint_memo),
                         "verbatim_sections": _adr_excerpts(lines),
                         "scope": "ADR title/status + bounded literal excerpts; source remains authoritative"},
         ))
     return result
 
 
-def _authored_records(root: Path, tracked: set[str]) -> tuple[list[KnowledgeClaim], list[KnowledgeRelation]]:
+def _authored_records(
+    root: Path, tracked: set[str], *, fingerprint_memo: dict[Path, str] | None = None,
+) -> tuple[list[KnowledgeClaim], list[KnowledgeRelation]]:
     claims: list[KnowledgeClaim] = []
     edges: list[KnowledgeRelation] = []
     for p in sorted(tracked):
@@ -180,7 +194,7 @@ def _authored_records(root: Path, tracked: set[str]) -> tuple[list[KnowledgeClai
                 references = (*references, f"file:{claim.authority_ref}")
             claims.append(KnowledgeClaim(
                 **{**claim.__dict__, "attributes": {
-                    **claim.attributes, "source_sha256": _source_hashes(root, tracked, references),
+                    **claim.attributes, "source_sha256": _source_hashes(root, tracked, references, fingerprint_memo=fingerprint_memo),
                 }}
             ))
         for record in data["relations"]:
@@ -189,14 +203,20 @@ def _authored_records(root: Path, tracked: set[str]) -> tuple[list[KnowledgeClai
             edges.append(KnowledgeRelation(
                 **{**relation.__dict__, "attributes": {
                     **relation.attributes,
-                    "source_sha256": _source_hashes(root, tracked, (*relation.evidence_refs, f"file:{p}")),
+                    "source_sha256": _source_hashes(
+                        root, tracked, (*relation.evidence_refs, f"file:{p}"),
+                        fingerprint_memo=fingerprint_memo,
+                    ),
                 }}
             ))
     _validate_authored_contract_flows(root, tracked, claims, edges)
     return claims, edges
 
 
-def _import_syntax(root: Path, tracked: set[str], target_ref: str, limit: int) -> tuple[list[KnowledgeClaim], list[KnowledgeRelation], bool]:
+def _import_syntax(
+    root: Path, tracked: set[str], target_ref: str, limit: int, *,
+    fingerprint_memo: dict[Path, str] | None = None,
+) -> tuple[list[KnowledgeClaim], list[KnowledgeRelation], bool]:
     result = probe_python_imports(root, target_ref=target_ref)
     items = [o for o in result.observations if o.kind is ObservationKind.PYTHON_IMPORT and o.subject in tracked]
     truncated = len(items) > limit or result.completeness.value != "complete"
@@ -206,7 +226,7 @@ def _import_syntax(root: Path, tracked: set[str], target_ref: str, limit: int) -
     for item in sorted(items, key=lambda x: x.id)[:limit]:
         if item.subject not in fingerprints:
             fingerprints[item.subject] = _source_hashes(
-                root, tracked, (f"file:{item.subject}",),
+                root, tracked, (f"file:{item.subject}",), fingerprint_memo=fingerprint_memo,
             )
         hashes = fingerprints[item.subject]
         source_id = stable_id("file", item.subject)
@@ -248,7 +268,8 @@ def _import_syntax(root: Path, tracked: set[str], target_ref: str, limit: int) -
 
 
 def _js_module_import_syntax(
-    root: Path, tracked: set[str], target_ref: str, limit: int,
+    root: Path, tracked: set[str], target_ref: str, limit: int, *,
+    fingerprint_memo: dict[Path, str] | None = None,
 ) -> tuple[list[KnowledgeClaim], list[KnowledgeRelation], bool]:
     """Project opt-in literal ES module specifiers, never resolved dependencies."""
     probe = probe_js_module_imports(root, target_ref=target_ref)
@@ -263,7 +284,7 @@ def _js_module_import_syntax(
     for item in sorted(items, key=lambda ob: ob.id)[:limit]:
         source = f"file:{item.subject}"
         if item.subject not in fingerprints:
-            fingerprints[item.subject] = _source_hashes(root, tracked, (source,))
+            fingerprints[item.subject] = _source_hashes(root, tracked, (source,), fingerprint_memo=fingerprint_memo)
         hashes = fingerprints[item.subject]
         file_id = stable_id("file", item.subject)
         # A relative literal only has source-local meaning; do not merge
@@ -306,7 +327,8 @@ def _js_module_import_syntax(
 
 
 def _manifest_dependency_declarations(
-    root: Path, tracked: set[str], target_ref: str, limit: int,
+    root: Path, tracked: set[str], target_ref: str, limit: int, *,
+    fingerprint_memo: dict[Path, str] | None = None,
 ) -> tuple[list[KnowledgeClaim], list[KnowledgeRelation], bool]:
     """Project already-supported manifest declarations as source-linked knowledge.
 
@@ -324,7 +346,7 @@ def _manifest_dependency_declarations(
     for item in sorted(items, key=lambda ob: ob.id)[:limit]:
         if item.subject not in fingerprints:
             fingerprints[item.subject] = _source_hashes(
-                root, tracked, (f"file:{item.subject}",),
+                root, tracked, (f"file:{item.subject}",), fingerprint_memo=fingerprint_memo,
             )
         hashes = fingerprints[item.subject]
         source_id = stable_id("file", item.subject)
@@ -394,8 +416,14 @@ def build_knowledge_snapshot(
     if not 1 <= max_structural_files <= 2000:
         raise ValueError("max_structural_files must be between 1 and 2000")
     root, tracked = verified_tracked_sources(repo_root, target_ref)
-    claims = [*_grounding_claims(root, tracked), *_adr_claims(root, tracked)]
-    authored_claims, authored_edges = _authored_records(root, tracked)
+    # The validated source boundary is one exact clean checkout. Retain only
+    # path/digest entries during this build; no reuse across builds or revisions.
+    fingerprint_memo: dict[Path, str] = {}
+    claims = [
+        *_grounding_claims(root, tracked, fingerprint_memo=fingerprint_memo),
+        *_adr_claims(root, tracked, fingerprint_memo=fingerprint_memo),
+    ]
+    authored_claims, authored_edges = _authored_records(root, tracked, fingerprint_memo=fingerprint_memo)
     claims.extend(authored_claims)
     edges = [*authored_edges]
     limits = list(_LIMITS)
@@ -404,6 +432,7 @@ def build_knowledge_snapshot(
         from .repository_bootstrap import structural_records
         structural_claims, structural_edges, partial = structural_records(
             root, tracked, max_structural_files=max_structural_files,
+            _fingerprint_memo=fingerprint_memo,
         )
         claims.extend(structural_claims)
         edges.extend(structural_edges)
@@ -411,7 +440,9 @@ def build_knowledge_snapshot(
         if partial:
             limits.append("Structural file selection truncated; unselected paths are NOT ASSESSED.")
     if include_python_imports:
-        extra_claims, extra_edges, partial = _import_syntax(root, tracked, target_ref, max_imports)
+        extra_claims, extra_edges, partial = _import_syntax(
+            root, tracked, target_ref, max_imports, fingerprint_memo=fingerprint_memo,
+        )
         existing = {claim.id: claim for claim in claims}
         for claim in extra_claims:
             previous = existing.get(claim.id)
@@ -426,7 +457,7 @@ def build_knowledge_snapshot(
             limits.append("Python import observations truncated or partially parsed; absence is NOT ASSESSED.")
     if include_js_module_imports:
         extra_claims, extra_edges, partial = _js_module_import_syntax(
-            root, tracked, target_ref, max_js_imports,
+            root, tracked, target_ref, max_js_imports, fingerprint_memo=fingerprint_memo,
         )
         existing = {claim.id: claim for claim in claims}
         for claim in extra_claims:
@@ -447,7 +478,7 @@ def build_knowledge_snapshot(
             limits.append("Some JS/TS syntax, source files or observations are NOT ASSESSED.")
     if include_manifest_dependencies:
         extra_claims, extra_edges, partial = _manifest_dependency_declarations(
-            root, tracked, target_ref, max_manifest_dependencies,
+            root, tracked, target_ref, max_manifest_dependencies, fingerprint_memo=fingerprint_memo,
         )
         existing = {claim.id: claim for claim in claims}
         for claim in extra_claims:
