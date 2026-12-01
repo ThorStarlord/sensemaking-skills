@@ -25,6 +25,33 @@ def _is_link_like(path: Path) -> bool:
     return bool(is_junction and is_junction(path))
 
 
+def _regular_skill_files(directory: Path) -> list[Path] | None:
+    """Enumerate a regular Skill tree without deliberately traversing links.
+
+    Return None for linked roots/entries, special files, or unreadable
+    directories. This is an observation, not a concurrent-filesystem lock.
+    Empty directories are allowed and do not contribute to file digests.
+    """
+    try:
+        if _is_link_like(directory) or not directory.is_dir():
+            return None
+        files: list[Path] = []
+        pending = [directory]
+        while pending:
+            for child in pending.pop().iterdir():
+                if _is_link_like(child):
+                    return None
+                if child.is_dir():
+                    pending.append(child)
+                elif child.is_file():
+                    files.append(child)
+                else:
+                    return None
+        return sorted(files)
+    except OSError:
+        return None
+
+
 def _git_object_id(hash_name: str, kind: bytes, body: bytes) -> str:
     return hashlib.new(hash_name, kind + b" %d\0" % len(body) + body).hexdigest()
 
@@ -40,6 +67,8 @@ def _git_tree_id(directory: Path, hash_name: str, *, lf_only: bool) -> str | Non
     such a copy never matches. Empty directories, which Git cannot hold, are
     skipped.
     """
+    if _is_link_like(directory) or not directory.is_dir():
+        return None
     entries: list[tuple[bytes, bytes, str]] = []
     for child in directory.iterdir():
         if _is_link_like(child):

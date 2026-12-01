@@ -153,9 +153,13 @@ does not run there. Only read-only Git commands are used.
 
 `--update` never replaces a changed or unmatched unrecorded copy. `--force`
 explicitly permits replacing a divergent regular Skill directory and takes
-precedence when both flags are given. Linked or non-directory destinations
-that would need replacement are refused even with `--force`; inspect those
-separately. Current copies are never rewritten. Copies that already match get recorded on the next
+precedence when both flags are given. Source and destination Skill trees must
+contain only regular files and directories. Linked roots, nested symbolic
+links or junctions, special files and unreadable tree observations cannot
+establish current or recorded identity. Setup refuses linked or special
+trees even with `--force` (including preview); inspect and restore a regular
+tree separately. Matching bytes reached through a link do not make a tree
+current. Current regular copies are never rewritten. Copies that already match get recorded on the next
 non-dry run, so a root installed before records existed gains them for every
 current copy. The record is `setup-skills` bookkeeping only: it does not show
 what a host loaded, and `scripts/probe_skill_distribution.py --sync` does not

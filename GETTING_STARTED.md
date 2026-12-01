@@ -99,7 +99,7 @@ sensemaking-skills handoff --repo /path/to/target \
 
 The command verifies the installed `using-sensemaking` Skill, inventories the target repository's paths, manifests and entry documents, and writes `handoff.json` and `handoff.md`. It does **not** analyze the repository. Open the target in your coding-agent harness, make the Skill discoverable (or point the agent at the printed `SKILL.md` path), and give the agent the prompt from `handoff.md`.
 
-If multiple installed copies exist, pass `--harness`, `--scope` or `--skill-path`. A stale or unrecorded copy is reported rather than silently trusted. `analyze` remains a compatibility alias with the same options.
+If multiple installed copies exist, pass `--harness`, `--scope` or `--skill-path`. A stale or unrecorded copy is reported rather than silently trusted. A selected Skill tree with linked, special or unreadable entries cannot establish regular-tree currency; handoff refuses it and asks for inspection or another explicit source. `analyze` remains a compatibility alias with the same options.
 
 If a coding agent can explicitly read Skill source but a harness installation
 is unavailable, divergent, or inappropriate to change, select the executing

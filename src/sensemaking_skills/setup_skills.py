@@ -68,6 +68,7 @@ from .skill_tree_identity import (
     _git_object_id as _git_object_id,
     _git_tree_id as _git_tree_id,
     _is_link_like as _is_link_like,
+    _regular_skill_files,
 )
 from .harness_adapters import (
     HarnessAdapterError,
@@ -183,23 +184,26 @@ def find_skills_in_package(skills_dir: Path) -> List[str]:
     return sorted(skill_names)
 
 
-def _skill_tree_fingerprint(skill_dir: Path) -> dict[str, str]:
-    """Map every regular file in a Skill tree to its SHA-256 digest."""
-    fingerprint: dict[str, str] = {}
-    if not skill_dir.is_dir():
-        return fingerprint
-    for path in sorted(skill_dir.rglob("*")):
-        if path.is_file():
-            rel = path.relative_to(skill_dir).as_posix()
-            fingerprint[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
-    return fingerprint
+def _skill_tree_fingerprint(skill_dir: Path) -> dict[str, str] | None:
+    """Digest regular file bytes; None means tree identity is not established."""
+    paths = _regular_skill_files(skill_dir)
+    if paths is None:
+        return None
+    try:
+        return {
+            path.relative_to(skill_dir).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in paths
+        }
+    except OSError:
+        return None
 
 
 def skill_state(src_skill: Path, dest_skill: Path) -> str:
     """Classify destination as ``missing``, ``current``, or ``different``."""
-    if not dest_skill.exists():
+    if not dest_skill.exists() and not _is_link_like(dest_skill):
         return "missing"
-    if _skill_tree_fingerprint(src_skill) == _skill_tree_fingerprint(dest_skill):
+    source = _skill_tree_fingerprint(src_skill)
+    if source is not None and source == _skill_tree_fingerprint(dest_skill):
         return "current"
     return "different"
 
@@ -316,15 +320,18 @@ def install_state(
     - ``changed`` when a record exists but the tree no longer matches it
       (edited locally, or rewritten by another tool);
     - ``unrecorded`` when there is no usable record for it, or when the
-      destination is a symlink or junction (its bytes live elsewhere, so a
-      record cannot vouch for them).
+      source or destination cannot be established as a regular readable tree
+      (including linked or special entries; a record cannot vouch for them).
     """
-    if not dest_skill.exists():
+    if not dest_skill.exists() and not _is_link_like(dest_skill):
         return "missing"
     dest_fingerprint = _skill_tree_fingerprint(dest_skill)
-    if _skill_tree_fingerprint(src_skill) == dest_fingerprint:
+    source_fingerprint = _skill_tree_fingerprint(src_skill)
+    if dest_fingerprint is None or source_fingerprint is None:
+        return "unrecorded"
+    if source_fingerprint == dest_fingerprint:
         return "current"
-    if _is_link_like(dest_skill) or not _valid_record_entry(recorded):
+    if not _valid_record_entry(recorded):
         return "unrecorded"
     if _tree_digest(dest_fingerprint) == recorded["tree_sha256"]:
         return "outdated"
@@ -340,13 +347,16 @@ def _describe_differing_files(src_skill: Path, dest_skill: Path, limit: int = 10
     """Name the files in an installed copy that differ from the packaged tree.
 
     Read-only. It uses the same per-file digests as :func:`install_state`, so a
-    copy that is not ``current`` always has at least one entry. Files are grouped
+    comparable copy that differs in file bytes has at least one entry. An
+    unassessable tree is reported separately. Files are grouped
     as ``modified`` (in both, different bytes), ``missing`` (packaged but not
     installed) or ``extra`` (installed but not packaged); each group names at
     most ``limit`` files.
     """
     packaged = _skill_tree_fingerprint(src_skill)
     installed = _skill_tree_fingerprint(dest_skill)
+    if packaged is None or installed is None:
+        return "regular readable Skill tree not established; inspect linked, special or unreadable entries"
     modified = sorted(
         rel for rel in packaged.keys() & installed.keys() if packaged[rel] != installed[rel]
     )
@@ -552,6 +562,8 @@ def _publish_skill_tree(
     if had_previous and not replace_allowed:
         raise OSError(f"destination appeared before installation: {dest_skill}")
     previous_fingerprint = _skill_tree_fingerprint(dest_skill) if had_previous else None
+    if had_previous and previous_fingerprint is None:
+        raise OSError("destination Skill tree is not regular and readable")
     source_fingerprint = _skill_tree_fingerprint(src_skill)
     if not source_fingerprint:
         raise OSError("source Skill tree has no readable regular files")
@@ -560,7 +572,9 @@ def _publish_skill_tree(
     candidate = staging / "replacement"
     previous = staging / "previous"
     try:
-        shutil.copytree(src_skill, candidate)
+        # Preserve any links introduced after the source observation so the
+        # staged regular-tree check can reject them rather than copying through.
+        shutil.copytree(src_skill, candidate, symlinks=True)
         if (_skill_tree_fingerprint(candidate) != source_fingerprint
                 or _skill_tree_fingerprint(src_skill) != source_fingerprint):
             raise OSError("staged Skill tree does not match unchanged source bytes")
@@ -635,6 +649,10 @@ def _copy_skill_tree(
 
     if not (src_skill / "SKILL.md").exists():
         return False, f"Source SKILL.md not found: {src_skill / 'SKILL.md'}"
+    if _regular_skill_files(src_skill) is None:
+        return False, f"Source is not a regular Skill tree: {src_skill}"
+    if (dest_skill.exists() or _is_link_like(dest_skill)) and _regular_skill_files(dest_skill) is None:
+        return False, f"Destination is not a regular Skill directory/tree: {dest_skill}; inspect it before retrying"
 
     if classified is None:
         state, match = install_state(src_skill, dest_skill, recorded), None
