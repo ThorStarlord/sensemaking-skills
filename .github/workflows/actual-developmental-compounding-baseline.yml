@@ -1,0 +1,52 @@
+name: Actual developmental compounding inquiry
+on:
+  push:
+    branches: [verify/developmental-compounding-baseline-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - name: Recover prior method and examine actual capability development
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+          from sensemaking_skills.workspace_knowledge import run_workspace_changes, run_workspace_query, run_method_context
+          root=Path.cwd()
+          ref="942275126f3f3add293ed5df00231aab36fc479f"
+          base="0a33b0b62bcaa076a08069a2f59d3f43ad4cb471"
+          target="04f69a9748a721fdfc66575f0545d179771308b8"
+          goal="goal:domain-general-cognitive-development"
+          candidate="poss:target-repository-discovery-memory"
+          lesson="lesson:conditional-method-2026-11-28-fixed-target-comparison"
+          methods=run_method_context(repo=root,ref=ref,question="Compare authored opportunity routes over actual target development while holding implementation fixed",nominated_lesson_ids=(lesson,))
+          assert lesson in methods["nominated_methods"]["requested_ids"]
+          assert lesson in str(methods["nominated_methods"])
+          print("ACTUAL_NOMINATED_PRIOR_METHOD",str(methods["nominated_methods"])[:1600])
+          report=run_workspace_changes(repo=root,base_ref=base,ref=target,limit=100,goal_opportunity_focus=goal)["goal_opportunity_evolution"]
+          assert not any(row["claim_id"]==candidate for key in ("entered","exited","changed") for row in report[key])
+          print("ACTUAL_EXISTING_GOAL_EVOLUTION",report["counts"])
+          def detail(rev):
+              data=run_workspace_query(repo=root,ref=rev,operation="possibility-ecology",subject=candidate,limit=100)["possibility_ecology"]
+              return data["required_capability_routes"]
+          before,after=detail(base),detail(target)
+          def component_ids(rows):
+              return {c["component_claim_id"] for row in rows for c in row["implementation_components"]}
+          old,new=component_ids(before),component_ids(after)
+          assert "component:using-sensemaking-skill" not in old and "component:using-sensemaking-skill" in new
+          print("ACTUAL_CAPABILITY_ROUTE_ADDED_WITHOUT_OPPORTUNITY_DELTA",candidate,sorted(new-old))
+          prior=run_workspace_changes(repo=root,base_ref="0a9e0a3e95ad7343bc029bbf8f318d65ac1c5e60",ref=ref,limit=100,goal_opportunity_focus=goal)["goal_opportunity_evolution"]
+          print("ACTUAL_RECENT_GOAL_EVOLUTION",prior["counts"])
+          assert not prior["entered"] and not prior["changed"] and not prior["exited"]
+          assert not subprocess.check_output(["git","status","--porcelain"],cwd=root).strip()
+          PY
