@@ -1,0 +1,115 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-12-01-use-driven-decision-context
+state: final
+created_at: "2026-12-01T06:38:57Z"
+updated_at: "2026-12-01T06:38:57Z"
+target_repository: ThorStarlord/sensemaking-skills
+source_identity:
+  start_ref: 864880ffc3a0a4e59b5fb1a62d6dd505fe8edf6b
+  end_ref: 4cddb88750177991739ff587cfef02b6a14bdb9c
+  worktree_clean_at_end: null
+skill_identity:
+  load_mode: manual_explicit_load
+  sensemaking_source_ref: 864880ffc3a0a4e59b5fb1a62d6dd505fe8edf6b
+goal:
+  statement: "Apply the integrated intellectual methods through a genuine engineering responsibility, retain the architectural decision context in actual review and prospective intervention, and reconcile observed product results."
+  source: owner_message
+  source_ref: null
+delegation:
+  granted: [read, local_write, commit, push, open_pr, merge]
+  withheld: [knowledge_edit, release, deploy, tracker_write, external_publication]
+continuity:
+  resumes: 2026-12-01-integrated-generative-reasoning
+  campaign_ref: null
+  resolves_questions: []
+responsibilities:
+  - id: R-1
+    responsibility: Recover prior architectural decision and its actual counterexample
+    capability: using-sensemaking
+    status: completed
+    reason: "Recovered selected source boundary, deferred alternative, reconsideration condition and independent eager-import counterexample. No new method or architectural reopening warranted."
+    artifact_refs: [artifacts/history/2026-12-01-use-driven-decision-focused-review.md]
+    validation:
+      - command: Exact retained decision, source and prior execution inspection
+        result: PASS
+  - id: R-2
+    responsibility: Implement and exercise optional decision-focused committed review
+    capability: using-sensemaking
+    status: completed
+    reason: "PR #1156 merged. Bounded authored routes and scoped overlap reuse checked BASE review. Actual comparison preserves all four previous payloads and recovers two observations through four exact routes."
+    artifact_refs: [artifacts/history/2026-12-01-use-driven-decision-focused-review.md, docs/normal-use/2026-12-01-use-driven-decision-context.md]
+    validation:
+      - command: Exact source and diff review
+        result: PASS
+      - command: Actual hosted comparison 46591199204
+        result: PASS
+      - command: Product Validation 46591086187
+        result: PASS
+      - command: Distribution 46591085948
+        result: PASS
+  - id: R-3
+    responsibility: Compose the retained decision context into prospective patch review
+    capability: using-sensemaking
+    status: completed
+    reason: "PR #1157 merged. Actual four-path patch rehearsal passed after correcting the execution harness's mistaken cache-path assertion. No product-code correction or payload normalization needed."
+    artifact_refs: [artifacts/history/2026-12-01-use-driven-prospective-decision-context.md, docs/normal-use/2026-12-01-use-driven-decision-context.md]
+    validation:
+      - command: Exact source and diff review
+        result: PASS
+      - command: Initial actual comparison 46591549151 (incorrect harness cache-path assertion)
+        result: FAIL
+      - command: Corrected actual comparison 46591921330
+        result: PASS
+      - command: Product Validation 46591448937
+        result: PASS
+      - command: Distribution 46591448986
+        result: PASS
+      - command: Local unit and synthetic evidence tests
+        result: NOT_RUN
+  - id: R-4
+    responsibility: Reconcile actual use-driven engineering results
+    capability: using-sensemaking
+    status: completed
+    reason: "Retain observed product behavior and attributable same-agent method application. Preserve PATH-1, independent cognitive qualification and release boundaries."
+    artifact_refs: [STATUS.md, docs/normal-use/2026-12-01-use-driven-decision-context.md]
+    validation:
+      - command: Receipt-specific local validator
+        result: NOT_RUN
+findings:
+  - id: F-1
+    statement: "Actual committed review recovered four direct relations, four exact routes and two observations; 14 affected records and four preserved prior payloads, with scoped overlap and nomination refusals."
+    epistemic_status: OBSERVED
+    evidence_refs: [docs/normal-use/2026-12-01-use-driven-decision-context.md]
+    disposition: resolved
+  - id: F-2
+    statement: "Corrected actual prospective run verified four exact source pairs and parses, complete default equality, prior review equality, four routes, two observations, four working paths, 14 affected records, and a clean target."
+    epistemic_status: OBSERVED
+    evidence_refs: [docs/normal-use/2026-12-01-use-driven-decision-context.md]
+    disposition: resolved
+  - id: F-3
+    statement: "The initial prospective run failed in the comparison harness because the public disposable cache path is intentionally null. The corrected execution passed without changing product code."
+    epistemic_status: OBSERVED
+    evidence_refs: [docs/normal-use/2026-12-01-use-driven-decision-context.md]
+    disposition: resolved
+  - id: F-4
+    statement: "This application establishes bounded product behavior, not independent cognitive benefit, native method activation, automatic reconsideration or general runtime equivalence."
+    epistemic_status: DERIVED
+    evidence_refs: [docs/normal-use/2026-12-01-use-driven-decision-context.md]
+    disposition: handed_off
+open_questions:
+  - id: Q-1
+    question: "In later genuine engineering choices, how do recovered decision conditions and compared candidate consequences affect selection and observed outcomes?"
+    source: empirical
+    blocking: false
+    durable_ref: docs/normal-use/2026-12-01-use-driven-decision-context.md
+stop:
+  disposition: GOAL_SATISFIED
+  reason: "Complete Mission I with two integrated product changes, actual committed and prospective comparisons and retained reconciliation. Further construction requires a new genuine engineering choice."
+next:
+  warranted_responsibility: "Select a genuine engineering decision with two materially credible prospective interventions; recover retained rationale and compare actual candidate consequences before selecting construction, without inventing another method or comparison engine."
+  blocked_on: []
+persistence: committed
+claim_ceiling: "Retrospective receipt; source inspection and actual hosted fixed-target comparisons. No independent cognition, native Skill activation, general runtime equivalence, effort improvement or release qualification. Local unit, synthetic and receipt-specific validation NOT_RUN."
+action_authorized_by_receipt: false
+immutable: true
