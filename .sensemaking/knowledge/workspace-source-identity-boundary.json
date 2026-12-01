@@ -1,0 +1,384 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "cap:shared-workspace-source-identity",
+      "kind": "capability",
+      "statement": "The existing committed-source access boundary owns the workspace Git identity adapter and six relocated helpers, preserving their distinct return-code, timeout, diagnostic and ref contracts. Three consumers import identity directly while legacy workspace private names remain aliases. The Campaign bridge acquires workspace knowledge at actual query consumption rather than eagerly at module initialization.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/source_access.py",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Merged #1140 and #1141; original direct identity dependency removed. Initial runtime assertion failed and separate eager import was diagnosed.",
+        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 not yet observed successful at reconciliation. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
+      }
+    },
+    {
+      "id": "decision:workspace-source-identity-boundary-20261201",
+      "kind": "decision",
+      "statement": "Extend the existing committed-source access component to share workspace source identity, retaining the existing adapter contract, rather than create a separate identity module or preserve inappropriate direct coupling. Repair the independently observed eager Campaign import at its own consumer boundary.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-01-generative-architectural-development.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "source_revision": "fd19ad7a9de9fd00f7df7e97c363f254e8829fa7",
+        "scope": "Selected ordinary delegated architecture transformation; existing derived index and authority unchanged.",
+        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 not yet observed successful at reconciliation. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
+      }
+    },
+    {
+      "id": "alternative:separate-workspace-source-identity-module",
+      "kind": "alternative",
+      "statement": "A dedicated workspace_source_identity module can contain the same six relocated helpers and preserve workspace aliases. Actual unmerged candidate f6f8633510aebfde95ebf6f96789f3c04141412d was mechanically rehearsed. Defer the additional module boundary absent a distinct consumer requirement.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-01-generative-architectural-development.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "disposition": "deferred",
+        "candidate_ref": "f6f8633510aebfde95ebf6f96789f3c04141412d",
+        "revisit_when": "A consequential identity-only consumer needs isolation from the existing committed-source access module.",
+        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 not yet observed successful at reconciliation. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
+      }
+    },
+    {
+      "id": "alternative:retain-workspace-source-identity-coupling",
+      "kind": "alternative",
+      "statement": "Preserve the workspace-local identity implementation and direct imports. This remains a simple compatible baseline but retains the inappropriate source-only consumer dependency.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-01-generative-architectural-development.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "disposition": "rejected",
+        "candidate_ref": "fd19ad7a9de9fd00f7df7e97c363f254e8829fa7",
+        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 not yet observed successful at reconciliation. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
+      }
+    },
+    {
+      "id": "observation:actual-workspace-source-identity-comparison-20261201",
+      "kind": "observation",
+      "statement": "Actual baseline recovered three prior architectural explanations (9, 7 and 3 claims). Actual comparison 46571342160 rehearsed both five-path candidate patches with exact Git byte hashes and two-claim BASE evidence, then failed the predicted module-load assertion. Corrected comparison 46571725694 was in_progress at reconciliation.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-01-generative-architectural-development.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "assessed_ref": "b009df8d05eaffb141795956411cd2e2f7856750",
+        "scope": "Pinned installed actual target; distinguish prospective and runtime evidence.",
+        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 not yet observed successful at reconciliation. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
+      }
+    },
+    {
+      "id": "observation:actual-cli-eager-workspace-import-20261201",
+      "kind": "observation",
+      "statement": "Actual import diagnosis 46571568461 observed workspace_knowledge loaded before and after source-route due to eager campaign_decision_cli → campaign_capability_bridge → run_workspace_query import. The initial source-identity extraction alone did not remove the full CLI load. This redirected the next responsibility to the Campaign consumer.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-01-generative-architectural-development.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "assessed_ref": "3938232461ae962c52544bd13687ea1a30dea064",
+        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 not yet observed successful at reconciliation. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:workspace-source-identity-serves",
+      "subject": "cap:shared-workspace-source-identity",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Coherent source and knowledge architecture."
+      }
+    },
+    {
+      "id": "rel:workspace-source-identity-component",
+      "subject": "cap:shared-workspace-source-identity",
+      "predicate": "implemented_by",
+      "object": "component:committed-source-access",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Six helpers relocated."
+      }
+    },
+    {
+      "id": "rel:workspace-source-identity-decision",
+      "subject": "cap:shared-workspace-source-identity",
+      "predicate": "decided_by",
+      "object": "decision:workspace-source-identity-boundary-20261201",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Selected bounded transformation."
+      }
+    },
+    {
+      "id": "rel:workspace-source-identity-separate-alternative",
+      "subject": "decision:workspace-source-identity-boundary-20261201",
+      "predicate": "references",
+      "object": "alternative:separate-workspace-source-identity-module",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Concrete prospective rival."
+      }
+    },
+    {
+      "id": "rel:workspace-source-identity-existing-alternative",
+      "subject": "decision:workspace-source-identity-boundary-20261201",
+      "predicate": "references",
+      "object": "alternative:retain-workspace-source-identity-coupling",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Original baseline."
+      }
+    },
+    {
+      "id": "rel:workspace-source-identity-prior-index-decision",
+      "subject": "decision:workspace-source-identity-boundary-20261201",
+      "predicate": "references",
+      "object": "decision:workspace-query-derived-commit-index",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Preserve derived index responsibility."
+      }
+    },
+    {
+      "id": "rel:workspace-source-identity-prior-source-capability",
+      "subject": "cap:shared-workspace-source-identity",
+      "predicate": "references",
+      "object": "cap:committed-source-access-separation",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Existing source boundary."
+      }
+    },
+    {
+      "id": "rel:workspace-source-identity-route-capability",
+      "subject": "cap:shared-workspace-source-identity",
+      "predicate": "references",
+      "object": "cap:architectural-source-route",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Source-only consumer."
+      }
+    },
+    {
+      "id": "rel:actual-workspace-source-identity-comparison",
+      "subject": "observation:actual-workspace-source-identity-comparison-20261201",
+      "predicate": "references",
+      "object": "cap:shared-workspace-source-identity",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Actual scoped comparison."
+      }
+    },
+    {
+      "id": "rel:actual-workspace-source-identity-comparison-alt",
+      "subject": "observation:actual-workspace-source-identity-comparison-20261201",
+      "predicate": "references",
+      "object": "alternative:separate-workspace-source-identity-module",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Exact rival rehearsal."
+      }
+    },
+    {
+      "id": "rel:actual-workspace-source-identity-counterexample",
+      "subject": "observation:actual-cli-eager-workspace-import-20261201",
+      "predicate": "references",
+      "object": "observation:actual-workspace-source-identity-comparison-20261201",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Failure and causal import diagnosis."
+      }
+    },
+    {
+      "id": "rel:actual-workspace-source-identity-method",
+      "subject": "observation:actual-workspace-source-identity-comparison-20261201",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-fixed-target-comparison",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-generative-architectural-development.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:src/sensemaking_skills/campaign_capability_bridge.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:src/sensemaking_skills/knowledge_intervention.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Retained fixed-target comparison guidance."
+      }
+    }
+  ]
+}

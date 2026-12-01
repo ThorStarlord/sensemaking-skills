@@ -118,7 +118,7 @@
     {
       "id": "component:committed-source-access",
       "kind": "component",
-      "statement": "Shared committed-source access: exact-source Git identity, disposable checkout materialization, tracked-file containment, local evidence-path normalization and caller-validated source fingerprint acquisition with optional single-build digest reuse; does not construct or query semantic snapshots.",
+      "statement": "Shared committed-source access: exact-source Git identity including workspace commit/root/merge-base navigation with its distinct Git adapter contract, disposable checkout materialization, tracked-file containment, local evidence-path normalization and caller-validated source fingerprint acquisition with optional single-build digest reuse; does not construct or query semantic snapshots.",
       "epistemic_status": "declared",
       "authority_kind": "code",
       "authority_ref": "src/sensemaking_skills/semantic_architecture/source_access.py",
