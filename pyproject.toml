@@ -62,7 +62,7 @@ exclude = [
 ]
 
 [tool.setuptools.package-data]
-sensemaking_skills = ["skills/**/*", "skill_trees/**/*", "examples/**/*", "docs/**/*", "defaults/*.yaml", "semantic_architecture/view_assets/*.html"]
+sensemaking_skills = ["skill_source_witness.json", "skills/**/*", "skill_trees/**/*", "examples/**/*", "docs/**/*", "defaults/*.yaml", "semantic_architecture/view_assets/*.html"]
 
 [tool.ruff.lint]
 # The rule set run by the CI "Shipped-source static quality" step (validation.yml,

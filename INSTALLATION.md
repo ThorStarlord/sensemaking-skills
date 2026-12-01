@@ -49,6 +49,16 @@ untracked change, or for an install whose installer recorded a VCS commit
 
 ## What the wheel contains
 
+When built from a Git checkout whose copied Skill tree exactly matches the
+committed tree, the wheel includes an optional `skill_source_witness.json`
+record of the build commit and Git tree IDs. An explicit handoff with
+`--expected-source-ref` can recompute both the available packaged Skill tree
+and the selected entry tree against this record without access to source Git
+objects. This is local build-record evidence, not authentication, an executable
+integrity check or proof of the host-loaded Skill. Archive builds or differing
+copied bytes can lack the witness; the ordinary source-only and installer
+provenance checks remain available.
+
 The Version 1.0 target wheel is intended to contain the shipped Campaign/runtime surface, build-derived Skill trees, and the build-derived canonical validator runtime used by normal `campaign ingest` operations.
 
 The wheel intentionally does **not** contain retained research-lab packages:

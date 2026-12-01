@@ -16,6 +16,7 @@ from typing import Any
 
 from . import __version__
 from .code_provenance import code_provenance_lines
+from .skill_tree_identity import packaged_skill_source_comparison
 from .reentry_context import continuity_inventory, selected_committed_claims, selected_receipts
 from .continuity_revision import compare_selected_knowledge, compare_selected_receipts
 from .harness_adapters import CANONICAL_HARNESS_TARGETS, get_harness_adapter
@@ -305,10 +306,19 @@ def _source_expectation(skill: dict[str, Any], expected: str | None) -> dict[str
             r"[0-9a-f]{40}|[0-9a-f]{64}", recorded_commit):
         recorded_commit = None
     comparison = _committed_skill_comparison(skill, expected) if expected else "NOT_REQUESTED"
+    build_comparison = None
+    source = skill.get("source_comparison", {}).get("path")
+    if expected and source and Path(source).parent.name == "skill_trees":
+        build_comparison = packaged_skill_source_comparison(
+            Path(source).parent, Path(skill["skill_dir"]), expected,
+        )
+    build_status = (build_comparison or {}).get("status")
     if expected is None:
         status = "NOT_REQUESTED"
     elif comparison != "NOT_AVAILABLE":
         status = comparison
+    elif build_status in {"MATCHES_BUILD_RECORDED_TREE", "DIFFERS_FROM_BUILD_RECORDED_TREE"}:
+        status = build_status
     elif recorded_commit == expected:
         status = "MATCHES_INSTALL_RECORD"
     elif recorded_commit:
@@ -319,6 +329,7 @@ def _source_expectation(skill: dict[str, Any], expected: str | None) -> dict[str
             "committed_tree_comparison": comparison,
             "scope": "ENTRY_SKILL_TREE_ONLY",
             "matching_tree_recorded_source_commit": recorded_commit,
+            **({"build_tree_comparison": build_comparison} if build_comparison is not None else {}),
             "loaded_skill_identity": "NOT_OBSERVED"}
 
 
@@ -344,6 +355,14 @@ def _prompt(
     if source_expectation["expected_source_ref"]:
         lines.append(f"Requested Skill source: {source_expectation['expected_source_ref']}")
         lines.append(f"Entry-Skill comparison only: {source_expectation['status']}")
+        build = source_expectation.get("build_tree_comparison")
+        if build is not None:
+            lines.append(f"Packaged Skill build record: {build['status']}; "
+                         f"available package tree: {build['package_tree_status']}.")
+            lines.append("A build record is not an authenticated source, executable-byte or loaded-Skill check.")
+            if build["package_tree_status"] != "MATCH":
+                lines.append("Inspect the available sibling Skill source before consequential use; "
+                             "the full packaged Skill tree is not established as matching the build record.")
     lines.extend([
         f"Output directory: {output}",
         f"Question: {asked}",
@@ -477,6 +496,7 @@ def _prompt(
     ])
     if source_expectation["status"] not in {
         "NOT_REQUESTED", "MATCHES_INSTALL_RECORD", "MATCHES_COMMITTED_TREE",
+        "MATCHES_BUILD_RECORDED_TREE",
     }:
         lines.extend([
             "",
@@ -551,6 +571,15 @@ def _render_markdown(payload: dict[str, Any]) -> str:
         f"- Requested-source comparison: `{expectation['status']}`",
         "- Loaded Skill identity: not observed by this CLI",
     ])
+    build = expectation.get("build_tree_comparison")
+    if build is not None:
+        lines.extend([
+            f"- Packaged Skill build-record comparison: `{build['status']}`",
+            f"- Recorded build source: `{build['recorded_source_commit'] or 'unavailable'}`",
+            f"- Available packaged Skill tree: `{build['package_tree_status']}`",
+            f"- Selected entry tree: `{build['selected_entry_tree_status']}`",
+            "- Build record is not package authentication, executable integrity or loaded-Skill evidence.",
+        ])
     recorded = skill.get("recorded") or {}
     if recorded.get("package_version"):
         lines.append(f"- Recorded package version: `{recorded['package_version']}`")

@@ -337,6 +337,18 @@ the selected source in this mode; the source kind and entry-tree fingerprint
 do not establish an installed or host-loaded Skill. Requested-source commit
 comparison and executable provenance remain distinct.
 
+When a wheel is built from a Git checkout and its copied Skill bytes exactly match
+that commit's regular-file Skill tree, packaging includes an optional build
+witness. With `--expected-source-ref`, handoff can compare the selected entry
+and available packaged Skill tree to those recorded Git tree IDs even without
+Git history in the execution environment. `MATCHES_BUILD_RECORDED_TREE` is a
+match to the entry tree recorded at build, not a live committed-tree lookup,
+authenticated source, executable-byte check or observed host loading. The
+separate `build_tree_comparison` discloses the recorded ref, whole package tree
+status and selected entry status. A different recorded build ref is not proof
+that the requested commit has different bytes. Builds without exact Git evidence
+omit the witness; unavailable/invalid records are not treated as matches.
+
 All command examples may also use the existing
 `python -m sensemaking_skills.cli` entrypoint with a verified source checkout
 on a process-local `PYTHONPATH` and compatible Python/dependencies. See
