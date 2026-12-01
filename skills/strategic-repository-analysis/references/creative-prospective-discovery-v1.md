@@ -62,6 +62,12 @@ compare configurations, expose actual interfaces and constraints, and
 explore emergent outcomes and feedback. An existing relationship is a
 seed, not evidence of synergy or a closed return path.
 
+When apparently opposed demands arise from a common arrangement and changing
+that relationship could open a materially different possibility, use
+[Dialectical and Contradiction Reasoning](dialectical-contradiction-reasoning-v1.md).
+Distinguish genuine tradeoffs and mutually conditioning tensions from source
+contradictions; a composite candidate is not necessarily a transformation.
+
 ## Creative candidate discrimination
 
 Once an expression supports a material candidate, compare it with the closest sourced `poss:` or `arch:` record and historical rationale when available: **RESTATED** (no distinct outcome/mechanism; cite the ID), **REVISED** (same future but its premise, scope or relation changed; keep its history), **NEW** (materially different outcome or structure, with a specific differentiator), or **NOT_ASSESSED** (novelty uncertain from bounded sources). Classification is semantic judgment, not a deterministic graph score. A fragment can remain unclassified, and a graph miss does not establish novelty.

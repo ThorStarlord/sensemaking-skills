@@ -151,6 +151,12 @@ compare a reversible build, staged inquiry, another design, deferral or no
 change before committing. No synthesis may silently waive an invariant,
 qualification requirement or authority boundary.
 
+When opposing valid methodological demands arise from the arrangement of
+responsibilities, rather than from genuinely inconsistent evidence, use
+[Dialectical and Contradiction Reasoning](../../strategic-repository-analysis/references/dialectical-contradiction-reasoning-v1.md)
+if a different allocation or composition could preserve both purposes.
+Do not synthesize incompatible factual claims or waive protected constraints.
+
 For decisions that turn on both future possibilities and intellectual
 approach, use [developmental trajectory reasoning](developmental-trajectory-reasoning-v1.md)
 and the existing [method precedent and trial guidance](method-trial-v1.md)
