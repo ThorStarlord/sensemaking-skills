@@ -1,0 +1,125 @@
+name: Actual recoverable derived-cache refresh (execution only)
+on:
+  push:
+    branches: [claude/actual-recoverable-cache-refresh-20261201]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "5731633e03f4e9a93477642560c1e7ada4633f09"
+      IMPLEMENTATION: "26d926ead113eb31164efa1d51d233dcd402dc2d"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Exercise actual cached committed knowledge under OS write failure
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install "click==8.5.1" "PyYAML==6.0.4"
+          git worktree add --detach "$RUNNER_TEMP/fixed-target" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/old-source" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/new-source" "$IMPLEMENTATION"
+          python - <<'PY'
+          import copy, hashlib, json, os, sqlite3, subprocess, sys
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"fixed-target"
+          old=root/"old-source"
+          new=root/"new-source"
+          base=os.environ["BASE"]
+          impl=os.environ["IMPLEMENTATION"]
+          subject="cap:semantic-queries"
+          old_cache=root/"old-cache"
+          new_cache=root/"new-cache"
+          def invoke(source,cache,*flags,limited=False,error=None,allow_failure=False):
+              prelude=("import resource,signal; signal.signal(signal.SIGXFSZ,signal.SIG_IGN); resource.setrlimit(resource.RLIMIT_FSIZE,(32768,32768)); " if limited else "")
+              env={**os.environ,"PYTHONPATH":str(source/"src"),"PYTHONDONTWRITEBYTECODE":"1"}
+              cmd=[sys.executable,"-c",prelude+"from sensemaking_skills.cli import main; main()","semantic","workspace-query","--repo",str(target),"--ref",base,"--operation","explain","--subject",subject,"--index-dir",str(cache),"--limit","100",*flags,"--json"]
+              p=subprocess.run(cmd,cwd=source,env=env,text=True,capture_output=True)
+              if error is not None:
+                  assert p.returncode!=0 and error in p.stderr,(p.returncode,p.stderr,p.stdout[-1000:])
+                  return p.stderr
+              if allow_failure and p.returncode!=0:
+                  return {"failed":True,"error":p.stderr}
+              assert p.returncode==0,(p.returncode,p.stderr,p.stdout[-1000:])
+              return json.loads(p.stdout)
+          def db(q):
+              return Path(q["workspace_index"]["index_path"])
+          def state(q):
+              return q["workspace_index"]["index_state"]
+          def sha(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+          def equivalent(q):
+              q=copy.deepcopy(q)
+              del q["workspace_index"]["index_path"]
+              return q
+          def clean_staging(path):
+              assert not list(path.parent.glob(".refresh-*"))
+          old_built=invoke(old,old_cache)
+          new_built=invoke(new,new_cache)
+          assert state(old_built)==state(new_built)=="built"
+          assert equivalent(old_built)==equivalent(new_built)
+          old_warm=invoke(old,old_cache)
+          new_warm=invoke(new,new_cache)
+          assert state(old_warm)==state(new_warm)=="reused"
+          assert equivalent(old_warm)==equivalent(new_warm)
+          old_db,new_db=db(old_warm),db(new_warm)
+          old_sha,new_sha=sha(old_db),sha(new_db)
+          assert old_sha and new_sha and old_db.stat().st_size>32768 and new_db.stat().st_size>32768
+          expected_size=new_db.stat().st_size
+          invoke(old,old_cache,"--refresh",limited=True,error="semantic index write failed")
+          invoke(new,new_cache,"--refresh",limited=True,error="semantic index write failed")
+          assert sha(old_db)!=old_sha, "legacy refresh did not lose prior cache"
+          assert sha(new_db)==new_sha, "new refresh did not preserve exact cache"
+          clean_staging(new_db)
+          old_later=invoke(old,old_cache,allow_failure=True)
+          legacy_after="FAILED" if old_later.get("failed") else state(old_later)
+          assert legacy_after!="reused",old_later
+          assert invoke(new,new_cache)==new_warm
+          print("ACTUAL_CACHE_WRITE_FAILURE="+json.dumps({"cache_bytes":expected_size,"legacy_previous_preserved":False,"new_previous_preserved":True,"legacy_next_query":legacy_after,"new_next_query":"reused","staging_clean":True}),flush=True)
+          old_retry=invoke(old,old_cache,"--refresh")
+          new_retry=invoke(new,new_cache,"--refresh")
+          assert state(old_retry)==state(new_retry)=="built"
+          assert equivalent(old_retry)==equivalent(new_retry)
+          assert invoke(new,new_cache)==new_warm
+          clean_staging(new_db)
+          # Isolated actual derived database corruption, never a reviewed source mutation.
+          with new_db.open("r+b") as f:
+              f.write(b"invalid cache header")
+          corrupt_sha=sha(new_db)
+          assert corrupt_sha!=new_sha
+          corrupt_retry=invoke(new,new_cache,"--refresh")
+          assert equivalent(corrupt_retry)==equivalent(new_retry)
+          assert invoke(new,new_cache)==new_warm
+          assert sha(new_db)!=corrupt_sha
+          clean_staging(new_db)
+          # Produce a real SQLite rollback journal in the disposable cache.
+          conn=sqlite3.connect(new_db)
+          try:
+              assert conn.execute("PRAGMA journal_mode=DELETE").fetchone()[0]=="delete"
+              conn.execute("BEGIN IMMEDIATE")
+              conn.execute("UPDATE snapshots SET digest=?",("0"*64,))
+              journal=Path(str(new_db)+"-journal")
+              assert journal.is_file()
+              before=(sha(new_db),sha(journal))
+              invoke(new,new_cache,"--refresh",error="SQLite sidecar present")
+              assert (sha(new_db),sha(journal))==before
+              clean_staging(new_db)
+              conn.rollback()
+          finally:
+              conn.close()
+          assert not journal.exists()
+          assert invoke(new,new_cache)==new_warm
+          for repo in (target,old,new):
+              assert not subprocess.check_output(["git","-C",str(repo),"status","--porcelain"]).strip()
+          print("ACTUAL_RECOVERABLE_CACHE_REFRESH="+json.dumps({"base":base,"implementation":impl,"target":base,"subject":subject,"cache_bytes":expected_size,"legacy_previous_preserved":False,"new_previous_preserved":True,"legacy_next_query":legacy_after,"new_exact_warm_payload_preserved":True,"old_new_cold_and_warm_payloads_equal":2,"successful_refresh_payloads_equal":True,"isolated_corruption_repaired":True,"actual_sqlite_journal_refused_and_preserved":True,"staging_clean":True,"clean_source_and_target_checkouts":3}),flush=True)
+          PY
