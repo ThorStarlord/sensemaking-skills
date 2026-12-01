@@ -9,8 +9,9 @@ content-drifted skills are copied from skills/<skill>/ into the installed
 root first, then the probe re-runs so the payload and summary reflect the
 post-sync state. Sync also removes installed references/ files that no longer
 exist in the repo copy, limited to the selected skills' own references/
-directories, and refuses installations reached through symlinks. Exit 0 on
-success, 2 on bad paths, sync failure, or a sync that did not converge.
+directories. Sync refuses linked installation roots and linked managed
+destination paths; it does not provide concurrent-writer isolation. Exit 0
+on success, 2 on bad paths, sync failure, or a sync that did not converge.
 
 --no-write only suppresses writing the payload file; it does not make --sync
 read-only. Without --sync the probe never modifies the installed root.
@@ -62,7 +63,13 @@ def main(argv: list[str]) -> int:
         print(f"[probe-skill-distribution] ERROR: repo-root is not a directory: {repo_root}", file=sys.stderr)
         return 2
 
-    installed_root = Path(args.installed_dir).resolve() if args.installed_dir else Path.home() / ".agents" / "skills"
+    if args.installed_dir:
+        # Keep the requested root's identity for sync. Resolving it here
+        # erases a symlink/junction that the write guard must see.
+        requested_root = Path(args.installed_dir)
+        installed_root = requested_root.absolute() if args.sync else requested_root.resolve()
+    else:
+        installed_root = Path.home() / ".agents" / "skills"
 
     for name in args.skill or []:
         if not (repo_root / "skills" / name / "SKILL.md").is_file():

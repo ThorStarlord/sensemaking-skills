@@ -11,6 +11,7 @@ repo skills into an installed skills root and must be invoked explicitly.
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 import shutil
 import subprocess
@@ -703,8 +704,10 @@ def sync_skills(
 
     For each written skill, installed references/ files absent from the repo
     copy are removed, limited to regular files inside that skill's own
-    references/ directory. A skill whose installation contains a symlink or a
-    path resolving outside it at a destination path is refused, not written.
+    references/ directory. A linked installed root, linked selected Skill
+    directory, linked managed references root, or linked/escaping canonical
+    destination path is refused before writing. This is a scoped path guard,
+    not concurrent-writer isolation or a check of arbitrary ancestors.
     The selected skills are probed again afterwards; "converged" is True only
     when nothing was refused or failed and no content or missing drift remains
     among them, including drift left because overwrite_content_drift is False.
@@ -722,7 +725,6 @@ def sync_skills(
     payload = probe_skill_distribution(
         repo_root, installed_skills_root, skill_names=skill_names
     )
-    root_resolved = installed_skills_root.resolve()
     synced_skills: List[str] = []
     removed_references: List[str] = []
     refused: List[Dict[str, str]] = []
@@ -736,7 +738,7 @@ def sync_skills(
         ):
             attempted.append(skill_name)
             dest = installed_skills_root / skill_name
-            reason = _unsafe_install_target(repo_root / "skills" / skill_name, dest, root_resolved)
+            reason = _unsafe_install_target(repo_root / "skills" / skill_name, dest)
             if reason:
                 refused.append({"skill_name": skill_name, "reason": reason})
                 continue
@@ -771,24 +773,40 @@ def sync_skills(
     }
 
 
-def _unsafe_install_target(repo_skill_dir: Path, dest: Path, root_resolved: Path) -> str | None:
+def _is_link_like(path: Path) -> bool:
+    """Match the installer's link-like distinction without a package dependency."""
+    if path.is_symlink():
+        return True
+    is_junction = getattr(os.path, "isjunction", None)
+    return bool(is_junction and is_junction(path))
+
+
+def _unsafe_install_target(repo_skill_dir: Path, dest: Path) -> str | None:
     """Return why an installed Skill directory must not be written, or None.
 
-    Copying writes through an existing symlink, so any link at or above a
-    destination path for a repo file could redirect the write outside the
-    installation. Such targets are refused rather than repaired.
+    Check lexical roots before resolution, and protect both canonical copy
+    destinations and the managed deletion root even when the source has no
+    references directory. Refuse before copying, rather than repairing links.
     """
-    if dest.is_symlink():
-        return "installed skill path is a symlink"
+    root = dest.parent
+    if _is_link_like(root):
+        return "installed root is a symlink or junction"
+    if _is_link_like(dest):
+        return "installed skill path is a symlink or junction"
     if not dest.exists():
         return None
     dest_resolved = dest.resolve()
-    if not dest_resolved.is_relative_to(root_resolved):
+    if not dest_resolved.is_relative_to(root.resolve()):
         return "installed skill path resolves outside the installed root"
+    refs = dest / "references"
+    if _is_link_like(refs):
+        return "installed references root is a symlink or junction"
+    if refs.exists() and not refs.resolve().is_relative_to(dest_resolved):
+        return "installed references root resolves outside the skill"
     for source in repo_skill_dir.rglob("*"):
         target = dest / source.relative_to(repo_skill_dir)
-        if target.is_symlink():
-            return f"installed path is a symlink: {target.relative_to(dest).as_posix()}"
+        if _is_link_like(target):
+            return f"installed path is a symlink or junction: {target.relative_to(dest).as_posix()}"
         if target.exists() and not target.resolve().is_relative_to(dest_resolved):
             return f"installed path resolves outside the skill: {target.relative_to(dest).as_posix()}"
     return None
@@ -804,9 +822,15 @@ def _remove_obsolete_references(
     inside references/ are removed. Returns (removed paths, kept (path, reason)).
     """
     refs = dest / "references"
+    # Guard the deletion root independently of the copy plan. In particular,
+    # a link here is unsafe even if the new source contains no references.
+    if _is_link_like(dest.parent) or _is_link_like(dest) or _is_link_like(refs):
+        return [], [("references", "managed references root is linked; not removed")]
     if not refs.is_dir():
         return [], []
     refs_resolved = refs.resolve()
+    if not refs_resolved.is_relative_to(dest.resolve()):
+        return [], [("references", "managed references root resolves outside the skill; not removed")]
     repo_refs = repo_skill_dir / "references"
     removed: List[str] = []
     kept: List[tuple[str, str]] = []
@@ -814,8 +838,8 @@ def _remove_obsolete_references(
         rel = path.relative_to(dest).as_posix()
         if "__pycache__" in path.parts or (repo_refs / path.relative_to(refs)).exists():
             continue
-        if path.is_symlink():
-            kept.append((rel, "obsolete reference is a symlink; not removed"))
+        if _is_link_like(path):
+            kept.append((rel, "obsolete reference is a symlink or junction; not removed"))
             continue
         if not path.is_file():
             continue
@@ -824,8 +848,11 @@ def _remove_obsolete_references(
             continue
         path.unlink()
         removed.append(rel)
-    for directory in sorted((d for d in refs.rglob("*") if d.is_dir() and not d.is_symlink()), reverse=True):
-        if not any(directory.iterdir()):
+    for directory in sorted(
+        (d for d in refs.rglob("*") if d.is_dir() and not _is_link_like(d)),
+        reverse=True,
+    ):
+        if directory.resolve().is_relative_to(refs_resolved) and not any(directory.iterdir()):
             directory.rmdir()
     if not any(refs.iterdir()) and not repo_refs.exists():
         refs.rmdir()
