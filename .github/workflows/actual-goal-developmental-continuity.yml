@@ -1,0 +1,91 @@
+name: Actual goal-oriented developmental continuity
+on:
+  push:
+    branches: [verify/goal-developmental-continuity-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - name: Re-enter the actual three-epic receipt on a fixed target
+        shell: bash
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/actual-target" 0ec77ca8c0d4ce3d199b6fe9b684829df8166ebc
+          git worktree add --detach "$RUNNER_TEMP/old-implementation" 0ec77ca8c0d4ce3d199b6fe9b684829df8166ebc
+          python - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          from sensemaking_skills.first_use import prepare_handoff
+          from sensemaking_skills.workspace_knowledge import run_workspace_changes
+          from sensemaking_skills.continuity_revision import compare_selected_knowledge
+          root=Path.cwd()
+          tmp=Path(os.environ["RUNNER_TEMP"])
+          target=tmp/"actual-target"
+          receipt=".sensemaking/receipts/2026-11-30-proactive-maximalism-three-epic-reconciliation.session.yaml"
+          goal="goal:domain-general-cognitive-development"
+          address=".sensemaking/knowledge/product.json#"+goal
+          new="poss:development-driven-opportunity-reconsideration"
+          base="db84f8d86bab58c26e8bf45a2830edaae6d95737"
+          head="0ec77ca8c0d4ce3d199b6fe9b684829df8166ebc"
+          opts=dict(question="Reconsider the product opportunity portfolio after the three-epic program",package_skill=True,resume_from=(receipt,),resume_claims=(address,),compare_resume=True,compare_resume_knowledge=True)
+          plain=prepare_handoff(target,tmp/"plain",**opts)
+          enriched=prepare_handoff(target,tmp/"enriched",**opts,resume_goal_opportunity_focus=goal)
+          a=plain["continuity"]; b=enriched["continuity"]
+          x=a["indexed_claim_evolution"]; y=b["indexed_claim_evolution"]
+          assert x["comparisons"][0]["evolution"]==y["comparisons"][0]["evolution"]
+          for key in ("revision_comparison","selected_receipts","selected_claims","inventory"):
+              assert a[key]==b[key],key
+          assert "goal_opportunity_focus" not in x
+          item=y["comparisons"][0]
+          assert item["status"]=="OBSERVED" and item["base_ref"]==base and item["target_ref"]==head
+          expected=run_workspace_changes(repo=target,base_ref=base,ref=head,claim_set_focus=(goal,),goal_opportunity_focus=goal,include_goal_capability_evolution=True,limit=25)["goal_opportunity_evolution"]
+          assert item["goal_opportunity_evolution"]==expected
+          row=next(r for r in expected["entered"] if r["claim_id"]==new)
+          assert expected["counts"]=={"base_members":29,"target_members":30,"entered":1,"exited":0,"changed":0,"unchanged":29}
+          assert row["after"]["scope"]=="DESCENDANT_ONLY"
+          assert "required_capability_evolution" in expected
+          assert "Goal-oriented developmental continuity" in enriched["prompt"]
+          assert "29 to 30 members" in (tmp/"enriched"/"handoff.md").read_text()
+          print("ACTUAL_RETURNING_RECOVERY",expected["counts"],new)
+          print("ACTUAL_DIRECT_COMPARISON_PRESERVED",len(x["comparisons"]))
+          code="""import json,sys
+          from sensemaking_skills.first_use import prepare_handoff
+          target,out,receipt,address=sys.argv[1:]
+          p=prepare_handoff(target,out,package_skill=True,resume_from=(receipt,),resume_claims=(address,),compare_resume=True,compare_resume_knowledge=True)
+          print(json.dumps(p['continuity'],sort_keys=True))
+          """
+          def fixed(implementation,out):
+              return json.loads(subprocess.check_output([sys.executable,"-c",code,str(target),str(tmp/out),receipt,address],cwd=root,env={**os.environ,"PYTHONPATH":str(implementation/"src")}))
+          assert fixed(tmp/"old-implementation","fixed-old")==fixed(root,"fixed-new")
+          print("ACTUAL_FIXED_TARGET_DEFAULT_COMPATIBILITY")
+          cli=["sensemaking-skills","handoff","--repo",str(target),"--output",str(tmp/"cli"),"--package-skill","--resume-from",receipt,"--resume-claim",address,"--compare-resume","--compare-resume-knowledge","--resume-goal-opportunity-focus",goal,"--json"]
+          payload=json.loads(subprocess.check_output(cli,cwd=root))
+          assert payload["continuity"]["indexed_claim_evolution"]["comparisons"][0]["goal_opportunity_evolution"]==expected
+          alias=cli.copy();alias[1]="analyze";alias[5]=str(tmp/"alias")
+          p=json.loads(subprocess.check_output(alias,cwd=root))
+          assert p["continuity"]["indexed_claim_evolution"]["comparisons"][0]["goal_opportunity_evolution"]==expected
+          for bad in ("goal:compounding-product-knowledge",new):
+              try:
+                  prepare_handoff(target,tmp/"refused",**opts,resume_goal_opportunity_focus=bad)
+              except ValueError as exc:
+                  assert "explicitly nominated committed goal" in str(exc)
+              else: raise AssertionError("unselected focus accepted")
+          try:
+              prepare_handoff(target,tmp/"refused",package_skill=True,resume_goal_opportunity_focus=goal)
+          except ValueError as exc:
+              assert "requires --compare-resume-knowledge" in str(exc)
+          else: raise AssertionError("missing opt-in accepted")
+          assert not (tmp/"refused").exists()
+          assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
+          print("ACTUAL_CLI_ALIAS_AND_REFUSALS",3,"TARGET_UNCHANGED")
+          PY
+          git worktree remove "$RUNNER_TEMP/actual-target"
+          git worktree remove "$RUNNER_TEMP/old-implementation"
