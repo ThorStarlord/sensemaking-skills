@@ -1,0 +1,58 @@
+name: Actual compounding returning baseline
+on:
+  push:
+    branches: [verify/compounding-returning-baseline-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - name: Qualify actual committed knowledge and returning receipt
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          from sensemaking_skills.first_use import prepare_handoff
+          from sensemaking_skills.workspace_knowledge import run_workspace_changes, run_workspace_query
+          root=Path.cwd()
+          target="0ec77ca8c0d4ce3d199b6fe9b684829df8166ebc"
+          base="db84f8d86bab58c26e8bf45a2830edaae6d95737"
+          goal="goal:domain-general-cognitive-development"
+          new="poss:development-driven-opportunity-reconsideration"
+          receipt=".sensemaking/receipts/2026-11-30-proactive-maximalism-three-epic-reconciliation.session.yaml"
+          pack=".sensemaking/knowledge/development-driven-opportunity-reconsideration.json"
+          temp=Path(os.environ["RUNNER_TEMP"])
+          checkout=temp/"actual-target"
+          subprocess.run(["git","worktree","add","--detach",str(checkout),target],check=True,cwd=root)
+          try:
+              result=run_workspace_query(repo=checkout,ref=target,operation="explain",subject=new,limit=100)
+              ids={row["id"] for row in result["claims"]}
+              assert new in ids
+              assert {"cap:goal-oriented-opportunity-evolution","cap:retained-goal-capability-route-evolution"}<=ids
+              print("ACTUAL_NEW_KNOWLEDGE_EXPLAIN",len(ids))
+              current=prepare_handoff(checkout,temp/"current",question="Reconsider the goal's opportunity portfolio since the prior three-epic engagement",package_skill=True,resume_from=(receipt,),resume_claims=(".sensemaking/knowledge/product.json#"+goal,),compare_resume=True,compare_resume_knowledge=True)
+              continuity=current["continuity"]
+              comparisons=continuity["indexed_claim_evolution"]["comparisons"]
+              assert len(comparisons)==1, comparisons
+              item=comparisons[0]
+              assert item["base_ref"]==base and item["target_ref"]==target and item["status"]=="OBSERVED",item
+              direct=item["evolution"]
+              assert not any(row["id"]==new for key in ("added","removed","changed") for row in direct["directly_linked_authored_claims"][key])
+              print("ACTUAL_RETURNING_DIRECT_PROJECTION_OMITS",new)
+              scoped=run_workspace_changes(repo=checkout,base_ref=base,ref=target,goal_opportunity_focus=goal,include_goal_capability_evolution=True,limit=25)["goal_opportunity_evolution"]
+              row=next(row for row in scoped["entered"] if row["claim_id"]==new)
+              assert row["after"]["scope"]=="DESCENDANT_ONLY" and row["before"]["presence"]=="ABSENT_FROM_INDEX"
+              print("ACTUAL_RETURNING_GOAL_PROJECTION_RECOVERS",new,scoped["counts"])
+              assert not subprocess.check_output(["git","status","--porcelain"],cwd=checkout).strip()
+          finally:
+              subprocess.run(["git","worktree","remove",str(checkout)],check=True,cwd=root)
+          PY
