@@ -99,13 +99,19 @@ def _package_source() -> tuple[Path | None, dict[str, str] | None]:
         return None, None
     if not (source / "SKILL.md").is_file():
         return None, None
-    return source, _skill_tree_fingerprint(source)
+    fingerprint = _skill_tree_fingerprint(source)
+    return (source, fingerprint) if fingerprint is not None else (None, None)
 
 
 def _currency(
     skill_dir: Path, recorded: dict[str, Any] | None,
 ) -> tuple[str, str, dict[str, str], dict[str, Any]]:
     fingerprint = _skill_tree_fingerprint(skill_dir)
+    if fingerprint is None:
+        raise ValueError(
+            f"cannot establish a regular readable using-sensemaking Skill tree: {skill_dir}; "
+            "inspect linked, special or unreadable entries, or select another explicit source"
+        )
     digest = _tree_digest(fingerprint)
     source_path, source_fingerprint = _package_source()
     matches_source = bool(source_fingerprint is not None and fingerprint == source_fingerprint)
@@ -193,7 +199,9 @@ def _select_skill(
             "loaded_skill_identity": "NOT_OBSERVED",
         }
     if skill_path is not None:
-        candidate_path = skill_path.expanduser().resolve()
+        # Preserve the selected lexical tree: resolving a linked Skill root or
+        # SKILL.md first would hide the very alias the identity check must reject.
+        candidate_path = skill_path.expanduser().absolute()
         if candidate_path.is_file():
             skill_dir = candidate_path.parent
         else:
@@ -210,8 +218,8 @@ def _select_skill(
     candidates = [
         candidate
         for harness_id, candidate_scope, root in _candidate_roots(target, harness)
-        if (candidate := _skill_candidate(harness_id, candidate_scope, root)) is not None
-        and (scope == "any" or candidate_scope == scope)
+        if (scope == "any" or candidate_scope == scope)
+        and (candidate := _skill_candidate(harness_id, candidate_scope, root)) is not None
     ]
     if not candidates:
         raise ValueError(
