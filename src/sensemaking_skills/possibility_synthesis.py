@@ -1,7 +1,7 @@
 """Optional agent-authored synthesis of a new product possibility.
 
 The active agent owns the synthesis: it names a new candidate, states what it
-combines, identifies the goals and existing possibilities it derives from, and
+combines, identifies the goals and existing possibilities or capabilities it derives from, and
 records its dimensions, assumptions, contradictions, evidence and claim
 ceiling. This module only validates source/revision provenance and materializes
 an unreviewed knowledge proposal. It does not generate candidates, rank them,
@@ -166,6 +166,7 @@ def record_possibility_synthesis(
         "statement",
         "goal_refs",
         "source_candidate_refs",
+        "source_capability_refs",
         "capability_refs",
         "assumption_refs",
         "contradicts_refs",
@@ -243,8 +244,12 @@ def record_possibility_synthesis(
 
     claims = _claims_at_revision(root, source_revision)
     goal_refs = _refs(data, "goal_refs", minimum=1, maximum=_MAX_REFS, prefix="goal:")
+    source_capability_refs = _refs(
+        data, "source_capability_refs", minimum=0, maximum=_MAX_REFS, prefix="cap:"
+    )
     source_refs = _refs(
-        data, "source_candidate_refs", minimum=1, maximum=_MAX_REFS, prefix="poss:"
+        data, "source_candidate_refs", minimum=0 if source_capability_refs else 1,
+        maximum=_MAX_REFS, prefix="poss:"
     )
     capability_refs = _refs(
         data, "capability_refs", minimum=0, maximum=_MAX_REFS, prefix="cap:"
@@ -265,6 +270,12 @@ def record_possibility_synthesis(
         if not record or record.get("kind") != "opportunity":
             raise ValueError(
                 f"source_candidate_ref is not an authored opportunity at source_revision: {candidate_id}"
+            )
+    for capability_id in source_capability_refs:
+        record = claims.get(capability_id)
+        if not record or record.get("kind") != "capability":
+            raise ValueError(
+                f"source_capability_ref is not an authored capability at source_revision: {capability_id}"
             )
     for capability_id in capability_refs:
         record = claims.get(capability_id)
@@ -373,6 +384,21 @@ def record_possibility_synthesis(
                 },
             }
         )
+    # An intellectual origin is not a claim of necessity or implementation.
+    # Preserve distinct relation identity even if both roles are nominated.
+    for index, capability_id in enumerate(source_capability_refs, start=1):
+        relations.append({
+            "id": f"rel:possibility-{slug}-derived-from-capability-{index}",
+            "subject": possibility_id,
+            "predicate": "derived_from",
+            "object": capability_id,
+            "evidence_refs": references,
+            "epistemic_status": "hypothetical",
+            "attributes": {
+                "conceptual_relation": "combines",
+                "establishment": "authored",
+            },
+        })
     for index, capability_id in enumerate(capability_refs, start=1):
         relations.append(
             {
@@ -473,6 +499,7 @@ def record_possibility_synthesis(
         "source_revision": source_revision,
         "goal_refs": goal_refs,
         "source_candidate_refs": source_refs,
+        **({"source_capability_refs": source_capability_refs} if source_capability_refs else {}),
         "capability_refs": capability_refs,
         "assumption_refs": assumption_refs,
         "contradicts_refs": contradiction_refs,

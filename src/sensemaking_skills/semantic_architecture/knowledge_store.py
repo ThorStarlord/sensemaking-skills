@@ -548,7 +548,7 @@ def query_knowledge(
         raise ValueError("term requires --subject <term>")
     if operation == "possibility-ecology" and not subject:
         raise ValueError(
-            "possibility-ecology requires --subject <goal claim id or opportunity claim id>"
+            "possibility-ecology requires --subject <goal, opportunity or capability claim id>"
         )
     if include_candidates and operation != "product-outline":
         raise ValueError("candidate opportunities are supported only for product-outline")

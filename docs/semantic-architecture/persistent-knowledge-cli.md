@@ -997,7 +997,7 @@ sensemaking-skills semantic knowledge-query --operation possibility-ecology \
   --target-ref <exact-indexed-sha> --subject poss:example-opportunity --json
 ```
 
-The subject must be an indexed `goal` or `opportunity` claim. For a goal, the
+The subject must be an indexed `goal`, `opportunity` or `capability` claim. For a goal, the
 response lists its direct `candidate_opportunity_for` opportunities in
 `candidates`; for an opportunity it focuses that record. Each candidate carries
 its **authored** `dimensions` (alignment, ambition, horizon, realization and
@@ -1046,6 +1046,30 @@ hypothetical, and missing dimensions or relations are `NOT_ASSESSED`. One
 explicit relationship hop is followed per candidate; use
 `knowledge-view-export`/`explain` for deeper traversal. Candidate, relationship
 and shared-link omission counts disclose the bound.
+
+#### Capability-origin discovery
+
+A capability focus is a different perspective on the same reviewed possibility
+landscape:
+
+```bash
+sensemaking-skills semantic workspace-query --operation possibility-ecology \
+  --subject cap:goal-oriented-opportunity-evolution --json
+```
+
+It collects only opportunities with explicit outgoing `derived_from` (origin)
+or `requires_capability` (authored prerequisite) links to that capability.
+Candidates are deduplicated and sorted by ID before the normal limit. Each
+visible candidate retains independent `capability_links.origin_relations` and
+`prerequisite_relations`, with separate totals and omissions (eight witnesses
+per role). `capability_origin_context` reports origin, prerequisite, both-role
+and distinct-candidate counts before the candidate bound; relation omission
+counts for visible candidates are separate. The existing value feedback is
+available for visible opportunities. Neither role establishes actual necessity,
+feasibility, implementation or semantic consequence; no new opportunities are
+automatically generated. An absent link is NOT ASSESSED. Goal and opportunity
+responses are unchanged; assumption-scenario contrast retains its previous
+goal/opportunity scope.
 
 ### Possibility contrast (`possibility contrast`)
 
@@ -1115,8 +1139,10 @@ sensemaking-skills semantic possibility record \
 
 The tracked episode must carry `possibility_id`, `actor`, exact
 `source_revision`, `origin_date`, title and statement, one to eight existing
-`goal:` refs, one to eight existing `poss:` source candidates, optional
-`cap:` refs, optional assumption and contradiction refs, the four
+`goal:` refs, up to eight existing `poss:` source candidates and/or up to eight
+`cap:` source capabilities (`source_capability_refs`); at least one origin is
+required. Optional `capability_refs` separately claim prerequisites (not origins).
+Optional assumption and contradiction refs, the four
 ProductPossibility dimensions (`alignment`, `ambition`, `horizon`,
 `realization`), a synthesis basis, value hypothesis, revisit condition,
 counterevidence, claim ceiling and tracked evidence. The producer validates
@@ -1124,7 +1150,10 @@ every cited claim at the exact source revision and creates:
 
 - a hypothetical `opportunity` claim with `candidate_opportunity_for` links to
   the cited goals;
-- `derived_from` links to the source candidates;
+- `derived_from` links to the source candidates and optional source capabilities;
+  the latter are independently identified `derived-from-capability-N` relations.
+  Either origin kind remains hypothetical and distinct from a prerequisite,
+  even if the same capability is explicitly nominated in both roles;
 - optional `requires_capability`, `assumes` (`references`) and `contradicts`
   links.
 
