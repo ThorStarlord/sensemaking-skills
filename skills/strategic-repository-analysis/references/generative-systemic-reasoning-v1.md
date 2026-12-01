@@ -92,6 +92,12 @@ compounding cost, stale information and displaced constraints where material.
 Do not infer stability, convergence or causal direction from a cyclic
 relationship or two historical successes.
 
+When a proposed interaction's effect depends on distinguishing an operative
+mechanism from an enabling condition, common cause or bundled intervention,
+use [Generative Causal and Mechanism Reasoning](generative-causal-mechanism-reasoning-v1.md).
+A joint configuration can support a useful prospective choice without isolating
+causal contributions; compare only the contrasts that would change that choice.
+
 ## 4. Turn systemic consequences into new possibilities
 
 Reason forward from the changed configuration and backward from the desired
