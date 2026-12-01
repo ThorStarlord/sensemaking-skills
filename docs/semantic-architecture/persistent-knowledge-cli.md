@@ -2839,6 +2839,14 @@ re-exports, non-Python and runtime behavior are not resolved. No target code or
 tests are run and no action is authorized. Manual source inspection and
 `context-for --include-source-relationships` remain complementary tools.
 
+The source-route command resolves the checkout root and exact commit through
+the existing committed-source access boundary, rather than importing the
+workspace knowledge query implementation for identity helpers. Workspace
+consumers retain their previous private aliases and the distinct Git adapter
+contract. The Campaign capability bridge imports its query dependency only
+when consuming reviewed routes. This separation does not establish complete
+runtime dependency closure or change cache, source or authorization contracts.
+
 ### Compare architectural source routes across commits
 
 ```bash
