@@ -74,14 +74,22 @@ No new evaluator, additional read, or change to partition sub-reviews.
 The decision evidence is committed BASE context; patch path names
 contribute separate working overlap; candidate syntax and source-byte
 comparisons retain their existing independent roles.
-Actual execution-only workflow
-[46591549151](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46591549151)
-was initiated against the actual four-source-path #1156 change at its
-original BASE. It is a distinct qualification of prospective
-consumption, not established by the preceding successful committed
-review. Distribution 46591448986 passed. Product Validation 46591448937
-and this actual prospective comparison were still in progress when
-this record was prepared; record the returned observation separately.
+Both canonical #1157 workflows passed (46591448937 and 46591448986).
+The distinct prospective comparison against the actual four-source-path
+#1156 change at its original BASE first failed in execution-only workflow
+[46591549151](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46591549151),
+job 142450360117. Both ordinary rehearsal invocations returned successfully,
+but the comparison harness incorrectly asserted that the public disposable
+index path was nonempty. Exact inspection of patch_rehearsal.py confirmed
+that the public result intentionally clears index_path to null and labels
+the cache lifetime DISPOSABLE_REHEARSAL. This failure established neither
+default payload inequality nor a prospective product regression. It occurred
+before the nominated rehearsal. Corrected execution-only commit
+`f81bef2873141c82e832a7fdf864eab1e4d4990f`
+preserves every ordinary payload field and asserts that intended cache
+contract. [Corrected run 46591921330](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46591921330)
+was in progress at preparation; prospective actual qualification remains open
+until the returned observation is inspected.
 
 ## Reconciliation
 
