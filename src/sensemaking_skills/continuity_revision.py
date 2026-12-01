@@ -269,6 +269,7 @@ def compare_selected_receipts(
 
 def compare_selected_knowledge(
     root: Path, comparison: dict[str, Any], claims: list[dict[str, Any]],
+    *, goal_opportunity_focus: str | None = None,
 ) -> dict[str, Any]:
     """Optional indexed enrichment of already anchored historical comparisons.
 
@@ -278,6 +279,11 @@ def compare_selected_knowledge(
     from .workspace_knowledge import run_workspace_changes
 
     identifiers = tuple(dict.fromkeys(row["claim_id"] for row in claims))
+    if goal_opportunity_focus is not None and not any(
+        row["claim_id"] == goal_opportunity_focus and row["status"] == "PROJECTED"
+        and (row.get("claim") or {}).get("kind") == "goal" for row in claims
+    ):
+        raise ValueError("resume goal opportunity focus requires an explicitly nominated committed goal claim")
     target = comparison["target_ref"]
     grouped: dict[str, list[str]] = {}
     skipped = []
@@ -300,6 +306,9 @@ def compare_selected_knowledge(
             payload = run_workspace_changes(
                 repo=root, base_ref=base, ref=target,
                 claim_set_focus=identifiers, limit=25,
+                **({"goal_opportunity_focus": goal_opportunity_focus,
+                    "include_goal_capability_evolution": True}
+                   if goal_opportunity_focus is not None else {}),
             )
             if (payload["workspace_comparison"]["base_ref"] != base
                     or payload["workspace_comparison"]["target_ref"] != target):
@@ -311,11 +320,16 @@ def compare_selected_knowledge(
                 partial=bool(payload["claim_set_evolution"]["truncated"]
                              or payload["claim_set_evolution"]["unassessed_focus_ids"]),
             )
+            if goal_opportunity_focus is not None:
+                item["goal_opportunity_evolution"] = payload["goal_opportunity_evolution"]
+                item["partial"] = bool(item["partial"] or item["goal_opportunity_evolution"]["truncated"])
         except (ValueError, OSError, UnicodeError) as exc:
             item.update(reason="INDEXED_COMPARISON_UNAVAILABLE", detail=str(exc)[:240])
     return {
         "basis": "EXPLICIT_CLAIM_IDS_OVER_ANCHORED_COMMITTED_INDEX_PAIRS",
         "requested_claim_ids": list(identifiers),
+        **({"goal_opportunity_focus": goal_opportunity_focus}
+           if goal_opportunity_focus is not None else {}),
         "per_delta_limit": 25, "comparisons": pairs, "skipped_receipts": skipped,
         "semantic_truth_established": False, "action_authorized": False,
         "limits": [
@@ -325,5 +339,8 @@ def compare_selected_knowledge(
             "Union of direct authored neighborhoods only. Changed links and supporting sources invite re-inspection, not automatic invalidation.",
             "Unassessed IDs, skipped receipts, unavailable indexes and omitted rows are not clearance. No worktree source bytes are indexed.",
             "No semantic truth, current applicability, automatic selection or action authority is established.",
-        ],
+        ] + ([
+            "Explicitly nominated goal: additionally compare authored direct and one-specialized-goal opportunity membership and retained-member required-capability routes within the same indexed pair.",
+            "Membership and documentary route changes are distinct reinspection signals, not creation, feasibility, enabling effect, realization or selection verdicts. Read the scoped counts, omissions and limits separately.",
+        ] if goal_opportunity_focus is not None else []),
     }
