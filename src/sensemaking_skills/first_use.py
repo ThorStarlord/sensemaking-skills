@@ -16,7 +16,11 @@ from typing import Any
 
 from . import __version__
 from .code_provenance import code_provenance_lines
-from .skill_tree_identity import _is_link_like, packaged_skill_source_comparison
+from .skill_tree_identity import (
+    _is_link_like,
+    companion_build_source_comparison,
+    packaged_skill_source_comparison,
+)
 from .reentry_context import continuity_inventory, selected_committed_claims, selected_receipts
 from .continuity_revision import compare_selected_knowledge, compare_selected_receipts
 from .harness_adapters import CANONICAL_HARNESS_TARGETS, get_harness_adapter
@@ -308,6 +312,7 @@ def _committed_skill_comparison(skill: dict[str, Any], expected: str, *, skill_n
 
 def _source_expectation(
     skill: dict[str, Any], expected: str | None, *, skill_name: str = ENTRY_SKILL,
+    companion_names: tuple[str, ...] = (), package_build: dict | None = None,
 ) -> dict[str, Any]:
     """Keep requested commit, installed bytes and recorded provenance distinct."""
     recorded = skill.get("recorded") or {}
@@ -321,13 +326,21 @@ def _source_expectation(
     if expected and skill_name == ENTRY_SKILL and source and Path(source).parent.name == "skill_trees":
         build_comparison = packaged_skill_source_comparison(
             Path(source).parent, Path(skill["skill_dir"]), expected,
+            companion_names=companion_names,
+        )
+    elif expected and skill_name != ENTRY_SKILL and package_build is not None:
+        build_comparison = companion_build_source_comparison(
+            Path(skill["skill_dir"]), skill_name, expected, package_build,
         )
     build_status = (build_comparison or {}).get("status")
     if expected is None:
         status = "NOT_REQUESTED"
     elif comparison != "NOT_AVAILABLE":
         status = comparison
-    elif build_status in {"MATCHES_BUILD_RECORDED_TREE", "DIFFERS_FROM_BUILD_RECORDED_TREE"}:
+    elif build_status in {
+        "MATCHES_BUILD_RECORDED_TREE", "DIFFERS_FROM_BUILD_RECORDED_TREE",
+        "MATCHES_BUILD_RECORDED_PACKAGE_MEMBER", "DIFFERS_FROM_BUILD_RECORDED_PACKAGE_MEMBER",
+    }:
         status = build_status
     elif recorded_commit == expected:
         status = "MATCHES_INSTALL_RECORD"
@@ -343,15 +356,20 @@ def _source_expectation(
             "loaded_skill_identity": "NOT_OBSERVED"}
 
 
-def _companion_context(
-    entry: dict[str, Any], names: tuple[str, ...], expected: str | None,
-) -> list[dict[str, Any]]:
-    """Observe only explicitly nominated sibling trees in the selected root."""
+def _validate_companion_names(names: tuple[str, ...]) -> None:
     if len(names) > 5 or len(set(names)) != len(names) or any(
         name == ENTRY_SKILL or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", name)
         for name in names
     ):
         raise ValueError("select up to five distinct companion Skill IDs, excluding using-sensemaking")
+
+
+def _companion_context(
+    entry: dict[str, Any], names: tuple[str, ...], expected: str | None, *,
+    package_build: dict | None = None,
+) -> list[dict[str, Any]]:
+    """Observe only explicitly nominated sibling trees in the selected root."""
+    _validate_companion_names(names)
     if not names:
         return []
     root = Path(entry["root"])
@@ -390,7 +408,9 @@ def _companion_context(
             **row, **evidence, "availability": "AVAILABLE",
             "skill_md": str(path / "SKILL.md"), "currency": currency,
             "tree_sha256": digest, "record_problem": record_problem,
-            "source_expectation": _source_expectation(evidence, expected, skill_name=name),
+            "source_expectation": _source_expectation(
+                evidence, expected, skill_name=name, package_build=package_build,
+            ),
         })
     return results
 
@@ -853,7 +873,14 @@ def prepare_handoff(
         skill_path=Path(skill_path) if skill_path is not None else None,
         package_skill=package_skill,
     )
-    companions = _companion_context(skill, companion_skills, expected_source_ref)
+    _validate_companion_names(companion_skills)
+    entry_expectation = _source_expectation(
+        skill, expected_source_ref, companion_names=companion_skills,
+    )
+    companions = _companion_context(
+        skill, companion_skills, expected_source_ref,
+        package_build=entry_expectation.get("build_tree_comparison"),
+    )
     continuity = {"inventory": continuity_inventory(target),
                   "selected_receipts": selected_receipts(target, resume_from)}
     git = _git_facts(target)
@@ -883,7 +910,7 @@ def prepare_handoff(
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "generator_version": __version__,
         "generator_identity": {"python_executable": sys.executable, "code_provenance": code_provenance_lines()},
-        "source_expectation": _source_expectation(skill, expected_source_ref),
+        "source_expectation": entry_expectation,
         "continuity": continuity,
         "target": {
             "path": str(target),
@@ -909,7 +936,7 @@ def prepare_handoff(
     }
     if companions:
         payload["companion_skills"] = companions
-        payload["limits"].append("Companion Skill observations cover explicitly nominated sibling trees only; package currency, exact commit comparisons and install-record metadata remain distinct. The entry-specific build witness does not verify an installed companion, and no loaded bytes or dependency closure are established.")
+        payload["limits"].append("Companion Skill observations cover explicitly nominated sibling trees only; package currency, exact commit comparisons and install-record metadata remain distinct. A companion build comparison requires a matching complete package tree at the requested build ref and its captured member ID; entry equality alone is insufficient. No loaded bytes or dependency closure are established.")
     payload["prompt"] = _prompt(
         skill, target, output_dir, question,
         git=payload["target"]["git"], inventory=payload["target"]["inventory"],
