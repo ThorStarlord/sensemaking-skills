@@ -66,6 +66,21 @@ illustrates the distinction between a repository sequencing recommendation,
 a product claim ceiling and unresolved customer-facing hypotheses. It
 does not supply new customer evidence or native PM qualification.
 
+## Opportunity identity across domains
+
+The PM opportunity in an opportunity_map names a beneficiary problem,
+need, desire or desired activity. A retained strategic ProductPossibility
+may instead name a future product state or candidate solution. These are
+not interchangeable solely because they share the label "opportunity".
+Keep the beneficiary claim, proposed realization, feasibility evidence
+and observed outcome distinct. A capability-inspired aspiration is a
+legitimate hypothesis; it is not evidence-backed demand merely because
+the realization is technically possible or implemented. The
+[reciprocal domain assessment](../normal-use/2026-12-01-reciprocal-domain-opportunity-assessment.md)
+shows this distinction on the actual Sensemaking opportunity-ecology
+and returning-agent method-recognition work. Existing PM claim states,
+artifact contracts and customer/native qualification remain unchanged.
+
 ## Missing evidence
 
 Missing empirical evidence is not automatically a failure to produce a useful artifact. It changes the artifact's claim strength and may create an unresolved question or stop condition.

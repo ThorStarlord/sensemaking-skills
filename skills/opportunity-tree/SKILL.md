@@ -15,7 +15,7 @@ Require one desired outcome plus product/customer context. Prefer a `synthesis_r
 
 1. Read [references/methodology.md](references/methodology.md).
 2. Define one outcome with metric, baseline, and target only when those values are supplied or explicitly estimated.
-3. Extract customer opportunities as problems or needs, not features.
+3. Extract customer opportunities as problems, needs or desired activities, not features; keep capability-inspired aspirations hypothetical until their beneficiary basis is supported.
 4. Bind each evidence-backed opportunity to source evidence; mark unsupported opportunities as assumptions.
 5. Score only with declared inputs. Label inferred importance/satisfaction as estimates.
 6. Generate multiple materially distinct solution candidates for consequential opportunities when solution exploration is in scope.
