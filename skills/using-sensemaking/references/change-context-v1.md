@@ -41,7 +41,10 @@ sensemaking-skills semantic workspace-query --repo . --ref HEAD \
 When the alternative is an explicit patch, use
 `semantic patch-rehearsal --repo . --ref BASE --patch-file PATCH --source-path FILE.py --source-symbol NAME --json`.
 Read `candidate_behavior` for paired guard and same-file call evidence
-qualified by exact BASE and overlay digests. The ordinary nested source
+qualified by exact BASE and overlay digests. The optional `--decision-focus ID` includes the retained BASE decision and
+its bounded observation routes in the existing full-patch `review`;
+inspect its separate working-source overlap for reinspection prompts.
+The ordinary nested source
 review still reads committed BASE on both sides; it is not a candidate
 cross-file consumer scan. Read the separate
 `candidate_behavior.changed_file_guard_consumer_context` for direct

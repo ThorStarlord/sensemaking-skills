@@ -2345,6 +2345,18 @@ modified.
 
 ## Prospective patch rehearsal
 
+When a candidate patch materially depends on a retained architectural
+decision, add `--decision-focus ID` to the existing rehearsal command.
+The nested `review.decision_focus` uses the same checked committed BASE
+decision context as workspace-review-context. Both committed review
+operands are BASE; the separate working-source overlap uses verified
+disposable patch path names. Candidate source/knowledge bytes are not
+indexed by this projection. This is a prior-decision reinspection prompt,
+not a verdict on the candidate or a new authority. Partition rehearsals
+retain their existing scope; the nominated context applies to the full
+candidate review only. Missing or nondecision IDs at BASE fail closed.
+The default rehearsal output is unchanged.
+
 ```bash
 sensemaking-skills semantic patch-rehearsal --repo . --ref BASE \
   --patch-file proposed.patch --limit 25 --json

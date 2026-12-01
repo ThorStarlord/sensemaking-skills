@@ -148,6 +148,8 @@ provides opt-in ranked lexical question matching; it never infers semantic
 relevance. Existing `--subject` literal and `--term` OR search are unchanged.
 For review of a specific earlier Git-authored decision, add `--decision-focus ID` to `workspace-review-context`: the independent bounded decision context includes direct authored neighbors, observation routes through explicit candidate/evidence links, and committed or opt-in working-path fingerprint overlap. It does not infer reconsideration, current standing or runtime effects.
 
+The same opt-in `--decision-focus ID` on `semantic patch-rehearsal` attaches the prior decision to its existing full-candidate BASE review; verified patch names contribute only to working-source overlap. No patched bytes are indexed or decision reconsideration inferred.
+
 Use `semantic workspace-review-context --base-ref BASE --ref HEAD --json` to prepare
 BASE-revision product intent and per-changed-file architectural context from two
 committed Git revisions. For PR reviews, add `--pr-merge-base` with BASE as the
