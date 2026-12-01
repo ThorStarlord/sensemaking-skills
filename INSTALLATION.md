@@ -151,16 +151,40 @@ such as a hand edit, an extra file or a nested directory, matches no commit and
 still needs `--force`. A wheel install has no Git history, so this comparison
 does not run there. Only read-only Git commands are used.
 
-`--update` never replaces a changed or unmatched unrecorded copy, nor a Skill directory
-that is a symlink or junction; inspect those before using `--force`, which
-takes precedence when both flags are given. When only those copies are left,
-`--force` replaces just them, because current copies are never rewritten. Copies that already match get recorded on the next
+`--update` never replaces a changed or unmatched unrecorded copy. `--force`
+explicitly permits replacing a divergent regular Skill directory and takes
+precedence when both flags are given. Linked or non-directory destinations
+that would need replacement are refused even with `--force`; inspect those
+separately. Current copies are never rewritten. Copies that already match get recorded on the next
 non-dry run, so a root installed before records existed gains them for every
 current copy. The record is `setup-skills` bookkeeping only: it does not show
 what a host loaded, and `scripts/probe_skill_distribution.py --sync` does not
 update it, so a copy synchronized that way reads as changed. An unreadable or
 unknown-format record is reported, ignored and left unchanged; remove it to
 start a new one.
+
+**Recoverable installation of each Skill.** A permitted copy or update first
+stages and verifies the packaged bytes in a unique hidden
+`.sensemaking-skill-stage-*` directory under the destination root. The
+previous directory is not moved until the replacement is complete and the
+destination is rechecked. If publication fails after moving the previous
+directory, setup attempts to restore its original name. If restoration
+fails, it reports the preserved `previous` directory; never delete that
+directory until you have recovered any required files. Close the harness
+and other installers, inspect both the named Skill directory and recovery
+directory, and restore the previous directory to its original name only
+when that name is unoccupied. Then rerun `setup-skills --dry-run` to inspect
+the result. If publication succeeds but cleanup fails, setup reports the
+leftover staging directory separately.
+
+This is per-Skill recovery for ordinary filesystem errors, not atomic
+replacement of an entire profile, a crash-proof transaction, locking or a
+promise of uninterrupted discovery by a live harness. A failed Skill does
+not receive an updated install-record entry; other Skills can succeed
+and be recorded independently. Abrupt process termination can leave a
+staging directory and a temporarily absent Skill name; inspect the
+reported or remaining recovery directory before retrying. Do not run
+concurrent updates of the same root.
 
 ### Verify installed Skill parity
 

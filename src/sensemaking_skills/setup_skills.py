@@ -33,7 +33,9 @@ source kind and, when the source is a Git checkout with no uncommitted or ignore
 file under its Skill directory, that checkout's HEAD commit. The Skill trees
 themselves stay byte-identical to the packaged ones. The record lets a later run
 tell a copy that is merely outdated from one
-that changed after installation. It is setup-skills' own bookkeeping: it does
+that changed after installation. A replacement is staged and byte-checked before
+moving the previous directory; ordinary publication errors attempt to restore
+it. It is setup-skills' own bookkeeping: it does
 not show what a host loaded, and copies written by any other tool are not
 recorded.
 
@@ -531,6 +533,81 @@ def _classify_install(
     return state, None
 
 
+def _publish_skill_tree(
+    src_skill: Path, dest_skill: Path, *, replace_allowed: bool,
+) -> str:
+    """Stage verified replacement bytes before moving the old installed tree.
+
+    Renames stay in the destination filesystem. This protects ordinary copy
+    and publication errors, not concurrent installers or process/power loss.
+    If rollback cannot restore the old name, retain the recovery directory.
+    Return a warning only when publication succeeded but cleanup failed.
+    """
+    dest_skill.parent.mkdir(parents=True, exist_ok=True)
+    if dest_skill.parent.resolve().is_relative_to(src_skill.resolve()):
+        raise OSError("installation staging would be inside the source Skill tree")
+    if _is_link_like(dest_skill) or (dest_skill.exists() and not dest_skill.is_dir()):
+        raise OSError(f"destination is not a regular Skill directory: {dest_skill}")
+    had_previous = dest_skill.exists()
+    if had_previous and not replace_allowed:
+        raise OSError(f"destination appeared before installation: {dest_skill}")
+    previous_fingerprint = _skill_tree_fingerprint(dest_skill) if had_previous else None
+    source_fingerprint = _skill_tree_fingerprint(src_skill)
+    if not source_fingerprint:
+        raise OSError("source Skill tree has no readable regular files")
+
+    staging = Path(tempfile.mkdtemp(prefix=".sensemaking-skill-stage-", dir=dest_skill.parent))
+    candidate = staging / "replacement"
+    previous = staging / "previous"
+    try:
+        shutil.copytree(src_skill, candidate)
+        if (_skill_tree_fingerprint(candidate) != source_fingerprint
+                or _skill_tree_fingerprint(src_skill) != source_fingerprint):
+            raise OSError("staged Skill tree does not match unchanged source bytes")
+        # Do not publish over a different destination observed during copying.
+        # This is a recheck, not locking or a concurrency guarantee.
+        if (_is_link_like(dest_skill) or dest_skill.exists() != had_previous
+                or (had_previous and (not dest_skill.is_dir()
+                    or _skill_tree_fingerprint(dest_skill) != previous_fingerprint))):
+            raise OSError("destination Skill tree changed during staging; retry after inspection")
+        if had_previous:
+            dest_skill.rename(previous)
+        candidate.rename(dest_skill)
+    except BaseException as exc:
+        if previous.exists():
+            try:
+                if dest_skill.exists() or _is_link_like(dest_skill):
+                    raise OSError("destination name is occupied")
+                previous.rename(dest_skill)
+            except BaseException as rollback:
+                message = (
+                    f"could not restore the previous Skill ({rollback}); "
+                    f"preserved recovery directory: {previous}; original error: {exc}"
+                )
+                # In particular, never delete a backup after a failed restore.
+                if not isinstance(rollback, Exception):
+                    rollback.add_note(message)
+                    raise
+                if not isinstance(exc, Exception):
+                    exc.add_note(message)
+                    raise exc from rollback
+                raise OSError(message) from rollback
+        try:
+            shutil.rmtree(staging)
+        except OSError as cleanup:
+            message = f"could not remove staging directory {staging}: {cleanup}"
+            if isinstance(exc, Exception):
+                raise OSError(f"{exc}; {message}") from exc
+            exc.add_note(message)
+        raise
+
+    try:
+        shutil.rmtree(staging)
+    except OSError as cleanup:
+        return f"\n      [!] Skill published; could not remove staging directory {staging}: {cleanup}"
+    return ""
+
+
 def _copy_skill_tree(
     src_skill_dir: Path,
     dest_skills_dir: Path,
@@ -614,20 +691,18 @@ def _copy_skill_tree(
         return True, f"[DRY-RUN] {action} {src_skill} -> {dest_skill}"
 
     try:
-        if dest_skill.exists():
-            shutil.rmtree(dest_skill)
-        shutil.copytree(src_skill, dest_skill)
+        warning = _publish_skill_tree(src_skill, dest_skill, replace_allowed=replace_allowed)
         if state == "outdated":
             return True, (
                 f"Updated {skill_name} -> {dest_skill} "
-                f"(was unchanged since setup-skills {version} recorded it)"
+                f"(was unchanged since setup-skills {version} recorded it){warning}"
             )
         if state == "historical":
             return True, (
                 f"Updated {skill_name} -> {dest_skill} "
-                f"(was identical to {_describe_commit(skill_name, match)})"
+                f"(was identical to {_describe_commit(skill_name, match)}){warning}"
             )
-        return True, f"Copied {skill_name} -> {dest_skill}"
+        return True, f"Copied {skill_name} -> {dest_skill}{warning}"
     except Exception as exc:
         return False, f"Failed to copy {skill_name}: {exc}"
 
@@ -970,7 +1045,7 @@ def setup_skill_profile(
                 if not success:
                     all_success = False
                     # Count policy refusals only; a copy that was allowed but
-                    # failed (for example rmtree on a link) is not a refusal.
+                    # failed (for example a refused linked replacement) is not a refusal.
                     allowed = force or (update and before in _REPLACEABLE_BY_UPDATE)
                     if before in refused and not allowed:
                         refused[before] += 1
