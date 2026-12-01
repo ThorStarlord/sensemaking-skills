@@ -26,6 +26,14 @@ A state is a capability/outcome condition, not a date or ticket. A transition is
 
 Apply [Construction Path Synthesis](../../strategic-repository-analysis/references/construction-path-synthesis-v1.md), [Connected Prospective Inquiry](../../strategic-repository-analysis/references/connected-prospective-inquiry-v1.md), [Possibility Assessment](../../strategic-repository-analysis/references/possibility-assessment-v1.md), [Convergent Direction Selection](../../strategic-repository-analysis/references/convergent-direction-selection-v1.md) and [Premise-Sensitive Reconsideration](../../strategic-repository-analysis/references/premise-sensitive-reconsideration-v1.md) where their distinct responsibilities are warranted. Divergence and architectural reconciliation inform each other. Preserve genuine nonselection, deferral and the no-new-mechanism alternative.
 
+For a consequential interaction between trajectories, capabilities or their
+enabling conditions, apply
+[Generative Systemic Reasoning](../../strategic-repository-analysis/references/generative-systemic-reasoning-v1.md)
+when the interaction could change the future-state landscape. Compare
+coordinated and independent routes, and distinguish actual return channels
+from hypothetical feedback. DTR remains responsible for the temporal
+trajectory and reconciliation of selected and unselected paths.
+
 ## Retain a useful landscape with existing surfaces
 
 | Existing surface | DTR producer and later consumer |

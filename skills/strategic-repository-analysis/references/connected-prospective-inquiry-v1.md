@@ -25,6 +25,14 @@ Preserve source-observed facts, deductive conditionals, causal hypotheses, creat
 
 A `ProductPossibility` is a possible future end, not a proposed component or work order. An `ArchitectureOption` / `ConstructionPath` remains proposed. A `ConsequenceHypothesis` remains conditional. A `ProvisionalPreference` is not a `Decision`. One target can be considered by many activities while keeping its original identity. A grouping is not `sameAs`.
 
+When the open question is which new outcomes or constraints become possible
+through the interaction of capabilities, use
+[Generative Systemic Reasoning](generative-systemic-reasoning-v1.md) to
+construct and compare the interacting configurations before or during
+consequence inquiry. Distinguish a shared prerequisite or open chain from
+an actual interaction or feedback mechanism. Skip this lens if the focal
+conditional consequence is sufficient.
+
 ## 2. Focused Depth Exploration — if X, what follows?
 
 **Trigger:** a particular source-grounded premise, prospective capability or relationship can change a meaningful product/architecture/strategy assessment, but its downstream consequences are too shallow to decide the next question.

@@ -55,6 +55,13 @@ not another required creative pass.
 | Negative-space search | What important outcome is missing from both current system and recorded possibilities? | Incomplete knowledge is `NOT_ASSESSED`, not proof of nonexistence. |
 | Analogical transfer | Could a mechanism from another explicitly selected domain work here? | Revalidate target sources and scope; never import foreign claims as facts. |
 
+When a candidate depends on what interacting capabilities can accomplish
+rather than on their individual properties, use
+[Generative Systemic Reasoning](generative-systemic-reasoning-v1.md) to
+compare configurations, expose actual interfaces and constraints, and
+explore emergent outcomes and feedback. An existing relationship is a
+seed, not evidence of synergy or a closed return path.
+
 ## Creative candidate discrimination
 
 Once an expression supports a material candidate, compare it with the closest sourced `poss:` or `arch:` record and historical rationale when available: **RESTATED** (no distinct outcome/mechanism; cite the ID), **REVISED** (same future but its premise, scope or relation changed; keep its history), **NEW** (materially different outcome or structure, with a specific differentiator), or **NOT_ASSESSED** (novelty uncertain from bounded sources). Classification is semantic judgment, not a deterministic graph score. A fragment can remain unclassified, and a graph miss does not establish novelty.
