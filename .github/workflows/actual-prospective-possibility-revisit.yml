@@ -1,0 +1,116 @@
+name: Actual prospective possibility revisit (execution only)
+on:
+  push:
+    branches: [claude/actual-prospective-possibility-revisit-20261201]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PATCH_BASE: "864880ffc3a0a4e59b5fb1a62d6dd505fe8edf6b"
+      PATCH_TARGET: "12605b9ec3b6fda2aeef41a5facf5ab4282b7af7"
+      IMPLEMENTATION_BASE: "a26dd7aeeeede91f47c7308a48fd652be9097e1f"
+      IMPLEMENTATION_CANDIDATE: "72d4ccca0207f5265218350296fcae278bfc0fa9"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.IMPLEMENTATION_BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse the actual historical review change
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e . "click==8.5.1" "PyYAML==6.0.4"
+          git worktree add --detach "$RUNNER_TEMP/target" "$PATCH_BASE"
+          python - <<'PY'
+          import ast, hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"target"
+          base=os.environ["PATCH_BASE"]
+          after=os.environ["PATCH_TARGET"]
+          paths=[
+              "src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+              "src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+              "src/sensemaking_skills/semantic_cli.py",
+              "src/sensemaking_skills/workspace_knowledge.py",
+          ]
+          possibility="poss:possibility-reconsideration-from-change"
+          def git(*args):
+              return subprocess.check_output(["git",*args])
+          def blob(rev,path):
+              return git("show",rev+":"+path)
+          def digest(value):
+              return hashlib.sha256(value).hexdigest()
+          patch=root/"actual-review.patch"
+          patch.write_bytes(git("diff","--no-ext-diff","--no-textconv","--no-renames",base,after,"--",*paths))
+          def run(*args,limit=100,expect_error=False):
+              p=subprocess.run([sys.executable,"-c","from sensemaking_skills.cli import main; main()","semantic","patch-rehearsal","--repo",str(target),"--ref",base,"--patch-file",str(patch),"--limit",str(limit),"--json",*args],text=True,capture_output=True)
+              if expect_error:
+                  assert p.returncode!=0 and "--include-possibility-revisit requires --possibility" in (p.stdout+p.stderr),(p.returncode,p.stdout,p.stderr)
+                  return
+              assert p.returncode==0,(p.stderr,p.stdout[-1500:])
+              result=json.loads(p.stdout)
+              assert result["base_ref"]==base and result["status"]=="REHEARSED"
+              assert result["patch_sha256"]==digest(patch.read_bytes())
+              for key in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","semantic_truth_established","action_authorized"):
+                  assert result[key] is False,key
+              assert {row["path"] for row in result["files"]}==set(paths)
+              for row in result["files"]:
+                  path=row["path"]
+                  assert row["before_sha256"]==digest(blob(base,path)),path
+                  assert row["after_sha256"]==digest(blob(after,path)),path
+                  assert row["python_syntax"]=="PASS",path
+              return result
+          old_default=run()
+          old_nominated=run("--possibility",possibility)
+          subprocess.run(["git","checkout","--detach",os.environ["IMPLEMENTATION_CANDIDATE"]],check=True)
+          assert run()==old_default,"default payload changed"
+          nominated=run("--possibility",possibility)
+          assert nominated==old_nominated,"existing nominated payload changed"
+          def expected_definition(rev,path,name):
+              raw=blob(rev,path)
+              nodes=[node for node in ast.parse(raw).body if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)) and node.name==name]
+              assert len(nodes)==1,(rev,path,name)
+              node=nodes[0]
+              start=min([node.lineno]+[d.lineno for d in node.decorator_list])
+              end=node.end_lineno
+              return {"kind":type(node).__name__,"line":start,"end_line":end,"source_sha256":digest(b"".join(raw.splitlines(keepends=True)[start-1:end])),"ast_sha256":digest(ast.dump(node,include_attributes=False).encode("utf-8"))}
+          def inspect(result, ordinary):
+              evidence=result.pop("candidate_possibility_revisit")
+              assert result==ordinary,"opt-in changed other payload fields"
+              assert evidence["possibility_id"]==possibility and evidence["base_ref"]==base
+              assert evidence["patch_sha256"]==digest(patch.read_bytes())
+              assert evidence["revisit_when"]==ordinary["possibility_context"]["possibility_ecology"]["focus"]["revisit_when"]
+              assert evidence["condition_source_ref"]==ordinary["possibility_context"]["possibility_ecology"]["focus"]["source_ref"]
+              for key in ("candidate_bytes_indexed","semantic_truth_established","reconsideration_established","action_authorized"):
+                  assert evidence[key] is False,key
+              rows={(row["kind"],row["value"]):row for row in evidence["structured_refs"]}
+              evaluator="src/sensemaking_skills/semantic_architecture/possibility_revisit.py"
+              store="src/sensemaking_skills/semantic_architecture/knowledge_store.py"
+              workspace="src/sensemaking_skills/workspace_knowledge.py"
+              assert rows[("file",evaluator)]["reason"]=="PATH_NOT_IN_VERIFIED_PATCH"
+              for path,name,status,reason in (
+                  (workspace,"run_workspace_review_context","FIRED","VERIFIED_PATCH_DEFINITION_AST_CHANGED"),
+                  (store,"query_review_projections","NO_MATCH","VERIFIED_PATCH_DEFINITION_UNCHANGED"),
+              ):
+                  row=rows[("symbol",path+"#"+name)]
+                  assert row["status"]==status and row["reason"]==reason,row
+                  assert row["source_pair"]=={"path":path,"before_sha256":digest(blob(base,path)),"after_sha256":digest(blob(after,path))}
+                  assert row["definition_pair"]=={"before":expected_definition(base,path,name),"after":expected_definition(after,path,name)}
+              assert evidence["assessment"]=="FIRED" and evidence["coverage_status"]=="COMPLETE_FOR_STRUCTURED_REFS",evidence
+              return evidence
+          actual=inspect(run("--possibility",possibility,"--include-possibility-revisit"),nominated)
+          low_ordinary=run("--possibility",possibility,limit=1)
+          low=inspect(run("--possibility",possibility,"--include-possibility-revisit",limit=1),low_ordinary)
+          assert low==actual,"explicit-reference evidence depends on ordinary display bound"
+          run("--include-possibility-revisit",expect_error=True)
+          assert not git("-C",str(target),"status","--porcelain").strip()
+          print("ACTUAL_PROSPECTIVE_POSSIBILITY_REVISIT="+json.dumps({"patch_base":base,"patch_target":after,"implementation":os.environ["IMPLEMENTATION_CANDIDATE"],"possibility":possibility,"source_pairs":len(paths),"equal_default_and_prior_nominated_payloads":2,"opt_in_other_fields_preserved":True,"limit_one_reference_evidence_equal":True,"nomination_required":True,"target_clean":True,"assessment":actual["assessment"],"coverage_status":actual["coverage_status"],"reference_observations":[{"kind":r["kind"],"value":r["value"],"status":r["status"],"reason":r["reason"]} for r in actual["structured_refs"]]}))
+          PY
