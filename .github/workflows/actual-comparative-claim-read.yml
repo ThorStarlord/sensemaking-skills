@@ -1,0 +1,114 @@
+name: Actual comparative claim-set consumption (execution only)
+on:
+  push:
+    branches: [claude/actual-claim-read-comparison-20261201]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "bfe4d7879bd2e93faa43d4204a05fc7e79e3c9a5"
+      SEPARATE: "f2df721ee165b58daa30bf49ea59faa6a678c1bc"
+      COMPOSED: "33df81c0c08d0d5d88a27576e6909250f973f586"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual two architectural patches using retained BASE decisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e . "click==8.5.1" "PyYAML==6.0.4"
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          python - <<'PY'
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"target"
+          base=os.environ["BASE"]
+          refs={"baseline":base,"separate":os.environ["SEPARATE"],"composed":os.environ["COMPOSED"]}
+          paths=["src/sensemaking_skills/patch_rehearsal.py","src/sensemaking_skills/workspace_knowledge.py"]
+          decision="decision:request-scoped-verified-snapshot-consumption-20261201"
+          claim_set="decision:prospective-claim-set-evidence-20261128"
+          missing="claim:unavailable-exact-rehearsal-observation"
+          wrapper = '''
+          import json, sys
+          from sensemaking_skills.semantic_architecture import knowledge_store
+          original=knowledge_store._snapshot_payloads
+          reads=[]
+          def measured(*args,**kwargs):
+              result=original(*args,**kwargs)
+              payload=result[1]
+              reads.append(len(payload["claims"])+len(payload["relations"]))
+              return result
+          knowledge_store._snapshot_payloads=measured
+          from sensemaking_skills.cli import main
+          try:
+              main()
+          finally:
+              print("ACTUAL_SNAPSHOT_READS="+json.dumps(reads),file=sys.stderr)
+          '''
+          def git(*args):
+              return subprocess.check_output(["git",*args])
+          def blob(ref,path):
+              return git("show",ref+":"+path)
+          def run(patch,*args):
+              p=subprocess.run([sys.executable,"-c",wrapper,"semantic","patch-rehearsal","--repo",str(target),"--ref",base,"--patch-file",str(patch),"--limit","100","--json",*args],text=True,capture_output=True)
+              assert p.returncode==0,(p.stderr,p.stdout[-1500:])
+              reads=json.loads(next(line.split("=",1)[1] for line in p.stderr.splitlines() if line.startswith("ACTUAL_SNAPSHOT_READS=")))
+              return json.loads(p.stdout),reads
+          def check_scope(result,patch,patch_ref):
+              assert result["base_ref"]==base and result["status"]=="REHEARSED"
+              assert result["patch_sha256"]==hashlib.sha256(patch.read_bytes()).hexdigest()
+              for key in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","semantic_truth_established","action_authorized"):
+                  assert result[key] is False,key
+              assert {row["path"] for row in result["files"]}==set(paths)
+              for row in result["files"]:
+                  path=row["path"]
+                  assert row["before_sha256"]==hashlib.sha256(blob(base,path)).hexdigest(),path
+                  assert row["after_sha256"]==hashlib.sha256(blob(patch_ref,path)).hexdigest(),path
+                  assert row["python_syntax"]=="PASS",path
+              review=result["review"]
+              assert review["base_ref"]==review["target_ref"]==base
+              assert set(review["review_scope"]["selected_paths"])==set(paths)
+              assert review["workspace_index"]["index_path"] is None
+              assert not review["review_scope"]["working_changes_indexed"]
+          summary={}
+          for candidate in ("separate","composed"):
+              patch=root/(candidate+".patch")
+              patch.write_bytes(git("diff","--no-ext-diff","--no-textconv","--no-renames",base,refs[candidate],"--",*paths))
+              prior={}
+              counts={}
+              for impl,ref in refs.items():
+                  subprocess.run(["git","checkout","--detach",ref],check=True)
+                  cases={"decision_and_set":("--decision-focus",decision,"--claim-set-evidence",decision,"--claim-set-evidence",claim_set)}
+                  if candidate=="separate":
+                      cases.update({"default":(),"single":("--claim-evidence",decision),"missing_in_set":("--decision-focus",decision,"--claim-set-evidence",claim_set,"--claim-set-evidence",missing)})
+                  counts[impl]={}
+                  for case,args in cases.items():
+                      result,reads=run(patch,*args)
+                      check_scope(result,patch,refs[candidate])
+                      if case in ("decision_and_set","missing_in_set"):
+                          assert result["review"]["decision_focus"]["decision"]["id"]==decision
+                          assert "candidate_claim_set_evidence" in result
+                      if impl=="baseline":
+                          prior[case]=result
+                      else:
+                          assert result==prior[case],(candidate,impl,case,[k for k in result if result.get(k)!=prior[case].get(k)])
+                      counts[impl][case]={"reads":len(reads),"rows":sum(reads)}
+                      print("ACTUAL_CASE="+json.dumps({"patch":candidate,"implementation":impl,"case":case,**counts[impl][case],"equal_to_baseline":True}),flush=True)
+              for case in counts["baseline"]:
+                  n=counts["baseline"][case]["reads"]
+                  expected=(n-1,n-2) if case in ("decision_and_set","missing_in_set") else (n,n)
+                  assert (counts["separate"][case]["reads"],counts["composed"][case]["reads"])==expected,(candidate,case,counts)
+              summary[candidate]=counts
+          assert not git("-C",str(target),"status","--porcelain").strip()
+          print("ACTUAL_COMPARATIVE_CLAIM_READ="+json.dumps({"base":base,"candidate_refs":refs,"cases":summary,"actual_candidate_source_pairs":4,"full_payload_equality":True,"target_clean":True}))
+          PY
