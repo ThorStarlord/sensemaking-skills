@@ -92,6 +92,37 @@ fail. If a constraint is loosened, establish that it is genuinely revisable;
 never call the disappearance of a safeguard a synthesis. Creative
 discovery owns exploration of genuinely different product ends.
 
+### 3a. Constraint transformation — preserve the function, vary the means
+
+Use when the apparent limitation itself may furnish information, structure
+or an enabling condition for a different worthwhile capability. Distinguish
+(a) genuinely immutable conditions or protected invariants, (b) currently
+binding resource/technical constraints, (c) revisable implementation
+conventions, and (d) assumptions about what is constrained. A protected
+boundary is not a candidate for bypass.
+
+Identify **why the constraint exists**, which valid function it serves,
+and which behavior is restricted. Compare meaningful configurations:
+retain the restriction, work within it using its information or structure,
+change the mediating arrangement while preserving the function, or relax a
+genuinely revisable constraint under authority. The useful intellectual
+difference is not always removal: a boundary that requires explicit context
+may enable reproducible comparisons; a scarce resource may motivate reuse
+that yields a new capability. Specify what new behavior becomes possible
+because of the changed relation, not merely despite the constraint.
+
+Test the proposed transformation against its nearest failure mode: cost
+transferred to another actor/level, lost safety or autonomy, exclusion of
+a beneficiary, or a new bottleneck. Name the old and new mechanisms, retained
+invariant, remaining cost and conditions that would defeat the proposal.
+Where the restriction only causes harm, ordinary removal or repair may be
+better; do not romanticize avoidable hardship. If changing the constraint
+needs a reserved decision, retain it as a hypothetical future.
+
+Return the feasible alternative or explicit unresolved tradeoff. A productive
+constraint hypothesis is distinct from actual transformation or observed
+benefit; use the systemic cross-level lens when displacement matters.
+
 ## 4. Follow the changed contradiction through development
 
 Compare the actual or hypothetical configuration with relevant alternatives.

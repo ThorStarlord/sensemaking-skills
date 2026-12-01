@@ -68,6 +68,42 @@ that relationship could open a materially different possibility, use
 Distinguish genuine tradeoffs and mutually conditioning tensions from source
 contradictions; a composite candidate is not necessarily a transformation.
 
+## Value and goal discovery — discover ends, not just solutions
+
+Use when the desired end or meaningful beneficiary value is genuinely open,
+or a source-grounded capability, tension or changed condition reveals an end
+not represented by the current problem framing. Skip when the task clearly
+requires realizing a settled outcome. The owner's governing intent and
+authority remain unchanged unless separately revised.
+
+Start from a real capability, relationship, activity or limitation. Ask what
+the beneficiary could *do, understand, experience or decide differently*,
+including a previously unconsidered beneficiary if the governing scope
+permits it. Trace the proposed new value back to that source-grounded
+starting point and identify what must still be true for it to exist. Reverse
+the inquiry from a candidate beneficiary activity: which enabling conditions
+and alternative realizations might make it possible? Compare with the nearest
+known end; a different mechanism serving the same end is architecture
+novelty, not automatically a new goal.
+
+Contrast candidate ends with the status quo, an existing end served better,
+and a genuinely different use or experience where warranted. Distinguish
+beneficiary value, proxy, enabling condition, feasibility and authority.
+Use [Priority Framing](../../using-sensemaking/references/priority-framing-v1.md)
+if discovering an end changes the basis of a consequential comparison;
+use Goal Fitness for a milestone/terminal-purpose ambiguity, not to ratify
+the newly imagined end. Preserve alternative ends and their differing
+assumptions, including conflicts between beneficiaries. A plausible new goal
+may warrant an inquiry without warranting selection or implementation.
+
+**Illustrative contrast:** a method catalogue might initially be understood
+as a way to find instructions faster. Its relations might instead support
+identifying a missing intellectual operation or choosing a smaller sufficient
+composition. That is a different beneficiary activity, not evidence that
+the catalogue already delivers it. Reuse the existing possibility/goal
+semantics and attributed transformation account where consequential; no new
+goal class or producer follows.
+
 ## Creative candidate discrimination
 
 Once an expression supports a material candidate, compare it with the closest sourced `poss:` or `arch:` record and historical rationale when available: **RESTATED** (no distinct outcome/mechanism; cite the ID), **REVISED** (same future but its premise, scope or relation changed; keep its history), **NEW** (materially different outcome or structure, with a specific differentiator), or **NOT_ASSESSED** (novelty uncertain from bounded sources). Classification is semantic judgment, not a deterministic graph score. A fragment can remain unclassified, and a graph miss does not establish novelty.

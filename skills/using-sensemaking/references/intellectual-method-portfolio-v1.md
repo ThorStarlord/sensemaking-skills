@@ -91,10 +91,21 @@ or implementation priority. Do not convert partial ordering to a forced rank.
 | Construction Path Synthesis | What coherent trajectory could realize a strategic future? | [Construction Path Synthesis](../../strategic-repository-analysis/references/construction-path-synthesis-v1.md) within Level-3 analysis |
 
 Counterfactual reasoning is a reusable operation across assumption-aware,
-causal and creative inquiry, not automatically a standalone Skill. Multiscale
-reasoning, constraint transformation and transfer are promising lenses; their
-distinct additional value beyond existing systemic, dialectical and creative
-operations remains to be established.
+causal and creative inquiry, not automatically a standalone Skill. The
+following selectively developed profiles deepen existing methods rather than
+create additional standalone Skills:
+
+| Profile | Distinct intellectual operation | Current procedure |
+| --- | --- | --- |
+| Multiscale Reasoning | Identify the mechanism bridging different explanatory levels; avoid inferring whole-system value from local success. | [Systemic Reasoning §3a](../../strategic-repository-analysis/references/generative-systemic-reasoning-v1.md#3a-multiscale-reasoning--carry-a-mechanism-across-levels) |
+| Constraint Transformation | Preserve a constraint's valid function while changing the arrangement; investigate whether its structure enables a different capability. | [Dialectical Reasoning §3a](../../strategic-repository-analysis/references/dialectical-contradiction-reasoning-v1.md#3a-constraint-transformation--preserve-the-function-vary-the-means) |
+| Value and Goal Discovery | Discover a distinct beneficiary end from a grounded capability or changed condition, independently of ranking or realization. | [Creative Prospective Discovery](../../strategic-repository-analysis/references/creative-prospective-discovery-v1.md#value-and-goal-discovery--discover-ends-not-just-solutions) |
+| Methodological Transfer | Map a procedure's functional relations to target-specific conditions; separate preserved, adapted and rejected operations. | [Generative Method Design §3a](generative-method-design-v1.md#3a-methodological-transfer--preserve-the-operation-adapt-its-conditions) |
+| Cognitive Economy | Compare marginal intellectual contribution and cumulative cost across direct, focused, integrated and reusable approaches. | [Generative Method Design §3b](generative-method-design-v1.md#3b-cognitive-economy--allocate-intellectual-investment-by-consequence) |
+
+These are source-level refinements with distinct proposed procedural deltas,
+not independently qualified cognitive capabilities. Their use is conditional;
+the portfolio and existing method entrypoints retain their previous roles.
 
 ## 5. Realization and reciprocal development
 
@@ -108,8 +119,9 @@ operations remains to be established.
 | Generative Method Design / Method Adaptation | Which procedural change or composition could improve intellectual activity? A conditional method hypothesis, not shared promotion. | [Generative Method Design](generative-method-design-v1.md); [Method Trial](method-trial-v1.md) when accountability merits it |
 | Methodological diagnosis and cognitive economy | What caused a poor intellectual result or unnecessary cost; how should effort be invested or simplified? | [AMS](metareasoning-policy-v0.md), [Inquiry](inquiry-policy-v0.md), [Experiment Economy](experiment-economy-v1.md), [Adaptive Composition](adaptive-skill-composition-v1.md) |
 
-Methodological transfer and developmental reconciliation are activities across
-these sources, not necessarily new method identities. Shared methodology
+Methodological transfer has a focused profile within Generative Method Design;
+developmental reconciliation remains an activity across the relevant sources.
+Neither requires a new standalone Skill. Shared methodology
 maintenance has its own authority; behavioral research and Skill maintenance
 remain optional full-profile specialists, not entrypoint dependencies.
 
