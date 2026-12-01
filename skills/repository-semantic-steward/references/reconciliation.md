@@ -25,6 +25,14 @@ Consequential new evidence about product intent, accepted design, important impl
 9. At the resulting **naturally clean committed SHA**, rebuild the index outside the repo, check currentness and preserve older snapshots. Exact committed indexing requires clean bytes; dirty-worktree querying and feature construction do not.
 10. Report affected domains, corrections, remains-unknown evidence, tests actually run, and where future agents should look for the reasoning. If a [query receipt](query-receipt.md) is used, finalize it with each disposition, including NO_MODEL_CHANGE.
 
+When a meaningful joint source/knowledge change admits alternative partitions,
+use [mechanism-directed intervention comparison](../../using-sensemaking/references/portable-construction-loop-v1.md#mechanism-directed-comparison-of-intervention-partitions)
+if the separation question could change the reviewed construction boundary.
+Keep independently rehearsed subsets at BASE distinct from a sequential
+committed migration, and missing endpoints distinct from absent, changed or
+unavailable evidence. This optional preflight does not replace exact committed
+build compatibility or authorize knowledge admission.
+
 ## Memory hygiene
 
 - Separate lexical imports and path containment from semantic dependencies.
