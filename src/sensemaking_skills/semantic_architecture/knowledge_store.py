@@ -214,6 +214,63 @@ def _verified_snapshot_records(
     return snap, claims, relations
 
 
+class _VerifiedRead:
+    """One checked, revision-bound operand and its live read transaction.
+
+    Constructing this internal scope always reads and verifies persisted rows.
+    Consumers cannot inject decoded records, use it for a different index or
+    revision, or use it after closure. This is not a persistent trust cache.
+    """
+
+    def __init__(self, db_path: str | Path, repository: str, target_ref: str):
+        self._path = Path(db_path).expanduser().resolve()
+        self._key = (repository, target_ref)
+        self._connection: sqlite3.Connection | None = _read_only(db_path)
+        try:
+            self._records = _verified_snapshot_records(self._connection, repository, target_ref)
+        except BaseException:
+            self.close()
+            raise
+
+    def checked(self, db_path: str | Path, repository: str, target_ref: str):
+        if self._connection is None:
+            raise ValueError("verified snapshot read scope is closed")
+        if (Path(db_path).expanduser().resolve() != self._path
+                or (repository, target_ref) != self._key):
+            raise ValueError("verified snapshot read scope does not match index and revision")
+        return self._connection, *self._records
+
+    def close(self) -> None:
+        if self._connection is not None:
+            self._connection.close()
+            self._connection = None
+
+
+@contextmanager
+def _verified_read_scope(
+    db_path: str | Path, *, repository: str, target_ref: str,
+) -> Iterator[_VerifiedRead]:
+    scope = _VerifiedRead(db_path, repository, target_ref)
+    try:
+        yield scope
+    finally:
+        scope.close()
+
+
+@contextmanager
+def _read_records(
+    db_path: str | Path, repository: str, target_ref: str, *,
+    scope: _VerifiedRead | None = None,
+) -> Iterator[tuple[sqlite3.Connection, sqlite3.Row, dict[str, dict], tuple[dict, ...]]]:
+    if scope is not None:
+        if not isinstance(scope, _VerifiedRead):
+            raise ValueError("expected an internal verified snapshot read scope")
+        yield scope.checked(db_path, repository, target_ref)
+        return
+    with _verified_read_scope(db_path, repository=repository, target_ref=target_ref) as acquired:
+        yield acquired.checked(db_path, repository, target_ref)
+
+
 def _validate_query_bounds(limit: int, depth: int) -> None:
     if not 1 <= limit <= 250 or not 0 <= depth <= 4:
         raise ValueError("query limit must be 1..250 and depth 0..4")
@@ -458,6 +515,8 @@ def query_knowledge(
     workspace_changed_paths: frozenset[str] | None = None,
     workspace_untracked_directory_entries: frozenset[str] = frozenset(),
     workspace_untracked_expansion: str = "file_paths",
+    _read_scope: _VerifiedRead | None = None,
+    _base_read_scope: _VerifiedRead | None = None,
 ) -> dict:
     """Retrieve exact, explicitly declared links; never infer semantic closure.
 
@@ -524,6 +583,8 @@ def query_knowledge(
         raise ValueError("changes requires explicit base_ref")
     if base_db_path is not None and operation != "changes":
         raise ValueError("base_db_path is supported only for changes")
+    if _base_read_scope is not None and base_db_path is None:
+        raise ValueError("separate verified base read scope requires base_db_path")
     if operation == "workspace-impact" and workspace_changed_paths is None:
         raise ValueError("workspace-impact requires workspace changed paths (CLI --repo)")
     if workspace_changed_paths is not None and operation not in {"workspace-impact", "context-for"}:
@@ -536,9 +597,7 @@ def query_knowledge(
         expected_kinds=expected_kinds, query_text=query_text,
         search_kinds=search_kinds,
     )
-    conn = _read_only(db_path)
-    try:
-        snap, claims, relations = _verified_snapshot_records(conn, repository, target_ref)
+    with _read_records(db_path, repository, target_ref, scope=_read_scope) as (conn, snap, claims, relations):
         found_claims: list[dict] = []
         found_relations: list[dict] = []
         extra: dict = {}
@@ -604,13 +663,17 @@ def query_knowledge(
             # The original single-index path remains unchanged. A zero-setup
             # caller may instead read a second, exact-revision cached index;
             # neither database is modified or treated as source authority.
-            base_conn = conn if base_db_path is None else _read_only(base_db_path)
-            try:
-                _, old_claims, old_edges = _verified_snapshot_records(base_conn, repository, base_ref)
-                old_relations = {r["id"]: r for r in old_edges}
-            finally:
-                if base_conn is not conn:
-                    base_conn.close()
+            if base_db_path is None:
+                if base_ref == target_ref:
+                    old_claims, old_edges = claims, relations
+                else:
+                    _, old_claims, old_edges = _verified_snapshot_records(conn, repository, base_ref)
+            else:
+                with _read_records(base_db_path, repository, base_ref, scope=_base_read_scope) as (
+                    _, _, old_claims, old_edges,
+                ):
+                    pass
+            old_relations = {r["id"]: r for r in old_edges}
             new_relations = {r["id"]: r for r in relations}
             claim_deltas = {
                 "added": sorted(claims.keys() - old_claims.keys()),
@@ -738,8 +801,6 @@ def query_knowledge(
             found_claims=found_claims, found_relations=found_relations,
             extra=extra, extra_truncated=extra_truncated, limit=limit,
         )
-    finally:
-        conn.close()
 
 
 
@@ -747,6 +808,7 @@ def query_knowledge(
 @contextmanager
 def method_context_reader(
     db_path: str | Path, *, repository: str, target_ref: str,
+    _read_scope: _VerifiedRead | None = None,
 ) -> Iterator[Callable[..., dict]]:
     """Supply the existing method consumer's bounded projections from one checked operand.
 
@@ -754,9 +816,7 @@ def method_context_reader(
     store neither selects methods nor interprets trial history. No caller can
     supply unchecked record operands, and there is no persistent query cache.
     """
-    conn = _read_only(db_path)
-    try:
-        snap, claims, relations = _verified_snapshot_records(conn, repository, target_ref)
+    with _read_records(db_path, repository, target_ref, scope=_read_scope) as (_, snap, claims, relations):
         active = True
 
         def read(
@@ -811,8 +871,6 @@ def method_context_reader(
             yield read
         finally:
             active = False
-    finally:
-        conn.close()
 
 
 def query_review_projections(
@@ -821,6 +879,7 @@ def query_review_projections(
     committed_changed_paths: frozenset[str],
     working_changed_paths: frozenset[str] | None = None,
     include_candidates: bool = False,
+    _read_scope: _VerifiedRead | None = None,
 ) -> tuple[dict, dict, dict | None, list[dict]]:
     """Compose existing review projections on one checked BASE read operand.
 
@@ -834,9 +893,7 @@ def query_review_projections(
     if any(not is_repository_file_path(path) for path in paths):
         raise ValueError("review projections require repository-relative file paths")
     combined = committed_changed_paths | (working_changed_paths or frozenset())
-    conn = _read_only(db_path)
-    try:
-        snap, claims, relations = _verified_snapshot_records(conn, repository, target_ref)
+    with _read_records(db_path, repository, target_ref, scope=_read_scope) as (_, snap, claims, relations):
 
         def envelope(operation: str, field: str, selection: tuple[dict, list[dict], list[dict], bool]) -> dict:
             projection, found_claims, found_relations, truncated = selection
@@ -868,8 +925,6 @@ def query_review_projections(
             for path in paths
         ]
         return outline, impact, working, contexts
-    finally:
-        conn.close()
 
 
 def query_context_paths(
@@ -879,6 +934,7 @@ def query_context_paths(
     workspace_changed_paths: frozenset[str] | None = None,
     workspace_untracked_directory_entries: frozenset[str] = frozenset(),
     workspace_untracked_expansion: str = "file_paths",
+    _read_scope: _VerifiedRead | None = None,
 ) -> dict:
     """Compose existing source-pinned context-for responses for 2..8 files.
 
@@ -907,9 +963,7 @@ def query_context_paths(
         operation="context-for", subject=paths[0], search_terms=search_terms,
         expected_kinds=expected_kinds,
     )
-    conn = _read_only(db_path)
-    try:
-        snap, claims, relations = _verified_snapshot_records(conn, repository, target_ref)
+    with _read_records(db_path, repository, target_ref, scope=_read_scope) as (_, snap, claims, relations):
         for path in paths:
             context, selected_claims, selected_relations, selection_truncated = _context_selection(
                 claims, relations, subject=path, limit=limit,
@@ -933,8 +987,6 @@ def query_context_paths(
                 encountered.setdefault(record["id"], []).append(path)
             for record in selected_relations:
                 unique_relations[record["id"]] = record
-    finally:
-        conn.close()
 
     return {
         "repository": repository, "target_ref": target_ref,

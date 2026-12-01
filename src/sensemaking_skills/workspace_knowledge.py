@@ -13,6 +13,8 @@ import os
 import re
 import sqlite3
 import subprocess
+from collections.abc import Iterator
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -22,7 +24,8 @@ from .semantic_architecture.knowledge_sources import (
     build_knowledge_snapshot, temporary_commit_checkout, verified_tracked_sources,
 )
 from .semantic_architecture.knowledge_store import (
-    method_context_reader, query_context_paths, query_knowledge, query_review_projections, store_snapshot,
+    _VerifiedRead, _verified_read_scope, method_context_reader, query_context_paths,
+    query_knowledge, query_review_projections, store_snapshot,
 )
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
 from .semantic_architecture.possibility_revisit import build_candidate_reconsiderations
@@ -250,40 +253,54 @@ def _prune(clone_dir: Path, keep: Path) -> None:
             pass
 
 
-def _ensure_snapshot(
+@contextmanager
+def _workspace_read_scope(
     root: Path, sha: str, label: str, clone_dir: Path, database: Path, refresh: bool,
     *, include_js_module_imports: bool = False, max_js_imports: int = 1000,
-) -> tuple[str, str | None]:
+) -> Iterator[tuple[_VerifiedRead, str, str | None]]:
+    """Admit or build an exact cache and lend its checked operand to one consumer.
+
+    On warm admission, retain the same read transaction and verified rows.
+    If admission fails, close it before the existing rebuild/refusal path.
+    Consumer errors are not admission failures and must not trigger rebuilds.
+    """
     if refresh and database.exists():
         database.unlink()
     existed = database.exists()
-    if existed:
-        try:
-            query_knowledge(database, repository=label, target_ref=sha, operation="snapshot", limit=1)
-        except (ValueError, sqlite3.Error):
-            pass
-        else:
-            try:
-                os.utime(database, None)
-            except OSError:
-                pass
-            return "reused", None
-    _ensure_directory(clone_dir.parent)
-    _ensure_directory(clone_dir)
-    snapshot, source = _snapshot_for(
-        root, sha, label,
-        include_js_module_imports=include_js_module_imports, max_js_imports=max_js_imports,
-    )
-    try:
-        store_snapshot(database, snapshot, source_root=root)
-    except ValueError as exc:
+    with ExitStack() as stack:
         if existed:
-            raise ValueError(
-                f"cannot store into existing cache file {database}: {exc}; retry with --refresh"
-            ) from exc
-        raise
-    _prune(clone_dir, database)
-    return "built", source
+            try:
+                scope = stack.enter_context(
+                    _verified_read_scope(database, repository=label, target_ref=sha)
+                )
+            except (ValueError, sqlite3.Error):
+                pass
+            else:
+                try:
+                    os.utime(database, None)
+                except OSError:
+                    pass
+                yield scope, "reused", None
+                return
+        _ensure_directory(clone_dir.parent)
+        _ensure_directory(clone_dir)
+        snapshot, source = _snapshot_for(
+            root, sha, label,
+            include_js_module_imports=include_js_module_imports, max_js_imports=max_js_imports,
+        )
+        try:
+            store_snapshot(database, snapshot, source_root=root)
+        except ValueError as exc:
+            if existed:
+                raise ValueError(
+                    f"cannot store into existing cache file {database}: {exc}; retry with --refresh"
+                ) from exc
+            raise
+        _prune(clone_dir, database)
+        scope = stack.enter_context(
+            _verified_read_scope(database, repository=label, target_ref=sha)
+        )
+        yield scope, "built", source
 
 
 def _normalize_path(text: str) -> str:
@@ -428,38 +445,37 @@ def run_workspace_query(
         base_index_dir = Path(index_dir) if index_dir is not None else _default_index_dir()
         profile_index_dir = base_index_dir / f"js-module-imports-v1-max-{max_js_imports}"
     clone_dir, database = _cache_paths(root, profile_index_dir, sha)
-    state, build_source = _ensure_snapshot(
-        root, sha, label, clone_dir, database, refresh,
-        include_js_module_imports=include_js_module_imports, max_js_imports=max_js_imports,
-    )
-
-    changes = (
-        changed_paths_since_indexed_ref(root, sha, untracked_expansion="entry_paths")
-        if operation in _WORKSPACE_OPERATIONS else None
-    )
-    changed = changes["paths"] if changes is not None else None
-    untracked_directory_entries = (
-        changes["untracked_directory_entries"] if changes is not None else frozenset())
-    untracked_expansion = (
-        changes["untracked_expansion"] if changes is not None else "file_paths")
     try:
-        if len(query_paths) >= 2:
-            payload = query_context_paths(
-                database, repository=label, target_ref=sha, paths=query_paths, limit=limit, depth=depth,
-                search_terms=search_terms, expected_kinds=expected_kinds, workspace_changed_paths=changed,
-                workspace_untracked_directory_entries=untracked_directory_entries,
-                workspace_untracked_expansion=untracked_expansion,
+        with _workspace_read_scope(
+            root, sha, label, clone_dir, database, refresh,
+            include_js_module_imports=include_js_module_imports, max_js_imports=max_js_imports,
+        ) as (scope, state, build_source):
+            changes = (
+                changed_paths_since_indexed_ref(root, sha, untracked_expansion="entry_paths")
+                if operation in _WORKSPACE_OPERATIONS else None
             )
-        else:
-            payload = query_knowledge(
-                database, repository=label, target_ref=sha, operation=operation,
-                subject=query_paths[0] if operation == "context-for" else subject,
-                limit=limit, depth=depth, search_terms=search_terms, expected_kinds=expected_kinds,
-                query_text=query_text, search_kinds=search_kinds,
-                include_candidates=include_candidates, workspace_changed_paths=changed,
-                workspace_untracked_directory_entries=untracked_directory_entries,
-                workspace_untracked_expansion=untracked_expansion,
-            )
+            changed = changes["paths"] if changes is not None else None
+            untracked_directory_entries = (
+                changes["untracked_directory_entries"] if changes is not None else frozenset())
+            untracked_expansion = (
+                changes["untracked_expansion"] if changes is not None else "file_paths")
+            if len(query_paths) >= 2:
+                payload = query_context_paths(
+                    database, repository=label, target_ref=sha, paths=query_paths, limit=limit, depth=depth,
+                    search_terms=search_terms, expected_kinds=expected_kinds, workspace_changed_paths=changed,
+                    workspace_untracked_directory_entries=untracked_directory_entries,
+                    workspace_untracked_expansion=untracked_expansion, _read_scope=scope,
+                )
+            else:
+                payload = query_knowledge(
+                    database, repository=label, target_ref=sha, operation=operation,
+                    subject=query_paths[0] if operation == "context-for" else subject,
+                    limit=limit, depth=depth, search_terms=search_terms, expected_kinds=expected_kinds,
+                    query_text=query_text, search_kinds=search_kinds,
+                    include_candidates=include_candidates, workspace_changed_paths=changed,
+                    workspace_untracked_directory_entries=untracked_directory_entries,
+                    workspace_untracked_expansion=untracked_expansion, _read_scope=scope,
+                )
     except sqlite3.Error as exc:
         raise ValueError(f"cannot read cache file {database}: {exc}; retry with --refresh") from exc
     if include_source_relationships:
@@ -550,11 +566,15 @@ def run_method_context(
     pinned_ref = _resolve_commit(root, ref)
     label, label_source = _repository_label(root, repository)
     clone_dir, database = _cache_paths(root, index_dir, pinned_ref)
-    state, build_source = _ensure_snapshot(
-        root, pinned_ref, label, clone_dir, database, False,
-    )
     try:
-        with method_context_reader(database, repository=label, target_ref=pinned_ref) as read:
+        with (
+            _workspace_read_scope(root, pinned_ref, label, clone_dir, database, False) as (
+                scope, state, build_source,
+            ),
+            method_context_reader(
+                database, repository=label, target_ref=pinned_ref, _read_scope=scope,
+            ) as read,
+        ):
             initial = read("search", "lesson:")
             _attach_workspace_query_metadata(
                 initial, root=root, sha=pinned_ref, ref=ref, label=label, label_source=label_source,
@@ -669,25 +689,26 @@ def run_workspace_changes(
 
     base_dir, base_db = _cache_paths(root, index_dir, base_sha)
     clone_dir, database = _cache_paths(root, index_dir, sha)
-    base_state, base_source = _ensure_snapshot(
-        root, base_sha, label, base_dir, base_db, refresh,
-    )
-    if base_sha == sha:
-        state, build_source = base_state, base_source
-    else:
-        state, build_source = _ensure_snapshot(
-            root, sha, label, clone_dir, database, refresh,
-        )
-
     try:
-        payload = query_knowledge(
-            database, repository=label, target_ref=sha, operation="changes",
-            base_ref=base_sha, base_db_path=base_db if base_sha != sha else None,
-            limit=limit, include_possibility_evolution=include_possibility_evolution,
-            possibility_focus=possibility_focus, claim_focus=claim_focus,
-            claim_set_focus=claim_set_focus, goal_opportunity_focus=goal_opportunity_focus,
-            include_goal_capability_evolution=include_goal_capability_evolution,
-        )
+        with ExitStack() as stack:
+            base_scope, base_state, base_source = stack.enter_context(
+                _workspace_read_scope(root, base_sha, label, base_dir, base_db, refresh)
+            )
+            if base_sha == sha:
+                scope, state, build_source = base_scope, base_state, base_source
+            else:
+                scope, state, build_source = stack.enter_context(
+                    _workspace_read_scope(root, sha, label, clone_dir, database, refresh)
+                )
+            payload = query_knowledge(
+                database, repository=label, target_ref=sha, operation="changes",
+                base_ref=base_sha, base_db_path=base_db if base_sha != sha else None,
+                limit=limit, include_possibility_evolution=include_possibility_evolution,
+                possibility_focus=possibility_focus, claim_focus=claim_focus,
+                claim_set_focus=claim_set_focus, goal_opportunity_focus=goal_opportunity_focus,
+                include_goal_capability_evolution=include_goal_capability_evolution,
+                _read_scope=scope, _base_read_scope=base_scope if base_sha != sha else None,
+            )
     except sqlite3.Error as exc:
         raise ValueError(
             f"cannot read cached revision indexes; retry with --refresh: {exc}"
@@ -882,17 +903,17 @@ def run_workspace_review_context(
         raise ValueError("--source-path must be in the selected review paths; use --path or increase --max-paths")
 
     clone_dir, database = _cache_paths(root, index_dir, base_sha)
-    state, build_source = _ensure_snapshot(
-        root, base_sha, label, clone_dir, database, refresh,
-    )
     try:
-        outline, impact, worktree_impact, path_results = query_review_projections(
-            database, repository=label, target_ref=base_sha,
-            paths=tuple(selected), limit=limit, depth=depth,
-            committed_changed_paths=committed_changed_paths,
-            working_changed_paths=working_changed_paths if include_worktree else None,
-            include_candidates=include_candidates,
-        )
+        with _workspace_read_scope(
+            root, base_sha, label, clone_dir, database, refresh,
+        ) as (scope, state, build_source):
+            outline, impact, worktree_impact, path_results = query_review_projections(
+                database, repository=label, target_ref=base_sha,
+                paths=tuple(selected), limit=limit, depth=depth,
+                committed_changed_paths=committed_changed_paths,
+                working_changed_paths=working_changed_paths if include_worktree else None,
+                include_candidates=include_candidates, _read_scope=scope,
+            )
         # The overlap operands are the committed diff and, only when selected,
         # actual working path names. All projections use the same BASE records.
         committed_overlap = dict(impact["workspace_impact"])

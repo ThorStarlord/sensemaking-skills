@@ -84,8 +84,17 @@ there is no need to run a separate raw `git status` precheck.
 used for the complete checksum and row-field checks are reused for retrieval in
 ID order. A multi-file context request verifies and loads its snapshot once in
 one read transaction, then applies the unchanged per-path projection and bounds.
+A zero-setup workspace request also retains its cache-admission operand in the
+same read transaction for the selected query, multi-file context, method
+context or review projection. A two-revision comparison verifies each distinct
+index/revision separately; same-revision comparison reuses one checked operand.
+The scope is private to that request and closes on success or failure. It cannot
+accept caller-supplied decoded records or be used for another index or revision.
+Cold builds and explicit refresh still read and verify the persisted result;
+invalid cache admission closes its read transaction before the existing
+rebuild/refusal path. Consumer errors do not trigger cache repair.
 This is not a persistent verification cache or a waiver of the integrity gate;
-separate queries, historical revisions and separately selected base indexes
+separate requests, historical revisions and separately selected base indexes
 still require their own verification. No measured latency claim follows.
 
 **Derived-index integrity:** Every source-pinned query, source audit and indexed
@@ -2087,8 +2096,9 @@ unchanged. Working-only symbol changes are not inspected.
 
 The existing review command composes its product outline, committed and opt-in
 working-path overlap, and independently bounded file contexts from one checked
-BASE operand in one read transaction. Cache admission and separate committed
-source/candidate inquiries retain their own checks. No new inferred semantics,
+BASE operand in one read transaction, sharing its checked cache-admission
+operand. Separate committed source/candidate inquiries retain their own checks.
+No new inferred semantics,
 working-source indexing, or change to review selection and payload limits.
 
 When reviewing an actual committed change, an agent can obtain the baseline
