@@ -51,6 +51,21 @@ Every opportunity is either evidence-backed or explicitly an assumption. Scoring
 
 A hypothesis must be falsifiable. Its validation plan is not evidence that validation occurred. Success/kill thresholds may be proposed, but actual outcome claims require experiment/operational evidence.
 
+## Shared and changed support
+
+A source reference establishes an evidence link, not an independent
+observation. When support changes, preserve the actual inferential
+dependency and the role of that support. Reconsider only the materially
+affected findings, hypotheses, opportunity judgments or learning criteria;
+keep independent or narrower support, and do not promote an untested
+hypothesis to validated. The conditional discovery method describes this
+procedure; existing artifact and admission contracts are unchanged.
+
+The [historical Chess Mentor Engine preflight reanalysis](../normal-use/2026-12-01-pm-evidence-dependency-transfer.md)
+illustrates the distinction between a repository sequencing recommendation,
+a product claim ceiling and unresolved customer-facing hypotheses. It
+does not supply new customer evidence or native PM qualification.
+
 ## Missing evidence
 
 Missing empirical evidence is not automatically a failure to produce a useful artifact. It changes the artifact's claim strength and may create an unresolved question or stop condition.
