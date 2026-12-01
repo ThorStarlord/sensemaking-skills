@@ -1,0 +1,145 @@
+name: Actual paired developmental intervention contrast (execution only)
+on:
+  push:
+    branches: [claude/actual-paired-developmental-intervention-contrast-20261201]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "bfe4d7879bd2e93faa43d4204a05fc7e79e3c9a5"
+      CANDIDATE_A: "f2df721ee165b58daa30bf49ea59faa6a678c1bc"
+      CANDIDATE_B: "33df81c0c08d0d5d88a27576e6909250f973f586"
+      IMPLEMENTATION: "79a9ea6dc1546ad34d4b0a6eac55753b8e770a5b"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.IMPLEMENTATION }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare the two actual Mission II interventions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e . "click==8.5.1" "PyYAML==6.0.4"
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          python - <<'PY'
+          import ast, hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"target"
+          base=os.environ["BASE"]
+          refs={"a":os.environ["CANDIDATE_A"],"b":os.environ["CANDIDATE_B"]}
+          paths=["src/sensemaking_skills/patch_rehearsal.py","src/sensemaking_skills/workspace_knowledge.py"]
+          possibility="poss:possibility-reconsideration-from-change"
+          decision="decision:request-scoped-verified-snapshot-consumption-20261201"
+          claims=[decision,"decision:prospective-claim-set-evidence-20261128"]
+          nominations=["--possibility",possibility,"--decision-focus",decision]
+          for claim in claims:
+              nominations.extend(("--claim-set-evidence",claim))
+          def git(*args):
+              return subprocess.check_output(["git",*args])
+          def digest(value):
+              return hashlib.sha256(value).hexdigest()
+          def blob(ref,path):
+              return git("show",ref+":"+path)
+          patches={}
+          for side,ref in refs.items():
+              patch=root/(side+".patch")
+              patch.write_bytes(git("diff","--no-ext-diff","--no-textconv","--no-renames",base,ref,"--",*paths))
+              patches[side]=str(patch)
+          def invoke(command,args,*,limit=100,ref=base,error=None,nominate=True):
+              args=[sys.executable,"-c","from sensemaking_skills.cli import main; main()","semantic",command,"--repo",str(target),"--ref",ref,"--limit",str(limit),"--json",*(nominations if nominate else []),*args]
+              p=subprocess.run(args,text=True,capture_output=True)
+              if error is not None:
+                  assert p.returncode!=0 and error in p.stderr,(p.returncode,p.stderr,p.stdout[-1000:])
+                  return
+              assert p.returncode==0,(p.stderr,p.stdout[-2000:])
+              result=json.loads(p.stdout)
+              assert result["base_ref"]==base
+              for key in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","semantic_truth_established","action_authorized"):
+                  assert result[key] is False,key
+              return result
+          def single(side,limit=100):
+              r=invoke("patch-rehearsal",["--patch-file",patches[side],"--include-possibility-revisit"],limit=limit)
+              assert r["patch_sha256"]==digest(Path(patches[side]).read_bytes())
+              assert {row["path"] for row in r["files"]}==set(paths)
+              for row in r["files"]:
+                  path=row["path"]
+                  assert row["before_sha256"]==digest(blob(base,path))
+                  assert row["after_sha256"]==digest(blob(refs[side],path))
+                  assert row["python_syntax"]=="PASS"
+              return r
+          def contrast(x="a",y="b",limit=100,**kwargs):
+              return invoke("patch-rehearsal-contrast",["--patch-a",patches[x],"--patch-b",patches[y]],limit=limit,**kwargs)
+          def check_pair(pair,prior):
+              assert pair["selection_performed"] is False
+              for side,r in prior.items():
+                  view=pair["candidate_"+side]
+                  d=r["review"]["decision_focus"]
+                  assert pair["shared_base_decision"]=={k:v for k,v in d.items() if k not in ("working_source_overlap","truncated")}
+                  assert view["decision_working_source_overlap"]==d["working_source_overlap"]
+                  assert view["decision_truncated"]==d["truncated"]
+                  assert view["review_scope"]==r["review"]["review_scope"]
+                  assert view["review_truncated"]==r["review"]["truncated"]
+                  assert view["patch_sha256"]==r["patch_sha256"]
+                  assert view["application"]==r["application"]
+                  assert view["patch_bytes"]==r["patch_bytes"]
+                  assert pair["shared_base_possibility_ecology"]==r["possibility_context"]["possibility_ecology"]
+                  assert view["possibility_patch_path_context"]==r["possibility_context"]["patch_path_context"]
+                  assert view["possibility_context_truncated"]==r["possibility_context"]["truncated"]
+                  assert view["claim_set_evidence"]==r["candidate_claim_set_evidence"]
+                  assert view["claim_set_evidence"]["claim_ids"]==claims
+                  revisit=r["candidate_possibility_revisit"]
+                  assert pair["shared_base_revisit_condition"]=={k:revisit[k] for k in ("possibility_id","condition_source_ref","revisit_when","unparsed_refs","unstructured_text")}
+                  assert view["revisit_assessment"]==revisit["assessment"]
+                  assert view["revisit_coverage_status"]==revisit["coverage_status"]
+                  assert view["revisit_truncated"]==revisit["truncated"]
+                  assert [row[side] for row in pair["reference_contrast"]]==revisit["structured_refs"]
+                  for row in pair["path_contrast"]:
+                      original=next(x for x in r["files"] if x["path"]==row["path"])
+                      assert row[side]=={k:original[k] for k in ("before_sha256","after_sha256","python_syntax")}
+              assert {row["path"] for row in pair["path_contrast"]}==set(paths)
+              assert all(row["contrast"]=="DIFFERENT_CANDIDATE_BYTES" for row in pair["path_contrast"])
+              focus=next(x for x in pair["reference_contrast"] if x["value"].endswith("#run_workspace_review_context"))
+              assert focus["a"]["status"]=="NO_MATCH" and focus["b"]["status"]=="FIRED",focus
+              assert focus["status_contrast"]=="DIFFERENT_REFERENCE_STATUS"
+              assert focus["candidate_definition_source_contrast"]=="DIFFERENT_EXACT_SOURCE"
+              assert focus["candidate_definition_ast_contrast"]=="DIFFERENT_AST_DIGEST"
+              def definition(ref):
+                  path=paths[1]
+                  raw=blob(ref,path)
+                  node=next(x for x in ast.parse(raw).body if isinstance(x,ast.FunctionDef) and x.name=="run_workspace_review_context")
+                  start=min([node.lineno]+[d.lineno for d in node.decorator_list])
+                  end=node.end_lineno
+                  return {"kind":type(node).__name__,"line":start,"end_line":end,"source_sha256":digest(b"".join(raw.splitlines(keepends=True)[start-1:end])),"ast_sha256":digest(ast.dump(node,include_attributes=False).encode("utf-8"))}
+              for side in ("a","b"):
+                  assert focus[side]["definition_pair"]=={"before":definition(base),"after":definition(refs[side])}
+              assert all(row["a"]["reason"]==row["b"]["reason"]=="PATH_NOT_IN_VERIFIED_PATCH"
+                         and row["candidate_definition_source_contrast"]=="NOT_ASSESSED"
+                         for row in pair["reference_contrast"] if row is not focus)
+          ordinary={side:single(side) for side in refs}
+          paired=contrast()
+          check_pair(paired,ordinary)
+          print("ACTUAL_PAIRED_CASE="+json.dumps({"case":"ordinary","reference_contrast":[{"value":r["value"],"a":r["a"]["status"],"b":r["b"]["status"],"comparison":r["status_contrast"],"definition_source":r["candidate_definition_source_contrast"]} for r in paired["reference_contrast"]],"same_path_set":True,"different_candidate_bytes":len(paths),"claim_counts":{side:[{"claim":c["claim_id"],"counts":c["counts"],"status":c["status"]} for c in paired["candidate_"+side]["claim_set_evidence"]["claims"]] for side in refs},"prior_nominated_evidence_equal":True}),flush=True)
+          reversed_pair=contrast("b","a")
+          assert paired["shared_base_decision"]==reversed_pair["shared_base_decision"]
+          assert paired["shared_base_possibility_ecology"]==reversed_pair["shared_base_possibility_ecology"]
+          assert paired["candidate_a"]==reversed_pair["candidate_b"] and paired["candidate_b"]==reversed_pair["candidate_a"]
+          for key in ("path_contrast","reference_contrast"):
+              assert paired[key]==[{**row,"a":row["b"],"b":row["a"]} for row in reversed_pair[key]]
+          low_ordinary={side:single(side,1) for side in refs}
+          low=contrast(limit=1)
+          check_pair(low,low_ordinary)
+          assert low["path_contrast"]==paired["path_contrast"] and low["reference_contrast"]==paired["reference_contrast"]
+          assert all(c["source_paths_omitted"]>0 for side in refs for c in low["candidate_"+side]["claim_set_evidence"]["claims"])
+          contrast("a","a",error="requires distinct patch bytes")
+          contrast(ref="HEAD",error="requires an exact committed BASE SHA")
+          assert not git("-C",str(target),"status","--porcelain").strip()
+          print("ACTUAL_PAIRED_DEVELOPMENTAL_INTERVENTION="+json.dumps({"base":base,"candidates":refs,"implementation":os.environ["IMPLEMENTATION"],"verified_source_pairs":4,"path_contrast_rows":len(paired["path_contrast"]),"structured_reference_rows":len(paired["reference_contrast"]),"independent_claim_judgments":sum(len(paired["candidate_"+side]["claim_set_evidence"]["claims"]) for side in refs),"direct_nominated_evidence_equal":True,"reverse_preserved_operands":True,"minimum_bound_preserved_reference_evidence":True,"claim_omissions_disclosed":True,"refusals":2,"target_clean":True}),flush=True)
+          PY
