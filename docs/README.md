@@ -45,6 +45,13 @@ describe intended maturity, not proof of autonomous behavioral gain.
 concerns experience retention, contextual re-use and learning feedback.
 Neither creates a second semantic controller.
 
+[Skill System — integrated intellectual development](skill-system-intellectual-development.md)
+records the owner-endorsed conceptual distinctions, candidate development
+trajectories and complementary philosophical principle. See
+[Proactive Maximalism](proactive-maximalism.md) for the experimental operating
+philosophy. Neither is required reading for ordinary tasks or an empirical
+qualification of the proposed developmental relationship.
+
 ### Control model and strategy
 `strategic-outer-loop.md`, `policy-hierarchy-v0.md`, `strategic-state-contract.md`,
 `product-thesis-revision.md`, `product-operating-model.md`,

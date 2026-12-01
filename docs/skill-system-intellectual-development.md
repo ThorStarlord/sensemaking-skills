@@ -1,0 +1,247 @@
+# Skill System — integrated intellectual development
+
+**Status:** Owner-endorsed conceptual and developmental orientation (2026-12-01),
+approved for documentation following the divergent exploration and its elaboration.
+The distinctions and proposed development relationship are interpretive guidance
+and a hypothesis for future work, not a new ADR, runtime, ontology schema,
+mandatory methodology, implementation queue, or demonstrated cognitive benefit.
+
+**Source basis:** exploration at `main@bbe05925a87af1e3c8b180aca9c5e7f4377c206b`;
+reconciled for documentation against `main@26d926ead113eb31164efa1d51d233dcd402dc2d`.
+The owner agreed with the recommendations and requested their addition to
+repository documentation. File placement and wording are delegated editorial
+choices. No additional owner decision or construction authorization is inferred.
+
+**Authority:** [ADR 0038](adr/0038-long-horizon-adaptive-strategic-development.md)
+defines reciprocal domain and cognitive development; ADRs
+[0034](adr/0034-ontology-first-adaptive-sensemaking.md),
+[0035](adr/0035-sensemaking-continuous-learning.md) and
+[0036](adr/0036-adaptive-metareasoning-system.md) govern the existing controller,
+learning and metareasoning. [ADR 0029](adr/0029-current-product-boundary.md)
+and target-specific authority govern external action.
+[Proactive Maximalism](proactive-maximalism.md) is an owner-endorsed
+experimental operating philosophy, not a qualified superior methodology.
+
+## 1. Purpose: develop intellectual activity, not a Skill inventory
+
+The Skill System is a distribution and development surface for reusable
+intellectual resources. Its intended value is increasingly capable intellectual
+activity in real endeavors: understanding, discovery, explanation, judgment,
+construction and learning. This is a conceptual interpretation of the existing
+product purpose, not a claim that the system independently improves model weights
+or already demonstrates transferable cognitive improvement.
+
+A capable direct agent with ordinary memory and specialist guidance remains a
+serious comparator. More instructions, methods, records, or reflection may
+increase cost or compliance without improving decisions.
+
+## 2. What a Skill represents
+
+Preserve the distinctions already made in
+[Generative Method Design](../skills/using-sensemaking/references/generative-method-design-v1.md):
+
+| Concept | Role |
+| --- | --- |
+| Purpose | Why the intellectual activity matters. |
+| Responsibility | What question or work is currently warranted. |
+| Cognitive capability | What meaningful intellectual activity the agent can perform. |
+| Intellectual method | A conditional procedure for transforming knowledge, observations and assumptions into an intellectual result. |
+| Skill | A flexible distribution unit for instructions, methods, supporting resources and their use boundaries. |
+| Knowledge and tools | Ground and support intellectual activity; their availability does not establish use. |
+
+A Skill may package a bounded responsibility, a distinct method or a coherent
+family of complementary methods. Flexibility in packaging does not imply
+arbitrary responsibilities, activation boundaries or contracts. A method may
+serve several responsibilities, and a capability may depend on several methods
+without requiring a new standalone Skill.
+
+The [Skill Catalogue](skill-catalogue.md) describes distribution; the
+[contract manifests and domain packs](semantic-architecture/skill-contract-manifests-and-domain-packs.md)
+describe deterministic interfaces, not semantic routing or cognitive quality.
+The single public controller and agent-owned judgment remain unchanged.
+Develop capabilities without assuming new Skills are necessary; change packaging
+without assuming the underlying cognitive capability has changed.
+
+## 3. Scales of development
+
+| Scale | Developmental role | Question |
+| --- | --- | --- |
+| Individual Skills | Packaging and maintenance | Is the relevant guidance accessible, coherent and correct? |
+| Relationships between methods | Intellectual integration | Does one intellectual result alter another's premise, question, evidence requirement or judgment? |
+| Integrated cognitive capabilities | Functional value | What can the beneficiary actually accomplish more effectively? |
+| Cognitive-development trajectories | Long-horizon optimization | How does the capability and its use develop across consequential activity? |
+
+These scales are complementary rather than alternative architectures. Prefer
+beneficiary capability and developmental trajectory as the objects of value,
+while using methods, relationships and packaging as appropriate intervention
+units. No mandatory maturity ladder, capability count or fixed progression
+follows.
+
+For example, causal inquiry may identify a mechanism that changes architectural
+synthesis; a proposed architecture may in turn reveal a previously unexamined
+mechanism. Such enabling, complementary, corrective, generative, transformative
+or substitutive relations are useful only where they change a real intellectual
+result or justified decision. Consecutive invocation is not integration.
+[Adaptive Skill Composition](../skills/using-sensemaking/references/adaptive-skill-composition-v1.md)
+already governs these exchanges. An illustrative integrated capability is
+anticipating the consequences of architectural change, discovering alternatives
+and judging their long-term value, not merely running more analyses.
+
+## 4. Evolution of intellectual methods
+
+Combine three complementary mechanisms:
+
+- **Reviewed shared guidance:** stable, maintained methods, activation/skip
+  conditions, epistemic guards and authority boundaries.
+- **Contextual adaptation:** the active agent applies, adapts, composes or
+  justifiably skips methods for the actual problem; a local departure does not
+  grant permission to change shared guidance.
+- **Reviewed cross-episode learning:** consequential experience may support a
+  conditional lesson, a correction, a new method hypothesis, or rejection.
+  Generalize only with appropriate source grounding, scope and counterevidence.
+
+Distinguish corrective development (an observed limitation warrants a repair)
+from generative development (a compelling prospective opportunity warrants
+inventing or adapting a reusable procedure). The latter is not a diagnosed
+defect or proof of superiority. Local innovations can remain ephemeral; do not
+promote them merely because they exist. Shared revisions require their own
+warrant, authority, verification and review. Use existing SCL, AMS,
+[Method Trial](../skills/using-sensemaking/references/method-trial-v1.md),
+Generative Method Design and conditional maintenance rather than another
+learning store or automatic promotion engine.
+
+## 5. Integrated value: capability, judgment and learning
+
+| Dimension | Intended development |
+| --- | --- |
+| Capability | Expand what the agent can meaningfully understand, discover or accomplish. |
+| Judgment | Improve selection of purposes, questions, methods, conclusions and actions; recognize when direct work or stopping is better. |
+| Learning | Improve the ability to retain, challenge, transfer and develop intellectual activity from experience. |
+
+New capabilities can enlarge the range of useful attempts; judgment can
+allocate those capabilities; experience can inform future capabilities and
+judgment. These are intended reciprocal effects, not an established causal
+loop. AMS regulates present intellectual activity; SCL supports selective
+retention, recall and feedback. The underlying model, receiving context,
+knowledge, tools, method exposure and application all matter.
+
+## 6. Five complementary development trajectories
+
+| Trajectory | Contribution | Principal risk |
+| --- | --- | --- |
+| A — Intellectual expansion | Invent or deepen distinct useful intellectual operations. | Redundant methods, novelty without value. |
+| B — Cognitive integration | Improve decision-changing exchanges among methods. | Compositional complexity or double-counted evidence. |
+| C — Cognitive development | Improve contextual adaptation and later use of qualified experience. | Overgeneralized lessons or unused retention. |
+| D — Cognitive economy | Improve selective access, delivery and effort allocation; consolidate or remove redundancy. | Losing decision-critical guidance or underinvesting in future value. |
+| E — Use-driven development | Pursue worthwhile real outcomes that expose intellectual opportunities and limitations. | Overfitting to a project, confusing successful construction with cognitive superiority. |
+
+**Candidate developmental relationship:** E supplies the environment and
+independently valuable responsibilities; B supplies integrated intellectual
+activity; C supplies a conditional feedback relationship into later work.
+A and D can extend or simplify the available intellectual resources when a
+limitation or compelling opportunity warrants it. This B–C–E relationship is
+a promising interpretation of reciprocal development, not a fixed lifecycle,
+exclusive strategy, or proven reinforcing mechanism.
+
+A and D need not be purely reactive. Proactive opportunities can warrant
+method invention, consolidation or dedicated intellectual-development epics,
+subject to independent value, practical cost, scope and evidence. Compare
+reactive improvement, proactive exploration and concentrated epics rather than
+require a cadence or fabricate method-development work at every increment.
+A single justified direct operation, retained existing method or no-change
+disposition may be best.
+
+An illustrative episode: a real architectural change (E) motivates combined
+dependency, causal and consequence reasoning (B); a missed indirect consumer
+reveals a limitation (C); an adapted tracing procedure (A) and removal of
+redundant steps (D) may then benefit another real change (E). This is a
+hypothetical example, not a completed trial.
+
+Cognitive economy optimizes total consequential effort and value over the
+developmental horizon, including opportunity cost, context delivery,
+maintenance, rework and future rediscovery. It is neither minimum tokens nor
+unbounded investment. Domain-specific intellectual challenges can inform
+general methods through scope-qualified transfer, not by importing domain
+facts or source authority into unrelated targets.
+
+## 7. Intellectual Development Expands the Possible
+
+This [complementary philosophical principle](proactive-maximalism.md#2-foundational-principles)
+articulates the cognitive side of reciprocal development.
+
+Intellectual development can make previously unintelligible relationships
+understandable, previously unimagined alternatives conceivable, and previously
+unmanageable transformations actionable. It can also eliminate apparent
+possibilities by identifying contradictions, infeasibility or lack of value.
+Expansion means a more developed effective horizon of possibility, not an
+increase in the number of imagined options.
+
+Distinguish:
+
+- objective and material conditions of possibility;
+- what is intelligible through available understanding;
+- what can be imagined, generated or discriminated;
+- what is feasible and actionable with available capabilities and authority;
+- what has actually been realized.
+
+These distinctions overlap rather than form a universal nested ladder.
+Intellectual activity does not make an objectively impossible proposition
+possible through imagination. It can discover real affordances, propose
+recombinations and enable interventions. Construction may then transform the
+conditions themselves, producing new intellectual questions and further
+opportunities. The subject and object of activity can develop reciprocally.
+
+**Continuous Construction is the Probe** expresses how real productive work
+develops and tests understanding. **Maximize Cumulative Development** expresses
+the developmental end. **The Epic is the Unit of Optimization** expresses the
+strategic horizon. **Construction Expands the Possible** expresses the material
+and creative contribution of realized capabilities. **Intellectual Development
+Expands the Possible** expresses the complementary cognitive and creative
+contribution of developing intelligence.
+
+## 8. Reconcile with actual repository development
+
+The [first intellectual method epic reconciliation](../artifacts/history/2026-12-01-integrated-intellectual-method-development-reconciliation.md)
+records five conditional method cycles, including systemic, causal,
+dialectical and integrated generative reasoning. The
+[use-driven epic reconciliation](../artifacts/history/2026-12-01-use-driven-integrated-intellectual-development-reconciliation.md)
+records source-grounded decision comparisons, and the
+[three-epic reconciliation](../artifacts/history/2026-12-01-reciprocal-intellectual-development-three-epic-reconciliation.md)
+records capability-origin discovery and temporal evolution with narrow observed
+mechanical evidence. These are existing contributions to A–E, not evidence
+that a new Skill System runtime or new method portfolio is required.
+
+The latter reconciliation explicitly favors independently worthwhile
+beneficiary work, preserves direct alternatives, and warns against additional
+projection or doctrine by default. Same-agent source-level application and
+successful product construction are distinct from independent cognitive
+benefit, total-cost advantage, causation and cross-repository transfer.
+
+For any consequential future claim, separate authored guidance, delivery,
+actual exposure, actual application or justified skip, decision influence,
+observed domain outcome, comparative advantage and longitudinal benefit.
+Qualification scales to the claim; ordinary useful authorized construction
+does not need to wait for unavailable independent qualification.
+
+## 9. Open questions and prospective responsibilities
+
+The orientation is compatible with ADR 0038; its technical realization remains
+open. Investigate where consequential questions warrant it:
+
+- How can the agent discover and combine relevant intellectual capabilities
+  without overloading the entrypoint or adding another semantic controller?
+- What kinds of generative method innovation create sufficiently compelling
+  intellectual opportunities beyond correcting observed failures?
+- How should local experience and reviewed shared guidance complement one
+  another without overfitting, premature promotion or repetitive rediscovery?
+- When is a dedicated intellectual-development epic more useful than
+  integration, adaptation or direct work in a real beneficiary endeavor?
+
+Possible next responsibilities include conceptual/ontological depth (reconcile
+the distinctions with actual semantic contracts without presuming a schema
+change), convergent evaluation of the five trajectories and B–C–E relationship,
+or an independently warranted use-driven epic. These are not an authorized
+backlog, selected Level-3 path or Level-4 revision. Review the current
+reconciliation and relevant sources at the time of selection; no protected
+authority, release, implementation, other-repository write or independent
+qualification follows from this documentation.
