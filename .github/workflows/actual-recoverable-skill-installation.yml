@@ -65,7 +65,7 @@ jobs:
                       + ("        if self.name=='previous': raise OSError('controlled rollback failure')\n" if fault=="rollback" else "")
                       + "    return _rename(self,target)\nPath.rename=rename\n"
                   )
-              env={**os.environ,"PYTHONPATH":str(source/"src")}
+              env={**os.environ,"PYTHONPATH":str(source/"src"),"PYTHONDONTWRITEBYTECODE":"1"}
               p=subprocess.run([sys.executable,"-c",prelude+"from sensemaking_skills.cli import main; main()",
                                 "setup-skills","--target","custom","--skills-dir",str(dest),"--profile","entrypoint",*flags],
                                cwd=source,env=env,text=True,capture_output=True)
