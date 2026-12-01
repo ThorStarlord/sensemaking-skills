@@ -258,6 +258,50 @@ def _workspace_read_scope(
         yield scope, "built", source
 
 
+def _query_rehearsal_claim_records(
+    database: Path, repository: str, sha: str, claim_ids: tuple[str, ...],
+    limit: int, scope: _VerifiedRead,
+) -> dict[str, dict | None]:
+    """Read exact nominated BASE claims from one checked operand."""
+    records: dict[str, dict | None] = {}
+    for claim_id in claim_ids:
+        try:
+            query = query_knowledge(
+                database, repository=repository, target_ref=sha,
+                operation="explain", subject=claim_id, limit=limit,
+                _read_scope=scope,
+            )
+        except ValueError as exc:
+            if str(exc) != "claim id not found in selected revision; NOT ASSESSED":
+                raise
+            records[claim_id] = None
+        else:
+            record = next((row for row in query["claims"] if row["id"] == claim_id), None)
+            if record is None:
+                raise ValueError("exact claim evidence query omitted its requested subject")
+            records[claim_id] = record
+    return records
+
+
+def _read_rehearsal_claim_records(
+    checkout: Path, sha: str, label: str, claim_ids: tuple[str, ...],
+    limit: int, review_index_path: str,
+) -> dict[str, dict | None]:
+    """Re-admit the exact disposable review index once for a nominated set."""
+    clone_dir, database = _cache_paths(checkout, checkout.parent / "rehearsal-index", sha)
+    if str(database) != review_index_path:
+        raise ValueError("claim evidence context did not preserve the exact BASE review index")
+    try:
+        with _workspace_read_scope(
+            checkout, sha, label, clone_dir, database, False,
+        ) as (scope, _, _):
+            return _query_rehearsal_claim_records(
+                database, label, sha, claim_ids, limit, scope,
+            )
+    except sqlite3.Error as exc:
+        raise ValueError(f"cannot read cache file {database}: {exc}; retry with --refresh") from exc
+
+
 def _normalize_path(text: str) -> str:
     value = text.replace("\\", "/")
     if value.startswith("./"):
