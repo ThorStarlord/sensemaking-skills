@@ -702,6 +702,38 @@ def run_method_context(
         raise ValueError(f"cannot read cache file {database}: {exc}; retry with --refresh") from exc
 
 
+class _SharedWorkspaceChangesTarget:
+    """One lazily admitted committed TARGET for an explicit multi-receipt request.
+
+    A caller-owned ExitStack closes the read transaction. Base operands stay
+    independent; no record or trust is retained across requests.
+    """
+
+    def __init__(self, stack: ExitStack):
+        self._stack = stack
+        self._identity: tuple[Path, str, str, Path, Path] | None = None
+        self._scope: _VerifiedRead | None = None
+
+    def acquire(
+        self, root: Path, sha: str, label: str, clone_dir: Path, database: Path,
+    ) -> tuple[_VerifiedRead, str, str | None]:
+        identity = (root, sha, label, clone_dir, database)
+        if self._identity is not None and self._identity != identity:
+            raise ValueError("shared changes target must preserve the exact workspace index and revision")
+        if self._scope is None:
+            scope, state, source = self._stack.enter_context(
+                _workspace_read_scope(root, sha, label, clone_dir, database, False)
+            )
+            self._identity, self._scope = identity, scope
+            return scope, state, source
+        self._scope.checked(database, label, sha)
+        try:
+            os.utime(database, None)
+        except OSError:
+            pass
+        return self._scope, "reused", None
+
+
 def run_workspace_changes(
     *, repo: str | Path, base_ref: str, ref: str = "HEAD",
     repository: str | None = None, index_dir: str | Path | None = None,
@@ -713,6 +745,7 @@ def run_workspace_changes(
     goal_opportunity_focus: str | None = None,
     include_goal_capability_evolution: bool = False,
     capability_opportunity_focus: str | None = None,
+    _shared_target: _SharedWorkspaceChangesTarget | None = None,
 ) -> dict[str, Any]:
     """Compare two committed semantic snapshots without manual multi-revision setup.
 
@@ -723,6 +756,8 @@ def run_workspace_changes(
     """
     if not 1 <= limit <= 250:
         raise ValueError("changes limit must be 1..250")
+    if _shared_target is not None and (refresh or not isinstance(_shared_target, _SharedWorkspaceChangesTarget)):
+        raise ValueError("shared changes target requires an internal non-refresh comparison")
     _validate_ref_text(base_ref)
     _validate_ref_text(ref)
     repo_dir = Path(repo).expanduser().resolve()
@@ -738,11 +773,20 @@ def run_workspace_changes(
     clone_dir, database = _cache_paths(root, index_dir, sha)
     try:
         with ExitStack() as stack:
-            base_scope, base_state, base_source = stack.enter_context(
-                _workspace_read_scope(root, base_sha, label, base_dir, base_db, refresh)
-            )
+            if _shared_target is not None and base_sha == sha:
+                base_scope, base_state, base_source = _shared_target.acquire(
+                    root, sha, label, clone_dir, database
+                )
+            else:
+                base_scope, base_state, base_source = stack.enter_context(
+                    _workspace_read_scope(root, base_sha, label, base_dir, base_db, refresh)
+                )
             if base_sha == sha:
                 scope, state, build_source = base_scope, base_state, base_source
+            elif _shared_target is not None:
+                scope, state, build_source = _shared_target.acquire(
+                    root, sha, label, clone_dir, database
+                )
             else:
                 scope, state, build_source = stack.enter_context(
                     _workspace_read_scope(root, sha, label, clone_dir, database, refresh)

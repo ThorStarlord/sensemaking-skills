@@ -105,6 +105,43 @@
         "scope": "Exact historical and replacement source checkouts, two real OS write failures, two controlled filesystem rename failures, isolated roots; three source worktrees clean.",
         "claim_ceiling": "Observed real failure and controlled recovery, not an independent user incident or general durability guarantee."
       }
+    },
+    {
+      "id": "cap:recoverable-derived-cache-refresh",
+      "kind": "capability",
+      "statement": "Explicit workspace refresh stages and verifies a replacement derived SQLite snapshot before replacing the previous file, and separately re-admits the canonical path for the query; a sidecar or linked/nonregular destination is refused.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/workspace_knowledge.py",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-recoverable-derived-cache-refresh.md",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Actual #1168 run 46699683224 fixed target, 3,960,832-byte cache, OS write failure, unchanged previous bytes and warm query, successful retry, corrupted-cache repair and real rollback-journal refusal.",
+        "claim_ceiling": "Scoped Linux derived cache operational recovery, not concurrency, crash durability, persistent trust or independent benefit."
+      }
+    },
+    {
+      "id": "observation:actual-recoverable-cache-refresh-20261201",
+      "kind": "observation",
+      "statement": "Actual 46699683224 showed the legacy refresh lost previous cache bytes and next query built, while staged refresh preserved exact previous bytes and reused the complete warm query; both successful refresh results matched apart from isolated path.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-01-recoverable-derived-cache-refresh.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-recoverable-derived-cache-refresh.md",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "source_revision": "26d926ead113eb31164efa1d51d233dcd402dc2d",
+        "scope": "Fixed target, isolated caches and real OS write restriction; actual journal refusal and corrupted cache repair; clean checkouts.",
+        "claim_ceiling": "Observed scoped operational result, not general durability or measured total cost."
+      }
     }
   ],
   "relations": [
@@ -314,6 +351,45 @@
         "file:INSTALLATION.md",
         "file:GETTING_STARTED.md",
         "file:artifacts/history/2026-12-01-value-generative-recoverable-skill-installation.md"
+      ]
+    },
+    {
+      "id": "rel:recoverable-derived-cache-refresh-component",
+      "subject": "cap:recoverable-derived-cache-refresh",
+      "predicate": "implemented_by",
+      "object": "component:semantic-cli",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-recoverable-derived-cache-refresh.md",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:recoverable-derived-cache-refresh-goal",
+      "subject": "cap:recoverable-derived-cache-refresh",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-recoverable-derived-cache-refresh.md",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:recoverable-derived-cache-refresh-observation",
+      "subject": "observation:actual-recoverable-cache-refresh-20261201",
+      "predicate": "references",
+      "object": "cap:recoverable-derived-cache-refresh",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-recoverable-derived-cache-refresh.md",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
       ]
     }
   ]
