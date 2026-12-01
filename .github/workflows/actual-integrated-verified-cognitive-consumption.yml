@@ -1,0 +1,139 @@
+name: Actual integrated verified cognitive consumption
+on:
+  push:
+    branches: [verify/beneficiary-verified-consumption-integrated-20261201]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare actual pinned installed consumers and cache integrity behavior
+        shell: bash
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/actual-target" 078b8c04917f6c509d32a39ffb53452fb6966850
+          for mode in old new; do
+            if [ "$mode" = old ]; then ref=078b8c04917f6c509d32a39ffb53452fb6966850; else ref=9a59421ddad6385dc2fa51db9be3e81c8fe3a023; fi
+            python -m venv "$RUNNER_TEMP/$mode"
+            "$RUNNER_TEMP/$mode/bin/python" -m pip install 'click==8.5.1' 'PyYAML==6.0.4' "git+file://$GITHUB_WORKSPACE@$ref"
+          done
+          cd "$RUNNER_TEMP"
+          cat > compare_consumption.py <<'PY'
+          import os, sys, json, subprocess, sqlite3
+          from pathlib import Path
+          from collections import Counter
+          from unittest.mock import patch
+          from sensemaking_skills.semantic_architecture import knowledge_store as store
+          from sensemaking_skills import workspace_knowledge as wk
+          mode=sys.argv[1]
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"actual-target"
+          ref="078b8c04917f6c509d32a39ffb53452fb6966850"
+          prior="d19bb5f4a059f2504da2daafaf6d025be5178740"
+          implementation={"old":ref,"new":"9a59421ddad6385dc2fa51db9be3e81c8fe3a023"}[mode]
+          assert implementation in subprocess.check_output([sys.executable,"-m","sensemaking_skills.cli","--version"],text=True)
+          cache=root/"shared-index"
+          common=dict(repo=target,ref=ref,index_dir=cache)
+          cap="cap:shared-snapshot-source-fingerprint-acquisition"
+          goal="goal:domain-general-cognitive-development"
+          lesson="lesson:conditional-method-2026-11-28-fixed-target-comparison"
+          paths=("src/sensemaking_skills/semantic_architecture/knowledge_store.py","src/sensemaking_skills/workspace_knowledge.py")
+          wk.run_workspace_query(**common,operation="snapshot",refresh=True)
+          wk.run_workspace_query(repo=target,ref=prior,index_dir=cache,operation="snapshot",refresh=True)
+          original=store._snapshot_payloads
+          results={}
+          def measured(name,call,expected=None):
+              counts=Counter()
+              rows=Counter()
+              def traced(conn,repository,target_ref):
+                  s,p=original(conn,repository,target_ref)
+                  counts[target_ref]+=1
+                  rows[target_ref]+=len(p["claims"])+len(p["relations"])
+                  return s,p
+              with patch.object(store,"_snapshot_payloads",traced):
+                  result=call()
+              if expected is not None:
+                  assert sum(counts.values())==expected,(name,counts)
+              results[name]=dict(counts=counts,rows=rows)
+              (root/f"{mode}-{name}.json").write_text(json.dumps(result,sort_keys=True,separators=(",",":"),ensure_ascii=False),encoding="utf-8")
+              print("ACTUAL_VERIFIED_CONSUMPTION",mode,name,json.dumps(results[name],sort_keys=True),flush=True)
+              return result
+          cases={
+              "snapshot":lambda:wk.run_workspace_query(**common,operation="snapshot"),
+              "explain":lambda:wk.run_workspace_query(**common,operation="explain",subject=cap,limit=100),
+              "search":lambda:wk.run_workspace_query(**common,operation="search",query_text="snapshot fingerprint",limit=25),
+              "one_path":lambda:wk.run_workspace_query(**common,operation="context-for",paths=paths[:1],limit=25),
+              "two_paths":lambda:wk.run_workspace_query(**common,operation="context-for",paths=paths,limit=25),
+              "method":lambda:wk.run_method_context(**common,question="Use exact fixed-target comparisons",nominated_lesson_ids=(lesson,),source_paths=paths),
+              "review":lambda:wk.run_workspace_review_context(**common,base_ref=prior,explicit_paths=paths,limit=25),
+              "changes":lambda:wk.run_workspace_changes(**common,base_ref=prior,goal_opportunity_focus=goal,include_goal_capability_evolution=True),
+              "same_ref":lambda:wk.run_workspace_changes(**common,base_ref=ref,claim_focus=cap),
+              "reverse":lambda:wk.run_workspace_changes(repo=target,ref=prior,index_dir=cache,base_ref=ref,claim_focus=cap),
+          }
+          for name,call in cases.items():
+              expected=(4 if name in {"changes","reverse"} else 3 if name=="same_ref" else 2) if mode=="old" else (2 if name in {"changes","reverse"} else 1)
+              result=measured(name,call,expected)
+              if name=="method":
+                  assert result["nominated_methods"]["results"][0]["status"]=="PROJECTED"
+          warm=cases["snapshot"]()
+          db=Path(warm["workspace_index"]["index_path"])
+          label=warm["repository"]
+          # Direct explicit-index consumer still verifies the actual stored operand.
+          measured("explicit",lambda:store.query_knowledge(db,repository=label,target_ref=ref,operation="explain",subject=cap,limit=100),1)
+          refreshed=measured("refresh",lambda:wk.run_workspace_query(**common,operation="snapshot",refresh=True),1)
+          assert refreshed["digest"]==warm["digest"]
+          assert refreshed["workspace_index"]["index_state"]=="built"
+          # Consumer-level failure must not be interpreted as a corrupt cache.
+          with patch.object(wk,"_snapshot_for",side_effect=AssertionError("unexpected rebuild")):
+              try:
+                  wk.run_workspace_query(**common,operation="explain",subject="claim:nonexistent-on-actual-target")
+              except ValueError as exc:
+                  assert "claim id not found" in str(exc),str(exc)
+              else: raise AssertionError("missing claim was accepted")
+          assert cases["snapshot"]()["workspace_index"]["index_state"]=="reused"
+          # Alter an actual derived row, not a synthetic index or target source.
+          with sqlite3.connect(db) as conn:
+              conn.execute("UPDATE claims SET statement=statement || ' altered' WHERE repository=? AND target_ref=? AND id=?",(label,ref,cap))
+          for name,call in (("explicit",lambda:store.query_knowledge(db,repository=label,target_ref=ref,operation="snapshot")),("workspace",cases["snapshot"])):
+              try: call()
+              except ValueError as exc:
+                  assert "integrity" in str(exc) or "digest" in str(exc),str(exc)
+                  if name=="workspace": assert "--refresh" in str(exc)
+                  print("ACTUAL_CORRUPTED_CACHE_REFUSED",mode,name,str(exc),flush=True)
+              else: raise AssertionError("corrupted cache accepted")
+          recovered=wk.run_workspace_query(**common,operation="snapshot",refresh=True)
+          assert recovered["digest"]==warm["digest"]
+          assert cases["snapshot"]()["workspace_index"]["index_state"]=="reused"
+          if mode=="new":
+              # Reuse a live checked scope only at its exact index/repository/ref.
+              with store._verified_read_scope(db,repository=label,target_ref=ref) as scope:
+                  for wrong_db,wrong_label,wrong_ref in ((db,label,prior),(db,label+"-other",ref),(db.with_name("different.sqlite"),label,ref)):
+                      try: store.query_knowledge(wrong_db,repository=wrong_label,target_ref=wrong_ref,operation="snapshot",_read_scope=scope)
+                      except ValueError as exc: assert "does not match" in str(exc),str(exc)
+                      else: raise AssertionError("misbound scope accepted")
+              try: store.query_knowledge(db,repository=label,target_ref=ref,operation="snapshot",_read_scope=scope)
+              except ValueError as exc: assert "closed" in str(exc),str(exc)
+              else: raise AssertionError("closed scope accepted")
+              print("ACTUAL_SCOPE_IDENTITY_AND_LIFETIME_REFUSALS",4,flush=True)
+          assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
+          (root/f"{mode}-metrics.json").write_text(json.dumps(results,sort_keys=True),encoding="utf-8")
+          PY
+          "$RUNNER_TEMP/old/bin/python" compare_consumption.py old
+          "$RUNNER_TEMP/new/bin/python" compare_consumption.py new
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path.cwd()
+          old=json.loads((root/"old-metrics.json").read_text())
+          new=json.loads((root/"new-metrics.json").read_text())
+          for name in old:
+              assert (root/f"old-{name}.json").read_bytes()==(root/f"new-{name}.json").read_bytes(),name
+              print("ACTUAL_FULL_PAYLOAD_EQUIVALENT",name,"reads",sum(old[name]["counts"].values()),sum(new[name]["counts"].values()),"rows",sum(old[name]["rows"].values()),sum(new[name]["rows"].values()))
+          print("ACTUAL_EQUAL_PAYLOADS",len(old))
+          PY
