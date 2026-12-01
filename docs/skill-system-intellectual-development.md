@@ -164,6 +164,14 @@ unbounded investment. Domain-specific intellectual challenges can inform
 general methods through scope-qualified transfer, not by importing domain
 facts or source authority into unrelated targets.
 
+The [reciprocal domain development assessment](normal-use/2026-12-01-reciprocal-domain-opportunity-assessment.md)
+applies the PM distinction between beneficiary opportunity, solution and
+learning evidence to actual Sensemaking method-recognition and creative
+possibility work, and transfers possibility-driven discovery back into
+the PM Opportunity Tree. The two adaptations retain different domain
+meanings and no new universal profile. This is an authored same-agent
+developmental result, not an independently qualified cognitive effect.
+
 ## 7. Intellectual Development Expands the Possible
 
 This [complementary philosophical principle](proactive-maximalism.md#2-foundational-principles)

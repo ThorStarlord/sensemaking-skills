@@ -163,6 +163,25 @@ composition, simplification and a genuinely new procedure. Preserve a
 counterexample and a condition where the proposed operation would not help.
 Select shared guidance changes only with their own warrant and authority.
 
+When a beneficiary-level gap is ambiguous, borrow the functional distinction
+between an observed job/friction, a proposed intervention and a learning
+test from discovery-oriented domains. Recover the actual activity and the
+transition where it appears to stop short. For example, locating relevant
+guidance, obtaining suitable source context, recognizing applicability,
+using or adapting a procedure, and producing the intended domain result
+are distinguishable activities; these are examples, not required stages.
+Map the available observation to the transition it actually witnesses.
+Compare alternative explanations for that same difficulty and the nearest
+discriminating observation; an absence in a trace need not mean the
+activity failed. A repaired delivery barrier does not establish that
+recognition was the bottleneck or that the downstream activity improved.
+Conversely an uncertain downstream outcome need not make a real delivery
+repair worthless. Choose the independently useful intervention, inquiry
+or justified stop on those grounds, not on the ease of producing a new
+method artifact. Skip this decomposition when the local difficulty and
+appropriate response are already clear. No new activity record, metrics,
+automatic diagnosis or comparative-benefit claim is required.
+
 Across actual episodes, compare the earlier and later intellectual
 responsibility, procedure, exposure, use, outcome and evidence. Distinguish
 a changed available repertoire, observed changed application, changed

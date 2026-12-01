@@ -22,6 +22,28 @@ When prior work exists, identify the **report-file revision** separately from th
 
 **When explanations are the targets:** a source-qualified explanatory `Hypothesis` can be the original typed operand of a *diagnostic evidence-adequacy* assessment. Keep its common source-observed explanandum, proposed mechanism, source-specific support/counterevidence, assumptions and unresolved cause separate from an expression or future it may inspire. This is an authored `Claim`/`AssessmentJudgment` about an explanation, **not** an executable change to `ComparativeJudgment evaluates` endpoints. Do not mix its evidential fit with the novelty/desirability of a `CandidateExpression` or `ProductPossibility`; a hypothesis count does not measure breadth of product ends. A proposed discriminating observation answers *what would tell explanations apart*; a `ProposedInquiryApproach` additionally answers *how and at what evidence/access cost to observe it*. Neither means the check was executed. Preserve independent historical explanation and assessment revisions if either changes. Use this only when the current question warrants it; pure possibility assessment needs no abductive prepass.
 
+### When a domain's opportunity is not a product possibility
+
+A discovery artifact may call a beneficiary problem, need or aspiration an
+"opportunity"; the retained ProductPossibility describes a potential future
+product state, capability or direction. When comparing or transferring
+between these representations, identify the roles rather than translate
+the labels: intended beneficiary outcome, present or hypothesized need or
+new desired activity, candidate realization, and observation or proposed
+learning test. One need may admit several futures; a future may enable
+several needs or reveal a previously unconsidered end. Do not require an
+observed pain point before representing a genuinely novel hypothetical
+future. Do not infer a validated need or realized value from implementation
+of one future or from a feasible learning test.
+
+Where a domain distinction changes a choice, compare the same need served
+by different realizations, a new end that changes the frame, and the next
+evidence that could actually distinguish them. Preserve both source
+identities and the original claim roles. A shared word, goal link or
+artifact field does not establish semantic equivalence. This is a
+conditional comparison lens, not an additional ontology class, mapping
+engine, fixed opportunity tree or mandatory domain-method invocation.
+
 ## 2. Shared judgment envelope
 
 Preserve these meanings where consequential: assessment question and purpose; source corpus and revisions; typed target identity; beneficiary/end/time/authority frame; evaluated criterion; assessor/date; stated grounds and counterevidence; uncertainty and unexamined areas; conditional conclusion; reconsideration conditions; and reason to stop.
