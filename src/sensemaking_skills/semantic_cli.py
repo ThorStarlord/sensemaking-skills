@@ -498,7 +498,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Explicit repository label; otherwise derived from origin or the checkout directory")
     @click.option("--index-dir", "index_dir", type=click.Path(path_type=Path), default=None,
                   help="Derived cache directory outside the checkout (default: per-user cache)")
-    @click.option("--refresh", is_flag=True, help="Delete the cached snapshot file for this commit and rebuild it")
+    @click.option("--refresh", is_flag=True, help="Build and verify a replacement for this commit's cached snapshot before publishing it")
     @click.option("--json", "output_json", is_flag=True)
     def semantic_workspace_query(
         paths: tuple[str, ...], operation: str, subject: str | None, search_terms: tuple[str, ...],
@@ -570,7 +570,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--index-dir", "index_dir", type=click.Path(path_type=Path), default=None,
                   help="Derived cache directory outside the checkout (default: per-user cache)")
     @click.option("--refresh", is_flag=True,
-                  help="Delete the cached snapshot file for this commit and rebuild it")
+                  help="Build and verify a replacement for this commit's cached snapshot before publishing it")
     @click.option("--inspection-focus", is_flag=True,
                   help="Separate focal test-body syntax from broader authored verification candidates (requires --json)")
     @click.option("--json", "output_json", is_flag=True)

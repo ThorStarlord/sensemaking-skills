@@ -12,6 +12,7 @@ import hashlib
 import os
 import re
 import sqlite3
+import tempfile
 from collections.abc import Iterator
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
@@ -208,6 +209,48 @@ def _prune(clone_dir: Path, keep: Path) -> None:
             pass
 
 
+def _check_refresh_destination(database: Path) -> None:
+    """Refuse linked/non-file destinations and SQLite sidecar conflicts."""
+    if database.is_symlink() or (
+        os.path.normcase(str(database.resolve())) != os.path.normcase(str(database))
+    ) or (database.exists() and not database.is_file()):
+        raise ValueError(f"refusing non-regular or linked refresh destination: {database}")
+    for suffix in ("-journal", "-wal", "-shm"):
+        sidecar = database.with_name(database.name + suffix)
+        if sidecar.exists() or sidecar.is_symlink():
+            raise ValueError(
+                f"cannot refresh cache with a SQLite sidecar present: {sidecar}; "
+                "close other cache users and retry, or select a separate --index-dir"
+            )
+
+
+def _publish_refreshed_snapshot(
+    root: Path, sha: str, label: str, clone_dir: Path, database: Path,
+    snapshot: KnowledgeSnapshot,
+) -> None:
+    """Build and verify a fresh derived cache before replacing its old name.
+
+    This is a single-file publication boundary for explicit refresh, not a
+    locking protocol for concurrent SQLite writers or a durability guarantee.
+    Re-admit the canonical path separately for the actual request.
+    """
+    _check_refresh_destination(database)
+    with tempfile.TemporaryDirectory(prefix=".refresh-", dir=clone_dir) as staging:
+        candidate = Path(staging) / database.name
+        store_snapshot(candidate, snapshot, source_root=root)
+        with _verified_read_scope(candidate, repository=label, target_ref=sha):
+            pass
+        _check_refresh_destination(candidate)
+        _check_refresh_destination(database)
+        try:
+            os.replace(candidate, database)
+        except OSError as exc:
+            raise ValueError(
+                f"cannot publish refreshed cache file {database}: {exc}; "
+                "close other cache users and retry, or select a separate --index-dir"
+            ) from exc
+
+
 @contextmanager
 def _workspace_read_scope(
     root: Path, sha: str, label: str, clone_dir: Path, database: Path, refresh: bool,
@@ -218,12 +261,13 @@ def _workspace_read_scope(
     On warm admission, retain the same read transaction and verified rows.
     If admission fails, close it before the existing rebuild/refusal path.
     Consumer errors are not admission failures and must not trigger rebuilds.
+    Explicit refresh stages and verifies a replacement before publication.
     """
-    if refresh and database.exists():
-        database.unlink()
     existed = database.exists()
+    if refresh:
+        _check_refresh_destination(database)
     with ExitStack() as stack:
-        if existed:
+        if existed and not refresh:
             try:
                 scope = stack.enter_context(
                     _verified_read_scope(database, repository=label, target_ref=sha)
@@ -243,14 +287,17 @@ def _workspace_read_scope(
             root, sha, label,
             include_js_module_imports=include_js_module_imports, max_js_imports=max_js_imports,
         )
-        try:
-            store_snapshot(database, snapshot, source_root=root)
-        except ValueError as exc:
-            if existed:
-                raise ValueError(
-                    f"cannot store into existing cache file {database}: {exc}; retry with --refresh"
-                ) from exc
-            raise
+        if refresh:
+            _publish_refreshed_snapshot(root, sha, label, clone_dir, database, snapshot)
+        else:
+            try:
+                store_snapshot(database, snapshot, source_root=root)
+            except ValueError as exc:
+                if existed:
+                    raise ValueError(
+                        f"cannot store into existing cache file {database}: {exc}; retry with --refresh"
+                    ) from exc
+                raise
         _prune(clone_dir, database)
         scope = stack.enter_context(
             _verified_read_scope(database, repository=label, target_ref=sha)

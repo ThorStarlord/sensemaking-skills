@@ -442,7 +442,7 @@ Facts that bound its use:
   `knowledge-build` and `knowledge-query` with an explicit `--db` for it.
 - Options: `--ref REV` (rejected when it starts with `-` or contains whitespace or
   control characters), `--repository LABEL`, `--index-dir DIR` (must lie outside
-  the checkout), `--refresh` (delete this commit's cache file and rebuild it) and
+  the checkout), `--refresh` (stage, verify and publish a rebuilt cache for this commit) and
   `--repo DIR` (any directory inside the working tree).
 - Cost: the first call for a commit builds the index; a dirty tree uses the
   temporary-worktree path, which takes on the order of 15 seconds on the development
@@ -450,6 +450,16 @@ Facts that bound its use:
 - Cache trust: a reused cache file is trusted as written and is not re-verified
   against Git. Anyone who can write to the index directory can alter answers, so keep
   the default per-user location or a private directory, and use `--refresh` when in doubt.
+- Recoverable explicit refresh: the new snapshot is stored in a unique temporary
+  directory on the cache filesystem and checked for complete persisted-snapshot
+  integrity before replacing the previous file. A failed build or failed
+  prepublication check does not deliberately remove the previous cache. The
+  canonical path is verified again for the actual request. This does not admit
+  stale/corrupt bytes as evidence or change the default warm/cold cache path.
+  A linked/non-file destination or a SQLite journal/WAL/shared-memory sidecar
+  is refused; close other users of the cache or use a separate private
+  `--index-dir`. This is per-file publication, not a concurrent-writer lock,
+  multi-revision transaction, crash-durability or uninterrupted-reader guarantee.
 - Claim ceiling: this is construction evidence that the command exists and returns
   source-pinned answers. Whether agents consult reviewed records earlier because of
   it is NOT TESTED.
