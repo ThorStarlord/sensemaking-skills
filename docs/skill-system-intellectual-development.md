@@ -223,7 +223,26 @@ observed domain outcome, comparative advantage and longitudinal benefit.
 Qualification scales to the claim; ordinary useful authorized construction
 does not need to wait for unavailable independent qualification.
 
-## 9. Open questions and prospective responsibilities
+## 9. Intellectual Method Portfolio
+
+Owner-endorsed continuation (2026-12-01): maintain the
+[portable Intellectual Method Portfolio](../skills/using-sensemaking/references/intellectual-method-portfolio-v1.md)
+as an explicit conceptual component of the Skill System, independent of package
+boundaries. Its foundational orientation is **Skills Are the Means; Cognitive
+Development Is Their End**, scoped to the Skill System; the broader product
+purpose remains reciprocal domain and cognitive development. Complementary
+principles: cognitive capabilities are the unit of functional value,
+intellectual methods are conditionally composable, and cognitive-development
+trajectories are the long-horizon unit of optimization.
+
+The portfolio reconciles activities, methods, outputs, evaluative purposes and
+responsibilities; it does not add a second ontology, registry, controller or
+mandatory lifecycle. Review, explore and build together where actual value
+warrants it. See [Priority Framing](../skills/using-sensemaking/references/priority-framing-v1.md)
+for the new bounded operation addressing the basis of priority, not a ranking
+engine. The status of a method's source and its use remain distinct.
+
+## 10. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains
 open. Investigate where consequential questions warrant it:

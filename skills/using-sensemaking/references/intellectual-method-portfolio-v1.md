@@ -1,0 +1,153 @@
+# Intellectual Method Portfolio v1
+
+**Role:** maintained, portable conceptual navigation of intellectual procedures
+available to the active `using-sensemaking` agent. Use for an explicit portfolio
+review, discovery of a better method, or when a consequential gap/composition
+cannot be resolved by the ordinary reference selector. **Skip** for adequately
+settled direct work. This is not a second selector, routing table, Skill
+registry, required reading, maturity ranking, or execution authorization.
+
+**Source status:** source-reviewed guidance at repository baseline
+`7fb0aba7f0ef92b81b11f35cf052b54f12940298`, with the Priority Framing profile introduced alongside this
+portfolio. Distribution and actual application are distinct from source
+availability. The map is intentionally purpose-relative, not an exhaustive
+audit of all 52 packaged Skills, every reference or behavioral effectiveness.
+
+## 1. Distinguish what is being developed
+
+A Skill is a flexible distribution unit; a method is a reusable intellectual
+operation; a responsibility is the particular warranted activity; an integrated
+capability is what the beneficiary can accomplish; a developmental trajectory
+is how that capability develops across work. An evaluative purpose, output,
+provisional preference and selected authorized action are different objects.
+
+**Skills are the means; developed intellectual activity is their end.**
+Within the Skill System, evaluate packaging by its contribution to capability,
+judgment and learning. This does not subordinate independently valuable domain
+construction to cognitive development: the wider product purpose is reciprocal
+development. Cognitive capabilities are the unit of functional value; methods
+are conditionally composable; developmental trajectories are the horizon for
+optimization. Intellectual development expands the effective horizon of
+possibility, including discriminating illusory possibilities from credible ones.
+
+The portfolio names intellectual procedures and their current source homes,
+not a separate method ontology, ranking or required sequence. Interpret each
+source in its own scope. A method explicitly usable as a bounded reference
+under the controller is not the same as invoking a specialist to produce its
+contracted artifact. Do not bypass a specialist's contract when undertaking
+that responsibility. An ordinary response may be enough.
+
+## 2. Orientation and grounding
+
+| Method / activity | Question and useful result | Current procedure / scope |
+| --- | --- | --- |
+| Priority Framing | What matters most, why, for whom and under what horizon or authority? A defeasible value/priority frame rather than an ordering of candidates. | [Priority Framing](priority-framing-v1.md); new conditional profile, distinct from [Warrant / Choice](warrant-choice-policy-v0.md) |
+| Situational Diagnosis | What is true now, and which relationship, gap or boundary matters? Source-grounded current-state model. | [Ontology-first entry](ontology-first-entry-v1.md), [repo-sensemaker](../../repo-sensemaker/SKILL.md), [Steward](../../repository-semantic-steward/SKILL.md) |
+| Problem Framing | What problem or question is actually open? A grounded problem frame, not a guessed solution. | [problem-framer](../../problem-framer/SKILL.md), [AMS](metareasoning-policy-v0.md) |
+| Question Evolution | Has the result revealed a better question, a correction or merely a tangent? Distinguish Q0 and Q1. | [AMS question/method fitness](metareasoning-policy-v0.md#5a-ams-questionmethod-fitness-when-consequential) |
+| Goal fitness / value discovery | Does a milestone express the real end? Can a new product end be discovered? | [Goal Fitness](../../strategic-repository-analysis/references/goal-fitness-and-completion-v1.md), [Creative Prospective Discovery](../../strategic-repository-analysis/references/creative-prospective-discovery-v1.md) |
+| Assumption examination | Which revisable premise changes a possibility or commitment? | [Assumption-aware Prospective Reasoning](assumption-aware-prospective-reasoning-v1.md), [Inquiry](inquiry-policy-v0.md) |
+
+## 3. Discovery, assessment and judgment
+
+| Method | Question / possible intellectual result | Current procedure |
+| --- | --- | --- |
+| Divergent Exploration | What materially different questions, ends or mechanisms could become possible? Possibility landscape, including unresolved fragments. | [Divergent Exploration](../../strategic-repository-analysis/references/divergent-exploration-v1.md) |
+| Coverage / diminishing returns | What important dimensions remain, and would another lens yield consequential difference? Purpose-relative sufficiency or further inquiry. | [Possibility Assessment](../../strategic-repository-analysis/references/possibility-assessment-v1.md) §3; [Exploration Policy](exploration-policy-v0.md) |
+| Possibility Consolidation | Which expressions refer to distinct outcomes, variants, overlap or complementary ideas? Preserve original identity and provenance. | [Possibility Assessment](../../strategic-repository-analysis/references/possibility-assessment-v1.md) §4 |
+| Comparative Evaluation | Which targets are preferred, tied, conditional, unresolved, incomparable, or not assessed for this purpose? | [Possibility Assessment](../../strategic-repository-analysis/references/possibility-assessment-v1.md) §§5–6 |
+| Convergent Evaluation | Which direction, if any, warrants a recommendation or scoped selection? Candidate-specific warrant and comparative rationale. | [Convergent Direction Selection](../../strategic-repository-analysis/references/convergent-direction-selection-v1.md); [Warrant / Choice](warrant-choice-policy-v0.md) |
+| Convergent Reassessment | Do changed consequences or premises defeat a dated preference? Retain historical judgment and delimit the change. | [Connected Prospective Inquiry](../../strategic-repository-analysis/references/connected-prospective-inquiry-v1.md) §3; [Decision Review](decision-review-v1.md) |
+| Adversarial Review | Which exact claim, design or commitment could fail, under what evidence and consequence? Grounded objection and response. | [Connected Prospective Inquiry](../../strategic-repository-analysis/references/connected-prospective-inquiry-v1.md) §4; [architectural-review](../../architectural-review/SKILL.md) when its responsibility is warranted |
+
+A ranked opportunity portfolio is a documentary **output**, not an independent
+method, global ordering or authorization. The three priority questions in
+Possibility Assessment are evaluative purposes:
+
+- **Exploration:** question plus approach; expected consequential learning,
+  access, neglected territory, attention cost.
+- **Strategic attractiveness:** product future, beneficiary value, depth,
+  governing intent and tradeoffs.
+- **Implementation:** already authorized responsibility, prerequisites,
+  reversible value, risk and current resources.
+
+Priority Framing develops the basis of comparison; Comparative Evaluation
+applies it; Convergent Evaluation may select only under its own warrant and
+authority. A strategically compelling future may have low immediate inquiry
+or implementation priority. Do not convert partial ordering to a forced rank.
+
+## 4. Explanation, generation and synthesis
+
+| Method | Question / possible result | Current procedure |
+| --- | --- | --- |
+| Abductive Inquiry | Which competing explanation accounts for the same observation, and what would discriminate it? | [Abductive Inquiry](../../strategic-repository-analysis/references/evidence-grounded-abductive-inquiry-v1.md) |
+| Focused Depth Exploration | If a specific premise holds, what follows and when does the chain break? Conditional consequence structure. | [Connected Prospective Inquiry](../../strategic-repository-analysis/references/connected-prospective-inquiry-v1.md) §2 |
+| Generative Causal / Mechanism Reasoning | What produces an effect, by which operative mechanism, and what intervention or counterfactual could distinguish it? | [Causal and Mechanism Reasoning](../../strategic-repository-analysis/references/generative-causal-mechanism-reasoning-v1.md) |
+| Generative Systemic Reasoning | What changes through interacting capabilities, bottlenecks, emergence or feedback? | [Systemic Reasoning](../../strategic-repository-analysis/references/generative-systemic-reasoning-v1.md) |
+| Dialectical / Contradiction Reasoning | Which mutual or opposing demands could be transformed by a different arrangement? | [Dialectical Reasoning](../../strategic-repository-analysis/references/dialectical-contradiction-reasoning-v1.md) |
+| Creative recombination, inversion, analogy, extrapolation, negative space | What different end or mechanism becomes conceivable through a changed relationship or premise? | [Creative Prospective Discovery](../../strategic-repository-analysis/references/creative-prospective-discovery-v1.md); [Possibility Synthesis](possibility-synthesis-v1.md) |
+| Developmental Trajectory Reasoning | What future capabilities, enabling developments and changed premises could alter a sustained direction? | [Developmental Trajectory Reasoning](developmental-trajectory-reasoning-v1.md) |
+| Architecture Synthesis | How can intent, requirements, responsibilities and tradeoffs fit coherently? Proposed design, not approval. | [Connected Prospective Inquiry](../../strategic-repository-analysis/references/connected-prospective-inquiry-v1.md) §5; [Steward](../../repository-semantic-steward/SKILL.md) when producing its architectural synthesis contract |
+| Construction Path Synthesis | What coherent trajectory could realize a strategic future? | [Construction Path Synthesis](../../strategic-repository-analysis/references/construction-path-synthesis-v1.md) within Level-3 analysis |
+
+Counterfactual reasoning is a reusable operation across assumption-aware,
+causal and creative inquiry, not automatically a standalone Skill. Multiscale
+reasoning, constraint transformation and transfer are promising lenses; their
+distinct additional value beyond existing systemic, dialectical and creative
+operations remains to be established.
+
+## 5. Realization and reciprocal development
+
+| Method / responsibility | Question / result | Current procedure |
+| --- | --- | --- |
+| Implementation Planning | What authorized source changes, dependencies and verification realize this direction? | [Portable construction](portable-construction-loop-v1.md); ordinary agent planning; specialist workflows only when warranted |
+| Implementation | Make the warranted outcome real. This is productive work, not merely an intellectual method. | [Portable construction](portable-construction-loop-v1.md) and target tools |
+| Verification / reconciliation | What was actually established and what claim remains unsupported? | [Evidence and Closure](evidence-and-closure-v1.md), [output-reconciler](../../output-reconciler/SKILL.md), [repair-verifier](../../repair-verifier/SKILL.md) |
+| Strategic Evolution Analysis | Where should a system evolve, why and within which governing intent? | [Strategic Evolution & Learning](../../strategic-repository-analysis/references/strategic-evolution-learning-v1.md) Profile A; [strategic-repository-analysis](../../strategic-repository-analysis/SKILL.md) when the full strategic contract is warranted |
+| Learning & Reassessment | What did consequential experience change, if anything? Domain and methodological learning. | [Strategic Evolution & Learning](../../strategic-repository-analysis/references/strategic-evolution-learning-v1.md) Profile B; [Learning / Reconciliation](learning-reconciliation-policy-v0.md) |
+| Generative Method Design / Method Adaptation | Which procedural change or composition could improve intellectual activity? A conditional method hypothesis, not shared promotion. | [Generative Method Design](generative-method-design-v1.md); [Method Trial](method-trial-v1.md) when accountability merits it |
+| Methodological diagnosis and cognitive economy | What caused a poor intellectual result or unnecessary cost; how should effort be invested or simplified? | [AMS](metareasoning-policy-v0.md), [Inquiry](inquiry-policy-v0.md), [Experiment Economy](experiment-economy-v1.md), [Adaptive Composition](adaptive-skill-composition-v1.md) |
+
+Methodological transfer and developmental reconciliation are activities across
+these sources, not necessarily new method identities. Shared methodology
+maintenance has its own authority; behavioral research and Skill maintenance
+remain optional full-profile specialists, not entrypoint dependencies.
+
+Domain-specific methods remain valuable. The PM add-on, when installed, includes
+discovery, interviews, prioritization, strategy, hypotheses, experiments and
+product delivery guidance; its `prioritize` Skill answers a specific product
+initiative ranking responsibility, not general value-frame development. Do not
+require that add-on for the core portfolio. Campaign, setup, handoff, owner
+decision and release-related responsibilities are distribution, continuity or
+authority support, not evidence of distinct intellectual methods.
+
+## 6. Integration opportunities and actual exchanges
+
+| Composition | Useful exchange | When not to compose |
+| --- | --- | --- |
+| Priority Framing + diagnosis | Desired beneficiary outcome identifies which source gap matters; a real affordance or constraint may revise the frame. | Stable goal and obvious local repair |
+| Divergence + coverage + question evolution | A repeated cluster or omitted dimension changes the next lens or question. | Adequate landscape for a bounded comparison |
+| Abduction + causal + depth | Rival mechanisms change the conditional consequence or discriminating observation. | Source already establishes enough of the mechanism |
+| Systemic + dialectical + synthesis | Interaction/tension changes the architecture considered, not merely the critique. | No material interdependence or transformable tension |
+| Comparative Evaluation + Adversarial Review | Counterevidence changes a criterion, premise or supported preference. | A challenge would not change the choice |
+| Priority Framing + convergence | Candidate consequences may reveal that the criterion set is inadequate; revise the frame explicitly before recomparison. | Comparison frame is settled and adequate |
+| Implementation + Learning + Method Design | Actual work yields a conditional lesson, reusable method change or justified no-change. | No consequential reusable lesson; ordinary direct work suffices |
+
+These are hypotheses about useful interactions; the agent remains responsible
+for selecting and interpreting each. A named connection does not demonstrate
+better reasoning, independent evidence or a fixed workflow.
+
+## 7. Maintaining this portfolio
+
+Update the relevant row when a source method, activation boundary or actual
+decision-changing consumer materially changes. Verify the source's procedure
+and role rather than adding aliases by name; preserve conceptual distinctions
+without maintaining a second copy of its instructions. Retain a prospective
+method as a hypothesis until the procedure has a distinct delta; keep direct
+work, composition, simplification, and no change as alternatives.
+
+Use [Generative Method Design](generative-method-design-v1.md) for actual method
+development, [Adaptive Composition](adaptive-skill-composition-v1.md) for
+interaction, and existing learning/maintenance authority for shared edits.
+Do not require portfolio updates after every task or create machine IDs,
+scores, auto-selection, new artifact types or a duplicate knowledge store.
