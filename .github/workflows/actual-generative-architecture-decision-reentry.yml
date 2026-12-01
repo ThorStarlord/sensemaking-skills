@@ -1,0 +1,46 @@
+name: Actual generative architecture decision re-entry
+on:
+  push:
+    branches: [verify/generative-architecture-decision-reentry-20261201]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover actual retained decision alternatives and counterevidence
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/beneficiary"
+          "$RUNNER_TEMP/beneficiary/bin/python" -m pip install 'click==8.5.1' 'PyYAML==6.0.4' "git+file://$GITHUB_WORKSPACE@b009df8d05eaffb141795956411cd2e2f7856750"
+          git worktree add --detach "$RUNNER_TEMP/actual-target" 806c4c073bc001e18c78027a74d6bad7078f7791
+          cd "$RUNNER_TEMP"
+          beneficiary/bin/python - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          from sensemaking_skills.first_use import prepare_handoff
+          from sensemaking_skills.workspace_knowledge import run_workspace_query
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"actual-target"
+          ref="806c4c073bc001e18c78027a74d6bad7078f7791"
+          impl="b009df8d05eaffb141795956411cd2e2f7856750"
+          decision="decision:workspace-source-identity-boundary-20261201"
+          observation="observation:actual-workspace-source-identity-comparison-20261201"
+          counter="observation:actual-cli-eager-workspace-import-20261201"
+          p=prepare_handoff(target,root/"handoff",package_skill=True,expected_source_ref=impl,resume_claims=tuple(".sensemaking/knowledge/workspace-source-identity-boundary.json#"+c for c in (decision,counter)))
+          assert p["source_expectation"]["status"]=="MATCHES_BUILD_RECORDED_TREE"
+          assert {x["claim_id"] for x in p["continuity"]["selected_claims"] if x["status"]=="PROJECTED"}=={decision,counter}
+          common=dict(repo=target,ref=ref,index_dir=root/"index",operation="explain",limit=100)
+          d=run_workspace_query(**common,subject=decision)
+          assert {decision,"alternative:separate-workspace-source-identity-module","alternative:retain-workspace-source-identity-coupling","decision:workspace-query-derived-commit-index"}<={x["id"] for x in d["claims"]}
+          o=run_workspace_query(**common,subject=observation)
+          assert {observation,counter,"cap:shared-workspace-source-identity"}<={x["id"] for x in o["claims"]}
+          assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
+          print("ACTUAL_RETAINED_ARCHITECTURAL_DECISION_ALTERNATIVES_AND_COUNTEREVIDENCE",len(d["claims"]),len(o["claims"]))
+          PY
