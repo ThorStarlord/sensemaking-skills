@@ -101,36 +101,8 @@ frequency or a remaining live defect.
   importance, satisfaction, frequencies, scores or empirical ranking are
   supplied.
 
-```yaml
-artifact_id: opportunity_map
-schema_version: "1"
-desired_outcome:
-  statement: "An agent facing a consequential product responsibility can recover and use suitable intellectual resources to reach a warranted decision."
-  metric: null
-  baseline: null
-  target: null
-opportunities:
-  - id: O-1
-    statement: "A returning agent needs usable evidence of the intended companion source in a wheel-only handoff."
-    status: evidence_backed
-    evidence_refs:
-      - "file:docs/normal-use/2026-12-01-companion-build-provenance.md"
-    importance: null
-    satisfaction: null
-    score: null
-  - id: O-2
-    statement: "A later agent may need contextual support recognizing whether a known method applies to its actual consequential decision."
-    status: assumption
-    evidence_refs:
-      - "file:docs/normal-use/2026-11-22-method-context-provenance-and-recognition-boundary.md"
-    importance: null
-    satisfaction: null
-    score: null
-recommended_branch: null
-unresolved_questions:
-  - "Does a genuinely independent later agent encounter and use, adapt or reject the relevant method before a consequential choice?"
-  - "Would any additional recognition intervention improve the actual decision rather than merely make method use visible?"
-```
+The [standalone opportunity map](2026-12-01-reciprocal-domain-opportunity-map.md) retains the existing PM artifact form and source references without admission to a Campaign or a new ranking.
+
 
 O-1's evidence-backed status describes the historical bounded
 operational need; it is not a claim of ongoing unmet demand. The
