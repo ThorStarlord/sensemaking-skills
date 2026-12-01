@@ -23,7 +23,10 @@ from .semantic_architecture.source_access import (
 from .semantic_architecture.worktree_context import (
     changed_paths_since_indexed_ref, guarded_git_text,
 )
-from .workspace_knowledge import _checkout_root, _resolve_commit, _validate_ref_text
+from .semantic_architecture.workspace_source_identity import (
+    workspace_checkout_root as _checkout_root, resolve_workspace_commit as _resolve_commit,
+    validate_workspace_ref as _validate_ref_text,
+)
 
 
 def _literal_path(path: str) -> bool:

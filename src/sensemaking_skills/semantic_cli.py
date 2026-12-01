@@ -773,7 +773,10 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         from .semantic_architecture.source_relationships import (
             build_source_route, build_source_route_comparison,
         )
-        from .workspace_knowledge import _checkout_root, _resolve_commit, _validate_ref_text
+        from .semantic_architecture.workspace_source_identity import (
+            workspace_checkout_root as _checkout_root, resolve_workspace_commit as _resolve_commit,
+            validate_workspace_ref as _validate_ref_text,
+        )
 
         try:
             _validate_ref_text(ref)

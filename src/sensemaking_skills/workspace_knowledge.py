@@ -12,13 +12,21 @@ import hashlib
 import os
 import re
 import sqlite3
-import subprocess
 from collections.abc import Iterator
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+# Preserve the existing private workspace import names for source consumers.
+from .semantic_architecture.workspace_source_identity import (
+    workspace_git as _git,
+    workspace_git_text as _git_text,
+    workspace_checkout_root as _checkout_root,
+    validate_workspace_ref as _validate_ref_text,
+    resolve_workspace_commit as _resolve_commit,
+    unique_workspace_merge_base as _unique_pr_merge_base,
+)
 from .semantic_architecture.knowledge import ID_PATTERN, KnowledgeSnapshot
 from .semantic_architecture.knowledge_sources import (
     build_knowledge_snapshot, temporary_commit_checkout, verified_tracked_sources,
@@ -50,29 +58,8 @@ _REFUSED_OPERATIONS = {
 _WORKSPACE_OPERATIONS = frozenset({"context-for", "workspace-impact"})
 _MAX_PATHS = 8
 _KEEP_SNAPSHOTS = 8
-_GIT_TIMEOUT = 60
-_SHA = re.compile(r"[0-9a-f]{40}")
 _SNAPSHOT_FILE = re.compile(r"[0-9a-f]{40}\.sqlite")
 _DRIVE = re.compile(r"[A-Za-z]:(?:[\\/]|$)")
-
-
-def _git(cwd: Path, *args: str) -> subprocess.CompletedProcess[str]:
-    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0"}
-    try:
-        return subprocess.run(
-            ["git", "-c", "core.fsmonitor=false", *args], cwd=str(cwd), env=env,
-            stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
-            errors="replace", timeout=_GIT_TIMEOUT, check=False,
-        )
-    except (OSError, subprocess.TimeoutExpired) as exc:
-        raise ValueError("Git is unavailable or did not respond in time") from exc
-
-
-def _git_text(cwd: Path, *args: str, message: str) -> str:
-    proc = _git(cwd, *args)
-    if proc.returncode:
-        raise ValueError(message)
-    return proc.stdout.strip()
 
 
 def _path_in_commit(root: Path, commit: str, path: str) -> bool:
@@ -84,38 +71,6 @@ def _path_in_commit(root: Path, commit: str, path: str) -> bool:
 def _path_is_ignored(root: Path, path: str) -> bool:
     """Whether Git ignore rules exclude a working-tree path from source scope."""
     return _git(root, "check-ignore", "-q", "--", path).returncode == 0
-
-
-def _checkout_root(repo: Path) -> Path:
-    top = _git_text(repo, "rev-parse", "--show-toplevel",
-                    message=f"not inside a Git working tree: {repo}")
-    return Path(top).resolve()
-
-
-def _validate_ref_text(ref: str) -> None:
-    if not ref or ref.startswith("-") or any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in ref):
-        raise ValueError("--ref must be a non-empty revision without a leading '-', whitespace or control characters")
-
-
-def _resolve_commit(root: Path, ref: str) -> str:
-    proc = _git(root, "rev-parse", "--verify", "--quiet", "--end-of-options", f"{ref}^{{commit}}")
-    sha = proc.stdout.strip()
-    if proc.returncode or not _SHA.fullmatch(sha):
-        raise ValueError(f"--ref {ascii(ref)} does not resolve to a commit in this repository")
-    return sha
-
-
-def _unique_pr_merge_base(root: Path, base_tip_sha: str, sha: str) -> str:
-    """Return a unique common ancestor or reject ambiguous/incomplete PR history."""
-    merge = _git(root, "merge-base", "--all", base_tip_sha, sha)
-    ancestors = [line for line in merge.stdout.splitlines() if line]
-    if merge.returncode or len(ancestors) != 1 or not _SHA.fullmatch(ancestors[0]):
-        raise ValueError(
-            "cannot establish a unique PR merge base for the supplied commits; "
-            "fetch sufficient Git history or use an explicit --base-ref "
-            "without --pr-merge-base"
-        )
-    return ancestors[0]
 
 
 def _remote_path(url: str) -> str:
