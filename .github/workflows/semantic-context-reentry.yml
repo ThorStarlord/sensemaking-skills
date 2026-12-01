@@ -785,8 +785,30 @@ jobs:
                   "--target-ref", revision, "--operation", "context-for",
                   "--subject", path, "--repo", ".", "--json",
               ]
-              result = subprocess.run(command, check=True, capture_output=True, text=True)
+              # The default consumer is deliberately bounded; this check
+              # requires complete context as the authored graph grows. Keep
+              # the full completeness assertions at an explicit allowed bound.
+              bounded = json.loads(subprocess.run(
+                  command, check=True, capture_output=True, text=True,
+              ).stdout) if path.endswith(("knowledge_retrieval.py", "knowledge_store.py")) else None
+              result = subprocess.run(
+                  [*command, "--limit", "250"], check=True, capture_output=True, text=True,
+              )
               response = json.loads(result.stdout)
+              if bounded is not None:
+                  coverage = bounded["context"]["envelope_reference_coverage"]
+                  assert coverage["returned_claim_total"] <= 50
+                  assert coverage["returned_relation_total"] <= 50
+                  if coverage["omitted_claim_total"] or coverage["omitted_relation_total"]:
+                      assert bounded["truncated"] and bounded["context"]["truncated"]
+                  print(json.dumps({
+                      "consumer": "default-context-bound-disclosure",
+                      "path": path, "source_revision": revision,
+                      "default_truncated": bounded["truncated"],
+                      "default_envelope_coverage": coverage,
+                      "complete_check_limit": 250,
+                      "complete_envelope_coverage": response["context"]["envelope_reference_coverage"],
+                  }, sort_keys=True))
               context = response["context"]
               assert owner in context["ownership"]["components"], (path, "owner")
               assert decisions <= ids(context["decisions"]), (path, "decisions")
