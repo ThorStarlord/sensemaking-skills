@@ -1,0 +1,75 @@
+name: Actual verified cognitive consumption baseline
+on:
+  push:
+    branches: [verify/beneficiary-verified-consumption-baseline-20261201]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Measure actual warm-cache complete snapshot verification
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/beneficiary"
+          "$RUNNER_TEMP/beneficiary/bin/python" -m pip install 'click==8.5.1' 'PyYAML==6.0.4' "git+file://$GITHUB_WORKSPACE@078b8c04917f6c509d32a39ffb53452fb6966850"
+          git worktree add --detach "$RUNNER_TEMP/actual-target" 078b8c04917f6c509d32a39ffb53452fb6966850
+          cd "$RUNNER_TEMP"
+          beneficiary/bin/python - <<'PY'
+          import os, json, subprocess
+          from pathlib import Path
+          from collections import Counter
+          from unittest.mock import patch
+          from sensemaking_skills.semantic_architecture import knowledge_store as store
+          from sensemaking_skills.workspace_knowledge import run_workspace_query, run_workspace_changes, run_method_context, run_workspace_review_context
+          from sensemaking_skills.first_use import prepare_handoff
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"actual-target"
+          ref="078b8c04917f6c509d32a39ffb53452fb6966850"
+          prior="d19bb5f4a059f2504da2daafaf6d025be5178740"
+          cache=root/"index"
+          common=dict(repo=target,ref=ref,index_dir=cache)
+          cap="cap:shared-snapshot-source-fingerprint-acquisition"
+          goal="goal:domain-general-cognitive-development"
+          lesson="lesson:conditional-method-2026-11-28-fixed-target-comparison"
+          paths=("src/sensemaking_skills/semantic_architecture/knowledge_store.py","src/sensemaking_skills/workspace_knowledge.py")
+          p=prepare_handoff(target,root/"entry",package_skill=True,expected_source_ref=ref,resume_claims=(".sensemaking/knowledge/snapshot-fingerprint-acquisition.json#"+cap,))
+          assert p["source_expectation"]["status"]=="MATCHES_BUILD_RECORDED_TREE"
+          assert p["continuity"]["selected_claims"][0]["status"]=="PROJECTED"
+          m=run_method_context(**common,question="Compare complete verified operand acquisition on a fixed target",nominated_lesson_ids=(lesson,))
+          assert m["nominated_methods"]["results"][0]["status"]=="PROJECTED"
+          q=run_workspace_query(**common,operation="explain",subject=cap,limit=100)
+          assert cap in {c["id"] for c in q["claims"]}
+          run_workspace_query(repo=target,ref=prior,index_dir=cache,operation="snapshot")
+          original=store._snapshot_payloads
+          def measured(name,call):
+              counts=Counter()
+              rows=Counter()
+              def traced(conn,repository,target_ref):
+                  s,p=original(conn,repository,target_ref)
+                  counts[target_ref]+=1
+                  rows[target_ref]+=len(p["claims"])+len(p["relations"])
+                  return s,p
+              with patch.object(store,"_snapshot_payloads",traced):
+                  result=call()
+              print("ACTUAL_BASELINE_VERIFIED_CONSUMPTION",name,json.dumps(dict(counts=counts,rows=rows),sort_keys=True),flush=True)
+              return result, sum(counts.values())
+          cases={
+              "explain":lambda:run_workspace_query(**common,operation="explain",subject=cap,limit=100),
+              "two_paths":lambda:run_workspace_query(**common,operation="context-for",paths=paths,limit=25),
+              "method":lambda:run_method_context(**common,question="Use exact fixed-target comparisons",nominated_lesson_ids=(lesson,),source_paths=paths),
+              "review":lambda:run_workspace_review_context(**common,base_ref=prior,explicit_paths=paths,limit=25),
+              "changes":lambda:run_workspace_changes(**common,base_ref=prior,goal_opportunity_focus=goal,include_goal_capability_evolution=True),
+              "same_ref":lambda:run_workspace_changes(**common,base_ref=ref,claim_focus=cap),
+          }
+          for name,call in cases.items():
+              _,count=measured(name,call)
+              assert count==(4 if name=="changes" else 3 if name=="same_ref" else 2),(name,count)
+          assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
+          PY
