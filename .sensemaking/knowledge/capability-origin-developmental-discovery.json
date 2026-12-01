@@ -204,6 +204,45 @@
         "scope": "Actual committed before/after pairs, exact authored witnesses, reverse and same-ref cases, minimum limit counts, two legacy payloads, three composed goal projections, canonical value feedback and refusals.",
         "claim_ceiling": "Documentary evolution in exercised cases; no causal interpretation, observed retained role switch, measured economic value or independent cognitive effect."
       }
+    },
+    {
+      "id": "cap:capability-centered-developmental-continuity",
+      "kind": "capability",
+      "statement": "Returning handoff can explicitly nominate a committed capability and recover its authored origin/prerequisite opportunity evolution alongside selected historical receipts, claim-set evolution and optional goal-oriented continuity, with Markdown summary and exact structured witnesses.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/first_use.py",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-capability-centered-beneficiary-reentry.md",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Actual #1171 on fixed target 63d1327e; selected goal-oriented opportunity evolution capability and compounding knowledge goal; three real final receipts, independent role witnesses and literal comparison. Nonzero omission and retained role switch not exercised.",
+        "claim_ceiling": "Observed integrated documentary delivery and no additional verified acquisitions in these cases, not native loading, receiving-agent use, causal enablement, strategic relevance, feasibility, independence or cognitive benefit."
+      }
+    },
+    {
+      "id": "observation:actual-capability-centered-developmental-continuity-20261201",
+      "kind": "observation",
+      "statement": "Actual 46708419049 returned three observed historical pairs, prior 0/1/1 to current 2 possibilities, one origin-only and one prerequisite-only at target; exact origin witness, nine direct projections equal, four reads with and without capability focus, prompt/Markdown/alias and three refusals.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-01-capability-centered-beneficiary-reentry.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-capability-centered-beneficiary-reentry.md",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Actual #1171 on fixed target 63d1327e; selected goal-oriented opportunity evolution capability and compounding knowledge goal; three real final receipts, independent role witnesses and literal comparison. Nonzero omission and retained role switch not exercised.",
+        "claim_ceiling": "Observed integrated documentary delivery and no additional verified acquisitions in these cases, not native loading, receiving-agent use, causal enablement, strategic relevance, feasibility, independence or cognitive benefit.",
+        "source_revision": "d081fe5fec31a87f5c09044ac74472672e6c25d5"
+      }
     }
   ],
   "relations": [
@@ -444,6 +483,76 @@
         "file:src/sensemaking_skills/workspace_knowledge.py",
         "file:src/sensemaking_skills/semantic_cli.py",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:capability-centered-developmental-continuity-component",
+      "subject": "cap:capability-centered-developmental-continuity",
+      "predicate": "implemented_by",
+      "object": "component:semantic-cli",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-capability-centered-beneficiary-reentry.md",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md"
+      ]
+    },
+    {
+      "id": "rel:capability-centered-developmental-continuity-goal",
+      "subject": "cap:capability-centered-developmental-continuity",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-capability-centered-beneficiary-reentry.md",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md"
+      ]
+    },
+    {
+      "id": "rel:capability-centered-developmental-continuity-horizon",
+      "subject": "cap:capability-centered-developmental-continuity",
+      "predicate": "references",
+      "object": "cap:capability-centered-opportunity-evolution",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-capability-centered-beneficiary-reentry.md",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md"
+      ]
+    },
+    {
+      "id": "rel:capability-centered-developmental-continuity-goal-continuity",
+      "subject": "cap:capability-centered-developmental-continuity",
+      "predicate": "references",
+      "object": "cap:goal-oriented-developmental-continuity",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-capability-centered-beneficiary-reentry.md",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md"
+      ]
+    },
+    {
+      "id": "rel:capability-centered-developmental-continuity-observation",
+      "subject": "observation:actual-capability-centered-developmental-continuity-20261201",
+      "predicate": "references",
+      "object": "cap:capability-centered-developmental-continuity",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-capability-centered-beneficiary-reentry.md",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md"
       ]
     }
   ]
