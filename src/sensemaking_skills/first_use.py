@@ -16,7 +16,7 @@ from typing import Any
 
 from . import __version__
 from .code_provenance import code_provenance_lines
-from .skill_tree_identity import packaged_skill_source_comparison
+from .skill_tree_identity import _is_link_like, packaged_skill_source_comparison
 from .reentry_context import continuity_inventory, selected_committed_claims, selected_receipts
 from .continuity_revision import compare_selected_knowledge, compare_selected_receipts
 from .harness_adapters import CANONICAL_HARNESS_TARGETS, get_harness_adapter
@@ -92,9 +92,9 @@ def _candidate_roots(target: Path, harness: str | None) -> list[tuple[str, str, 
     return roots
 
 
-def _package_source() -> tuple[Path | None, dict[str, str] | None]:
+def _package_source(skill_name: str = ENTRY_SKILL) -> tuple[Path | None, dict[str, str] | None]:
     try:
-        source = get_package_skills_dir() / ENTRY_SKILL
+        source = get_package_skills_dir() / skill_name
     except (OSError, ValueError, SkillsSetupError):
         return None, None
     if not (source / "SKILL.md").is_file():
@@ -104,16 +104,16 @@ def _package_source() -> tuple[Path | None, dict[str, str] | None]:
 
 
 def _currency(
-    skill_dir: Path, recorded: dict[str, Any] | None,
+    skill_dir: Path, recorded: dict[str, Any] | None, *, skill_name: str = ENTRY_SKILL,
 ) -> tuple[str, str, dict[str, str], dict[str, Any]]:
     fingerprint = _skill_tree_fingerprint(skill_dir)
     if fingerprint is None:
         raise ValueError(
-            f"cannot establish a regular readable using-sensemaking Skill tree: {skill_dir}; "
+            f"cannot establish a regular readable {skill_name} Skill tree: {skill_dir}; "
             "inspect linked, special or unreadable entries, or select another explicit source"
         )
     digest = _tree_digest(fingerprint)
-    source_path, source_fingerprint = _package_source()
+    source_path, source_fingerprint = _package_source(skill_name)
     matches_source = bool(source_fingerprint is not None and fingerprint == source_fingerprint)
     source = {
         "available": source_path is not None,
@@ -273,7 +273,7 @@ def _target_inventory(target: Path, continuity: dict[str, Any]) -> dict[str, Any
     }
 
 
-def _committed_skill_comparison(skill: dict[str, Any], expected: str) -> str:
+def _committed_skill_comparison(skill: dict[str, Any], expected: str, *, skill_name: str = ENTRY_SKILL) -> str:
     """Compare the selected Skill to the requested commit's existing Git tree.
 
     Reuse setup-skills' tree comparison (regular non-executable Skill files).
@@ -294,7 +294,7 @@ def _committed_skill_comparison(skill: dict[str, Any], expected: str) -> str:
             if commit != expected:
                 continue
             tree = guarded_git_text(history.repo_root, "rev-parse", "--verify",
-                                    expected + ":skills/" + ENTRY_SKILL).strip()
+                                    expected + ":skills/" + skill_name).strip()
             exact = _git_tree_id(skill_dir, history.hash_name, lf_only=False)
             if exact == tree:
                 return "MATCHES_COMMITTED_TREE"
@@ -306,17 +306,19 @@ def _committed_skill_comparison(skill: dict[str, Any], expected: str) -> str:
     return "NOT_AVAILABLE"
 
 
-def _source_expectation(skill: dict[str, Any], expected: str | None) -> dict[str, Any]:
+def _source_expectation(
+    skill: dict[str, Any], expected: str | None, *, skill_name: str = ENTRY_SKILL,
+) -> dict[str, Any]:
     """Keep requested commit, installed bytes and recorded provenance distinct."""
     recorded = skill.get("recorded") or {}
     recorded_commit = recorded.get("source_commit") if skill["recorded_tree_matches"] else None
     if not isinstance(recorded_commit, str) or not re.fullmatch(
             r"[0-9a-f]{40}|[0-9a-f]{64}", recorded_commit):
         recorded_commit = None
-    comparison = _committed_skill_comparison(skill, expected) if expected else "NOT_REQUESTED"
+    comparison = _committed_skill_comparison(skill, expected, skill_name=skill_name) if expected else "NOT_REQUESTED"
     build_comparison = None
     source = skill.get("source_comparison", {}).get("path")
-    if expected and source and Path(source).parent.name == "skill_trees":
+    if expected and skill_name == ENTRY_SKILL and source and Path(source).parent.name == "skill_trees":
         build_comparison = packaged_skill_source_comparison(
             Path(source).parent, Path(skill["skill_dir"]), expected,
         )
@@ -335,16 +337,83 @@ def _source_expectation(skill: dict[str, Any], expected: str | None) -> dict[str
         status = "NOT_ESTABLISHED"
     return {"expected_source_ref": expected, "status": status,
             "committed_tree_comparison": comparison,
-            "scope": "ENTRY_SKILL_TREE_ONLY",
+            "scope": "ENTRY_SKILL_TREE_ONLY" if skill_name == ENTRY_SKILL else "COMPANION_SKILL_TREE_ONLY",
             "matching_tree_recorded_source_commit": recorded_commit,
             **({"build_tree_comparison": build_comparison} if build_comparison is not None else {}),
             "loaded_skill_identity": "NOT_OBSERVED"}
+
+
+def _companion_context(
+    entry: dict[str, Any], names: tuple[str, ...], expected: str | None,
+) -> list[dict[str, Any]]:
+    """Observe only explicitly nominated sibling trees in the selected root."""
+    if len(names) > 5 or len(set(names)) != len(names) or any(
+        name == ENTRY_SKILL or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", name)
+        for name in names
+    ):
+        raise ValueError("select up to five distinct companion Skill IDs, excluding using-sensemaking")
+    if not names:
+        return []
+    root = Path(entry["root"])
+    package_selected = entry.get("selection_basis") == "EXECUTING_PACKAGE_SOURCE"
+    records, record_problem = ({}, None) if package_selected else load_install_record(root)
+    results = []
+    for name in names:
+        path = root / name
+        row: dict[str, Any] = {
+            "skill_id": name,
+            "skill_dir": str(path),
+            "selection_basis": "EXPLICIT_COMPANION_IN_SELECTED_ROOT",
+            "loaded_skill_identity": "NOT_OBSERVED",
+            "relevance_established": False,
+            "action_authorized": False,
+        }
+        if not path.exists() and not _is_link_like(path):
+            results.append({**row, "availability": "MISSING"})
+            continue
+        if not (path / "SKILL.md").is_file():
+            results.append({**row, "availability": "NOT_ASSESSED"})
+            continue
+        recorded = records.get(name)
+        try:
+            currency, digest, _, source = _currency(path, recorded, skill_name=name)
+        except (ValueError, OSError):
+            results.append({**row, "availability": "NOT_ASSESSED"})
+            continue
+        evidence = {
+            "skill_dir": str(path),
+            "recorded": recorded,
+            "recorded_tree_matches": bool(recorded and recorded.get("tree_sha256") == digest),
+            "source_comparison": source,
+        }
+        results.append({
+            **row, **evidence, "availability": "AVAILABLE",
+            "skill_md": str(path / "SKILL.md"), "currency": currency,
+            "tree_sha256": digest, "record_problem": record_problem,
+            "source_expectation": _source_expectation(evidence, expected, skill_name=name),
+        })
+    return results
+
+
+def _companion_lines(rows: list[dict[str, Any]]) -> list[str]:
+    """Keep the prompt and Markdown tied to the same scoped observations."""
+    if not rows:
+        return []
+    lines = ["Explicit companion Skill trees (selected root only; not automatic dependencies):"]
+    for row in rows:
+        line = f"- {row['skill_id']}: {row['availability']}"
+        if row["availability"] == "AVAILABLE":
+            line += f"; {row['currency']}; requested source: {row['source_expectation']['status']}"
+        lines.append(line + f" ({row['skill_dir']})")
+    lines.append("Read the relevant reference only when warranted. Missing, unassessed or differing trees require inspection; no native loading or dependency closure is established.")
+    return lines
 
 
 def _prompt(
     skill: dict[str, Any], target: Path, output: Path, question: str | None,
     *, git: dict[str, Any], inventory: dict[str, Any],
     continuity: dict[str, Any], source_expectation: dict[str, Any],
+    companion_skills: list[dict[str, Any]] | None = None,
 ) -> str:
     asked = (question or "").strip() or (
         "Perform a bounded repository orientation and identify the most "
@@ -383,6 +452,8 @@ def _prompt(
             "If the host cannot read/load that source, disclose the limitation; do not claim native invocation.",
             "",
         ])
+    if companion_skills:
+        lines.extend(_companion_lines(companion_skills) + [""])
     entry_documents = inventory.get("entry_documents") or []
     if entry_documents:
         lines.append("Start with these entry documents: " + ", ".join(entry_documents))
@@ -608,6 +679,8 @@ def _render_markdown(payload: dict[str, Any]) -> str:
             f"- Package source comparison: {'matches' if source.get('matches') else 'differs'} "
             f"(`{source.get('path')}`)"
         )
+    if payload.get("companion_skills"):
+        lines.extend(["", "## Nominated companion Skills", "", *_companion_lines(payload["companion_skills"])])
     continuity = payload["continuity"]
     ci = continuity["inventory"]
     lines.extend([
@@ -744,6 +817,7 @@ def prepare_handoff(
     scope: str = "any",
     skill_path: str | Path | None = None,
     expected_source_ref: str | None = None,
+    companion_skills: tuple[str, ...] = (),
     resume_from: tuple[str, ...] = (),
     resume_claims: tuple[str, ...] = (),
     package_skill: bool = False,
@@ -779,6 +853,7 @@ def prepare_handoff(
         skill_path=Path(skill_path) if skill_path is not None else None,
         package_skill=package_skill,
     )
+    companions = _companion_context(skill, companion_skills, expected_source_ref)
     continuity = {"inventory": continuity_inventory(target),
                   "selected_receipts": selected_receipts(target, resume_from)}
     git = _git_facts(target)
@@ -832,10 +907,14 @@ def prepare_handoff(
         ] if package_skill else []) + (continuity["revision_comparison"]["limits"] if compare_resume else [])
         + (continuity["indexed_claim_evolution"]["limits"] if compare_resume_knowledge else []),
     }
+    if companions:
+        payload["companion_skills"] = companions
+        payload["limits"].append("Companion Skill observations cover explicitly nominated sibling trees only; package currency, exact commit comparisons and install-record metadata remain distinct. The entry-specific build witness does not verify an installed companion, and no loaded bytes or dependency closure are established.")
     payload["prompt"] = _prompt(
         skill, target, output_dir, question,
         git=payload["target"]["git"], inventory=payload["target"]["inventory"],
         continuity=continuity, source_expectation=payload["source_expectation"],
+        companion_skills=companions,
     )
     (output_dir / "handoff.json").write_text(
         json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=True) + "\n",
