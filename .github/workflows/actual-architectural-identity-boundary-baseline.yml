@@ -1,0 +1,63 @@
+name: Actual architectural identity boundary baseline
+on:
+  push:
+    branches: [verify/generative-architecture-identity-baseline-20261201]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover actual rationale, source routes and consumer inventory
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/beneficiary"
+          "$RUNNER_TEMP/beneficiary/bin/python" -m pip install 'click==8.5.1' 'PyYAML==6.0.4' "git+file://$GITHUB_WORKSPACE@fd19ad7a9de9fd00f7df7e97c363f254e8829fa7"
+          git worktree add --detach "$RUNNER_TEMP/actual-target" fd19ad7a9de9fd00f7df7e97c363f254e8829fa7
+          cd "$RUNNER_TEMP"
+          beneficiary/bin/python - <<'PY'
+          import os, sys, subprocess, json, ast
+          from pathlib import Path
+          from click.testing import CliRunner
+          from sensemaking_skills.cli import cli
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"actual-target"
+          ref="fd19ad7a9de9fd00f7df7e97c363f254e8829fa7"
+          from_path="src/sensemaking_skills/semantic_cli.py"
+          to_path="src/sensemaking_skills/workspace_knowledge.py"
+          result=CliRunner().invoke(cli,["semantic","source-route","--repo",str(target),"--ref",ref,"--from-path",from_path,"--to-path",to_path,"--json"])
+          assert result.exit_code==0,result.output+str(result.exception)
+          print("ACTUAL_SOURCE_ROUTE_LOADED_WORKSPACE", "sensemaking_skills.workspace_knowledge" in sys.modules,flush=True)
+          assert "sensemaking_skills.workspace_knowledge" in sys.modules
+          print("ACTUAL_SOURCE_ROUTE_STATUS",json.loads(result.output).get("status"),flush=True)
+          files=subprocess.check_output(["git","ls-files","-z","src","tests"],cwd=target).decode().split("\0")
+          for file in files:
+              if not file.endswith(".py"): continue
+              try: tree=ast.parse((target/file).read_text(encoding="utf-8"))
+              except (SyntaxError,UnicodeError): continue
+              for node in ast.walk(tree):
+                  if isinstance(node,ast.ImportFrom) and (node.module or "").endswith("workspace_knowledge"):
+                      names=[n.name for n in node.names]
+                      if any(x.startswith("_") for x in names):
+                          print("ACTUAL_IDENTITY_IMPORTER",file,node.lineno,names,flush=True)
+          from sensemaking_skills.first_use import prepare_handoff
+          from sensemaking_skills.workspace_knowledge import run_method_context, run_workspace_query
+          cap="cap:request-scoped-verified-snapshot-consumption"
+          p=prepare_handoff(target,root/"entry",package_skill=True,expected_source_ref=ref,resume_claims=(".sensemaking/knowledge/request-scoped-verified-consumption.json#"+cap,))
+          assert p["source_expectation"]["status"]=="MATCHES_BUILD_RECORDED_TREE"
+          assert p["continuity"]["selected_claims"][0]["status"]=="PROJECTED"
+          for subject in ("decision:workspace-query-derived-commit-index","component:committed-source-access","cap:architectural-source-route"):
+              result=run_workspace_query(repo=target,ref=ref,operation="explain",subject=subject,limit=100)
+              assert subject in {c["id"] for c in result["claims"]}
+              print("ACTUAL_RECOVERED_ARCHITECTURAL_RATIONALE",subject,len(result["claims"]),flush=True)
+          lesson="lesson:conditional-method-2026-11-28-fixed-target-comparison"
+          m=run_method_context(repo=target,ref=ref,question="Preserve existing Git contracts while comparing source identity transformations on a fixed target",nominated_lesson_ids=(lesson,))
+          assert m["nominated_methods"]["results"][0]["status"]=="PROJECTED"
+          assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
+          PY
