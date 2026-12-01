@@ -54,10 +54,10 @@ jobs:
               assert p.returncode!=0,p.stdout
               return p.stderr
           def normalize(value):
-              c=copy.deepcopy(value)
-              # A new disposable checkout and index are deliberately acquired per call.
-              assert c["review"]["workspace_index"].pop("index_path")
-              return c
+              # The public result intentionally hides disposable index paths.
+              assert value["review"]["workspace_index"]["index_path"] is None
+              assert value["review"]["workspace_index"]["cache_lifetime"]=="DISPOSABLE_REHEARSAL"
+              return value
           before=run()
           subprocess.run(["git","checkout","--detach",os.environ["CANDIDATE"]],check=True)
           after=run()
@@ -103,5 +103,5 @@ jobs:
           refusal=run("--decision-focus",deferred,expect=False)
           assert "Git-authored decision at BASE" in refusal
           assert not subprocess.check_output(["git","-C",str(target),"status","--porcelain"]).strip()
-          print("ACTUAL_PROSPECTIVE_DECISION_CONTEXT="+json.dumps({"base":base,"patch_target":patch_target,"implementation":os.environ["CANDIDATE"],"paths":paths,"patch_sha256":actual["patch_sha256"],"verified_source_pairs":len(paths),"python_parse_pass":len(paths),"equal_default_except_disposable_index_path":True,"equal_prior_focused_payload":True,"direct":focus["direct_relation_count"],"routes":focus["observation_route_count"],"observations":focus["distinct_routed_observation_count"],"committed_overlap":0,"working_changed_paths":working["changed_path_total"],"working_affected_records":working["affected_record_count"],"overlap_paths":sorted(overlap),"nondecision_refused":True,"target_clean":True}))
+          print("ACTUAL_PROSPECTIVE_DECISION_CONTEXT="+json.dumps({"base":base,"patch_target":patch_target,"implementation":os.environ["CANDIDATE"],"paths":paths,"patch_sha256":actual["patch_sha256"],"verified_source_pairs":len(paths),"python_parse_pass":len(paths),"equal_complete_default_payload":True,"disposable_index_path_returned":False,"equal_prior_focused_payload":True,"direct":focus["direct_relation_count"],"routes":focus["observation_route_count"],"observations":focus["distinct_routed_observation_count"],"committed_overlap":0,"working_changed_paths":working["changed_path_total"],"working_affected_records":working["affected_record_count"],"overlap_paths":sorted(overlap),"nondecision_refused":True,"target_clean":True}))
           PY
