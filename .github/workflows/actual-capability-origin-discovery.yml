@@ -1,0 +1,166 @@
+name: Actual capability-origin developmental discovery (execution only)
+on:
+  push:
+    branches: [claude/actual-capability-origin-developmental-discovery-20261201]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "79a9ea6dc1546ad34d4b0a6eac55753b8e770a5b"
+      LEGACY_BASE: "1f8a21fb8b053fef607422027f15394f18351fa9"
+      IMPLEMENTATION: "d329d03c78b0197f1e76512b9b39b355bd39c740"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Replay the actual legacy synthesis and materialize the new capability-derived possibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e . "click==8.5.1" "PyYAML==6.0.4"
+          git worktree add --detach "$RUNNER_TEMP/legacy-target" "$LEGACY_BASE"
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          python - <<'PY'
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"target"
+          legacy=root/"legacy-target"
+          base=os.environ["BASE"]
+          old=os.environ["LEGACY_BASE"]
+          impl=os.environ["IMPLEMENTATION"]
+          episode="artifacts/history/2026-12-01-capability-origin-discovery-synthesis.json"
+          retrospective="artifacts/history/2026-12-01-use-driven-integrated-intellectual-development-reconciliation.md"
+          legacy_episode="artifacts/history/2026-11-23-goal-family-construction-bridge-synthesis.json"
+          draft="artifacts/history/actual-detached-capability-origin-proposal.json"
+          legacy_draft="artifacts/history/actual-detached-legacy-proposal.json"
+          destination=".sensemaking/knowledge/capability-origin-developmental-discovery.json"
+          possibility="poss:capability-origin-developmental-discovery"
+          prediction="conseq:capability-origin-developmental-discovery-value"
+          caps=["cap:goal-oriented-opportunity-evolution","cap:product-possibility-value-feedback","cap:semantic-queries"]
+          goal="goal:compounding-product-knowledge"
+          historical="poss:development-driven-opportunity-reconsideration"
+          def git(*args):
+              return subprocess.check_output(["git",*args])
+          def install_source(path, checkout):
+              output=checkout/path
+              output.parent.mkdir(parents=True,exist_ok=True)
+              output.write_bytes(git("show",impl+":"+path))
+              git("-C",str(checkout),"add","--",path)
+          def invoke(command,*args,checkout=None,error=None):
+              command_line=[sys.executable,"-c","from sensemaking_skills.cli import main; main()","semantic",*command]
+              if checkout is not None:
+                  command_line+=["--repo",str(checkout)]
+              p=subprocess.run([*command_line,*args,"--json"],text=True,capture_output=True)
+              if error is not None:
+                  assert p.returncode!=0 and error in p.stderr,(p.returncode,p.stderr,p.stdout[-1000:])
+                  return
+              assert p.returncode==0,(p.stderr,p.stdout[-2000:])
+              return json.loads(p.stdout)
+          def record(checkout,source,output):
+              result=invoke(["possibility","record"],"--episode",source,"--output",output,"--draft-only",checkout=checkout)
+              assert result["review_state"]=="UNREVIEWED_DRAFT" and result["detached_draft"] and not result["inside_active_knowledge"]
+              assert not result["semantic_truth_established"] and not result["action_authorized"]
+              return result,(checkout/output).read_bytes()
+          def query(checkout,revision,subject,limit=100):
+              return invoke(["workspace-query"],"--operation","possibility-ecology","--subject",subject,"--ref",revision,"--limit",str(limit),"--index-dir",str(root/"indices"),checkout=checkout)
+          install_source(legacy_episode,legacy)
+          old_result,old_bytes=record(legacy,legacy_episode,legacy_draft)
+          (legacy/legacy_draft).unlink()
+          for subject in (goal,historical):
+              query(target,base,subject)
+          prior={subject:query(target,base,subject) for subject in (goal,historical)}
+          subprocess.run(["git","checkout","--detach",impl],check=True)
+          new_result,new_bytes=record(legacy,legacy_episode,legacy_draft)
+          assert old_result==new_result and old_bytes==new_bytes,"legacy synthesis changed"
+          (legacy/legacy_draft).unlink()
+          for subject in prior:
+              assert prior[subject]==query(target,base,subject),(subject,"legacy ecology changed")
+          assert not git("-C",str(target),"status","--porcelain").strip()
+          for path in (episode,retrospective):
+              install_source(path,target)
+          result,raw=record(target,episode,draft)
+          assert result["source_revision"]==base and result["possibility_id"]==possibility
+          assert result["source_candidate_refs"]==[] and result["source_capability_refs"]==caps[:2]
+          assert result["capability_refs"]==[caps[2],caps[1]]
+          pack=json.loads(raw)
+          assert pack["schema_version"]==2 and len(pack["claims"])==2
+          candidate=next(c for c in pack["claims"] if c["id"]==possibility)
+          assert candidate["epistemic_status"]=="hypothetical"
+          assert candidate["attributes"]["dimensions"]["realization"]["value"]=="HYPOTHETICAL"
+          assert candidate["attributes"]["disposition_history"][0]["value"]=="EXPLORATORY"
+          assert all(r["epistemic_status"]=="hypothetical" for r in pack["relations"])
+          assert [(r["predicate"],r["object"]) for r in pack["relations"] if r["subject"]==possibility and r["predicate"] in ("derived_from","requires_capability")]==[("derived_from",caps[0]),("derived_from",caps[1]),("requires_capability",caps[2]),("requires_capability",caps[1])]
+          assert result["value_prediction_id"]==prediction and len(pack["relations"])==7
+          assert not (target/destination).exists()
+          preflight=invoke(["knowledge-proposal-check"],"--proposal",draft,"--destination",destination,checkout=target)
+          assert preflight["valid"] is True,preflight
+          (target/destination).write_bytes(raw)
+          (target/draft).unlink()
+          git("-C",str(target),"add","--",destination)
+          git("-C",str(target),"-c","user.name=Actual discovery observer","-c","user.email=observer@example.invalid","commit","-m","Actual isolated capability-origin proposal review operand")
+          candidate_ref=git("-C",str(target),"rev-parse","HEAD").decode().strip()
+          assert not git("-C",str(target),"status","--porcelain").strip()
+          all_claims={}
+          all_relations=[]
+          for path in git("-C",str(target),"ls-tree","-r","--name-only",candidate_ref,"--",".sensemaking/knowledge").decode().splitlines():
+              if path.endswith(".json"):
+                  data=json.loads(git("-C",str(target),"show",candidate_ref+":"+path))
+                  all_claims.update({c["id"]:c for c in data["claims"]})
+                  all_relations.extend(data["relations"])
+          observations=[]
+          for cap in caps:
+              expected={}
+              for relation in all_relations:
+                  if relation["object"]==cap and relation["predicate"] in ("derived_from","requires_capability") and all_claims.get(relation["subject"],{}).get("kind")=="opportunity":
+                      expected.setdefault(relation["subject"],{"derived_from":[],"requires_capability":[]})[relation["predicate"]].append(relation)
+              def inspect(limit):
+                  q=query(target,candidate_ref,cap,limit)
+                  ecology=q["possibility_ecology"]
+                  assert ecology["focus_kind"]=="capability" and ecology["focus"]["claim_id"]==cap
+                  origin=sum(bool(x["derived_from"]) for x in expected.values())
+                  required=sum(bool(x["requires_capability"]) for x in expected.values())
+                  summary=ecology["capability_origin_context"]
+                  assert summary["origin_candidate_total"]==origin and summary["prerequisite_candidate_total"]==required
+                  assert summary["both_roles_candidate_total"]==origin+required-len(expected)
+                  assert summary["distinct_candidate_total"]==len(expected) and summary["candidate_omitted"]==max(0,len(expected)-limit)
+                  assert summary["origin_relation_total"]==sum(len(x["derived_from"]) for x in expected.values())
+                  assert summary["prerequisite_relation_total"]==sum(len(x["requires_capability"]) for x in expected.values())
+                  assert summary["implementation_verified"] is False and summary["action_authorized"] is False
+                  assert [x["claim_id"] for x in ecology["candidates"]]==sorted(expected)[:limit]
+                  for row in ecology["candidates"]:
+                      for predicate,role in (("derived_from","origin"),("requires_capability","prerequisite")):
+                          edges=sorted(expected[row["claim_id"]][predicate],key=lambda e:e["id"])
+                          seen=row["capability_links"][role+"_relations"]
+                          assert row["capability_links"][role+"_relation_total"]==len(edges)
+                          assert row["capability_links"][role+"_relation_omitted"]==max(0,len(edges)-8)
+                          assert [r["id"] for r in seen]==[r["id"] for r in edges[:8]]
+                          for got,want in zip(seen,edges):
+                              assert all(got[key]==want[key] for key in ("id","subject","predicate","object","epistemic_status","evidence_refs"))
+                  return q,ecology
+              full,ecology=inspect(100)
+              low,low_ecology=inspect(1)
+              assert low_ecology["capability_origin_context"]["distinct_candidate_total"]==len(expected)
+              focused=next(c for c in ecology["candidates"] if c["claim_id"]==possibility)
+              roles=focused["capability_links"]
+              assert bool(roles["origin_relations"])==(cap in caps[:2])
+              assert bool(roles["prerequisite_relations"])==(cap in [caps[1],caps[2]])
+              entry=next(x for x in ecology["value_feedback"]["entries"] if x["possibility_id"]==possibility)
+              assert entry["prediction_total"]==1
+              assert entry["predictions"][0]["prediction"]["id"]==prediction
+              assert entry["predictions"][0]["standing"]=="NO_ASSESSMENT"
+              direct=invoke(["knowledge-query"],"--db",full["workspace_index"]["index_path"],"--repository",full["workspace_index"]["repository"],"--target-ref",candidate_ref,"--operation","possibility-ecology","--subject",cap,"--limit","100")
+              assert direct["possibility_ecology"]==ecology
+              observations.append({"capability":cap,"summary":ecology["capability_origin_context"],"new_origin":bool(roles["origin_relations"]),"new_prerequisite":bool(roles["prerequisite_relations"]),"limit_one_omitted":low_ecology["candidate_omitted"],"prediction_standing":entry["predictions"][0]["standing"]})
+          assert not git("-C",str(target),"status","--porcelain").strip()
+          print("ACTUAL_CAPABILITY_ORIGIN_DISCOVERY="+json.dumps({"base":base,"implementation":impl,"isolated_candidate_ref":candidate_ref,"legacy_producer_payload_and_bytes_equal":True,"legacy_ecology_payloads_equal":2,"detached_preflight_valid":True,"generated_claims":len(pack["claims"]),"generated_relations":len(pack["relations"]),"generated_pack_sha256":hashlib.sha256(raw).hexdigest(),"exact_capability_focuses":observations,"direct_index_ecology_equal":3,"candidate_target_clean":True}),flush=True)
+          print("ACTUAL_GENERATED_CAPABILITY_PACK="+json.dumps(pack,separators=(",",":")),flush=True)
+          PY
