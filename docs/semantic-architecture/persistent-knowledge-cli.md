@@ -857,6 +857,22 @@ A shared record or a direct link does not establish joint use, complementarity,
 interference, causation or applicability; no visible link is not global
 absence. Review the underlying authored records before composing procedures.
 
+The separate `composition_evidence.authored_evidence_overlap` view groups
+identical nonempty direct `evidence_refs` strings from at least two nominated
+lesson claims. Membership preserves nomination order; repeated references
+within a lesson count once. Up to 50 groups are displayed, ordered by member
+count then exact reference; the total and omissions, unavailable lesson IDs,
+unqualified reference count and `complete_for_nominated_direct_refs` concern
+only this direct-ref projection. A partial related-record neighborhood does
+not by itself make the projected lesson's own reference array incomplete.
+Different line anchors or spellings remain separate. This view uses the
+already-returned candidate arrays, not additional retrieval or a historical
+source-byte comparison, and does not change the related-record completeness
+flag. A literal citation match helps identify context to inspect; it proves
+neither identical historical bytes, a shared observation, common support,
+independent evidence, applicability nor joint use. Missing nominations remain
+unassessed. The non-nomination result and ranked discovery are unchanged.
+
 Add `--include-method-trials` with
 `--method-question` (or `semantic method context --include-trials`) to retrieve
 a separate `trial_precedents` section. This matches authored trial questions,

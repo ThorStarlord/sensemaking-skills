@@ -168,6 +168,60 @@ not applicability. A trial without a prior lesson link can be recovered;
 a trial is not a promoted lesson. Inspect actual conditions and results.
 Do not assume a prior method or composition applies just because it matches.
 
+### Integrated generative reasoning — compose through a consequential change
+
+Use this conditional procedure when the question depends on more than one
+intellectual operation and the result of one could materially change the
+question or work of another. Do not make the generative method family a
+required sequence, another control surface, or a substitute for direct work.
+
+Recover the live decision, its present option set, evidence limits and
+the best adequate direct or focused approach. Then choose only the
+exchanges that could change this decision:
+
+- An interaction or feedback finding from systemic reasoning can expose
+  an operative mechanism worth discriminating; a causal distinction can
+  change which interaction is relevant or which intervention is possible.
+- A mechanism-specific constraint can reveal a real tension; a
+  dialectical transformation of its arrangement can change the option
+  set, the relevant causal contrasts or the future system boundary.
+- A newly warranted option or counterexample can require reconsideration
+  of an earlier method's premises, not merely a new downstream step.
+  Method design can factor, adapt, combine or omit procedures when the
+  resulting intellectual operation has a distinct reusable purpose.
+
+Use the relevant direct references from the public controller's generative
+family. For a consequential exchange, preserve a short decision-facing
+account in the existing report or artifact: incoming result and source
+scope; affected question, premise, option or evidence obligation; what
+changed or was reaffirmed; and the remaining limitation. If a later
+operation defeats an earlier premise, re-enter only the affected question.
+There is no required number of exchanges or mandatory written account
+for routine work.
+
+Keep the underlying evidence identities distinct. Shared related records,
+direct links between methods and overlapping authored evidence-reference
+strings can each identify useful context to inspect. None proves
+independent observations, equivalent historical source bytes, common
+causes or complementarity. Check actual conditions and original evidence
+before treating overlap as common support or eliminating repeated work.
+An authored evidence-reference match across two methods is a source
+navigation cue, not evidence that they were used together. When exact
+nominations are useful, the existing method-context consumer exposes
+`composition_evidence.shared_records`, `direct_lesson_links` and
+`authored_evidence_overlap` separately. The latter groups literal direct
+lesson references with bounded membership and its own completeness;
+inspect original conditions and sources before treating overlap as reuse.
+
+Compare the decision or proposed action with the adequate direct
+alternative and the smaller combination. Distinguish genuinely changed
+questions/options/evidence obligations from unchanged judgments with
+better explanation. Prefer the smallest useful composition, and return
+to the ordinary controller when more exchanges would not change the
+decision. A new intellectual procedure is not necessarily warranted
+by one useful integrated application; retain only the decision-relevant
+learning under the existing method-design and reconciliation boundaries.
+
 ## 5b. Develop the composition itself when actual experience warrants it
 
 The active agent can adapt how it combines existing methods rather than
