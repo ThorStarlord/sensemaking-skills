@@ -152,6 +152,8 @@ The same opt-in `--decision-focus ID` on `semantic patch-rehearsal` attaches the
 
 For an explicitly nominated BASE opportunity, `--possibility poss:ID --include-possibility-revisit` adds a separate comparison of its recorded file and visible Python definition references against verified patch operands. See [prospective possibility reconsideration](semantic-architecture/persistent-knowledge-cli.md#prospective-possibility-reconsideration). No candidate indexing or semantic reconsideration is established.
 
+For two concrete ordinary patches competing under one exact BASE decision and possibility, `semantic patch-rehearsal-contrast` aligns their verified path and structured revisit-reference evidence, and preserves independently nominated claim-set assessments. See [paired developmental intervention contrast](semantic-architecture/persistent-knowledge-cli.md#paired-developmental-intervention-contrast).
+
 Use `semantic workspace-review-context --base-ref BASE --ref HEAD --json` to prepare
 BASE-revision product intent and per-changed-file architectural context from two
 committed Git revisions. For PR reviews, add `--pr-merge-base` with BASE as the
