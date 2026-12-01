@@ -1,0 +1,91 @@
+name: Actual economical multi-receipt continuity (execution only)
+on:
+  push:
+    branches: [claude/actual-economical-multi-receipt-continuity-20261201]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "8f6d4ee4676d2a85be98d90f98f9ca2eb3fee9fb"
+      IMPLEMENTATION: "63d1327ee2133f9956bccdf6edd1c694f9f699cf"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual returning handoffs on the same historical operands
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install "click==8.5.1" "PyYAML==6.0.4"
+          git worktree add --detach "$RUNNER_TEMP/fixed-target" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/old-source" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/new-source" "$IMPLEMENTATION"
+          python - <<'PY'
+          import json,os,subprocess,sys
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"fixed-target"
+          old=root/"old-source"
+          new=root/"new-source"
+          receipts=["2026-11-30-proactive-maximalism-three-epic-reconciliation.session.yaml","2026-12-01-integrated-intellectual-method-development.session.yaml","2026-12-01-use-driven-decision-context.session.yaml"]
+          expected=["db84f8d86bab58c26e8bf45a2830edaae6d95737","7ae01fc5401a6830e41db42aa362ad7ec97dc2c6","4cddb88750177991739ff587cfef02b6a14bdb9c"]
+          claim=".sensemaking/knowledge/capability-origin-developmental-discovery.json#cap:capability-origin-developmental-discovery"
+          driver="""import json,sys
+          from sensemaking_skills.semantic_architecture import knowledge_store as store
+          from sensemaking_skills.cli import main
+          original=store._snapshot_payloads
+          events=[]
+          def measured(conn,repository,target_ref):
+              snap,payloads=original(conn,repository,target_ref)
+              events.append({"ref":target_ref,"rows":len(payloads["claims"])+len(payloads["relations"])})
+              return snap,payloads
+          store._snapshot_payloads=measured
+          try:
+              main()
+          finally:
+              print("MEASURED_READS="+json.dumps(events),file=sys.stderr)
+          """
+          def handoff(source,selected,indexed=True,error=None):
+              env={**os.environ,"PYTHONPATH":str(source/"src"),"PYTHONDONTWRITEBYTECODE":"1","XDG_CACHE_HOME":str(root/"cache")}
+              flags=[v for name in selected for v in ("--resume-from",".sensemaking/receipts/"+name)]
+              cmd=[sys.executable,"-c",driver,"handoff","--repo",str(target),"--output",str(root/"handoff"),"--package-skill","--question","Reconcile historical development with the current capability-origin discovery.","--resume-claim",claim,"--compare-resume",*flags,*(["--compare-resume-knowledge"] if indexed else []),"--json"]
+              p=subprocess.run(cmd,cwd=source,env=env,text=True,capture_output=True)
+              if error:
+                  assert p.returncode!=0 and error in p.stderr,(p.returncode,p.stderr,p.stdout[-1000:])
+                  return
+              assert p.returncode==0,(p.stderr,p.stdout[-1200:])
+              lines=[l for l in p.stderr.splitlines() if l.startswith("MEASURED_READS=")]
+              assert len(lines)==1,p.stderr
+              return json.loads(p.stdout)["continuity"],json.loads(lines[0].split("=",1)[1])
+          first,_=handoff(old,receipts)
+          pairs=first["indexed_claim_evolution"]["comparisons"]
+          assert [p["base_ref"] for p in pairs]==expected and all(p["status"]=="OBSERVED" for p in pairs),pairs
+          baseline,reads_old=handoff(old,receipts)
+          candidate,reads_new=handoff(new,receipts)
+          assert baseline==candidate
+          assert len(reads_old)==6 and len(reads_new)==4,(reads_old,reads_new)
+          current=os.environ["BASE"]
+          assert [r["ref"] for r in reads_old]==[v for b in expected for v in (b,current)],reads_old
+          assert [r["ref"] for r in reads_new]==[expected[0],current,*expected[1:]],reads_new
+          assert sum(r["rows"] for r in reads_old)-sum(r["rows"] for r in reads_new)==2*next(r["rows"] for r in reads_new if r["ref"]==current)
+          old_single,so=handoff(old,receipts[:1])
+          new_single,sn=handoff(new,receipts[:1])
+          assert old_single==new_single and so==sn and len(sn)==2
+          old_literal,lo=handoff(old,receipts,indexed=False)
+          new_literal,ln=handoff(new,receipts,indexed=False)
+          assert old_literal==new_literal and lo==ln==[]
+          reversed_old,ro=handoff(old,list(reversed(receipts)))
+          reversed_new,rn=handoff(new,list(reversed(receipts)))
+          assert reversed_old==reversed_new and len(ro)==6 and len(rn)==4
+          for source in (target,old,new):
+              assert not subprocess.check_output(["git","-C",str(source),"status","--porcelain"]).strip()
+          print("ACTUAL_ECONOMICAL_MULTI_RECEIPT="+json.dumps({"base":current,"implementation":os.environ["IMPLEMENTATION"],"bases":expected,"old_reads":reads_old,"new_reads":reads_new,"old_rows":sum(r["rows"] for r in reads_old),"new_rows":sum(r["rows"] for r in reads_new),"complete_continuity_equal":4,"single_pair_reads":len(sn),"literal_only_reads":len(ln),"reverse_order_reads":[len(ro),len(rn)],"clean_checkouts":3}),flush=True)
+          PY
