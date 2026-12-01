@@ -163,6 +163,47 @@
         "scope": "Actual #1163 run 46598883026; capability origin and prerequisite records at exact source, candidate counts, bounded witnesses, legacy compatibility. No inferred emergence.",
         "claim_ceiling": "Scoped mechanical and documentary capability, not proof of creative benefit or necessary dependencies."
       }
+    },
+    {
+      "id": "cap:capability-centered-opportunity-evolution",
+      "kind": "capability",
+      "statement": "A returning development agent can compare the authored opportunity landscape of one exact capability across two committed indexes, retaining distinct origin/prerequisite roles, member entry and exit, changed retained authored fields and witnesses, record presence, and independently bounded evidence.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-capability-horizon-evolution.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Actual #1165 run 46689915064 on canonical #1163/#1164 and earlier #1161/#1162 revision pairs: three entry roles, reverse exits, same-ref and minimum-bound counts, unchanged prerequisite with changed opportunity record, exact witnesses and two prior full payloads. No observed retained role switch or nonzero delta-list truncation in these cases.",
+        "claim_ceiling": "Scoped observed documentary role evolution, not causal enablement, necessity, readiness, inferred emergence, independent decision improvement or comparative cost."
+      }
+    },
+    {
+      "id": "observation:actual-capability-horizon-evolution-20261201",
+      "kind": "observation",
+      "statement": "Actual capability-centered comparison 46689915064 distinguished one canonical opportunity's new origin-only, both-role and prerequisite-only membership across three exact capability focuses, and an earlier retained opportunity's authored-field change with its prerequisite role and relation identity unchanged.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-01-capability-horizon-evolution.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-capability-horizon-evolution.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "source_revision": "b0051b4dc2bf582bc4cf45a7084d00121c45126e",
+        "scope": "Actual committed before/after pairs, exact authored witnesses, reverse and same-ref cases, minimum limit counts, two legacy payloads, three composed goal projections, canonical value feedback and refusals.",
+        "claim_ceiling": "Documentary evolution in exercised cases; no causal interpretation, observed retained role switch, measured economic value or independent cognitive effect."
+      }
     }
   ],
   "relations": [
@@ -341,6 +382,66 @@
         "file:docs/normal-use/2026-12-01-capability-origin-discovery.md",
         "file:src/sensemaking_skills/possibility_synthesis.py",
         "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:capability-centered-opportunity-evolution-store",
+      "subject": "cap:capability-centered-opportunity-evolution",
+      "predicate": "implemented_by",
+      "object": "component:knowledge-store",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-capability-horizon-evolution.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:capability-centered-opportunity-evolution-goal",
+      "subject": "cap:capability-centered-opportunity-evolution",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-capability-horizon-evolution.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:capability-centered-opportunity-evolution-origin-ecology",
+      "subject": "cap:capability-centered-opportunity-evolution",
+      "predicate": "references",
+      "object": "cap:capability-origin-developmental-discovery",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-capability-horizon-evolution.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:actual-capability-horizon-evolution-observation",
+      "subject": "observation:actual-capability-horizon-evolution-20261201",
+      "predicate": "references",
+      "object": "cap:capability-centered-opportunity-evolution",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-capability-horizon-evolution.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
         "file:src/sensemaking_skills/semantic_cli.py",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md"
       ]
