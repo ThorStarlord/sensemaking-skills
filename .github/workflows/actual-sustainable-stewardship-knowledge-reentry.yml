@@ -1,0 +1,43 @@
+name: Actual sustainable stewardship knowledge re-entry
+on:
+  push:
+    branches: [verify/sustainable-stewardship-knowledge-reentry-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover the new retained capability through the installed improved snapshot builder
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/beneficiary"
+          "$RUNNER_TEMP/beneficiary/bin/python" -m pip install 'click==8.5.1' 'PyYAML==6.0.4' "git+file://$GITHUB_WORKSPACE@ccb93609ce776e312a01fcf71b38538cfdb540b9"
+          git worktree add --detach "$RUNNER_TEMP/actual-target" 078b8c04917f6c509d32a39ffb53452fb6966850
+          cd "$RUNNER_TEMP"
+          beneficiary/bin/python - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          from sensemaking_skills.first_use import prepare_handoff
+          from sensemaking_skills.workspace_knowledge import run_workspace_query
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"actual-target"
+          ref="078b8c04917f6c509d32a39ffb53452fb6966850"
+          implementation="ccb93609ce776e312a01fcf71b38538cfdb540b9"
+          cap="cap:shared-snapshot-source-fingerprint-acquisition"
+          result=run_workspace_query(repo=target,ref=ref,operation="explain",subject=cap,limit=100)
+          ids={c["id"] for c in result["claims"]}
+          assert {cap,"component:committed-source-access","cap:verified-snapshot-operand-reuse","observation:actual-snapshot-fingerprint-acquisition-20261130"}<=ids, ids
+          p=prepare_handoff(target,root/"return",package_skill=True,expected_source_ref=implementation,resume_claims=(".sensemaking/knowledge/snapshot-fingerprint-acquisition.json#"+cap,))
+          assert p["source_expectation"]["status"]=="MATCHES_BUILD_RECORDED_TREE"
+          selected=p["continuity"]["selected_claims"][0]
+          assert selected["status"]=="PROJECTED" and selected["claim_id"]==cap
+          assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
+          print("ACTUAL_RETAINED_STEWARDSHIP_KNOWLEDGE",len(ids),cap)
+          PY
