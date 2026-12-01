@@ -442,7 +442,6 @@ def decision_review_focus(
     observation_ids: set[str] = set()
     claim_ids = {decision_id, *(other for other, _ in direct)}
     relation_ids = {edge["id"] for _, edge in direct}
-    first: list[tuple[str, dict, dict]] = []
 
     def add_route(anchor: str, path: list[dict]) -> None:
         nonlocal route_count
@@ -465,12 +464,13 @@ def decision_review_focus(
             continue
         for incoming in incoming_observations.get(anchor, []):
             add_route(anchor, [edge, incoming])
-            if kind in anchors:
-                first.append((anchor, edge, incoming))
-    for anchor, edge, incoming in first:
-        intermediate = incoming["subject"]
-        for followup in incoming_observations.get(intermediate, []):
-            if followup["subject"] != anchor:
+    # Enumerate the longer routes after all shorter routes, without retaining
+    # an unbounded intermediate list of two-edge path combinations.
+    for anchor, edge in direct:
+        if claims[anchor].get("kind") not in anchors:
+            continue
+        for incoming in incoming_observations.get(anchor, []):
+            for followup in incoming_observations.get(incoming["subject"], []):
                 add_route(anchor, [edge, incoming, followup])
 
     selected = [("claim", claims[key]) for key in sorted(claim_ids)]

@@ -454,35 +454,6 @@ Facts that bound its use:
   source-pinned answers. Whether agents consult reviewed records earlier because of
   it is NOT TESTED.
 
-### Focused prior decision evidence in review
-
-When a committed or worktree review turns on a retained Git-authored BASE
-decision, add `--decision-focus ID` to `workspace-review-context`:
-
-```bash
-sensemaking-skills semantic workspace-review-context --repo . \
-  --base-ref BASE --ref TARGET --decision-focus decision:ID --json
-```
-
-The opt-in `decision_focus` section returns the exact decision and explicit
-authored direct incident relations with their indexed neighbor records.
-A separate bounded `observation_routes` projection follows incoming authored
-observation references, contradicts or learned_from links from direct
-alternatives, capabilities, opportunities or hypotheses and one further
-incoming observation link. A direct observation admits one follow-up.
-No other graph traversal occurs. Each route contains its exact directed
-relation records and final observation; multiple routes to the same
-observation are not independent evidence. Counts and omissions for direct
-relations, routes and fingerprint overlap are independent. The focused
-committed and optional working-source overlaps match changed path names
-against BASE fingerprints of the decision and selected bounded-depth
-neighborhood before display limits. Explicit-path scope and worktree-only
-name semantics remain unchanged. The operation requires a Git-authored
-decision at BASE, not an arbitrary alternative or a missing ID. It does
-not establish current consequence standing, chronology, causal influence,
-staleness or an automatic reconsideration, preference or authorization.
-The original review and why/explain semantics remain unchanged.
-
 ## Zero-setup semantic revision comparison (workspace-changes)
 
 Use `semantic workspace-changes` when an agent needs to know which **reviewed
@@ -2321,6 +2292,35 @@ group. A partially staged file belongs to both the staged and unstaged groups;
 its first listed group wins the slot. This ordering is a context-budget
 policy, not a claim that untracked files are unimportant, and
 `omitted_path_sample` reports what the budget excluded.
+
+### Focused prior decision evidence in review
+
+When a committed or worktree review turns on a retained Git-authored BASE
+decision, add `--decision-focus ID` to `workspace-review-context`:
+
+```bash
+sensemaking-skills semantic workspace-review-context --repo . \
+  --base-ref BASE --ref TARGET --decision-focus decision:ID --json
+```
+
+The opt-in `decision_focus` section returns the exact decision and explicit
+authored direct incident relations with their indexed neighbor records.
+A separate bounded `observation_routes` projection follows incoming authored
+observation references, contradicts or learned_from links from direct
+alternatives, capabilities, opportunities or hypotheses and one further
+incoming observation link. A direct observation admits one follow-up.
+No other graph traversal occurs. Each route contains its exact directed
+relation records and final observation; multiple routes to the same
+observation are not independent evidence. Counts and omissions for direct
+relations, routes and fingerprint overlap are independent. The focused
+committed and optional working-source overlaps match changed path names
+against BASE fingerprints of the decision and selected bounded-depth
+neighborhood before display limits. Explicit-path scope and worktree-only
+name semantics remain unchanged. The operation requires a Git-authored
+decision at BASE, not an arbitrary alternative or a missing ID. It does
+not establish current consequence standing, chronology, causal influence,
+staleness or an automatic reconsideration, preference or authorization.
+The original review and why/explain semantics remain unchanged.
 
 ## Refactor rename preview (patch-only)
 
