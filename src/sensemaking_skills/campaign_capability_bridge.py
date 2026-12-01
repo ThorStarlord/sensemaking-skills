@@ -22,7 +22,6 @@ from .campaigns import CampaignWorkspaceError
 from .campaigns.execution import CampaignExecutionService
 from .campaigns.target_snapshot import repository_identity
 from .semantic_architecture.worktree_context import guarded_git_text
-from .workspace_knowledge import run_workspace_query
 
 CAPABILITY_OUTCOME_BRIDGE = "CAPABILITY_OUTCOME_BRIDGE"
 ROUTE_ALIGNMENT_ALIGNED = "ALIGNED"
@@ -201,6 +200,10 @@ def _route_query(
     repo: str | Path, ref: str, possibility_id: str
 ) -> dict[str, Any]:
     """Run the existing zero-setup possibility-ecology query at one revision."""
+    # This Campaign-specific consumer is not needed during unrelated CLI entry.
+    # Keep the query itself and its existing error handling unchanged.
+    from .workspace_knowledge import run_workspace_query
+
     try:
         payload = run_workspace_query(
             repo=repo,
