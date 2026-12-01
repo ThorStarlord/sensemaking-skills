@@ -150,6 +150,8 @@ For review of a specific earlier Git-authored decision, add `--decision-focus ID
 
 The same opt-in `--decision-focus ID` on `semantic patch-rehearsal` attaches the prior decision to its existing full-candidate BASE review; verified patch names contribute only to working-source overlap. No patched bytes are indexed or decision reconsideration inferred.
 
+For an explicitly nominated BASE opportunity, `--possibility poss:ID --include-possibility-revisit` adds a separate comparison of its recorded file and visible Python definition references against verified patch operands. See [prospective possibility reconsideration](semantic-architecture/persistent-knowledge-cli.md#prospective-possibility-reconsideration). No candidate indexing or semantic reconsideration is established.
+
 Use `semantic workspace-review-context --base-ref BASE --ref HEAD --json` to prepare
 BASE-revision product intent and per-changed-file architectural context from two
 committed Git revisions. For PR reviews, add `--pr-merge-base` with BASE as the

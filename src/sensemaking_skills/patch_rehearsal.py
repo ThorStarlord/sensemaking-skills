@@ -17,6 +17,7 @@ from typing import Any, Callable
 
 from .semantic_architecture.knowledge import ID_PATTERN
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
+from .semantic_architecture.possibility_revisit import parse_revisit_condition
 from .semantic_architecture.prospective_knowledge import (
     build_candidate_claim_evidence, build_candidate_claim_relation_delta,
     build_candidate_claim_set_evidence, build_candidate_composition_witnesses,
@@ -409,6 +410,100 @@ def _possibility_rehearsal_context(
     }
 
 
+def _possibility_revisit_context(
+    possibility_context: dict[str, Any],
+    files: list[dict[str, Any]],
+    before: dict[str, bytes | None],
+    candidate_sources: dict[str, bytes],
+) -> dict[str, Any]:
+    """Compare explicit BASE revisit references against verified patch operands."""
+    focus = possibility_context["possibility_ecology"]["focus"]
+    condition = focus.get("revisit_when")
+    parsed = parse_revisit_condition(condition) if isinstance(condition, str) else {
+        "refs": [], "unparsed_refs": [], "unstructured_text": None, "truncated": False,
+    }
+    changed = {item["path"]: item for item in files}
+    inventories: dict[str, tuple[dict, dict] | None] = {}
+    rows = []
+    for item in parsed["refs"]:
+        kind, value = item["kind"], item["value"]
+        row: dict[str, Any] = {
+            **item, "status": "NOT_ASSESSED", "reason": None, "source_pair": None,
+            "definition_pair": None,
+        }
+        if kind == "claim":
+            row["reason"] = "CANDIDATE_CLAIM_COMPARISON_NOT_PERFORMED"
+        else:
+            path, _, name = value.partition("#") if kind == "symbol" else (value, "", "")
+            if not is_repository_file_path(path):
+                row["reason"] = "UNSUPPORTED_REPOSITORY_PATH"
+            elif path not in changed:
+                row.update(status="NO_MATCH", reason="PATH_NOT_IN_VERIFIED_PATCH")
+            else:
+                file_row = changed[path]
+                row["source_pair"] = {
+                    "path": path, "before_sha256": file_row["before_sha256"],
+                    "after_sha256": file_row["after_sha256"],
+                }
+                if kind == "file":
+                    row.update(status="FIRED", reason="VERIFIED_PATCH_PATH_CHANGED")
+                elif kind == "symbol":
+                    old, new = before[path], candidate_sources.get(path)
+                    if old is None or new is None:
+                        row["reason"] = "DEFINITION_OPERAND_UNAVAILABLE"
+                    else:
+                        if path not in inventories:
+                            if (hashlib.sha256(old).hexdigest() != file_row["before_sha256"]
+                                    or hashlib.sha256(new).hexdigest() != file_row["after_sha256"]):
+                                raise ValueError("possibility revisit source operands differ from verified patch")
+                            try:
+                                left, _ = _definition_source(old, ast.parse(old))
+                                right, _ = _definition_source(new, ast.parse(new))
+                                inventories[path] = (left, right)
+                            except (SyntaxError, ValueError, RecursionError):
+                                inventories[path] = None
+                        pair = inventories[path]
+                        if pair is None or name not in pair[0] or name not in pair[1]:
+                            row["reason"] = "UNIQUE_TOP_LEVEL_DEFINITION_NOT_VISIBLE_BOTH"
+                        else:
+                            left, right = pair[0][name], pair[1][name]
+                            row["definition_pair"] = {"before": left, "after": right}
+                            if left["ast_sha256"] != right["ast_sha256"]:
+                                row.update(status="FIRED", reason="VERIFIED_PATCH_DEFINITION_AST_CHANGED")
+                            elif left["source_sha256"] != right["source_sha256"]:
+                                row.update(status="FIRED", reason="VERIFIED_PATCH_DEFINITION_SOURCE_CHANGED")
+                            else:
+                                row.update(status="NO_MATCH", reason="VERIFIED_PATCH_DEFINITION_UNCHANGED")
+                else:
+                    row["reason"] = "UNSUPPORTED_REFERENCE"
+        rows.append(row)
+    fired = sum(row["status"] == "FIRED" for row in rows)
+    unassessed = sum(row["status"] == "NOT_ASSESSED" for row in rows)
+    partial = bool(unassessed or not rows or parsed["unparsed_refs"])
+    return {
+        "scope": "EXPLICIT_BASE_POSSIBILITY_REFERENCES_AGAINST_VERIFIED_PATCH",
+        "possibility_id": focus["claim_id"],
+        "condition_source_ref": focus["source_ref"],
+        "revisit_when": condition,
+        "structured_refs": rows,
+        "unparsed_refs": parsed["unparsed_refs"],
+        "unstructured_text": parsed["unstructured_text"],
+        "assessment": "FIRED" if fired else "NOT_ASSESSED" if partial else "NO_MATCH",
+        "coverage_status": "PARTIAL" if partial else "COMPLETE_FOR_STRUCTURED_REFS",
+        "truncated": parsed["truncated"],
+        "candidate_bytes_indexed": False,
+        "semantic_truth_established": False,
+        "reconsideration_established": False,
+        "action_authorized": False,
+        "limits": [
+            "The original indexed BASE condition is compared to verified patch operands only. Surrounding prose is not interpreted; candidate claim comparison is NOT ASSESSED.",
+            "File references compare actual changed paths. Symbol references compare unique visible top-level definitions on both sides using exact source and AST digests, independently of the ordinary definition display limit (at most eight parsed references).",
+            "A path outside the verified patch has no matching patch path; this is not a path-existence, dependency or semantic check. Missing, duplicate, unsupported or unparseable definitions are NOT ASSESSED.",
+            "Definition changes do not establish changed runtime behavior, and unchanged definitions do not assess their dependencies. FIRED is a prompt for agent reconsideration, not a semantic or authority verdict.",
+        ],
+    }
+
+
 def _claim_overlay_reader(
     checkout: Path, tracked: set[str],
 ) -> tuple[Callable[[str], bytes | None], dict[str, int]]:
@@ -599,6 +694,7 @@ def rehearse_patch(
     knowledge_pack_set: tuple[str, ...] = (),
     knowledge_composition_paths: tuple[str, ...] = (),
     decision_focus: str | None = None,
+    include_possibility_revisit: bool = False,
 ) -> dict[str, Any]:
     """Apply a bounded candidate patch and compose existing BASE review evidence."""
     _require_unredirected_git_environment()
@@ -606,6 +702,8 @@ def rehearse_patch(
         raise ValueError("patch rehearsal requires limit 1..100")
     if decision_focus is not None and not ID_PATTERN.fullmatch(decision_focus):
         raise ValueError("--decision-focus requires an exact decision claim identifier")
+    if include_possibility_revisit and possibility is None:
+        raise ValueError("--include-possibility-revisit requires --possibility")
     if (source_path is None) != (source_symbol is None):
         raise ValueError("--source-path and --source-symbol must be supplied together")
     if include_unchanged_consumers and source_path is None:
@@ -747,7 +845,7 @@ def rehearse_patch(
             if item["after_sha256"] == item["before_sha256"]:
                 raise ValueError(f"rehearsed file has no byte change: {path}")
             if path.endswith(".py"):
-                if source_path is not None or contract_focuses:
+                if source_path is not None or contract_focuses or include_possibility_revisit:
                     candidate_python_sources[path] = raw
                 try:
                     ast.parse(raw, filename=path)
@@ -962,6 +1060,10 @@ def rehearse_patch(
                 review["workspace_index"]["index_path"],
             ) if possibility is not None else None
         )
+        possibility_revisit = (
+            _possibility_revisit_context(possibility_context, files, before, candidate_python_sources)
+            if include_possibility_revisit and possibility_context is not None else None
+        )
         claim_context = (
             _claim_evidence_rehearsal_context(
                 checkout, tracked, sha, label, claim_evidence, files, limit,
@@ -1139,6 +1241,10 @@ def rehearse_patch(
             }} if changed_test_evidence is not None else {}),
             **({"possibility_context": possibility_context}
                if possibility is not None else {}),
+            **({"candidate_possibility_revisit": {
+                **possibility_revisit, "base_ref": sha,
+                "patch_sha256": hashlib.sha256(patch).hexdigest(),
+            }} if possibility_revisit is not None else {}),
             **({"candidate_claim_evidence": {
                 **claim_context, "base_ref": sha,
                 "patch_sha256": hashlib.sha256(patch).hexdigest(),
