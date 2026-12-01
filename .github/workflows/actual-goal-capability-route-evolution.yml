@@ -1,0 +1,127 @@
+name: Actual required-capability route evolution
+on:
+  push:
+    branches: [verify/goal-capability-route-evolution-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - name: Compare actual required-capability routes and fixed-target compatibility
+        shell: bash
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/old-implementation" 942275126f3f3add293ed5df00231aab36fc479f
+          python - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          from sensemaking_skills.workspace_knowledge import run_workspace_changes, run_workspace_query
+          root=Path.cwd()
+          base="0a33b0b62bcaa076a08069a2f59d3f43ad4cb471"
+          target="04f69a9748a721fdfc66575f0545d179771308b8"
+          recent="942275126f3f3add293ed5df00231aab36fc479f"
+          goal="goal:domain-general-cognitive-development"
+          candidate="poss:target-repository-discovery-memory"
+          capability="cap:repository-only-discovery"
+          link="rel:repository-only-discovery-implemented-by-entrypoint"
+          def evolution(a,b,limit=100,include=True):
+              return run_workspace_changes(repo=root,base_ref=a,ref=b,limit=limit,
+                  goal_opportunity_focus=goal,include_goal_capability_evolution=include)["goal_opportunity_evolution"]
+          first=evolution(base,target)
+          route=first["required_capability_evolution"]
+          assert first["counts"]=={"base_members":8,"target_members":8,"entered":0,"exited":0,"changed":0,"unchanged":8}
+          item=next(x for x in route["changed"] if x["opportunity_id"]==candidate and x["capability_id"]==capability)
+          assert item["requirement_authored_fields_changed"] is False
+          assert item["capability_authored_fields_changed"] is False
+          assert item["before"]["implementation_link_not_assessed"]
+          assert item["after"]["implementation_route_total"]==1
+          delta=item["implementation_route_deltas"]
+          assert delta["counts"]=={"added":1,"removed":0,"changed":0,"unchanged":0}
+          assert delta["added"][0]["relation_id"]==link and delta["added"][0]["component_id"]=="component:using-sensemaking-skill"
+          assert delta["added"][0]["before"] is None
+          assert delta["added"][0]["after"]["relation"]["source_ref"]=="file:.sensemaking/knowledge/product.json"
+          print("ACTUAL_UNCHANGED_OPPORTUNITY_CHANGED_REQUIREMENT_ROUTE",route["counts"],delta["counts"])
+          reverse=evolution(target,base)["required_capability_evolution"]
+          reversed_item=next(x for x in reverse["changed"] if x["opportunity_id"]==candidate and x["capability_id"]==capability)
+          assert reversed_item["implementation_route_deltas"]["removed"][0]["before"]==delta["added"][0]["after"]
+          assert reversed_item["implementation_route_deltas"]["removed"][0]["after"] is None
+          same=evolution(target,target)["required_capability_evolution"]
+          assert same["counts"]["unchanged"]==same["counts"]["base_requirements"] and same["affected_opportunity_total"]==0
+          assert not any(same[k] for k in ("added","removed","changed"))
+          print("ACTUAL_REVERSE_SAME_REF",reverse["counts"],same["counts"])
+          def raw_routes(rev):
+              paths=subprocess.check_output(["git","ls-tree","-r","--name-only",rev,"--",".sensemaking/knowledge"],cwd=root).decode().splitlines()
+              claims={}; edges={}
+              for path in paths:
+                  if not path.endswith(".json"): continue
+                  pack=json.loads(subprocess.check_output(["git","show",rev+":"+path],cwd=root))
+                  claims.update((x["id"],x) for x in pack["claims"])
+                  edges.update((x["id"],x) for x in pack["relations"])
+              children={e["subject"] for e in edges.values() if e["predicate"]=="serves_goal" and e["object"]==goal and claims[e["subject"]]["kind"]=="goal"}
+              members={e["subject"] for e in edges.values() if e["predicate"]=="candidate_opportunity_for" and e["object"] in children|{goal} and claims[e["subject"]]["kind"]=="opportunity"}
+              result={}
+              for edge in edges.values():
+                  if edge["predicate"]!="requires_capability" or edge["subject"] not in members or claims[edge["object"]]["kind"]!="capability": continue
+                  result[(edge["subject"],edge["id"],edge["object"])]={
+                      (impl["id"],impl["object"]) for impl in edges.values()
+                      if impl["predicate"]=="implemented_by" and impl["subject"]==edge["object"] and claims[impl["object"]]["kind"]=="component"}
+              return members,result
+          old_members,old_routes=raw_routes(base)
+          new_members,new_routes=raw_routes(recent)
+          retained=old_members&new_members
+          old_routes={k:v for k,v in old_routes.items() if k[0] in retained}
+          new_routes={k:v for k,v in new_routes.items() if k[0] in retained}
+          wide=evolution(base,recent)["required_capability_evolution"]
+          def row_key(row): return (row["opportunity_id"],row["requires_relation_id"],row["capability_id"])
+          assert wide["retained_opportunity_total"]==len(retained)
+          assert wide["counts"]["base_requirements"]==len(old_routes) and wide["counts"]["target_requirements"]==len(new_routes)
+          assert {row_key(x) for x in wide["added"]}==new_routes.keys()-old_routes.keys()
+          assert {row_key(x) for x in wide["removed"]}==old_routes.keys()-new_routes.keys()
+          changed_by_id={row_key(x):x for kind in ("added","removed","changed") for x in wide[kind]}
+          for k in old_routes.keys()|new_routes.keys():
+              a,b=old_routes.get(k,set()),new_routes.get(k,set())
+              if a!=b:
+                  row=changed_by_id[k]["implementation_route_deltas"]
+                  assert row["counts"]["added"]==len(b-a) and row["counts"]["removed"]==len(a-b)
+                  assert not row["truncated"]
+                  assert {(x["relation_id"],x["component_id"]) for x in row["added"]}==b-a
+                  assert {(x["relation_id"],x["component_id"]) for x in row["removed"]}==a-b
+          print("ACTUAL_WIDE_HISTORICAL_ROUTE_COUNTS",wide["counts"],"affected",wide["affected_opportunity_total"],"retained",len(retained))
+          low=evolution(base,recent,limit=1)["required_capability_evolution"]
+          assert low["counts"]==wide["counts"] and low["affected_opportunity_total"]==wide["affected_opportunity_total"]
+          assert all(low["omitted"][k]==max(0,wide["counts"][k]-1) for k in ("added","removed","changed"))
+          print("ACTUAL_BOUNDED_ROUTE_OMISSIONS",low["omitted"])
+          # Reuse the recalled method: hold the real target checkout and warmed
+          # derived indexes fixed, vary only the implementation import location.
+          code = """import json,sys
+          from sensemaking_skills.workspace_knowledge import run_workspace_changes,run_workspace_query
+          base,target,goal,candidate=sys.argv[1:]
+          q=run_workspace_changes(repo='.',base_ref=base,ref=target,goal_opportunity_focus=goal,limit=100)
+          items=[q['goal_opportunity_evolution'],q['claim_delta'],q['relation_delta']]
+          for ref in (base,target):
+              result=run_workspace_query(repo='.',ref=ref,operation='possibility-ecology',subject=candidate,limit=100)
+              items.append({k:result[k] for k in ('possibility_ecology','claims','relations','truncated')})
+          print(json.dumps(items,sort_keys=True))
+          """
+          def fixed(implementation):
+              return json.loads(subprocess.check_output([sys.executable,"-c",code,base,target,goal,candidate],cwd=root,
+                  env={**os.environ,"PYTHONPATH":str(implementation/"src")}))
+          old=fixed(Path(os.environ["RUNNER_TEMP"])/"old-implementation")
+          new=fixed(root)
+          assert old==new
+          print("ACTUAL_FIXED_TARGET_OLD_NEW_EQUAL",len(new))
+          cli=json.loads(subprocess.check_output(["sensemaking-skills","semantic","workspace-changes","--base-ref",base,"--ref",target,"--goal-opportunity-focus",goal,"--include-goal-capability-evolution","--limit","100","--json"],cwd=root))
+          assert cli["goal_opportunity_evolution"]==first
+          refused=subprocess.run(["sensemaking-skills","semantic","workspace-changes","--base-ref",base,"--ref",target,"--include-goal-capability-evolution","--json"],cwd=root,capture_output=True)
+          assert refused.returncode and b"requires --goal-opportunity-focus" in refused.stderr
+          assert not subprocess.check_output(["git","status","--porcelain"],cwd=root).strip()
+          print("ACTUAL_CLI_EQUIVALENT_ACTIVE_CHECKOUT_UNCHANGED")
+          PY
+          git worktree remove "$RUNNER_TEMP/old-implementation"
