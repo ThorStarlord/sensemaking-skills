@@ -433,6 +433,13 @@ def _prompt(
             "Use literal source comparison and original evidence separately; an indexed ID",
             "match, an absent delta or an unavailable index is not a semantic verdict.",
         ])
+    if continuity.get("indexed_claim_evolution", {}).get("goal_opportunity_focus") is not None:
+        lines.extend([
+            "",
+            "Goal-oriented developmental continuity: inspect goal_opportunity_evolution in each observed indexed comparison.",
+            "Distinguish portfolio entries/exits, retained member changes and required-capability route changes.",
+            "Inspect the exact authored relations, omitted evidence and original sources; these are not feasibility or priority verdicts.",
+        ])
     if ci["receipt_files"].get("path_selection") == "LEXICOGRAPHIC_ENDS":
         lines.extend([
             "",
@@ -622,6 +629,23 @@ def _render_markdown(payload: dict[str, Any]) -> str:
                 )
             elif item.get("reason"):
                 lines.append("  - Reason: " + item["reason"])
+        if indexed.get("goal_opportunity_focus") is not None:
+            lines.extend(["", "### Goal-oriented developmental continuity", "",
+                          f"- Nominated goal: `{indexed['goal_opportunity_focus']}`"])
+            for item in indexed["comparisons"]:
+                projection = item.get("goal_opportunity_evolution")
+                if projection is None:
+                    lines.append(f"- BASE `{item['base_ref']}`: NOT_ASSESSED")
+                    continue
+                counts = projection["counts"]
+                routes = projection["required_capability_evolution"]
+                lines.append(
+                    f"- BASE `{item['base_ref']}`: {counts['base_members']} to "
+                    f"{counts['target_members']} members; entered {counts['entered']}, "
+                    f"exited {counts['exited']}, changed {counts['changed']}; "
+                    f"{routes['affected_opportunity_total']} retained opportunities with changed requirement routes."
+                )
+            lines.append("Read per-pair goal_opportunity_evolution in handoff.json for exact routes, bounds and limits.")
         lines.append(f"- Skipped receipts: {len(indexed['skipped_receipts'])}")
         lines.append("Read the exact paired index provenance, direct relationship deltas and limits in handoff.json.")
     lines.extend([
@@ -661,6 +685,7 @@ def prepare_handoff(
     package_skill: bool = False,
     compare_resume: bool = False,
     compare_resume_knowledge: bool = False,
+    resume_goal_opportunity_focus: str | None = None,
 ) -> dict[str, Any]:
     """Write a verified handoff and return its payload."""
 
@@ -670,6 +695,8 @@ def prepare_handoff(
         raise ValueError("--compare-resume requires --resume-from")
     if compare_resume_knowledge and (not compare_resume or not resume_claims):
         raise ValueError("--compare-resume-knowledge requires --compare-resume and --resume-claim")
+    if resume_goal_opportunity_focus is not None and not compare_resume_knowledge:
+        raise ValueError("--resume-goal-opportunity-focus requires --compare-resume-knowledge")
     if scope not in {"any", "user", "project"}:
         raise ValueError("scope must be any, user or project")
     target = Path(repo).expanduser().resolve()
@@ -700,6 +727,7 @@ def prepare_handoff(
     if compare_resume_knowledge:
         continuity["indexed_claim_evolution"] = compare_selected_knowledge(
             target, continuity["revision_comparison"], continuity["selected_claims"],
+            goal_opportunity_focus=resume_goal_opportunity_focus,
         )
     output_dir.mkdir(parents=True, exist_ok=True)
     for name in ("handoff.json", "handoff.md"):
