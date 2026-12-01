@@ -104,6 +104,43 @@ or opposing demands are mutually conditioning, apply
 if transforming their arrangement could change the decision. Do not force a
 contradiction or assume its resolution; preserve residual costs and constraints.
 
+### 3a. Multiscale reasoning — carry a mechanism across levels
+
+Use this lens when a local improvement, subsystem interaction or aggregate
+trend could mislead the beneficiary-level or long-horizon decision. Skip
+when the relevant mechanism and effect are contained at one level. Scale
+means the unit and boundary of explanation (e.g. operation, component,
+coordinated system, beneficiary activity, developmental horizon), not a
+fixed control level or mandatory architecture hierarchy.
+
+- Select the two or more levels that could change the decision. Name the
+  entities, state and relevant outcome separately at each; a file count,
+  component property or local success is not a beneficiary outcome.
+- Establish the **bridge**: which actual interface, aggregation, shared
+  resource, composition, threshold or feedback could carry the effect from
+  one level to another? Trace the reverse condition when a wider purpose,
+  invariant or resource allocation constrains local behavior.
+- Compare composition effects with their nearest rival: independent effects,
+  displaced work, concentration/bottleneck, failed propagation, or a change
+  in the relevant population/boundary. A guarantee valid for one operation
+  does not automatically hold for another or for a sequence of operations.
+- Locate the missing or decisive observation at its own level. If a source
+  establishes a local relation but the beneficiary effect remains unobserved,
+  preserve both claims separately. A useful local change need not establish
+  system-level benefit to be warranted.
+
+Return the scale-specific result, source-grounded or hypothetical bridge,
+where the propagation could fail, and which question, design boundary or
+verification changed. If the cross-level effect is only temporal, use
+Developmental Trajectory Reasoning rather than inventing another hierarchy.
+
+**Illustrative contrast:** exact bytes for an installed reference may support
+the availability of a method. A discoverable reference, its actual loading,
+the agent's use and a better decision each need a different bridge. More
+installed bytes alone do not establish the final effect. Conversely, a
+beneficiary need can justify improving one delivery boundary without claiming
+all later effects. This is a reasoning contrast, not empirical evidence.
+
 ## 4. Turn systemic consequences into new possibilities
 
 Reason forward from the changed configuration and backward from the desired

@@ -82,6 +82,71 @@ the prospective value of a better decision, option discovery, avoided rework,
 additional effort, uncertainty, retained complexity and transferability. Use no
 universal scalar score, automatic complementarity classifier or fixed recipe.
 
+### 3a. Methodological transfer — preserve the operation, adapt its conditions
+
+Use when a method or conditional lesson from an actual source domain or
+episode may change a target intellectual responsibility. Skip for routine
+application of an already adequate known procedure or a merely verbal
+analogy. Transfer a way of reasoning, not the source domain's conclusion,
+authority or technical implementation.
+
+Identify the original problem, purpose, actual procedure, evidence roles,
+assumptions, supported outcome and limits. Distinguish an observed lesson
+from a prospective analogy. For the target, identify the different problem,
+relevant entities and conditions, governing invariants, available evidence
+and intended result. Map the **functional relation** each step depends on,
+not superficial vocabulary. Determine which steps can transfer unchanged,
+which require adaptation or substitution, and which would be misleading or
+impossible. A useful mapping may preserve an evidence boundary while
+replacing the domain mechanism entirely.
+
+Compare direct target reasoning, unmodified reuse and the adapted procedure
+where those alternatives could change the result. Name the procedural delta,
+a target-specific counterexample or disconfirming condition and the expected
+intellectual contribution. Apply only where the target scope and authority
+allow. Record the actual target result separately from the source precedent;
+a successful transfer of a technical principle is not automatically transfer
+of a method. A rejection or useful unchanged application is a valid result.
+
+Where a target adaptation reveals a previously hidden assumption in the
+source method, return it as a conditional candidate for shared development
+rather than silently revising the original or generalizing from one example.
+Use existing SCL, Method Adaptation/Trial and review surfaces when warranted.
+No independent transfer or causal benefit follows from a same-agent analogy.
+
+### 3b. Cognitive economy — allocate intellectual investment by consequence
+
+Use when several credible inquiry, composition or construction routes
+compete for effort, or repeated method delivery/analysis may undermine the
+value of a sustained objective. Skip when the next useful operation is
+obvious. This is a developmental lens on existing AMS, Inquiry, Warrant /
+Choice and Experiment Economy, not a new allocation policy.
+
+Name the beneficiary outcome, the decision-changing uncertainty and the
+effort horizon (current operation, returning episode, or sustained mission).
+Compare the **incremental intellectual contribution** of direct action,
+focused inquiry, richer composition, deeper investment, reusable
+understanding or justified stop. Separate indispensable verification and
+authority gates from optional inquiry. Consider acquisition and repetition
+cost, integration burden, risk of missed possibilities, avoidable rework,
+maintenance, delay and the independent value of construction. Reusing
+shared context or verified evidence can remove repeated acquisition;
+do not reuse a conclusion whose target, revision, applicability or role
+has changed, or count common evidence as independent.
+
+Identify which additional operation would actually change the question,
+decision, product result or reusable understanding. If the gain depends on
+uncertain future reuse, state the condition and downside, not invented token
+savings. Consider whether an initially larger intellectual investment is
+warranted by a real later consumer; also consider consolidation, selective
+access and stopping. Retain the decision and its revisit condition only
+when consequential. Source size, logical reads, observed time, human
+effort, avoided rework and total value are distinct; do not claim savings
+from an unmeasured proxy. AMS owns the actual allocation and closure.
+
+This is compatible with Proactive Maximalism: maximize cumulative useful
+development, not immediate token minimization or maximum deliberation.
+
 ## 4. Make the proposed method accountable in actual work
 
 Before a consequential application, state the prior procedure, proposed
