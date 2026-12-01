@@ -458,6 +458,11 @@ sequencing, comparison discipline, the **orthogonality challenge**, and
 anti-backlog rules, read
 `references/construction-path-synthesis-v1.md`.
 
+When a material candidate turns on interactions between capabilities,
+feedback, or a new beneficiary outcome enabled by their configuration, use
+`references/generative-systemic-reasoning-v1.md` to develop and contrast
+those mechanisms. Do not equate common prerequisites with complementarity.
+
 When the present choice changes future enabling conditions, alternative routes,
 or the feasibility of previously deferred paths, use
 `../using-sensemaking/references/developmental-trajectory-reasoning-v1.md`
