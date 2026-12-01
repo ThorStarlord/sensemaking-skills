@@ -56,7 +56,10 @@ def _git_object_id(hash_name: str, kind: bytes, body: bytes) -> str:
     return hashlib.new(hash_name, kind + b" %d\0" % len(body) + body).hexdigest()
 
 
-def _git_tree_id(directory: Path, hash_name: str, *, lf_only: bool) -> str | None:
+def _git_tree_id(
+    directory: Path, hash_name: str, *, lf_only: bool,
+    child_trees: dict[str, str] | None = None,
+) -> str | None:
     """Compute the Git tree id ``directory`` would have if committed as is.
 
     Every file is taken as a regular non-executable file (mode 100644), which
@@ -65,7 +68,9 @@ def _git_tree_id(directory: Path, hash_name: str, *, lf_only: bool) -> str | Non
     a Windows checkout's conversion. Returns ``None`` when the tree holds a
     symlink, junction or anything that is neither a file nor a directory, so
     such a copy never matches. Empty directories, which Git cannot hold, are
-    skipped.
+    skipped. If supplied, child_trees receives direct nonempty child
+    directory IDs from this same traversal; callers may use them only
+    after the complete returned tree has been verified.
     """
     if _is_link_like(directory) or not directory.is_dir():
         return None
@@ -80,6 +85,8 @@ def _git_tree_id(directory: Path, hash_name: str, *, lf_only: bool) -> str | Non
                 return None
             if subtree != _git_object_id(hash_name, b"tree", b""):
                 entries.append((b"40000", name, subtree))
+                if child_trees is not None:
+                    child_trees[child.name] = subtree
         elif child.is_file():
             data = child.read_bytes()
             if lf_only and b"\0" not in data:
@@ -140,7 +147,8 @@ def build_skill_source_witness(root: Path, packaged: Path) -> dict | None:
 
 
 def packaged_skill_source_comparison(
-    packaged: Path, selected_entry: Path, expected_ref: str,
+    packaged: Path, selected_entry: Path, expected_ref: str, *,
+    companion_names: tuple[str, ...] = (),
 ) -> dict:
     """Compare available bytes to a build-recorded witness without loading Git.
 
@@ -165,18 +173,21 @@ def packaged_skill_source_comparison(
             return {**unavailable, "status": "INVALID_BUILD_RECORD"}
         algorithm = record["object_format"]
 
-        def compare(path: Path, expected: str) -> str:
+        def compare(
+            path: Path, expected: str, *, child_trees: dict[str, str] | None = None,
+        ) -> str:
             try:
                 if _is_link_like(path) or not path.is_dir():
                     return "NOT_ASSESSED"
-                tree = _git_tree_id(path, algorithm, lf_only=False)
+                tree = _git_tree_id(path, algorithm, lf_only=False, child_trees=child_trees)
                 if tree is None:
                     return "NOT_ASSESSED"
                 return "MATCH" if tree == expected else "DIFFERS"
             except (OSError, ValueError, UnicodeError, RuntimeError):
                 return "NOT_ASSESSED"
 
-        package_status = compare(packaged, record["skill_tree"])
+        children: dict[str, str] | None = {} if companion_names else None
+        package_status = compare(packaged, record["skill_tree"], child_trees=children)
         entry_status = compare(selected_entry, record["entry_skill_tree"])
         status = "DIFFERENT_BUILD_REF" if record["source_commit"] != expected_ref else {
             "MATCH": "MATCHES_BUILD_RECORDED_TREE",
@@ -190,6 +201,56 @@ def packaged_skill_source_comparison(
             "package_tree_status": package_status, "selected_entry_tree_status": entry_status,
             "evidence_basis": "BUILD_RECORDED_GIT_TREE_AND_RECOMPUTED_REGULAR_FILE_BYTES",
             "authentication_established": False, "loaded_skill_identity": "NOT_OBSERVED",
+            **({"companion_tree_witnesses": {
+                name: children[name] for name in companion_names if name in children
+            }} if children is not None and package_status == "MATCH"
+                and record["source_commit"] == expected_ref else {}),
         }
     except (OSError, ValueError, UnicodeError, RuntimeError):
         return {**unavailable, "status": "INVALID_BUILD_RECORD"}
+
+
+def companion_build_source_comparison(
+    selected: Path, name: str, expected_ref: str, package_comparison: dict,
+) -> dict:
+    """Compare a nominated tree against a member of one checked package root.
+
+    The child ID is captured during the traversal that verified the complete
+    build-recorded package tree, not inferred from entry currency or read
+    independently from a potentially changed package. No authentication,
+    filesystem snapshot, or loaded-byte identity is claimed.
+    """
+    basis = {
+        "status": "PACKAGE_MEMBER_NOT_ESTABLISHED",
+        "recorded_source_commit": package_comparison.get("recorded_source_commit"),
+        "package_tree_status": package_comparison.get("package_tree_status", "NOT_ASSESSED"),
+        "recorded_companion_tree": None,
+        "selected_companion_tree_status": "NOT_ASSESSED",
+        "authentication_established": False,
+        "loaded_skill_identity": "NOT_OBSERVED",
+    }
+    if (basis["recorded_source_commit"] != expected_ref
+            or basis["package_tree_status"] != "MATCH"):
+        return basis
+    expected_tree = package_comparison.get("companion_tree_witnesses", {}).get(name)
+    algorithm = package_comparison.get("object_format")
+    if not isinstance(algorithm, str) or not _full_oid(expected_tree, algorithm):
+        return basis
+    try:
+        actual = _git_tree_id(selected, algorithm, lf_only=False)
+    except (OSError, ValueError, UnicodeError, RuntimeError):
+        actual = None
+    comparison = "NOT_ASSESSED" if actual is None else (
+        "MATCH" if actual == expected_tree else "DIFFERS"
+    )
+    return {
+        **basis,
+        "status": {
+            "MATCH": "MATCHES_BUILD_RECORDED_PACKAGE_MEMBER",
+            "DIFFERS": "DIFFERS_FROM_BUILD_RECORDED_PACKAGE_MEMBER",
+            "NOT_ASSESSED": "PACKAGE_MEMBER_NOT_ESTABLISHED",
+        }[comparison],
+        "recorded_companion_tree": expected_tree,
+        "selected_companion_tree_status": comparison,
+        "evidence_basis": "MEMBER_OF_CHECKED_BUILD_RECORDED_PACKAGE_TREE",
+    }
