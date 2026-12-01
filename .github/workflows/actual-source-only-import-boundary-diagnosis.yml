@@ -1,0 +1,41 @@
+name: Actual source-only import boundary diagnosis
+on:
+  push:
+    branches: [verify/generative-architecture-import-diagnosis-20261201]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Observe exact remaining workspace import origin
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/runtime"
+          "$RUNNER_TEMP/runtime/bin/python" -m pip install "git+file://$GITHUB_WORKSPACE@3938232461ae962c52544bd13687ea1a30dea064"
+          git worktree add --detach "$RUNNER_TEMP/target" fd19ad7a9de9fd00f7df7e97c363f254e8829fa7
+          cd "$RUNNER_TEMP"
+          runtime/bin/python - <<'PY'
+          import builtins, sys, traceback, os
+          from pathlib import Path
+          from click.testing import CliRunner
+          original=builtins.__import__
+          module="sensemaking_skills.workspace_knowledge"
+          def traced(name,globals=None,locals=None,fromlist=(),level=0):
+              if "workspace_knowledge" in name or "workspace_knowledge" in (fromlist or ()):
+                  print("ACTUAL_IMPORT_REQUEST",name,(globals or {}).get("__name__"),flush=True)
+                  traceback.print_stack(limit=15)
+              return original(name,globals,locals,fromlist,level)
+          builtins.__import__=traced
+          from sensemaking_skills.cli import cli
+          print("ACTUAL_WORKSPACE_LOADED_BEFORE_ROUTE",module in sys.modules,flush=True)
+          result=CliRunner().invoke(cli,["semantic","source-route","--repo",str(Path(os.environ["RUNNER_TEMP"])/"target"),"--ref","fd19ad7a9de9fd00f7df7e97c363f254e8829fa7","--from-path","src/sensemaking_skills/semantic_cli.py","--to-path","src/sensemaking_skills/workspace_knowledge.py","--json"])
+          assert result.exit_code==0,result.output+str(result.exception)
+          print("ACTUAL_WORKSPACE_LOADED_AFTER_ROUTE",module in sys.modules,flush=True)
+          PY
