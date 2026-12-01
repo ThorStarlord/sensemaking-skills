@@ -1,0 +1,53 @@
+name: Actual economical consumption knowledge re-entry
+on:
+  push:
+    branches: [verify/economical-consumption-knowledge-reentry-20261201]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover newly retained consumption knowledge through pinned installed runtime
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/beneficiary"
+          "$RUNNER_TEMP/beneficiary/bin/python" -m pip install 'click==8.5.1' 'PyYAML==6.0.4' "git+file://$GITHUB_WORKSPACE@9a59421ddad6385dc2fa51db9be3e81c8fe3a023"
+          git worktree add --detach "$RUNNER_TEMP/actual-target" fd19ad7a9de9fd00f7df7e97c363f254e8829fa7
+          cd "$RUNNER_TEMP"
+          beneficiary/bin/python - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          from unittest.mock import patch
+          from sensemaking_skills.first_use import prepare_handoff
+          from sensemaking_skills.workspace_knowledge import run_workspace_query, run_method_context
+          from sensemaking_skills.semantic_architecture import knowledge_store as store
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"actual-target"
+          ref="fd19ad7a9de9fd00f7df7e97c363f254e8829fa7"
+          implementation="9a59421ddad6385dc2fa51db9be3e81c8fe3a023"
+          cap="cap:request-scoped-verified-snapshot-consumption"
+          lesson="lesson:conditional-method-2026-11-28-fixed-target-comparison"
+          p=prepare_handoff(target,root/"handoff",package_skill=True,expected_source_ref=implementation,resume_claims=(".sensemaking/knowledge/request-scoped-verified-consumption.json#"+cap,))
+          assert p["source_expectation"]["status"]=="MATCHES_BUILD_RECORDED_TREE"
+          selected=p["continuity"]["selected_claims"][0]
+          assert selected["status"]=="PROJECTED" and selected["claim_id"]==cap
+          common=dict(repo=target,ref=ref,index_dir=root/"index")
+          result=run_workspace_query(**common,operation="explain",subject=cap,limit=100)
+          ids={c["id"] for c in result["claims"]}
+          assert {cap,"component:knowledge-store","cap:verified-snapshot-operand-reuse","cap:shared-snapshot-source-fingerprint-acquisition","observation:actual-request-scoped-verified-consumption-20261201"}<=ids,ids
+          with patch.object(store,"_snapshot_payloads",wraps=store._snapshot_payloads) as read:
+              recovered=run_workspace_query(**common,operation="explain",subject=cap,limit=100)
+              assert read.call_count==1,read.call_count
+          assert recovered["claims"]==result["claims"] and recovered["relations"]==result["relations"]
+          m=run_method_context(**common,question="Compare verified consumption implementations on a fixed target",nominated_lesson_ids=(lesson,))
+          assert m["nominated_methods"]["results"][0]["status"]=="PROJECTED"
+          assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
+          print("ACTUAL_RETAINED_CONSUMPTION_KNOWLEDGE",len(ids),cap,"ONE_VERIFIED_READ")
+          PY
