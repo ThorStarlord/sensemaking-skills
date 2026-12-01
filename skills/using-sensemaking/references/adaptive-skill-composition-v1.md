@@ -206,7 +206,12 @@ independent observations, equivalent historical source bytes, common
 causes or complementarity. Check actual conditions and original evidence
 before treating overlap as common support or eliminating repeated work.
 An authored evidence-reference match across two methods is a source
-navigation cue, not evidence that they were used together.
+navigation cue, not evidence that they were used together. When exact
+nominations are useful, the existing method-context consumer exposes
+`composition_evidence.shared_records`, `direct_lesson_links` and
+`authored_evidence_overlap` separately. The latter groups literal direct
+lesson references with bounded membership and its own completeness;
+inspect original conditions and sources before treating overlap as reuse.
 
 Compare the decision or proposed action with the adequate direct
 alternative and the smaller combination. Distinguish genuinely changed

@@ -33,6 +33,58 @@ _COMPOSITION_RECORD_LIMIT = 50
 _COMPOSITION_LINK_LIMIT = 100
 
 
+def _nominated_authored_evidence_overlap(entries: list[dict[str, Any]]) -> dict[str, Any]:
+    """Group literal direct evidence refs, not verified historical sources."""
+    memberships: dict[str, list[str]] = {}
+    projected: list[str] = []
+    unavailable: list[str] = []
+    unqualified = 0
+    for entry in entries:
+        lesson_id = entry["id"]
+        candidate = entry["candidate"]
+        refs = candidate.get("evidence_refs") if candidate is not None else None
+        if not isinstance(refs, list):
+            unavailable.append(lesson_id)
+            continue
+        projected.append(lesson_id)
+        seen: set[str] = set()
+        for ref in refs:
+            if not isinstance(ref, str) or not ref.strip():
+                unqualified += 1
+                continue
+            if ref in seen:
+                continue
+            seen.add(ref)
+            memberships.setdefault(ref, []).append(lesson_id)
+
+    groups = [
+        {"evidence_ref": ref, "nominated_lesson_ids": members}
+        for ref, members in memberships.items()
+        if len(members) >= 2
+    ]
+    groups.sort(key=lambda group: (-len(group["nominated_lesson_ids"]), group["evidence_ref"]))
+    omitted = max(0, len(groups) - _COMPOSITION_RECORD_LIMIT)
+    return {
+        "source": "VISIBLE_NOMINATED_LESSON_DIRECT_EVIDENCE_REFS",
+        "projected_lesson_ids": projected,
+        "unavailable_lesson_ids": unavailable,
+        "shared_evidence_refs": groups[:_COMPOSITION_RECORD_LIMIT],
+        "shared_evidence_ref_count": len(groups),
+        "shared_evidence_refs_omitted": omitted,
+        "unqualified_reference_count": unqualified,
+        "complete_for_nominated_direct_refs": not (unavailable or unqualified or omitted),
+        "historical_source_equivalence_established": False,
+        "independent_evidence_established": False,
+        "limits": [
+            "Exact nonempty authored reference strings on nominated lesson claims only; repeated references within one lesson count once.",
+            "Members preserve nomination order. Groups are bounded separately from shared related records and direct lesson links.",
+            "Different line anchors or other spellings are not normalized; no extra retrieval or historical source-byte comparison.",
+            "A shared reference is a navigation cue, not evidence of the same observation, common support, dependence, independent corroboration or joint method use.",
+            "Missing nominations or unavailable references are unassessed, not evidence of absence.",
+        ],
+    }
+
+
 def _nominated_composition_evidence(entries: list[dict[str, Any]]) -> dict[str, Any]:
     """Group explicit, already-projected method links without inferring composition.
 
@@ -109,6 +161,7 @@ def _nominated_composition_evidence(entries: list[dict[str, Any]]) -> dict[str, 
     )
     return {
         "source": "VISIBLE_NOMINATED_METHOD_RECORDS",
+        "authored_evidence_overlap": _nominated_authored_evidence_overlap(entries),
         "projected_lesson_ids": lesson_ids,
         "incomplete_lesson_ids": incomplete,
         "shared_records": visible_groups,
