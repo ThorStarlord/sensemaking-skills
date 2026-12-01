@@ -120,6 +120,18 @@ procedure for observed behavioral defects within its scope; deliberate
 method invention is a different responsibility, not a waiver of its gates or
 of publication, approval, validation and qualification requirements.
 
+When method development makes the entrypoint less selective, distinguish
+method availability from the representation needed at entry. Preserve
+direct discovery of each decision-changing method, but factor genuinely
+shared activation/skip conditions and retain detailed procedures under
+their existing owners. Compare a compact direct index with separate
+triggers, consolidation or no change; do not require an additional router,
+intermediate Skill load or arbitrary size target. If compacting hides a
+decision-critical trigger or guard, preserve the explicit instruction.
+Evaluate source size, reference reachability and behavioral evidence
+separately; smaller text alone is not evidence of lower runtime cost or
+better activation.
+
 Construction of guidance establishes its availability, not use by another agent,
 improved cognition, independent transfer or release readiness. Retain meaningful
 counterevidence and revise only when warranted; no automatic self-modification
