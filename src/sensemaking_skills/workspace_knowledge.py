@@ -406,7 +406,7 @@ def run_workspace_query(
     if symbol is not None and not include_source_relationships:
         raise ValueError("--symbol requires --include-source-relationships")
     if operation == "possibility-ecology" and subject is None:
-        raise ValueError("possibility-ecology requires --subject <goal claim id or opportunity claim id>")
+        raise ValueError("possibility-ecology requires --subject <goal, opportunity or capability claim id>")
     if not 0 <= max_js_imports <= 10000:
         raise ValueError("--max-js-imports must be between 0 and 10000")
     if not include_js_module_imports and max_js_imports != 1000:

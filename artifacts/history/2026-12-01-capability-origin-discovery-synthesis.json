@@ -1,0 +1,63 @@
+{
+  "possibility_id": "capability-origin-developmental-discovery",
+  "actor": "active ChatGPT coding agent",
+  "source_revision": "79a9ea6dc1546ad34d4b0a6eac55753b8e770a5b",
+  "origin_date": "2026-12-01",
+  "title": "Capability-origin developmental discovery",
+  "statement": "A development agent can start from an established capability, recover explicitly authored futures that originated from it separately from futures that name it as a prerequisite, and retain a new capability-derived synthesis with its anticipated value and scope of uncertainty.",
+  "goal_refs": [
+    "goal:compounding-product-knowledge",
+    "goal:longterm-stewardship"
+  ],
+  "source_candidate_refs": [],
+  "source_capability_refs": [
+    "cap:goal-oriented-opportunity-evolution",
+    "cap:product-possibility-value-feedback"
+  ],
+  "capability_refs": [
+    "cap:semantic-queries",
+    "cap:product-possibility-value-feedback"
+  ],
+  "assumption_refs": [],
+  "contradicts_refs": [],
+  "dimensions": {
+    "alignment": {
+      "value": "ALIGNED",
+      "basis": "ADR 0038 prioritizes sustained valuable development and reciprocal cognitive development."
+    },
+    "ambition": {
+      "value": "SUBSTANTIAL",
+      "basis": "Supports a different starting perspective for creative development: current capability rather than a preselected opportunity."
+    },
+    "horizon": {
+      "value": "FORESEEABLE",
+      "basis": "Existing capability records, authored derivation relations, ecology and value feedback are reusable."
+    },
+    "realization": {
+      "value": "HYPOTHETICAL",
+      "establishment": "inferred",
+      "basis": "Producer and ecology extension proposed; actual use and judgment benefit are not established at the source revision."
+    }
+  },
+  "synthesis_basis": "Combine goal-oriented opportunity evolution, which made changes to documented possibilities and routes retrievable, with consequence feedback, which links realized experience to anticipated value. The capability-origin perspective asks what futures an existing ability inspired, not which futures require it. The proposed discovery surface reuses explicit derivation links and existing value feedback; the value-feedback capability is both an intellectual origin and an explicit prerequisite for the feedback-bearing version, not for basic origin retrieval. Semantic queries are an authored prerequisite, not the origin of this specific synthesis.",
+  "value_hypothesis": "The agent can revisit the futures opened by an actual capability without fabricating an earlier opportunity as a source or treating every intellectual origin as a necessary dependency.",
+  "value_prediction": {
+    "beneficiary": "A returning development agent considering valuable future capability states.",
+    "criterion": "Capability-origin links, prerequisite links and uncertainty are independently visible in one scoped existing ecology view.",
+    "comparison_baseline": "Manual reading of capability and opportunity packs and direct explain queries; existing possibility record requires an earlier opportunity.",
+    "expected_observation": "An actual capability-only authored synthesis is materialized and retrieved from its exact origin capability, separately from existing opportunities that merely name that capability as a prerequisite; all origin/prerequisite relation IDs and omission bounds are preserved.",
+    "would_change_decision_if": "A direct manual query already yields sufficient evidence with lower total cost, or actual usage shows no decision-relevant distinction between the two roles.",
+    "cost_and_downside": "Additional producer and query logic, relation/display complexity, and risk of mistaking documentary origins for causal enabling mechanisms."
+  },
+  "revisit_when": "A consequential real use of the capability-origin ecology changes or fails to change the agent's developmental choice, or file:src/sensemaking_skills/possibility_synthesis.py or symbol:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py#possibility_ecology changes.",
+  "counterevidence": "Manual source inspection and direct explain queries remain viable. A capability can be an intellectual origin without causal necessity; a prerequisite can be substitutable or wrongly authored. No automatic emergence or independent benefit is established.",
+  "claim_ceiling": "Agent-authored candidate derived from two existing capability records, with explicit evaluative frame and distinct prerequisites. No implementation, causal enabling effect, selection, independent use or comparative benefit claimed.",
+  "evidence_refs": [
+    "file:.sensemaking/knowledge/development-driven-opportunity-reconsideration.json",
+    "file:.sensemaking/knowledge/experience-grounded-possibility-evaluation.json",
+    "file:docs/semantic-architecture/product-possibility-ontology.md",
+    "file:src/sensemaking_skills/possibility_synthesis.py",
+    "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+    "file:artifacts/history/2026-12-01-use-driven-integrated-intellectual-development-reconciliation.md"
+  ]
+}

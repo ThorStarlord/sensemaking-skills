@@ -782,7 +782,7 @@ def required_capability_route_operands(
 def possibility_ecology(
     claims: Mapping[str, dict], relations: Iterable[dict], *, subject: str, limit: int = 25,
 ) -> tuple[dict, list[str], list[str]]:
-    """Project one goal's or possibility's authored candidate ecology.
+    """Project one goal, possibility or capability's authored candidate ecology.
 
     For a goal, direct candidates remain flat and one explicit specialized-goal
     ``serves_goal`` hop is surfaced separately as descendant candidates. This is
@@ -796,8 +796,8 @@ def possibility_ecology(
         raise ValueError(f"possibility-ecology subject is not an indexed claim: {subject}")
     focus = claims[subject]
     focus_kind = focus.get("kind")
-    if focus_kind not in {"goal", "opportunity"}:
-        raise ValueError("possibility-ecology subject must be a goal or opportunity claim")
+    if focus_kind not in {"goal", "opportunity", "capability"}:
+        raise ValueError("possibility-ecology subject must be a goal, opportunity or capability claim")
     edges = tuple(relations)
 
     def candidate_record(claim: dict) -> dict:
@@ -886,6 +886,7 @@ def possibility_ecology(
         return items[:8], len(items)
 
     candidate_edges = []
+    capability_links: dict[str, dict[str, list[dict]]] = {}
     if focus_kind == "goal":
         candidate_edges = sorted(
             (r for r in edges
@@ -896,9 +897,23 @@ def possibility_ecology(
             key=lambda r: (r["subject"], r["id"]),
         )
         candidate_ids = [r["subject"] for r in candidate_edges][:limit]
+    elif focus_kind == "capability":
+        # Invert only explicitly authored opportunity-to-capability edges.
+        # Deduplicate candidate identities, not independent role witnesses.
+        for relation in sorted(edges, key=lambda row: row["id"]):
+            if (relation["predicate"] in {"derived_from", "requires_capability"}
+                    and relation["object"] == subject
+                    and relation["subject"] in claims
+                    and claims[relation["subject"]]["kind"] == "opportunity"):
+                links = capability_links.setdefault(relation["subject"], {
+                    "derived_from": [], "requires_capability": [],
+                })
+                links[relation["predicate"]].append(relation)
+        candidate_ids = sorted(capability_links)[:limit]
     else:
         candidate_ids = [subject]
-    candidate_total = len(candidate_edges) if focus_kind == "goal" else 1
+    candidate_total = (len(candidate_edges) if focus_kind == "goal" else
+                       len(capability_links) if focus_kind == "capability" else 1)
     candidate_omitted = candidate_total - len(candidate_ids)
 
     candidates = []
@@ -906,6 +921,7 @@ def possibility_ecology(
     relationship_omitted = 0
     selected_claims: list[str] = [subject]
     selected_relations: list[str] = []
+    capability_relation_omitted = 0
     for cid in candidate_ids:
         item = candidate_record(claims[cid])
         links = [
@@ -922,6 +938,21 @@ def possibility_ecology(
         item["relationship_omitted"] = max(0, total - len(related))
         item["relationships_not_assessed"] = total == 0
         item["candidate_scope"] = "direct"
+        if focus_kind == "capability":
+            links = capability_links[cid]
+            role_context = {}
+            for predicate, role in (("derived_from", "origin"),
+                                    ("requires_capability", "prerequisite")):
+                role_edges = links[predicate]
+                visible = role_edges[:8]
+                omitted = len(role_edges) - len(visible)
+                capability_relation_omitted += omitted
+                role_context[role + "_relations"] = visible
+                role_context[role + "_relation_total"] = len(role_edges)
+                role_context[role + "_relation_omitted"] = omitted
+                selected_relations.extend(row["id"] for row in visible)
+            item["capability_links"] = role_context
+            item["candidate_scope"] = "capability_linked"
         candidates.append(item)
         selected_claims.append(cid)
         selected_claims.extend(link["goal_claim_id"] for link in links)
@@ -1174,6 +1205,31 @@ def possibility_ecology(
             "priority or readiness, and a missing route is NOT ASSESSED.",
         ],
     }
+    if focus_kind == "capability":
+        origin_count = sum(bool(links["derived_from"]) for links in capability_links.values())
+        prerequisite_count = sum(bool(links["requires_capability"]) for links in capability_links.values())
+        payload["capability_origin_context"] = {
+            "origin_candidate_total": origin_count,
+            "prerequisite_candidate_total": prerequisite_count,
+            "both_roles_candidate_total": origin_count + prerequisite_count - candidate_total,
+            "distinct_candidate_total": candidate_total,
+            "visible_candidate_total": len(candidates),
+            "candidate_omitted": candidate_omitted,
+            "origin_relation_total": sum(len(links["derived_from"]) for links in capability_links.values()),
+            "prerequisite_relation_total": sum(len(links["requires_capability"]) for links in capability_links.values()),
+            "visible_candidate_relations_omitted": capability_relation_omitted,
+            "implementation_verified": False,
+            "action_authorized": False,
+        }
+        payload["truncated"] = bool(payload["truncated"] or capability_relation_omitted)
+        payload["explicit_limits"].append(
+            "Capability focus includes only explicit incoming opportunity derived_from and "
+            "requires_capability edges, deduplicated by candidate. Counts cover the matching "
+            "indexed edges before candidate bounds; per-candidate role witnesses are independently "
+            "bounded to eight. An origin is not a prerequisite, neither establishes necessity "
+            "or implementation, and the two authored roles may coexist. No inferred emergence, "
+            "goal membership, other relation traversal or absent-candidate inference."
+        )
     if focus_kind == "opportunity":
         payload.update({
             "required_capability_routes": required_capability_routes,
