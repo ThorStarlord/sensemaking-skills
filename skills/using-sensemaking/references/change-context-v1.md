@@ -52,6 +52,16 @@ package re-exports, binding or transitive effects. An unavailable or absent
 side is not an empty inventory, and neither syntax nor application proves
 safe behavior.
 
+When the desired improvement is a runtime property (for example import/load
+independence, reachability, initialization timing or deferred activation),
+compose the scoped source review with the claim-specific observations in
+[Evidence and Closure, section 1a](evidence-and-closure-v1.md#1a-design-evidence-from-the-consequential-claim).
+Check where the mechanism could already have activated, not just the focal
+call. Compare actual consumer behavior under matched inputs separately from
+whether the proposed structural change achieved the runtime property. A
+candidate guard/call projection is not a substitute for that observation.
+Skip the additional lane when runtime behavior is immaterial to the choice.
+
 ## Verification plan
 
 When the change question is which existing pytest candidates to inspect or run,

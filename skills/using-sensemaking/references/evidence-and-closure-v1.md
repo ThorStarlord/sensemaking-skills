@@ -41,6 +41,76 @@ A retry budget is an execution aid, not reasoning. After a failed attempt ask
 what new evidence changed, and whether the same responsibility is still
 warranted.
 
+## 1a. Design evidence from the consequential claim
+
+When a prospective design, repair or composed verification depends on
+**different mechanisms at different boundaries**, work backward from the
+claim that could change the decision. Existing source, runtime and beneficiary
+evidence may answer different questions even when they concern the same change.
+Do not automatically add another check when a sufficient direct observation
+already settles the question.
+
+Factor the contemplated claim only where the distinctions change a decision:
+
+| Question | Appropriate evidence | What it does not establish alone |
+| --- | --- | --- |
+| Is the intended structure or instruction present? | Exact source, original contract, applicable patch or source relationships | That a relevant runtime or host uses it |
+| Does the changed boundary behave as intended? | Observation at the actual entrypoint/transition with the relevant environment and inputs | That all other boundaries or workloads preserve behavior |
+| Did an existing consumer retain its required behavior? | Comparison of the selected consumer-visible results, failure and authority conditions under matched inputs | That an internal architectural benefit or unrelated consumer is established |
+| Did the beneficiary use it and obtain the intended outcome? | Actual use or decision with attributable source identity and result | Comparative cognitive benefit, causality or general transfer |
+
+These are examples of intellectual distinctions, not four required lanes.
+An apparently unchanged output can coexist with an unintended internal
+dependency, and an improved internal path can coexist with a damaged consumer.
+A valid artifact may be available but never loaded or applied.
+
+For a material structural or behavioral claim:
+
+1. Identify the exact observable, whose boundary it concerns, and the
+   plausible rival mechanism by which the expected conclusion could fail
+   despite a passing lower-level check. State what observation would change
+   the next decision.
+2. Compare evidence designs: a direct observation; separate source and
+   behavioral observations; an additional targeted counterexample or
+   alternative consumer only if it distinguishes a live explanation.
+   Preserve existing verification obligations.
+3. Control the operand that must remain fixed (target revision, inputs,
+   environment, bounds) and vary only what answers the question. When a
+   mechanism can activate earlier or later than the focal operation, observe
+   the relevant states before and after that boundary and a positive-demand
+   consumer where necessary. A negative observation without a working
+   positive case may be inconclusive.
+4. Interpret each result at its own scope. If the source prediction passes
+   but the runtime prediction fails, retain both; inspect the actual
+   counterexample rather than broadening the original source claim or
+   repeating the same comparison. Select the newly warranted responsibility
+   and repair-verify the specific failed prediction where authorized.
+5. Stop when the remaining unassessed boundary cannot change the current
+   decision. State limits rather than manufacturing a test, execution
+   authority or a general guarantee.
+
+For example, moving a command's direct dependency can remove a source-level
+route while a shared CLI startup import still loads the same module. A focused
+before/after startup and command observation, plus an actual consumer that
+needs the module, can distinguish unwanted eager loading from intended
+demand-time loading. Passing fixed-target outputs alone cannot settle that
+architecture claim; if the task is merely a local rename, such a runtime
+observation may be irrelevant.
+
+Use [Generative Method Design](generative-method-design-v1.md) when devising
+the procedure itself, and [Experiment Economy](experiment-economy-v1.md) if
+obtaining evidence would warrant an actual experiment. Source-only inspection
+is valid within its ceiling when the executor is unavailable. Do not report a
+proposed observation as performed, or treat narrow observations as independent
+qualification.
+
+```text
+source relation != runtime activation
+preserved output != preserved internal mechanism
+available method != actual application
+missing observation != negative observation
+```
+
 ## 2. Reconcile material work claims
 
 Reconcile consequential claims such as "implemented X", "fixed Y", "all
