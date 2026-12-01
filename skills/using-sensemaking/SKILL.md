@@ -431,12 +431,12 @@ when evidence warrants it, and revisit an earlier step when a later result
 changes its premise: consequence findings can reopen a preference, a missing
 possibility can reopen convergence. **Return to this controller after every
 consequential specialist procedure**; a specialist's suggested continuation is
-evidence for your choice, never the choice. Load a specialist by its Skill
-name through the host's Skill mechanism when one exists, so its own
-`SKILL.md` contract (validation, CLI, templates) comes with it; reading one of
-its reference files directly skips that contract. Activity owners, when each is
-warranted, feedback moves, decision-relevant influence, conflict reconciliation
-and adaptation of method compositions:
+evidence for your choice, never the choice. For a specialist responsibility,
+load the Skill by name (or read its `SKILL.md`) to preserve its validation,
+CLI and template contract. A conditional reference explicitly usable for a
+bounded inquiry may instead be loaded directly under this controller; that
+is not invocation of its parent Skill or production of the parent's artifact.
+Activity owners, invocation boundaries, feedback moves and composition:
 `references/adaptive-skill-composition-v1.md`.
 When a consequential unfamiliar inquiry or explicitly delegated Skill-development
 mission warrants designing a different intellectual procedure rather than merely
