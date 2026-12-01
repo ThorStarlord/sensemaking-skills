@@ -66,6 +66,45 @@
         "counterevidence": "Source checkout and manual exact-source comparison remain viable. Local build record is unauthenticated; no independent agent or host-native invocation.",
         "claim_ceiling": "Actual isolated Linux VCS-installed wheel, exact copied regular-file Skill tree and entry IDs, fixed historical returning target, warmed comparison and explicit mismatch/unavailable cases. No authentication, executable integrity, loaded identity, independent agent benefit, cross-host or comparative cost claim."
       }
+    },
+    {
+      "id": "cap:recoverable-skill-tree-installation",
+      "kind": "capability",
+      "statement": "Permitted Skill installation or replacement stages and checks the new tree before moving an existing directory, restores its previous name on ordinary publication failure where possible, and retains a reported recovery location if restoration fails.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/setup_skills.py",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-recoverable-skill-installation.md",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:INSTALLATION.md",
+        "file:GETTING_STARTED.md",
+        "file:artifacts/history/2026-12-01-value-generative-recoverable-skill-installation.md"
+      ],
+      "attributes": {
+        "scope": "Actual #1167 46698981429 historical entrypoint update: OS copy error preserved all 30 old files and failed entry record; controlled rename failure/restoration and failed restore/manual recovery; actual retry, dry-run, update/force and linked refusal.",
+        "claim_ceiling": "Scoped observed Linux source-installed profile recovery; no crash, concurrent installer, Windows, native loading, cognitive or comparative total-cost claim."
+      }
+    },
+    {
+      "id": "observation:actual-recoverable-skill-tree-installation-20261201",
+      "kind": "observation",
+      "statement": "Actual comparison 46698981429 showed legacy copy failure left 4 of 30 matching historical files; staged copy failure retained all 30 and the exact failed record. Successful retry and controlled publication/rollback recovery paths passed. Initial run 46698844283 exposed a bytecode-cache side effect of the imposed write limit, corrected in execution only.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-01-recoverable-skill-installation.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-recoverable-skill-installation.md",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:INSTALLATION.md",
+        "file:GETTING_STARTED.md",
+        "file:artifacts/history/2026-12-01-value-generative-recoverable-skill-installation.md"
+      ],
+      "attributes": {
+        "source_revision": "5731633e03f4e9a93477642560c1e7ada4633f09",
+        "scope": "Exact historical and replacement source checkouts, two real OS write failures, two controlled filesystem rename failures, isolated roots; three source worktrees clean.",
+        "claim_ceiling": "Observed real failure and controlled recovery, not an independent user incident or general durability guarantee."
+      }
     }
   ],
   "relations": [
@@ -220,6 +259,62 @@
       "attributes": {
         "scope": "Warmed fixed-target comparison correction."
       }
+    },
+    {
+      "id": "rel:recoverable-skill-tree-installation-component",
+      "subject": "cap:recoverable-skill-tree-installation",
+      "predicate": "implemented_by",
+      "object": "component:distribution-setup",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-recoverable-skill-installation.md",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:INSTALLATION.md",
+        "file:GETTING_STARTED.md",
+        "file:artifacts/history/2026-12-01-value-generative-recoverable-skill-installation.md"
+      ]
+    },
+    {
+      "id": "rel:recoverable-skill-tree-installation-goal",
+      "subject": "cap:recoverable-skill-tree-installation",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-recoverable-skill-installation.md",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:INSTALLATION.md",
+        "file:GETTING_STARTED.md",
+        "file:artifacts/history/2026-12-01-value-generative-recoverable-skill-installation.md"
+      ]
+    },
+    {
+      "id": "rel:recoverable-skill-tree-installation-prior-delivery",
+      "subject": "cap:recoverable-skill-tree-installation",
+      "predicate": "references",
+      "object": "cap:build-recorded-skill-source-identity",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-recoverable-skill-installation.md",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:INSTALLATION.md",
+        "file:GETTING_STARTED.md",
+        "file:artifacts/history/2026-12-01-value-generative-recoverable-skill-installation.md"
+      ]
+    },
+    {
+      "id": "rel:recoverable-skill-tree-installation-observation",
+      "subject": "observation:actual-recoverable-skill-tree-installation-20261201",
+      "predicate": "references",
+      "object": "cap:recoverable-skill-tree-installation",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-recoverable-skill-installation.md",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:INSTALLATION.md",
+        "file:GETTING_STARTED.md",
+        "file:artifacts/history/2026-12-01-value-generative-recoverable-skill-installation.md"
+      ]
     }
   ]
 }
