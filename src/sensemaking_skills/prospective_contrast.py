@@ -16,6 +16,11 @@ from .patch_rehearsal import rehearse_patch
 def _path_contrast(a: dict, b: dict) -> list[dict]:
     left = {row["path"]: row for row in a["files"]}
     right = {row["path"]: row for row in b["files"]}
+    def source(row: dict | None) -> dict | None:
+        if row is None:
+            return None
+        return {key: row[key] for key in ("before_sha256", "after_sha256", "python_syntax")}
+
     rows = []
     for path in sorted(left.keys() | right.keys()):
         x, y = left.get(path), right.get(path)
@@ -26,17 +31,15 @@ def _path_contrast(a: dict, b: dict) -> list[dict]:
                         else "DIFFERENT_CANDIDATE_BYTES")
         else:
             contrast = "A_ONLY_PATCH_PATH" if x is not None else "B_ONLY_PATCH_PATH"
-        def source(row: dict | None) -> dict | None:
-            if row is None:
-                return None
-            return {key: row[key] for key in ("before_sha256", "after_sha256", "python_syntax")}
         rows.append({"path": path, "contrast": contrast, "a": source(x), "b": source(y)})
     return rows
 
 
 def _reference_contrast(a: dict, b: dict) -> list[dict]:
     left, right = a["structured_refs"], b["structured_refs"]
-    identity = lambda row: (row["kind"], row["value"], row["raw"])
+    def identity(row: dict) -> tuple[str, str, str]:
+        return row["kind"], row["value"], row["raw"]
+
     if list(map(identity, left)) != list(map(identity, right)):
         raise ValueError("paired rehearsal parsed BASE revisit references disagree")
     rows = []
@@ -103,6 +106,10 @@ def rehearse_intervention_contrast(
             or ecology["focus"]["claim_id"] != possibility):
         raise ValueError("paired rehearsal BASE possibility operands disagree")
     revisit_a, revisit_b = a["candidate_possibility_revisit"], b["candidate_possibility_revisit"]
+    for report, revisit in ((a, revisit_a), (b, revisit_b)):
+        if (revisit["base_ref"] != ref or revisit["patch_sha256"] != report["patch_sha256"]
+                or revisit["possibility_id"] != possibility):
+            raise ValueError("paired rehearsal revisit operand identity disagrees")
     condition_keys = ("possibility_id", "condition_source_ref", "revisit_when",
                       "unparsed_refs", "unstructured_text")
     condition = {key: revisit_a[key] for key in condition_keys}

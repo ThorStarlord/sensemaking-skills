@@ -479,7 +479,7 @@
                 "establishment": "observed",
                 "basis": "Actual #1070 execution 46218646690 distinguishes the changed named review definition in #1066 from the unchanged definition in #1068 despite wider inventory truncation. Missing/new definitions and working-only symbol changes remain unassessed; the revised authored condition is exercised through the public review. Scope remains partial: no transitive or semantic consequence inference, general trigger, independent use or comparative decision effect.",
                 "observation_ref": "artifacts/history/2026-11-29-reciprocal-cognitive-development-focal-reconsideration.md",
-                "assessed_ref": "d0af33beb52e94b375d6a471e9990df11c8c424d"
+                "assessed_ref": "dd9b13a8eb73e3c109a38cab84920ecafa237ef5"
               }
             ]
           }
