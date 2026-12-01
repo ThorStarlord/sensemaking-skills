@@ -62,6 +62,11 @@ from typing import List, Mapping, Sequence, Tuple
 import yaml
 
 from . import __version__
+from .skill_tree_identity import (
+    _git_object_id as _git_object_id,
+    _git_tree_id as _git_tree_id,
+    _is_link_like as _is_link_like,
+)
 from .harness_adapters import (
     HarnessAdapterError,
     resolve_harness_destinations,
@@ -296,14 +301,6 @@ def _write_install_record(dest_skills_dir: Path, entries: Mapping[str, Mapping])
         raise
 
 
-def _is_link_like(path: Path) -> bool:
-    """True for a symlink or (Windows, Python 3.12+) a directory junction."""
-    if path.is_symlink():
-        return True
-    is_junction = getattr(os.path, "isjunction", None)
-    return bool(is_junction and is_junction(path))
-
-
 def install_state(
     src_skill: Path, dest_skill: Path, recorded: Mapping | None = None
 ) -> str:
@@ -368,48 +365,6 @@ def _describe_differing_files(src_skill: Path, dest_skill: Path, limit: int = 10
 
 
 _GIT_TIMEOUT_SECONDS = 120
-
-
-def _git_object_id(hash_name: str, kind: bytes, body: bytes) -> str:
-    return hashlib.new(hash_name, kind + b" %d\0" % len(body) + body).hexdigest()
-
-
-def _git_tree_id(directory: Path, hash_name: str, *, lf_only: bool) -> str | None:
-    """Compute the Git tree id ``directory`` would have if committed as is.
-
-    Every file is taken as a regular non-executable file (mode 100644), which
-    is how every committed Skill file is stored. With ``lf_only``, CRLF line
-    endings in files without NUL bytes are converted to LF first, which undoes
-    a Windows checkout's conversion. Returns ``None`` when the tree holds a
-    symlink, junction or anything that is neither a file nor a directory, so
-    such a copy never matches. Empty directories, which Git cannot hold, are
-    skipped.
-    """
-    entries: list[tuple[bytes, bytes, str]] = []
-    for child in directory.iterdir():
-        if _is_link_like(child):
-            return None
-        name = child.name.encode("utf-8")
-        if child.is_dir():
-            subtree = _git_tree_id(child, hash_name, lf_only=lf_only)
-            if subtree is None:
-                return None
-            if subtree != _git_object_id(hash_name, b"tree", b""):
-                entries.append((b"40000", name, subtree))
-        elif child.is_file():
-            data = child.read_bytes()
-            if lf_only and b"\0" not in data:
-                data = data.replace(b"\r\n", b"\n")
-            entries.append((b"100644", name, _git_object_id(hash_name, b"blob", data)))
-        else:
-            return None
-    # Git orders tree entries by name, comparing a directory as "name/".
-    entries.sort(key=lambda entry: entry[1] + (b"/" if entry[0] == b"40000" else b""))
-    body = b"".join(
-        mode + b" " + name + b"\0" + bytes.fromhex(object_id)
-        for mode, name, object_id in entries
-    )
-    return _git_object_id(hash_name, b"tree", body)
 
 
 class _CommittedSkillHistory:

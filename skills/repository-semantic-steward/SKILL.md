@@ -84,7 +84,12 @@ uv tool run \
 
 Record the Sensemaking source SHA, `--version` output, runtime Python, and
 resolved dependency versions alongside the target repository SHA. These are
-separate pins. Use the same `uv tool run --from ... sensemaking-skills semantic`
+separate pins. For an isolated installed wheel, an explicit package-source
+handoff with `--expected-source-ref` may also report a build-recorded Skill
+tree match. Distinguish that entry/full-package byte comparison from the CLI's
+installer-recorded commit and actual host-loaded identity; a local build record
+is not authentication. If the record is unavailable or differs, inspect the
+original trusted source before relying on the Skill. Use the same `uv tool run --from ... sensemaking-skills semantic`
 prefix for `knowledge-build`, `knowledge-query`, `knowledge-audit`, and
 `knowledge-proposal-check` when the resolved global executable lacks them.
 

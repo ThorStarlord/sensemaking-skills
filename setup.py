@@ -6,6 +6,8 @@ custom build step that derives packaged runtime trees from canonical repository
 sources.
 """
 
+import json
+import runpy
 import shutil
 from pathlib import Path
 
@@ -32,6 +34,17 @@ class build_py(_build_py):
         cache_ignore = shutil.ignore_patterns("__pycache__", "*.py[cod]")
         shutil.copytree(skills_src, skill_dest, ignore=cache_ignore)
         self.announce(f"packaged canonical skill trees into {skill_dest}", level=2)
+
+        # Reuse the standard-library-only tree identity implementation without
+        # importing the runtime package or requiring its dependencies in the
+        # isolated build environment.
+        identity = runpy.run_path(str(repo_root / "src" / "sensemaking_skills" / "skill_tree_identity.py"))
+        witness_path = skill_dest.parent / identity["WITNESS_NAME"]
+        witness_path.unlink(missing_ok=True)
+        witness = identity["build_skill_source_witness"](repo_root, skill_dest)
+        if witness is not None:
+            witness_path.write_text(json.dumps(witness, sort_keys=True) + "\n", encoding="utf-8")
+            self.announce("recorded exact copied Skill-tree match to build source commit", level=2)
 
         scripts_src = repo_root / "scripts"
         vocabulary_src = repo_root / "docs" / "canonical-vocabulary.yaml"
