@@ -23,7 +23,7 @@ from .knowledge_architecture import (
 )
 from .knowledge_retrieval import (
     assess_current_authored_record, bounded_kind_coverage, claim_evolution, claim_set_evolution, classify_indexed_changes,
-    context_workspace_overlap, goal_opportunity_evolution, lesson_recall_view, possibility_evolution, search_matches, validate_retrieval_options,
+    context_workspace_overlap, decision_review_focus, goal_opportunity_evolution, lesson_recall_view, possibility_evolution, search_matches, validate_retrieval_options,
     workspace_source_overlap,
 )
 
@@ -925,6 +925,21 @@ def query_review_projections(
             for path in paths
         ]
         return outline, impact, working, contexts
+
+
+def query_decision_review_focus(
+    db_path: str | Path, *, repository: str, target_ref: str,
+    decision_id: str, committed_changed_paths: frozenset[str],
+    working_changed_paths: frozenset[str] | None = None, limit: int = 25,
+    _read_scope: _VerifiedRead | None = None,
+) -> dict:
+    """Project an explicit decision on the current verified BASE review operand."""
+    with _read_records(db_path, repository, target_ref, scope=_read_scope) as (_, _, claims, relations):
+        return decision_review_focus(
+            claims, relations, decision_id=decision_id, limit=limit,
+            committed_changed_paths=committed_changed_paths,
+            working_changed_paths=working_changed_paths,
+        )
 
 
 def query_context_paths(
