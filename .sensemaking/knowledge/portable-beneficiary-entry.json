@@ -1,0 +1,225 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "cap:build-recorded-skill-source-identity",
+      "kind": "capability",
+      "statement": "An optional build witness records the exact copied regular-file Skill and entry tree Git identities when they match the build checkout's committed trees. A requested-source handoff can compare selected entry and available packaged tree bytes to the build record without Git history, separately from executable provenance, installed record and loaded identity.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/skill_tree_identity.py",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md",
+        "file:src/sensemaking_skills/skill_tree_identity.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:setup.py",
+        "file:INSTALLATION.md",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Merged #1134; actual installed exercise 46554203242 passed. Archive/unavailable or mismatching builds can omit the record. Different build ref does not prove different requested bytes.",
+        "claim_ceiling": "Actual isolated Linux VCS-installed wheel, exact copied regular-file Skill tree and entry IDs, fixed historical returning target, warmed comparison and explicit mismatch/unavailable cases. No authentication, executable integrity, loaded identity, independent agent benefit, cross-host or comparative cost claim."
+      }
+    },
+    {
+      "id": "decision:portable-packaged-skill-source-witness-20261130",
+      "kind": "decision",
+      "statement": "For revision-pinned packaged entry, retain an optional build-recorded Git Skill-tree witness using the existing regular-file tree identity calculation, rather than infer Skill-byte standing from installer metadata or create a new installer. Keep no-witness and direct-source routes viable.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-11-30-portable-beneficiary-development.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md",
+        "file:src/sensemaking_skills/skill_tree_identity.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:setup.py",
+        "file:INSTALLATION.md",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Bounded delegated construction under ADR 0038, not a new authentication, release or controller contract.",
+        "source_revision": "fa934897f7cd5eef3a16dfd81728710f9e51f9c8",
+        "claim_ceiling": "Actual isolated Linux VCS-installed wheel, exact copied regular-file Skill tree and entry IDs, fixed historical returning target, warmed comparison and explicit mismatch/unavailable cases. No authentication, executable integrity, loaded identity, independent agent benefit, cross-host or comparative cost claim."
+      }
+    },
+    {
+      "id": "observation:actual-portable-beneficiary-entry-20261130",
+      "kind": "observation",
+      "statement": "Actual baseline 46553787503 installed a pinned wheel, returned the actual 29-to-30 goal portfolio and validated the receipt, but requested Skill source was NOT_ESTABLISHED. Actual 46554203242 recovered exact build Git tree IDs and selected/package matches, held warmed index state fixed after initial equality failure, recalled the exact prior method and eight reviewed explanation claims, passed packaged receipt validation and distinguished source-evidence boundary cases.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-11-30-portable-beneficiary-development.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md",
+        "file:src/sensemaking_skills/skill_tree_identity.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:setup.py",
+        "file:INSTALLATION.md",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "assessed_ref": "af2c055f09a1a90d99e94874ca3d3ca877bc0303",
+        "scope": "Isolated actual Git VCS install with target held at fa934897; initial 46554109112 continuity comparison failed, corrected with warmed indexes. Actual host-loaded identity NOT_OBSERVED.",
+        "counterevidence": "Source checkout and manual exact-source comparison remain viable. Local build record is unauthenticated; no independent agent or host-native invocation.",
+        "claim_ceiling": "Actual isolated Linux VCS-installed wheel, exact copied regular-file Skill tree and entry IDs, fixed historical returning target, warmed comparison and explicit mismatch/unavailable cases. No authentication, executable integrity, loaded identity, independent agent benefit, cross-host or comparative cost claim."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:build-recorded-skill-identity-serves",
+      "subject": "cap:build-recorded-skill-source-identity",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md",
+        "file:src/sensemaking_skills/skill_tree_identity.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:setup.py",
+        "file:INSTALLATION.md",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Reliable source-qualified sustained development."
+      }
+    },
+    {
+      "id": "rel:build-recorded-skill-identity-handoff",
+      "subject": "cap:build-recorded-skill-source-identity",
+      "predicate": "references",
+      "object": "cap:explicit-package-source-handoff",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md",
+        "file:src/sensemaking_skills/skill_tree_identity.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:setup.py",
+        "file:INSTALLATION.md",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Additional evidence source in existing handoff."
+      }
+    },
+    {
+      "id": "rel:build-recorded-skill-identity-reentry",
+      "subject": "cap:build-recorded-skill-source-identity",
+      "predicate": "references",
+      "object": "cap:source-qualified-sustained-reentry",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md",
+        "file:src/sensemaking_skills/skill_tree_identity.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:setup.py",
+        "file:INSTALLATION.md",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Separate entry and available package tree evidence."
+      }
+    },
+    {
+      "id": "rel:build-recorded-skill-identity-realizes-handoff",
+      "subject": "poss:verified-first-use-handoff",
+      "predicate": "implemented_by",
+      "object": "cap:build-recorded-skill-source-identity",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md",
+        "file:src/sensemaking_skills/skill_tree_identity.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:setup.py",
+        "file:INSTALLATION.md",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Partial documentary mechanism, not independent benefit."
+      }
+    },
+    {
+      "id": "rel:build-recorded-skill-identity-component",
+      "subject": "cap:build-recorded-skill-source-identity",
+      "predicate": "implemented_by",
+      "object": "component:distribution-setup",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md",
+        "file:src/sensemaking_skills/skill_tree_identity.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:setup.py",
+        "file:INSTALLATION.md",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Shared identity helper and packaging/runtime source comparison."
+      }
+    },
+    {
+      "id": "rel:build-recorded-skill-identity-decision",
+      "subject": "cap:build-recorded-skill-source-identity",
+      "predicate": "decided_by",
+      "object": "decision:portable-packaged-skill-source-witness-20261130",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md",
+        "file:src/sensemaking_skills/skill_tree_identity.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:setup.py",
+        "file:INSTALLATION.md",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Bounded construction."
+      }
+    },
+    {
+      "id": "rel:portable-beneficiary-entry-observation",
+      "subject": "observation:actual-portable-beneficiary-entry-20261130",
+      "predicate": "references",
+      "object": "cap:build-recorded-skill-source-identity",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md",
+        "file:src/sensemaking_skills/skill_tree_identity.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:setup.py",
+        "file:INSTALLATION.md",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Actual installed-package exercise."
+      }
+    },
+    {
+      "id": "rel:portable-beneficiary-entry-method",
+      "subject": "observation:actual-portable-beneficiary-entry-20261130",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-fixed-target-comparison",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md",
+        "file:src/sensemaking_skills/skill_tree_identity.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/setup_skills.py",
+        "file:setup.py",
+        "file:INSTALLATION.md",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Warmed fixed-target comparison correction."
+      }
+    }
+  ]
+}

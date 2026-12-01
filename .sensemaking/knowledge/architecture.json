@@ -945,12 +945,16 @@
       "evidence_refs": [
         "file:src/sensemaking_skills/setup_skills.py",
         "file:src/sensemaking_skills/harness_adapters.py",
+        "file:src/sensemaking_skills/skill_tree_identity.py",
+        "file:setup.py",
         "file:INSTALLATION.md"
       ],
       "attributes": {
         "owned_paths": [
           "src/sensemaking_skills/setup_skills.py",
-          "src/sensemaking_skills/harness_adapters.py"
+          "src/sensemaking_skills/harness_adapters.py",
+          "src/sensemaking_skills/skill_tree_identity.py",
+          "setup.py"
         ],
         "revision_history": "REVISED 2026-11-10 (PR #798): the db821c25 statement named only missing/current/different; install-record classification and --update were added. REVISED 2026-11-10 (deb19d05): the db6f0513 statement had no historical state; committed-history matching for unrecorded copies was added."
       }
