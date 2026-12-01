@@ -149,6 +149,17 @@ These are hypotheses about useful interactions; the agent remains responsible
 for selecting and interpreting each. A named connection does not demonstrate
 better reasoning, independent evidence or a fixed workflow.
 
+### Higher-order intellectual capabilities
+
+Methods and their exchanges can develop into integrated intellectual
+activities with distinct beneficiary results. The
+[capability-development profiles](adaptive-skill-composition-v1.md#5c-integrated-cognitive-capability-development)
+describe five conditional compositions: Generative Understanding, Strategic
+Imagination, Transformative Design, Reflective Judgment and Adaptive
+Intellectual Development. They are development objects rather than new
+Skills, a maturity ladder or a mandatory sequence. Evaluate their actual
+contribution to a live question against direct or smaller compositions.
+
 ## 7. Maintaining this portfolio
 
 Update the relevant row when a source method, activation boundary or actual

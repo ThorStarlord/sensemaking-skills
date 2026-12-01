@@ -285,6 +285,161 @@ composition can each be preferable. Return to direct action when further
 cooperation would not materially change the decision. There is no mandatory
 integration artifact, stage, score, controller or qualification gate.
 
+## 5c. Integrated cognitive capability development
+
+A capability is the intellectual activity the beneficiary can meaningfully
+perform, not the package that delivers instructions or the list of methods
+used. Treat the following as **conditional compositions for developing a
+particular intellectual result**. They extend sections 5a–5b; they do not
+select the next responsibility, rank methods, require an additional
+artifact, or introduce five new specialist roles.
+
+Use a profile when an explicit capability-development question or a real
+beneficiary decision depends on a productive exchange between operations.
+Start with the best adequate direct approach and the desired intellectual
+result. Select only exchanges that could improve it; skip the entire
+profile when direct work or an existing focused method suffices. Neither
+a named composition nor a successful product change proves that the
+capability is better than ordinary agent reasoning.
+
+### Generative Understanding — explanations that reveal affordances
+
+**Question:** Which grounded explanation would make an important
+possibility, limitation or discriminating inquiry intelligible that a
+description alone does not? Start with a meaningful observation, outcome
+or surprising relationship. Where explanations compete, use
+[Abductive Inquiry](../../strategic-repository-analysis/references/evidence-grounded-abductive-inquiry-v1.md)
+to separate them, and
+[Causal and Mechanism Reasoning](../../strategic-repository-analysis/references/generative-causal-mechanism-reasoning-v1.md)
+to distinguish conditions from operative mechanisms. A
+[Systemic Reasoning](../../strategic-repository-analysis/references/generative-systemic-reasoning-v1.md)
+or multiscale contrast can change the explanatory boundary.
+
+**Transform the result:** use a supported mechanism or explicitly
+conditional rival explanation to identify a manipulable relationship,
+overlooked affordance, new inquiry or defeated possibility. Feed that
+distinction into discovery or the actual action decision only if it
+changes the options. Where causal uncertainty remains, retain the
+corresponding alternative consequences rather than collapsing them.
+Return the explanation, its source/evidence ceiling, the specific
+possibility or question it changes and the missing discriminator if
+material. A descriptive result or no new possibility is valid; never
+invent a mechanism just to produce novelty.
+
+### Strategic Imagination — credible valuable futures and trajectories
+
+**Question:** What worthwhile future could become conceivable or feasible
+through a different understanding of value, capabilities and development?
+Use [Creative Prospective Discovery](../../strategic-repository-analysis/references/creative-prospective-discovery-v1.md)
+and its value/goal profile where the beneficiary end is open; use
+[Priority Framing](priority-framing-v1.md) if that changes the basis of
+comparison. With [Developmental Trajectory Reasoning](developmental-trajectory-reasoning-v1.md),
+compare reachable conditions, shared enablers, independent paths,
+recombination and commitments that change later possibilities.
+
+**Transform the result:** let a new end change which present capabilities
+matter, or let a grounded enabling condition revise the candidate future
+and route. Preserve both the current end and the new candidate's identity;
+do not smuggle new ends into accepted strategy. Use divergence, coverage,
+depth or prospective decision rehearsal only where their contribution
+could change the landscape or commitment. Return distinct beneficiary
+futures, enabling mechanisms, counterconditions, remaining uncertainty
+and the nearest useful decision, including deferral or rejection.
+Imagination is not feasibility, prediction or implementation authority.
+
+### Transformative Design — arrangements that change the conditions
+
+**Question:** Can a different arrangement preserve important functions
+while changing a relationship that limits a valuable outcome? Establish
+the actual problem, present architecture, protected constraints and
+affected consumers. Use the
+[Dialectical Reasoning](../../strategic-repository-analysis/references/dialectical-contradiction-reasoning-v1.md)
+constraint-transformation profile when the tension is real, and systemic
+or causal reasoning when propagation or the mechanism matters.
+
+**Transform the result:** the identified binding relation must change
+the proposed architecture, not merely add a critique. Compare retain,
+repair, explicit tradeoff and structural transformation; trace what
+remains necessary, what is removed or displaced, who bears residual
+costs and how the altered arrangement would change beneficiary activity.
+Use [Connected Prospective Inquiry](../../strategic-repository-analysis/references/connected-prospective-inquiry-v1.md)
+for consequence/design depth when warranted, and preserve specialist
+architecture contracts when that responsibility is undertaken. Return
+the proposed configuration or justified unchanged arrangement, the
+mechanism of change and its verifying observation. A local repair may
+be the strongest choice. A changed guard or coherent proposal does not
+prove improved outcomes, authorize implementation or resolve every tension.
+
+### Reflective Judgment — develop criteria and preferences together
+
+**Question:** Would a consequential judgment change if its criteria,
+premises, evidential basis or method were reconsidered? Identify the
+actual decision and reconstruct the historical frame if there is one.
+Use [Priority Framing](priority-framing-v1.md), then
+[Possibility Assessment](../../strategic-repository-analysis/references/possibility-assessment-v1.md)
+for the relevant comparison when needed; use depth, counterevidence or
+adversarial challenge to test the load-bearing criterion or premise.
+
+**Transform the result:** distinguish changed evidence under the same
+frame from a warranted change of evaluative purpose or criterion.
+Preserve the earlier dated judgment. If a newly discovered consequence
+changes what matters, revise only the affected frame and recompare
+material alternatives; a criterion must not be changed merely to
+justify the desired winner. If the problem is the procedure rather
+than a conclusion, reconsider the method through AMS and Method Design.
+Return the changed or reaffirmed preference, why, remaining uncertainty,
+and the scope of any selection under Warrant / Choice. Rank, preference,
+selection, authority and construction remain distinct.
+
+### Adaptive Intellectual Development — turn useful activity into better procedures
+
+**Question:** What should be retained, adapted, composed or discontinued
+so the next real intellectual responsibility can be performed more
+effectively? Start from actual application, its source and result,
+or an independently worthwhile prospective procedural opportunity.
+Use [Generative Method Design](generative-method-design-v1.md), including
+its methodological transfer and cognitive economy profiles, and existing
+[Learning / Reconciliation](learning-reconciliation-policy-v0.md)
+guidance; use Method Trial only where an attributable predecision
+commitment would add value.
+
+**Transform the result:** discriminate the technical/domain outcome
+from the intellectual operation that produced or interpreted it.
+Map the procedure to the next concrete question and receiving context:
+which steps still serve the purpose, which must change, which result
+will actually be consumed, and what would disconfirm the adaptation?
+Retain only a conditional lesson or authorized shared revision when
+warranted. Compare direct work, retaining existing methods, adaptation,
+composition and simplification; do not automatically generalize from
+success, perform a maintenance workflow without its contract or
+manufacture a follow-on task. Return the decision-relevant procedural
+delta, attributable source and applicability limits, with a real
+receiving responsibility or a justified stop.
+
+### Interactions and capability-level accountability
+
+A generative explanation can expose a constraint that changes a design;
+a transformed design can open a new future; a new future can alter the
+priority frame; a failed or successful decision can change the next
+intellectual procedure. These are contingent exchanges, not a five-stage
+cycle. The active controller owns all question, method, scope and
+authority changes. Use only materially relevant exchanges.
+
+When developing one of these capabilities, identify the actual
+beneficiary and needed intellectual result, the prior adequate
+procedure, the proposed contribution, an observable output or changed
+decision and a contrary condition. An unchanged judgment with clearer
+explanation is distinguishable from a new option or changed action.
+Use the existing report, decision/receipt or learning surfaces if the
+account merits retention; no required new records or fields.
+
+Keep authored guidance, delivered/loaded source, actual application,
+decision influence, domain result, independent comparative benefit
+and longitudinal development separate. Qualify only the claim made.
+A single integrated same-agent episode may justify useful construction
+or refinement; it does not establish comparative or transferable
+cognitive improvement.
+
 ## 6. Anti-patterns
 
 - A fixed pipeline that runs every activity for every request.
