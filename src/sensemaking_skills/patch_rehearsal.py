@@ -594,11 +594,14 @@ def rehearse_patch(
     include_claim_relation_delta: bool = False,
     knowledge_pack_set: tuple[str, ...] = (),
     knowledge_composition_paths: tuple[str, ...] = (),
+    decision_focus: str | None = None,
 ) -> dict[str, Any]:
     """Apply a bounded candidate patch and compose existing BASE review evidence."""
     _require_unredirected_git_environment()
     if not 1 <= limit <= 100:
         raise ValueError("patch rehearsal requires limit 1..100")
+    if decision_focus is not None and not ID_PATTERN.fullmatch(decision_focus):
+        raise ValueError("--decision-focus requires an exact decision claim identifier")
     if (source_path is None) != (source_symbol is None):
         raise ValueError("--source-path and --source-symbol must be supplied together")
     if include_unchanged_consumers and source_path is None:
@@ -768,6 +771,7 @@ def rehearse_patch(
             index_dir=checkout.parent / "rehearsal-index", limit=limit,
             max_paths=len(paths), include_worktree=True, include_candidates=True,
             source_path=source_path, source_symbol=source_symbol,
+            decision_focus=decision_focus,
         )
         if (review["base_ref"] != sha or review["target_ref"] != sha
                 or set(review["review_scope"]["selected_paths"]) != set(paths)
