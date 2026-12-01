@@ -50,6 +50,8 @@ jobs:
           assert record["entry_skill_tree"]==git("rev-parse",revision+":skills/using-sensemaking")
           print("ACTUAL_BUILD_RECORD_GIT_TREE_IDS",record["skill_tree"],record["entry_skill_tree"])
           opts=dict(package_skill=True,resume_from=(receipt,),resume_claims=(".sensemaking/knowledge/product.json#"+goal,),compare_resume=True,compare_resume_knowledge=True,resume_goal_opportunity_focus=goal)
+          # Hold the index-cache state fixed for the opt-in comparison.
+          prepare_handoff(target,root/"warm",**opts)
           p=prepare_handoff(target,root/"handoff",expected_source_ref=revision,**opts)
           exp=p["source_expectation"]
           assert exp["status"]=="MATCHES_BUILD_RECORDED_TREE" and exp["committed_tree_comparison"]=="NOT_AVAILABLE",exp
@@ -63,7 +65,8 @@ jobs:
           assert comp["goal_opportunity_evolution"]["counts"]=={"base_members":29,"target_members":30,"entered":1,"exited":0,"changed":0,"unchanged":29}
           print("ACTUAL_RETURNING_GOAL_EVIDENCE",comp["goal_opportunity_evolution"]["counts"])
           plain=prepare_handoff(target,root/"plain",**opts)
-          assert plain["continuity"]==p["continuity"]
+          assert plain["continuity"]==p["continuity"], [key for key in p["continuity"] if plain["continuity"][key]!=p["continuity"][key]]
+          print("ACTUAL_WARMED_CONTINUITY_EQUIVALENT")
           assert "build_tree_comparison" not in plain["source_expectation"]
           method=run_method_context(repo=target,ref=target_ref,question="Compare installed implementation revisions while holding a real target fixed",nominated_lesson_ids=(lesson,))
           assert method["nominated_methods"]["results"][0]["status"]=="PROJECTED"
