@@ -2415,6 +2415,30 @@ effects, rename attribution, AST-omitted comments/type comments and semantic
 equivalence are not established. AST digests are meaningful within the same
 parser runtime, not a cross-Python-version identity contract.
 
+### Prospective possibility reconsideration
+
+Opt in to inspecting the exact selected BASE opportunity's recorded structured
+revisit references against the verified disposable patch, without treating
+candidate bytes as knowledge:
+
+```bash
+sensemaking-skills semantic patch-rehearsal --repo . --ref BASE \
+  --patch-file candidate.patch --possibility poss:ID \
+  --include-possibility-revisit --json
+```
+
+The separate `candidate_possibility_revisit` section retains BASE identity,
+the patch digest and original condition. File references match verified changed
+paths; symbol references on changed Python files compare the unique visible
+top-level definition on both sides using the existing exact source/AST hashes,
+independently of ordinary definition-list truncation. Both symbol operands must
+be visible. Unparsed references, candidate claim comparisons and unavailable
+definitions remain unassessed. A nonmatching path is only absent from the patch.
+A fired reference is not automatic reconsideration, validation, selection or
+runtime behavior. The committed/name-only review projection remains unchanged.
+The option requires an explicit existing BASE opportunity; default and ordinary
+possibility rehearsals retain their existing payloads.
+
 ### Opt-in focal behavioral contract rehearsal
 
 ```bash
@@ -2935,28 +2959,3 @@ before making an architectural judgment. This does not match renamed files,
 establish all routes, infer dependency addition/removal or establish runtime
 behavior, architectural conformance or semantic effects. No snapshot is
 constructed by the comparison builder; no target code is executed.
-
-
-#### Prospective possibility reconsideration
-
-Opt in to inspecting the exact selected BASE opportunity's recorded structured
-revisit references against the verified disposable patch, without treating
-candidate bytes as knowledge:
-
-```bash
-sensemaking-skills semantic patch-rehearsal --repo . --ref BASE \\
-  --patch-file candidate.patch --possibility poss:ID \\
-  --include-possibility-revisit --json
-```
-
-The separate `candidate_possibility_revisit` section retains BASE identity,
-the patch digest and original condition. File references match verified changed
-paths; symbol references on changed Python files compare the unique visible
-top-level definition on both sides using the existing exact source/AST hashes,
-independently of ordinary definition-list truncation. Both symbol operands must
-be visible. Unparsed references, candidate claim comparisons and unavailable
-definitions remain unassessed. A nonmatching path is only absent from the patch.
-A fired reference is not automatic reconsideration, validation, selection or
-runtime behavior. The committed/name-only review projection remains unchanged.
-The option requires an explicit existing BASE opportunity; default and ordinary
-possibility rehearsals retain their existing payloads.
