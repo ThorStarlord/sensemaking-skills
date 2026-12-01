@@ -1,0 +1,214 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "cap:shared-snapshot-source-fingerprint-acquisition",
+      "kind": "capability",
+      "statement": "An exact clean-source snapshot build shares SHA-256 digests of already-validated source paths across grounding, ADR, authored, structural, import-syntax and manifest projections, preserving per-record path/digest mappings, source checks and scope. The in-memory digest memo ends with the build and does not cross revisions.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md"
+      ],
+      "attributes": {
+        "scope": "Merged #1136; actual installed old/new comparison 46562691927 passed. Caller-specific path checks remain before digest acquisition; no concurrent-edit isolation or persistent fingerprint cache.",
+        "claim_ceiling": "Actual fixed-target Linux VCS-installed old/new implementations, four complete serialized snapshots, two stored explanation queries, same-path revision change and return, observed logical fingerprint reads/bytes only. No physical disk I/O, end-to-end time, semantic correctness, concurrent-edit isolation, cross-host, comparative cognition or total-cost claim."
+      }
+    },
+    {
+      "id": "decision:shared-snapshot-source-fingerprints-20261130",
+      "kind": "decision",
+      "statement": "For sustainable semantic stewardship, reuse only validated source-path digests within one exact-revision snapshot build instead of repeating source fingerprint reads or introducing cross-revision cache invalidation. Preserve the existing checkout-byte and record-output contracts.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md"
+      ],
+      "attributes": {
+        "scope": "Bounded delegated construction; prior committed-source access and verified snapshot operand reuse retained. Manual exact-source inspection remains viable.",
+        "source_revision": "d19bb5f4a059f2504da2daafaf6d025be5178740",
+        "claim_ceiling": "Actual fixed-target Linux VCS-installed old/new implementations, four complete serialized snapshots, two stored explanation queries, same-path revision change and return, observed logical fingerprint reads/bytes only. No physical disk I/O, end-to-end time, semantic correctness, concurrent-edit isolation, cross-host, comparative cognition or total-cost claim."
+      }
+    },
+    {
+      "id": "observation:actual-snapshot-fingerprint-acquisition-20261130",
+      "kind": "observation",
+      "statement": "Actual installed fixed-target comparison 46562691927 returned four equal complete old/new snapshots and two equal persisted explanation queries. Current authored fingerprint reads fell from 5868 to 402 (255351476 to 6716330 bytes); enriched reads fell from 6810 to 884 (267315551 to 11588853 bytes). Actual same-path historical source changes were preserved and a return to the original revision reproduced the original snapshot.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md"
+      ],
+      "attributes": {
+        "assessed_ref": "ccb93609ce776e312a01fcf71b38538cfdb540b9",
+        "scope": "Actual d19bb5f4 and fa934897 target sequence, pinned old/new VCS installs with identical dependencies; logical fingerprint read_bytes count including structural acquisition. Target clean.",
+        "counterevidence": "No measurement of parser, Git, SQLite, total wall-time or development effort. Reuse is not concurrent-edit isolation.",
+        "claim_ceiling": "Actual fixed-target Linux VCS-installed old/new implementations, four complete serialized snapshots, two stored explanation queries, same-path revision change and return, observed logical fingerprint reads/bytes only. No physical disk I/O, end-to-end time, semantic correctness, concurrent-edit isolation, cross-host, comparative cognition or total-cost claim."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:shared-snapshot-fingerprints-serves",
+      "subject": "cap:shared-snapshot-source-fingerprint-acquisition",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md"
+      ],
+      "attributes": {
+        "scope": "Sustainable persistent product knowledge."
+      }
+    },
+    {
+      "id": "rel:shared-snapshot-fingerprints-knowledge-plane",
+      "subject": "cap:shared-snapshot-source-fingerprint-acquisition",
+      "predicate": "implemented_by",
+      "object": "component:semantic-knowledge-plane",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md"
+      ],
+      "attributes": {
+        "scope": "Snapshot build and per-record attribution."
+      }
+    },
+    {
+      "id": "rel:shared-snapshot-fingerprints-source-access",
+      "subject": "cap:shared-snapshot-source-fingerprint-acquisition",
+      "predicate": "implemented_by",
+      "object": "component:committed-source-access",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md"
+      ],
+      "attributes": {
+        "scope": "Caller-validated source digest acquisition."
+      }
+    },
+    {
+      "id": "rel:shared-snapshot-fingerprints-index-possibility",
+      "subject": "cap:shared-snapshot-source-fingerprint-acquisition",
+      "predicate": "references",
+      "object": "poss:git-authored-knowledge-index",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md"
+      ],
+      "attributes": {
+        "scope": "Improves build-side acquisition for the existing index possibility."
+      }
+    },
+    {
+      "id": "rel:shared-snapshot-fingerprints-verified-operand",
+      "subject": "cap:shared-snapshot-source-fingerprint-acquisition",
+      "predicate": "references",
+      "object": "cap:verified-snapshot-operand-reuse",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md"
+      ],
+      "attributes": {
+        "scope": "Complementary build-side reuse, not a single persistent cache."
+      }
+    },
+    {
+      "id": "rel:shared-snapshot-fingerprints-decision",
+      "subject": "cap:shared-snapshot-source-fingerprint-acquisition",
+      "predicate": "decided_by",
+      "object": "decision:shared-snapshot-source-fingerprints-20261130",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md"
+      ],
+      "attributes": {
+        "scope": "Bounded construction."
+      }
+    },
+    {
+      "id": "rel:actual-snapshot-fingerprints-capability",
+      "subject": "observation:actual-snapshot-fingerprint-acquisition-20261130",
+      "predicate": "references",
+      "object": "cap:shared-snapshot-source-fingerprint-acquisition",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md"
+      ],
+      "attributes": {
+        "scope": "Actual fixed-target installed implementation comparison."
+      }
+    },
+    {
+      "id": "rel:actual-snapshot-fingerprints-method",
+      "subject": "observation:actual-snapshot-fingerprint-acquisition-20261130",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-fixed-target-comparison",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py",
+        "file:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-portable-beneficiary-development.md"
+      ],
+      "attributes": {
+        "scope": "Previous method retrieved and used to fix target and dependencies."
+      }
+    }
+  ]
+}

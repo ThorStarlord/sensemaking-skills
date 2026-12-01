@@ -1,0 +1,34 @@
+# Integrated Autonomous Product Evolution — Mission II: sustainable semantic stewardship
+
+Date: 2026-11-30 (owner's local date). Baseline: `d19bb5f4a059f2504da2daafaf6d025be5178740`. Both canonical workflows for #1135 and [actual installed knowledge re-entry 46554451045](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46554451045) passed. This continues [Mission I](2026-11-30-portable-beneficiary-development.md) under ADR 0038 and the [current Level-3 direction](../../artifacts/history/2026-11-27-long-horizon-strategic-development-reconciliation.md), not a new strategy or release decision.
+
+## Selected product outcome and decision
+
+A sustained development agent should be able to accrete reviewed knowledge without paying unnecessary repeated source acquisition when building exact committed snapshots. This is a product-engineering responsibility, not another entry enhancement. Existing verified decoded-operand reuse addresses read-side consumption; it does not remove repeated source fingerprint acquisition during construction. The snapshot builder's authored claims and relations repeatedly cite the same files and pack containers. Actual source inspection retained the distinction between whole-pack fingerprints and authored-record meaning. Preserve all record mappings, source validation, snapshot/index schema and exact revision semantics.
+
+Alternatives: preserve existing repeated reads (simple but wasteful when citations overlap); share validated source-path digests during each single build (selected reversible construction); persist fingerprints across commits (deferred because invalidation and source semantics are more consequential); replace the snapshot architecture or change checkout-byte semantics to Git object bytes (not warranted). This choice builds on the previously separated committed-source access boundary and uses the earlier conditional fixed-target comparison method, without adding an orchestration layer.
+
+## Actual baseline and integrated construction
+
+The [actual pinned installed baseline 46562427244](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46562427244) recovered the prior receipt through the build-recorded entry match, retrieved the exact conditional comparison lesson and seven claims in the explanation of the Git-authored index possibility. On the actual fixed target it measured 5,868 fingerprint reads for 402 distinct paths in the default authored build (255,351,476 bytes). The enriched baseline's instrumentation of the nonstructural fingerprint route measured 6,329 reads for 779 paths (261,500,891 bytes). This second measurement excludes the structural fingerprint route; use the integrated comparison below for the complete fingerprint acquisition workload.
+
+[PR #1136](https://github.com/ThorStarlord/sensemaking-skills/pull/1136), integrated at `ccb93609ce776e312a01fcf71b38538cfdb540b9`, adds a shared source-access SHA-256 acquisition primitive and an explicit per-build memo passed through grounding, ADR, authored, structural, import-syntax and manifest projections. The original tracked, containment, symlink and applicable size checks remain before a hash acquisition. Only the digest of a validated path is shared; each record retains its own path-to-digest mapping. The memo ends with that build and is not used across revisions or exposed as an unchecked persistent cache. No concurrent-edit isolation is asserted; the existing exact clean or temporary checkout boundary applies.
+
+## Fixed-target actual evidence
+
+[Actual installed old/new comparison 46562691927](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46562691927) passed. Isolated VCS installations of the old and new implementations used identical pinned dependencies (Click 8.5.1 and PyYAML 6.0.4), and both operated on the same actual target path and revision sequence. The measured route includes both _source_hashes and structural_records in this comparison; it counts logical read_bytes calls and bytes returned for fingerprint acquisition, not disk I/O, parser reads, duration or total computational cost.
+
+| Scope | Claims | Relations | Reads old -> new | Bytes old -> new |
+| --- | ---: | ---: | ---: | ---: |
+| Authored at d19bb5f4 | 488 | 812 | 5868 -> 402 | 255351476 -> 6716330 |
+| Enriched at d19bb5f4 | 1358 | 2349 | 6810 -> 884 | 267315551 -> 11588853 |
+| Prior at fa934897 | 485 | 804 | 5775 -> 399 | 253384419 -> 6687445 |
+| Return to d19bb5f4 | 488 | 812 | 5868 -> 402 | 255351476 -> 6716330 |
+
+All four complete serialized snapshot payloads and digests were equal across implementations; the current authored digest was `40ceb199d282562ac394d81bcdd96e35bd848ebc6a50c2ce6ef8d6fa9088996a`, enriched `8d382a29a057d4f257c4368c6b138e28ba7c0f680f19de3533e69de75bf140d9`. Each new build performed one fingerprint read per measured distinct path. The actual changed `src/sensemaking_skills/setup_skills.py` fingerprint in the distribution component differed between revisions and matched the independent Git byte hash on each side; returning to the original revision produced the original complete snapshot in the same process. Two persisted exact-revision explanation query outputs were identical. The isolated target checkout remained clean. This is an observation of the selected workloads; not broad performance or safety qualification. [Distribution 46562641019](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46562641019) passed; [Product Validation 46562641022](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46562641022) was running at the observation. Local unit/synthetic evidence tests NOT_RUN under CLAUDE.md.
+
+## Reconciliation
+
+Retain source-linked knowledge of the construction boundary, measured reduction and fixed-target compatibility. This is reciprocal domain/cognitive development in an attributable same-agent sequence: previously retained comparison guidance and product context informed a real architectural transformation, then exact observed source behavior informs the next agent's understanding. It does not establish the causal contribution of Sensemaking, independent learning, end-to-end time savings, comparative economic superiority, cross-host performance or concurrent-edit robustness. The Level-3 path and Level-4 thesis remain current. No new mandatory development work follows just because the source memo exists.
+
+Potential next question, not a selected backlog: warm-cache workspace consumption currently does a snapshot query in _ensure_snapshot before the read consumer performs its own checked read. Determine actual workload and integrity/recovery constraints before considering any change. Separately consider a product outcome beyond further performance work. The present bounded construction responsibility is satisfied at its observed scope; retain manual source reasoning and existing query routes. No independent-agent claim or external repository mutation.
