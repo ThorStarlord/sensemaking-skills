@@ -2439,6 +2439,35 @@ runtime behavior. The committed/name-only review projection remains unchanged.
 The option requires an explicit existing BASE opportunity; default and ordinary
 possibility rehearsals retain their existing payloads.
 
+### Paired developmental intervention contrast
+
+When a consequential choice genuinely compares two concrete regular-file text
+patches for the same retained possibility and architectural decision, use:
+
+```bash
+sensemaking-skills semantic patch-rehearsal-contrast --repo . --ref BASE_SHA \
+  --patch-a a.patch --patch-b b.patch --possibility poss:ID \
+  --decision-focus decision:ID --claim-set-evidence decision:ID \
+  --claim-set-evidence decision:OTHER --json
+```
+
+Both patches are independently admitted and applied in disposable worktrees;
+the caller must give an immutable full commit SHA. Both use the same bounds,
+nominated BASE possibility and decision. Optionally nominate 2..8 exact claims
+for independent source assessments on each candidate. Distinct patches only.
+Shared BASE decision/possibility/condition operands are compared for equality;
+working overlaps, path matches, completeness disclosures and claim-set
+assessments stay separate. The union of verified patch paths reports before
+and after digests, syntax status, A-only/B-only membership or matching/different
+candidate bytes. Every structured revisit reference keeps both original
+observations, status comparison and, where both exact definitions are visible,
+source and AST digest comparisons. Equal statuses do not mean equal source;
+same AST digest does not mean equivalent behavior. Missing operands remain
+unassessed. Unparsed conditions remain disclosed. The result omits unrelated
+generic review records and definition inventories; use the ordinary rehearsal
+to recover them. No sharing verification across candidate contexts, ranking,
+runtime behavior, semantic reconsideration or action authorization.
+
 ### Opt-in focal behavioral contract rehearsal
 
 ```bash

@@ -918,6 +918,37 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         _emit(payload, output_json=output_json)
 
 
+    @semantic_group.command(name="patch-rehearsal-contrast")
+    @click.option("--repo", "repo_dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
+                  default=Path("."), show_default=True)
+    @click.option("--ref", required=True, help="Exact committed BASE SHA shared by both candidates")
+    @click.option("--patch-a", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--patch-b", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--possibility", required=True, help="Exact BASE opportunity claim")
+    @click.option("--decision-focus", required=True, help="Exact Git-authored BASE decision claim")
+    @click.option("--claim-set-evidence", multiple=True,
+                  help="Optional 2..8 distinct exact BASE claims assessed independently for both patches")
+    @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_patch_rehearsal_contrast(
+        repo_dir: Path, ref: str, patch_a: Path, patch_b: Path,
+        possibility: str, decision_focus: str, claim_set_evidence: tuple[str, ...],
+        limit: int, output_json: bool,
+    ) -> None:
+        """Contrast two actual patch candidates under one BASE decision and possibility."""
+        from .prospective_contrast import rehearse_intervention_contrast
+
+        try:
+            payload = rehearse_intervention_contrast(
+                repo=repo_dir, ref=ref, patch_a=patch_a, patch_b=patch_b,
+                possibility=possibility, decision_focus=decision_focus,
+                claim_evidence_set=claim_set_evidence, limit=limit,
+            )
+        except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+
     @semantic_group.command(name="knowledge-view-export")
     @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
     @click.option("--repository", "repository_id", required=True)
