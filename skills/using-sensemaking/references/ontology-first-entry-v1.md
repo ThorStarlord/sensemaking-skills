@@ -11,8 +11,10 @@ a checklist to complete, or a grant of authority.
 repository", "what could this product become", a broad delegated mission), or
 a returning session must judge whether existing semantic and possibility
 coverage is adequate for its goal, or a question asks whether earlier knowledge
-or findings were reused, helped or changed a decision (section 4).
-**Skip when:** the request is narrow (section 5). Even when adequate, current
+or findings were reused, helped or changed a decision (section 4), or a
+concept distinction itself could change judgment (the focused profile in
+section 1, without repository-wide bootstrap).
+**Skip when:** the request is narrow and its concepts are adequate (section 5). Even when adequate, current
 knowledge answers a repository-level question, use section 6 for any
 consequential final recommendation.
 

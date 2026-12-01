@@ -5,7 +5,7 @@
 
 ## Activation and grounding
 
-Use when the user explicitly requests new product/architecture possibilities or when the known possibility space is materially too narrow. Ordinary bounded edits do not activate it. An exploration-only request produces a landscape, never automatic strategy, task selection or implementation authority.
+Use when the user explicitly requests new product/architecture possibilities or when the known possibility space is materially too narrow, including when an existing mechanism might serve a materially different function. Ordinary bounded edits do not activate it. An exploration-only request produces a landscape, never automatic strategy, task selection or implementation authority.
 
 State the **inquiry question and known desired outcome** before consulting the graph. If the beneficiary or end is unsettled, retain that uncertainty as part of the question. Distinguish **capability novelty** (a new valuable product behavior) from **architecture novelty** (a new mechanism for a known outcome). Recover source-verified goals, constraints, capabilities, decisions, declined alternatives, `poss:`, `arch:` and `conseq:` records as relevant. Selective existing queries: `search --term poss:` / `search --term arch:`; `explain`, `why`, `context-for`, and `contradictions`; original sources and revision-bound status remain decisive. With no index, inspect reviewed JSON and originals. Missing links, `NOT_ASSESSED` and truncation never prove absence.
 

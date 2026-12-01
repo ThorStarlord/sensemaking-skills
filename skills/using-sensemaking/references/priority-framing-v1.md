@@ -7,7 +7,7 @@ is materially uncertain. Do not rank, adopt a strategy, grant authority or
 override the owner. This is neither a new policy nor a mandatory stage.
 
 **Load when:** the user asks "what matters most, and why?", competing candidates
-express different ends or time horizons, a ranking criterion or apparent
+express different ends or time horizons, consequential value dimensions interact, a ranking criterion or apparent
 constraint may displace the governing outcome, or new consequences call the
 basis of a prior comparison into question. **Skip when:** the goal, authority,
 scope and comparison basis are stable enough for direct work or a focused

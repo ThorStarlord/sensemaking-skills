@@ -1,7 +1,8 @@
 # Assumption-Aware Prospective Reasoning v1
 
 **Status:** optional agent-facing procedure. It composes the existing
-possibility ecology and a read-only contrast operation. It does not generate
+possibility ecology and a read-only contrast operation, or examines downstream
+warrant through the focused epistemic-dependency profile. It does not generate
 possibilities, infer assumptions, rank scenarios, select a direction or
 authorize construction.
 
@@ -10,7 +11,9 @@ authorize construction.
 Use this procedure when a consequential product or construction decision may be
 bounded by unexamined assumptions: the current option set feels complete, the
 same candidates keep returning, or a direction depends on a premise that has
-not been checked.
+not been checked. Use the focused epistemic-dependency profile instead when
+changed or challenged support could alter several downstream conclusions;
+that profile does not require the possibility ecology.
 
 Skip it for narrow local work, a decision whose assumptions are already stable,
 or a mere request to list possibilities.
