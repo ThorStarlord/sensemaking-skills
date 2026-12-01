@@ -1,0 +1,107 @@
+name: Actual prospective decision context (execution only)
+on:
+  push:
+    branches: [claude/actual-prospective-decision-context-execution-20261201]
+permissions:
+  contents: read
+jobs:
+  actual-prospective-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "864880ffc3a0a4e59b5fb1a62d6dd505fe8edf6b"
+      PATCH_TARGET: "12605b9ec3b6fda2aeef41a5facf5ab4282b7af7"
+      CANDIDATE: "27faaf2b4e39c91c622976fad0936a7fe771f797"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PATCH_TARGET }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse the actual source change with its retained decision
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$BASE"
+          python - <<'PY'
+          import copy, hashlib, json, os, subprocess
+          from pathlib import Path
+          base=os.environ["BASE"]; patch_target=os.environ["PATCH_TARGET"]
+          target=Path(os.environ["RUNNER_TEMP"])/"target"
+          patch=Path(os.environ["RUNNER_TEMP"])/"actual.patch"
+          paths=[
+              "src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py",
+              "src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+              "src/sensemaking_skills/workspace_knowledge.py",
+              "src/sensemaking_skills/semantic_cli.py",
+          ]
+          decision="decision:workspace-source-identity-boundary-20261201"
+          deferred="alternative:separate-workspace-source-identity-module"
+          counterexample="observation:actual-cli-eager-workspace-import-20261201"
+          comparison="observation:actual-workspace-source-identity-comparison-20261201"
+          patch.write_bytes(subprocess.check_output(["git","diff","--no-ext-diff","--no-textconv","--no-renames",base,patch_target,"--",*paths]))
+          def blob(ref,path):
+              return subprocess.check_output(["git","show",ref+":"+path])
+          def run(*args,expect=True):
+              p=subprocess.run(["sensemaking-skills","semantic","patch-rehearsal","--repo",str(target),"--ref",base,"--patch-file",str(patch),"--limit","100","--json",*args],text=True,capture_output=True)
+              if expect:
+                  assert p.returncode==0,(p.stderr,p.stdout[-1200:])
+                  return json.loads(p.stdout)
+              assert p.returncode!=0,p.stdout
+              return p.stderr
+          def normalize(value):
+              c=copy.deepcopy(value)
+              # A new disposable checkout and index are deliberately acquired per call.
+              assert c["review"]["workspace_index"].pop("index_path")
+              return c
+          before=run()
+          subprocess.run(["git","checkout","--detach",os.environ["CANDIDATE"]],check=True)
+          after=run()
+          assert normalize(before)==normalize(after),[k for k in set(before)|set(after) if normalize(before).get(k)!=normalize(after).get(k)]
+          actual=run("--decision-focus",decision)
+          assert actual["base_ref"]==base and actual["status"]=="REHEARSED"
+          assert actual["patch_sha256"]==hashlib.sha256(patch.read_bytes()).hexdigest()
+          for key in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","semantic_truth_established","action_authorized"):
+              assert actual[key] is False,key
+          assert set(row["path"] for row in actual["files"])==set(paths)
+          for row in actual["files"]:
+              p=row["path"]
+              assert row["before_sha256"]==hashlib.sha256(blob(base,p)).hexdigest(),p
+              assert row["after_sha256"]==hashlib.sha256(blob(patch_target,p)).hexdigest(),p
+              assert row["python_syntax"]=="PASS",p
+          review=actual["review"]
+          assert review["base_ref"]==review["target_ref"]==base
+          assert set(review["review_scope"]["selected_paths"])==set(paths)
+          assert not review["review_scope"]["working_changes_indexed"]
+          focus=review["decision_focus"]
+          assert focus["decision"]["id"]==decision
+          assert focus["direct_relation_count"]==4 and focus["observation_route_count"]==4 and focus["distinct_routed_observation_count"]==2
+          assert {row["observation"]["id"] for row in focus["observation_routes"]}=={comparison,counterexample}
+          expected_routes={
+              ("rel:workspace-source-identity-decision","rel:actual-workspace-source-identity-comparison"),
+              ("rel:workspace-source-identity-separate-alternative","rel:actual-workspace-source-identity-comparison-alt"),
+              ("rel:workspace-source-identity-decision","rel:actual-workspace-source-identity-comparison","rel:actual-workspace-source-identity-counterexample"),
+              ("rel:workspace-source-identity-separate-alternative","rel:actual-workspace-source-identity-comparison-alt","rel:actual-workspace-source-identity-counterexample"),
+          }
+          assert {tuple(e["id"] for e in r["relation_path"]) for r in focus["observation_routes"]}==expected_routes
+          assert not focus["truncated"] and not focus["reconsideration_established"]
+          assert focus["committed_source_overlap"]["changed_path_total"]==0 and focus["committed_source_overlap"]["affected_record_count"]==0
+          working=focus["working_source_overlap"]
+          assert working["changed_path_total"]==len(paths) and not working["overlay_indexed"]
+          overlap={p for row in working["affected_records"] for p in row["changed_evidence_sources"]}
+          assert {"src/sensemaking_skills/workspace_knowledge.py","src/sensemaking_skills/semantic_cli.py"}<=overlap<=set(paths)
+          assert any(row["id"]==counterexample for row in working["affected_records"])
+          stripped=copy.deepcopy(actual)
+          sr=stripped["review"]; removed=sr.pop("decision_focus")
+          assert sr["review_scope"].pop("decision_focus_id")==decision
+          for line in removed["limits"]: sr["explicit_limits"].remove(line)
+          assert normalize(stripped)==normalize(after),[k for k in set(stripped)|set(after) if normalize(stripped).get(k)!=normalize(after).get(k)]
+          refusal=run("--decision-focus",deferred,expect=False)
+          assert "Git-authored decision at BASE" in refusal
+          assert not subprocess.check_output(["git","-C",str(target),"status","--porcelain"]).strip()
+          print("ACTUAL_PROSPECTIVE_DECISION_CONTEXT="+json.dumps({"base":base,"patch_target":patch_target,"implementation":os.environ["CANDIDATE"],"paths":paths,"patch_sha256":actual["patch_sha256"],"verified_source_pairs":len(paths),"python_parse_pass":len(paths),"equal_default_except_disposable_index_path":True,"equal_prior_focused_payload":True,"direct":focus["direct_relation_count"],"routes":focus["observation_route_count"],"observations":focus["distinct_routed_observation_count"],"committed_overlap":0,"working_changed_paths":working["changed_path_total"],"working_affected_records":working["affected_record_count"],"overlap_paths":sorted(overlap),"nondecision_refused":True,"target_clean":True}))
+          PY
