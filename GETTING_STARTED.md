@@ -997,9 +997,10 @@ Available intents are deliberately small and static:
 - `returned-work`;
 - `repository-changed`;
 - `change-consequences`;
-- `multi-repo-boundary`.
+- `multi-repo-boundary`;
+- `intellectual-development`.
 
-This is guidance, not automatic routing. The command does not invoke the suggested capability.
+This is guidance, not automatic routing. The command does not invoke the suggested capability. For intellectual method or integrated cognitive capability development, choose `sensemaking-skills journey guide --intent intellectual-development`. Its source pointer leads to the [Intellectual Method Portfolio](skills/using-sensemaking/references/intellectual-method-portfolio-v1.md), not a separate controller or a required workflow.
 
 For fresh-agent context, explicitly choose a profile:
 
