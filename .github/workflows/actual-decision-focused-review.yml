@@ -1,0 +1,134 @@
+name: Actual decision-focused architecture review (execution only)
+on:
+  push:
+    branches: [claude/actual-decision-focused-review-execution-20261201]
+permissions:
+  contents: read
+jobs:
+  actual-decision-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: "864880ffc3a0a4e59b5fb1a62d6dd505fe8edf6b"
+      CANDIDATE: "12605b9ec3b6fda2aeef41a5facf5ab4282b7af7"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare the actual decision and review at a fixed target
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          git worktree add --detach "$RUNNER_TEMP/target" "$CANDIDATE"
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          base=os.environ["BASE"]; candidate=os.environ["CANDIDATE"]
+          target=Path(os.environ["RUNNER_TEMP"])/"target"
+          decision="decision:workspace-source-identity-boundary-20261201"
+          deferred="alternative:separate-workspace-source-identity-module"
+          comparison="observation:actual-workspace-source-identity-comparison-20261201"
+          counterexample="observation:actual-cli-eager-workspace-import-20261201"
+          focus_path="src/sensemaking_skills/workspace_knowledge.py"
+          other_path="src/sensemaking_skills/semantic_cli.py"
+          pack=".sensemaking/knowledge/workspace-source-identity-boundary.json"
+          raw=json.loads(subprocess.check_output(["git","show",base+":"+pack]))
+          authored={row["id"]:row for row in raw["claims"]}
+          edges={row["id"]:row for row in raw["relations"]}
+          expected_direct={row["id"] for row in raw["relations"] if decision in (row["subject"],row["object"])}
+          expected_routes={
+              ("rel:workspace-source-identity-decision","rel:actual-workspace-source-identity-comparison"),
+              ("rel:workspace-source-identity-separate-alternative","rel:actual-workspace-source-identity-comparison-alt"),
+              ("rel:workspace-source-identity-decision","rel:actual-workspace-source-identity-comparison","rel:actual-workspace-source-identity-counterexample"),
+              ("rel:workspace-source-identity-separate-alternative","rel:actual-workspace-source-identity-comparison-alt","rel:actual-workspace-source-identity-counterexample"),
+          }
+          def git(*args):
+              return subprocess.check_output(["git","-C",str(target),*args])
+          changed={p.decode() for p in git("diff","--name-only","-z","--no-renames",base,candidate).split(b"\0") if p}
+          assert {focus_path,other_path}<=changed
+          def invoke(args, expect=True):
+              p=subprocess.run(["sensemaking-skills","semantic",*args],text=True,capture_output=True)
+              if expect:
+                  assert p.returncode==0,(args,p.stderr,p.stdout[-1000:])
+                  return json.loads(p.stdout)
+              assert p.returncode!=0,(args,p.stdout)
+              return p.stderr
+          def review(*args,limit=100):
+              return invoke(["workspace-review-context","--repo",str(target),"--base-ref",base,"--ref",candidate,"--limit",str(limit),"--max-paths","16","--json",*args])
+          def why():
+              return invoke(["workspace-query","--repo",str(target),"--ref",base,"--operation","why","--subject",decision,"--limit","100","--json"])
+          review(); why()
+          before={"whole":review(),"explicit":review("--path",focus_path),"candidates":review("--include-candidates"),"why":why()}
+          subprocess.run(["git","checkout","--detach",candidate],check=True)
+          after={"whole":review(),"explicit":review("--path",focus_path),"candidates":review("--include-candidates"),"why":why()}
+          for name in before:
+              assert before[name]==after[name],(name,[k for k in set(before[name])|set(after[name]) if before[name].get(k)!=after[name].get(k)])
+          why_ids={c["id"] for c in after["why"]["claims"]}
+          assert decision in why_ids and deferred in why_ids
+          assert comparison not in why_ids and counterexample not in why_ids
+          result=review("--decision-focus",decision)
+          assert result["base_ref"]==base and result["target_ref"]==candidate
+          focus=result["decision_focus"]
+          assert focus["decision"]["id"]==decision and focus["decision"]["statement"]==authored[decision]["statement"]
+          direct={row["relation"]["id"]:row for row in focus["direct_context"]}
+          assert expected_direct<=set(direct)
+          assert focus["direct_relations_omitted"]==0 and focus["observation_routes_omitted"]==0
+          alternative=next(row["record"] for row in focus["direct_context"] if row["record"]["id"]==deferred)
+          assert alternative["attributes"]["revisit_when"]==authored[deferred]["attributes"]["revisit_when"]
+          assert alternative["attributes"]["candidate_ref"]==authored[deferred]["attributes"]["candidate_ref"]
+          routes={tuple(edge["id"] for edge in row["relation_path"]):row for row in focus["observation_routes"]}
+          assert expected_routes<=set(routes),list(routes)
+          for path in expected_routes:
+              row=routes[path]
+              assert row["hop_count"]==len(path)
+              assert row["observation"]["id"]==edges[path[-1]]["subject"]
+              for witness in row["relation_path"]:
+                  original=edges[witness["id"]]
+                  assert (witness["subject"],witness["predicate"],witness["object"])==(original["subject"],original["predicate"],original["object"])
+          assert focus["distinct_routed_observation_count"]==len({row["observation"]["id"] for row in focus["observation_routes"]})
+          assert not any(focus[k] for k in ("semantic_truth_established","reconsideration_established","action_authorized"))
+          assert focus["working_source_overlap"] is None
+          def overlaps(view):
+              return {p for row in view["affected_records"] for p in row["changed_evidence_sources"]}
+          full=focus["committed_source_overlap"]
+          assert full["changed_path_total"]==len(changed)
+          assert {focus_path,other_path}<=overlaps(full)<=changed
+          assert any(row["id"]==counterexample and focus_path in row["changed_evidence_sources"] for row in full["affected_records"])
+          scoped=review("--path",focus_path,"--decision-focus",decision)["decision_focus"]
+          assert scoped["committed_source_overlap"]["changed_path_total"]==1
+          assert overlaps(scoped["committed_source_overlap"])=={focus_path}
+          assert scoped["observation_routes"]==focus["observation_routes"]
+          small=review("--decision-focus",decision,limit=1)["decision_focus"]
+          assert small["truncated"] and len(small["direct_context"])==len(small["observation_routes"])==1
+          assert small["direct_relation_count"]==focus["direct_relation_count"] and small["direct_relations_omitted"]==focus["direct_relation_count"]-1
+          assert small["observation_route_count"]==focus["observation_route_count"] and small["observation_routes_omitted"]==focus["observation_route_count"]-1
+          assert small["committed_source_overlap"]["affected_record_count"]==full["affected_record_count"]
+          # Use a real historical source version in the disposable target checkout.
+          # The reviewed target identity stays fixed; only the opt-in path overlay changes.
+          clean_working=review("--include-worktree","--decision-focus",decision)["decision_focus"]
+          assert clean_working["working_source_overlap"]["changed_path_total"]==0
+          source=target/focus_path; original=source.read_bytes()
+          try:
+              old=git("show",base+":"+focus_path)
+              assert old!=original
+              source.write_bytes(old)
+              dirty=review("--include-worktree","--path",focus_path,"--decision-focus",decision)["decision_focus"]
+              assert dirty["working_source_overlap"]["changed_path_total"]==1
+              assert overlaps(dirty["working_source_overlap"])=={focus_path}
+              assert not dirty["working_source_overlap"]["overlay_indexed"]
+              assert dirty["observation_routes"]==focus["observation_routes"]
+          finally:
+              source.write_bytes(original)
+          common=["workspace-review-context","--repo",str(target),"--base-ref",base,"--ref",candidate,"--json","--decision-focus"]
+          nondecision=invoke(common+[deferred],expect=False)
+          unavailable=invoke(common+["decision:actual-decision-not-present-at-base"],expect=False)
+          assert "Git-authored decision at BASE" in nondecision and "Git-authored decision at BASE" in unavailable
+          assert not git("status","--porcelain").strip()
+          print("ACTUAL_DECISION_REVIEW="+json.dumps({"base":base,"target":candidate,"equal_prior_payloads":list(before),"direct_count":focus["direct_relation_count"],"route_count":focus["observation_route_count"],"distinct_observations":focus["distinct_routed_observation_count"],"expected_route_witnesses":sorted(expected_routes),"deferred_condition":alternative["attributes"]["revisit_when"],"affected_records":full["affected_record_count"],"explicit_overlap_paths":sorted(overlaps(scoped["committed_source_overlap"])),"limit_one_omitted":{"direct":small["direct_relations_omitted"],"routes":small["observation_routes_omitted"]},"worktree_paths":sorted(overlaps(dirty["working_source_overlap"])),"refusals":2,"target_clean":True}))
+          PY
