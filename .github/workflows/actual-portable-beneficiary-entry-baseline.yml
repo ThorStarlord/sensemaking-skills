@@ -1,0 +1,50 @@
+name: Actual portable beneficiary entry baseline
+on:
+  push:
+    branches: [verify/portable-beneficiary-entry-baseline-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Use isolated VCS-pinned wheel with an actual returning target
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/beneficiary"
+          "$RUNNER_TEMP/beneficiary/bin/python" -m pip install "git+file://$GITHUB_WORKSPACE@fa934897f7cd5eef3a16dfd81728710f9e51f9c8"
+          git worktree add --detach "$RUNNER_TEMP/actual-target" fa934897f7cd5eef3a16dfd81728710f9e51f9c8
+          cd "$RUNNER_TEMP"
+          beneficiary/bin/python - <<'PY'
+          import os, subprocess, json, sys
+          from pathlib import Path
+          from importlib import metadata
+          from sensemaking_skills.first_use import prepare_handoff
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"actual-target"
+          revision="fa934897f7cd5eef3a16dfd81728710f9e51f9c8"
+          receipt=".sensemaking/receipts/2026-11-30-proactive-maximalism-three-epic-reconciliation.session.yaml"
+          goal="goal:domain-general-cognitive-development"
+          direct=json.loads(metadata.distribution("sensemaking-skills").read_text("direct_url.json"))
+          assert direct["vcs_info"]["commit_id"]==revision
+          version=subprocess.check_output([sys.executable,"-m","sensemaking_skills.cli","--version"],text=True)
+          assert revision in version
+          print("ACTUAL_VCS_PINNED_EXECUTABLE",version.strip().replace("\n"," | "))
+          p=prepare_handoff(target,root/"handoff",package_skill=True,expected_source_ref=revision,resume_from=(receipt,),resume_claims=(".sensemaking/knowledge/product.json#"+goal,),compare_resume=True,compare_resume_knowledge=True,resume_goal_opportunity_focus=goal)
+          assert p["installed_skill"]["source_kind"]=="packaged"
+          assert p["installed_skill"]["loaded_skill_identity"]=="NOT_OBSERVED"
+          assert p["source_expectation"]["status"]=="NOT_ESTABLISHED",p["source_expectation"]
+          assert p["continuity"]["indexed_claim_evolution"]["comparisons"][0]["status"]=="OBSERVED"
+          print("ACTUAL_PACKAGED_ENTRY_PIN_UNESTABLISHED",p["source_expectation"])
+          print("ACTUAL_PORTABLE_RETURNING_GOAL",p["continuity"]["indexed_claim_evolution"]["comparisons"][0]["goal_opportunity_evolution"]["counts"])
+          out=subprocess.run([sys.executable,"-m","sensemaking_skills.cli","validate","--artifact",str(target/receipt),"--target-repo",str(target),"--json"],capture_output=True,text=True)
+          assert out.returncode==0,out.stdout+out.stderr
+          print("ACTUAL_PACKAGED_VALIDATOR_PASS")
+          assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
+          PY
