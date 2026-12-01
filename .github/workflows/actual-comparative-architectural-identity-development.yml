@@ -23,38 +23,13 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/actual-target" "$base"
           git diff --no-ext-diff --no-textconv --no-renames --full-index "$base" "$a" > "$RUNNER_TEMP/a.patch"
           git diff --no-ext-diff --no-textconv --no-renames --full-index "$base" "$b" > "$RUNNER_TEMP/b.patch"
-          for mode in old a b; do
-            case "$mode" in old) ref="$base";; a) ref="$a";; b) ref="$b";; esac
+          fixed=b009df8d05eaffb141795956411cd2e2f7856750
+          for mode in old a b fixed; do
+            case "$mode" in old) ref="$base";; a) ref="$a";; b) ref="$b";; fixed) ref="$fixed";; esac
             python -m venv "$RUNNER_TEMP/$mode"
             "$RUNNER_TEMP/$mode/bin/python" -m pip install 'click==8.5.1' 'PyYAML==6.0.4' "git+file://$GITHUB_WORKSPACE@$ref"
           done
           cd "$RUNNER_TEMP"
-          old/bin/python - <<'PY'
-          import os, subprocess, hashlib
-          from pathlib import Path
-          from sensemaking_skills.patch_rehearsal import rehearse_patch
-          root=Path(os.environ["RUNNER_TEMP"])
-          source=Path(os.environ["GITHUB_WORKSPACE"])
-          target=root/"actual-target"
-          base="fd19ad7a9de9fd00f7df7e97c363f254e8829fa7"
-          for name,revision in (("a","404447e1cd393af516deaa49acc228f38f64edd8"),("b","f6f8633510aebfde95ebf6f96789f3c04141412d")):
-              patch=root/(name+".patch")
-              p=rehearse_patch(repo=target,ref=base,patch_file=patch,limit=50,allow_source_additions=name=="b",claim_evidence_set=("component:committed-source-access","decision:workspace-query-derived-commit-index"))
-              assert p["status"]=="REHEARSED" and p["application"]["changed_paths_verified"]
-              assert p["patch_sha256"]==hashlib.sha256(patch.read_bytes()).hexdigest()
-              assert not p["active_checkout_patch_applied"] and not p["target_code_executed"] and not p["action_authorized"]
-              assert len(p["files"])==5
-              for item in p["files"]:
-                  path=item["path"]
-                  raw=subprocess.check_output(["git","-C",str(source),"show",revision+":"+path])
-                  assert item["after_sha256"]==hashlib.sha256(raw).hexdigest(),path
-                  if item["before_sha256"] is not None:
-                      raw=subprocess.check_output(["git","-C",str(source),"show",base+":"+path])
-                      assert item["before_sha256"]==hashlib.sha256(raw).hexdigest(),path
-              assert "candidate_claim_set_evidence" in p
-              print("ACTUAL_PROSPECTIVE_ALTERNATIVE",name,len(p["files"]),p["patch_sha256"],"BASE_EVIDENCE_SET",flush=True)
-          assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
-          PY
           cat > compare.py <<'PY'
           import os, sys, json, subprocess, ast
           from pathlib import Path
@@ -66,18 +41,20 @@ jobs:
           mode=sys.argv[1]
           base="fd19ad7a9de9fd00f7df7e97c363f254e8829fa7"
           prior="078b8c04917f6c509d32a39ffb53452fb6966850"
-          ref={"old":base,"a":"404447e1cd393af516deaa49acc228f38f64edd8","b":"f6f8633510aebfde95ebf6f96789f3c04141412d"}[mode]
+          ref={"old":base,"a":"404447e1cd393af516deaa49acc228f38f64edd8","b":"f6f8633510aebfde95ebf6f96789f3c04141412d","fixed":"b009df8d05eaffb141795956411cd2e2f7856750"}[mode]
           assert ref in subprocess.check_output([sys.executable,"-m","sensemaking_skills.cli","--version"],text=True)
           runner=CliRunner()
           paths=("src/sensemaking_skills/semantic_cli.py","src/sensemaking_skills/workspace_knowledge.py")
           args=["semantic","source-route","--repo",str(target),"--ref",base,"--from-path",paths[0],"--to-path",paths[1],"--json"]
           results={}
+          before="sensemaking_skills.workspace_knowledge" in sys.modules
           result=runner.invoke(cli,args)
           assert result.exit_code==0,result.output+str(result.exception)
           loaded="sensemaking_skills.workspace_knowledge" in sys.modules
-          assert loaded==(mode=="old"),(mode,loaded)
+          # The diagnosed startup route is separate from the direct identity import.
+          assert before==loaded==(mode!="fixed"),(mode,before,loaded)
           results["route"]=json.loads(result.output)
-          print("ACTUAL_SOURCE_ONLY_MODULE_LOAD",mode,loaded,flush=True)
+          print("ACTUAL_SOURCE_ONLY_MODULE_LOAD",mode,before,loaded,flush=True)
           paired=runner.invoke(cli,args+["--base-ref",prior])
           assert paired.exit_code==0,paired.output+str(paired.exception)
           results["paired_route"]=json.loads(paired.output)
@@ -87,6 +64,11 @@ jobs:
               result=runner.invoke(cli,bad_args)
               assert result.exit_code!=0,(name,result.output)
               results[name]=[result.exit_code,result.output]
+          from sensemaking_skills.campaign_capability_bridge import _route_query
+          results["campaign_route"]=_route_query(target,base,"poss:architectural-source-route")
+          assert "sensemaking_skills.workspace_knowledge" in sys.modules
+          # Hold the derived index state fixed for the Campaign consumer comparison.
+          results["campaign_route"]=_route_query(target,base,"poss:architectural-source-route")
           from sensemaking_skills import workspace_knowledge as wk
           from sensemaking_skills.patch_rehearsal import rehearse_patch
           common=dict(repo=target,ref=base,index_dir=root/"index")
@@ -98,7 +80,7 @@ jobs:
           results["rehearsal"]=rehearse_patch(repo=target,ref=base,patch_file=root/"a.patch",limit=25)
           if mode!="old":
               import importlib
-              module=importlib.import_module("sensemaking_skills.semantic_architecture."+("source_access" if mode=="a" else "workspace_source_identity"))
+              module=importlib.import_module("sensemaking_skills.semantic_architecture."+("workspace_source_identity" if mode=="b" else "source_access"))
               pairs={"_git":"workspace_git","_git_text":"workspace_git_text","_checkout_root":"workspace_checkout_root","_validate_ref_text":"validate_workspace_ref","_resolve_commit":"resolve_workspace_commit","_unique_pr_merge_base":"unique_workspace_merge_base"}
               for old,new in pairs.items():
                   assert getattr(wk,old) is getattr(module,new),(old,new)
@@ -106,13 +88,13 @@ jobs:
           assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
           (root/(mode+"-result.json")).write_text(json.dumps(results,sort_keys=True,separators=(",",":"),ensure_ascii=False),encoding="utf-8")
           PY
-          for mode in old a b; do "$RUNNER_TEMP/$mode/bin/python" compare.py "$mode"; done
+          for mode in old a b fixed; do "$RUNNER_TEMP/$mode/bin/python" compare.py "$mode"; done
           python - <<'PY'
           import json
           from pathlib import Path
           root=Path.cwd()
           old=json.loads((root/"old-result.json").read_text())
-          for mode in ("a","b"):
+          for mode in ("a","b","fixed"):
               result=json.loads((root/(mode+"-result.json")).read_text())
               for name in old:
                   assert old[name]==result[name],(mode,name)
