@@ -125,6 +125,12 @@ The [method-development feedback guidance](../skills/using-sensemaking/reference
 connects method delivery, application, SCL and optional specialized maintenance
 without making maintenance a default entrypoint dependency.
 
+The owner-endorsed [Skill System — integrated intellectual development](skill-system-intellectual-development.md)
+distinguishes packaging, method relationships, integrated capabilities and
+developmental trajectories; it explores a use-driven integration/learning
+relationship supported by expansion and economy. It is conceptual guidance,
+not a new catalogue, controller, routing rule, or demonstrated benefit.
+
 ## Keeping this page current
 
 Add a row when a Skill is added under `skills/`. Manifests for engineering and

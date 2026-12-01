@@ -84,7 +84,21 @@ within the mission rather than automatically deferring them to a backlog.
 Revise plans as the actual system changes. Invention may take the form of
 recombination, simplification or removal as well as addition.
 
-These are mutually reinforcing commitments, not four mandatory stages,
+> **Intellectual Development Expands the Possible.**
+
+**Cognitive and creative principle (owner-endorsed 2026-12-01).** Developed
+understanding, judgment and intellectual methods can reveal previously
+unintelligible relationships, generate new credible alternatives and enable
+responsible action. They can also eliminate illusory possibilities. The
+effective horizon of possibility develops through the interaction of
+intellectual activity and material construction; imagination alone does not
+alter objective constraints or confer authority. Pursue this alongside
+independently valuable productive work, not maximal method inventory.
+See [Skill System — integrated intellectual development](skill-system-intellectual-development.md)
+for the conceptual distinctions, candidate developmental relationship and
+evidence limits.
+
+These are mutually reinforcing commitments, not five mandatory stages,
 scores, schemas, workflows or separate authority grants.
 
 ### Why learning alone is insufficient
