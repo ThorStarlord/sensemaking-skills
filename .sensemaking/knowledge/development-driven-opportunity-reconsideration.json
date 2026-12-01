@@ -146,6 +146,45 @@
         "counterevidence": "Only one changed requirement on the selected history; no nested omission observed. Manual separate queries remain viable.",
         "claim_ceiling": "Same-agent actual historical membership and required-capability route observations, reversal, same-ref, exact authored route IDs and fixed-target compatibility; no implementation necessity, readiness, causal enabling effect, independent cognitive benefit or total-cost comparison."
       }
+    },
+    {
+      "id": "cap:goal-oriented-developmental-continuity",
+      "kind": "capability",
+      "statement": "An opt-in returning handoff compares one explicitly nominated committed goal's authored opportunity membership and retained required-capability routes alongside the direct claim-set evolution for each anchored receipt pair, using the existing indexed comparison.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/continuity_revision.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-compounding.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Merged #1132; actual returning exercise 46548307305 passed. Separate evidence scopes; no automatic strategic selection.",
+        "claim_ceiling": "Actual same-assistant re-entry on an anchored receipt and exact committed target, 29 to 30 documentary members, original direct/source projections preserved, equal standalone projection and fixed-target default compatibility. No runtime feasibility, independent beneficiary benefit, comparative judgment superiority, total-cost advantage or authority."
+      }
+    },
+    {
+      "id": "observation:actual-returning-developmental-compounding-20261130",
+      "kind": "observation",
+      "statement": "Actual receipt inquiry 46548074965 recovered a new descendant opportunity omitted by the direct-neighborhood projection; actual integrated exercise 46548307305 recovered it through the returning handoff, with 29 to 30 members and 29 unchanged, equal standalone goal projection, preserved direct and literal evidence, old/new default continuity equivalence, CLI and alias agreement and three invalid-request refusals.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-11-30-proactive-maximalism-developmental-compounding.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-compounding.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Prior three-epic receipt end db84f8d86bab58c26e8bf45a2830edaae6d95737 and fixed #1131 target 0ec77ca8c0d4ce3d199b6fe9b684829df8166ebc.",
+        "assessed_ref": "139f445719253026dd2dccba4f0785ce6e918f6d",
+        "claim_ceiling": "Actual same-assistant re-entry on an anchored receipt and exact committed target, 29 to 30 documentary members, original direct/source projections preserved, equal standalone projection and fixed-target default compatibility. No runtime feasibility, independent beneficiary benefit, comparative judgment superiority, total-cost advantage or authority."
+      }
     }
   ],
   "relations": [
@@ -331,6 +370,74 @@
         "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-compounding.md"
       ],
       "attributes": {}
+    },
+    {
+      "id": "rel:goal-oriented-developmental-continuity-serves",
+      "subject": "cap:goal-oriented-developmental-continuity",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-compounding.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Agent-owned reconsideration of retained product knowledge."
+      }
+    },
+    {
+      "id": "rel:goal-oriented-developmental-continuity-implements-reconsideration",
+      "subject": "poss:development-driven-opportunity-reconsideration",
+      "predicate": "implemented_by",
+      "object": "cap:goal-oriented-developmental-continuity",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-compounding.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Partial returning evidence mechanism, not demonstrated realization of broader judgment benefit."
+      }
+    },
+    {
+      "id": "rel:goal-oriented-developmental-continuity-cli",
+      "subject": "cap:goal-oriented-developmental-continuity",
+      "predicate": "implemented_by",
+      "object": "component:semantic-cli",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-compounding.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Opt-in handoff/analyze CLI and existing continuity comparison."
+      }
+    },
+    {
+      "id": "rel:actual-returning-developmental-compounding-capability",
+      "subject": "observation:actual-returning-developmental-compounding-20261130",
+      "predicate": "references",
+      "object": "cap:goal-oriented-developmental-continuity",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-30-proactive-maximalism-developmental-compounding.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:src/sensemaking_skills/cli.py",
+        "file:docs/cli-reference.md"
+      ],
+      "attributes": {
+        "scope": "Actual fixed-target returning exercise."
+      }
     }
   ]
 }
