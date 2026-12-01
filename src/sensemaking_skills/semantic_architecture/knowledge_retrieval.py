@@ -7,7 +7,7 @@ from .knowledge import (
     AUTHORED_SCHEMA_VERSIONS, CLAIM_KINDS, ID_PATTERN, V2_CLAIM_KINDS,
     read_authored_claim, read_authored_relation, record_dict,
 )
-from .knowledge_architecture import lesson_citing_records
+from .knowledge_architecture import lesson_citing_records, required_capability_route_operands
 from .lexical_recall import (
     _FUNCTION_WORDS, _INFLECTIONS as _INFLECTIONS,
     _QUESTION_WORD as _QUESTION_WORD, _SUBSTRING_MIN_LENGTH as _SUBSTRING_MIN_LENGTH,
@@ -863,10 +863,134 @@ def claim_set_evolution(
     )
 
 
+def _retained_required_capability_evolution(
+    previous_claims: Mapping[str, dict], current_claims: Mapping[str, dict],
+    previous_relations: Mapping[str, dict], current_relations: Mapping[str, dict],
+    *, retained_ids: set[str], limit: int,
+) -> dict:
+    """Compare requirement routes of retained goal members, not inferred feasibility."""
+    def operands(claims: Mapping[str, dict], relations: Mapping[str, dict]) -> dict:
+        authored = {cid: row for cid, row in claims.items() if _authored_pack(row) is not None}
+        routes = required_capability_route_operands(
+            authored, (edge for edge in relations.values() if _authored_pack(edge) is not None),
+            opportunity_ids=retained_ids,
+        )
+        return {
+            (identifier, requirement["id"], requirement["object"]): {
+                "requirement": requirement, "capability": authored[requirement["object"]],
+                "implementations": {
+                    (edge["id"], edge["object"]): (edge, authored[edge["object"]])
+                    for edge in implementations
+                },
+            }
+            for identifier, rows in routes.items()
+            for requirement, implementations in rows
+        }
+
+    def view(record: dict) -> dict:
+        return {**_authored_fields(record), "source_ref": record["source_ref"]}
+
+    def changed(before: dict, after: dict) -> bool:
+        return _authored_fields(before) != _authored_fields(after)
+
+    def route_view(row: dict | None) -> dict | None:
+        if row is None:
+            return None
+        return {
+            "requirement": view(row["requirement"]), "capability": view(row["capability"]),
+            "implementation_route_total": len(row["implementations"]),
+            "implementation_link_not_assessed": not row["implementations"],
+        }
+
+    def implementation_view(pair: tuple[dict, dict] | None) -> dict | None:
+        if pair is None:
+            return None
+        return {"relation": view(pair[0]), "component": view(pair[1])}
+
+    old, new = operands(previous_claims, previous_relations), operands(current_claims, current_relations)
+    groups: dict[str, list[dict]] = {"added": [], "removed": [], "changed": []}
+    unchanged = 0
+    nested_limit = min(limit, 8)
+    for key in sorted(old.keys() | new.keys()):
+        before, after = old.get(key), new.get(key)
+        old_impl = before["implementations"] if before is not None else {}
+        new_impl = after["implementations"] if after is not None else {}
+        requirement_changed = (
+            changed(before["requirement"], after["requirement"])
+            if before is not None and after is not None else None
+        )
+        capability_changed = (
+            changed(before["capability"], after["capability"])
+            if before is not None and after is not None else None
+        )
+        impl_groups: dict[str, list[dict]] = {"added": [], "removed": [], "changed": []}
+        impl_unchanged = 0
+        for edge_key in sorted(old_impl.keys() | new_impl.keys()):
+            a, b = old_impl.get(edge_key), new_impl.get(edge_key)
+            relation_changed = changed(a[0], b[0]) if a is not None and b is not None else None
+            component_changed = changed(a[1], b[1]) if a is not None and b is not None else None
+            if a is not None and b is not None and not (relation_changed or component_changed):
+                impl_unchanged += 1
+                continue
+            name = "added" if a is None else "removed" if b is None else "changed"
+            impl_groups[name].append({
+                "relation_id": edge_key[0], "component_id": edge_key[1],
+                "before": implementation_view(a), "after": implementation_view(b),
+                "relation_authored_fields_changed": relation_changed,
+                "component_authored_fields_changed": component_changed,
+            })
+        if (before is not None and after is not None
+                and not requirement_changed and not capability_changed
+                and not any(impl_groups.values())):
+            unchanged += 1
+            continue
+        name = "added" if before is None else "removed" if after is None else "changed"
+        omitted = {kind: max(0, len(rows) - nested_limit) for kind, rows in impl_groups.items()}
+        groups[name].append({
+            "opportunity_id": key[0], "requires_relation_id": key[1], "capability_id": key[2],
+            "before": route_view(before), "after": route_view(after),
+            "requirement_authored_fields_changed": requirement_changed,
+            "capability_authored_fields_changed": capability_changed,
+            "implementation_route_deltas": {
+                **{kind: rows[:nested_limit] for kind, rows in impl_groups.items()},
+                "counts": {**{kind: len(rows) for kind, rows in impl_groups.items()},
+                           "unchanged": impl_unchanged},
+                "omitted": omitted, "truncated": bool(any(omitted.values())),
+            },
+        })
+    visible = {name: rows[:limit] for name, rows in groups.items()}
+    omitted = {name: len(rows) - len(visible[name]) for name, rows in groups.items()}
+    affected = {row["opportunity_id"] for rows in groups.values() for row in rows}
+    return {
+        "scope": "RETAINED_GOAL_MEMBERS_EXPLICIT_REQUIRED_CAPABILITY_ROUTES",
+        "retained_opportunity_total": len(retained_ids),
+        "retained_opportunities_with_requirements": {
+            "base": len({key[0] for key in old}), "target": len({key[0] for key in new}),
+        },
+        "affected_opportunity_total": len(affected),
+        **visible,
+        "counts": {"base_requirements": len(old), "target_requirements": len(new),
+                   **{name: len(rows) for name, rows in groups.items()}, "unchanged": unchanged},
+        "omitted": omitted,
+        "truncated": bool(any(omitted.values()) or any(
+            row["implementation_route_deltas"]["truncated"]
+            for rows in visible.values() for row in rows
+        )),
+        "semantic_truth_established": False, "action_authorized": False,
+        "explicit_limits": [
+            "Only opportunities in the selected goal's authored route scope at both revisions are considered; entries and exits remain in the parent projection.",
+            "Inspect explicit authored requires_capability edges to authored capabilities and their explicit implemented_by edges to authored components, using the same route acquisition as possibility ecology.",
+            "Requirement identity is opportunity, relation ID and capability; implementation identity is relation ID and component. Deltas are scoped route membership or authored-field changes, not necessarily creation/deletion of claims or edges.",
+            "No pack-fingerprint-only delta, code inspection, transitive dependency, actual necessity, implementation verification, readiness, enabling effect or selection is inferred. Missing links are not assessed, not proof of absence.",
+            "All retained members and route operands are compared before independently bounding each delta group; nested implementation groups have at most eight entries (or the lower requested limit). Unchanged routes are counted.",
+        ],
+    }
+
+
 def goal_opportunity_evolution(
     previous_claims: Mapping[str, dict], current_claims: Mapping[str, dict],
     previous_relations: Mapping[str, dict], current_relations: Mapping[str, dict],
-    *, limit: int, goal: str,
+    *, limit: int, goal: str, include_capability_evolution: bool = False,
 ) -> dict:
     """Compare explicit goal membership before bounding the displayed deltas.
 
@@ -986,6 +1110,12 @@ def goal_opportunity_evolution(
         row[side_name]["route_omitted"]
         for rows in visible_groups.values() for row in rows for side_name in ("before", "after")
     )
+    capability_evolution = (
+        _retained_required_capability_evolution(
+            previous_claims, current_claims, previous_relations, current_relations,
+            retained_ids=set(old_routes) & set(new_routes), limit=limit,
+        ) if include_capability_evolution else None
+    )
     return {
         "scope": "ONE_AUTHORED_GOAL_AND_EXPLICIT_SPECIALIZED_GOAL_OPPORTUNITY_ROUTES",
         "goal": {
@@ -997,7 +1127,12 @@ def goal_opportunity_evolution(
         **visible_groups,
         "counts": {"base_members": len(old_routes), "target_members": len(new_routes),
                    **{name: len(rows) for name, rows in groups.items()}, "unchanged": unchanged},
-        "omitted": omitted, "truncated": bool(any(omitted.values()) or route_truncated),
+        "omitted": omitted, "truncated": bool(
+            any(omitted.values()) or route_truncated
+            or (capability_evolution is not None and capability_evolution["truncated"])
+        ),
+        **({"required_capability_evolution": capability_evolution}
+           if capability_evolution is not None else {}),
         "semantic_truth_established": False, "action_authorized": False,
         "explicit_limits": [
             "Only Git-authored goal/opportunity records and explicit candidate_opportunity_for links directly to the goal or through exactly one authored specialized-goal serves_goal link are in scope.",

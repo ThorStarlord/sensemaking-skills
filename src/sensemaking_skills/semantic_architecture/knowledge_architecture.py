@@ -745,6 +745,40 @@ def term(claims: Mapping[str, dict], relations: Iterable[dict], *, name: str, li
     }
 
 
+def required_capability_route_operands(
+    claims: Mapping[str, dict], relations: Iterable[dict], *,
+    opportunity_ids: Iterable[str],
+) -> dict[str, list[tuple[dict, tuple[dict, ...]]]]:
+    """Collect explicit requirement and component edges before display limits.
+
+    Consumers choose their own source scope and presentation. This projection
+    establishes neither necessity nor actual implementation.
+    """
+    requested = set(opportunity_ids)
+    requirements: dict[str, list[dict]] = {identifier: [] for identifier in requested}
+    implementations: dict[str, list[dict]] = {}
+    for edge in relations:
+        subject, obj = edge["subject"], edge["object"]
+        if (edge["predicate"] == "requires_capability" and subject in requested
+                and claims.get(obj, {}).get("kind") == "capability"):
+            requirements[subject].append(edge)
+        elif (edge["predicate"] == "implemented_by"
+              and claims.get(subject, {}).get("kind") == "capability"
+              and claims.get(obj, {}).get("kind") == "component"):
+            implementations.setdefault(subject, []).append(edge)
+    by_capability = {
+        identifier: tuple(sorted(rows, key=lambda r: (r["object"], r["id"])))
+        for identifier, rows in implementations.items()
+    }
+    return {
+        identifier: [
+            (edge, by_capability.get(edge["object"], ()))
+            for edge in sorted(requirements[identifier], key=lambda r: (r["object"], r["id"]))
+        ]
+        for identifier in sorted(requested)
+    }
+
+
 def possibility_ecology(
     claims: Mapping[str, dict], relations: Iterable[dict], *, subject: str, limit: int = 25,
 ) -> tuple[dict, list[str], list[str]]:
@@ -1022,33 +1056,16 @@ def possibility_ecology(
     required_capability_total = 0
     required_capability_omitted = 0
     if focus_kind == "opportunity":
-        requires_edges = sorted(
-            (
-                r for r in edges
-                if r["predicate"] == "requires_capability"
-                and r["subject"] == subject
-                and r["object"] in claims
-                and claims[r["object"]]["kind"] == "capability"
-            ),
-            key=lambda r: (r["object"], r["id"]),
-        )
-        required_capability_total = len(requires_edges)
-        visible_requires = requires_edges[:8]
+        operands = required_capability_route_operands(
+            claims, edges, opportunity_ids=(subject,),
+        )[subject]
+        required_capability_total = len(operands)
+        visible_requires = operands[:8]
         required_capability_omitted = max(
             0, required_capability_total - len(visible_requires)
         )
-        for requires in visible_requires:
+        for requires, implementations in visible_requires:
             capability = claims[requires["object"]]
-            implementations = sorted(
-                (
-                    r for r in edges
-                    if r["predicate"] == "implemented_by"
-                    and r["subject"] == capability["id"]
-                    and r["object"] in claims
-                    and claims[r["object"]]["kind"] == "component"
-                ),
-                key=lambda r: (r["object"], r["id"]),
-            )
             visible_implementations = implementations[:4]
             implementation_components: list[dict] = []
             for implementation in visible_implementations:
