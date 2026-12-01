@@ -68,6 +68,12 @@ counted as independent support twice. A later operation may invalidate the
 premise of an earlier one. Return control to AMS when a result changes the
 question, and omit procedures whose results cannot materially affect it.
 
+When the relevant methods are already connected, examine their
+[decision-changing exchanges](adaptive-skill-composition-v1.md#integrated-generative-reasoning--compose-through-a-consequential-change)
+rather than adding a fifth method merely to compose the other four.
+Factor the common context, preserve distinct evidence roles and reopen
+only the question that a returned result changes.
+
 Compare a richer composition with an existing direct or focused method. Evaluate
 the prospective value of a better decision, option discovery, avoided rework,
 additional effort, uncertainty, retained complexity and transferability. Use no
