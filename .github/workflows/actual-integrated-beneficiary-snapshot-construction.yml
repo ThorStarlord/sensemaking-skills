@@ -1,0 +1,123 @@
+name: Actual integrated beneficiary snapshot construction
+on:
+  push:
+    branches: [verify/beneficiary-snapshot-construction-integrated-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare complete snapshots from actual pinned installed implementations
+        shell: bash
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/actual-target" d19bb5f4a059f2504da2daafaf6d025be5178740
+          for mode in old new; do
+            if [ "$mode" = old ]; then ref=d19bb5f4a059f2504da2daafaf6d025be5178740; else ref=ccb93609ce776e312a01fcf71b38538cfdb540b9; fi
+            python -m venv "$RUNNER_TEMP/$mode"
+            "$RUNNER_TEMP/$mode/bin/python" -m pip install 'click==8.5.1' 'PyYAML==6.0.4' "git+file://$GITHUB_WORKSPACE@$ref"
+          done
+          cd "$RUNNER_TEMP"
+          cat > compare_snapshot.py <<'PY'
+          import json, os, sys, subprocess, hashlib
+          from pathlib import Path
+          from collections import Counter
+          from unittest.mock import patch
+          from sensemaking_skills.semantic_architecture import knowledge_sources as ks, repository_bootstrap as rb
+          from sensemaking_skills.semantic_architecture.knowledge import record_dict, fingerprint
+          from sensemaking_skills.semantic_architecture.knowledge_store import store_snapshot, query_knowledge
+          mode=sys.argv[1]
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"actual-target"
+          current="d19bb5f4a059f2504da2daafaf6d025be5178740"
+          prior="fa934897f7cd5eef3a16dfd81728710f9e51f9c8"
+          repo="ThorStarlord/sensemaking-skills"
+          implementation={"old":current,"new":"ccb93609ce776e312a01fcf71b38538cfdb540b9"}[mode]
+          version=subprocess.check_output([sys.executable,"-m","sensemaking_skills.cli","--version"],text=True)
+          assert implementation in version
+          orig_hashes=ks._source_hashes
+          orig_structural=rb.structural_records
+          orig_read=Path.read_bytes
+          results={}
+          snapshots={}
+          for name,ref,options in (
+              ("authored",current,{}),
+              ("enriched",current,dict(include_python_imports=True,include_js_module_imports=True,include_manifest_dependencies=True,include_repository_structure=True)),
+              ("prior",prior,{}),
+              ("return",current,{}),
+          ):
+              subprocess.run(["git","-c","core.hooksPath=/dev/null","checkout","--quiet","--detach",ref],cwd=target,check=True)
+              counts=Counter()
+              sizes=Counter()
+              active=0
+              def track(fn):
+                  def wrapped(*args,**kwargs):
+                      global active
+                      active+=1
+                      try:
+                          return fn(*args,**kwargs)
+                      finally:
+                          active-=1
+                  return wrapped
+              def read(path):
+                  data=orig_read(path)
+                  if active and path.is_relative_to(target):
+                      key=path.relative_to(target).as_posix()
+                      counts[key]+=1
+                      sizes[key]+=len(data)
+                  return data
+              with patch.object(ks,"_source_hashes",track(orig_hashes)),patch.object(rb,"structural_records",track(orig_structural)),patch.object(Path,"read_bytes",read):
+                  snap=ks.build_knowledge_snapshot(target,repository=repo,target_ref=ref,**options)
+              snapshots[name]=snap
+              data=record_dict(snap)
+              (root/f"{mode}-{name}.json").write_text(json.dumps(data,sort_keys=True,separators=(",",":"),ensure_ascii=False),encoding="utf-8")
+              result=dict(scope=name,claims=len(snap.claims),relations=len(snap.relations),reads=sum(counts.values()),unique_paths=len(counts),bytes_read=sum(sizes.values()),digest=fingerprint(snap),maximum_reads_per_path=max(counts.values()))
+              results[name]=result
+              if mode=="new":
+                  assert result["reads"]==result["unique_paths"],result
+              print("ACTUAL_FINGERPRINT_ACQUISITION",mode,json.dumps(result,sort_keys=True),flush=True)
+              assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
+          assert snapshots["authored"]==snapshots["return"]
+          path="src/sensemaking_skills/setup_skills.py"
+          def claim_hash(snapshot):
+              claim=next(c for c in snapshot.claims if c.id=="component:distribution-setup")
+              return claim.attributes["source_sha256"][path]
+          before=claim_hash(snapshots["prior"])
+          after=claim_hash(snapshots["authored"])
+          for revision,expected in ((prior,before),(current,after)):
+              raw=subprocess.check_output(["git","show",revision+":"+path],cwd=target)
+              assert hashlib.sha256(raw).hexdigest()==expected
+          assert before!=after
+          print("ACTUAL_SAME_PATH_REVISION_CHANGE",mode,before,after,flush=True)
+          db=root/f"{mode}.sqlite"
+          for name in ("prior","authored"):
+              snap=snapshots[name]
+              store_snapshot(db,snap,source_root=target)
+              q=query_knowledge(db,repository=repo,target_ref=snap.target_ref,operation="explain",subject="component:distribution-setup",limit=100)
+              (root/f"{mode}-{name}-query.json").write_text(json.dumps(q,sort_keys=True,separators=(",",":")),encoding="utf-8")
+          (root/f"{mode}-metrics.json").write_text(json.dumps(results,sort_keys=True),encoding="utf-8")
+          PY
+          "$RUNNER_TEMP/old/bin/python" compare_snapshot.py old
+          "$RUNNER_TEMP/new/bin/python" compare_snapshot.py new
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path.cwd()
+          old=json.loads((root/"old-metrics.json").read_text())
+          new=json.loads((root/"new-metrics.json").read_text())
+          for scope in ("authored","enriched","prior","return"):
+              assert (root/f"old-{scope}.json").read_bytes()==(root/f"new-{scope}.json").read_bytes(),scope
+              a,b=old[scope],new[scope]
+              assert a["unique_paths"]==b["unique_paths"] and a["reads"]>b["reads"]
+              assert a["digest"]==b["digest"]
+              print("ACTUAL_FIXED_TARGET_FULL_SNAPSHOT_EQUIVALENT",scope,"reads",a["reads"],b["reads"],"bytes",a["bytes_read"],b["bytes_read"])
+          for scope in ("prior","authored"):
+              assert (root/f"old-{scope}-query.json").read_bytes()==(root/f"new-{scope}-query.json").read_bytes(),scope
+          print("ACTUAL_STORED_SNAPSHOT_QUERY_EQUIVALENT",2)
+          PY
