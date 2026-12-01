@@ -392,6 +392,14 @@ several explicit lessons become materially comparable
 -> cross-episode synthesis may be warranted
 ```
 
+When the actual delegated question is how experience should inform the
+continued development of reusable distributed methods, use
+[Generative Method Design, section 6](generative-method-design-v1.md#6-cultivate-a-method-development-feedback-relationship).
+Distinguish delivery/activation limits, intellectual procedure and observed
+behavioral friction before choosing an intervention; a retained lesson is
+not a completed feedback loop or a shared-guidance change. Ordinary
+SCL and direct repository work do not require this development responsibility.
+
 Cross-episode synthesis is currently agent-owned reasoning. A dedicated
 `capability-learning-analysis` Skill remains a candidate only if repeated
 normal use establishes a stable reusable responsibility; its existence is not

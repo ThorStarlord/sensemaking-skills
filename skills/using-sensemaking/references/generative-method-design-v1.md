@@ -125,6 +125,63 @@ improved cognition, independent transfer or release readiness. Retain meaningful
 counterevidence and revise only when warranted; no automatic self-modification
 or mandatory progression from lesson to distributed Skill.
 
+## 6. Cultivate a method-development feedback relationship
+
+When the delegated object is the reusable method portfolio itself, its
+development can be affected by interactions among authored guidance, delivery,
+activation, actual application, retained experience and further authorized
+development. Apply
+[Generative Systemic Reasoning](../../strategic-repository-analysis/references/generative-systemic-reasoning-v1.md)
+when the next development decision depends on these interactions. This is
+conditional guidance for maintainers or sustained method-development
+missions, not an extra stage in ordinary agent use.
+
+Work backward from the decision the next beneficiary should be able to make.
+Identify which part of the return path is supported, missing, contradicted
+or merely unassessed, and what that changes about the next responsibility.
+Distinguish the following potential interfaces; do not require all of them
+to be exercised or recorded in one episode.
+
+| Interface | What must be distinguished | Possible warranted response |
+| --- | --- | --- |
+| Authored guidance to accessible method | Correct source/reference, build/installation identity, host-loaded or manually read content | Inspect decisive source or correct a delivery issue; do not edit the reasoning method for an unobserved exposure. |
+| Accessible method to actual application | Method activation conditions, actual question, information exchanged, and observed use, adaptation or justified skip | Refine activation, context delivery or composition only when the actual decision warrants it. A skip can be correct. |
+| Application to interpretable experience | Technical outcome versus intellectual procedure, original evidence, counterexamples, cost, scope and later consumer | Reconcile through existing Learning/Reconciliation and SCL; retain a conditional candidate if warranted. |
+| Experience to authorized development | A contextual lesson, a demonstrated behavioral defect, or a distinct generative method opportunity | Keep the lesson local, use established maintenance, or develop a shared method under its own authority. Do not infer approval or promotion. |
+| Revised guidance to later use | The actual changed source, appropriate delivery, attributable subsequent decision and outcome | Re-enter when a consequential real task occurs; distinguish a supported scoped change from independent reuse, qualification and benefit. |
+
+An ordinary agent may learn from real work without modifying the distributed
+Skills. A maintainer may develop a promising new method without first
+demonstrating superiority, provided the claim remains a candidate, construction
+is authorized, and applicable verification and review boundaries are preserved.
+Neither activity alone closes the development feedback relationship. For a
+consequential feedback claim, identify the actual receiving actor/decision and
+the mechanism by which the returned result could alter later method selection,
+context, instructions or authority. An unconsumed receipt, reviewed lesson,
+merged reference or successful installation is not a completed loop.
+
+Choose the smallest useful intervention. Existing original-source checks,
+normal-use reports, Method Adaptation, optional Method Trial, distribution
+identity and reviewed knowledge already carry much of this evidence. If
+observed behavioral friction warrants the established maintenance workflow,
+the separately available `usage-researcher` observes and produces its
+contracted report, and `skill-maintainer` proposes bounded changes under its
+existing evidence, approval, verification and promotion criteria. These
+specialized maintenance Skills may not be installed; do not silently invoke,
+require or substitute for their contracts. Use a source-scoped report and
+defer the formal maintenance responsibility when its requirements are
+unavailable. No artifact gains a maintenance contract by being renamed.
+
+If method invention is explicitly delegated, this reference governs the
+conditional design procedure; a new proposed capability is not a diagnosed
+defect. Preserve the distinction between source-level method construction,
+formal maintenance, reviewed local lessons and stable/shared qualification.
+Do not enlarge an installation profile, create a second experience store,
+automatically edit guidance or impose research/scenario runs simply to
+complete a diagram. A no-change, narrower lesson or decision to await
+actual use is valid. Existing authority, privacy, and review requirements
+continue to govern every change.
+
 ```text
 method candidate != qualified method
 method composition != mere sequence

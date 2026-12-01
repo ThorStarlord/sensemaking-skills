@@ -121,6 +121,9 @@ invention, adaptation and recombination, see
 [Generative Method Design](../skills/using-sensemaking/references/generative-method-design-v1.md).
 Observed-defect maintenance and authorized method development are distinct
 responsibilities; neither grants itself permission or qualifies cognitive benefit.
+The [method-development feedback guidance](../skills/using-sensemaking/references/generative-method-design-v1.md#6-cultivate-a-method-development-feedback-relationship)
+connects method delivery, application, SCL and optional specialized maintenance
+without making maintenance a default entrypoint dependency.
 
 ## Keeping this page current
 
