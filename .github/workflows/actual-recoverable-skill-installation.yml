@@ -1,0 +1,157 @@
+name: Actual recoverable Skill installation (execution only)
+on:
+  push:
+    branches: [claude/actual-recoverable-skill-installation-20261201]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HISTORICAL: "79a9ea6dc1546ad34d4b0a6eac55753b8e770a5b"
+      BASE: "38fc189235c98875c6ecb3fb2200660c050f667f"
+      IMPLEMENTATION: "5731633e03f4e9a93477642560c1e7ada4633f09"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Replay actual installed entrypoint update with real filesystem write limit and controlled publication failures
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install "click==8.5.1" "PyYAML==6.0.4"
+          git worktree add --detach "$RUNNER_TEMP/old-source" "$HISTORICAL"
+          git worktree add --detach "$RUNNER_TEMP/baseline-source" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/new-source" "$IMPLEMENTATION"
+          python - <<'PY'
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          old=root/"old-source"
+          baseline=root/"baseline-source"
+          new=root/"new-source"
+          entry="using-sensemaking"
+          record_name=".sensemaking-skills-install.json"
+          def git(*args):
+              return subprocess.check_output(["git",*args]).decode().strip()
+          def fingerprint(path):
+              return {f.relative_to(path).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(path.rglob("*")) if f.is_file()}
+          def digest(fp):
+              h=hashlib.sha256()
+              for k,v in sorted(fp.items()):
+                  h.update(k.encode());h.update(b"\0");h.update(v.encode());h.update(b"\n")
+              return h.hexdigest()
+          def rec(path):
+              return json.loads((path/record_name).read_text())["skills"][entry]
+          def staging(path):
+              return sorted(path.glob(".sensemaking-skill-stage-*"))
+          def install(source,dest,*flags,fault=None,success=True):
+              prelude=""
+              if fault=="file_limit":
+                  prelude="import resource,signal; signal.signal(signal.SIGXFSZ,signal.SIG_IGN); resource.setrlimit(resource.RLIMIT_FSIZE,(4096,4096)); "
+              if fault in ("publication","rollback"):
+                  prelude=(
+                      "from pathlib import Path\n"
+                      "_rename=Path.rename\n"
+                      "def rename(self,target):\n"
+                      "    if self.parent.name.startswith('.sensemaking-skill-stage-') and Path(target).name=='using-sensemaking':\n"
+                      "        if self.name=='replacement': raise OSError('controlled publication failure')\n"
+                      + ("        if self.name=='previous': raise OSError('controlled rollback failure')\n" if fault=="rollback" else "")
+                      + "    return _rename(self,target)\nPath.rename=rename\n"
+                  )
+              env={**os.environ,"PYTHONPATH":str(source/"src")}
+              p=subprocess.run([sys.executable,"-c",prelude+"from sensemaking_skills.cli import main; main()",
+                                "setup-skills","--target","custom","--skills-dir",str(dest),"--profile","entrypoint",*flags],
+                               cwd=source,env=env,text=True,capture_output=True)
+              assert (p.returncode==0)==success,(source,dest,flags,fault,p.returncode,p.stdout[-4000:],p.stderr[-3000:])
+              return p.stdout+p.stderr
+          old_fp=fingerprint(old/"skills"/entry)
+          new_fp=fingerprint(new/"skills"/entry)
+          assert old_fp and new_fp and old_fp!=new_fp
+          assert fingerprint(baseline/"skills"/entry)==new_fp
+          assert max(f.stat().st_size for f in (new/"skills"/entry).rglob("*") if f.is_file())>4096
+          actual_delta=sorted(k for k in old_fp.keys()|new_fp.keys() if old_fp.get(k)!=new_fp.get(k))
+          assert actual_delta==["references/developmental-trajectory-reasoning-v1.md"],actual_delta
+          dirs={name:root/("actual-install-"+name) for name in ("legacy","copy","publication","rollback","link")}
+          initial_records={}
+          for name,dest in dirs.items():
+              install(old,dest)
+              assert fingerprint(dest/entry)==old_fp
+              initial_records[name]=rec(dest)
+              assert initial_records[name]["tree_sha256"]==digest(old_fp)
+              assert initial_records[name]["source_commit"]==os.environ["HISTORICAL"],initial_records[name]
+          # Real operating-system failure at the copying write, not a mocked file.
+          legacy=dirs["legacy"]
+          legacy_log=install(baseline,legacy,"--update",fault="file_limit",success=False)
+          assert "File too large" in legacy_log and "Failed to copy "+entry in legacy_log,legacy_log[-4000:]
+          legacy_failed=fingerprint(legacy/entry)
+          assert legacy_failed!=old_fp and legacy_failed!=new_fp
+          assert rec(legacy)==initial_records["legacy"]
+          dest=dirs["copy"]
+          candidate_log=install(new,dest,"--update",fault="file_limit",success=False)
+          assert "File too large" in candidate_log and "Failed to copy "+entry in candidate_log,candidate_log[-4000:]
+          assert fingerprint(dest/entry)==old_fp and rec(dest)==initial_records["copy"]
+          assert not staging(dest)
+          print("ACTUAL_INSTALL_WRITE_FAILURE="+json.dumps({"historical_files":len(old_fp),"changed_actual_files":actual_delta,"legacy_previous_preserved":False,"legacy_matching_old_files":sum(old_fp.get(k)==v for k,v in legacy_failed.items()),"new_previous_preserved":True,"new_matching_old_files":len(old_fp),"failed_entry_record_preserved":True,"new_staging_clean":True}),flush=True)
+          before_preview=fingerprint(dest)
+          install(new,dest,"--update","--dry-run")
+          assert fingerprint(dest)==before_preview and not staging(dest)
+          install(new,dest,"--update")
+          assert fingerprint(dest/entry)==new_fp and not staging(dest)
+          assert rec(dest)["tree_sha256"]==digest(new_fp) and rec(dest)["source_commit"]==os.environ["IMPLEMENTATION"]
+          # Existing explicit local-change policy remains in force.
+          local=dest/entry/"SKILL.md"
+          local.write_text(local.read_text()+"\n<!-- isolated local customization -->\n")
+          local_fp=fingerprint(dest)
+          install(new,dest,"--update",success=False)
+          assert fingerprint(dest)==local_fp and not staging(dest)
+          install(new,dest,"--force")
+          assert fingerprint(dest/entry)==new_fp and not staging(dest)
+          # Controlled filesystem-operation faults on the real prior installed bytes.
+          dest=dirs["publication"]
+          publication_log=install(new,dest,"--update",fault="publication",success=False)
+          assert "controlled publication failure" in publication_log
+          assert fingerprint(dest/entry)==old_fp and rec(dest)==initial_records["publication"] and not staging(dest)
+          install(new,dest,"--update")
+          assert fingerprint(dest/entry)==new_fp and not staging(dest)
+          dest=dirs["rollback"]
+          recovery_log=install(new,dest,"--update",fault="rollback",success=False)
+          recoveries=staging(dest)
+          assert len(recoveries)==1 and not (dest/entry).exists()
+          previous=recoveries[0]/"previous"
+          assert str(previous) in recovery_log and "preserved recovery directory" in recovery_log
+          assert fingerprint(previous)==old_fp and fingerprint(recoveries[0]/"replacement")==new_fp
+          assert rec(dest)==initial_records["rollback"]
+          previous.rename(dest/entry)
+          import shutil
+          shutil.rmtree(recoveries[0])
+          assert fingerprint(dest/entry)==old_fp
+          install(new,dest,"--update")
+          assert fingerprint(dest/entry)==new_fp and not staging(dest)
+          # Divergent linked directories cannot be replaced or followed by force.
+          dest=dirs["link"]
+          external=root/"actual-linked-old-entry"
+          (dest/entry).rename(external)
+          (dest/entry).symlink_to(external,target_is_directory=True)
+          link_log=install(new,dest,"--force",success=False)
+          assert "destination is not a regular Skill directory" in link_log
+          assert (dest/entry).is_symlink() and fingerprint(external)==old_fp and not staging(dest)
+          for source in (old,baseline,new):
+              assert not git("-C",str(source),"status","--porcelain"),source
+          print("ACTUAL_RECOVERABLE_SKILL_INSTALLATION="+json.dumps({
+              "historical":os.environ["HISTORICAL"],"baseline":os.environ["BASE"],"implementation":os.environ["IMPLEMENTATION"],
+              "actual_changed_files":actual_delta,"historical_entry_files":len(old_fp),"replacement_entry_files":len(new_fp),
+              "historical_digest":digest(old_fp),"replacement_digest":digest(new_fp),
+              "legacy_failed_copy_preserved":False,"candidate_failed_copy_preserved":True,
+              "copy_failure_record_preserved":True,"dry_run_preserved":True,"successful_retry":True,
+              "local_change_refused_and_force_replaced":True,"publication_failure_restored":True,
+              "rollback_failure_recovery_bytes_preserved_and_retried":True,"linked_replacement_refused":True,
+              "clean_source_checkouts":3,"injected_rename_failures":2,"actual_os_write_failure_lanes":2
+          }),flush=True)
+          PY
