@@ -45,6 +45,13 @@ A valuable **discriminating question** is more specific than "get more data". It
 
 If the same result is predicted by all candidates, the probe is not discriminating. A proposed test is not a performed test, a mechanistic explanation, a promise of a positive result or evidence of a causal intervention. When no useful authorized discriminator is available, preserve **UNRESOLVED** rather than inventing a winner. Use [Inquiry / Experiment Economy] discipline if a real controlled experiment is contemplated; ordinary source inspection is usually cheaper.
 
+When the explanatory contrast materially affects how to intervene, or the
+question turns on conditional necessity, intermediate mechanisms or alternative
+ways to produce the same outcome, use
+[Generative Causal and Mechanism Reasoning](generative-causal-mechanism-reasoning-v1.md).
+Keep the explanatory question separate from the prospective design and avoid
+adding this inquiry if the cause already warrants the direct response.
+
 ## 4. Reconsider premises and revisions without rewriting history
 
 Ask whether a changed **premise**, inspected source, scope/horizon, observed behavior or owner purpose changes the actual claim:

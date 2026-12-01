@@ -33,6 +33,12 @@ consequence inquiry. Distinguish a shared prerequisite or open chain from
 an actual interaction or feedback mechanism. Skip this lens if the focal
 conditional consequence is sufficient.
 
+When a consequential consequence chain depends on the operative mechanism,
+conditional necessity or a mechanism-specific intervention, use
+[Generative Causal and Mechanism Reasoning](generative-causal-mechanism-reasoning-v1.md).
+Compare plausible mechanisms and decision-relevant intermediate observations;
+retain the existing conditional consequence and authority boundaries.
+
 ## 2. Focused Depth Exploration — if X, what follows?
 
 **Trigger:** a particular source-grounded premise, prospective capability or relationship can change a meaningful product/architecture/strategy assessment, but its downstream consequences are too shallow to decide the next question.
