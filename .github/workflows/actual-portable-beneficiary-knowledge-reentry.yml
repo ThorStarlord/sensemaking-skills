@@ -1,0 +1,45 @@
+name: Actual portable beneficiary knowledge re-entry
+on:
+  push:
+    branches: [verify/portable-beneficiary-knowledge-reentry-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Use pinned installed runtime to recover newly retained product knowledge
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/beneficiary"
+          "$RUNNER_TEMP/beneficiary/bin/python" -m pip install "git+file://$GITHUB_WORKSPACE@af2c055f09a1a90d99e94874ca3d3ca877bc0303"
+          git worktree add --detach "$RUNNER_TEMP/actual-target" d19bb5f4a059f2504da2daafaf6d025be5178740
+          cd "$RUNNER_TEMP"
+          beneficiary/bin/python - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          from sensemaking_skills.first_use import prepare_handoff
+          from sensemaking_skills.workspace_knowledge import run_workspace_query
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"actual-target"
+          ref="d19bb5f4a059f2504da2daafaf6d025be5178740"
+          implementation="af2c055f09a1a90d99e94874ca3d3ca877bc0303"
+          cap="cap:build-recorded-skill-source-identity"
+          obs="observation:actual-portable-beneficiary-entry-20261130"
+          result=run_workspace_query(repo=target,ref=ref,operation="explain",subject=cap,limit=100)
+          ids={c["id"] for c in result["claims"]}
+          assert {cap,obs,"poss:verified-first-use-handoff","component:distribution-setup"}<=ids, ids
+          print("ACTUAL_RETAINED_BENEFICIARY_KNOWLEDGE",len(ids))
+          p=prepare_handoff(target,root/"return",package_skill=True,expected_source_ref=implementation,resume_claims=(".sensemaking/knowledge/portable-beneficiary-entry.json#"+cap,))
+          assert p["source_expectation"]["status"]=="MATCHES_BUILD_RECORDED_TREE"
+          selected=p["continuity"]["selected_claims"][0]
+          assert selected["status"]=="PROJECTED" and selected["claim_id"]==cap
+          assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
+          print("ACTUAL_PINNED_REENTRY_OF_NEW_CAPABILITY",cap)
+          PY
