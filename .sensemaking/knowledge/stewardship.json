@@ -40,7 +40,7 @@
     {
       "id": "component:knowledge-store",
       "kind": "component",
-      "statement": "The semantic knowledge store implements exact-revision SQLite indexing and evidence-preserving query operations.",
+      "statement": "The semantic knowledge store implements exact-revision SQLite indexing, evidence-preserving query operations and index/repository/revision-bound verified read scopes for composing admission and consumption within one request.",
       "epistemic_status": "observed",
       "authority_kind": "code",
       "authority_ref": "src/sensemaking_skills/semantic_architecture/knowledge_store.py",

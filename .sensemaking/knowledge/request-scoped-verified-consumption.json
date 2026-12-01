@@ -1,0 +1,220 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "cap:request-scoped-verified-snapshot-consumption",
+      "kind": "capability",
+      "statement": "A workspace semantic request can consume the complete checksum-verified persisted records acquired during its cache admission in the same revision-bound read transaction. Single-query, multi-file, method and review consumers share one checked operand; comparisons verify each distinct index/revision, reusing one operand for a same-index same-revision comparison. The scope closes on exit and no trust persists across requests.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md"
+      ],
+      "attributes": {
+        "scope": "Merged #1138; actual installed comparison 46566395688 passed. Existing cold build, explicit refresh, corrupt-cache refusal and separate explicit-index verification retained.",
+        "claim_ceiling": "Actual installed Linux old/new fixed-target warm-cache requests, twelve equal complete payloads, complete snapshot read and processed row counts, actual derived row corruption/refusal and explicit refresh, four scope misuse refusals. No total time, disk I/O, independent cognition, comprehensive corruption protection, concurrent writer throughput or cross-platform claim."
+      }
+    },
+    {
+      "id": "decision:request-scoped-verified-snapshot-consumption-20261201",
+      "kind": "decision",
+      "statement": "For economical cognitive consumption, share the cache-admission verified read operand within the existing workspace request, rather than waive checksum verification or persist verification trust. Bind the scope to index path, repository and revision and retain the existing build/refusal path.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md"
+      ],
+      "attributes": {
+        "source_revision": "078b8c04917f6c509d32a39ffb53452fb6966850",
+        "scope": "Agent-selected bounded construction within ADR 0038; no new cache authority, schema or controller.",
+        "counterevidence": "Longer read-transaction lifetime may affect concurrent writer behavior; separate reads remain a viable simpler alternative where composition is unwarranted.",
+        "claim_ceiling": "Actual installed Linux old/new fixed-target warm-cache requests, twelve equal complete payloads, complete snapshot read and processed row counts, actual derived row corruption/refusal and explicit refresh, four scope misuse refusals. No total time, disk I/O, independent cognition, comprehensive corruption protection, concurrent writer throughput or cross-platform claim."
+      }
+    },
+    {
+      "id": "observation:actual-request-scoped-verified-consumption-20261201",
+      "kind": "observation",
+      "statement": "Actual pinned installed comparison 46566395688 produced twelve equal complete old/new payloads. Ordinary workspace requests reduced complete snapshot verification from two to one; distinct revision comparisons from four to two; same-revision comparison from three to one. Both implementations refused the altered actual derived row and refresh restored the original digest. The new scope refused wrong path, repository, revision and use after closure.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md"
+      ],
+      "attributes": {
+        "assessed_ref": "9a59421ddad6385dc2fa51db9be3e81c8fe3a023",
+        "scope": "Same actual target path, 078b8c04 and d19bb5f4 source revisions, identical pinned dependencies, warmed index path; direct and refresh queries retained one verification. Missing claim did not trigger rebuild. Target clean.",
+        "claim_ceiling": "Actual installed Linux old/new fixed-target warm-cache requests, twelve equal complete payloads, complete snapshot read and processed row counts, actual derived row corruption/refusal and explicit refresh, four scope misuse refusals. No total time, disk I/O, independent cognition, comprehensive corruption protection, concurrent writer throughput or cross-platform claim."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:request-scoped-verified-consumption-serves",
+      "subject": "cap:request-scoped-verified-snapshot-consumption",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md"
+      ],
+      "attributes": {
+        "scope": "Economical persistent knowledge consumption."
+      }
+    },
+    {
+      "id": "rel:request-scoped-verified-consumption-store",
+      "subject": "cap:request-scoped-verified-snapshot-consumption",
+      "predicate": "implemented_by",
+      "object": "component:knowledge-store",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md"
+      ],
+      "attributes": {
+        "scope": "Verified read scope and existing store projections."
+      }
+    },
+    {
+      "id": "rel:request-scoped-verified-consumption-prior-reuse",
+      "subject": "cap:request-scoped-verified-snapshot-consumption",
+      "predicate": "references",
+      "object": "cap:verified-snapshot-operand-reuse",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md"
+      ],
+      "attributes": {
+        "scope": "Extends within-query reuse to workspace admission and consumption."
+      }
+    },
+    {
+      "id": "rel:request-scoped-verified-consumption-build-complement",
+      "subject": "cap:request-scoped-verified-snapshot-consumption",
+      "predicate": "references",
+      "object": "cap:shared-snapshot-source-fingerprint-acquisition",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md"
+      ],
+      "attributes": {
+        "scope": "Complements build-side acquisition; no shared cross-revision cache."
+      }
+    },
+    {
+      "id": "rel:request-scoped-verified-consumption-decision",
+      "subject": "cap:request-scoped-verified-snapshot-consumption",
+      "predicate": "decided_by",
+      "object": "decision:request-scoped-verified-snapshot-consumption-20261201",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md"
+      ],
+      "attributes": {
+        "scope": "Bounded delegated implementation."
+      }
+    },
+    {
+      "id": "rel:request-scoped-verified-consumption-cache-decision",
+      "subject": "decision:request-scoped-verified-snapshot-consumption-20261201",
+      "predicate": "references",
+      "object": "decision:workspace-query-derived-commit-index",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md"
+      ],
+      "attributes": {
+        "scope": "Preserves source and cache trust boundaries."
+      }
+    },
+    {
+      "id": "rel:request-scoped-verified-consumption-invariant",
+      "subject": "decision:request-scoped-verified-snapshot-consumption-20261201",
+      "predicate": "references",
+      "object": "inv:bounded-query-disclosure",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md"
+      ],
+      "attributes": {
+        "scope": "Retains bounded query payloads and scope disclosures."
+      }
+    },
+    {
+      "id": "rel:actual-request-scoped-verified-consumption-capability",
+      "subject": "observation:actual-request-scoped-verified-consumption-20261201",
+      "predicate": "references",
+      "object": "cap:request-scoped-verified-snapshot-consumption",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md"
+      ],
+      "attributes": {
+        "scope": "Actual installed fixed-target comparison."
+      }
+    },
+    {
+      "id": "rel:actual-request-scoped-verified-consumption-method",
+      "subject": "observation:actual-request-scoped-verified-consumption-20261201",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-fixed-target-comparison",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-cognitive-consumption.md",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:docs/normal-use/2026-11-30-sustainable-semantic-stewardship.md"
+      ],
+      "attributes": {
+        "scope": "Prior method retrieved and used to hold target and dependencies fixed."
+      }
+    }
+  ]
+}
