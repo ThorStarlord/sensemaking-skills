@@ -1,0 +1,146 @@
+name: Actual companion build provenance (execution only)
+on:
+  push:
+    branches: [claude/actual-companion-build-provenance-20261201]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "4bfb2d2f6ef37dabae29080455202c982dc65f2f"
+      CANDIDATE: "c6bc18a80c6065f9a208dbef3fc8507a9684fa09"
+      HISTORICAL: "9b316848cf7497823963d0dbc87ca86553639de8"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build and install exact actual wheels
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install build
+          git worktree add --detach "$RUNNER_TEMP/base-src" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/candidate-src" "$CANDIDATE"
+          test "$(git rev-parse "$BASE:skills")" = "$(git rev-parse "$CANDIDATE:skills")"
+          for role in base candidate; do
+            python -m build --wheel --outdir "$RUNNER_TEMP/$role-wheel" "$RUNNER_TEMP/$role-src"
+            python -m venv "$RUNNER_TEMP/$role-env"
+            "$RUNNER_TEMP/$role-env/bin/python" -m pip install "$RUNNER_TEMP/$role-wheel/"*.whl
+          done
+      - name: Compare real handoffs and replay historical file changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          target = root / "base-src"
+          base = os.environ["BASE"]
+          candidate = os.environ["CANDIDATE"]
+          names = ("strategic-repository-analysis", "repository-semantic-steward")
+          historical = os.environ["HISTORICAL"]
+          relative = Path(names[0]) / "references/creative-prospective-discovery-v1.md"
+          def git(*args):
+              return subprocess.check_output(["git", "-C", str(target), *args])
+          def cli(role, *args, success=True):
+              p = subprocess.run([str(root / f"{role}-env/bin/sensemaking-skills"), *args],
+                                 cwd=root, text=True, capture_output=True)
+              assert (p.returncode == 0) == success, (args, p.returncode, p.stderr[-2000:], p.stdout[-3000:])
+              return p
+          def handoff(role, label, ref, chosen, select=("--package-skill",), command="handoff"):
+              output = root / label
+              flags = [value for n in chosen for value in ("--companion-skill", n)]
+              p = cli(role, command, "--repo", str(target), "--output", str(output),
+                      *select, "--expected-source-ref", ref, *flags, "--json")
+              data = json.loads(p.stdout)
+              assert data == json.loads((output / "handoff.json").read_text())
+              assert not data["analysis_performed"] and not data["action_authorized"]
+              for row in data.get("companion_skills", []):
+                  assert row["loaded_skill_identity"] == "NOT_OBSERVED" and not row["action_authorized"]
+                  assert row["skill_id"] in data["prompt"] and row["skill_id"] in (output / "handoff.md").read_text()
+              print(label, data["source_expectation"]["status"],
+                    [(r["skill_id"], r["availability"], r.get("source_expectation",{}).get("status")) for r in data.get("companion_skills",[])], flush=True)
+              return data
+          def rows(data):
+              return {r["skill_id"]: r for r in data["companion_skills"]}
+          old = handoff("base", "before", base, names)
+          new = handoff("candidate", "after", candidate, names)
+          for data in (old, new):
+              assert data["source_expectation"]["status"] == "MATCHES_BUILD_RECORDED_TREE"
+              assert data["source_expectation"]["build_tree_comparison"]["package_tree_status"] == "MATCH"
+          for n in names:
+              assert rows(old)[n]["source_expectation"]["status"] == "NOT_ESTABLISHED"
+              expected = git("rev-parse", f"{candidate}:skills/{n}").decode().strip()
+              proof = rows(new)[n]["source_expectation"]["build_tree_comparison"]
+              assert proof["recorded_companion_tree"] == expected
+              assert proof["status"] == "MATCHES_BUILD_RECORDED_PACKAGE_MEMBER"
+              assert rows(new)[n]["tree_sha256"] == rows(old)[n]["tree_sha256"]
+          assert set(new["source_expectation"]["build_tree_comparison"]["companion_tree_witnesses"]) == set(names)
+          default = handoff("candidate", "default", candidate, ())
+          assert "companion_skills" not in default
+          exp = dict(new["source_expectation"])
+          exp["build_tree_comparison"] = dict(exp["build_tree_comparison"])
+          exp["build_tree_comparison"].pop("companion_tree_witnesses")
+          assert exp == default["source_expectation"]
+          alias = handoff("candidate", "alias", candidate, names, command="analyze")
+          assert alias["companion_skills"] == new["companion_skills"]
+          wrong = handoff("candidate", "wrong-ref", base, names)
+          assert wrong["source_expectation"]["build_tree_comparison"]["status"] == "DIFFERENT_BUILD_REF"
+          assert all(r["source_expectation"]["status"] == "NOT_ESTABLISHED" for r in rows(wrong).values())
+          install = root / "installed"
+          cli("candidate", "setup-skills", "--target", "custom", "--skills-dir", str(install), "--profile", "entrypoint")
+          select = ("--skill-path", str(install / "using-sensemaking"))
+          copied = handoff("candidate", "installed", candidate, names, select)
+          assert all(r["source_expectation"]["status"] == "MATCHES_BUILD_RECORDED_PACKAGE_MEMBER" for r in rows(copied).values())
+          old_bytes = git("show", f"{historical}:skills/{relative.as_posix()}")
+          file = install / relative
+          present = file.read_bytes()
+          assert old_bytes != present
+          file.write_bytes(old_bytes)
+          changed = handoff("candidate", "historical-companion", candidate, names, select)
+          assert rows(changed)[names[0]]["source_expectation"]["status"] == "DIFFERS_FROM_BUILD_RECORDED_PACKAGE_MEMBER"
+          assert rows(changed)[names[1]]["source_expectation"]["status"] == "MATCHES_BUILD_RECORDED_PACKAGE_MEMBER"
+          file.write_bytes(present)
+          external = root / "equal-companion-bytes"
+          external.write_bytes(present)
+          file.unlink()
+          file.symlink_to(external)
+          linked = handoff("candidate", "linked-companion", candidate, names, select)
+          assert rows(linked)[names[0]]["availability"] == "NOT_ASSESSED"
+          assert rows(linked)[names[1]]["source_expectation"]["status"] == "MATCHES_BUILD_RECORDED_PACKAGE_MEMBER"
+          p = cli("candidate", "setup-skills", "--target", "custom", "--skills-dir", str(install), "--profile", "entrypoint", "--force", "--dry-run", success=False)
+          assert file.is_symlink() and external.read_bytes() == present
+          file.unlink()
+          file.write_bytes(present)
+          package = Path(new["installed_skill"]["root"])
+          package_file = package / relative
+          package_present = package_file.read_bytes()
+          assert package_present == present
+          try:
+              package_file.write_bytes(old_bytes)
+              drift = handoff("candidate", "unrelated-package-drift", candidate, (names[1],))
+              assert drift["source_expectation"]["status"] == "MATCHES_BUILD_RECORDED_TREE"
+              assert drift["source_expectation"]["build_tree_comparison"]["package_tree_status"] == "DIFFERS"
+              assert "companion_tree_witnesses" not in drift["source_expectation"]["build_tree_comparison"]
+              assert rows(drift)[names[1]]["source_expectation"]["status"] == "NOT_ESTABLISHED"
+          finally:
+              package_file.write_bytes(package_present)
+          local = handoff("candidate", "local-source", candidate, names,
+                          ("--skill-path", str(root / "candidate-src/skills/using-sensemaking")))
+          assert all(r["source_expectation"]["status"] == "MATCHES_COMMITTED_TREE" for r in rows(local).values())
+          print("PASS: 0 -> 2 companion build-recorded members, exact source IDs, ordinary entry projection preserved, alias, ref and root mismatch, actual historical drift, equal-byte nested link refused, local Git precedence.")
+          PY
+          git -C "$RUNNER_TEMP/base-src" status --porcelain
+          git -C "$RUNNER_TEMP/candidate-src" status --porcelain
+          test -z "$(git -C "$RUNNER_TEMP/base-src" status --porcelain)"
+          test -z "$(git -C "$RUNNER_TEMP/candidate-src" status --porcelain)"
