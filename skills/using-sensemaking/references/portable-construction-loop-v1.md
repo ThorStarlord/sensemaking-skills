@@ -371,6 +371,75 @@ turns a candidate into a reviewed decision. The actual subsequent
 responsibility can be a product feature, repair, knowledge correction or
 a justified stop.
 
+#### Mechanism-directed comparison of intervention partitions
+
+Use this optional interpretation when the question is whether a concrete
+source/knowledge intervention can be separated, sequenced differently, or
+recomposed to preserve a useful review or rollback boundary. An ordinary
+joint preflight may be sufficient when separation cannot change the choice.
+
+If an exact complete candidate patch already exists, reuse the current
+partition consumer instead of constructing another patch just to inspect it:
+
+```bash
+sensemaking-skills semantic patch-rehearsal --repo . --ref BASE \
+  --patch-file PATCH --knowledge-pack PACK_A --knowledge-pack PACK_B \
+  --knowledge-composition-path PACK_A \
+  --knowledge-composition-path SUPPORT_A --json
+```
+
+Here PACK_A and PACK_B stand for actual direct knowledge-pack paths, and
+SUPPORT_A for an actual changed supporting path selected with A; omit it
+when no such path belongs in A. Nominate all changed knowledge packs
+(2..8) and explicitly select a nonempty proper subset of the actual
+changed paths with at least one nominated pack on each side. B is the
+complement. Unselected paths retain their BASE versions or absence.
+Do not interpret this as a simulation of committing A and then B:
+each partition is independently materialized against the same BASE.
+
+Read `candidate_knowledge_composition` in the response:
+
+- Check BASE, full patch digest, each side's selected paths and packs,
+  source-version verification and partition digest before interpreting
+  the comparison. If the exact operand is unavailable, keep the result
+  unassessed; do not treat an empty inventory as a negative observation.
+- Compare A, B and joint status separately. `MECHANICALLY_VALID` is
+  scoped preflight, not semantic or whole-snapshot acceptance.
+  `NOT_VALIDATED` includes unavailable checks; inspect the actual reason
+  and do not automatically call the candidate invalid.
+  `NOT_ASSESSED` means partition verification did not establish the operand.
+- Interpret the joint-qualified `authored_witnesses` by kind and side:
+  `NEW_AUTHORED_ENDPOINT` is absent from all nominated BASE authored packs,
+  not necessarily absent from every possible source of identity;
+  `NEW_EVIDENCE_PATH` points to a path absent at BASE;
+  `CHANGED_EVIDENCE_PATH` can retain a valid BASE operand. Read actual
+  relation/record IDs, source and target path hashes, reasons and omission
+  counts. Witnesses concern bounded direct authored relationships, not
+  inferred dependency, empirical causal effect or implementation priority.
+
+Use [Generative Causal and Mechanism Reasoning](../../strategic-repository-analysis/references/generative-causal-mechanism-reasoning-v1.md)
+to distinguish a missing endpoint, unavailable supporting bytes, a
+changed-but-present evidence source, or a failed verification boundary.
+If a mechanism changes the construction choice, generate a targeted
+counterfactual: reassign shared supporting files, compare a provider-first
+increment with joint integration, substitute an actually valid source, or
+keep the joint change. Compare a different allocation only when it could
+change the intended decision; preserve the complete patch and exact BASE
+for allocation contrasts. Do not remove a genuine evidence obligation to
+make a partial check pass.
+
+A pass for A against BASE plus a pass for A+B jointly is a reason to
+consider provider-first construction, not evidence that B will pass
+against the new committed A. That sequential claim requires the actual
+selected intermediate revision and the remaining change to be checked
+against it. Two non-validating subsets with a passing joint change do not
+prove permanent inseparability; they may reflect the selected partition,
+shared prerequisites or an unavailable check. Use the actual mechanism
+and the smallest warranted further observation to choose the review or
+construction boundary. No automatic partition selection, migration
+planner, target execution, candidate indexing or action authority is
+established by this projection.
+
 ## 4. RECONCILE: keep only knowledge that improves later decisions
 
 - Distinguish implementation, review, validation, observed correctness,
