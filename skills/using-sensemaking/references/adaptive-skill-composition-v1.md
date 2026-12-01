@@ -17,8 +17,8 @@ specialist has just returned.
 | Semantic foundation, recall, audit, reconciliation | `repository-semantic-steward` (BOOTSTRAP, RECALL, AUDIT, RECONCILE) | `.sensemaking/knowledge/*.json`, query receipts |
 | Relational verification of an absence, dependency, relation or runtime-behavior claim | `repository-semantic-steward` (RELATE) | `RELATIONAL_VERDICT` in the report or receipt finding; reconciled knowledge when warranted |
 | Repository orientation when boundaries or ownership are unclear | `repo-sensemaker` | `repository_sensemaking_brief` |
-| Divergent and convergent possibility exploration | `strategic-repository-analysis` (Strategic Exploration Funnel) | report; `poss:` records when retained |
-| Architectural synthesis and consequence depth | `repository-semantic-steward` (architecture exploration) | `architectural_synthesis`; `arch:` and consequence records when retained |
+| Divergent and convergent exploration within strategic repository analysis | `strategic-repository-analysis` (Strategic Exploration Funnel) | report; `poss:` records when retained |
+| Architectural synthesis under the Steward contract | `repository-semantic-steward` (architecture exploration) | `architectural_synthesis`; `arch:` and consequence records when retained |
 | Strategic construction-path synthesis and comparative selection | `strategic-repository-analysis` (construction-path synthesis) | `strategic_repository_analysis` |
 | Adversarial challenge of a provisional direction | `architectural-review`; `pre-mortem` only when the PM domain pack is installed (if absent, state that the second lens was not applied) | review report |
 | Reconsideration after strategic evidence | `strategic-repository-reconciliation`; Steward RECONCILE for knowledge | reconciliation; record history |
@@ -26,8 +26,12 @@ specialist has just returned.
 | Cross-session continuation of a reasoning mission | `strategic-sensemaking-loop` | session receipts |
 | Authorized realization of a selected direction | portable construction loop (`portable-construction-loop-v1.md`) | code change, PR, implementation receipt |
 
-The table names owners, not an order. Skills stay directly invokable by
-maintainers; ordinary users need only `using-sensemaking`.
+The table names owners of specialist responsibilities, not an order or the
+exclusive home of each intellectual method. Bounded methods explicitly
+available as conditional references under the controller can serve an inquiry
+without invoking the parent Skill. See section 4 for the invocation boundary.
+Skills stay directly invokable by maintainers; ordinary users need only
+`using-sensemaking`.
 
 ## 2. When each activity is warranted
 
@@ -74,7 +78,30 @@ selected direction     != implementation authorization
 suggested continuation != next responsibility
 ```
 
-## 4. Invoking a specialist
+## 4. Choosing bounded method use or specialist invocation
+
+Match the consumption boundary to the warranted responsibility and its result:
+
+- **Bounded intellectual method:** when its source explicitly permits direct
+  use under this controller, read that reference and answer the bounded
+  question. A [divergent inquiry](../../strategic-repository-analysis/references/divergent-exploration-v1.md)
+  can return a possibility landscape without conducting a full strategic
+  repository analysis. [Possibility Assessment](../../strategic-repository-analysis/references/possibility-assessment-v1.md)
+  can return a purpose-relative comparison without selecting or implementing a
+  direction. [Connected Prospective Inquiry](../../strategic-repository-analysis/references/connected-prospective-inquiry-v1.md)
+  can answer a bounded consequence question without claiming a Steward artifact.
+  Keep the method's source, scope and evidence limits; return to the controller.
+- **Specialist responsibility:** when the question requires a specialist's
+  contracted procedure or durable product, invoke that Skill and honor its
+  complete contract. If a bounded inquiry reveals this need, reconsider the
+  responsibility and authority before crossing the boundary. Do not retrofit
+  a specialist artifact name to an informal report.
+
+Use the [Intellectual Method Portfolio](intellectual-method-portfolio-v1.md)
+when explicit method discovery matters. Neither the portfolio nor this boundary
+adds a required preflight, invokes a Skill or authorizes a state change.
+
+For specialist invocation:
 
 1. Identify the warranted specialist responsibility.
 2. Resolve the actual installed or repository-local Skill instructions.
@@ -92,9 +119,11 @@ suggested continuation != next responsibility
 
 When the host cannot invoke a Skill natively, read the specialist's `SKILL.md`
 first and then its references, in the same session; this is an acceptable
-fallback. Reading only a deep reference (such as `bootstrap.md`) skips the
-specialist's contract and is not. Installed Skills are not a host-independent executable
-call graph; do not claim one.
+fallback. When undertaking a specialist responsibility, reading only a deep
+reference (such as `bootstrap.md`) skips the specialist's contract and is not
+an acceptable substitute. That restriction does not prohibit the bounded
+method use explicitly described above. Installed Skills are not a
+host-independent executable call graph; do not claim one.
 
 ## 5. Return convention
 
