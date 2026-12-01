@@ -242,7 +242,27 @@ warrants it. See [Priority Framing](../skills/using-sensemaking/references/prior
 for the new bounded operation addressing the basis of priority, not a ranking
 engine. The status of a method's source and its use remain distinct.
 
-## 10. Open questions and prospective responsibilities
+## 10. Integrated cognitive capability development
+
+The owner approved development of five complementary integrated cognitive
+capabilities: Generative Understanding, Strategic Imagination,
+Transformative Design, Reflective Judgment and Adaptive Intellectual
+Development. They organize work by the meaningful intellectual result,
+not by individual methods or Skill packaging. Their
+[portable conditional profiles](../skills/using-sensemaking/references/adaptive-skill-composition-v1.md#5c-integrated-cognitive-capability-development)
+specify how a result may transform another question, frame, option or
+procedure and the conditions that would make the exchange unnecessary.
+The single public controller remains responsible for choosing and
+interpreting methods; AMS and SCL retain their existing roles.
+
+Treat the profiles as authored developmental hypotheses. Their delivery,
+application, comparative and longitudinal benefits need distinct evidence.
+Existing direct work or smaller compositions remain legitimate; the five
+capabilities are not five mandatory stages or a new ontology, registry
+or authority surface. The [Intellectual Method Portfolio](../skills/using-sensemaking/references/intellectual-method-portfolio-v1.md)
+remains the maintained method-centered view.
+
+## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains
 open. Investigate where consequential questions warrant it:
