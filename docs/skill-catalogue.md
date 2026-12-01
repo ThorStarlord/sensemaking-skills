@@ -11,7 +11,7 @@ a reason to invoke it.
 
 Visibility classes (from the System Capability Atlas):
 
-- **Front door** - what a human or coding agent normally starts from.
+- **Public entrypoint** - `using-sensemaking` is the single public Skill entry under ADR 0034; maintainers may directly invoke specialized procedures.
 - **Specialized** - invoke directly only when its bounded responsibility is
   explicitly the task.
 - **Conditional/internal** - used at a specific boundary of another flow.
@@ -25,8 +25,8 @@ specialized use. Normal repository work should begin from a much smaller core:
 
 | Skill | Default role |
 | --- | --- |
-| `using-sensemaking` | ordinary repository decision/support doctrine |
-| `strategic-sensemaking-loop` | one-prompt strategic or delegated terminal mission |
+| `using-sensemaking` | single public adaptive reasoning controller; ordinary and sustained development |
+| `strategic-sensemaking-loop` | conditional internal continuation of strategic or delegated terminal missions |
 | `repo-sensemaker` | repository-wide diagnosis when current reality is unclear |
 | `strategic-repository-analysis` | repository evolution when the future itself is open |
 | `output-reconciler` | consequential completed-work claim reconciliation |
@@ -43,13 +43,13 @@ shipped
 != automatically warranted
 ```
 
-## 1. Front door and setup
+## 1. Public entrypoint, continuation and setup
 
 | Skill | Purpose | Visibility |
 | --- | --- | --- |
-| `using-sensemaking` | Bootstrap for coding agents: fog classification, responsibility selection before Skill, validator-error reading, bounded retry, stopping. | Front door (agent) |
-| `strategic-sensemaking-loop` | One-prompt start/resume of an end-to-end strategic repository episode, including full-autonomy terminal missions. | Front door (strategic) |
-| `setup-sensemaking-skills` | Configure a repository for these Skills (agent instructions, contract references, mode defaults, run-log conventions). Run before first use. | Setup |
+| `using-sensemaking` | Ontology-grounded adaptive reasoning, metareasoning, prospective discovery, responsibility selection and sustained development. | Single public entrypoint |
+| `strategic-sensemaking-loop` | Resume or continue a strategic repository episode or delegated terminal mission under the controller. | Conditional/internal (direct maintainer use allowed) |
+| `setup-sensemaking-skills` | Optionally configure a repository for these Skills (agent instructions, contract references, mode defaults, run-log conventions); not a prerequisite for the portable entry. | Setup |
 
 ## 2. Repository sensemaking (Level 2)
 
@@ -58,6 +58,7 @@ shipped
 | `problem-framer` | Turn a vague idea or repository fog into a structured problem frame. |
 | `unknowns-mapper` | Separate knowns, unknowns, assumptions, and risks. |
 | `repo-sensemaker` | Diagnose a repository into a Repository Sensemaking Brief (purpose, contradictions, weakest consequential boundary). |
+| `repository-semantic-steward` | Establish, recall, audit and reconcile source-grounded semantic understanding; relational verification and architectural exploration when warranted. |
 | `workflow-planner` | Compatibility/reference planner for registered workflow definitions. Current selection is compatibility-only by default except explicitly promoted bounded subgraphs. |
 | `handoff` | Convert an artifact into a ready-to-copy prompt for the next Skill. Conditional/internal. |
 | `architectural-review` | Evaluate a proposed architectural response against principal-engineer judgment. |
@@ -110,6 +111,16 @@ and has no `skill-manifests/pm/` manifest.
 | --- | --- |
 | `usage-researcher` | Behavioral learning loop that evaluates Skill performance in realistic scenarios. |
 | `skill-maintainer` | Translate usage research into auditable Skill improvements. |
+
+## 7. Developing intellectual methods
+
+A Skill packages methods; it is not necessarily identical to a single cognitive
+capability. The public controller's selectively loaded references and the
+specialists' references carry many distinct operations. For deliberate method
+invention, adaptation and recombination, see
+[Generative Method Design](../skills/using-sensemaking/references/generative-method-design-v1.md).
+Observed-defect maintenance and authorized method development are distinct
+responsibilities; neither grants itself permission or qualifies cognitive benefit.
 
 ## Keeping this page current
 

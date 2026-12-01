@@ -438,6 +438,10 @@ its reference files directly skips that contract. Activity owners, when each is
 warranted, feedback moves, decision-relevant influence, conflict reconciliation
 and adaptation of method compositions:
 `references/adaptive-skill-composition-v1.md`.
+When a consequential unfamiliar inquiry or explicitly delegated Skill-development
+mission warrants designing a different intellectual procedure rather than merely
+selecting one, use `references/generative-method-design-v1.md`. Preserve the
+method hypothesis, actual application and shared-guidance authority separately.
 Do not equate specialist completion with intellectual integration. Interpret
 what each consequential result changes or justifiably reaffirms.
 
@@ -813,6 +817,7 @@ already stated above, so skipping a file never loses the rule.
 | `references/ontology-first-entry-v1.md` section 4 (longitudinal evidence) | a question asks whether earlier knowledge, receipts or findings were reused, helped or changed a decision | a narrow task that does not turn on earlier records | retention != use; a handover note != independence |
 | `references/decision-observability-v1.md` | maximum decision transparency or detailed Skill-selection audit requested | ordinary proportional explanation | self-reported rationale != observed execution or causal proof |
 | `references/adaptive-skill-composition-v1.md` | choosing, sequencing or interpreting specialist reasoning, or a specialist has returned | the next action is a single obvious step | specialist result != controller decision |
+| `references/generative-method-design-v1.md` | explicit intellectual-method development or a consequential question warrants a different reusable procedure or composition | an adequate existing method or direct action | proposed procedure != observed use != causal benefit; adaptation != authority to edit shared Skills |
 | `../repository-semantic-steward/references/relational-reconciliation.md` (RELATE) | an absence, or a relation or behavior stated more strongly than its sources show, would shape a recommendation, a correction or an owner escalation | a file-local change, or a fact one inspected source already states | graph miss != product absence; verdict != decision; unexercised != gap |
 | `references/portable-construction-loop-v1.md` | authorized implementation, an explicit engineering task, coding outside the Sensemaking repository, or earlier-artifact reuse (section 1a) | reasoning-only work, or a clear local fix in a familiar repo | warranted direction != implementation authority |
 | `references/evidence-and-closure-v1.md` | validating, reconciling a claim, verifying a repair, reading a Brief, using a workflow | ordinary tests and diff review settle it | validated != closed |

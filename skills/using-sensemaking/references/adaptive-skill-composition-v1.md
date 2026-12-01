@@ -171,6 +171,12 @@ divergence and comparison. A conflict between consequence depth and
 architecture may warrant a reversible feasibility probe before selection.
 These are possibilities, not prescriptions.
 
+When the question is how to invent or substantially redesign the intellectual
+procedure itself, use [Generative Method Design](generative-method-design-v1.md)
+for procedural alternatives, result interfaces, accountability and appropriate
+packaging. This is conditional guidance inside the same controller; it does
+not automatically promote compositions to shared Skills.
+
 If a consequential real episode exposes an integration barrier, identify
 whether it concerns method quality, activation, context delivery, semantic
 compatibility, interpretation, selection influence, cross-session retention,

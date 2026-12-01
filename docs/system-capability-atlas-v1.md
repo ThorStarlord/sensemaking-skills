@@ -31,7 +31,8 @@ coding-agent control discipline
 -> using-sensemaking
 
 one-prompt strategic start / resume
--> strategic-sensemaking-loop
+-> using-sensemaking
+   -> strategic-sensemaking-loop when long-horizon continuation is warranted
 
 specialized analysis or packet explicitly needed
 -> invoke that specialized Skill directly
@@ -91,13 +92,13 @@ internal substrate
 This classification is **orthogonal** to the release manifest's
 `supported/internal/experimental` classification.
 
-### 4.1 Front-door surfaces
+### 4.1 Public entry surfaces
 
 Use these when the user should not need to understand subsystem choreography.
 
 - `GETTING_STARTED.md` — human first-use entry point.
-- `using-sensemaking` — coding-agent operating discipline.
-- `strategic-sensemaking-loop` — one-prompt strategic start/resume.
+- `using-sensemaking` — single public Skill entrypoint and adaptive reasoning
+  controller (ADR 0034), including one-prompt strategic start/resume.
 
 ### 4.2 Specialized direct surfaces
 
@@ -122,6 +123,8 @@ or recommends them.
 
 Ordinary users should not need to sequence these manually:
 
+- `strategic-sensemaking-loop` for long-horizon continuation under the public
+  controller (direct maintainer invocation is available);
 - Policy Hierarchy contracts;
 - Strategic Exploration Funnel internals;
 - Strategic Continuity projections;
@@ -277,11 +280,11 @@ progressive disclosure
 The current repository suggests several broader product lessons:
 
 - **Release support and product visibility are orthogonal.** A Skill can be
-  supported but specialized; an internal surface can still be the preferred
-  front door for composition.
-- **Front doors should compress choreography, not semantics.**
-  `strategic-sensemaking-loop` may hide sequencing while the underlying
-  responsibilities remain distinct.
+  supported but specialized; an internal surface may be essential to composition
+  without being a public entrypoint.
+- **The public entrypoint should compress choreography, not semantics.**
+  `using-sensemaking` may compose `strategic-sensemaking-loop` for continuity
+  while the underlying responsibilities remain distinct.
 - **Every reasoning safeguard needs an anti-ceremony counterpart.** Preventing
   premature convergence without preventing exhaustive-search ceremony merely
   moves the failure to the opposite extreme.
