@@ -34,6 +34,35 @@ coordinated and independent routes, and distinguish actual return channels
 from hypothetical feedback. DTR remains responsible for the temporal
 trajectory and reconciliation of selected and unselected paths.
 
+## Option-creating construction — compare useful state transitions
+
+Use when competing independently valuable present interventions differ in
+which later beneficiary activities become reachable, or when a useful
+construction could resolve a decision-changing uncertainty. Skip if present
+value, existing obligations and known prerequisites already settle the choice.
+
+For each credible intervention, specify its immediate retained outcome and
+the concrete condition it changes (available mechanism, evidence, access,
+reversibility or constraint). Derive a small number of distinct later
+activities that depend on that change; distinguish necessary, substitutable,
+supporting and merely originating conditions. Compare against doing the
+immediate work directly, retaining the present arrangement, or enabling the
+same future by a different route. Name foreclosed options, new maintenance
+costs and competing use of resources. Do not count imagined downstream
+benefits as realized or count a shared enabler once per downstream idea.
+
+Prefer an intervention that realizes worthwhile present value and opens a
+credible additional possibility when its incremental cost and downside are
+acceptable and its authority is established. A cheap inquiry or direct
+repair may instead dominate; a foundational investment without immediate
+benefit requires independent strategic warrant. Use Experiment Economy if
+the intended learning cannot be obtained through ordinary construction.
+
+Return the candidate transition, present value, changed enabling condition,
+conditional future opportunities, lost options, cost and nearest useful
+observation. After actual work reconcile which conditions changed and which
+future activities remain hypothetical, including unselected alternatives.
+
 ## Retain a useful landscape with existing surfaces
 
 | Existing surface | DTR producer and later consumer |

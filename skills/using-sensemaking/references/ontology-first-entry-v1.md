@@ -11,8 +11,10 @@ a checklist to complete, or a grant of authority.
 repository", "what could this product become", a broad delegated mission), or
 a returning session must judge whether existing semantic and possibility
 coverage is adequate for its goal, or a question asks whether earlier knowledge
-or findings were reused, helped or changed a decision (section 4).
-**Skip when:** the request is narrow (section 5). Even when adequate, current
+or findings were reused, helped or changed a decision (section 4), or a
+concept distinction itself could change judgment (the focused profile in
+section 1, without repository-wide bootstrap).
+**Skip when:** the request is narrow and its concepts are adequate (section 5). Even when adequate, current
 knowledge answers a repository-level question, use section 6 for any
 consequential final recommendation.
 
@@ -28,6 +30,34 @@ A domain with unfamiliar nouns does not need new framework types. Express its
 concepts with the existing vocabulary; propose a narrow extension only through
 the Steward's schema-evolution procedure when a real distinction cannot be
 represented.
+
+### Conceptual engineering — revise a distinction that changes the work
+
+Use when the current concepts conflate things with different consequential
+behavior, or an important relationship cannot be expressed without distortion.
+Skip if an existing definition and direct source check settle the question.
+Conceptual inquiry is not permission to revise the framework vocabulary or an
+accepted product commitment.
+
+1. Recover the current concept in its authoritative and actual uses. Compare
+   two concrete cases classified alike (or differently) and identify the
+   outcome, invariant, evidence obligation or responsibility that differs.
+2. Formulate the smallest revised distinction, abstraction or unifying relation
+   that explains the difference. Compare retaining the existing concept,
+   refining its boundary and changing the level of abstraction.
+3. Test the candidate against a positive case, a counterexample and a boundary
+   case; trace which existing claims, consumers and decisions would change.
+   Distinguish a lexical alias from a difference in the modeled phenomenon.
+4. Return the proposed definition, referents, discriminating cases, changed
+   consequences and remaining ambiguity. Reuse the current ontology and
+   ordinary source-grounded review; retain a local conceptual distinction
+   without schema changes when adequate. Route actual contract/authority
+   revisions to their existing owners.
+
+Example: a successful Skill installation, method exposure and method use
+can be called "availability" informally, but have different witnesses and
+support different judgments. Separate them where the distinction affects a
+delivery or benefit claim. Do not imply that renaming them improves cognition.
 
 ## 2. First engagement
 

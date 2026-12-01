@@ -7,7 +7,7 @@ is materially uncertain. Do not rank, adopt a strategy, grant authority or
 override the owner. This is neither a new policy nor a mandatory stage.
 
 **Load when:** the user asks "what matters most, and why?", competing candidates
-express different ends or time horizons, a ranking criterion or apparent
+express different ends or time horizons, consequential value dimensions interact, a ranking criterion or apparent
 constraint may displace the governing outcome, or new consequences call the
 basis of a prior comparison into question. **Skip when:** the goal, authority,
 scope and comparison basis are stable enough for direct work or a focused
@@ -50,6 +50,31 @@ the original frame and describe exactly what changed and why. A proposed new
 end is an exploratory possibility, not a revised owner objective. Escalate only
 a genuine unresolved reserved choice; continue independently warranted work
 within settled scope.
+
+### Multidimensional value reasoning — distinguish interaction from accumulation
+
+Use when multiple substantive beneficiary outcomes affect one another, so a
+flat list of criteria would distort the comparison. Skip when one governing
+criterion or a settled non-negotiable constraint resolves the task.
+
+Identify the relevant dimensions and their distinct beneficiary activities,
+horizons and source basis. Distinguish terminal value from an enabling
+condition, proxy, assurance constraint, learning outcome or hypothetical
+future effect. Trace whether one dimension enables, amplifies, substitutes
+for, diminishes or conflicts with another, and by what conditional mechanism.
+Compare plausible arrangements that preserve different values, including
+a deliberate tradeoff or direct alternative. Separate demonstrated effects
+from expected effects and identify when the interaction could reverse.
+
+For each decision-changing relationship, name the affected criterion,
+condition, counterexample, and unresolved value or evidence premise. Do
+not count an enabler and its downstream benefit as two independent gains,
+invent compensation for a protected invariant, assign fictitious weights,
+or force different beneficiaries into one scalar measure. If a mediating
+arrangement might preserve competing valid functions, use dialectical
+constraint transformation; if later options matter, use developmental
+trajectory reasoning. Return a changed or reaffirmed priority frame, not
+a candidate ranking or commitment.
 
 ## 3. Return a usable priority frame
 

@@ -5,7 +5,7 @@
 
 ## Activation and grounding
 
-Use when the user explicitly requests new product/architecture possibilities or when the known possibility space is materially too narrow. Ordinary bounded edits do not activate it. An exploration-only request produces a landscape, never automatic strategy, task selection or implementation authority.
+Use when the user explicitly requests new product/architecture possibilities or when the known possibility space is materially too narrow, including when an existing mechanism might serve a materially different function. Ordinary bounded edits do not activate it. An exploration-only request produces a landscape, never automatic strategy, task selection or implementation authority.
 
 State the **inquiry question and known desired outcome** before consulting the graph. If the beneficiary or end is unsettled, retain that uncertainty as part of the question. Distinguish **capability novelty** (a new valuable product behavior) from **architecture novelty** (a new mechanism for a known outcome). Recover source-verified goals, constraints, capabilities, decisions, declined alternatives, `poss:`, `arch:` and `conseq:` records as relevant. Selective existing queries: `search --term poss:` / `search --term arch:`; `explain`, `why`, `context-for`, and `contradictions`; original sources and revision-bound status remain decisive. With no index, inspect reviewed JSON and originals. Missing links, `NOT_ASSESSED` and truncation never prove absence.
 
@@ -103,6 +103,30 @@ composition. That is a different beneficiary activity, not evidence that
 the catalogue already delivers it. Reuse the existing possibility/goal
 semantics and attributed transformation account where consequential; no new
 goal class or producer follows.
+
+## Exaptation discovery — test a different function of a realized capability
+
+Use when a genuinely different beneficiary activity might be enabled by an
+existing capability independently of its original purpose. Skip when the
+candidate merely improves the existing use, or ordinary extrapolation already
+settles the inquiry.
+
+Recover the capability's actual mechanism, input/output, invariants, original
+function and observed use. Temporarily separate the mechanism from its original
+end; look for a different task or beneficiary whose bottleneck that mechanism
+could address. Work backward from the proposed new activity to the conditions
+that would make the mechanism useful there. Compare ordinary reuse, adaptation,
+recombination, and building a purpose-specific alternative. Identify the
+unpreserved assumptions, extra capabilities, permission boundaries and evidence
+needed to distinguish useful repurposing from a superficial analogy.
+
+Return the original function, candidate new function, preserved mechanism,
+changed conditions, nearest alternative, counterexample and possible
+discriminator. A capability may originate a possibility without being a
+necessary prerequisite. Source-grounded existing behavior is not evidence of
+the proposed new use. Reuse value/goal discovery when the end changes; use
+developmental trajectory reasoning if the new function could open additional
+futures. Do not retain a possibility merely because a novel label exists.
 
 ## Creative candidate discrimination
 
