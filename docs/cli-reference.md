@@ -136,11 +136,11 @@ existing fingerprint classifications and independently bounded context deltas.
 The original global comparison and optional opportunity evolution are preserved;
 the result supports reinspection, not a verdict or authorization.
 `workspace-changes --base-ref OLD --ref NEW --goal-opportunity-focus goal:ID --json`
-
-`workspace-changes --base-ref OLD --ref NEW --capability-opportunity-focus cap:ID --json` compares the explicit opportunity origins and prerequisites of one capability over two committed snapshots, preserving independent role witnesses and record presence. See [capability-centered opportunity evolution](semantic-architecture/persistent-knowledge-cli.md#capability-centered-opportunity-evolution).
 compares authored direct and one-specialized-goal opportunity membership,
 retaining route evidence, separate record presence and independently bounded
 entry, exit and change lists. It does not infer strategic impact or selection.
+
+`workspace-changes --base-ref OLD --ref NEW --capability-opportunity-focus cap:ID --json` compares the explicit opportunity origins and prerequisites of one capability over two committed snapshots, preserving independent role witnesses and record presence. See [capability-centered opportunity evolution](semantic-architecture/persistent-knowledge-cli.md#capability-centered-opportunity-evolution).
 Add `--include-goal-capability-evolution` to compare explicit required capability
 and implementation-component routes of retained goal members, separately from
 membership changes. The new projection preserves source pointers and scoped
