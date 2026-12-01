@@ -451,25 +451,29 @@ def _claim_evidence_rehearsal_context(
     checkout: Path, tracked: set[str], sha: str, label: str, claim_id: str,
     files: list[dict[str, Any]], limit: int, review_index_path: str,
     *, shared_reader: Callable[[str], bytes | None] | None = None,
+    base_records: dict[str, dict | None] | None = None,
 ) -> dict[str, Any]:
     """Retrieve the exact BASE record and reuse verified overlay evidence."""
     record = None
-    try:
-        query = run_workspace_query(
-            repo=checkout, ref=sha, operation="explain", subject=claim_id,
-            repository=label, limit=limit, index_dir=checkout.parent / "rehearsal-index",
-        )
-    except ValueError as exc:
-        if str(exc) != "claim id not found in selected revision; NOT ASSESSED":
-            raise
+    if base_records is not None:
+        record = base_records[claim_id]
     else:
-        index = query["workspace_index"]
-        if (query["target_ref"] != sha or query["repository"] != label
-                or index["indexed_ref"] != sha or index["index_path"] != review_index_path):
-            raise ValueError("claim evidence context did not preserve the exact BASE review index")
-        record = next((row for row in query["claims"] if row["id"] == claim_id), None)
-        if record is None:
-            raise ValueError("exact claim evidence query omitted its requested subject")
+        try:
+            query = run_workspace_query(
+                repo=checkout, ref=sha, operation="explain", subject=claim_id,
+                repository=label, limit=limit, index_dir=checkout.parent / "rehearsal-index",
+            )
+        except ValueError as exc:
+            if str(exc) != "claim id not found in selected revision; NOT ASSESSED":
+                raise
+        else:
+            index = query["workspace_index"]
+            if (query["target_ref"] != sha or query["repository"] != label
+                    or index["indexed_ref"] != sha or index["index_path"] != review_index_path):
+                raise ValueError("claim evidence context did not preserve the exact BASE review index")
+            record = next((row for row in query["claims"] if row["id"] == claim_id), None)
+            if record is None:
+                raise ValueError("exact claim evidence query omitted its requested subject")
 
     remaining = 16 * 1024 * 1024
     def read_overlay(path: str) -> bytes | None:
@@ -766,12 +770,14 @@ def rehearse_patch(
                     candidate_behavior["symbol_guard_comparison"], limit=limit,
                 )
             )
+        base_records = dict.fromkeys(claim_evidence_set) if claim_evidence_set else None
         review = run_workspace_review_context(
             repo=checkout, base_ref=sha, ref=sha, repository=label,
             index_dir=checkout.parent / "rehearsal-index", limit=limit,
             max_paths=len(paths), include_worktree=True, include_candidates=True,
             source_path=source_path, source_symbol=source_symbol,
             decision_focus=decision_focus,
+            _rehearsal_claim_records=base_records,
         )
         if (review["base_ref"] != sha or review["target_ref"] != sha
                 or set(review["review_scope"]["selected_paths"]) != set(paths)
@@ -971,6 +977,7 @@ def rehearse_patch(
                 _claim_evidence_rehearsal_context(
                     checkout, tracked, sha, label, claim_id, files, limit,
                     review["workspace_index"]["index_path"], shared_reader=shared_reader,
+                    base_records=base_records,
                 )
                 for claim_id in claim_evidence_set
             ]

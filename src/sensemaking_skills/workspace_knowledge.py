@@ -258,6 +258,31 @@ def _workspace_read_scope(
         yield scope, "built", source
 
 
+def _query_rehearsal_claim_records(
+    database: Path, repository: str, sha: str, claim_ids: tuple[str, ...],
+    limit: int, scope: _VerifiedRead,
+) -> dict[str, dict | None]:
+    """Read exact nominated BASE claims from one checked operand."""
+    records: dict[str, dict | None] = {}
+    for claim_id in claim_ids:
+        try:
+            query = query_knowledge(
+                database, repository=repository, target_ref=sha,
+                operation="explain", subject=claim_id, limit=limit,
+                _read_scope=scope,
+            )
+        except ValueError as exc:
+            if str(exc) != "claim id not found in selected revision; NOT ASSESSED":
+                raise
+            records[claim_id] = None
+        else:
+            record = next((row for row in query["claims"] if row["id"] == claim_id), None)
+            if record is None:
+                raise ValueError("exact claim evidence query omitted its requested subject")
+            records[claim_id] = record
+    return records
+
+
 def _normalize_path(text: str) -> str:
     value = text.replace("\\", "/")
     if value.startswith("./"):
@@ -722,6 +747,7 @@ def run_workspace_review_context(
     include_worktree: bool = False, explicit_paths: tuple[str, ...] = (),
     source_path: str | None = None, source_symbol: str | None = None,
     decision_focus: str | None = None,
+    _rehearsal_claim_records: dict[str, dict | None] | None = None,
 ) -> dict[str, Any]:
     """Review committed changes and optional working changes against BASE knowledge.
 
@@ -879,6 +905,11 @@ def run_workspace_review_context(
                 working_changed_paths=working_changed_paths if include_worktree else None,
                 _read_scope=scope,
             ) if decision_focus is not None else None)
+            if _rehearsal_claim_records is not None:
+                _rehearsal_claim_records.update(_query_rehearsal_claim_records(
+                    database, label, base_sha, tuple(_rehearsal_claim_records),
+                    limit, scope,
+                ))
         # The overlap operands are the committed diff and, only when selected,
         # actual working path names. All projections use the same BASE records.
         committed_overlap = dict(impact["workspace_impact"])
