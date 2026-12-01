@@ -18,6 +18,7 @@ sensemaking-skills journey guide --intent <intent>
 | `repository-changed` | Strategic Continuity |
 | `change-consequences` | change-impact-analysis |
 | `multi-repo-boundary` | multi-repository-strategic-analysis |
+| `intellectual-development` | using-sensemaking — [Intellectual Method Portfolio](intellectual-method-portfolio-v1.md) and its conditional integrated capability profiles |
 
 This reference is guidance only.
 

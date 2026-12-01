@@ -803,6 +803,19 @@ _GUIDE = {
             "surfaces or closure claims."
         ),
     },
+    "intellectual-development": {
+        "capability": "using-sensemaking",
+        "entry_point": (
+            "skills/using-sensemaking/references/"
+            "intellectual-method-portfolio-v1.md"
+        ),
+        "why": (
+            "The caller wants to understand, develop, or compose "
+            "intellectual methods and integrated cognitive capabilities. "
+            "Use the portfolio and its conditional composition profiles "
+            "under the existing controller."
+        ),
+    },
     "multi-repo-boundary": {
         "capability": "multi-repository-strategic-analysis",
         "entry_point": (

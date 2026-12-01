@@ -309,6 +309,7 @@ Use the ```journey``` family when the problem is no longer one missing layer but
 
 ```text
 sensemaking-skills journey guide --intent repository-future
+sensemaking-skills journey guide --intent intellectual-development
 sensemaking-skills journey context --profile strategic --strategy-artifact artifacts/strategic_repository_analysis.md
 sensemaking-skills journey inspect --manifest artifacts/decision_journey.md --strategy-artifact artifacts/strategic_repository_analysis.md --workspace /path/to/CMP-1
 sensemaking-skills journey delta --artifact artifacts/strategic_decision_delta.md --before /path/to/sra-1.md --after /path/to/sra-2.md

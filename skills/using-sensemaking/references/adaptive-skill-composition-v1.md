@@ -6,8 +6,9 @@ results feed back, and what a specialist returns. This reference belongs to the
 distributed `using-sensemaking` Skill. It is guidance for one semantic
 controller, not a router, pipeline, planner or new artifact.
 
-**Load when:** choosing, sequencing or interpreting specialist reasoning, or a
-specialist has just returned.
+**Load when:** choosing, sequencing or interpreting method/specialist
+composition, a specialist has just returned, or integrated cognitive
+capability development is explicitly warranted.
 **Skip when:** the next action is a single obvious step.
 
 ## 1. Activity owners
