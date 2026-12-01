@@ -1,0 +1,120 @@
+name: Actual capability-centered beneficiary re-entry (execution only)
+on:
+  push:
+    branches: [claude/actual-capability-centered-beneficiary-reentry-20261201]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: "63d1327ee2133f9956bccdf6edd1c694f9f699cf"
+      IMPLEMENTATION: "d081fe5fec31a87f5c09044ac74472672e6c25d5"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Recover actual historical capability horizons in a returning handoff
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install "click==8.5.1" "PyYAML==6.0.4"
+          git worktree add --detach "$RUNNER_TEMP/fixed-target" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/old-source" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/new-source" "$IMPLEMENTATION"
+          python - <<'PY'
+          import json,os,subprocess,sys
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"fixed-target"
+          old=root/"old-source"
+          new=root/"new-source"
+          output=root/"handoff"
+          target_ref=os.environ["BASE"]
+          cap="cap:goal-oriented-opportunity-evolution"
+          goal="goal:compounding-product-knowledge"
+          poss="poss:capability-origin-developmental-discovery"
+          receipts=["2026-11-30-proactive-maximalism-three-epic-reconciliation.session.yaml","2026-12-01-integrated-intellectual-method-development.session.yaml","2026-12-01-use-driven-decision-context.session.yaml"]
+          addresses=[".sensemaking/knowledge/development-driven-opportunity-reconsideration.json#"+cap,".sensemaking/knowledge/product.json#"+goal]
+          expected=["db84f8d86bab58c26e8bf45a2830edaae6d95737","7ae01fc5401a6830e41db42aa362ad7ec97dc2c6","4cddb88750177991739ff587cfef02b6a14bdb9c"]
+          driver="""import json,sys
+          from sensemaking_skills.semantic_architecture import knowledge_store as store
+          from sensemaking_skills.cli import main
+          original=store._snapshot_payloads
+          events=[]
+          def measured(conn,repository,target_ref):
+              snap,payloads=original(conn,repository,target_ref)
+              events.append({"ref":target_ref,"rows":len(payloads["claims"])+len(payloads["relations"])})
+              return snap,payloads
+          store._snapshot_payloads=measured
+          try:
+              main()
+          finally:
+              print("MEASURED_READS="+json.dumps(events),file=sys.stderr)
+          """
+          def invoke(source,args,error=None):
+              env={**os.environ,"PYTHONPATH":str(source/"src"),"PYTHONDONTWRITEBYTECODE":"1","XDG_CACHE_HOME":str(root/"cache")}
+              p=subprocess.run([sys.executable,"-c",driver,*args,"--json"],cwd=source,env=env,text=True,capture_output=True)
+              if error:
+                  assert p.returncode!=0 and error in p.stderr,(p.returncode,p.stderr,p.stdout[-1000:])
+                  return
+              assert p.returncode==0,(p.stderr,p.stdout[-1500:])
+              lines=[l for l in p.stderr.splitlines() if l.startswith("MEASURED_READS=")]
+              assert len(lines)==1,p.stderr
+              return json.loads(p.stdout),json.loads(lines[0].split("=",1)[1])
+          def handoff(source,*,focused=False,goal_focused=True,command="handoff",selected=addresses,indexed=True,error=None,focus_id=cap):
+              flags=[v for name in receipts for v in ("--resume-from",".sensemaking/receipts/"+name)]
+              claim_flags=[v for name in selected for v in ("--resume-claim",name)]
+              return invoke(source,[command,"--repo",str(target),"--output",str(output),"--package-skill","--question","How did the possible futures of goal-oriented opportunity evolution change?","--compare-resume",*flags,*claim_flags,*(["--compare-resume-knowledge"] if indexed else []),*(["--resume-goal-opportunity-focus",goal] if goal_focused else []),*(["--resume-capability-opportunity-focus",focus_id] if focused else [])],error)
+          handoff(old)
+          before,old_reads=handoff(old)
+          unchanged,new_reads=handoff(new)
+          assert before["continuity"]==unchanged["continuity"]
+          assert before["prompt"]==unchanged["prompt"] or before["prompt"].replace(str(old),str(new))==unchanged["prompt"]
+          assert len(old_reads)==len(new_reads)==4
+          focused,focus_reads=handoff(new,focused=True)
+          assert len(focus_reads)==4 and focus_reads==new_reads
+          markdown=(output/"handoff.md").read_text()
+          assert "### Capability-centered developmental continuity" in markdown
+          assert "TARGET origin-only 1, prerequisite-only 1, both 0." in markdown
+          assert "capability_opportunity_evolution" in focused["prompt"]
+          assert "Goal-oriented developmental continuity" in focused["prompt"]
+          raw=focused["continuity"]
+          indexed=raw["indexed_claim_evolution"]
+          prior=unchanged["continuity"]
+          assert raw["revision_comparison"]==prior["revision_comparison"]
+          assert raw["selected_receipts"]==prior["selected_receipts"]
+          assert raw["selected_claims"]==prior["selected_claims"]
+          pairs=indexed["comparisons"]
+          assert indexed["capability_opportunity_focus"]==cap
+          assert [p["base_ref"] for p in pairs]==expected and all(p["status"]=="OBSERVED" for p in pairs),pairs
+          observations=[]
+          for item,previous in zip(pairs,prior["indexed_claim_evolution"]["comparisons"]):
+              b=item["base_ref"]
+              q,_=invoke(new,["semantic","workspace-changes","--repo",str(target),"--base-ref",b,"--ref",target_ref,"--limit","25","--claim-set-focus",cap,"--claim-set-focus",goal,"--goal-opportunity-focus",goal,"--include-goal-capability-evolution","--capability-opportunity-focus",cap])
+              v=item["capability_opportunity_evolution"]
+              assert v==q["capability_opportunity_evolution"]
+              assert item["evolution"]==previous["evolution"]==q["claim_set_evolution"]
+              assert item["goal_opportunity_evolution"]==previous["goal_opportunity_evolution"]==q["goal_opportunity_evolution"]
+              assert item["base_index"]==previous["base_index"] and item["target_index"]==previous["target_index"]
+              entry=next(x for x in v["entered"] if x["claim_id"]==poss)
+              assert entry["before"]["presence"]=="ABSENT_FROM_INDEX"
+              assert entry["after"]["role"]=="ORIGIN_ONLY"
+              assert len(entry["after"]["origin_relations"])==1 and not entry["after"]["prerequisite_relations"]
+              assert not v["action_authorized"] and not v["semantic_truth_established"]
+              observations.append({"base":b,"counts":v["counts"],"target_roles":v["target_role_counts"],"entry_role":entry["after"]["role"],"witness":entry["after"]["origin_relations"][0]["id"],"omitted":v["omitted"]})
+          alias,alias_reads=handoff(new,focused=True,command="analyze")
+          assert alias["continuity"]==focused["continuity"] and alias_reads==focus_reads
+          handoff(new,focused=True,goal_focused=False,selected=[addresses[1]],error="explicitly nominated committed capability")
+          handoff(new,focused=True,goal_focused=False,focus_id=goal,error="explicitly nominated committed capability")
+          handoff(new,focused=True,goal_focused=False,indexed=False,error="requires --compare-resume-knowledge")
+          for source in (target,old,new):
+              assert not subprocess.check_output(["git","-C",str(source),"status","--porcelain"]).strip()
+          print("ACTUAL_CAPABILITY_CENTERED_REENTRY="+json.dumps({"base":target_ref,"implementation":os.environ["IMPLEMENTATION"],"cases":observations,"equal_legacy_continuity":True,"literal_receipts_claims_equal":True,"direct_composed_projections_equal":9,"complete_read_count":len(focus_reads),"no_extra_reads":focus_reads==new_reads,"markdown_and_prompt":True,"alias_equal":True,"refusals":3,"clean_checkouts":3}),flush=True)
+          PY
