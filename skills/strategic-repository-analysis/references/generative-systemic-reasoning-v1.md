@@ -98,6 +98,12 @@ use [Generative Causal and Mechanism Reasoning](generative-causal-mechanism-reas
 A joint configuration can support a useful prospective choice without isolating
 causal contributions; compare only the contrasts that would change that choice.
 
+When a useful interaction undermines another condition of its own value,
+or opposing demands are mutually conditioning, apply
+[Dialectical and Contradiction Reasoning](dialectical-contradiction-reasoning-v1.md)
+if transforming their arrangement could change the decision. Do not force a
+contradiction or assume its resolution; preserve residual costs and constraints.
+
 ## 4. Turn systemic consequences into new possibilities
 
 Reason forward from the changed configuration and backward from the desired

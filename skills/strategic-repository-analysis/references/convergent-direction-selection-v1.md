@@ -31,6 +31,13 @@ Compare targets at the same evaluative level under a declared frame. Explain mea
 
 Synthesis is permissible, not mandatory: if a composite option genuinely changes the desired end or consequences, describe the distinct combined outcome, conditional interaction, original constituents and newly incurred tradeoffs *before* assessing it. A list of positive features does not inherit the component candidates' benefits automatically.
 
+When the comparison turns on an apparent false dilemma or a genuine
+systemic tension whose underlying arrangement may be revisable, use
+[Dialectical and Contradiction Reasoning](dialectical-contradiction-reasoning-v1.md)
+only if it could generate a materially different option. Compare the new
+configuration with preservation and explicit priority/tradeoff choices;
+do not prefer synthesis merely because it combines earlier concerns.
+
 ## 4. Determine what kind of result actually occurred
 
 | Result | What can be claimed | What must not be inferred |
