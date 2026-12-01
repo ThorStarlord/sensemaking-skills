@@ -68,7 +68,7 @@ sensemaking-skills setup-skills --target opencode --scope user
 sensemaking-skills setup-skills --target claude --scope project --project-root /path/to/repo
 ```
 
-Use `--dry-run` to preview. Divergent installed Skill trees are preserved unless `--force` is explicit. After upgrading the package, `--update` replaces only the copies that are unchanged since `setup-skills` recorded installing them (from a Git checkout, also unrecorded copies identical to a committed version); see [INSTALLATION.md](INSTALLATION.md#updating-installed-skills). Each replacement is staged and verified before the existing Skill is moved; ordinary publication errors attempt to restore the prior directory. See the [recoverable installation guidance](INSTALLATION.md#updating-installed-skills) for failure and recovery boundaries.
+Use `--dry-run` to preview. Divergent installed Skill trees are preserved unless `--force` is explicit. After upgrading the package, `--update` replaces only the copies that are unchanged since `setup-skills` recorded installing them (from a Git checkout, also unrecorded copies identical to a committed version). Each replacement is staged and verified before the existing Skill is moved; ordinary publication errors attempt to restore the prior directory. See the [recoverable installation guidance](INSTALLATION.md#updating-installed-skills) for failure and recovery boundaries.
 
 With no `--profile` flag, every packaged Skill is installed (52), as before. To install a smaller, dependency-closed set:
 

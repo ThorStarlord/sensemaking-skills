@@ -543,9 +543,9 @@ def _publish_skill_tree(
     If rollback cannot restore the old name, retain the recovery directory.
     Return a warning only when publication succeeded but cleanup failed.
     """
-    dest_skill.parent.mkdir(parents=True, exist_ok=True)
     if dest_skill.parent.resolve().is_relative_to(src_skill.resolve()):
         raise OSError("installation staging would be inside the source Skill tree")
+    dest_skill.parent.mkdir(parents=True, exist_ok=True)
     if _is_link_like(dest_skill) or (dest_skill.exists() and not dest_skill.is_dir()):
         raise OSError(f"destination is not a regular Skill directory: {dest_skill}")
     had_previous = dest_skill.exists()
