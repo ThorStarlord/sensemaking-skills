@@ -1,0 +1,115 @@
+name: Actual integrated portable beneficiary development
+on:
+  push:
+    branches: [verify/portable-beneficiary-entry-integrated-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact VCS revision and exercise actual continuity, method and identity
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/beneficiary"
+          "$RUNNER_TEMP/beneficiary/bin/python" -m pip install "git+file://$GITHUB_WORKSPACE@af2c055f09a1a90d99e94874ca3d3ca877bc0303"
+          git worktree add --detach "$RUNNER_TEMP/actual-target" fa934897f7cd5eef3a16dfd81728710f9e51f9c8
+          cd "$RUNNER_TEMP"
+          beneficiary/bin/python - <<'PY'
+          import os, subprocess, json, sys, shutil
+          from pathlib import Path
+          from importlib import metadata
+          from sensemaking_skills.first_use import prepare_handoff
+          from sensemaking_skills.setup_skills import get_package_skills_dir
+          from sensemaking_skills.workspace_knowledge import run_method_context, run_workspace_query
+          root=Path(os.environ["RUNNER_TEMP"])
+          source=Path(os.environ["GITHUB_WORKSPACE"])
+          target=root/"actual-target"
+          revision="af2c055f09a1a90d99e94874ca3d3ca877bc0303"
+          target_ref="fa934897f7cd5eef3a16dfd81728710f9e51f9c8"
+          receipt=".sensemaking/receipts/2026-11-30-proactive-maximalism-three-epic-reconciliation.session.yaml"
+          goal="goal:domain-general-cognitive-development"
+          lesson="lesson:conditional-method-2026-11-28-fixed-target-comparison"
+          direct=json.loads(metadata.distribution("sensemaking-skills").read_text("direct_url.json"))
+          assert direct["vcs_info"]["commit_id"]==revision
+          version=subprocess.check_output([sys.executable,"-m","sensemaking_skills.cli","--version"],text=True)
+          assert revision in version
+          pkg=get_package_skills_dir()
+          witness=pkg.parent/"skill_source_witness.json"
+          record=json.loads(witness.read_text())
+          def git(*args):
+              return subprocess.check_output(["git","-C",str(source),*args],text=True).strip()
+          assert record["source_commit"]==revision
+          assert record["skill_tree"]==git("rev-parse",revision+":skills")
+          assert record["entry_skill_tree"]==git("rev-parse",revision+":skills/using-sensemaking")
+          print("ACTUAL_BUILD_RECORD_GIT_TREE_IDS",record["skill_tree"],record["entry_skill_tree"])
+          opts=dict(package_skill=True,resume_from=(receipt,),resume_claims=(".sensemaking/knowledge/product.json#"+goal,),compare_resume=True,compare_resume_knowledge=True,resume_goal_opportunity_focus=goal)
+          p=prepare_handoff(target,root/"handoff",expected_source_ref=revision,**opts)
+          exp=p["source_expectation"]
+          assert exp["status"]=="MATCHES_BUILD_RECORDED_TREE" and exp["committed_tree_comparison"]=="NOT_AVAILABLE",exp
+          assert exp["build_tree_comparison"]["package_tree_status"]=="MATCH"
+          assert exp["build_tree_comparison"]["selected_entry_tree_status"]=="MATCH"
+          assert p["installed_skill"]["loaded_skill_identity"]=="NOT_OBSERVED"
+          assert "build record is not" in p["prompt"].lower()
+          print("ACTUAL_PORTABLE_EXPECTED_REF",exp)
+          comp=p["continuity"]["indexed_claim_evolution"]["comparisons"][0]
+          assert comp["status"]=="OBSERVED"
+          assert comp["goal_opportunity_evolution"]["counts"]=={"base_members":29,"target_members":30,"entered":1,"exited":0,"changed":0,"unchanged":29}
+          print("ACTUAL_RETURNING_GOAL_EVIDENCE",comp["goal_opportunity_evolution"]["counts"])
+          plain=prepare_handoff(target,root/"plain",**opts)
+          assert plain["continuity"]==p["continuity"]
+          assert "build_tree_comparison" not in plain["source_expectation"]
+          method=run_method_context(repo=target,ref=target_ref,question="Compare installed implementation revisions while holding a real target fixed",nominated_lesson_ids=(lesson,))
+          assert method["nominated_methods"]["results"][0]["status"]=="PROJECTED"
+          print("ACTUAL_METHOD_REENTRY",lesson)
+          opportunity=run_workspace_query(repo=target,ref=target_ref,operation="explain",subject="poss:development-driven-opportunity-reconsideration",limit=100)
+          assert "cap:goal-oriented-developmental-continuity" in {c["id"] for c in opportunity["claims"]}
+          print("ACTUAL_REVIEWED_KNOWLEDGE_REENTRY",len(opportunity["claims"]))
+          args=[sys.executable,"-m","sensemaking_skills.cli","validate","--artifact",str(target/receipt),"--target-repo",str(target),"--json"]
+          validated=subprocess.run(args,capture_output=True,text=True)
+          assert validated.returncode==0,validated.stdout+validated.stderr
+          print("ACTUAL_PACKAGED_RECEIPT_VALIDATOR_PASS")
+          other=prepare_handoff(target,root/"other-ref",package_skill=True,expected_source_ref=target_ref)
+          assert other["source_expectation"]["status"]=="NOT_ESTABLISHED"
+          assert other["source_expectation"]["build_tree_comparison"]["status"]=="DIFFERENT_BUILD_REF"
+          # A real copied entry, outside any shared host install.
+          selected=root/"explicit-skills"/"using-sensemaking"
+          shutil.copytree(pkg/"using-sensemaking",selected)
+          installed=prepare_handoff(target,root/"explicit",skill_path=selected,expected_source_ref=revision)
+          assert installed["source_expectation"]["status"]=="MATCHES_BUILD_RECORDED_TREE"
+          file=selected/"SKILL.md"
+          file.write_bytes(file.read_bytes()+b"\n")
+          modified=prepare_handoff(target,root/"modified-entry",skill_path=selected,expected_source_ref=revision)
+          assert modified["source_expectation"]["status"]=="DIFFERS_FROM_BUILD_RECORDED_TREE"
+          assert modified["source_expectation"]["build_tree_comparison"]["package_tree_status"]=="MATCH"
+          sibling=pkg/"repository-semantic-steward"/"SKILL.md"
+          before=sibling.read_bytes()
+          try:
+              sibling.write_bytes(before+b"\n")
+              mixed=prepare_handoff(target,root/"modified-sibling",package_skill=True,expected_source_ref=revision)
+              assert mixed["source_expectation"]["status"]=="MATCHES_BUILD_RECORDED_TREE"
+              assert mixed["source_expectation"]["build_tree_comparison"]["package_tree_status"]=="DIFFERS"
+              assert "full packaged Skill tree is not established" in mixed["prompt"]
+          finally:
+              sibling.write_bytes(before)
+          raw=witness.read_bytes()
+          try:
+              witness.write_text("{}",encoding="utf-8")
+              invalid=prepare_handoff(target,root/"invalid",package_skill=True,expected_source_ref=revision)
+              assert invalid["source_expectation"]["status"]=="NOT_ESTABLISHED"
+              assert invalid["source_expectation"]["build_tree_comparison"]["status"]=="INVALID_BUILD_RECORD"
+              witness.unlink()
+              missing=prepare_handoff(target,root/"missing",package_skill=True,expected_source_ref=revision)
+              assert missing["source_expectation"]["status"]=="NOT_ESTABLISHED"
+              assert missing["source_expectation"]["build_tree_comparison"]["status"]=="NOT_AVAILABLE"
+          finally:
+              witness.write_bytes(raw)
+          assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
+          print("ACTUAL_PORTABLE_SOURCE_BOUNDARIES",5,"TARGET_UNCHANGED")
+          PY
