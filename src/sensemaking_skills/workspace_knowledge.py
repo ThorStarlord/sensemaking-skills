@@ -33,7 +33,7 @@ from .semantic_architecture.knowledge_sources import (
 )
 from .semantic_architecture.knowledge_store import (
     _VerifiedRead, _verified_read_scope, method_context_reader, query_context_paths,
-    query_knowledge, query_review_projections, store_snapshot,
+    query_decision_review_focus, query_knowledge, query_review_projections, store_snapshot,
 )
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
 from .semantic_architecture.possibility_revisit import build_candidate_reconsiderations
@@ -721,6 +721,7 @@ def run_workspace_review_context(
     pr_merge_base: bool = False, include_candidates: bool = False,
     include_worktree: bool = False, explicit_paths: tuple[str, ...] = (),
     source_path: str | None = None, source_symbol: str | None = None,
+    decision_focus: str | None = None,
 ) -> dict[str, Any]:
     """Review committed changes and optional working changes against BASE knowledge.
 
@@ -737,6 +738,8 @@ def run_workspace_review_context(
     """
     if not 1 <= limit <= 100 or not 0 <= depth <= 4 or not 1 <= max_paths <= 32:
         raise ValueError("review-context requires limit 1..100, depth 0..4 and max-paths 1..32")
+    if decision_focus is not None and not ID_PATTERN.fullmatch(decision_focus):
+        raise ValueError("--decision-focus requires an exact decision claim identifier")
     requested: tuple[str, ...] = ()
     if explicit_paths:
         if not 1 <= len(explicit_paths) <= 32:
@@ -869,6 +872,13 @@ def run_workspace_review_context(
                 working_changed_paths=working_changed_paths if include_worktree else None,
                 include_candidates=include_candidates, _read_scope=scope,
             )
+            focused_decision = (query_decision_review_focus(
+                database, repository=label, target_ref=base_sha,
+                decision_id=decision_focus, limit=limit,
+                committed_changed_paths=committed_changed_paths,
+                working_changed_paths=working_changed_paths if include_worktree else None,
+                _read_scope=scope,
+            ) if decision_focus is not None else None)
         # The overlap operands are the committed diff and, only when selected,
         # actual working path names. All projections use the same BASE records.
         committed_overlap = dict(impact["workspace_impact"])
@@ -1016,6 +1026,11 @@ def run_workspace_review_context(
         },
         "semantic_truth_established": False, "action_authorized": False,
     }
+    if focused_decision is not None:
+        packet["decision_focus"] = focused_decision
+        packet["review_scope"]["decision_focus_id"] = decision_focus
+        packet["explicit_limits"].extend(focused_decision["limits"])
+        packet["truncated"] = bool(packet["truncated"] or focused_decision["truncated"])
     if include_candidates:
         reconsiderations = build_candidate_reconsiderations(
             root, base_sha, sha, combined_changed_paths, limit=limit,

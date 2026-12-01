@@ -404,6 +404,122 @@ def _authored_fields(record: dict) -> dict | None:
 
 
 
+def decision_review_focus(
+    claims: Mapping[str, dict], relations: tuple[dict, ...], *,
+    decision_id: str, committed_changed_paths: frozenset[str],
+    working_changed_paths: frozenset[str] | None = None, limit: int = 25,
+) -> dict:
+    """Bounded explicit decision evidence routes over one checked BASE snapshot."""
+    if not 1 <= limit <= 100:
+        raise ValueError("decision review limit must be 1..100")
+    root = claims.get(decision_id)
+    if root is None or root.get("kind") != "decision" or _authored_pack(root) is None:
+        raise ValueError("decision focus requires an exact Git-authored decision at BASE; NOT ASSESSED")
+
+    edges = sorted((r for r in relations if _authored_pack(r) is not None),
+                   key=lambda r: r["id"])
+    direct: list[tuple[str, dict]] = []
+    incoming_observations: dict[str, list[dict]] = {}
+    for edge in edges:
+        subject, obj = edge["subject"], edge["object"]
+        if decision_id in (subject, obj):
+            other = obj if subject == decision_id else subject
+            if other != decision_id and other in claims:
+                direct.append((other, edge))
+        if (edge["predicate"] in {"references", "contradicts", "learned_from"}
+                and subject != obj and subject in claims and obj in claims
+                and claims[subject].get("kind") == "observation"
+                and _authored_pack(claims[subject]) is not None):
+            incoming_observations.setdefault(obj, []).append(edge)
+
+    # The first expansion follows only evidence about a direct candidate;
+    # the second follows observation-to-observation links, not arbitrary
+    # additional graph neighborhoods. Each emitted route carries its own
+    # actual relation witnesses, even when direct rows are display-limited.
+    anchors = {"alternative", "capability", "opportunity", "hypothesis"}
+    observation_routes: list[dict] = []
+    route_count = 0
+    observation_ids: set[str] = set()
+    claim_ids = {decision_id, *(other for other, _ in direct)}
+    relation_ids = {edge["id"] for _, edge in direct}
+    first: list[tuple[str, dict, dict]] = []
+
+    def add_route(anchor: str, path: list[dict]) -> None:
+        nonlocal route_count
+        identifier = path[-1]["subject"]
+        route_count += 1
+        observation_ids.add(identifier)
+        claim_ids.add(identifier)
+        relation_ids.update(edge["id"] for edge in path)
+        if len(observation_routes) < limit:
+            observation_routes.append({
+                "anchor_id": anchor,
+                "observation": claims[identifier],
+                "relation_path": path,
+                "hop_count": len(path),
+            })
+
+    for anchor, edge in direct:
+        kind = claims[anchor].get("kind")
+        if kind not in anchors and kind != "observation":
+            continue
+        for incoming in incoming_observations.get(anchor, []):
+            add_route(anchor, [edge, incoming])
+            if kind in anchors:
+                first.append((anchor, edge, incoming))
+    for anchor, edge, incoming in first:
+        intermediate = incoming["subject"]
+        for followup in incoming_observations.get(intermediate, []):
+            if followup["subject"] != anchor:
+                add_route(anchor, [edge, incoming, followup])
+
+    selected = [("claim", claims[key]) for key in sorted(claim_ids)]
+    selected.extend(("relation", edge) for edge in edges if edge["id"] in relation_ids)
+
+    def overlap(changed_paths: frozenset[str]) -> dict:
+        affected, missing, mechanical = _source_overlap(selected, changed_paths, frozenset())
+        return {
+            "changed_path_total": len(changed_paths),
+            "record_count": len(selected),
+            "affected_record_count": len(affected),
+            "affected_records": affected[:limit],
+            "affected_records_omitted": max(0, len(affected) - limit),
+            "without_fingerprints": missing,
+            "mechanical_records": mechanical,
+            "overlay_indexed": False,
+        }
+
+    committed = overlap(committed_changed_paths)
+    working = overlap(working_changed_paths) if working_changed_paths is not None else None
+    return {
+        "decision": root,
+        "direct_context": [
+            {"record": claims[other], "relation": edge} for other, edge in direct[:limit]
+        ],
+        "direct_relation_count": len(direct),
+        "direct_relations_omitted": max(0, len(direct) - limit),
+        "observation_routes": observation_routes,
+        "observation_route_count": route_count,
+        "observation_routes_omitted": route_count - len(observation_routes),
+        "distinct_routed_observation_count": len(observation_ids),
+        "committed_source_overlap": committed,
+        "working_source_overlap": working,
+        "truncated": bool(len(direct) > limit or route_count > limit
+                          or committed["affected_records_omitted"]
+                          or (working and working["affected_records_omitted"])),
+        "semantic_truth_established": False,
+        "reconsideration_established": False,
+        "action_authorized": False,
+        "limits": [
+            "Exact Git-authored BASE decision and its explicit authored direct incident relations. Direct neighbors are indexed records, not inferred rationale.",
+            "Incoming authored observation references/contradicts/learned_from via direct alternative, capability, opportunity or hypothesis, with one further incoming observation hop; a direct observation admits one follow-up. No other traversal.",
+            "Direct relations and extended observation routes have independent display bounds. Each route retains its actual directed relation records; multiple routes do not make an observation independent or prove chronology, causation or current assessment standing.",
+            "Source overlap covers the selected bounded-depth neighborhood before display limits using BASE fingerprints and caller-observed changed path names. It is not evidence of invalidity, changed behavior or a complete repository review.",
+            "A missing route is not proof that evidence is absent. The agent owns interpretation, currentness, reconsideration, selection and authority.",
+        ],
+    }
+
+
 def assess_current_authored_record(
     indexed: dict, *, record_type: str, current_pack: object,
 ) -> dict:

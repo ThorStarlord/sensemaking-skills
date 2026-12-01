@@ -132,6 +132,8 @@ contexts are not compared as empty inventories. Authored intent remains
 BASE-only. No worktree source bytes, runtime dependency, coverage, change
 safety or semantic impact is inferred.
 
+When the engineering review materially depends on a retained Git-authored decision, add `--decision-focus ID` to the existing review command. Inspect the exact BASE decision, direct authored neighbors, bounded observation routes and scoped source overlap together. Follow original evidence and conditions before reaffirming or reopening the decision; multiple routes to one observation do not establish independent support. This is optional evidence preparation, not another review stage or a selection mechanism.
+
 ## What the output adds
 
 The existing `context` section remains the authored view: ownership,
