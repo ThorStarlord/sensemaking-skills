@@ -1103,6 +1103,139 @@ def _retained_required_capability_evolution(
     }
 
 
+def capability_opportunity_evolution(
+    previous_claims: Mapping[str, dict], current_claims: Mapping[str, dict],
+    previous_relations: Mapping[str, dict], current_relations: Mapping[str, dict],
+    *, limit: int, capability: str,
+) -> dict:
+    """Compare one authored capability's explicit origin and prerequisite roles."""
+    if not 1 <= limit <= 250 or not ID_PATTERN.fullmatch(capability):
+        raise ValueError("capability opportunity evolution requires an exact capability ID and limit 1..250")
+
+    def presence(records: Mapping[str, dict], identifier: str, kind: str) -> str:
+        row = records.get(identifier)
+        if row is None:
+            return "ABSENT_FROM_INDEX"
+        if _authored_pack(row) is None:
+            return "NON_AUTHORED_INDEXED"
+        return "AUTHORED_" + kind.upper() if row["kind"] == kind else "AUTHORED_OTHER_KIND"
+
+    def record_view(records: Mapping[str, dict], identifier: str, kind: str) -> dict:
+        state = presence(records, identifier, kind)
+        return {"presence": state, "record": records[identifier] if state == "AUTHORED_" + kind.upper() else None}
+
+    def roles(records: Mapping[str, dict], relations: Mapping[str, dict]) -> dict:
+        if presence(records, capability, "capability") != "AUTHORED_CAPABILITY":
+            return {}
+        result: dict[str, dict[str, dict]] = {}
+        for edge in relations.values():
+            if (edge["predicate"] in {"derived_from", "requires_capability"}
+                    and edge["object"] == capability and _authored_pack(edge) is not None
+                    and presence(records, edge["subject"], "opportunity") == "AUTHORED_OPPORTUNITY"):
+                result.setdefault(edge["subject"], {})[edge["id"]] = edge
+        return result
+
+    def role(edges: Mapping[str, dict]) -> str:
+        predicates = {row["predicate"] for row in edges.values()}
+        if predicates == {"derived_from", "requires_capability"}:
+            return "BOTH"
+        if "derived_from" in predicates:
+            return "ORIGIN_ONLY"
+        if "requires_capability" in predicates:
+            return "PREREQUISITE_ONLY"
+        return "OUTSIDE_CAPABILITY_SCOPE"
+
+    def authored_change(old: dict | None, new: dict | None) -> bool | None:
+        if old is None or new is None or _authored_pack(old) is None or _authored_pack(new) is None:
+            return None
+        return _authored_fields(old) != _authored_fields(new)
+
+    def side(records: Mapping[str, dict], identifier: str, edges: Mapping[str, dict]) -> dict:
+        view = {**record_view(records, identifier, "opportunity"), "role": role(edges)}
+        for predicate, label in (("derived_from", "origin"), ("requires_capability", "prerequisite")):
+            rows = [edge for _, edge in sorted(edges.items()) if edge["predicate"] == predicate]
+            visible = rows[:min(limit, 8)]
+            view[label + "_relations"] = visible
+            view[label + "_relation_total"] = len(rows)
+            view[label + "_relation_omitted"] = len(rows) - len(visible)
+        return view
+
+    before = record_view(previous_claims, capability, "capability")
+    after = record_view(current_claims, capability, "capability")
+    if "AUTHORED_CAPABILITY" not in {before["presence"], after["presence"]}:
+        raise ValueError("capability opportunity focus must identify an authored capability at BASE or TARGET")
+    old_members = roles(previous_claims, previous_relations)
+    new_members = roles(current_claims, current_relations)
+    groups: dict[str, list[dict]] = {"entered": [], "exited": [], "changed": []}
+    unchanged = 0
+    transition_counts: dict[str, dict[str, int]] = {}
+    for identifier in sorted(old_members.keys() | new_members.keys()):
+        old, new = old_members.get(identifier, {}), new_members.get(identifier, {})
+        old_role, new_role = role(old), role(new)
+        transitions = transition_counts.setdefault(old_role, {})
+        transitions[new_role] = transitions.get(new_role, 0) + 1
+        identity_changed = old.keys() != new.keys()
+        shared_fields_changed = any(
+            _authored_fields(old[key]) != _authored_fields(new[key])
+            for key in old.keys() & new.keys()
+        )
+        record_changed = authored_change(previous_claims.get(identifier), current_claims.get(identifier))
+        role_changed = old_role != new_role
+        if old and new and not (role_changed or identity_changed or shared_fields_changed or record_changed):
+            unchanged += 1
+            continue
+        group = "entered" if not old else "exited" if not new else "changed"
+        groups[group].append({
+            "claim_id": identifier,
+            "before": side(previous_claims, identifier, old),
+            "after": side(current_claims, identifier, new),
+            "role_changed": role_changed,
+            "relation_identity_changed": identity_changed,
+            "shared_relation_authored_fields_changed": shared_fields_changed,
+            "opportunity_authored_fields_changed": record_changed,
+        })
+    visible_groups = {name: rows[:limit] for name, rows in groups.items()}
+    omitted = {name: len(rows) - len(visible_groups[name]) for name, rows in groups.items()}
+
+    def role_counts(members: Mapping[str, dict]) -> dict:
+        counts = {name: 0 for name in ("ORIGIN_ONLY", "PREREQUISITE_ONLY", "BOTH")}
+        for edges in members.values():
+            counts[role(edges)] += 1
+        return counts
+
+    witness_truncated = any(
+        row[direction][label + "_relation_omitted"]
+        for rows in visible_groups.values() for row in rows
+        for direction in ("before", "after") for label in ("origin", "prerequisite")
+    )
+    return {
+        "scope": "ONE_AUTHORED_CAPABILITY_EXPLICIT_OPPORTUNITY_ORIGIN_AND_PREREQUISITE_ROLES",
+        "capability": {
+            "id": capability, "before": before, "after": after,
+            "authored_fields_changed": authored_change(before["record"], after["record"]),
+        },
+        **visible_groups,
+        "counts": {
+            "base_members": len(old_members), "target_members": len(new_members),
+            **{name: len(rows) for name, rows in groups.items()}, "unchanged": unchanged,
+        },
+        "base_role_counts": role_counts(old_members),
+        "target_role_counts": role_counts(new_members),
+        "role_transitions": transition_counts,
+        "omitted": omitted,
+        "truncated": bool(any(omitted.values()) or witness_truncated),
+        "semantic_truth_established": False, "implementation_verified": False,
+        "action_authorized": False,
+        "explicit_limits": [
+            "Only Git-authored opportunity and capability records with explicit outgoing derived_from or requires_capability relations to the exact capability are included. Origin and prerequisite are different documentary roles; either or both may be authored.",
+            "Entered/exited are role-scope membership changes, not global creation/deletion. Each side reports indexed authored record presence separately; OUTSIDE_CAPABILITY_SCOPE is not proof of global absence or lack of a dependency.",
+            "Changed retained members differ in role, relation IDs, shared authored relation fields or authored opportunity fields. Pack fingerprint-only changes do not establish a delta; consult ordinary change classification for source drift.",
+            "All membership and role transitions are counted before independently bounding entered/exited/changed lists. Each displayed side includes at most eight witnesses per role, or the smaller requested limit. Unchanged members are counted, not listed.",
+            "No inferred emergence, causal enablement, necessity, semantic consequences, feasibility, ranking, realization, strategic revision or authorization.",
+        ],
+    }
+
+
 def goal_opportunity_evolution(
     previous_claims: Mapping[str, dict], current_claims: Mapping[str, dict],
     previous_relations: Mapping[str, dict], current_relations: Mapping[str, dict],

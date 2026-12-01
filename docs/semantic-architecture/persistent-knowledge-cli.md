@@ -553,6 +553,35 @@ agent-owned judgment; an unchanged statement is not automatically current.
 
 For several related decisions, capabilities or opportunities, repeat `--claim-set-focus ID` (1..5 distinct IDs, with `--json`) instead of `--claim-focus`. The `claim_set_evolution` section compares the union of the nominated direct authored neighborhoods over the same two verified indexes, with every focus before display limits. It retains direct edges between nominated claims and deduplicates shared incident relations and external linked claims; linked records disclose which nominated IDs link to them on each side. Missing or non-authored IDs on both sides are individually unassessed, not a refusal of the remaining focus set. Added/removed, scope membership, source fingerprints, omissions and no-semantic-verdict limits retain the existing kernel's meaning. The default and single-focus behavior remain unchanged. This is not a transitive impact or ranking query. A returning handoff may explicitly request the same composed projection with `--compare-resume-knowledge` for already anchored selected receipt revisions.
 
+### Capability-centered opportunity evolution
+
+When a returning development agent starts with a concrete capability rather
+than a goal, compare how its explicitly authored futures changed:
+
+```bash
+sensemaking-skills semantic workspace-changes --repo . \
+  --base-ref OLD --ref NEW \
+  --capability-opportunity-focus cap:ID --json
+```
+
+The optional `capability_opportunity_evolution` compares the same two checked
+committed indexes as ordinary changes. Only Git-authored opportunities and
+capability with explicit `derived_from` (origin) or `requires_capability`
+(prerequisite) relations are considered. Each candidate is counted once, with
+`ORIGIN_ONLY`, `PREREQUISITE_ONLY`, `BOTH` or
+`OUTSIDE_CAPABILITY_SCOPE` on each side. The capability must be an authored
+capability on at least one side. Record presence is distinct from membership.
+The result distinguishes entered, exited, changed retained and unchanged
+members; it compares original relation IDs, shared authored relation fields,
+authored opportunity fields and role transitions, ignoring index-generated
+fingerprints for authored-change classification. Each displayed side retains
+independently bounded origin and prerequisite witnesses (eight or the
+smaller requested limit). Counts and role-transition table cover the complete
+matching indexed scope before display bounds. The optional projection composes
+with existing goal/claim changes and does not change ordinary output without
+the flag. No inferred causality, dependency necessity, realization, ranking,
+global absence or strategic disposition; inspect original evidence.
+
 ### Goal-oriented opportunity evolution
 
 ```bash
