@@ -8,6 +8,7 @@ applicability, verification, strategic precedence or permission.
 from __future__ import annotations
 
 import hashlib
+from contextlib import ExitStack
 import json
 from pathlib import Path
 import re
@@ -273,10 +274,11 @@ def compare_selected_knowledge(
 ) -> dict[str, Any]:
     """Optional indexed enrichment of already anchored historical comparisons.
 
-    One existing workspace-changes call per distinct committed pair. Do not
-    require indexed knowledge for the literal source/receipt comparison.
+    One existing workspace-changes call per distinct committed pair. Reuse
+    a checked TARGET only within this request; verify each different BASE.
+    Do not require indexed knowledge for the literal source/receipt comparison.
     """
-    from .workspace_knowledge import run_workspace_changes
+    from .workspace_knowledge import _SharedWorkspaceChangesTarget, run_workspace_changes
 
     identifiers = tuple(dict.fromkeys(row["claim_id"] for row in claims))
     if goal_opportunity_focus is not None and not any(
@@ -295,36 +297,39 @@ def compare_selected_knowledge(
         else:
             skipped.append({"receipt_path": row["receipt_path"], "reason": row["reason"]})
     pairs = []
-    for base, receipt_paths in grouped.items():
-        item: dict[str, Any] = {
-            "base_ref": base, "target_ref": target,
-            "receipt_paths": receipt_paths, "status": "NOT_ASSESSED",
-            "evolution": None,
-        }
-        pairs.append(item)
-        try:
-            payload = run_workspace_changes(
-                repo=root, base_ref=base, ref=target,
-                claim_set_focus=identifiers, limit=25,
-                **({"goal_opportunity_focus": goal_opportunity_focus,
-                    "include_goal_capability_evolution": True}
-                   if goal_opportunity_focus is not None else {}),
-            )
-            if (payload["workspace_comparison"]["base_ref"] != base
-                    or payload["workspace_comparison"]["target_ref"] != target):
-                raise ValueError("indexed comparison operand identity mismatch")
-            item.update(
-                status="OBSERVED", evolution=payload["claim_set_evolution"],
-                base_index=payload["workspace_base_index"],
-                target_index=payload["workspace_index"],
-                partial=bool(payload["claim_set_evolution"]["truncated"]
-                             or payload["claim_set_evolution"]["unassessed_focus_ids"]),
-            )
-            if goal_opportunity_focus is not None:
-                item["goal_opportunity_evolution"] = payload["goal_opportunity_evolution"]
-                item["partial"] = bool(item["partial"] or item["goal_opportunity_evolution"]["truncated"])
-        except (ValueError, OSError, UnicodeError) as exc:
-            item.update(reason="INDEXED_COMPARISON_UNAVAILABLE", detail=str(exc)[:240])
+    with ExitStack() as stack:
+        shared_target = _SharedWorkspaceChangesTarget(stack) if len(grouped) > 1 else None
+        for base, receipt_paths in grouped.items():
+            item: dict[str, Any] = {
+                "base_ref": base, "target_ref": target,
+                "receipt_paths": receipt_paths, "status": "NOT_ASSESSED",
+                "evolution": None,
+            }
+            pairs.append(item)
+            try:
+                payload = run_workspace_changes(
+                    repo=root, base_ref=base, ref=target,
+                    claim_set_focus=identifiers, limit=25,
+                    _shared_target=shared_target,
+                    **({"goal_opportunity_focus": goal_opportunity_focus,
+                        "include_goal_capability_evolution": True}
+                       if goal_opportunity_focus is not None else {}),
+                )
+                if (payload["workspace_comparison"]["base_ref"] != base
+                        or payload["workspace_comparison"]["target_ref"] != target):
+                    raise ValueError("indexed comparison operand identity mismatch")
+                item.update(
+                    status="OBSERVED", evolution=payload["claim_set_evolution"],
+                    base_index=payload["workspace_base_index"],
+                    target_index=payload["workspace_index"],
+                    partial=bool(payload["claim_set_evolution"]["truncated"]
+                                 or payload["claim_set_evolution"]["unassessed_focus_ids"]),
+                )
+                if goal_opportunity_focus is not None:
+                    item["goal_opportunity_evolution"] = payload["goal_opportunity_evolution"]
+                    item["partial"] = bool(item["partial"] or item["goal_opportunity_evolution"]["truncated"])
+            except (ValueError, OSError, UnicodeError) as exc:
+                item.update(reason="INDEXED_COMPARISON_UNAVAILABLE", detail=str(exc)[:240])
     return {
         "basis": "EXPLICIT_CLAIM_IDS_OVER_ANCHORED_COMMITTED_INDEX_PAIRS",
         "requested_claim_ids": list(identifiers),
