@@ -5,7 +5,7 @@
       "id": "cap:shared-workspace-source-identity",
       "kind": "capability",
       "statement": "The existing committed-source access boundary owns the workspace Git identity adapter and six relocated helpers, preserving their distinct return-code, timeout, diagnostic and ref contracts. Three consumers import identity directly while legacy workspace private names remain aliases. The Campaign bridge acquires workspace knowledge at actual query consumption rather than eagerly at module initialization.",
-      "epistemic_status": "declared",
+      "epistemic_status": "observed",
       "authority_kind": "code",
       "authority_ref": "src/sensemaking_skills/semantic_architecture/source_access.py",
       "evidence_refs": [
@@ -20,7 +20,7 @@
       ],
       "attributes": {
         "scope": "Merged #1140 and #1141; original direct identity dependency removed. Initial runtime assertion failed and separate eager import was diagnosed.",
-        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 not yet observed successful at reconciliation. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
+        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 passed: ten equal selected payloads for each of three candidate implementations, repaired CLI source-route load separation and six alias identities. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
       }
     },
     {
@@ -43,7 +43,7 @@
       "attributes": {
         "source_revision": "fd19ad7a9de9fd00f7df7e97c363f254e8829fa7",
         "scope": "Selected ordinary delegated architecture transformation; existing derived index and authority unchanged.",
-        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 not yet observed successful at reconciliation. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
+        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 passed: ten equal selected payloads for each of three candidate implementations, repaired CLI source-route load separation and six alias identities. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
       }
     },
     {
@@ -67,7 +67,7 @@
         "disposition": "deferred",
         "candidate_ref": "f6f8633510aebfde95ebf6f96789f3c04141412d",
         "revisit_when": "A consequential identity-only consumer needs isolation from the existing committed-source access module.",
-        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 not yet observed successful at reconciliation. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
+        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 passed: ten equal selected payloads for each of three candidate implementations, repaired CLI source-route load separation and six alias identities. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
       }
     },
     {
@@ -90,13 +90,13 @@
       "attributes": {
         "disposition": "rejected",
         "candidate_ref": "fd19ad7a9de9fd00f7df7e97c363f254e8829fa7",
-        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 not yet observed successful at reconciliation. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
+        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 passed: ten equal selected payloads for each of three candidate implementations, repaired CLI source-route load separation and six alias identities. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
       }
     },
     {
       "id": "observation:actual-workspace-source-identity-comparison-20261201",
       "kind": "observation",
-      "statement": "Actual baseline recovered three prior architectural explanations (9, 7 and 3 claims). Actual comparison 46571342160 rehearsed both five-path candidate patches with exact Git byte hashes and two-claim BASE evidence, then failed the predicted module-load assertion. Corrected comparison 46571725694 was in_progress at reconciliation.",
+      "statement": "Actual baseline recovered three prior architectural explanations (9, 7 and 3 claims). Actual comparison 46571342160 rehearsed both five-path candidate patches with exact Git byte hashes and two-claim BASE evidence, then failed the predicted module-load assertion. Corrected comparison 46571725694 passed: ten equal selected payloads for each of the three candidates, six alias identities per candidate, and repaired source-route/actual Campaign import separation.",
       "epistemic_status": "observed",
       "authority_kind": "document",
       "authority_ref": "docs/normal-use/2026-12-01-generative-architectural-development.md",
@@ -113,7 +113,7 @@
       "attributes": {
         "assessed_ref": "b009df8d05eaffb141795956411cd2e2f7856750",
         "scope": "Pinned installed actual target; distinguish prospective and runtime evidence.",
-        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 not yet observed successful at reconciliation. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
+        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 passed: ten equal selected payloads for each of three candidate implementations, repaired CLI source-route load separation and six alias identities. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
       }
     },
     {
@@ -135,7 +135,7 @@
       ],
       "attributes": {
         "assessed_ref": "3938232461ae962c52544bd13687ea1a30dea064",
-        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 not yet observed successful at reconciliation. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
+        "claim_ceiling": "Actual baseline 46571155246, two five-path prospective rehearsals in 46571342160, actual failed runtime load assertion and traced eager import 46571568461; corrected fixed-target comparison 46571725694 passed: ten equal selected payloads for each of three candidate implementations, repaired CLI source-route load separation and six alias identities. No whole-program independence, runtime safety, comparative cognitive benefit or timing claim."
       }
     }
   ],
