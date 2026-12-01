@@ -1,0 +1,73 @@
+name: Actual beneficiary snapshot construction baseline
+on:
+  push:
+    branches: [verify/beneficiary-snapshot-construction-baseline-20261130]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect actual source fingerprint acquisition on a pinned target
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/beneficiary"
+          "$RUNNER_TEMP/beneficiary/bin/python" -m pip install "git+file://$GITHUB_WORKSPACE@d19bb5f4a059f2504da2daafaf6d025be5178740"
+          git worktree add --detach "$RUNNER_TEMP/actual-target" d19bb5f4a059f2504da2daafaf6d025be5178740
+          cd "$RUNNER_TEMP"
+          beneficiary/bin/python - <<'PY'
+          import os, subprocess, json
+          from pathlib import Path
+          from collections import Counter
+          from unittest.mock import patch
+          from sensemaking_skills.semantic_architecture import knowledge_sources as ks
+          from sensemaking_skills.semantic_architecture.knowledge import fingerprint
+          from sensemaking_skills.first_use import prepare_handoff
+          from sensemaking_skills.workspace_knowledge import run_method_context,run_workspace_query
+          root=Path(os.environ["RUNNER_TEMP"])
+          target=root/"actual-target"
+          ref="d19bb5f4a059f2504da2daafaf6d025be5178740"
+          goal="goal:domain-general-cognitive-development"
+          lesson="lesson:conditional-method-2026-11-28-fixed-target-comparison"
+          receipt=".sensemaking/receipts/2026-11-30-proactive-maximalism-three-epic-reconciliation.session.yaml"
+          p=prepare_handoff(target,root/"handoff",package_skill=True,expected_source_ref=ref,resume_from=(receipt,),resume_claims=(".sensemaking/knowledge/product.json#"+goal,),compare_resume=True,compare_resume_knowledge=True,resume_goal_opportunity_focus=goal)
+          assert p["source_expectation"]["status"]=="MATCHES_BUILD_RECORDED_TREE"
+          assert p["continuity"]["indexed_claim_evolution"]["comparisons"][0]["status"]=="OBSERVED"
+          method=run_method_context(repo=target,ref=ref,question="Hold the actual target and observation scope fixed when comparing snapshot construction implementations",nominated_lesson_ids=(lesson,))
+          assert method["nominated_methods"]["results"][0]["status"]=="PROJECTED"
+          print("ACTUAL_BASELINE_RETURNING_METHOD",lesson)
+          q=run_workspace_query(repo=target,ref=ref,operation="explain",subject="poss:git-authored-knowledge-index",limit=100)
+          assert "poss:git-authored-knowledge-index" in {c["id"] for c in q["claims"]}
+          print("ACTUAL_BASELINE_KNOWLEDGE",len(q["claims"]))
+          orig_hashes=ks._source_hashes
+          orig_read=Path.read_bytes
+          for name,options in (("authored",{}),("enriched",dict(include_python_imports=True,include_js_module_imports=True,include_manifest_dependencies=True,include_repository_structure=True))):
+              counts=Counter()
+              sizes=Counter()
+              active=False
+              def tracked_hashes(*args,**kw):
+                  global active
+                  active=True
+                  try:
+                      return orig_hashes(*args,**kw)
+                  finally:
+                      active=False
+              def read(path):
+                  data=orig_read(path)
+                  if active and path.is_relative_to(target):
+                      key=path.relative_to(target).as_posix()
+                      counts[key]+=1
+                      sizes[key]+=len(data)
+                  return data
+              with patch.object(ks,"_source_hashes",tracked_hashes),patch.object(Path,"read_bytes",read):
+                  snap=ks.build_knowledge_snapshot(target,repository="ThorStarlord/sensemaking-skills",target_ref=ref,**options)
+              print("ACTUAL_BASELINE_HASH_ACQUISITION",json.dumps(dict(scope=name,claims=len(snap.claims),relations=len(snap.relations),reads=sum(counts.values()),unique_paths=len(counts),bytes_read=sum(sizes.values()),digest=fingerprint(snap),top=counts.most_common(5)),sort_keys=True))
+              assert sum(counts.values())>len(counts)
+          assert not subprocess.check_output(["git","status","--porcelain"],cwd=target).strip()
+          PY
