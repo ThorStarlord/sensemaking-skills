@@ -142,6 +142,43 @@
         "scope": "Fixed target, isolated caches and real OS write restriction; actual journal refusal and corrupted cache repair; clean checkouts.",
         "claim_ceiling": "Observed scoped operational result, not general durability or measured total cost."
       }
+    },
+    {
+      "id": "cap:economical-multi-receipt-continuity",
+      "kind": "capability",
+      "statement": "An explicit indexed multi-receipt handoff reuses the same live checked TARGET transaction within one request and independently verifies each distinct BASE; ordinary per-pair responses and single/literal-only routes remain.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/continuity_revision.py",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-multi-receipt-continuity.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Actual old/new implementations 8f6d4ee4 and 63d1327e; three distinct historical BASEs, shared exact 1368-row TARGET; reversed order, single and literal-only. Same-ref and failure paths source reviewed only.",
+        "claim_ceiling": "Observed scoped logical verification economy and compatibility; no wall time, physical I/O, tokens, total cost, persistent trust, independent cognitive improvement or cross-host claim."
+      }
+    },
+    {
+      "id": "observation:actual-economical-multi-receipt-continuity-20261201",
+      "kind": "observation",
+      "statement": "Actual 46708084501 compared three real historical final receipts on the same warmed target. Six to four full verified acquisitions, 8049 to 5313 decoded claim/relation rows, four equal complete continuity payloads, single pair two reads, literal-only zero, clean checkouts.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-01-economical-multi-receipt-continuity.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-multi-receipt-continuity.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Actual old/new implementations 8f6d4ee4 and 63d1327e; three distinct historical BASEs, shared exact 1368-row TARGET; reversed order, single and literal-only. Same-ref and failure paths source reviewed only.",
+        "claim_ceiling": "Observed scoped logical verification economy and compatibility; no wall time, physical I/O, tokens, total cost, persistent trust, independent cognitive improvement or cross-host claim.",
+        "source_revision": "d081fe5fec31a87f5c09044ac74472672e6c25d5"
+      }
     }
   ],
   "relations": [
@@ -389,6 +426,58 @@
         "file:docs/normal-use/2026-12-01-recoverable-derived-cache-refresh.md",
         "file:src/sensemaking_skills/workspace_knowledge.py",
         "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:economical-multi-receipt-continuity-component",
+      "subject": "cap:economical-multi-receipt-continuity",
+      "predicate": "implemented_by",
+      "object": "component:semantic-cli",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-multi-receipt-continuity.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:economical-multi-receipt-continuity-goal",
+      "subject": "cap:economical-multi-receipt-continuity",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-multi-receipt-continuity.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:economical-multi-receipt-continuity-reentry",
+      "subject": "cap:economical-multi-receipt-continuity",
+      "predicate": "references",
+      "object": "cap:source-qualified-sustained-reentry",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-multi-receipt-continuity.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:economical-multi-receipt-continuity-observation",
+      "subject": "observation:actual-economical-multi-receipt-continuity-20261201",
+      "predicate": "references",
+      "object": "cap:economical-multi-receipt-continuity",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-01-economical-multi-receipt-continuity.md",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md"
       ]
     }
