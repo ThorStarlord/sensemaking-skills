@@ -401,3 +401,10 @@ written unchanged.
 
 Operator scripts (validators, ledger tools, execution infrastructure) are
 indexed in `scripts/README.md`.
+
+### Patch rehearsal: nominated possibility revisit references
+
+Use `--possibility poss:ID --include-possibility-revisit` to add a separate
+verified-patch comparison of that BASE opportunity's explicit file and visible
+Python top-level symbol references. See [the semantic knowledge CLI guide](semantic-architecture/persistent-knowledge-cli.md#prospective-possibility-reconsideration).
+No candidate claim indexing, runtime behavior or selection is established.

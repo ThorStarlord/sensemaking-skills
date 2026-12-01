@@ -846,6 +846,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Select A's changed paths; compare A, complementary B and joint co-design")
     @click.option("--possibility", default=None,
                   help="Existing BASE opportunity claim for prerequisite and patch-path context")
+    @click.option("--include-possibility-revisit", is_flag=True,
+                  help="Compare the nominated BASE possibility\'s explicit revisit references against verified patch bytes")
     @click.option("--source-path", default=None,
                   help="One actual changed Python file for focal BASE/overlay guard comparison")
     @click.option("--source-symbol", default=None,
@@ -886,6 +888,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         claim_evidence: str | None, claim_set_evidence: tuple[str, ...],
         include_claim_relation_delta: bool, knowledge_pack_set: tuple[str, ...],
         knowledge_composition_paths: tuple[str, ...], decision_focus: str | None,
+        include_possibility_revisit: bool,
     ) -> None:
         """Rehearse an explicit text patch and inspect BASE-only review context."""
         from .patch_rehearsal import rehearse_patch
@@ -908,6 +911,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 knowledge_pack_set=knowledge_pack_set,
                 knowledge_composition_paths=knowledge_composition_paths,
                 decision_focus=decision_focus,
+                include_possibility_revisit=include_possibility_revisit,
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc
