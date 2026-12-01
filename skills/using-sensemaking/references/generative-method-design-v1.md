@@ -32,7 +32,10 @@ needs, and the observable limitation or new opportunity. Recover the nearest
 existing procedures and relevant retained experience before inventing a method.
 Use [adaptive composition](adaptive-skill-composition-v1.md), exact nominated
 method recall when available, original sources and the actual conditions of prior
-lessons. A lexical or graph miss does not prove that a method is absent.
+lessons. A lexical or graph miss does not prove that a method is absent. For explicit
+method-portfolio review or discovery when existing navigation is insufficient,
+consult the [Intellectual Method Portfolio](intellectual-method-portfolio-v1.md)
+and inspect the nominated source procedure; the portfolio is not a router.
 Distinguish an observed shortcoming, an inferred explanation, and a prospective
 opportunity even if all motivate the same development question.
 

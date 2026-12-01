@@ -131,6 +131,13 @@ developmental trajectories; it explores a use-driven integration/learning
 relationship supported by expansion and economy. It is conceptual guidance,
 not a new catalogue, controller, routing rule, or demonstrated benefit.
 
+For a method-centered rather than package-centered view, use the portable
+[Intellectual Method Portfolio](../skills/using-sensemaking/references/intellectual-method-portfolio-v1.md).
+It maps the owner's inquiry activities and complementary intellectual methods
+to their current procedures, including conditional
+[Priority Framing](../skills/using-sensemaking/references/priority-framing-v1.md).
+Neither changes the shipped Skill count, install profiles or authority.
+
 ## Keeping this page current
 
 Add a row when a Skill is added under `skills/`. Manifests for engineering and
