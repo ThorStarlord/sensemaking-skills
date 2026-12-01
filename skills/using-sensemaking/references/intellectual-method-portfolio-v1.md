@@ -107,6 +107,21 @@ These are source-level refinements with distinct proposed procedural deltas,
 not independently qualified cognitive capabilities. Their use is conditional;
 the portfolio and existing method entrypoints retain their previous roles.
 
+### Frontier refinements — conditional procedural additions
+
+These profiles deepen existing methods in their current homes. They are not
+new Skills, universal steps, or independently qualified cognitive benefits.
+
+| Profile | Distinct operation | Current procedure |
+| --- | --- | --- |
+| Conceptual Engineering | Revise a consequential distinction using discriminating cases and downstream implications. | [Ontology-first entry](ontology-first-entry-v1.md#conceptual-engineering--revise-a-distinction-that-changes-the-work) |
+| Epistemic Dependency and Fragility | Trace weakening/rejection of a premise through actual inferential support while preserving independent warrant. | [Assumption-aware reasoning](assumption-aware-prospective-reasoning-v1.md#epistemic-dependency-and-fragility--trace-what-would-cease-to-be-warranted) |
+| Exaptation Discovery | Separate a realized mechanism from its initial function and test a different beneficiary activity. | [Creative Prospective Discovery](../../strategic-repository-analysis/references/creative-prospective-discovery-v1.md#exaptation-discovery--test-a-different-function-of-a-realized-capability) |
+| Option-Creating Construction | Compare useful present transitions by the concrete conditions and subsequent options they change. | [Developmental Trajectory Reasoning](developmental-trajectory-reasoning-v1.md#option-creating-construction--compare-useful-state-transitions) |
+| Multidimensional Value Reasoning | Identify mechanisms connecting distinct value dimensions without double counting. | [Priority Framing](priority-framing-v1.md#multidimensional-value-reasoning--distinguish-interaction-from-accumulation) |
+| Cognitive Division of Labor / Adversarial Collaboration | Design complementary investigations, locate disagreements and adjudicate evidence without voting. | [Practical Agent Architecture](practical-agent-architecture-v0.md#cognitive-division-of-labor-and-adversarial-collaboration) |
+| Method Gap Discovery / Developmental Reconciliation | Compare missing operation against delivery/application/evidence alternatives; distinguish observed changes across episodes. | [Generative Method Design](generative-method-design-v1.md#3c-method-gap-discovery-and-developmental-reconciliation) |
+
 ## 5. Realization and reciprocal development
 
 | Method / responsibility | Question / result | Current procedure |

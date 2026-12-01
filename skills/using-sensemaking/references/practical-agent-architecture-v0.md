@@ -398,6 +398,38 @@ worker capability
 ```
 
 
+### Cognitive division of labor and adversarial collaboration
+
+Use when a consequential intellectual question could benefit from different
+source access, mechanisms, perspectives or discriminating investigations,
+and a single adequate inquiry is unlikely to supply the needed contrast.
+Skip if one actor can settle the question more economically. This is a
+method for defining responsibilities, not a worker allocator.
+
+1. State the common decision, observation or disputed proposition. Separate
+   shared source facts, normative disagreements and competing explanations.
+2. Design complementary questions whose answers can change one another.
+   Give each bounded scope, necessary context, evidence requirement and
+   authority. Preserve genuinely independent investigation where relevant;
+   repeated reading of a shared source is not independent evidence. Avoid
+   role labels that predetermine conclusions.
+3. Ask each available actor for its claim, actual sources, assumptions,
+   counterevidence, uncertainty and decision-changing question. If agents
+   are unavailable, use direct sequential inquiry and explicitly disclose
+   that it is not an independent multi-actor comparison.
+4. Compare disagreements at the proposition, premise, interpretation,
+   value or scope where they arise. For empirical conflicts, seek a shared
+   discriminating observation acceptable under the relevant evidence
+   ceilings; for value/authority conflicts, retain the disagreement or
+   escalate appropriately. Do not average conclusions or decide by vote.
+5. Synthesize only what is compatible and supported; preserve unresolved
+   alternatives, evidence overlap and the specific next responsibility.
+   The active agent remains responsible for judgment and closure.
+
+A single worker, no delegation or no consensus may be the warranted result.
+Use the existing handoff, Campaign or external harness only when independently
+warranted. This adds neither an Organization Pattern nor execution authority.
+
 ### 9.1 Organization boundary
 
 Adaptive Agency Abstraction Stack v0 provides the supporting research vocabulary for distinguishing bounded delegation from materially multi-actor organization. See ../../../docs/research/adaptive-agency-abstraction-stack-v0.md and ../../../docs/research/adaptive-agency-abstraction-stack-v0-reconciliation.md.

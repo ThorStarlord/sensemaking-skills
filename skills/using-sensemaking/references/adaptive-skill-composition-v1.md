@@ -417,6 +417,25 @@ manufacture a follow-on task. Return the decision-relevant procedural
 delta, attributable source and applicability limits, with a real
 receiving responsibility or a justified stop.
 
+### Additional decision-changing exchanges — frontier refinements
+
+These are ways to deepen the existing five capabilities, not another layer
+of capability names or a mandatory pipeline.
+
+| Exchange | Changed intellectual result | Skip or limit |
+| --- | --- | --- |
+| Conceptual engineering -> epistemic dependency -> Generative Understanding | A discriminating case revises a concept; only conclusions that depend on the conflated distinction are reconsidered. | Definitions already adequate; independent support preserved. |
+| Exaptation -> option-creating construction -> Strategic Imagination | A realized mechanism suggests a different beneficiary end; its concrete enabling conditions alter the choice of present transition. | New use merely renames the old one; no independently warranted transition. |
+| Multidimensional value -> constraint transformation -> Transformative Design / Reflective Judgment | An interaction among values changes an architecture or the basis of comparison rather than merely its score. | Settled constraint or simple tradeoff; no supported interaction. |
+| Division of labor -> adversarial collaboration -> Reflective Judgment | Distinct inquiries reveal conflicting premises; a discriminator changes a conclusion or the uncertainty retained. | One actor adequate; shared evidence is not independence; unresolved disagreement valid. |
+| Actual application -> method-gap diagnosis -> Adaptive Intellectual Development | A consequential limitation discriminates between method, delivery, evidence and framing changes; later application may warrant a scoped revision. | No distinct contribution or no warranted shared change. |
+
+The referenced procedures are indexed in the [Intellectual Method
+Portfolio](intellectual-method-portfolio-v1.md#frontier-refinements--conditional-procedural-additions).
+Preserve the identity of original observations and the actual receiving
+decision. Each exchange must change a real intellectual result to warrant
+its use; hypothetical integration is not evidence of independent improvement.
+
 ### Interactions and capability-level accountability
 
 A generative explanation can expose a constraint that changes a design;

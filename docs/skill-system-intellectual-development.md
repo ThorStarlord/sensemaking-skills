@@ -262,6 +262,17 @@ capabilities are not five mandatory stages or a new ontology, registry
 or authority surface. The [Intellectual Method Portfolio](../skills/using-sensemaking/references/intellectual-method-portfolio-v1.md)
 remains the maintained method-centered view.
 
+### Frontier exploration and bounded method development
+
+The [frontier development record](../artifacts/history/2026-12-01-intellectual-frontier-method-development.md)
+reconciles the owner's divergent landscape with the existing portfolio,
+then selects seven conditional refinements in current reference homes.
+The profiles and their result exchanges are available as authored guidance;
+they are not a separate curriculum, new packaged Skills, new domain pack,
+or qualification of independent cognitive benefit. Existing methods and
+direct work remain alternatives. Pursue later method or domain-pack
+development through an independently valuable, scope-qualified responsibility.
+
 ## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains

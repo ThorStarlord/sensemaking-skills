@@ -147,6 +147,32 @@ from an unmeasured proxy. AMS owns the actual allocation and closure.
 This is compatible with Proactive Maximalism: maximize cumulative useful
 development, not immediate token minimization or maximum deliberation.
 
+### 3c. Method gap discovery and developmental reconciliation
+
+Use when a consequential intellectual result is inadequate despite access to
+the relevant knowledge, or the owner explicitly requests broader capability
+development. Distinguish a missing intellectual operation from inaccessible
+guidance, poor task framing, missing domain evidence, unavailable tools,
+inadequate application, or a mistaken expectation of the method. Inspect the
+nearest actual decision and existing procedure before treating novelty as a gap.
+
+State the intellectual result needed, where the direct/known procedure stops
+short, and a candidate operation that would transform its input differently.
+Compare better delivery, a revised premise, a focused existing method,
+composition, simplification and a genuinely new procedure. Preserve a
+counterexample and a condition where the proposed operation would not help.
+Select shared guidance changes only with their own warrant and authority.
+
+Across actual episodes, compare the earlier and later intellectual
+responsibility, procedure, exposure, use, outcome and evidence. Distinguish
+a changed available repertoire, observed changed application, changed
+judgment, useful product result, independent comparative improvement and
+cross-domain transfer; none entails the next. Use existing Method Trial,
+SCL and Learning / Reconciliation to retain consequential evidence, and
+record no change where supported. Do not infer a developmental improvement
+from additional prompts, packaged Skills, successful construction or
+same-agent retrospective interpretation.
+
 ## 4. Make the proposed method accountable in actual work
 
 Before a consequential application, state the prior procedure, proposed

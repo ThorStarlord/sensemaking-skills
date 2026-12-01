@@ -94,6 +94,36 @@ scenario contrast      != selection or ranking
    contrast as proof that an assumption is true or false, or as proof that a
    new direction is valuable.
 
+## Epistemic dependency and fragility — trace what would cease to be warranted
+
+Use when a source, premise, explanation or evidence qualification changes and
+several downstream beliefs or decisions may depend on it. Skip if a direct
+local correction or existing focused reconciliation resolves all material
+effects. This profile also works by direct source inspection without the CLI.
+
+- Start from the precise changed or challenged proposition. Identify the
+  distinct conclusions, forecasts and commitments that actually rely on it.
+  Record why each dependency matters: necessary premise, contributing support,
+  shared witness, or merely contextual association. Verify consequential
+  relationships against sources; an unobserved edge is not independence.
+- Contrast retaining, weakening and rejecting the proposition. For each
+  affected conclusion, distinguish still supported by a genuinely different
+  basis, narrower claim warranted, unresolved, and defeated by contradiction.
+  Propagate only through demonstrated inferential dependencies, not every
+  graph neighbor. Multiple citations to one observation are not independent
+  corroboration.
+- Find the smallest observation that would discriminate the most consequential
+  remaining rival support. Reconsider a commitment only if its warrant changes;
+  retain dated conclusions and unaffected evidence. Use existing Learning /
+  Reconciliation and decision review rather than a new dependency registry.
+
+Return the changed premise, conditional effects, preserved support and the
+decision-changing next inquiry or justified no change. Example: equal outputs
+and fewer verified reads support a bounded logical-work claim, not a total
+cost or cognitive-benefit claim. Missing latency evidence limits the latter
+without defeating the former. A hypothetical premise failure is not evidence
+that the premise failed.
+
 ## Minimal command sequence
 
 ```bash
