@@ -257,7 +257,7 @@ def _exclusive_component_patch(
                 or changes["unstaged"] or changes["untracked"]):
             raise ValueError("component partition overlay differs from verified scope")
         _verify_staged_scope(checkout, sha, paths, added)
-        tracked = set(filter(None, guarded_git_text(checkout, "ls-files", "-z").split("\\0")))
+        tracked = set(filter(None, guarded_git_text(checkout, "ls-files", "-z").split("\0")))
         for path in paths:
             if (hashlib.sha256(_source(checkout, tracked, path).read_bytes()).hexdigest()
                     != expected[path]["after_sha256"]):
@@ -323,9 +323,9 @@ def compose_interventions(
     left, right = (_read_patch(Path(path).expanduser()) for path in (patch_a, patch_b))
     if left == right:
         raise ValueError("composition requires two distinct patches")
-    # Preserve the captured patch bytes; only a separating newline may be
-    # supplied. Git and exact source fingerprints, not diff concatenation,
-    # establish the meaning of the resulting candidate.
+    # Preserve the captured patch bytes in the disjoint case; only a
+    # separating newline may be supplied. Explicit overlap instead requires
+    # a verified Git-generated exclusive partition below.
     combined = left + (b"" if left.endswith(b"\n") else b"\n") + right
     if not shared_paths and len(combined) > _MAX_PATCH_BYTES:
         raise ValueError("combined patch exceeds the 256 KiB bound")
@@ -365,7 +365,8 @@ def compose_interventions(
         if a["repository"] != b["repository"]:
             raise ValueError("component rehearsal repository identity disagrees")
         overlap = set(files_a) & set(files_b)
-        if not shared_paths and overlap:
+        if not shared_paths and (set(path.casefold() for path in files_a)
+                                 & set(path.casefold() for path in files_b)):
             raise ValueError("composition requires disjoint file paths; author an explicit merged patch instead")
         if overlap != set(shared_paths):
             raise ValueError("nominated shared paths must equal the complete exact overlap")
@@ -388,7 +389,7 @@ def compose_interventions(
             exclusive_b = _exclusive_component_patch(
                 root, sha, right, mode(knowledge_packs_b), files_b, b_only,
             )
-            combined = left + (b"" if left.endswith(b"\\n") else b"\\n") + exclusive_b
+            combined = left + (b"" if left.endswith(b"\n") else b"\n") + exclusive_b
             if len(combined) > _MAX_PATCH_BYTES:
                 raise ValueError("combined patch exceeds the 256 KiB bound")
         joint, actual = rehearse(
