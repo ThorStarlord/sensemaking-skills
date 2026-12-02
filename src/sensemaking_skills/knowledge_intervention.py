@@ -9,8 +9,9 @@ import hashlib
 import os
 import re
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from .patch_rehearsal import (
     _MAX_FILES, _MAX_PATCH_BYTES, _CLAIM_OVERLAY_FILE_LIMIT, _check_candidate_filters,
@@ -92,21 +93,17 @@ def _write_exclusive_patch(root: Path, output: Path, patch: bytes) -> Path:
     return output
 
 
-def construct_knowledge_intervention(
-    *, repo: str | Path, ref: str, mappings: tuple[str, ...],
-    output_path: str | Path, composition_paths: tuple[str, ...] = (),
-    limit: int = 25,
-) -> dict[str, Any]:
-    """Capture explicit files, generate a Git patch, and publish only a draft."""
-    _require_unredirected_git_environment()
-    if not 1 <= limit <= 100:
-        raise ValueError("intervention construction requires limit 1..100")
+@contextmanager
+def _prepare_mapped_intervention(
+    root: Path, sha: str, mappings: tuple[str, ...], *,
+    composition_paths: tuple[str, ...] = (), require_knowledge: bool = True,
+) -> Iterator[tuple[Path, bytes, list[dict[str, Any]], tuple[str, ...], set[str]]]:
+    """Prepare explicit working operands privately; never publish a component.
+
+    The caller owns independent rehearsal and the publication decision.
+    """
     if not 1 <= len(mappings) <= _MAX_FILES:
         raise ValueError("intervention construction requires 1..8 explicit source#destination mappings")
-    _validate_ref_text(ref)
-    root = _checkout_root(Path(repo).expanduser().resolve())
-    sha = _resolve_commit(root, ref)
-    output = _external_output(root, Path(output_path))
     operands: dict[str, tuple[str, bytes]] = {}
     for mapping in mappings:
         source, separator, destination = mapping.partition("#")
@@ -123,7 +120,7 @@ def construct_knowledge_intervention(
         operands[destination] = (source, _read_text(path))
     paths = sorted(operands)
     packs = tuple(path for path in paths if _is_pack(path))
-    if not packs:
+    if require_knowledge and not packs:
         raise ValueError("intervention construction requires at least one explicit knowledge destination")
     if composition_paths and (
         len(packs) < 2 or len(set(composition_paths)) != len(composition_paths)
@@ -183,6 +180,28 @@ def construct_knowledge_intervention(
         scratch = checkout.parent / "intervention.patch"
         with scratch.open("xb") as stream:
             stream.write(patch)
+        yield scratch, patch, inputs, packs, added
+
+
+def construct_knowledge_intervention(
+    *, repo: str | Path, ref: str, mappings: tuple[str, ...],
+    output_path: str | Path, composition_paths: tuple[str, ...] = (),
+    limit: int = 25,
+) -> dict[str, Any]:
+    """Capture explicit files, generate a Git patch, and publish only a draft."""
+    _require_unredirected_git_environment()
+    if not 1 <= limit <= 100:
+        raise ValueError("intervention construction requires limit 1..100")
+    if not 1 <= len(mappings) <= _MAX_FILES:
+        raise ValueError("intervention construction requires 1..8 explicit source#destination mappings")
+    _validate_ref_text(ref)
+    root = _checkout_root(Path(repo).expanduser().resolve())
+    sha = _resolve_commit(root, ref)
+    output = _external_output(root, Path(output_path))
+    with _prepare_mapped_intervention(
+        root, sha, mappings, composition_paths=composition_paths,
+    ) as (scratch, patch, inputs, packs, added):
+        paths = sorted(item["destination"] for item in inputs)
         args: dict[str, Any] = (
             {"knowledge_pack_set": packs, "knowledge_composition_paths": composition_paths}
             if len(packs) > 1 else
@@ -228,8 +247,10 @@ def construct_knowledge_intervention(
 
 
 def compose_interventions(
-    *, repo: str | Path, ref: str, patch_a: str | Path, patch_b: str | Path,
-    output_path: str | Path, knowledge_packs_a: tuple[str, ...] = (),
+    *, repo: str | Path, ref: str, output_path: str | Path,
+    patch_a: str | Path | None = None, patch_b: str | Path | None = None,
+    mappings_a: tuple[str, ...] = (), mappings_b: tuple[str, ...] = (),
+    knowledge_packs_a: tuple[str, ...] = (),
     knowledge_packs_b: tuple[str, ...] = (), limit: int = 25,
     call_contract_focuses: tuple[str, ...] = (),
     include_unchanged_contract_consumers: bool = False,
@@ -253,6 +274,29 @@ def compose_interventions(
         raise ValueError("intervention composition BASE identity disagrees")
     output = _external_output(root, Path(output_path))
 
+    # A side may be an existing patch or explicitly captured working drafts.
+    # Mapped pack destinations are their own nominations; never infer them
+    # from a user-supplied patch, and never publish an incomplete component.
+    for patch, mappings, nominated in (
+        (patch_a, mappings_a, knowledge_packs_a),
+        (patch_b, mappings_b, knowledge_packs_b),
+    ):
+        if (patch is not None) == bool(mappings):
+            raise ValueError("each composition side requires exactly one patch or explicit file mappings")
+        if mappings and nominated:
+            raise ValueError("mapped composition sides derive pack nominations from their destinations")
+
+    def prepare(
+        patch: str | Path | None, mappings: tuple[str, ...], nominated: tuple[str, ...],
+    ) -> tuple[bytes, list[dict[str, Any]] | None, tuple[str, ...]]:
+        if patch is not None:
+            return _read_patch(Path(patch).expanduser()), None, nominated
+        with _prepare_mapped_intervention(root, sha, mappings, require_knowledge=False) as prepared:
+            _, raw, inputs, selected, _ = prepared
+            return raw, inputs, selected
+
+    left, inputs_a, knowledge_packs_a = prepare(patch_a, mappings_a, knowledge_packs_a)
+    right, inputs_b, knowledge_packs_b = prepare(patch_b, mappings_b, knowledge_packs_b)
     packs = knowledge_packs_a + knowledge_packs_b
     if (len(packs) > _MAX_FILES
             or len({path.casefold() for path in packs}) != len(packs)
@@ -273,7 +317,6 @@ def compose_interventions(
             return {"knowledge_update": selected[0]}
         raise ValueError("nominated knowledge pack is not an absent or regular BASE file")
 
-    left, right = (_read_patch(Path(path).expanduser()) for path in (patch_a, patch_b))
     if left == right:
         raise ValueError("composition requires two distinct patches")
     # Preserve the captured patch bytes; only a separating newline may be
@@ -315,6 +358,15 @@ def compose_interventions(
 
         a, files_a = rehearse("a", left, knowledge_packs_a)
         b, files_b = rehearse("b", right, knowledge_packs_b)
+        for captured, rows in ((inputs_a, files_a), (inputs_b, files_b)):
+            if captured is not None and (
+                {item["destination"] for item in captured} != set(rows)
+                or any(rows[item["destination"]]["before_sha256"] != item["before_sha256"]
+                       or rows[item["destination"]]["after_sha256"] != item["candidate_sha256"]
+                       or rows[item["destination"]]["change_kind"] != item["change_kind"]
+                       for item in captured)
+            ):
+                raise ValueError("component rehearsal did not preserve captured draft bytes")
         if a["repository"] != b["repository"]:
             raise ValueError("component rehearsal repository identity disagrees")
         if set(path.casefold() for path in files_a) & set(path.casefold() for path in files_b):
@@ -355,6 +407,10 @@ def compose_interventions(
         "patch_sha256": hashlib.sha256(combined).hexdigest(),
         "patch_bytes": len(combined), "output": str(output) if written else None,
         "component_a": a, "component_b": b,
+        **({"component_inputs": {
+            **({"a": inputs_a} if inputs_a is not None else {}),
+            **({"b": inputs_b} if inputs_b is not None else {}),
+        }} if inputs_a is not None or inputs_b is not None else {}),
         "component_preflight": {"a": preflight(a), "b": preflight(b)},
         "joint_preflight": validation, "python_syntax_failed_paths": syntax_failed,
         "source_versions_verified": True,
@@ -369,6 +425,8 @@ def compose_interventions(
         "limits": [
             "Explicit disjoint-file union, not same-file merge, compatibility proof, automatic design selection or semantic synthesis.",
             "Three independently admitted disposable rehearsals on one exact BASE; the joint patch must preserve every component source version. Component preflights do not establish joint validity.",
+            *(["Mapped sides capture only explicit working source#destination bytes, stage them in separate disposable checkouts, verify the captured versions in component rehearsal, and never publish an isolated draft. Knowledge destinations nominate direct packs; active packs are not draft operands."]
+              if inputs_a is not None or inputs_b is not None else []),
             "Source-only structural mode excludes knowledge changes. Nominated knowledge packs are preflighted jointly in the combined configuration. A failing component preflight alone does not forbid a mechanically valid joint candidate.",
             "Publication requires successful joint application, exact path/source correspondence, no changed Python syntax failure and mechanically valid joint knowledge preflight when requested. These are limited mechanical observations, not a whole build or runtime check.",
             "Optional contract evidence concerns the combined overlay, not inferred runtime compatibility. Git objects may remain in the shared store; no target execution, active-checkout application, reviewed admission, commit, merge or release is authorized.",

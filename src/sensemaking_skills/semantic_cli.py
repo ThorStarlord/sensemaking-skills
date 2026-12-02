@@ -840,8 +840,10 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--repo", "repo_dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
                   default=Path("."), show_default=True)
     @click.option("--ref", required=True, help="Exact committed BASE SHA for both components")
-    @click.option("--patch-a", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
-    @click.option("--patch-b", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--patch-a", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--patch-b", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--file-a", "mappings_a", multiple=True, help="Candidate A explicit source#destination mappings instead of a patch")
+    @click.option("--file-b", "mappings_b", multiple=True, help="Candidate B explicit source#destination mappings instead of a patch")
     @click.option("--knowledge-pack-a", multiple=True, help="Explicit changed knowledge packs in A")
     @click.option("--knowledge-pack-b", multiple=True, help="Explicit changed knowledge packs in B")
     @click.option("--output", "output_path", required=True, type=click.Path(dir_okay=False, path_type=Path),
@@ -852,17 +854,19 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
     @click.option("--json", "output_json", is_flag=True)
     def semantic_intervention_compose(
-        repo_dir: Path, ref: str, patch_a: Path, patch_b: Path,
+        repo_dir: Path, ref: str, patch_a: Path | None, patch_b: Path | None,
+        mappings_a: tuple[str, ...], mappings_b: tuple[str, ...],
         knowledge_pack_a: tuple[str, ...], knowledge_pack_b: tuple[str, ...],
         output_path: Path, call_contract_focus: tuple[str, ...],
         include_unchanged_contract_consumers: bool, limit: int, output_json: bool,
     ) -> None:
-        """Construct a new detached candidate from complementary disjoint patches."""
+        """Construct a detached candidate from complementary patches or working drafts."""
         from .knowledge_intervention import compose_interventions
 
         try:
             payload = compose_interventions(
                 repo=repo_dir, ref=ref, patch_a=patch_a, patch_b=patch_b,
+                mappings_a=mappings_a, mappings_b=mappings_b,
                 knowledge_packs_a=knowledge_pack_a, knowledge_packs_b=knowledge_pack_b,
                 output_path=output_path, call_contract_focuses=call_contract_focus,
                 include_unchanged_contract_consumers=include_unchanged_contract_consumers,
