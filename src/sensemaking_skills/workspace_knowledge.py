@@ -452,7 +452,8 @@ def run_verification_plan(
     *, repo: str | Path, ref: str, path: str, symbol: str,
     limit: int = 50, repository: str | None = None,
     index_dir: str | Path | None = None, refresh: bool = False,
-    inspection_focus: bool = False,
+    inspection_focus: bool = False, include_workflow_expectations: bool = False,
+    workflow_terms: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Compose one change-scoped verification plan from existing query evidence.
 
@@ -461,6 +462,14 @@ def run_verification_plan(
     returned plan is a projection: it does not execute or generate tests, infer
     coverage or authorize a change.
     """
+
+    if workflow_terms and not include_workflow_expectations:
+        raise ValueError("--workflow-term requires --include-workflow-expectations")
+    if include_workflow_expectations:
+        from .semantic_architecture.workflow_expectations import (
+            build_workflow_expectations, validate_workflow_terms,
+        )
+        validate_workflow_terms(workflow_terms)
 
     payload = run_workspace_query(
         repo=repo, ref=ref, operation="context-for", paths=(path,),
@@ -478,6 +487,12 @@ def run_verification_plan(
         "source_profile": "python-ast-v1",
         "workspace_context": payload["workspace_context"],
     })
+    if include_workflow_expectations:
+        root = _checkout_root(Path(repo).expanduser().resolve())
+        plan["workflow_expectations"] = build_workflow_expectations(
+            root, payload["target_ref"], _normalize_path(path), symbol,
+            terms=workflow_terms, limit=limit,
+        )
     return build_verification_inspection_view(plan) if inspection_focus else plan
 
 

@@ -1852,6 +1852,20 @@ nor proves coverage, sufficient inspection or that broader records can be
 ignored. It cannot recover evidence omitted by upstream bounds. Omit the
 flag for the original plan and its invocation candidates.
 
+For architectural changes that may affect CI consumers, opt in to
+`--include-workflow-expectations`. This adds a separate literal committed
+workflow view: recognized local GitHub Actions literal run blocks where
+the selected Python filename and symbol both appear. Source lines record
+the anchors, assertion-shaped text in that same block, and optional
+`--workflow-term TEXT` nominations (up to four, e.g. a consumer filename).
+The view preserves workflow path, blob identity, job and step, line
+citations and omissions. It is a source inspection aid, not an inferred
+assertion-to-symbol mapping, coverage, a workflow selection or a test
+result. No workflow executes. Inline/folded blocks, external scripts,
+reusable workflows and runtime expansion are not assessed. The shared
+line bound is `--limit`; omitted evidence and unsupported forms are
+explicit. Default plans and authored workflow pointers remain unchanged.
+
 - `scenario_candidates` carries direct guard-derived conditions with
   `pytest_target: null`, `test_mapping: NOT_ASSESSED` and
   `execution_status: NOT_RUN`. No test is generated or mapped to a scenario.
