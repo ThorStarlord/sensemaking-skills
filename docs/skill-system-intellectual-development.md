@@ -493,6 +493,23 @@ game design and narrative work. Neither package creates another
 controller, compulsory artifact, ontology, automatic router or claim
 of independently demonstrated cognitive improvement.
 
+### Generative Architecture Synthesis, Situational Diagnosis and Priority Framing
+
+The next owner-authorized Skill construction delivers three complementary
+experimental packages with selective instrument books and concrete
+applications. [Architecture Synthesis](../skills/architecture-synthesis/SKILL.md)
+constructs meaningful arrangements from independently qualified contributions;
+[Situational Diagnosis](../skills/situational-diagnosis/SKILL.md) develops
+actual explanation, rival mechanisms and observation-scope distinctions;
+[Priority Framing](../skills/priority-framing/SKILL.md) develops concrete
+beneficiary value, sufficiency, aspiration and interacting priorities.
+The [development and application record](normal-use/2026-12-02-generative-architecture-diagnosis-priority.md)
+includes the actual #1209 repair of changed caller provenance and the
+unchanged historical replay PASS, a coherent candidate narrative
+continuation, and source-grounded value contrasts. These are substantive
+method resources, not a second controller, required six-stage sequence,
+new ontology or independent cognitive qualification.
+
 ## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains

@@ -98,6 +98,10 @@ Match the consumption boundary to the warranted responsibility and its result:
   strategic analysis. For substantial conditional consequence inquiry use
   [Depth Exploration](../../depth-exploration/SKILL.md); for substantial
   comparative judgment use [Convergent Evaluation](../../convergent-evaluation/SKILL.md).
+  For substantial integrated design use
+  [Architecture Synthesis](../../architecture-synthesis/SKILL.md); for substantial
+  explanatory understanding use [Situational Diagnosis](../../situational-diagnosis/SKILL.md);
+  for substantial value framing use [Priority Framing](../../priority-framing/SKILL.md).
   Each returns its own intellectual result, not a mandatory contracted
   artifact; lightweight methods and direct work remain sufficient when
   warranted. For other specialists, when the question requires a specialist's
