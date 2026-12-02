@@ -529,7 +529,8 @@ def _prompt(
          if package_selected else
          f"Use the installed Sensemaking entrypoint Skill at {skill['skill_md']}."),
         "Verify actual loaded Skill identity where the host exposes it; otherwise disclose unknown.",
-        f"Target repository: {target}",
+        (f"Producer target path (observation, not receiving locator): {target}"
+         if portable_skill_source is not None else f"Target repository: {target}"),
     ]
     if git.get("head"):
         lines.append(f"Target HEAD (working-tree overlay not indexed): {git['head']}")
@@ -545,7 +546,8 @@ def _prompt(
                 lines.append("Inspect the available sibling Skill source before consequential use; "
                              "the full packaged Skill tree is not established as matching the build record.")
     lines.extend([
-        f"Output directory: {output}",
+        (f"Producer output path (observation, not receiving write destination): {output}"
+         if portable_skill_source is not None else f"Output directory: {output}"),
         f"Question: {asked}",
         "",
     ])
@@ -565,6 +567,10 @@ def _prompt(
             "If the receiving context cannot access local Skill paths, read the explicitly captured source documents in this handoff (portable_skill_source in JSON).",
             "Use the selected entrypoint and relevant nominated references. Their recorded hashes identify delivered text, not native Skill loading or a complete dependency tree.",
             "Obtain omitted references and target evidence separately when material. Do not infer unavailable content or permission.",
+            "All producer-local filesystem paths (including target, Skill, companion and output paths) describe the generating context.",
+            "Bind the intended target to an explicitly supplied receiving repository or source locator and check the sampled HEAD when available.",
+            "A matching commit alone does not establish repository identity, receiving worktree contents or authority; distinguish any different revision or overlay.",
+            "If the intended target cannot be established, do not treat another checkout as equivalent; disclose the gap and limit work to the supplied evidence.",
             "",
         ])
     if companion_skills:
@@ -586,8 +592,14 @@ def _prompt(
         "Follow the Skill's source-grounded workflow. Read the original sources;",
         "distinguish observed evidence, inferences, hypotheses and unresolved",
         "questions. If the question uses an ambiguous product term, resolve it",
-        "from the named sources before broad exploration. Write only within the",
-        "output directory or another location you are authorized to modify.",
+        *([
+            "from the named sources before broad exploration.",
+            "For portable work, write only to a receiving location and target explicitly authorized for this task.",
+            "Do not create or reuse the producer's output path merely because it appears here; return findings without writes if no receiving destination is authorized.",
+        ] if portable_skill_source is not None else [
+            "from the named sources before broad exploration. Write only within the",
+            "output directory or another location you are authorized to modify.",
+        ]),
         "Do not modify unrelated repositories. Do not claim semantic truth,",
         "decision authority or actions beyond what is authorized.",
     ])
@@ -601,7 +613,10 @@ def _prompt(
             or has_speculative_paths):
         lines.extend([
             "",
-            f"Returning engagement: inspect the continuity section of {output / 'handoff.json'}.",
+            ("Returning engagement: inspect the continuity section of the delivered handoff.json; "
+             "if it was not delivered, obtain the material structured evidence separately."
+             if portable_skill_source is not None else
+             f"Returning engagement: inspect the continuity section of {output / 'handoff.json'}."),
             "Read relevant original receipts, strategic history and reviewed knowledge,",
             "recheck their currentness, then re-warrant direction and responsibility.",
             "A valid prior receipt is historical evidence, not today's instructions",
@@ -723,6 +738,7 @@ def _render_markdown(payload: dict[str, Any]) -> str:
     skill = payload["installed_skill"]
     target = payload["target"]
     inventory = target["inventory"]
+    portable = payload.get("portable_skill_source")
     lines = [
         "# Sensemaking first-use handoff",
         "",
@@ -730,9 +746,12 @@ def _render_markdown(payload: dict[str, Any]) -> str:
         "",
         "## Target",
         "",
-        f"- Path: `{target['path']}`",
+        (f"- Producer target path: `{target['path']}`" if portable is not None
+         else f"- Path: `{target['path']}`"),
         f"- Git: {'yes' if target['git']['is_git'] else 'no'}",
     ]
+    if portable is not None:
+        lines.append("- Producer filesystem paths are observations only. Bind the receiving target explicitly and check the sampled revision; use only a separately authorized receiving write destination.")
     if target["git"]["head"]:
         lines.append(f"- HEAD: `{target['git']['head']}`")
     if target["git"]["branch"]:
@@ -756,7 +775,8 @@ def _render_markdown(payload: dict[str, Any]) -> str:
         ("## Explicit package Skill source" if skill.get("selection_basis") == "EXECUTING_PACKAGE_SOURCE"
          else "## Installed Skill"),
         "",
-        f"- Path: `{skill['skill_md']}`",
+        (f"- Producer Skill path: `{skill['skill_md']}`" if portable is not None
+         else f"- Path: `{skill['skill_md']}`"),
         (f"- Source kind: `{skill['source_kind']}`; no harness installation selected"
          if skill.get("selection_basis") == "EXECUTING_PACKAGE_SOURCE"
          else f"- Harness: `{skill['harness']}` ({skill['scope']})"),
@@ -900,7 +920,6 @@ def _render_markdown(payload: dict[str, Any]) -> str:
             lines.append("Read per-pair capability_opportunity_evolution for exact role transitions, record presence, witnesses and limits.")
         lines.append(f"- Skipped receipts: {len(indexed['skipped_receipts'])}")
         lines.append("Read the exact paired index provenance, direct relationship deltas and limits in handoff.json.")
-    portable = payload.get("portable_skill_source")
     if portable is not None:
         lines.extend([
             "", "## Portable selected Skill source", "",
@@ -922,9 +941,10 @@ def _render_markdown(payload: dict[str, Any]) -> str:
         "## How to use",
         "",
         *([
-            "1. Give this handoff to the receiving agent with access to the target sources.",
-            "2. Read the captured entrypoint and relevant explicitly selected references above.",
-            "3. Use the prompt below; obtain any material omitted source separately.",
+            "1. Give this handoff to the receiving agent with an explicit locator for the intended target sources.",
+            "2. Bind the receiving target and check the sampled HEAD when available; producer paths are not receiving destinations.",
+            "3. Read the captured entrypoint and relevant explicitly selected references above.",
+            "4. Use the prompt below; obtain material omitted source separately and write only where receiving authority permits.",
         ] if portable is not None else [
             "1. Open the target repository in your coding-agent harness.",
             "2. Make the installed Skill discoverable, or point the agent at the",
