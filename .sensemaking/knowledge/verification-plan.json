@@ -69,6 +69,45 @@
         "agent_owned": true,
         "library_ref": "docs/idea-library.md"
       }
+    },
+    {
+      "id": "cap:committed-workflow-expectation-inquiry",
+      "kind": "capability",
+      "statement": "A change-scoped verification plan can optionally expose committed local workflow run steps in which the selected Python filename and symbol co-occur, including physical assertion-shaped lines and nominated contextual text. The agent interprets the actual verification obligations rather than inferring coverage from a file pointer.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/workflow_expectations.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/workflow_expectations.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/normal-use/2026-12-02-productive-intellectual-development-workflow-expectations.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Explicit opt-in to the existing verification-plan; literal committed workflow blobs, bounded block-style run steps, step and line attribution; not a workflow interpreter.",
+        "decision_changed": "Before an architectural transformation, inspect the actual verification expectations that observe the relationship, and distinguish preserved obligations from implementation-specific expectations that legitimately need reconciliation.",
+        "claim_ceiling": "Implemented read-only source inspection with actual historical use; not semantic assertion binding, test sufficiency, coverage, prevention of failures or independently qualified benefit."
+      }
+    },
+    {
+      "id": "observation:actual-workflow-expectation-inquiry-20261202",
+      "kind": "observation",
+      "statement": "Actual hosted inquiry 46852071287 on implementation 8ae81803 recovered the previous and failed revisions' exact CLI-to-alias assertion and the corrected revision's three revised expectations in the same committed workflow step. Six workflows were inspected per inquiry; 50, 50, 52 and 52 matching lines were returned with exact blob and line attribution. All views remained partial for unsupported forms; the same-target ordinary verification-plan payloads were equal.",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-02-productive-intellectual-development-workflow-expectations.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-02-productive-intellectual-development-workflow-expectations.md",
+        "file:docs/normal-use/2026-12-02-generative-architectural-development-demand-activation.md",
+        "file:.github/workflows/semantic-context-reentry.yml",
+        "file:src/sensemaking_skills/semantic_architecture/workflow_expectations.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "assessed_ref": "8ae818037db697ca400f2eba5386f23e776ab2b7",
+        "scope": "Actual historical committed source inquiry and fixed-target default-payload comparison; same agent.",
+        "claim_ceiling": "No execution of the selected historical workflow by the inspection, no counterfactual prevention claim, independent trial or exhaustive verification coverage."
+      }
     }
   ],
   "relations": [
@@ -170,6 +209,43 @@
       "attributes": {
         "conceptual_relation": "assumes",
         "establishment": "authored"
+      }
+    },
+    {
+      "id": "rel:verification-plan-workflow-expectation-inquiry",
+      "subject": "poss:verification-plan-from-direct-references",
+      "predicate": "implemented_by",
+      "object": "cap:committed-workflow-expectation-inquiry",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/workflow_expectations.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:docs/normal-use/2026-12-02-productive-intellectual-development-workflow-expectations.md",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Additional opt-in source-inspection capability, not completion of the broader value hypothesis."
+      }
+    },
+    {
+      "id": "rel:workflow-expectation-inquiry-actual-observation",
+      "subject": "observation:actual-workflow-expectation-inquiry-20261202",
+      "predicate": "references",
+      "object": "cap:committed-workflow-expectation-inquiry",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-02-productive-intellectual-development-workflow-expectations.md"
+      ]
+    },
+    {
+      "id": "rel:workflow-expectation-inquiry-fixed-target-lesson",
+      "subject": "observation:actual-workflow-expectation-inquiry-20261202",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-11-28-fixed-target-comparison",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-02-productive-intellectual-development-workflow-expectations.md",
+        "file:.sensemaking/knowledge/fixed-target-comparison-method.json"
+      ],
+      "attributes": {
+        "scope": "Actual source inquiry distinguishes preserved default behavior on a fixed operand from expectations at evolving target revisions; conditional precedent, not independent method qualification."
       }
     }
   ]
