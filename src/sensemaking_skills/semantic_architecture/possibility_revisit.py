@@ -18,7 +18,7 @@ import re
 from pathlib import Path
 from typing import Any, Iterable
 
-from .source_relationships import build_source_review_comparison
+from .source_relationships import build_committed_definition_comparison
 from .worktree_context import guarded_git_text
 
 _MAX_REFS = 8
@@ -31,8 +31,8 @@ _LIMITS = (
     "Only explicit file:, claim: and symbol: references inside revisit_when are evaluated; surrounding prose is NOT INTERPRETED.",
     "A fired reference is a reconsideration prompt, not evidence that the possibility is stale, invalid or selected again.",
     "Claim comparison is a normalized record diff at the two revisions plus authority/evidence path changes; it does not establish semantic consequence.",
-    "Symbol comparison is the existing source-level behavior surface, not runtime behavior, test evidence or semantic equivalence.",
-    "A named definition comparison requires one visible definition on each side with complete reported behavior fields. Unrelated file, caller and guard inventory truncation does not invalidate that narrower observation; it remains disclosed.",
+    "Symbol comparison uses the existing source-level behavior surface on literal committed Git blob bytes, not checkout-filtered source, runtime behavior, test evidence or semantic equivalence.",
+    "A named definition comparison requires one visible definition on each side with complete reported behavior fields, in UTF-8 regular blobs of at most 512 KiB each. Wider file, caller and guard inventories are NOT_REQUESTED, not assessed as complete.",
     "An unchanged named definition does not assess changes to helpers, imports, bindings or other dependencies. Unchanged file paths skip symbol inspection.",
     "Claim and symbol comparison read committed BASE/TARGET knowledge and source; uncommitted knowledge changes are NOT ASSESSED.",
     "Conditions with no structured reference, missing claims, unsupported symbol paths or unavailable comparisons remain NOT_ASSESSED.",
@@ -243,7 +243,7 @@ def _evaluate_ref(
         key = (path, name)
         if key not in symbol_cache:
             try:
-                symbol_cache[key] = build_source_review_comparison(
+                symbol_cache[key] = build_committed_definition_comparison(
                     root, base_sha, target_sha, path, limit=25, symbol=name,
                 )
             except (ValueError, OSError, UnicodeError) as exc:
@@ -262,23 +262,18 @@ def _evaluate_ref(
             result["reason"] = "COMPARISON_PARTIAL"
             result["detail"] = behavior_status
             return result
-        # The producer's PARTIAL symbol status can also reflect unrelated
-        # caller, re-export or guard lists. Qualify the exact definition
-        # operands separately, without claiming those wider lists complete.
+        # Qualify the selected definition only. Wider context is deliberately
+        # not acquired; a truncated local behavior surface is still insufficient.
         definitions = []
         for side_name in ("base", "target"):
             side = comparison.get(side_name) or {}
-            relationships = side.get("relationships") or {}
-            symbol_context = relationships.get("symbol_context") or {}
             if (side.get("status") != "REGULAR_FILE"
-                    or relationships.get("target_parse_error") is not None
-                    or (symbol_context.get("counts") or {}).get("definitions") != 1
-                    or len(symbol_context.get("definitions") or []) != 1):
+                    or side.get("definitions_total") != 1):
                 result["reason"] = "COMPARISON_PARTIAL"
                 return result
             surface = behavior.get(side_name)
             if (not isinstance(surface, dict)
-                    or surface != symbol_context["definitions"][0].get("behavior")
+                    or surface != side.get("behavior")
                     or surface.get("truncated") is not False):
                 result["reason"] = "COMPARISON_TRUNCATED"
                 return result
@@ -302,7 +297,11 @@ def _evaluate_ref(
             "base_source_sha256": definitions[0],
             "target_source_sha256": definitions[1],
             "symbol_context_comparison_status": behavior_status,
-            "wider_context_truncated": bool(comparison.get("truncated")),
+            "source_basis": comparison["source_basis"],
+            "base_git_object": comparison["base"]["git_object"],
+            "target_git_object": comparison["target"]["git_object"],
+            "wider_context_status": "NOT_REQUESTED",
+            "wider_context_truncated": None,
         }
         if changed_fields or source_changed:
             result["status"] = "FIRED"

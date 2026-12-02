@@ -32,6 +32,7 @@ from .source_syntax import (
     _parse_python_source, _reference_nodes, _safe_path, _visible_call_sites,
 )
 from .verification_scenarios import build_guard_scenarios, compare_guard_scenarios
+from .worktree_context import guarded_git_text
 
 # Committed-entrypoint bound is local so static guard evidence retains its
 # literal boundary hints without resolving imported values.
@@ -1173,6 +1174,89 @@ def _behavior_comparison(
         "source_changed": base["source_sha256"] != target["source_sha256"],
         "base": base,
         "target": target,
+    }
+
+
+_DEFINITION_MAX_SOURCE_BYTES = 512 * 1024
+
+
+def _committed_definition_side(
+    root: Path, ref: str, path: str, symbol: str, limit: int,
+) -> dict[str, Any]:
+    """Read only the literal committed regular blob needed by this inquiry."""
+    entry = committed_file_entries(root, ref, (path,))[path]
+    side: dict[str, Any] = {
+        "status": entry["status"], "ref": ref, "git_object": entry["git_object"],
+        "definitions_total": None, "behavior": None,
+    }
+    if entry["status"] != "REGULAR_FILE":
+        return side
+    oid = entry["git_object"]
+    if not isinstance(oid, str) or not re.fullmatch(r"[0-9a-f]{40}", oid):
+        raise ValueError("committed definition has no exact regular blob identity")
+    size = int(guarded_git_text(root, "--no-replace-objects", "cat-file", "-s", oid).strip())
+    if not 0 <= size <= _DEFINITION_MAX_SOURCE_BYTES:
+        raise ValueError("committed definition source exceeds the 512 KiB bound")
+    # The guard decodes without newline conversion; surrogateescape is
+    # reversible, including invalid UTF-8. Parse only after checking the blob.
+    raw = guarded_git_text(
+        root, "--no-replace-objects", "cat-file", "blob", oid,
+        errors="surrogateescape",
+    ).encode("utf-8", "surrogateescape")
+    header = f"blob {len(raw)}".encode("ascii") + b"\0"
+    if (len(raw) != size
+            or hashlib.sha1(header + raw, usedforsecurity=False).hexdigest() != oid):
+        raise ValueError("committed definition blob bytes disagree with tree identity")
+    source = raw.decode("utf-8-sig")
+    try:
+        tree = ast.parse(source, filename=path)
+    except SyntaxError as exc:
+        raise ValueError(f"committed definition source has a Python syntax error at line {exc.lineno}") from exc
+    definitions = [
+        node for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+        and node.name == symbol
+    ]
+    side["definitions_total"] = len(definitions)
+    if len(definitions) == 1:
+        node = definitions[0]
+        if ast.get_source_segment(source, node) is None:
+            raise ValueError("committed definition source segment unavailable")
+        side["behavior"] = _behavior_surface(node, source, path, limit)
+    return side
+
+
+def build_committed_definition_comparison(
+    root: Path, base_ref: str, target_ref: str, path: str, *,
+    symbol: str, limit: int = 25,
+) -> dict[str, Any]:
+    """Compare unique bounded definitions without acquiring wider relationships.
+
+    Operands are raw committed blobs, not checkout/filter-converted bytes.
+    No caller, test, guard-scenario inventory or runtime effect is assessed.
+    """
+    if not 1 <= limit <= _MAX_LIMIT or not _SYMBOL.fullmatch(symbol):
+        raise ValueError("committed definition comparison requires a symbol and limit 1..250")
+    if not path.endswith(".py"):
+        raise ValueError("committed definition comparison requires a literal Python path")
+    base = _committed_definition_side(root, base_ref, path, symbol, limit)
+    target = base if target_ref == base_ref else _committed_definition_side(
+        root, target_ref, path, symbol, limit,
+    )
+
+    def context(side: dict[str, Any]) -> dict[str, Any] | None:
+        if side["status"] != "REGULAR_FILE":
+            return None
+        behavior = side["behavior"]
+        return {
+            "definitions": [{"behavior": behavior}] if behavior is not None else [],
+            "truncated": bool(behavior and behavior["truncated"]),
+        }
+
+    return {
+        "base": base, "target": target,
+        "symbol_behavior_comparison": _behavior_comparison(context(base), context(target)),
+        "source_basis": "COMMITTED_GIT_BLOB_UTF8",
     }
 
 
