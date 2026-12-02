@@ -3114,7 +3114,7 @@ sensemaking-skills semantic intervention-compose --repo . --ref BASE_SHA \
 ```
 
 Supply an exact 40-character committed BASE SHA, two different regular
-UTF-8 text patches and a new exclusive external output. This first slice
+UTF-8 text patches and a new exclusive external output. By default it
 requires **disjoint file paths**, not merely disjoint hunks. The combined
 scope remains at most eight files and 256 KiB; no deletion, rename, copy,
 binary, mode, control-path or filtered-file changes. Repeat
@@ -3123,6 +3123,21 @@ direct knowledge pack in that component. A side without packs uses the
 existing source-addition admission, excluding knowledge paths. Single
 pack add/update is determined from the committed BASE entry; multiple
 packs use joint co-design. New files still require existing BASE directories.
+
+When independently developed components include the same already-completed
+source or evidence change, repeat `--shared-path PATH` for **every** exact
+overlapping path. The overlap must be non-knowledge, case-unambiguous and
+identical in before/after SHA-256 and change kind in both independently
+rehearsed candidates; each side must still contribute at least one exclusive
+path. Knowledge pack nominations remain distinct. The operation extracts
+B's exclusive path partition from an additional verified disposable index
+using Git, retains the captured A patch, then independently rehearses the
+new joint patch. It does not textually merge divergent hunks or deduce a
+shared design obligation from matching bytes. The optional result
+`shared_paths` and `SHARED` path/evidence origins preserve the common
+contribution without treating it as independent corroboration.
+The original B operand remains separately reported. No automatic
+overlap selection or precedence is inferred.
 
 The operation captures both input patches once, independently rehearses
 each and the proposed union against the same exact committed BASE,
@@ -3135,7 +3150,8 @@ required source or authored relationship. Conversely, individually valid
 components need not be jointly valid. The joint preflight never borrows
 the earlier result. On mechanically valid joint preflight,
 `joint_evidence_origins` partitions the preflight's checked local paths
-into A, B and UNCHANGED_BASE. Each group reports a count, up to
+into A, B and UNCHANGED_BASE (plus SHARED when explicitly nominated).
+Each group reports a count, up to
 `--limit` paths and an omitted count. These are the immediate component
 origins, not transitive lineage or claim-specific authority assessments.
 An inherited path may be entirely appropriate; a present path does not
@@ -3146,8 +3162,9 @@ source read is needed. No syntax failures may be present in changed Python
 files, and if knowledge packs are nominated the joint preflight must be
 MECHANICALLY_VALID before the new patch is written. Failure of these
 publication conditions returns NOT_WRITTEN; scope, application and source
-identity failures refuse the operation. An overlapping path needs an
-explicitly authored merged patch and ordinary rehearsal instead.
+identity failures refuse the operation. A nonidentical or undeclared
+overlapping path needs an explicitly authored merged patch and ordinary
+rehearsal instead.
 
 Optionally repeat `--call-contract-focus PATH#SYMBOL` for 2..8 changed
 Python declarations in the combined candidate; with those nominations
@@ -3160,8 +3177,9 @@ A successful result creates a detached patch (mode 0600 where supported)
 at the exclusive external path. It does not accept a proposal, apply a
 patch to the target, index candidate bytes, execute code/tests, establish
 semantic compatibility, commit or authorize a later action. Three bounded
-rehearsals can cost more than a simple manually authored joint patch and
-one rehearsal; use the direct route if independent component provenance
+rehearsals (plus one disposable partition extraction for shared paths)
+can cost more than a simple manually authored joint patch and one
+rehearsal; use the direct route if independent component provenance
 does not matter. See the
 [concrete complementary construction workpiece](../normal-use/2026-12-02-complementary-intervention-construction.md)
 for a source-grounded example and evidence limits.
