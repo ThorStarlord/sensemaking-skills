@@ -17,7 +17,6 @@ from typing import Any, Sequence
 
 from .campaigns import CampaignWorkspaceError
 from .campaigns.target_snapshot import repository_identity
-from .semantic_architecture.knowledge_store import query_context_paths, query_knowledge
 from .semantic_architecture.worktree_context import (
     changed_paths_since_indexed_ref,
     inspect_worktree_context,
@@ -168,6 +167,10 @@ def _query_paths(
     db_path: Path, *, repository: str, target_ref: str, paths: tuple[str, ...], changes: Any,
 ) -> dict[str, Any]:
     """One file keeps the single context-for envelope; two to eight use the multi-file envelope."""
+    # Target selection is also used without a knowledge query by other Campaign
+    # consumers. Only the actual query needs the index implementation.
+    from .semantic_architecture.knowledge_store import query_context_paths, query_knowledge
+
     changed_paths = changes["paths"] if changes is not None else None
     untracked_directory_entries = (
         changes["untracked_directory_entries"] if changes is not None else frozenset())

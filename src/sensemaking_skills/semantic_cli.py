@@ -27,15 +27,12 @@ from .semantic_architecture import (
     validate_conformance,
 )
 from .semantic_architecture.impact import build_impact_preview
-from .semantic_architecture.knowledge_sources import (
-    _git, build_knowledge_snapshot, temporary_commit_checkout, verified_tracked_sources,
+# Source-only commands must not initialize the semantic index. Load the
+# builder, store, orientation and proposal consumers at their call sites.
+from .semantic_architecture.source_access import (
+    _git, temporary_commit_checkout, verified_tracked_sources,
 )
-from .semantic_architecture.repository_bootstrap import orient_repository
 from .semantic_architecture.worktree_context import changed_paths_since_indexed_ref, inspect_worktree_context
-from .semantic_architecture.stewardship_validation import inspect_knowledge_proposal
-from .semantic_architecture.knowledge_store import (
-    audit_knowledge_sources, query_context_paths, query_knowledge, store_snapshot,
-)
 
 
 _TEMPORARY_CHECKOUT_REFUSALS = (
@@ -197,6 +194,9 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         output_json: bool,
     ) -> None:
         """Index source-pinned knowledge while retaining historical revisions."""
+        from .semantic_architecture.knowledge_sources import build_knowledge_snapshot
+        from .semantic_architecture.knowledge_store import store_snapshot
+
         def build(source_root: Path) -> Any:
             return build_knowledge_snapshot(
                 source_root, repository=repository_id, target_ref=target_ref,
@@ -238,6 +238,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         max_files: int, sample_limit: int, db_path: Path | None, temporary_checkout: bool, output_json: bool,
     ) -> None:
         """Orient at pinned Git HEAD without reading unreviewed semantics or mutating sources."""
+        from .semantic_architecture.repository_bootstrap import orient_repository
+
         try:
             disclosure = _temporary_checkout_disclosure(repo_root, target_ref) if temporary_checkout else {}
             with _pinned_source(repo_root, target_ref, temporary_checkout) as source_root:
@@ -247,6 +249,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                     max_files=max_files, sample_limit=sample_limit,
                 )
                 if db_path is not None:
+                    from .semantic_architecture.knowledge_store import query_knowledge
+
                     indexed = query_knowledge(
                         db_path, repository=repository_id, target_ref=target_ref,
                         operation="snapshot", limit=1,
@@ -305,6 +309,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         repo_root: Path, proposal: str, destination: str | None, output_json: bool,
     ) -> None:
         """Validate a dirty/untracked authored proposal without indexing it as fact."""
+        from .semantic_architecture.stewardship_validation import inspect_knowledge_proposal
+
         # The inspector owns target-rooted path resolution and validation.
         # Click.Path existence/type checks would inspect the caller's CWD instead.
         try:
@@ -356,6 +362,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         limit: int, depth: int, output_json: bool,
     ) -> None:
         """Read committed semantic records; optionally report active worktree state."""
+        from .semantic_architecture.knowledge_store import query_context_paths, query_knowledge
+
         try:
             if include_candidates and operation != "product-outline":
                 raise ValueError("--include-candidates is supported only for product-outline")
@@ -1095,6 +1103,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         format_name: str, output_path: Path, output_json: bool,
     ) -> None:
         """Export a bounded read-only graph view, not a new canonical knowledge record."""
+        from .semantic_architecture.knowledge_store import query_knowledge
         from .semantic_architecture.knowledge_view import (
             build_graph_exploration_view, render_graph_view_html,
         )
@@ -1187,6 +1196,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         indexed_ref: str, current_ref: str, limit: int, temporary_checkout: bool, output_json: bool,
     ) -> None:
         """Audit source drift without deciding whether historical claims remain valid."""
+        from .semantic_architecture.knowledge_store import audit_knowledge_sources
+
         try:
             disclosure = _temporary_checkout_disclosure(repo_root, current_ref) if temporary_checkout else {}
             with _pinned_source(repo_root, current_ref, temporary_checkout) as source_root:

@@ -15,7 +15,6 @@ import re
 from typing import Any
 
 from .reentry_context import selected_committed_claims
-from .semantic_architecture.knowledge_architecture import is_repository_file_path
 from .semantic_architecture.source_access import (
     _local_evidence_path, commit_ancestry_status, committed_file_entries,
 )
@@ -57,6 +56,8 @@ def _receipt_anchor(root: Path, target_ref: str, receipt: dict[str, Any]) -> str
 
 
 def _literal_reference(value: Any, *, authored_evidence: bool = False) -> str | None:
+    from .semantic_architecture.knowledge_architecture import is_repository_file_path
+
     if not isinstance(value, str):
         return None
     if value.startswith("file:"):
