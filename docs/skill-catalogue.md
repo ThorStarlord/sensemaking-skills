@@ -4,7 +4,7 @@
 selection rule. It is subordinate to each Skill's own `skills/<name>/SKILL.md`,
 `docs/system-capability-atlas-v1.md`, and `docs/canonical-vocabulary.yaml`.
 
-The repository ships 63 Skills under `skills/`. This page says what each one
+The repository ships 64 Skills under `skills/`. This page says what each one
 is for and how visible it should normally be. Per the operating discipline,
 **choose the responsibility first, then the Skill**; a Skill's existence is not
 a reason to invoke it.
@@ -80,6 +80,7 @@ shipped
 | `priority-framing` | Specialized experimental value inquiry: develop beneficiary ends, interacting values, sufficiency, aspiration and developmental criteria; no ranking or adoption implied. |
 | `generative-understanding` | Specialized experimental intellectual capability: develop productive explanations, conceptual distinctions and analogical understanding; no mandatory workflow or action authority. |
 | `adversarial-review` | Specialized experimental intellectual capability: challenge consequential claims and designs through grounded objections and generative responses; no mandatory workflow or action authority. |
+| `failure-mode-review` | Specialized experimental intellectual capability: understand prospective, observed or emerging failure mechanisms, discriminate causes and develop corrective responses; no mandatory gate or action authority. |
 | `implementation-planning` | Specialized experimental intellectual capability: develop coherent construction trajectories, intermediate value and dependencies; no mandatory workflow or action authority. |
 | `reflective-learning` | Specialized experimental intellectual capability: develop conditional understanding and future intellectual repertoire from actual experience; no mandatory workflow or action authority. |
 | `possibility-consolidation` | Specialized experimental intellectual capability: reconcile distinct possibilities, shared foundations and complementary contributions; no mandatory workflow or action authority. |

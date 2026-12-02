@@ -67,6 +67,11 @@ ecosystems:
         availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
         status: current
         status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
+      - id: failure-mode-review
+        purpose: understand failure-producing mechanisms and develop corrective responses
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
       - id: implementation-planning
         purpose: develop coherent construction trajectories, intermediate value and dependencies
         availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
