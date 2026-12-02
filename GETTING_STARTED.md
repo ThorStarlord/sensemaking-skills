@@ -70,13 +70,13 @@ sensemaking-skills setup-skills --target claude --scope project --project-root /
 
 Use `--dry-run` to preview. Divergent installed Skill trees are preserved unless `--force` is explicit. After upgrading the package, `--update` replaces only the copies that are unchanged since `setup-skills` recorded installing them (from a Git checkout, also unrecorded copies identical to a committed version). Each replacement is staged and verified before the existing Skill is moved; ordinary publication errors attempt to restore the prior directory. See the [recoverable installation guidance](INSTALLATION.md#updating-installed-skills) for failure and recovery boundaries.
 
-With no `--profile` flag, every packaged Skill is installed (58), as before. To install a smaller, dependency-closed set:
+With no `--profile` flag, every packaged Skill is installed (63), as before. To install a smaller, dependency-closed set:
 
 ```bash
-# the public entrypoint and the Skills its repository-understanding path needs (25)
+# the public entrypoint and the Skills its repository-understanding path needs (30)
 sensemaking-skills setup-skills --target claude --scope user --profile entrypoint
 
-# the same profile plus the Product Management domain pack (52)
+# the same profile plus the Product Management domain pack (57)
 sensemaking-skills setup-skills --target claude --scope user --profile entrypoint --include product-management
 ```
 
@@ -236,14 +236,19 @@ For substantial intellectual inquiry, explicitly invoke the specialized
 [`depth-exploration`](skills/depth-exploration/SKILL.md),
 [`convergent-evaluation`](skills/convergent-evaluation/SKILL.md),
 [`architecture-synthesis`](skills/architecture-synthesis/SKILL.md),
-[`situational-diagnosis`](skills/situational-diagnosis/SKILL.md), or
-[`priority-framing`](skills/priority-framing/SKILL.md) Skill,
+[`situational-diagnosis`](skills/situational-diagnosis/SKILL.md),
+[`priority-framing`](skills/priority-framing/SKILL.md),
+[`generative-understanding`](skills/generative-understanding/SKILL.md),
+[`adversarial-review`](skills/adversarial-review/SKILL.md),
+[`implementation-planning`](skills/implementation-planning/SKILL.md),
+[`reflective-learning`](skills/reflective-learning/SKILL.md), or
+[`possibility-consolidation`](skills/possibility-consolidation/SKILL.md) Skill,
 or request the relevant method through `using-sensemaking`.
-These experimental Skills develop concrete possibilities, consequence
-structures, comparative judgments, coherent arrangements, explanatory
-understanding and value frames through selectively loaded intellectual
-instruments and worked applications. All six are available in both
-installation profiles. They are not additional repository
+These eleven experimental Skills develop substantive intellectual results
+through selectively loaded instruments and worked applications: possibilities,
+consequences, judgment, architecture, diagnosis, values, understanding,
+challenge, construction planning, learning and consolidation. All eleven
+are available in both installation profiles. They are not additional repository
 controllers, automatic routes, mandatory stages, or native support claims.
 
 Use the same public `using-sensemaking` entrypoint when you want a particular
@@ -261,19 +266,20 @@ command, installation profile, router or fixed sequence is required.
 | Situational Diagnosis of this target | What is happening and why? Source-grounded explanatory understanding, including the limits of observations. |
 | Divergent Exploration of these possible futures; do not rank | What else could be possible? Questions, frames, fragments and distinct possibilities. |
 | Coverage Assessment of the retained landscape | Which dimensions remain, and would another lens help? Purpose-relative sufficiency and diminishing returns. |
-| Possibility Consolidation of these expressions | Which are genuinely distinct, variants, complements or restatements? Reconciled view with original provenance. |
+| Possibility Consolidation of these expressions | Which are distinct, overlapping or complementary, and what combinations become possible? Integrated landscape with original provenance. |
 | Comparative Evaluation for exploration priority | Which question **and investigation approach** merit further attention? Conditional comparison and optional inquiry portfolio. |
 | Comparative Evaluation for strategic attractiveness | Which sufficiently investigated future is more compelling, and why? Comparative judgment, not adoption. |
 | Convergent Evaluation of these directions | What should we do, and what could make a better choice? Comparative judgment, generated alternative, scoped selection, recommendation or justified nonselection. |
 | Depth Exploration of candidate C1 | If this possibility holds, what follows, including after success becomes ordinary? Conditional consequences and latent possibilities. |
 | Convergent Reassessment of the prior comparison | Do the new consequences change our judgment? Revised or reaffirmed preference with historical provenance. |
-| Adversarial Review of this proposal | Which exact claim or design could fail? Source-grounded objections and responses. |
+| Generative Understanding of this phenomenon | What deeper relationship makes it intelligible? Productive concept, explanation or new question. |
+| Adversarial Review of this proposal | What could invalidate or strengthen it? Grounded objections, responses and possible refinements. |
 | Architecture Synthesis of these supported conclusions | How can the parts make a coherent whole that enables meaningful activity? Concrete integrated design, not approval or automatic PRD. |
 | Implementation Planning for the authorized outcome | What changes realize it? Work plan, dependencies and verification. |
 | Compare implementation priorities for authorized changes | Which concrete responsibility should proceed first? A warranted ordering under current authority. |
 | Implement this authorized change | Make the selected outcome real with normal target tools and verification. |
 | Strategic Evolution Analysis of this repository | Where should it evolve and why? Bounded reasoning or the full strategic contract when warranted. |
-| Learning & Reassessment of this returned work | What did experience change? Updated understanding, judgment or method, or justified no-change. |
+| Reflective Learning / Reassessment of this returned work | What did experience change, and what can we now understand or do? Conditional lessons, transfer or justified no-change. |
 
 A Ranked Opportunity Portfolio is an optional result of an explicitly scoped
 comparison, not a method or a construction queue. Exploration priority,

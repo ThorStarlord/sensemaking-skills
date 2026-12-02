@@ -57,6 +57,31 @@ ecosystems:
         availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
         status: current
         status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
+      - id: generative-understanding
+        purpose: develop productive explanations, conceptual distinctions and analogical understanding
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
+      - id: adversarial-review
+        purpose: challenge consequential claims and designs through grounded objections and generative responses
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
+      - id: implementation-planning
+        purpose: develop coherent construction trajectories, intermediate value and dependencies
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
+      - id: reflective-learning
+        purpose: develop conditional understanding and future intellectual repertoire from actual experience
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
+      - id: possibility-consolidation
+        purpose: reconcile distinct possibilities, shared foundations and complementary contributions
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
       - id: strategic-repository-analysis
         purpose: model repository evolution paths and strategic tradeoffs
         artifact: strategic_repository_analysis
