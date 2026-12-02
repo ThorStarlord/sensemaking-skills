@@ -92,7 +92,10 @@ Match the consumption boundary to the warranted responsibility and its result:
   direction. [Connected Prospective Inquiry](../../strategic-repository-analysis/references/connected-prospective-inquiry-v1.md)
   can answer a bounded consequence question without claiming a Steward artifact.
   Keep the method's source, scope and evidence limits; return to the controller.
-- **Specialist responsibility:** when the question requires a specialist's
+- **Specialist responsibility:** for substantial generative inquiry, invoke
+  [Divergent Exploration](../../divergent-exploration/SKILL.md); its
+  possibility landscape is not a mandatory contracted artifact or a full
+  strategic analysis. For other specialists, when the question requires a specialist's
   contracted procedure or durable product, invoke that Skill and honor its
   complete contract. If a bounded inquiry reveals this need, reconsider the
   responsibility and authority before crossing the boundary. Do not retrofit

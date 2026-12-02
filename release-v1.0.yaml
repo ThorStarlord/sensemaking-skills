@@ -102,7 +102,8 @@ skill_inventory:
     - using-sensemaking
     - repository-semantic-steward
     - workflow-planner
-  experimental: []
+  experimental:
+    - divergent-exploration
 
 claims:
   - id: campaign-integrity

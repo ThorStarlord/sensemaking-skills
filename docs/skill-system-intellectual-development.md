@@ -35,6 +35,28 @@ A capable direct agent with ordinary memory and specialist guidance remains a
 serious comparator. More instructions, methods, records, or reflection may
 increase cost or compliance without improving decisions.
 
+### Substantive Intellectual Development
+
+Owner-endorsed corrective emphasis (2026-12-01): develop the agent's
+effective intellectual powers, not merely their management. **Capability-first
+development** asks how powerful an activity could become before choosing
+packaging. **Continuous Construction is the Probe** and **Proactive
+Maximalism is Maximizing Learning** favor ambitious retained construction
+and consequential learning, not output volume or unsupported claims.
+**Generative use of knowledge** develops new questions, relationships,
+concepts and possible worlds. **Reciprocal intellectual and domain
+development** exercises and adapts methods in real endeavors. **Form serves
+substance:** documentation, evidence, regulation and architecture should
+enable substantive activity.
+
+Methodological formalism is the substitution of organizing, representing,
+regulating or qualifying intellectual activity for developing it. Treat
+this as a soft corrective perspective, not a gate, score, framework or
+obligation to criticize infrastructure. Useful infrastructure can expand
+intellectual power. The opposite failure is unconstrained speculation
+without meaning, coherence or evidence boundaries. This emphasis does
+not revise ADR 0038 or establish comparative cognitive improvement.
+
 ## 2. What a Skill represents
 
 Preserve the distinctions already made in
@@ -296,7 +318,11 @@ to an actual historical possibility landscape. A new discriminating branch
 (retain the end and structural account while revising expression) changes
 the proposed inquiry, not the author or product decision. It demonstrates
 authored same-agent use, not independent improvement, human demand or native
-method activation. No standalone Skill is justified by this comparison alone.
+method activation. No standalone Skill was justified by that comparison alone. The owner
+subsequently selected a generative development initiative, not a delivery
+repair. The [Divergent Exploration Skill](../skills/divergent-exploration/SKILL.md)
+and its [five-domain intellectual workpieces](normal-use/2026-12-01-generative-divergent-exploration-practice.md)
+develop substantive operations directly, with a refinement from application.
 
 ## 11. Open questions and prospective responsibilities
 

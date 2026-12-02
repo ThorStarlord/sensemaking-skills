@@ -72,7 +72,7 @@ This adds neither a second interface nor an activation registry.
 
 | Method | Question / possible intellectual result | Current procedure |
 | --- | --- | --- |
-| Divergent Exploration | What materially different questions, ends or mechanisms could become possible? Possibility landscape, including unresolved fragments. | [Divergent Exploration](../../strategic-repository-analysis/references/divergent-exploration-v1.md) |
+| Divergent Exploration | What materially different questions, ends or mechanisms could become possible? Possibility landscape, including unresolved fragments. | [Divergent Exploration Skill](../../divergent-exploration/SKILL.md) for substantive generative work; [bounded inquiry and continuity](../../strategic-repository-analysis/references/divergent-exploration-v1.md) |
 | Coverage / diminishing returns | What important dimensions remain, and would another lens yield consequential difference? Purpose-relative sufficiency or further inquiry. | [Possibility Assessment](../../strategic-repository-analysis/references/possibility-assessment-v1.md) §3; [Exploration Policy](exploration-policy-v0.md) |
 | Possibility Consolidation | Which expressions refer to distinct outcomes, variants, overlap or complementary ideas? Preserve original identity and provenance. | [Possibility Assessment](../../strategic-repository-analysis/references/possibility-assessment-v1.md) §4 |
 | Comparative Evaluation | Which targets are preferred, tied, conditional, unresolved, incomparable, or not assessed for this purpose? | [Possibility Assessment](../../strategic-repository-analysis/references/possibility-assessment-v1.md) §§5–6 |
