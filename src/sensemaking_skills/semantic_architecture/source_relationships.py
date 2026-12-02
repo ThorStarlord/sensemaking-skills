@@ -1458,7 +1458,7 @@ def _search_committed_route(
             entry = entries[current]
             oid = entry["git_object"]
             if entry["status"] != "REGULAR_FILE":
-                raise ValueError("Python route entry is not a regular file")
+                raise ValueError("committed Python entry is not a regular file")
             if overlay_sources is not None and current in overlay_sources:
                 raw = overlay_sources[current]
                 if oid is not None or len(raw) > COMMITTED_PYTHON_MAX_SOURCE_BYTES:
