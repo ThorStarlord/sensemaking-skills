@@ -36,13 +36,13 @@ jobs:
           git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" -- "$CALLER_A" "$CALLER_B" > "$RUNNER_TEMP/callers.patch"
           common=(--repo . --ref "$BASE" --limit 80 --json --patch-a "$RUNNER_TEMP/decl.patch" --patch-b "$RUNNER_TEMP/callers.patch")
           focuses=(--call-contract-focus "$DECL#guarded_git_text" --call-contract-focus "$DECL#_git")
-          if sensemaking-skills semantic intervention-compose "${common[@]} --compare-component-contracts --output "$RUNNER_TEMP/refused.patch" > "$RUNNER_TEMP/refused.json" 2> "$RUNNER_TEMP/refused.err"; then
+          if sensemaking-skills semantic intervention-compose "${common[@]}" --compare-component-contracts --output "$RUNNER_TEMP/refused.patch" > "$RUNNER_TEMP/refused.json" 2> "$RUNNER_TEMP/refused.err"; then
             echo "Unexpected comparison without explicit declaration nominations"; exit 1
           fi
           grep -F "component contract comparison requires contract nominations" "$RUNNER_TEMP/refused.err"
           test ! -e "$RUNNER_TEMP/refused.patch"
-          sensemaking-skills semantic intervention-compose "${common[@]} "${focuses[@]}" --output "$RUNNER_TEMP/ordinary.patch" > "$RUNNER_TEMP/ordinary.json"
-          sensemaking-skills semantic intervention-compose "${common[@]} "${focuses[@]}" --compare-component-contracts --output "$RUNNER_TEMP/joint.patch" > "$RUNNER_TEMP/comparison.json"
+          sensemaking-skills semantic intervention-compose "${common[@]}" "${focuses[@]}" --output "$RUNNER_TEMP/ordinary.patch" > "$RUNNER_TEMP/ordinary.json"
+          sensemaking-skills semantic intervention-compose "${common[@]}" "${focuses[@]}" --compare-component-contracts --output "$RUNNER_TEMP/joint.patch" > "$RUNNER_TEMP/comparison.json"
           python - <<'PY'
           import hashlib, json, os, subprocess
           from pathlib import Path
