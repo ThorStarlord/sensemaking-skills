@@ -1,0 +1,130 @@
+name: Actual developmental component contract composition (execution branch only)
+on:
+  push:
+    branches: [claude/actual-developmental-component-contracts-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-developmental-component-contracts-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SOURCE: "0d5a4363bce394869a0f904418a13db13196a0eb"
+      BASE: "785bf66cf10425b2fcd79a42b02940e74bb34b8b"
+      TARGET: "bf7a3b3d34dd0a089313e9df69ac52032403c60e"
+      DECL: "src/sensemaking_skills/semantic_architecture/worktree_context.py"
+      CALLER_A: "src/sensemaking_skills/exploratory_execution/execution_identity.py"
+      CALLER_B: "src/sensemaking_skills/exploratory_execution/target_checkout.py"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Reconstruct the historical shared declaration and its actual callers
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          test -z "$(git status --porcelain)"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" -- "$DECL" > "$RUNNER_TEMP/decl.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" -- "$CALLER_A" "$CALLER_B" > "$RUNNER_TEMP/callers.patch"
+          common=(--repo . --ref "$BASE" --limit 80 --json --patch-a "$RUNNER_TEMP/decl.patch" --patch-b "$RUNNER_TEMP/callers.patch")
+          focuses=(--call-contract-focus "$DECL#guarded_git_text" --call-contract-focus "$DECL#_git")
+          if sensemaking-skills semantic intervention-compose "${common[@]} --compare-component-contracts --output "$RUNNER_TEMP/refused.patch" > "$RUNNER_TEMP/refused.json" 2> "$RUNNER_TEMP/refused.err"; then
+            echo "Unexpected comparison without explicit declaration nominations"; exit 1
+          fi
+          grep -F "component contract comparison requires contract nominations" "$RUNNER_TEMP/refused.err"
+          test ! -e "$RUNNER_TEMP/refused.patch"
+          sensemaking-skills semantic intervention-compose "${common[@]} "${focuses[@]} --output "$RUNNER_TEMP/ordinary.patch" > "$RUNNER_TEMP/ordinary.json"
+          sensemaking-skills semantic intervention-compose "${common[@]} "${focuses[@]} --compare-component-contracts --output "$RUNNER_TEMP/joint.patch" > "$RUNNER_TEMP/comparison.json"
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          base, target, decl = (os.environ[k] for k in ("BASE", "TARGET", "DECL"))
+          callers = {os.environ["CALLER_A"], os.environ["CALLER_B"]}
+          def digest(ref, path):
+              return hashlib.sha256(subprocess.check_output(["git", "show", ref + ":" + path])).hexdigest()
+          def load(name):
+              return json.loads((root / (name + ".json")).read_text())
+          ordinary, q = load("ordinary"), load("comparison")
+          assert ordinary["status"] == q["status"] == "DRAFT_WRITTEN"
+          assert ordinary["base_ref"] == q["base_ref"] == base
+          assert ordinary["component_preflight"] == q["component_preflight"] == {"a": "NOT_REQUESTED", "b": "NOT_REQUESTED"}
+          assert ordinary["joint_preflight"] == q["joint_preflight"] == "NOT_REQUESTED"
+          assert ordinary["source_versions_verified"] and q["source_versions_verified"]
+          assert "component_contract_comparison" not in ordinary
+          assert all("candidate_call_contract_set" not in ordinary[k] for k in ("component_a", "component_b"))
+          assert ordinary["joint_rehearsal"]["candidate_call_contract_set"] == q["joint_rehearsal"]["candidate_call_contract_set"]
+          assert ordinary["path_origins"] == q["path_origins"]
+          assert (root / "ordinary.patch").read_bytes() == (root / "joint.patch").read_bytes()
+          assert hashlib.sha256((root / "joint.patch").read_bytes()).hexdigest() == q["patch_sha256"]
+          assert not any(q[k] for k in ("active_checkout_changed", "candidate_bytes_indexed", "semantic_truth_established", "action_authorized"))
+          paths = {row["path"]: row for row in q["path_origins"]}
+          assert set(paths) == callers | {decl}
+          for path, row in paths.items():
+              assert row["component"] == ("A" if path == decl else "B")
+              assert row["before_sha256"] == digest(base, path)
+              assert row["after_sha256"] == digest(target, path)
+          for role in ("component_a", "component_b", "joint_rehearsal"):
+              report = q[role]
+              assert not any(report[k] for k in ("active_checkout_patch_applied", "target_code_executed", "patched_bytes_indexed", "action_authorized"))
+              c = report["candidate_call_contract_set"]
+              assert c["base_ref"] == base and c["patch_sha256"] == report["patch_sha256"]
+              assert c["focus_count"] == 2
+          triad = q["component_contract_comparison"]
+          a = next(row for row in triad["a_to_joint"] if row["symbol"] == "guarded_git_text")
+          b = next(row for row in triad["b_to_joint"] if row["symbol"] == "guarded_git_text")
+          assert a["base_operand_comparison"] == b["base_operand_comparison"] == "SAME_BASE_OPERAND"
+          assert a["candidate_declaration_shape_contrast"] == "SAME_REPORTED_DECLARATION_SHAPE"
+          assert b["candidate_declaration_shape_contrast"] == "DIFFERENT_REPORTED_DECLARATION_SHAPE"
+          witnesses = b["same_contributed_call_witnesses"]
+          calls = [m for m in witnesses["matches"] if "timeout" in m["call_shape"]["keyword_names"]
+                   and not m["call_shape"]["starred_positional_count"]
+                   and not m["call_shape"]["keyword_unpacking_count"]]
+          assert len(calls) == 3, calls
+          for m in calls:
+              assert m["path"] in callers and m["source_sha256"] == digest(target, m["path"])
+              assert m["component_assessment"]["status"] == "SHAPE_MISMATCH"
+              assert {"kind": "UNEXPECTED_KEYWORD", "parameter": "timeout"} in m["component_assessment"]["issues"]
+              assert m["joint_assessment"]["status"] == "BINDABLE_BY_DECLARATION" and m["assessment_changed"]
+          for side, rows in triad.items():
+              for row in rows:
+                  w = row["same_contributed_call_witnesses"]
+                  print("ACTUAL_COMPONENT_CONTRACT=" + json.dumps({
+                      "side": side, "symbol": row["symbol"],
+                      "declaration_contrast": row["candidate_declaration_shape_contrast"],
+                      "matched": w["matched_count"],
+                      "changed_assessments": sum(m["assessment_changed"] for m in w["matches"]),
+                      "component_unmatched": w["component_unmatched_unique_count"],
+                      "joint_unmatched": w["joint_unmatched_unique_count"],
+                      "component_unavailable": w["component_unavailable_count"],
+                      "joint_unavailable": w["joint_unavailable_count"],
+                      "component_ambiguous": w["component_ambiguous_count"],
+                      "joint_ambiguous": w["joint_ambiguous_count"],
+                  }))
+          print("ACTUAL_DEVELOPMENTAL_COMPONENT_CONTRACTS=" + json.dumps({
+              "changed_paths": len(paths), "explicit_timeout_calls": len(calls),
+              "isolated": "SHAPE_MISMATCH", "joint": "BINDABLE_BY_DECLARATION",
+              "legacy_joint_contract_equal": True, "same_detached_patch": True,
+              "patch_sha256": q["patch_sha256"],
+          }))
+          print("ACTUAL_DEVELOPMENTAL_COMPONENT_CONTRACTS=PASS")
+          PY
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-developmental-component-contracts
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+            ${{ runner.temp }}/*.err
+          retention-days: 14
