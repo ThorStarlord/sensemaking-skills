@@ -910,6 +910,9 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Nominate 2..8 changed or unchanged Python path#symbol contracts")
     @click.option("--include-unchanged-contract-consumers", is_flag=True,
                   help="Include bounded byte-verified unchanged BASE caller evidence for each contract focus")
+    @click.option("--source-route", "source_route_pairs", nargs=2, multiple=True,
+                  metavar="FROM_PATH TO_PATH",
+                  help="Compare 1..4 explicit directed Python route questions against literal BASE and verified patch bytes")
     @click.option("--include-verification-plan", is_flag=True,
                   help="Compose BASE verification candidates and candidate guard comparisons for nominated focuses")
     @click.option("--allow-source-additions", is_flag=True,
@@ -938,7 +941,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         claim_evidence: str | None, claim_set_evidence: tuple[str, ...],
         include_claim_relation_delta: bool, knowledge_pack_set: tuple[str, ...],
         knowledge_composition_paths: tuple[str, ...], decision_focus: str | None,
-        include_possibility_revisit: bool,
+        include_possibility_revisit: bool, source_route_pairs: tuple[tuple[str, str], ...],
     ) -> None:
         """Rehearse an explicit text patch and inspect BASE-only review context."""
         from .patch_rehearsal import rehearse_patch
@@ -962,6 +965,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 knowledge_composition_paths=knowledge_composition_paths,
                 decision_focus=decision_focus,
                 include_possibility_revisit=include_possibility_revisit,
+                source_route_pairs=source_route_pairs,
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc
