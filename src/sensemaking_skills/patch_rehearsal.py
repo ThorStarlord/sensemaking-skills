@@ -805,8 +805,19 @@ def rehearse_patch(
                 raise ValueError("knowledge composition requires an exact nonempty path partition with a nominated pack on each side")
         if source_path is not None and source_path not in paths:
             raise ValueError("--source-path must name an actual changed Python file in the patch")
-        if any(path not in paths for path, _ in contract_focuses):
-            raise ValueError("--call-contract-focus must name actual changed Python files in the patch")
+        unchanged_focus_paths = sorted({path for path, _ in contract_focuses if path not in paths})
+        if unchanged_focus_paths and (include_verification_plan or call_contract_stage_paths):
+            raise ValueError("verification and contract-stage projections require changed-file contract focuses")
+        if unchanged_focus_paths and not any(path.endswith(".py") for path in paths):
+            raise ValueError("unchanged contract focuses require a changed Python caller scope")
+        unchanged_focus_sources: dict[str, bytes] = {}
+        if unchanged_focus_paths:
+            read_base, _ = _claim_overlay_reader(checkout, tracked)
+            for path in unchanged_focus_paths:
+                raw = read_base(path)
+                if raw is None:
+                    raise ValueError("unchanged contract focus requires a contained readable tracked BASE file")
+                unchanged_focus_sources[path] = raw
         if any(path not in paths for path in call_contract_stage_paths):
             raise ValueError("--call-contract-stage-path must name actual changed Python files in the patch")
         before = {path: (None if path in added else _source(checkout, tracked, path).read_bytes())
@@ -828,6 +839,11 @@ def rehearse_patch(
             checkout, "diff", "--no-ext-diff", "--no-textconv", "--no-renames", "--summary", sha,
         ):
             raise ValueError("rehearsed patch changed file modes or index outside the declared scope")
+        if unchanged_focus_sources:
+            read_candidate, _ = _claim_overlay_reader(checkout, tracked)
+            for path, raw in unchanged_focus_sources.items():
+                if read_candidate(path) != raw:
+                    raise ValueError("unchanged contract focus does not preserve exact BASE bytes")
         files = []
         candidate_behavior = None
         candidate_python_sources: dict[str, bytes] = {}
@@ -997,8 +1013,9 @@ def rehearse_patch(
         if include_unchanged_contract_consumers:
             invariant_contexts, unchanged_sources = {}, {}
             read_overlay, _ = _claim_overlay_reader(checkout, tracked)
+            base_focus_sources = {**before, **unchanged_focus_sources}
             existing_focuses = [
-                (path, symbol) for path, symbol in contract_focuses if before[path] is not None
+                (path, symbol) for path, symbol in contract_focuses if base_focus_sources[path] is not None
             ]
             # Full BASE symbol views already acquired for verification also
             # carry the needed bounded direct-call inventories. Otherwise
@@ -1013,9 +1030,9 @@ def rehearse_patch(
                 # hypothetical overlay for new unchanged-file bindings.
                 base_symbol = None
                 reason = "ABSENT_BASE_SOURCE"
-                if before[path] is not None:
+                if base_focus_sources[path] is not None:
                     base_relationships = base_inventories[(path, symbol)]
-                    if base_relationships["target"]["sha256"] != hashlib.sha256(before[path]).hexdigest():
+                    if base_relationships["target"]["sha256"] != hashlib.sha256(base_focus_sources[path]).hexdigest():
                         raise ValueError("unchanged contract inventory does not match BASE source")
                     base_symbol = base_relationships["symbol_context"]
                     reason = "BASE_SYMBOL_INVENTORY_UNAVAILABLE"
@@ -1044,6 +1061,7 @@ def rehearse_patch(
                 {path: before[path] for path in candidate_python_sources},
                 candidate_python_sources, contract_focuses, limit=limit,
                 invariant_reference_contexts=invariant_contexts,
+                unchanged_focus_sources=unchanged_focus_sources,
             ) if contract_focuses else None
         )
         call_contract_stage = (
