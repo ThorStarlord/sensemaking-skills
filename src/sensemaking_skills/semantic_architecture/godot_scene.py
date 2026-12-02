@@ -50,10 +50,12 @@ def _attributes(line: str, section: str) -> dict[str, str] | None:
 
 
 def _source_lines(text: str):
-    """Skip text inside multiline quoted values and semicolon comments."""
+    """Skip continuation lines inside quoted or compound values."""
     quoted = False
+    stack: list[str] = []
+    closing = {"[": "]", "(": ")", "{": "}"}
     for number, raw in enumerate(text.split("\n"), 1):
-        starts_in_string = quoted
+        continuation = quoted or bool(stack)
         escaped = False
         stop = len(raw)
         for index, char in enumerate(raw):
@@ -63,13 +65,19 @@ def _source_lines(text: str):
                 escaped = True
             elif char == '"':
                 quoted = not quoted
-            elif not quoted and char == ";":
-                stop = index
-                break
-        if not starts_in_string:
-            yield number, raw[:stop].strip(), quoted
-    if quoted:
-        raise ValueError("unterminated quoted value in scene source")
+            elif not quoted:
+                if char == ";":
+                    stop = index
+                    break
+                if char in closing:
+                    stack.append(closing[char])
+                elif char in "])}":
+                    if not stack or stack.pop() != char:
+                        raise ValueError(f"unbalanced compound value at scene line {number}")
+        if not continuation:
+            yield number, raw[:stop].strip(), quoted or bool(stack)
+    if quoted or stack:
+        raise ValueError("unterminated quoted or compound value in scene source")
 
 
 def scan_scene_composition(raw: bytes, project_root: str = ".") -> dict[str, Any]:
@@ -150,7 +158,7 @@ def scan_scene_composition(raw: bytes, project_root: str = ".") -> dict[str, Any
                 node = {"node_name": name, "parent": parent,
                         "declared_node_type": _quoted(attrs.get("type")), "node_line": number}
                 if "instance" in attrs:
-                    binding(number, "PACKED_SCENE_INSTANCE", attrs["instance"])
+                    binding(number, "NODE_INSTANCE", attrs["instance"])
             continue
         if node is not None and re.match(r"script\s*=", line):
             match = None if continues else _SCRIPT.fullmatch(line)
