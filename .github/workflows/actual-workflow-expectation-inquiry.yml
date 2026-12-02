@@ -1,0 +1,93 @@
+name: Actual workflow expectation inquiry (execution branch only)
+on:
+  push:
+    branches: [claude/actual-workflow-expectation-inquiry-20261202]
+permissions:
+  contents: read
+jobs:
+  inquiry:
+    if: github.ref == 'refs/heads/claude/actual-workflow-expectation-inquiry-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: "8ae818037db697ca400f2eba5386f23e776ab2b7"
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Recover the actual previous and corrected workflow expectations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install click==8.5.1 PyYAML==6.0.4
+          git worktree add --detach "$RUNNER_TEMP/target" "e36e3d53253b2dd072b60bb5c1ff9d0b44c96466"
+          mkdir "$RUNNER_TEMP/expectations"
+          python - <<'PY'
+          import hashlib,json,os,subprocess,sys
+          from pathlib import Path
+          root=Path.cwd()
+          tmp=Path(os.environ["RUNNER_TEMP"])
+          target=tmp/"target"
+          out=tmp/"expectations"
+          base="e36e3d53253b2dd072b60bb5c1ff9d0b44c96466"
+          historical="584e883a2b22556edb66c32499942b1ffcb73277"
+          failed="4b872541a4efb5a49af37e9b468f8c3c2ac02576"
+          corrected="67026d768ebfffb2adcd04a4d2ae1fa35252daba"
+          workflow=".github/workflows/semantic-context-reentry.yml"
+          p="src/sensemaking_skills/semantic_architecture/"
+          def invoke(source,ref,name,path,symbol,extra=()):
+              env=dict(os.environ,PYTHONPATH=str(source/"src"),PYTHONDONTWRITEBYTECODE="1")
+              args=["semantic","verification-plan","--repo",str(target),"--ref",ref,"--repository","actual-workflow-inquiry","--index-dir",str(tmp/"index"),"--path",p+path,"--symbol",symbol,"--limit","250",*extra,"--json"]
+              proc=subprocess.run([sys.executable,"-m","sensemaking_skills.cli",*args],cwd=target,env=env,capture_output=True,text=True,check=True)
+              payload=json.loads(proc.stdout)
+              (out/(name+".json")).write_text(proc.stdout)
+              return payload
+          def validate(name,revision,payload):
+              result=payload["workflow_expectations"]
+              assert result["target_ref"]==revision
+              assert result["execution_status"]=="NOT_RUN"
+              rows=[]
+              for file in result["files"]:
+                  if file["status"]!="INSPECTED_LITERAL_RUN_BLOCKS":
+                      continue
+                  raw=subprocess.check_output(["git","-C",str(target),"show",revision+":"+file["path"]])
+                  oid=subprocess.check_output(["git","-C",str(target),"rev-parse",revision+":"+file["path"]],text=True).strip()
+                  assert oid==file["entry"]["git_object"]
+                  assert hashlib.sha256(raw).hexdigest()==file["source_sha256"]
+                  lines=raw.decode("utf-8-sig").splitlines()
+                  for step in file["matching_steps"]:
+                      for line in step["lines"]:
+                          assert lines[line["line"]-1][:1000]==line["text"]
+                          if file["path"]==workflow and "alias[" in line["text"] or file["path"]==workflow and 'defined["direct_references"]' in line["text"]:
+                              rows.append({"step":step["step_name"],"line":line["line"],"text":line["text"].strip(),"kinds":line["match_kinds"]})
+              print("INQUIRY="+json.dumps({"name":name,"revision":revision,"workflow_count":result["workflow_count"],"inspected_count":result["inspected_count"],"matching_steps":result["matching_step_count"],"matching_lines":result["matching_line_count"],"returned_lines":result["returned_line_count"],"partial":result["partial"],"selected_rows":rows}))
+              return rows
+          old=invoke(target,base,"default-base","source_access.py","temporary_commit_checkout")
+          new=invoke(root,base,"default-candidate","source_access.py","temporary_commit_checkout")
+          assert old==new
+          opts=["--include-workflow-expectations","--workflow-term","semantic_cli.py","--workflow-term","workspace_knowledge.py"]
+          for name,revision in (("before",historical),("failed",failed),("corrected",corrected)):
+              data=invoke(root,revision,name,"knowledge_sources.py","temporary_commit_checkout",opts)
+              rows=validate(name,revision,data)
+              if name in ("before","failed"):
+                  assert any('assert any(row["path"].endswith("semantic_cli.py") for row in alias["direct_references"])' in row["text"] for row in rows)
+              else:
+                  assert any('assert any(row["path"].endswith("workspace_knowledge.py") for row in alias["direct_references"])' in row["text"] for row in rows)
+                  assert any('assert not any(row["path"].endswith("semantic_cli.py") for row in alias["direct_references"])' in row["text"] for row in rows)
+                  assert any('assert any(row["path"].endswith("semantic_cli.py") for row in defined["direct_references"])' in row["text"] for row in rows)
+          focus=invoke(root,corrected,"owner-focus","source_access.py","temporary_commit_checkout",[*opts,"--inspection-focus"])
+          validate("owner-focus",corrected,focus)
+          assert focus["code"]=="SEMANTIC_VERIFICATION_INSPECTION"
+          print("RESULT: default payload preserved; actual previous, failed and corrected assertion lines recovered; blob and line provenance verified.")
+          PY
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-workflow-expectation-inquiry
+          path: ${{ runner.temp }}/expectations/
+          retention-days: 14
