@@ -453,6 +453,25 @@ responsibility should have independent beneficiary value, with no
 automatic need to extend the repertoire. Independent cognitive or
 cost improvement remains unestablished.
 
+### Generative Architecture Synthesis through different design realizations
+
+The [Architecture Synthesis instruments](../skills/strategic-repository-analysis/references/architecture-synthesis-instruments.md)
+develop abstraction from distinguishing cases, cross-scale coherence,
+emergent capability design, constraint transformation and present-value
+developmental architecture. The [concrete workpiece](normal-use/2026-12-02-generative-architecture-synthesis.md)
+reasons from the earlier consequence-assessment repair and the historical
+Auteur genre recommendation/acceptance boundary. It identifies a shared
+design question versus candidate-local responsibility realization.
+The existing paired intervention rehearsal now retains independently
+nominated contract evidence for each side and aligns only exact common
+declarations. This enables a concrete comparison between designs that
+change different responsibilities without changing shared intent or
+promoting either candidate. The selected increment is independently useful
+and deliberately narrower than a universal architectural comparer. The
+new intellectual instruments and worked applications are authored guidance
+and source-inspected reasoning, not independent cognitive qualification.
+No new packaged Skill, semantic controller, ontology or automatic selection.
+
 ## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains

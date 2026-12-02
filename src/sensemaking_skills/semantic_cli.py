@@ -941,6 +941,14 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--knowledge-pack-b", multiple=True, help="Candidate B joint co-design: 2..8 explicit packs")
     @click.option("--allow-source-additions-a", is_flag=True, help="Candidate A bounded source additions only")
     @click.option("--allow-source-additions-b", is_flag=True, help="Candidate B bounded source additions only")
+    @click.option("--call-contract-focus-a", multiple=True,
+                  help="Candidate A: 2..8 changed Python path#symbol nominations")
+    @click.option("--call-contract-focus-b", multiple=True,
+                  help="Candidate B: 2..8 changed Python path#symbol nominations")
+    @click.option("--include-unchanged-contract-consumers-a", is_flag=True,
+                  help="Candidate A: byte-verified unchanged BASE direct-call witnesses")
+    @click.option("--include-unchanged-contract-consumers-b", is_flag=True,
+                  help="Candidate B: byte-verified unchanged BASE direct-call witnesses")
     @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
     @click.option("--json", "output_json", is_flag=True)
     def semantic_patch_rehearsal_contrast(
@@ -951,6 +959,9 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         knowledge_update_a: str | None, knowledge_update_b: str | None,
         knowledge_pack_a: tuple[str, ...], knowledge_pack_b: tuple[str, ...],
         allow_source_additions_a: bool, allow_source_additions_b: bool,
+        call_contract_focus_a: tuple[str, ...], call_contract_focus_b: tuple[str, ...],
+        include_unchanged_contract_consumers_a: bool,
+        include_unchanged_contract_consumers_b: bool,
     ) -> None:
         """Contrast two actual patch candidates under one BASE decision and possibility."""
         from .prospective_contrast import rehearse_intervention_contrast
@@ -965,6 +976,10 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 knowledge_pack_set_a=knowledge_pack_a, knowledge_pack_set_b=knowledge_pack_b,
                 allow_source_additions_a=allow_source_additions_a,
                 allow_source_additions_b=allow_source_additions_b,
+                call_contract_focuses_a=call_contract_focus_a,
+                call_contract_focuses_b=call_contract_focus_b,
+                include_unchanged_contract_consumers_a=include_unchanged_contract_consumers_a,
+                include_unchanged_contract_consumers_b=include_unchanged_contract_consumers_b,
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc
