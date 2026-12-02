@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      SOURCE: "0d5a4363bce394869a0f904418a13db13196a0eb"
+      SOURCE: "528a399d9436c578ad3ca5cfc06ed60f287a13da"
       BASE: "785bf66cf10425b2fcd79a42b02940e74bb34b8b"
       TARGET: "bf7a3b3d34dd0a089313e9df69ac52032403c60e"
       DECL: "src/sensemaking_skills/semantic_architecture/worktree_context.py"
@@ -41,8 +41,8 @@ jobs:
           fi
           grep -F "component contract comparison requires contract nominations" "$RUNNER_TEMP/refused.err"
           test ! -e "$RUNNER_TEMP/refused.patch"
-          sensemaking-skills semantic intervention-compose "${common[@]} "${focuses[@]} --output "$RUNNER_TEMP/ordinary.patch" > "$RUNNER_TEMP/ordinary.json"
-          sensemaking-skills semantic intervention-compose "${common[@]} "${focuses[@]} --compare-component-contracts --output "$RUNNER_TEMP/joint.patch" > "$RUNNER_TEMP/comparison.json"
+          sensemaking-skills semantic intervention-compose "${common[@]} "${focuses[@]}" --output "$RUNNER_TEMP/ordinary.patch" > "$RUNNER_TEMP/ordinary.json"
+          sensemaking-skills semantic intervention-compose "${common[@]} "${focuses[@]}" --compare-component-contracts --output "$RUNNER_TEMP/joint.patch" > "$RUNNER_TEMP/comparison.json"
           python - <<'PY'
           import hashlib, json, os, subprocess
           from pathlib import Path
