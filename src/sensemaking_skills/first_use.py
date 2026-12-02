@@ -523,7 +523,9 @@ def _prompt(
     )
     package_selected = skill.get("selection_basis") == "EXECUTING_PACKAGE_SOURCE"
     lines = [
-        (f"Explicitly load the Sensemaking entrypoint Skill from the executing package source at {skill['skill_md']}."
+        ("Read the explicitly captured using-sensemaking/SKILL.md source in this handoff; use original source paths when available."
+         if portable_skill_source is not None else
+         f"Explicitly load the Sensemaking entrypoint Skill from the executing package source at {skill['skill_md']}."
          if package_selected else
          f"Use the installed Sensemaking entrypoint Skill at {skill['skill_md']}."),
         "Verify actual loaded Skill identity where the host exposes it; otherwise disclose unknown.",
@@ -550,8 +552,12 @@ def _prompt(
     if package_selected:
         lines.extend([
             "This source is not a harness-installed or automatically loaded Skill.",
-            "Use the named source and its available sibling Skill references explicitly.",
-            "If the host cannot read/load that source, disclose the limitation; do not claim native invocation.",
+            ("Use the captured source documents and obtain additional references separately when necessary."
+             if portable_skill_source is not None else
+             "Use the named source and its available sibling Skill references explicitly."),
+            ("If required source is unavailable, disclose the limitation; do not claim native invocation."
+             if portable_skill_source is not None else
+             "If the host cannot read/load that source, disclose the limitation; do not claim native invocation."),
             "",
         ])
     if portable_skill_source is not None:
@@ -915,10 +921,16 @@ def _render_markdown(payload: dict[str, Any]) -> str:
         "",
         "## How to use",
         "",
-        "1. Open the target repository in your coding-agent harness.",
-        "2. Make the installed Skill discoverable, or point the agent at the",
-        "   `SKILL.md` path above.",
-        "3. Give the agent the prompt below, or point it at this file.",
+        *([
+            "1. Give this handoff to the receiving agent with access to the target sources.",
+            "2. Read the captured entrypoint and relevant explicitly selected references above.",
+            "3. Use the prompt below; obtain any material omitted source separately.",
+        ] if portable is not None else [
+            "1. Open the target repository in your coding-agent harness.",
+            "2. Make the installed Skill discoverable, or point the agent at the",
+            "   `SKILL.md` path above.",
+            "3. Give the agent the prompt below, or point it at this file.",
+        ]),
         "",
         "## Prompt",
         "",
