@@ -154,6 +154,18 @@ When the next decision depends on how several nominated records' direct relation
 
 When a consequential method uses a sibling Skill reference, nominate that Skill explicitly with `--companion-skill strategic-repository-analysis` (repeat for up to five distinct siblings). The handoff inspects only those trees in the selected entrypoint root, reports missing or unassessable trees, and keeps package currency, matching install-record metadata and an available exact committed-tree comparison separate. It does not install or select the method, inspect unrelated roots, establish dependency closure, or prove native loading. For an installed wheel without local Git history, an exact-ref build record and a matching complete packaged Skill tree can supply a nominated sibling's member tree ID from the same traversal. The selected sibling is compared with that member; entrypoint equality alone cannot establish it. A differing package tree or build ref does not supply sibling provenance.
 
+When the receiving agent cannot read the producer's local Skill paths, use the optional portable source capture with explicit package selection:
+
+```bash
+sensemaking-skills handoff --repo /path/to/target --package-skill \
+  --companion-skill architecture-synthesis \
+  --include-skill-source using-sensemaking/SKILL.md \
+  --include-skill-source architecture-synthesis/SKILL.md \
+  --output /path/to/handoff
+```
+
+Give the receiving agent the resulting Markdown or JSON together with access to the actual target sources. Repeat `--include-skill-source` for explicitly selected `SKILL.md` or `references/*.md` files, including the entrypoint; a sibling must be nominated as an available companion. At most eight distinct files and 128 KiB of UTF-8 text. The JSON carries exact text, SHA-256, byte counts, selected-tree identity and the existing requested-source comparison. This is an explicit delivery of source, not a harness installation, automatic Skill selection, native loading, or complete dependency closure. Obtain other necessary references separately. Review the handoff for private content before transferring it. Without this option the ordinary handoff is unchanged.
+
 For a capability-centered returning engagement, select an exact capability with `--resume-claim PACK#cap:ID` and add `--resume-capability-opportunity-focus cap:ID` to the indexed comparison. The handoff describes how the documented possible futures around that capability evolved (origin-only, prerequisite-only, both, or outside scope), with entry/exit and retained authored-field changes. Read the exact per-pair evidence and omissions in `handoff.json`; neither a new connection nor an unchanged role establishes value, necessity, applicability or authority. Goal and capability focuses may be composed when both are explicitly nominated.
 
 For direct validation without a handoff, use `sensemaking-skills validate --artifact <receipt-path> --target-repo <target-root> --json`. Wheels already bundle the canonical validator.
