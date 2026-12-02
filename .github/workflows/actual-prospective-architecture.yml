@@ -124,7 +124,19 @@ jobs:
           partial=rehearse_patch(repo=".",ref=base,patch_file=tmp/"partial.patch",source_route_pairs=pairs[:2],limit=80)
           write("partial",partial)
           partial_routes=partial["candidate_source_routes"]["routes"]
-          assert partial_routes[0]["comparison_status"]=="BASE_WITNESS_CANDIDATE_NO_WITNESS_WITHIN_BOUNDS"
+          # The incomplete redirect retains the old builder via an unchanged importer.
+          # Source inspection explains the earlier failed expectation; require its exact witness.
+          print("ACTUAL_INCOMPLETE_ARCHITECTURE="+json.dumps([{"from":r["from_path"],"to":r["to_path"],"comparison":r["comparison_status"],"candidate":r["candidate"]} for r in partial_routes]))
+          assert partial_routes[0]["comparison_status"]=="WITNESS_ON_BOTH"
+          residual=partial_routes[0]["candidate"]["result"]
+          intermediate=directory+"/source_relationships.py"
+          assert residual["hop_count"]==2
+          assert [(edge["from_path"],edge["to_path"]) for edge in residual["route"]]==[(caller,intermediate),(intermediate,builder)]
+          assert [edge["source_origin"] for edge in residual["route"]]==["VERIFIED_PATCH_BYTES","LITERAL_COMMITTED_BASE"]
+          assert residual["route"][0]["source_sha256"]==digest(target,caller)
+          assert residual["route"][1]["source_sha256"]==digest(base,intermediate)
+          assert residual["route"][0]["source_git_object"] is None
+          assert residual["route"][1]["source_git_object"]==oid(base,intermediate)
           assert partial_routes[1]["candidate"]["status"]=="ENDPOINT_UNAVAILABLE"
           assert partial_routes[1]["comparison_status"]=="NOT_COMPARABLE"
           for report in (full,partial):
