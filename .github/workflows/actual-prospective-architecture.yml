@@ -1,0 +1,144 @@
+name: Actual prospective architecture synthesis (execution branch only)
+on:
+  push:
+    branches: [claude/actual-synthetic-prospective-architecture-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-synthetic-prospective-architecture-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SOURCE: "929273d6732192ca467e2b38eb0739153afb0395"
+      BASE: "6a89e6cd7c1e138f7e04cbcd16c90b03b421f73e"
+      TARGET: "0521788a1882954838d8f86b345fa382e7e0f768"
+      PACK: ".sensemaking/knowledge/committed-source-access-separation.json"
+      DIR: "src/sensemaking_skills/semantic_architecture"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rehearse actual eight-path extraction and incomplete alternative
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          test -z "$(git status --porcelain)"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" > "$RUNNER_TEMP/full.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" -- "$DIR/refactor_preview.py" > "$RUNNER_TEMP/partial.patch"
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          from sensemaking_skills.patch_rehearsal import rehearse_patch
+          from sensemaking_skills.semantic_architecture.source_relationships import build_source_route_comparison
+          tmp = Path(os.environ["RUNNER_TEMP"])
+          base, target, pack, directory = (os.environ[k] for k in ("BASE","TARGET","PACK","DIR"))
+          builder = directory + "/knowledge_sources.py"
+          access = directory + "/source_access.py"
+          caller = directory + "/refactor_preview.py"
+          cli = "src/sensemaking_skills/semantic_cli.py"
+          pairs = ((caller,builder),(caller,access),(access,builder),(cli,builder))
+          def digest(ref,path):
+              return hashlib.sha256(subprocess.check_output(["git","--no-replace-objects","show",ref+":"+path])).hexdigest()
+          def oid(ref,path):
+              return subprocess.check_output(["git","--no-replace-objects","rev-parse",ref+":"+path],text=True).strip()
+          def write(name,obj):
+              (tmp/(name+".json")).write_text(json.dumps(obj,indent=2))
+          # Exercise the actual public CLI for full co-design and preserve the ordinary result.
+          args = ["sensemaking-skills","semantic","patch-rehearsal","--repo",".","--ref",base,"--limit","80","--patch-file",str(tmp/"full.patch"),"--knowledge-proposal",pack,"--json"]
+          ordinary = json.loads(subprocess.check_output(args))
+          nominated = [v for pair in pairs for v in ("--source-route", *pair)]
+          full = json.loads(subprocess.check_output(args+nominated))
+          write("ordinary",ordinary)
+          write("full",full)
+          route_set = full["candidate_source_routes"]
+          assert "candidate_source_routes" not in ordinary
+          for key in ("files","review_scope","review","candidate_knowledge","application","patch_sha256"):
+              if key=="review_scope": continue
+              if key=="review":
+                  assert ordinary[key]["review_scope"]==full[key]["review_scope"]
+              else:
+                  assert ordinary[key]==full[key], key
+          assert full["candidate_knowledge"]["status"]=="MECHANICALLY_VALID"
+          assert route_set["patch_sha256"]==full["patch_sha256"] and route_set["base_ref"]==base
+          assert len(full["files"])==8 and len(route_set["changed_python_sources"])==6
+          files={row["path"]:row for row in full["files"]}
+          for row in route_set["changed_python_sources"]:
+              path=row["path"]
+              assert row["after_sha256"]==files[path]["after_sha256"]==digest(target,path)
+              assert row["before_sha256"]==files[path]["before_sha256"]
+              if path==access:
+                  assert row["base_git_object"] is None and row["before_sha256"] is None
+              else:
+                  assert row["base_git_object"]==oid(base,path)
+                  assert row["before_sha256"]==digest(base,path)
+          for row in full["files"]:
+              assert row["after_sha256"]==digest(target,row["path"])
+          expected=[]
+          changed_python={r["path"] for r in route_set["changed_python_sources"]}
+          origin_counts={"VERIFIED_PATCH_BYTES":0,"LITERAL_COMMITTED_BASE":0}
+          for route,pair in zip(route_set["routes"],pairs,strict=True):
+              committed=build_source_route_comparison(".",base,target,*pair)
+              expected.append(committed)
+              assert route["base"]==committed["base"]
+              assert route["comparison_status"]==committed["comparison_status"].replace("TARGET","CANDIDATE")
+              assert route["same_witness_path_sequence"]==committed["same_witness_path_sequence"]
+              assert route["witness_hop_count_delta"]==committed["witness_hop_count_delta"]
+              candidate=route["candidate"]
+              assert candidate["ref"] is None
+              assert candidate["endpoint_status"]==committed["target"]["endpoint_status"]
+              assert candidate["status"]==committed["target"]["status"]
+              if candidate["result"] is None:
+                  assert committed["target"]["result"] is None
+                  continue
+              a,b=candidate["result"],committed["target"]["result"]
+              assert a["base_ref"]==base and "target_ref" not in a
+              assert a["source_basis"]=="LITERAL_COMMITTED_BASE_PLUS_VERIFIED_PATCH_BYTES"
+              for key in ("status","search","hop_count","from_path","to_path"):
+                  assert a[key]==b[key], (pair,key)
+              assert len(a["route"])==len(b["route"])
+              for x,y in zip(a["route"],b["route"],strict=True):
+                  path=x["from_path"]
+                  assert x["source_sha256"]==digest(target,path)
+                  origin=x["source_origin"]
+                  origin_counts[origin]+=1
+                  if path in changed_python:
+                      assert origin=="VERIFIED_PATCH_BYTES" and x["source_git_object"] is None
+                  else:
+                      assert origin=="LITERAL_COMMITTED_BASE" and x["source_git_object"]==oid(base,path)==oid(target,path)
+                  assert {k:v for k,v in x.items() if k not in ("source_origin","source_git_object")}=={k:v for k,v in y.items() if k!="source_git_object"}
+          write("committed",expected)
+          assert origin_counts["VERIFIED_PATCH_BYTES"]>0 and origin_counts["LITERAL_COMMITTED_BASE"]>0
+          assert route_set["routes"][0]["comparison_status"]=="BASE_WITNESS_CANDIDATE_NO_WITNESS_WITHIN_BOUNDS"
+          assert route_set["routes"][1]["base"]["status"]=="ENDPOINT_UNAVAILABLE"
+          assert route_set["routes"][1]["candidate"]["status"]=="FOUND"
+          assert route_set["routes"][2]["candidate"]["status"]=="NO_ROUTE_FOUND_WITHIN_BOUNDS"
+          assert route_set["routes"][3]["comparison_status"]=="WITNESS_ON_BOTH"
+          partial=rehearse_patch(repo=".",ref=base,patch_file=tmp/"partial.patch",source_route_pairs=pairs[:2],limit=80)
+          write("partial",partial)
+          partial_routes=partial["candidate_source_routes"]["routes"]
+          assert partial_routes[0]["comparison_status"]=="BASE_WITNESS_CANDIDATE_NO_WITNESS_WITHIN_BOUNDS"
+          assert partial_routes[1]["candidate"]["status"]=="ENDPOINT_UNAVAILABLE"
+          assert partial_routes[1]["comparison_status"]=="NOT_COMPARABLE"
+          for report in (full,partial):
+              assert not any(report[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","semantic_truth_established","action_authorized"))
+          print("ACTUAL_PROSPECTIVE_ARCHITECTURE="+json.dumps({"paths":len(full["files"]),"python_paths":len(changed_python),"route_questions":len(pairs),"routes":[{"from":r["from_path"],"to":r["to_path"],"base":r["base"]["status"],"candidate":r["candidate"]["status"],"comparison":r["comparison_status"]} for r in route_set["routes"]],"edge_origins":origin_counts,"partial":[r["candidate"]["status"] for r in partial_routes],"preflight":full["candidate_knowledge"]["status"],"patch_sha256":full["patch_sha256"]}))
+          print("ACTUAL_PROSPECTIVE_ARCHITECTURE=PASS")
+          PY
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-prospective-architecture
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+          retention-days: 14
