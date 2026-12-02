@@ -1,0 +1,63 @@
+name: Actual substitute-witness inquiry (execution branch only)
+on:
+  push:
+    branches: [claude/actual-generative-abstraction-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-generative-abstraction-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: "59e23958974654ae146a8b7eabec3e975148994c"
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Investigate alternatives in real historical committed sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          test "$(git rev-parse HEAD)" = "59e23958974654ae146a8b7eabec3e975148994c"
+          test -z "$(git status --porcelain)"
+          mkdir "$RUNNER_TEMP/substitute-witness"
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "substitute-witness"
+          base = "6a89e6cd7c1e138f7e04cbcd16c90b03b421f73e"
+          target = "0521788a1882954838d8f86b345fa382e7e0f768"
+          def p(name): return "src/sensemaking_skills/semantic_architecture/" + name + ".py"
+          preview,builder,access,reader = map(p, ("refactor_preview","knowledge_sources","source_access","source_relationships"))
+          for name,ref,src,dst,avoid in (
+              ("base-ordinary",base,preview,builder,None),
+              ("base-exclude-direct",base,preview,builder,(preview,builder)),
+              ("base-exclude-indirect",base,preview,builder,(reader,builder)),
+              ("target-ordinary",target,preview,access,None),
+              ("target-exclude-direct",target,preview,access,(preview,access)),
+              ("target-exclude-reader",target,reader,access,(reader,access)),
+          ):
+              args=["sensemaking-skills","semantic","source-route","--repo",".","--ref",ref,"--from-path",src,"--to-path",dst,"--max-hops","6","--max-files","80","--json"]
+              if avoid is not None: args.extend(("--avoid-edge",*avoid))
+              result=json.loads(subprocess.check_output(args))
+              (out/(name+".json")).write_text(json.dumps(result,indent=2))
+              edges=result["route"]
+              assert result["target_ref"]==ref
+              for edge in edges:
+                  blob=subprocess.check_output(["git","rev-parse",ref+":"+edge["from_path"]],text=True).strip()
+                  assert edge["source_git_object"]==blob
+                  if avoid is not None: assert (edge["from_path"],edge["to_path"])!=avoid
+              print("ACTUAL_SUBSTITUTE="+json.dumps({"name":name,"ref":ref,"status":result["status"],"hops":result["hop_count"],"excluded":result.get("excluded_edge"),"skipped":result["search"].get("excluded_edge_candidates_skipped"),"partial":result["search"]["search_partial"],"route":[(e["from_path"],e["to_path"],e["line"]) for e in edges]},separators=(",",":")))
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-substitute-witness
+          path: ${{ runner.temp }}/substitute-witness/
+          retention-days: 14
