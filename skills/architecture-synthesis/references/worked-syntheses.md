@@ -168,3 +168,31 @@ Concurrent #1210 developed the #1207 literal-blob reader into a shared lower-lev
 Actual historical run 46826092342 passed all nine route inquiries with old results preserved apart from intentional source-basis and identity additions. Temporary checkout acquisitions fell from 13 to zero; 31 reached direct blob reads replaced 31 checkout parses (the blobs are still parsed). The earlier named-definition inquiry returned identical full output. These are bounded observations, not general performance or import-resolution proof. A cached checkout is a strong alternative when normalized checkout bytes are needed; retaining it solely for a literal committed route would manage an accidental dependency.
 
 New synthesis insight: **the acquisition architecture can be determined by the intellectual obligation of the consumer rather than by a shared environment**. Re-exercise on #1209: a common declaration relationship does not require common evidence origin. In both cases, isolate what truly must be shared and let independent operands retain their own acquisition/interpretation contract. Do not turn this into a universal new source layer or presume every consumer can migrate. A genuinely different source question may require materialization.
+
+## 6. Transform a finished architecture into independently valuable futures
+
+The December 2 actual staged-extraction inquiry (hosted run 46836590533)
+constructed four detached candidates from the historical source-access
+extraction. All three paired rehearsals completed on one exact BASE.
+A foundation-only candidate changes the new source-access owner and
+the old builder's compatibility exports; preview still has a direct
+syntactic route to the builder, but now reaches source access through
+it. A four-file candidate also redirects preview and its intermediate
+relationship reader: preview's witness to source access changes from
+two hops to one and its old-builder route has no witness within bounds.
+Knowledge store still directly imports the builder. The six-file
+candidate redirects the remaining selected consumers; store's old
+route then has no witness within bounds.
+
+The valuable design object is no longer just a finished arrangement.
+It is a set of **independently meaningful intermediate arrangements**:
+establish a lower-level responsibility, realize a particular beneficiary
+corridor, then decide whether further migration earns its cost. A
+foundation can make a new activity possible without already accomplishing
+that activity. Examine each intermediate world's own purpose, not just
+its distance from the endpoint. Conversely, if partial deployment
+would violate an invariant or leave an unacceptable compatibility
+obligation, retain the stronger atomic construction. The observed
+rehearsals share a BASE; they are not an executed sequential migration,
+runtime compatibility proof, or automatic implementation ordering.
+No new method or staged planner is necessary to reason this way.
