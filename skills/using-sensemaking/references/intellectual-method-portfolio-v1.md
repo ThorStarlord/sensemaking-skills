@@ -37,6 +37,26 @@ under the controller is not the same as invoking a specialist to produce its
 contracted artifact. Do not bypass a specialist's contract when undertaking
 that responsibility. An ordinary response may be enough.
 
+### Request a named intellectual activity
+
+Through `using-sensemaking`, a user can request a method by its ordinary
+name, target/question, desired output and boundary. For example:
+"Perform Divergent Exploration of this target; stop at a possibility
+landscape", "Assess coverage of report X", "Compare C1 and C4 for
+exploration priority", or "Reassess that comparison after depth inquiry".
+Resolve the corresponding procedure below, not a guessed Skill identifier.
+If a prior output is required but unavailable, disclose that limitation;
+do not invent source expressions or historical judgments.
+
+A method request is not an instruction to execute every neighboring method.
+A useful supporting operation may change the result within the requested
+scope; a different consequential responsibility needs separate warrant and
+authority. In a delegated development mission the agent can compose these
+responsibilities autonomously. A request for a specialist's contracted
+artifact still requires that specialist's contract. If no method guidance
+is available, distinguish ordinary-agent fallback from actual source use.
+This adds neither a second interface nor an activation registry.
+
 ## 2. Orientation and grounding
 
 | Method / activity | Question and useful result | Current procedure / scope |

@@ -138,6 +138,12 @@ to their current procedures, including conditional
 [Priority Framing](../skills/using-sensemaking/references/priority-framing-v1.md).
 Neither changes the shipped Skill count, install profiles or authority.
 
+To request an individual intellectual activity without invoking a new
+standalone Skill, use the [named-method guide](../GETTING_STARTED.md#request-an-intellectual-method-directly)
+through the existing public controller. The portable portfolio remains the
+procedural source navigator; user-facing requests are not runtime commands,
+new Skill identifiers or an automatic sequence.
+
 ## Keeping this page current
 
 Add a row when a Skill is added under `skills/`. Manifests for engineering and

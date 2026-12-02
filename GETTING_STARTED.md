@@ -229,6 +229,66 @@ repository" names a **method** and a **repository-wide target**. "Diagnose
 component. The agent should preserve that distinction and correct the scope
 if the user identifies a misinterpretation; neither prompt selects a feature.
 
+### Request an intellectual method directly
+
+Use the same public `using-sensemaking` entrypoint when you want a particular
+intellectual activity rather than a complete repository-development mission.
+Name the **method, target/question, purpose and desired boundary** in ordinary
+language. The request can be short; provide the prior report or candidate
+identity when the method consumes one. The agent reads the relevant procedure
+from the [Intellectual Method Portfolio](skills/using-sensemaking/references/intellectual-method-portfolio-v1.md)
+and applies its own activation and scope rules. No new Skill name, slash
+command, installation profile, router or fixed sequence is required.
+
+| Request after invoking `using-sensemaking` | Question / expected result |
+| --- | --- |
+| Priority Framing for this goal | What matters and why? A value/priority frame, not a rank. |
+| Situational Diagnosis of this target | What is true now? Source-grounded current-state understanding. |
+| Divergent Exploration of these possible futures; do not rank | What else could be possible? Questions, frames, fragments and distinct possibilities. |
+| Coverage Assessment of the retained landscape | Which dimensions remain, and would another lens help? Purpose-relative sufficiency and diminishing returns. |
+| Possibility Consolidation of these expressions | Which are genuinely distinct, variants, complements or restatements? Reconciled view with original provenance. |
+| Comparative Evaluation for exploration priority | Which question **and investigation approach** merit further attention? Conditional comparison and optional inquiry portfolio. |
+| Comparative Evaluation for strategic attractiveness | Which sufficiently investigated future is more compelling, and why? Comparative judgment, not adoption. |
+| Convergent Evaluation of these directions | What direction, if any, is warranted? Scoped selection, recommendation or justified nonselection. |
+| Focused Depth Exploration of candidate C1 | If this possibility holds, what follows and when could it fail? Conditional consequences. |
+| Convergent Reassessment of the prior comparison | Do the new consequences change our judgment? Revised or reaffirmed preference with historical provenance. |
+| Adversarial Review of this proposal | Which exact claim or design could fail? Source-grounded objections and responses. |
+| Architecture Synthesis of these supported conclusions | How do outcomes, requirements and responsibilities fit? Coherent proposal, not approval or automatic PRD. |
+| Implementation Planning for the authorized outcome | What changes realize it? Work plan, dependencies and verification. |
+| Compare implementation priorities for authorized changes | Which concrete responsibility should proceed first? A warranted ordering under current authority. |
+| Implement this authorized change | Make the selected outcome real with normal target tools and verification. |
+| Strategic Evolution Analysis of this repository | Where should it evolve and why? Bounded reasoning or the full strategic contract when warranted. |
+| Learning & Reassessment of this returned work | What did experience change? Updated understanding, judgment or method, or justified no-change. |
+
+A Ranked Opportunity Portfolio is an optional result of an explicitly scoped
+comparison, not a method or a construction queue. Exploration priority,
+strategic attractiveness and implementation priority are **different purposes**;
+one ranking does not authorize or determine another.
+
+For example, a user who wants possibility-only work can say:
+
+> Use `using-sensemaking` to perform broad Divergent Exploration of this
+> repository's possible author experiences. Preserve distinct questions and
+> ends, ground them in current source, and stop at a possibility landscape.
+> Do not rank, select or implement.
+
+Later, the user can independently request coverage, consolidation, comparison
+or depth against that landscape. The agent may use necessary supporting
+reasoning without silently taking on the next responsibility. If the user
+instead delegates autonomous development, the agent chooses and composes
+the appropriate methods and may proceed through separately warranted and
+authorized work. A settled local edit does not need the repertoire loaded.
+
+For the full range of intellectual procedures, use the portable Method
+Portfolio or the existing `sensemaking-skills journey guide --intent
+intellectual-development` pointer. These are guides, not automatic method
+selection or proof of native loading. If a consequential sibling Skill source
+is missing or unassessable, disclose it and use an available source or the
+bounded ordinary-agent fallback; do not claim the missing guidance was applied.
+See [an actual retained Auteur inquiry assessment](docs/normal-use/2026-12-01-intellectual-method-accessibility-auteur-assessment.md)
+for how different methods change a later question without changing product
+authority.
+
 ### Ground an unfamiliar target repository for autonomous work
 
 Start with the target's product intent and current code, not a procedural

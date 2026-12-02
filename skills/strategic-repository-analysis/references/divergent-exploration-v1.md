@@ -47,6 +47,14 @@ revisable assumptions or observed implementation choices. Identify the
 relevant *source relationships* as well as individual facts. Do not invent a
 known beneficiary or user demand when it is the object of discovery.
 
+**Explicit scope of search.** A user may directly request broad exploration
+of possible ends, frames and mechanisms, or exploration focused on a named
+decision's materially different routes. Interpret the purpose in ordinary
+language; adapt breadth and depth to it. Broad search need not optimize for
+an imminent decision; decision-focused search does not make that decision.
+Preserve an explicit possibility-only stop even when a candidate appears
+compelling. No closed mode enum, lens quota or additional Skill is needed.
+
 **Global-local coherence.** A source-accurate local improvement is not
 necessarily a meaningful answer to the broader inquiry. When expressions
 repeat one subsystem's mechanism, ask whether a different beneficiary,

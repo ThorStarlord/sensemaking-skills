@@ -1,6 +1,6 @@
 ---
 name: using-sensemaking
-description: Use for sustained long-horizon adaptive strategic development or when someone wants to understand a repository (what the product is, its domain and architecture), build durable source-grounded knowledge about it that later sessions can reuse, explore what it could become, or decide which directions are warranted; use Adaptive Metareasoning System (AMS) to reassess a consequential question or reasoning method and select when to act, inquire, challenge, explore, verify, escalate or stop; also the entrypoint for resuming earlier Sensemaking work and for a broad delegated repository mission. It establishes or reuses an ontology of the repository first, explores possibilities before converging, composes the specialized Sensemaking Skills, and selects or recommends a direction (or justifies none). Implementation is an optional downstream step that needs its own authority. Works in sparse or well-documented repositories; the coding agent owns judgment.
+description: Use for sustained long-horizon adaptive strategic development or when someone wants to understand a repository (what the product is, its domain and architecture), build durable source-grounded knowledge about it that later sessions can reuse, explore what it could become, or decide which directions are warranted; also use for explicitly requested bounded intellectual methods (such as coverage assessment or consequence depth); use Adaptive Metareasoning System (AMS) to reassess a consequential question or reasoning method and select when to act, inquire, challenge, explore, verify, escalate or stop; also the entrypoint for resuming earlier Sensemaking work and for a broad delegated repository mission. It establishes or reuses an ontology of the repository first, explores possibilities before converging, composes the specialized Sensemaking Skills, and selects or recommends a direction (or justifies none). Implementation is an optional downstream step that needs its own authority. Works in sparse or well-documented repositories; the coding agent owns judgment.
 ---
 
 # Using Sensemaking: Adaptive Reasoning Controller
@@ -55,6 +55,16 @@ results. Implementation is a separate downstream decision that needs its own
 authority.
 
 ### Which entry
+
+**Explicit intellectual requests.** A named method is a requested reasoning
+responsibility, not necessarily an installed Skill ID. Preserve the target,
+question, requested result and stop boundary; use the relevant conditional
+reference (the [Intellectual Method Portfolio](references/intellectual-method-portfolio-v1.md)
+helps if the source is unclear). Do not expand a bounded inquiry into a
+strategic funnel, downstream selection or construction. Supporting reasoning
+may be proportionate within scope; a separately requested or warranted
+responsibility still needs its own authority. In a delegated autonomous mission,
+select and compose methods rather than require the owner to name each one.
 
 **Divergent expressions.** Preserve questions, frames and incomplete
 expressions before assigning enduring possibility identities. For a bounded
