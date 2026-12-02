@@ -2,8 +2,10 @@
 
 **Source version:** 1.0.0rc5.dev0
 **Release target:** 1.0.0rc5 (development; post-RC4 reduced-scope candidate target)
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-02
 **Current phase:** **CONSTRUCTION** during RC5 development. Persistent semantic stewardship S1–S4, PR #558's active-workspace recall/coverage slice and PRs #559–#568 are integrated on `main`. The legacy brief producer (PR #568) and the legacy workflow planner (PATH-1/T2) fail closed. The governing Level-3 analysis, [`SRA-2026-10-23-observation-aa13f40`](artifacts/history/2026-10-23-strategic-repository-analysis.md), selects PATH-1: accrete reviewed product knowledge through genuine engineering responsibilities. The [2026-10-24 reconciliation](artifacts/history/2026-10-24-strategic-reconciliation.md) reaffirmed it without reopening Level 3. Independent S5/S6 qualification remains open for release-stage verification.
+
+- **2026-12-02 REFLECTIVE JUDGMENT:** [Decision leverage review](artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md) revises the local-memory value criterion from fidelity/initial burden alone to marginal decision leverage relative to total retention/re-entry cost, retains the architecture with limitation, and adds shared architectural review citation-basis projection. [Actual 46801771637](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46801771637) PASS: six cited predictions/four active cited assessments, complete basis at outer one-consequence scope, two compatible standing payloads and unchanged possibility feedback. Original review and standing preserved; no new Skill, automated judgment or independent benefit. PATH-1 retained; local unit/synthetic tests NOT_RUN.
 
 - **2026-12-01 COMPOUND INTELLECTUAL CAPABILITIES:** [Development principle](docs/skill-system-intellectual-development.md#independently-useful-compound-capabilities), substantive enhancements to existing divergent, depth, assessment, convergence, critique, synthesis, priority, construction and learning references, and [source-bound workpieces](docs/normal-use/2026-12-01-compound-intellectual-capability-practice.md). Preserve independent usefulness and adaptive composition; no new packaged Skill, controller, ontology, target mutation or independent cognitive qualification. PATH-1 retained; local unit/synthetic tests NOT_RUN.
 

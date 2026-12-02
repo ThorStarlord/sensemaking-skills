@@ -42,6 +42,49 @@
         "method_ref": "lesson:separate-construction-from-learning-qualification-gates",
         "agent_owned": true
       }
+    },
+    {
+      "id": "decision:review-2026-12-02-local-memory-decision-leverage",
+      "kind": "decision",
+      "statement": "Consequence-informed decision review at 366af034ec: retain_with_limitation for arch:git-reviewed-local-memory. Retain repository-local reviewed memory with limitation. Reframe fidelity and guidance-only initial implementation cost as enabling conditions, not sufficient beneficiary value: selectively retain additional structure where marginal future decision leverage could justify authoring, maintenance and re-entry cost relative to ordinary source/report recall. The actual Atlas first-use record shows initial overhead and same-session useful construction, not independent later recall or a quantified cost comparison.",
+      "authority_kind": "delegated",
+      "authority_ref": "artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
+        "file:artifacts/history/2026-11-22-local-memory-consequence-review.json",
+        "file:docs/normal-use/prospective-reasoning-atlas-001.md",
+        "file:.sensemaking/knowledge/prospective-reasoning.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "concept": "DecisionReview",
+        "review_of": "arch:git-reviewed-local-memory",
+        "disposition": "retain_with_limitation",
+        "basis": "Retain repository-local reviewed memory with limitation. Reframe fidelity and guidance-only initial implementation cost as enabling conditions, not sufficient beneficiary value: selectively retain additional structure where marginal future decision leverage could justify authoring, maintenance and re-entry cost relative to ordinary source/report recall. The actual Atlas first-use record shows initial overhead and same-session useful construction, not independent later recall or a quantified cost comparison.",
+        "conditions": "Only authorized knowledge-edit/commit contexts. Retain the decisive distinction and its sources; use direct source, existing report or receipt pointer when sufficient. Reconsider if an actual later consequential choice is changed by retained memory, important alternatives are lost, or maintenance/recall friction outweighs useful leverage.",
+        "counterevidence": "The original six cited predictions still include candidate recall NOT_YET_OBSERVABLE and two NO_ASSESSMENT risks. Atlas initial overhead is not evidence of ongoing target maintenance burden. Its reported design improvements are not a controlled comparison of memory. No new qualifying independent discovery or measured total-cost result is established.",
+        "claim_ceiling": "Attributed revised evaluative criterion and bounded retention choice, not independent benefit, normative owner policy, changed assessment standing or authority to expand the architecture.",
+        "source_revision": "366af034eceb3834fb20162422b6988e65d2509b",
+        "actor": "active ChatGPT coding agent",
+        "consequence_refs": [
+          "conseq:candidate-recall-in-later-discovery",
+          "conseq:persistence-requires-write-authority",
+          "conseq:target-maintenance-burden",
+          "conseq:citation-noise",
+          "conseq:knowledge-surface-bootstrap",
+          "conseq:prospective-decision-memory-reuse"
+        ],
+        "assessment_refs": [
+          "observation:consequence-assessment-candidate-recall-correction-20261028",
+          "observation:consequence-assessment-persistence-authority-20261028",
+          "observation:consequence-assessment-knowledge-surface-bootstrap-20261028",
+          "observation:consequence-assessment-prospective-decision-memory-reuse-20261028"
+        ],
+        "method_ref": "NONE",
+        "agent_owned": true
+      }
     }
   ],
   "relations": [
@@ -210,6 +253,171 @@
         "file:.sensemaking/knowledge/consequence-assessments.json",
         "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
         "file:docs/normal-use/2026-11-17-construction-vs-qualification-selection-lesson.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:review-local-memory-decision-leverage-20261202-1",
+      "subject": "decision:review-2026-12-02-local-memory-decision-leverage",
+      "predicate": "references",
+      "object": "arch:git-reviewed-local-memory",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
+        "file:artifacts/history/2026-11-22-local-memory-consequence-review.json",
+        "file:docs/normal-use/prospective-reasoning-atlas-001.md",
+        "file:.sensemaking/knowledge/prospective-reasoning.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:review-local-memory-decision-leverage-20261202-2",
+      "subject": "decision:review-2026-12-02-local-memory-decision-leverage",
+      "predicate": "references",
+      "object": "conseq:candidate-recall-in-later-discovery",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
+        "file:artifacts/history/2026-11-22-local-memory-consequence-review.json",
+        "file:docs/normal-use/prospective-reasoning-atlas-001.md",
+        "file:.sensemaking/knowledge/prospective-reasoning.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:review-local-memory-decision-leverage-20261202-3",
+      "subject": "decision:review-2026-12-02-local-memory-decision-leverage",
+      "predicate": "references",
+      "object": "conseq:persistence-requires-write-authority",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
+        "file:artifacts/history/2026-11-22-local-memory-consequence-review.json",
+        "file:docs/normal-use/prospective-reasoning-atlas-001.md",
+        "file:.sensemaking/knowledge/prospective-reasoning.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:review-local-memory-decision-leverage-20261202-4",
+      "subject": "decision:review-2026-12-02-local-memory-decision-leverage",
+      "predicate": "references",
+      "object": "conseq:target-maintenance-burden",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
+        "file:artifacts/history/2026-11-22-local-memory-consequence-review.json",
+        "file:docs/normal-use/prospective-reasoning-atlas-001.md",
+        "file:.sensemaking/knowledge/prospective-reasoning.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:review-local-memory-decision-leverage-20261202-5",
+      "subject": "decision:review-2026-12-02-local-memory-decision-leverage",
+      "predicate": "references",
+      "object": "conseq:citation-noise",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
+        "file:artifacts/history/2026-11-22-local-memory-consequence-review.json",
+        "file:docs/normal-use/prospective-reasoning-atlas-001.md",
+        "file:.sensemaking/knowledge/prospective-reasoning.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:review-local-memory-decision-leverage-20261202-6",
+      "subject": "decision:review-2026-12-02-local-memory-decision-leverage",
+      "predicate": "references",
+      "object": "conseq:knowledge-surface-bootstrap",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
+        "file:artifacts/history/2026-11-22-local-memory-consequence-review.json",
+        "file:docs/normal-use/prospective-reasoning-atlas-001.md",
+        "file:.sensemaking/knowledge/prospective-reasoning.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:review-local-memory-decision-leverage-20261202-7",
+      "subject": "decision:review-2026-12-02-local-memory-decision-leverage",
+      "predicate": "references",
+      "object": "conseq:prospective-decision-memory-reuse",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
+        "file:artifacts/history/2026-11-22-local-memory-consequence-review.json",
+        "file:docs/normal-use/prospective-reasoning-atlas-001.md",
+        "file:.sensemaking/knowledge/prospective-reasoning.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:review-local-memory-decision-leverage-20261202-8",
+      "subject": "decision:review-2026-12-02-local-memory-decision-leverage",
+      "predicate": "references",
+      "object": "observation:consequence-assessment-candidate-recall-correction-20261028",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
+        "file:artifacts/history/2026-11-22-local-memory-consequence-review.json",
+        "file:docs/normal-use/prospective-reasoning-atlas-001.md",
+        "file:.sensemaking/knowledge/prospective-reasoning.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:review-local-memory-decision-leverage-20261202-9",
+      "subject": "decision:review-2026-12-02-local-memory-decision-leverage",
+      "predicate": "references",
+      "object": "observation:consequence-assessment-persistence-authority-20261028",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
+        "file:artifacts/history/2026-11-22-local-memory-consequence-review.json",
+        "file:docs/normal-use/prospective-reasoning-atlas-001.md",
+        "file:.sensemaking/knowledge/prospective-reasoning.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:review-local-memory-decision-leverage-20261202-10",
+      "subject": "decision:review-2026-12-02-local-memory-decision-leverage",
+      "predicate": "references",
+      "object": "observation:consequence-assessment-knowledge-surface-bootstrap-20261028",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
+        "file:artifacts/history/2026-11-22-local-memory-consequence-review.json",
+        "file:docs/normal-use/prospective-reasoning-atlas-001.md",
+        "file:.sensemaking/knowledge/prospective-reasoning.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:review-local-memory-decision-leverage-20261202-11",
+      "subject": "decision:review-2026-12-02-local-memory-decision-leverage",
+      "predicate": "references",
+      "object": "observation:consequence-assessment-prospective-decision-memory-reuse-20261028",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
+        "file:artifacts/history/2026-11-22-local-memory-consequence-review.json",
+        "file:docs/normal-use/prospective-reasoning-atlas-001.md",
+        "file:.sensemaking/knowledge/prospective-reasoning.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
       ],
       "epistemic_status": "declared"
     }

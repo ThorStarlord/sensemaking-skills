@@ -194,6 +194,45 @@
         "scope": "Actual fixed historical and mature targets, archived and new real review episodes, existing preflight and producer identity guards.",
         "claim_ceiling": "Scoped mechanical protection and historical replay; no race, detached/untracked/index-only uniqueness, independent cognition or decision efficacy."
       }
+    },
+    {
+      "id": "cap:architectural-review-evidence-basis",
+      "kind": "capability",
+      "statement": "Architectural consequence standing reuses the existing review citation-basis comparison for returned authored architecture alternatives, using full source_option membership rather than displayed consequences. Each review exposes qualified active and inactive cited assessments, uncited active and unqualified references with existing limits, without altering authored standing or deciding currentness.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:.sensemaking/knowledge/decision-reviews.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ],
+      "attributes": {
+        "scope": "Existing knowledge-audit decision_links reviews; up to 20 eligible cited predictions and 20 IDs per list. Same source-option eligibility and explicit citation edges; separate outer source-byte currency.",
+        "claim_ceiling": "Mechanical indexed citation membership, not chronological or semantic currentness, value judgment or action authority."
+      }
+    },
+    {
+      "id": "observation:actual-architectural-review-evidence-basis-20261202",
+      "kind": "observation",
+      "statement": "Hosted actual run 46801771637 at f7cd24d2 compared the retained local-memory architectural review on one fixed committed index. Six cited predictions and four active cited assessments matched actual Git records; the full basis persisted with one displayed option consequence. Two original standing payloads matched after removing only the addition, and one possibility-ecology payload was unchanged.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:.sensemaking/knowledge/decision-reviews.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ],
+      "attributes": {
+        "source_revision": "f7cd24d2eada11170ade9e7f21b12638371745ee",
+        "scope": "Actual fixed-target source and audit replay, execution-only wrapper c60dd5f0; qualified historical review citation basis and prior-output compatibility.",
+        "claim_ceiling": "No independent cognitive effect, later recall, cost comparison, general malformed/omitted citation behavior or automatic decision revision."
+      }
     }
   ],
   "relations": [
@@ -487,6 +526,48 @@
         "file:src/sensemaking_skills/decision_review.py",
         "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
         "file:artifacts/history/2026-11-29-detached-stewardship-reconsideration.json"
+      ]
+    },
+    {
+      "id": "rel:architectural-review-reuses-possibility-basis",
+      "subject": "cap:architectural-review-evidence-basis",
+      "predicate": "references",
+      "object": "cap:possibility-review-evidence-basis",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:.sensemaking/knowledge/decision-reviews.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ]
+    },
+    {
+      "id": "rel:architectural-review-basis-goal",
+      "subject": "cap:architectural-review-evidence-basis",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:.sensemaking/knowledge/decision-reviews.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
+      ]
+    },
+    {
+      "id": "rel:actual-architectural-review-basis",
+      "subject": "observation:actual-architectural-review-evidence-basis-20261202",
+      "predicate": "references",
+      "object": "cap:architectural-review-evidence-basis",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:.sensemaking/knowledge/decision-reviews.json",
+        "file:.sensemaking/knowledge/consequence-assessments.json"
       ]
     }
   ]

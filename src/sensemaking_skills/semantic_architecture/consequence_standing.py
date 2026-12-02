@@ -13,7 +13,7 @@ an invalid prediction.
 
 from __future__ import annotations
 
-from typing import Any, Iterable, Mapping
+from typing import Any, Collection, Iterable, Mapping
 
 NO_ASSESSMENT = "NO_ASSESSMENT"
 MIXED_ASSESSMENTS = "MIXED_ASSESSMENTS"
@@ -111,8 +111,13 @@ def consequence_standing(
     *,
     currency: Mapping[str, Mapping[str, Any]],
     limit: int,
+    _include_review_basis: bool = True,
 ) -> dict:
-    """Project standing per ``conseq:`` hypothesis from authored records only."""
+    """Project standing per ``conseq:`` hypothesis from authored records only.
+
+    Internal citation-only scopes disable review projection; an option's
+    historical citation basis is never recursively expanded.
+    """
     if not 1 <= limit <= 500:
         raise ValueError("consequence standing limit must be between 1 and 500")
     relations = list(relations)
@@ -234,10 +239,13 @@ def consequence_standing(
         })
 
     option_totals: dict[str, int] = {}
+    option_consequences: dict[str, set[str]] = {}
     for row in rows:
         source_option = row["source_option"]
         if source_option != "NOT_RECORDED":
             option_totals[source_option] = option_totals.get(source_option, 0) + 1
+            if _include_review_basis:
+                option_consequences.setdefault(source_option, set()).add(row["consequence_id"])
 
     visible_rows = rows[:limit]
     decision_links: dict[str, dict] = {}
@@ -290,12 +298,15 @@ def consequence_standing(
         if row["feedback_outcome"] != "NOT_RECORDED" and row["feedback_outcome"] not in link["feedback_outcomes"]:
             link["feedback_outcomes"].append(row["feedback_outcome"])
     reviews_by_option: dict[str, dict[str, dict]] = {}
+    reference_edges: dict[str, list[Mapping[str, Any]]] = {}
     for relation in relations:
         if relation.get("predicate") != "references":
             continue
         subject, target = relation.get("subject"), relation.get("object")
         if not isinstance(subject, str) or not isinstance(target, str):
             continue
+        if _include_review_basis:
+            reference_edges.setdefault(target, []).append(relation)
         if target not in option_totals:
             continue
         decision = claims.get(subject) or {}
@@ -323,6 +334,16 @@ def consequence_standing(
             key=lambda item: item["decision_id"],
         )
         link["reviews"] = reviews[:_MAX_REVIEW_LIST]
+        option_id = link["source_option"]
+        # Use full option membership, not the displayed consequence rows.
+        # Match the architectural review producer's source_option contract.
+        if (_include_review_basis and option_id.startswith("arch:")
+                and (claims.get(option_id) or {}).get("kind") == "alternative"):
+            for review in link["reviews"]:
+                review["review_evidence_basis"] = _review_basis_comparison(
+                    review["decision_id"], claims, relations, reference_edges,
+                    option_consequences[option_id],
+                )
         link["review_total"] = len(reviews)
         link["review_omitted"] = max(0, len(reviews) - _MAX_REVIEW_LIST)
     links = sorted(decision_links.values(), key=lambda item: item["source_option"])
@@ -362,6 +383,12 @@ def consequence_standing(
             "MIXED_ASSESSMENTS means active assessments disagree. A supersession cycle is exposed as supersession_integrity CYCLE and does not erase every assessment from current standing.",
             "decision_link_total counts distinct recorded source-option groups; decision_link_returned_total counts groups present in this bounded view. A returned link with complete false omits member consequences.",
             "Reviews are authored decision records that reference the option; they are later evidence, not automatic changes to the option or its preference. Review list order is deterministic decision-id order, not proven chronology.",
+            *(
+                ["Architectural review evidence basis compares explicit review citations with active/inactive indexed assessment membership for up to 20 eligible cited predictions, independently of the displayed consequence limit. It does not assess currentness, author knowledge, semantic adequacy or whether to change the decision."]
+                if _include_review_basis and any(
+                    "review_evidence_basis" in review for link in links for review in link["reviews"]
+                ) else []
+            ),
             "A revised prediction remains visible; inspect its epistemic_status and supersedes relations rather than treating a superseded prediction as current.",
         ],
     }
@@ -372,7 +399,7 @@ def _review_basis_comparison(
     review_id: str, claims: Mapping[str, Mapping[str, Any]],
     edges: list[Mapping[str, Any]],
     references: Mapping[str, list[Mapping[str, Any]]],
-    linked: Mapping[str, Any],
+    linked: Collection[str],
 ) -> dict:
     """Compare explicit review citations with indexed assessment membership.
 
@@ -412,7 +439,10 @@ def _review_basis_comparison(
                     and (assessment.get("attributes") or {}).get("consequence_ref") == cid):
                 scoped[edge["subject"]] = assessment
 
-    standing = consequence_standing(scoped, edges, currency={}, limit=max(1, len(compared)))
+    standing = consequence_standing(
+        scoped, edges, currency={}, limit=max(1, len(compared)),
+        _include_review_basis=False,
+    )
     qualified_assessments: set[str] = set()
     rows = []
     for row in standing["consequences"]:
