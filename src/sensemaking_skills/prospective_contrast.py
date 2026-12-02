@@ -19,7 +19,10 @@ def _path_contrast(a: dict, b: dict) -> list[dict]:
     def source(row: dict | None) -> dict | None:
         if row is None:
             return None
-        return {key: row[key] for key in ("before_sha256", "after_sha256", "python_syntax")}
+        return {
+            **{key: row[key] for key in ("before_sha256", "after_sha256", "python_syntax")},
+            **({"change_kind": row["change_kind"]} if "change_kind" in row else {}),
+        }
 
     rows = []
     for path in sorted(left.keys() | right.keys()):
@@ -77,18 +80,50 @@ def rehearse_intervention_contrast(
     *, repo: str | Path, ref: str, patch_a: str | Path, patch_b: str | Path,
     possibility: str, decision_focus: str, claim_evidence_set: tuple[str, ...] = (),
     limit: int = 25,
+    knowledge_proposal_a: str | None = None, knowledge_proposal_b: str | None = None,
+    knowledge_update_a: str | None = None, knowledge_update_b: str | None = None,
+    knowledge_pack_set_a: tuple[str, ...] = (), knowledge_pack_set_b: tuple[str, ...] = (),
+    allow_source_additions_a: bool = False, allow_source_additions_b: bool = False,
 ) -> dict[str, Any]:
-    """Return paired path/premise evidence, not a candidate ranking or verdict."""
+    """Return paired path/premise evidence, not a candidate ranking or verdict.
+
+    Each side independently nominates its structural admission and preflight
+    mode; the other side's knowledge or staged evidence is never borrowed.
+    """
     # Require an immutable commit address, not a moving branch resolved twice.
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", ref):
         raise ValueError("patch rehearsal contrast requires an exact committed BASE SHA")
+    def mode(
+        proposal: str | None, update: str | None, packs: tuple[str, ...],
+        additions: bool,
+    ) -> dict[str, Any]:
+        # Rehearsal owns path, pack and structural admission. Reject competing
+        # modes before either candidate begins materialization.
+        if sum((proposal is not None, update is not None, bool(packs), additions)) > 1:
+            raise ValueError("each contrast side requires at most one structural rehearsal mode")
+        if proposal is not None:
+            return {"knowledge_proposal": proposal}
+        if update is not None:
+            return {"knowledge_update": update}
+        if packs:
+            return {"knowledge_pack_set": packs}
+        if additions:
+            return {"allow_source_additions": True}
+        return {}
+
+    mode_a = mode(
+        knowledge_proposal_a, knowledge_update_a, knowledge_pack_set_a, allow_source_additions_a,
+    )
+    mode_b = mode(
+        knowledge_proposal_b, knowledge_update_b, knowledge_pack_set_b, allow_source_additions_b,
+    )
     a, b = (
         rehearse_patch(
             repo=repo, ref=ref, patch_file=patch, possibility=possibility,
             decision_focus=decision_focus, include_possibility_revisit=True,
-            claim_evidence_set=claim_evidence_set, limit=limit,
+            claim_evidence_set=claim_evidence_set, limit=limit, **options,
         )
-        for patch in (patch_a, patch_b)
+        for patch, options in ((patch_a, mode_a), (patch_b, mode_b))
     )
     if a["base_ref"] != ref or b["base_ref"] != ref or a["repository"] != b["repository"]:
         raise ValueError("paired rehearsal BASE identity disagrees")
@@ -133,6 +168,10 @@ def rehearse_intervention_contrast(
             "revisit_coverage_status": revisit["coverage_status"],
             "revisit_truncated": revisit["truncated"],
             "claim_set_evidence": claims,
+            **{key: report[key] for key in (
+                "candidate_knowledge", "candidate_knowledge_set", "candidate_source_additions",
+                "disposable_index_used", "candidate_objects_may_remain_in_shared_git_store",
+            ) if key in report},
         }
 
     return {
@@ -150,10 +189,14 @@ def rehearse_intervention_contrast(
         "semantic_truth_established": False, "selection_performed": False,
         "action_authorized": False,
         "explicit_limits": [
-            "Two distinct explicit ordinary text patches independently rehearse against one immutable BASE with the same nominations and bounds. No verification trust or candidate overlay is reused across rehearsals.",
+            ("Two distinct explicit patches independently rehearse against one immutable BASE with the same BASE nominations and bounds; structural modes and pack nominations are candidate-local. No verification trust or candidate overlay is reused across rehearsals."
+             if mode_a or mode_b else
+             "Two distinct explicit ordinary text patches independently rehearse against one immutable BASE with the same nominations and bounds. No verification trust or candidate overlay is reused across rehearsals."),
             "Shared BASE operands must compare equal; candidate-specific path and working overlap evidence remains separate. Generic review records and ordinary definition inventories are not reproduced; run each ordinary rehearsal for those details.",
             "Both sides' patch-path digests and syntax observations are reported; an absent patch path is not a verified invariant source read. Reference contrast aligns only the original parsed structured condition references; unassessed or absent definition operands are not equality evidence.",
             "Claim sets, when nominated, retain each candidate's independent source observations, authored-entry assessments, omissions and read budget. Shared paths or equal reference statuses do not establish semantic equivalence or independent corroboration.",
+            *(["Structural sides retain their own source-addition or knowledge preflight result, including failed/unavailable validation and disposable-index disclosures. Missing preflight is not a failed preflight. Different scopes or equal statuses do not establish equivalence; no candidate pack is accepted or indexed. Git candidate objects may remain in the shared store."]
+              if mode_a or mode_b else []),
             "Neither runtime effects, feasibility, adequacy, ranking, semantic reconsideration, acceptance nor authorization is established.",
         ],
     }

@@ -371,6 +371,17 @@ affected consumers. Use the
 constraint-transformation profile when the tension is real, and systemic
 or causal reasoning when propagation or the mechanism matters.
 
+A productive boundary transformation is to separate the conditions that
+must remain common across alternatives from the conditions that should
+vary with each alternative. In paired prospective construction, an exact
+committed BASE and its reviewed intent remain common, but the candidate
+source and proposed knowledge can vary together. Compare each concrete
+configuration using its own evidence; don't force proposals to share a
+knowledge representation or let one supply the other's missing evidence.
+Use this move only when the separation changes the beneficiary's actual
+construction or decision. See [paired developmental intervention contrast](../../../docs/semantic-architecture/persistent-knowledge-cli.md#paired-developmental-intervention-contrast)
+for the repository implementation (ordinary direct comparison also works).
+
 **Transform the result:** the identified binding relation must change
 the proposed architecture, not merely add a critique. Compare retain,
 repair, explicit tradeoff and structural transformation; trace what
