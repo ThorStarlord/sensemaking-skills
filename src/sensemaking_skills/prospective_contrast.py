@@ -120,6 +120,86 @@ def _contract_focus_contrast(
     return rows
 
 
+def compare_component_contracts(
+    component: dict, joint: dict, focuses: tuple[str, ...],
+    component_files: dict[str, dict], joint_files: dict[str, dict],
+) -> list[dict]:
+    """Compare independently observed calls in identical contributed file versions.
+
+    Unlike BASE-to-overlay reference comparison, the exact candidate file
+    version is retained in the union. Match only unique reported syntactic
+    locations within that verified contribution; do not infer missing calls.
+    """
+    if (component["base_ref"] != joint["base_ref"]
+            or component["repository"] != joint["repository"]
+            or any(path not in joint_files
+                   or row["after_sha256"] != joint_files[path]["after_sha256"]
+                   for path, row in component_files.items())):
+        raise ValueError("component contract comparison requires verified joint source correspondence")
+    rows = _contract_focus_contrast(component, joint, focuses, focuses)
+    left = {(r["path"], r["symbol"]): r["context"]
+            for r in component["candidate_call_contract_set"]["focuses"]}
+    right = {(r["path"], r["symbol"]): r["context"]
+             for r in joint["candidate_call_contract_set"]["focuses"]}
+
+    def occurrences(context: dict) -> tuple[dict, int, int]:
+        indexed: dict[tuple[str, int, int], list[dict]] = {}
+        unavailable = 0
+        for group in context["call_groups"]:
+            if (group["scope"] not in ("SAME_FILE", "OTHER_CHANGED_FILES")
+                    or group["origin"] != "DISPOSABLE_CANDIDATE_OVERLAY"):
+                continue
+            for call in group["calls"]:
+                path = call["path"]
+                if path not in component_files:
+                    continue
+                digest = call["source_sha256"]
+                if digest is None or call["call_shape"] is None:
+                    unavailable += 1
+                    continue
+                if digest != component_files[path]["after_sha256"]:
+                    raise ValueError("component call witness source does not match verified candidate file")
+                key = (path, call["line"], call["column"])
+                indexed.setdefault(key, []).append(call)
+        ambiguous = sum(len(calls) for calls in indexed.values() if len(calls) != 1)
+        return ({key: calls[0] for key, calls in indexed.items() if len(calls) == 1},
+                unavailable, ambiguous)
+
+    for row in rows:
+        key = (row["path"], row["symbol"])
+        a, a_unavailable, a_ambiguous = occurrences(left[key])
+        b, b_unavailable, b_ambiguous = occurrences(right[key])
+        matches = []
+        for occurrence in sorted(a.keys() & b.keys()):
+            x, y = a[occurrence], b[occurrence]
+            if any(x[field] != y[field] for field in ("source_sha256", "callee", "call_shape")):
+                raise ValueError("identical contributed source has inconsistent reported call syntax")
+            matches.append({
+                "path": x["path"], "line": x["line"], "column": x["column"],
+                "source_sha256": x["source_sha256"], "callee": x["callee"],
+                "call_shape": x["call_shape"],
+                "component_evidence_refs": x["evidence_refs"],
+                "joint_evidence_refs": y["evidence_refs"],
+                "component_assessment": x["against_candidate"],
+                "joint_assessment": y["against_candidate"],
+                "assessment_changed": x["against_candidate"] != y["against_candidate"],
+            })
+        # A/B are the component and the independently rehearsed union here.
+        # Retain the existing declaration comparison while identifying its roles.
+        row["component_declaration_status"] = row.pop("a")
+        row["joint_declaration_status"] = row.pop("b")
+        row["same_contributed_call_witnesses"] = {
+            "matched_count": len(matches), "matches": matches,
+            "component_unmatched_unique_count": len(a.keys() - b.keys()),
+            "joint_unmatched_unique_count": len(b.keys() - a.keys()),
+            "component_unavailable_count": a_unavailable,
+            "joint_unavailable_count": b_unavailable,
+            "component_ambiguous_count": a_ambiguous,
+            "joint_ambiguous_count": b_ambiguous,
+        }
+    return rows
+
+
 def rehearse_intervention_contrast(
     *, repo: str | Path, ref: str, patch_a: str | Path, patch_b: str | Path,
     possibility: str | None = None, decision_focus: str | None = None,
