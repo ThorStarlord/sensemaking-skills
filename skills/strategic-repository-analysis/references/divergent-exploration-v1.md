@@ -53,7 +53,10 @@ decision's materially different routes. Interpret the purpose in ordinary
 language; adapt breadth and depth to it. Broad search need not optimize for
 an imminent decision; decision-focused search does not make that decision.
 Preserve an explicit possibility-only stop even when a candidate appears
-compelling. No closed mode enum, lens quota or additional Skill is needed.
+compelling. No closed mode enum or lens quota is needed. For a substantial generative
+inquiry use [Divergent Exploration](../../divergent-exploration/SKILL.md);
+this reference supplies inquiry orientation and continuity, not the complete
+generative repertoire.
 
 **Global-local coherence.** A source-accurate local improvement is not
 necessarily a meaningful answer to the broader inquiry. When expressions

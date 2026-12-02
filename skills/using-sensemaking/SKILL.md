@@ -66,6 +66,15 @@ may be proportionate within scope; a separately requested or warranted
 responsibility still needs its own authority. In a delegated autonomous mission,
 select and compose methods rather than require the owner to name each one.
 
+**Generative Divergent Exploration.** For an explicit substantial divergent
+inquiry or a materially impoverished possibility space, use the specialized
+[Divergent Exploration Skill](../divergent-exploration/SKILL.md) and its
+concrete generative instruments. It can transform questions, concepts, ends,
+mechanisms and possible worlds; select only useful operations. It returns
+a landscape, not a strategy or work order. The existing bounded reference
+remains useful for lightweight inquiry and continuity when needed. Do not
+make the new Skill a mandatory step.
+
 **Divergent expressions.** Preserve questions, frames and incomplete
 expressions before assigning enduring possibility identities. For a bounded
 divergent inquiry, the conditional reference in section 9 supplies those

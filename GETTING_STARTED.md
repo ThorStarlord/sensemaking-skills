@@ -70,13 +70,13 @@ sensemaking-skills setup-skills --target claude --scope project --project-root /
 
 Use `--dry-run` to preview. Divergent installed Skill trees are preserved unless `--force` is explicit. After upgrading the package, `--update` replaces only the copies that are unchanged since `setup-skills` recorded installing them (from a Git checkout, also unrecorded copies identical to a committed version). Each replacement is staged and verified before the existing Skill is moved; ordinary publication errors attempt to restore the prior directory. See the [recoverable installation guidance](INSTALLATION.md#updating-installed-skills) for failure and recovery boundaries.
 
-With no `--profile` flag, every packaged Skill is installed (52), as before. To install a smaller, dependency-closed set:
+With no `--profile` flag, every packaged Skill is installed (53), as before. To install a smaller, dependency-closed set:
 
 ```bash
-# the public entrypoint and the Skills its repository-understanding path needs (19)
+# the public entrypoint and the Skills its repository-understanding path needs (20)
 sensemaking-skills setup-skills --target claude --scope user --profile entrypoint
 
-# the same profile plus the Product Management domain pack (46)
+# the same profile plus the Product Management domain pack (47)
 sensemaking-skills setup-skills --target claude --scope user --profile entrypoint --include product-management
 ```
 
@@ -230,6 +230,13 @@ component. The agent should preserve that distinction and correct the scope
 if the user identifies a misinterpretation; neither prompt selects a feature.
 
 ### Request an intellectual method directly
+
+For substantial divergent inquiry, explicitly invoke the specialized
+[`divergent-exploration`](skills/divergent-exploration/SKILL.md) Skill or
+request it through `using-sensemaking`. Its generative instruments work on
+concrete possibilities, not just named lenses; they are available in both
+installation profiles. The Skill is experimental, not a new repository
+controller, automatic route, or native support claim.
 
 Use the same public `using-sensemaking` entrypoint when you want a particular
 intellectual activity rather than a complete repository-development mission.

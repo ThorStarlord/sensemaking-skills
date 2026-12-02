@@ -17,6 +17,7 @@ profiles:
       - repository-semantic-steward
       - repo-sensemaker
       - strategic-repository-analysis
+      - divergent-exploration
       - strategic-repository-reconciliation
       - strategic-sensemaking-loop
       - multi-repository-strategic-analysis

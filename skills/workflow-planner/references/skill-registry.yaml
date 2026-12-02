@@ -27,6 +27,11 @@ ecosystems:
         purpose: bootstrap, recall and reconcile source-grounded repository architecture memory
         availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
         status: current
+      - id: divergent-exploration
+        purpose: develop materially distinct questions, ends, mechanisms and possible worlds through generative operations
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
       - id: strategic-repository-analysis
         purpose: model repository evolution paths and strategic tradeoffs
         artifact: strategic_repository_analysis
