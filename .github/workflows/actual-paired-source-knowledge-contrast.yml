@@ -1,0 +1,122 @@
+name: Actual paired source and knowledge contrast (execution branch only)
+on:
+  push:
+    branches: [claude/paired-source-knowledge-contrast-actual-20261201]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/paired-source-knowledge-contrast-actual-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE: "c769f14f9dace6a320c0f9212b7dd71b44dee09e"
+      BASE: "c1f95ed50a0791a57faa4e96bba2e6415df446e8"
+      HEAD_CANDIDATE: "44d2d695dc94e5cbf013292c201eb06e4a47bf15"
+      PACK: ".sensemaking/knowledge/comparative-prospective-construction.json"
+      POSS: "poss:prospective-intervention-rehearsal"
+      DECISION: "decision:proposal-check-file-scoped-source-contract"
+      JOINT_BASE: "868685766197e400ca1901a3863d22a6f3a4a54f"
+      JOINT_HEAD: "75247e50e343f77b1e1cff2f124421bfa83c6852"
+      JOINT_POSS: "poss:prospective-source-knowledge-codesign"
+      PROVIDER: ".sensemaking/knowledge/fixed-target-comparison-method.json"
+      DEPENDENT: ".sensemaking/knowledge/possibilities.json"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare historical interventions through the new public command
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          test -z "$(git status --porcelain)"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$HEAD_CANDIDATE" -- > "$RUNNER_TEMP/full.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$HEAD_CANDIDATE" -- "$PACK" > "$RUNNER_TEMP/pack.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$HEAD_CANDIDATE" -- . ":(exclude)$PACK" > "$RUNNER_TEMP/source.patch"
+          args=(--repo . --ref "$BASE" --possibility "$POSS" --decision-focus "$DECISION" --limit 80 --json)
+          sensemaking-skills semantic patch-rehearsal-contrast "${args[@]}" --patch-a "$RUNNER_TEMP/full.patch" --patch-b "$RUNNER_TEMP/pack.patch" --knowledge-proposal-a "$PACK" --knowledge-proposal-b "$PACK" > "$RUNNER_TEMP/complete-vs-pack.json"
+          sensemaking-skills semantic patch-rehearsal-contrast "${args[@]}" --patch-a "$RUNNER_TEMP/source.patch" --patch-b "$RUNNER_TEMP/full.patch" --allow-source-additions-a --knowledge-proposal-b "$PACK" > "$RUNNER_TEMP/source-vs-complete.json"
+          git diff --no-ext-diff --no-textconv --no-renames "$JOINT_BASE" "$JOINT_HEAD" -- > "$RUNNER_TEMP/joint.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$JOINT_BASE" "$JOINT_HEAD" -- "$DEPENDENT" > "$RUNNER_TEMP/dependent.patch"
+          sensemaking-skills semantic patch-rehearsal-contrast --repo . --ref "$JOINT_BASE" --possibility "$JOINT_POSS" --decision-focus "$DECISION" --limit 80 --json --patch-a "$RUNNER_TEMP/joint.patch" --patch-b "$RUNNER_TEMP/dependent.patch" --knowledge-pack-a "$PROVIDER" --knowledge-pack-a "$DEPENDENT" --knowledge-update-b "$DEPENDENT" > "$RUNNER_TEMP/joint-vs-dependent.json"
+          if sensemaking-skills semantic patch-rehearsal-contrast "${args[@]}" --patch-a "$RUNNER_TEMP/full.patch" --patch-b "$RUNNER_TEMP/pack.patch" --knowledge-proposal-a "$PACK" --allow-source-additions-a --knowledge-proposal-b "$PACK" > "$RUNNER_TEMP/conflict.json" 2> "$RUNNER_TEMP/conflict.err"; then
+            echo "Unexpected competing admission mode acceptance"; exit 1
+          fi
+          grep -F "at most one structural rehearsal mode" "$RUNNER_TEMP/conflict.err"
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          pack=os.environ["PACK"]
+          def load(name):
+              q=json.loads((root/name).read_text())
+              assert q["code"]=="SEMANTIC_PATCH_REHEARSAL_CONTRAST"
+              assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","semantic_truth_established","selection_performed","action_authorized"))
+              assert q["shared_base_decision"]["decision"]["id"]==os.environ["DECISION"]
+              return q
+          def verify(q, side, base, head, patch):
+              data=q["candidate_"+side]
+              assert q["base_ref"]==base
+              assert data["patch_sha256"]==hashlib.sha256((root/patch).read_bytes()).hexdigest()
+              assert data["application"]["git_apply"]=="PASS"
+              assert data["disposable_index_used"]
+              assert data["candidate_objects_may_remain_in_shared_git_store"]
+              rows=[(r["path"],r[side]) for r in q["path_contrast"] if r[side] is not None]
+              assert set(data["review_scope"]["selected_paths"])=={p for p,_ in rows}
+              assert data["review_scope"]["working_changes_indexed"] is False
+              for path,rec in rows:
+                  blob=subprocess.check_output(["git","show",head+":"+path])
+                  assert rec["after_sha256"]==hashlib.sha256(blob).hexdigest()
+                  if rec["change_kind"]=="ADDED":
+                      assert rec["before_sha256"] is None
+                  else:
+                      blob=subprocess.check_output(["git","show",base+":"+path])
+                      assert rec["before_sha256"]==hashlib.sha256(blob).hexdigest()
+          q=load("complete-vs-pack.json")
+          verify(q,"a",os.environ["BASE"],os.environ["HEAD_CANDIDATE"],"full.patch")
+          verify(q,"b",os.environ["BASE"],os.environ["HEAD_CANDIDATE"],"pack.patch")
+          a=q["candidate_a"]["candidate_knowledge"]
+          b=q["candidate_b"]["candidate_knowledge"]
+          assert a["status"]=="MECHANICALLY_VALID" and b["status"]=="NOT_VALIDATED"
+          assert a["proposal_sha256"]==b["proposal_sha256"] and not a["accepted"] and not b["accepted"]
+          assert "comparative-prospective-construction.md" in b["reason"]
+          row=next(row for row in q["path_contrast"] if row["path"]==pack)
+          assert row["contrast"]=="SAME_CANDIDATE_BYTES" and row["a"]["before_sha256"] is None
+          assert sum(row["contrast"]=="A_ONLY_PATCH_PATH" for row in q["path_contrast"])==5
+          print("COMPLETE_VS_PACK="+json.dumps({"a":a["status"],"b":b["status"],"reason":b["reason"],"same_pack":True,"paths":len(q["path_contrast"])}))
+          q=load("source-vs-complete.json")
+          verify(q,"a",os.environ["BASE"],os.environ["HEAD_CANDIDATE"],"source.patch")
+          verify(q,"b",os.environ["BASE"],os.environ["HEAD_CANDIDATE"],"full.patch")
+          a=q["candidate_a"]["candidate_source_additions"]
+          b=q["candidate_b"]["candidate_knowledge"]
+          assert a["knowledge_preflight"]=="NOT_REQUESTED" and b["status"]=="MECHANICALLY_VALID"
+          assert "candidate_knowledge" not in q["candidate_a"]
+          assert next(row for row in q["path_contrast"] if row["path"]==pack)["contrast"]=="B_ONLY_PATCH_PATH"
+          print("SOURCE_VS_COMPLETE="+json.dumps({"a":a["knowledge_preflight"],"b":b["status"],"paths":len(q["path_contrast"])}))
+          q=load("joint-vs-dependent.json")
+          verify(q,"a",os.environ["JOINT_BASE"],os.environ["JOINT_HEAD"],"joint.patch")
+          verify(q,"b",os.environ["JOINT_BASE"],os.environ["JOINT_HEAD"],"dependent.patch")
+          a=q["candidate_a"]["candidate_knowledge_set"]
+          b=q["candidate_b"]["candidate_knowledge"]
+          assert a["status"]=="MECHANICALLY_VALID" and b["status"]=="NOT_VALIDATED"
+          assert b["operation"]=="UPDATE_EXISTING" and not a["accepted"] and not b["accepted"]
+          assert next(row for row in a["proposals"] if row["proposal"]==os.environ["DEPENDENT"])["proposal_sha256"]==b["proposal_sha256"]
+          print("JOINT_VS_DEPENDENT="+json.dumps({"a":a["status"],"b":b["status"],"reason":b["reason"],"paths":len(q["path_contrast"])}))
+          print("ACTUAL_PAIRED_CO_DESIGN=PASS")
+          PY
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+      - name: Retain reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: actual-paired-source-knowledge-contrast
+          path: ${{ runner.temp }}/*.json
+          retention-days: 14
