@@ -18,6 +18,7 @@ from .patch_rehearsal import (
     _new_file_path, _require_unredirected_git_environment, _staged_text_patch,
     _verify_staged_scope, rehearse_patch,
 )
+from .prospective_contrast import compare_component_contracts
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
 from .semantic_architecture.source_access import (
     committed_regular_file_status, contained_producer_path, _source,
@@ -272,6 +273,7 @@ def compose_interventions(
     limit: int = 25,
     call_contract_focuses: tuple[str, ...] = (),
     include_unchanged_contract_consumers: bool = False,
+    compare_component_call_contracts: bool = False,
 ) -> dict[str, Any]:
     """Construct a third candidate from two explicitly complementary patches.
 
@@ -287,6 +289,8 @@ def compose_interventions(
         raise ValueError("intervention composition requires limit 1..100")
     if include_unchanged_contract_consumers and not call_contract_focuses:
         raise ValueError("unchanged contract consumers require contract nominations")
+    if compare_component_call_contracts and not call_contract_focuses:
+        raise ValueError("component contract comparison requires contract nominations")
     root = _checkout_root(Path(repo).expanduser().resolve())
     sha = _resolve_commit(root, ref)
     if sha != ref:
@@ -360,8 +364,12 @@ def compose_interventions(
             )
             return report, verified_files(report, raw)
 
-        a, files_a = rehearse("a", left, knowledge_packs_a)
-        b, files_b = rehearse("b", right, knowledge_packs_b)
+        component_contract_options = ({
+            "call_contract_focuses": call_contract_focuses,
+            "include_unchanged_contract_consumers": include_unchanged_contract_consumers,
+        } if compare_component_call_contracts else {})
+        a, files_a = rehearse("a", left, knowledge_packs_a, **component_contract_options)
+        b, files_b = rehearse("b", right, knowledge_packs_b, **component_contract_options)
         if a["repository"] != b["repository"]:
             raise ValueError("component rehearsal repository identity disagrees")
         overlap = set(files_a) & set(files_b)
@@ -402,6 +410,10 @@ def compose_interventions(
                        for path in expected
                        for key in ("before_sha256", "after_sha256", "change_kind"))):
             raise ValueError("combined rehearsal did not preserve component source versions")
+        component_contract_comparison = ({
+            "a_to_joint": compare_component_contracts(a, joint, call_contract_focuses, files_a, actual),
+            "b_to_joint": compare_component_contracts(b, joint, call_contract_focuses, files_b, actual),
+        } if compare_component_call_contracts else None)
 
     def preflight(report: dict) -> str:
         if "candidate_knowledge_set" in report:
@@ -456,6 +468,8 @@ def compose_interventions(
             for path, row in sorted(actual.items())
         ],
         "joint_rehearsal": joint,
+        **({"component_contract_comparison": component_contract_comparison}
+           if component_contract_comparison is not None else {}),
         "active_checkout_changed": False, "candidate_bytes_indexed": False,
         "semantic_truth_established": False, "action_authorized": False,
         "limits": [
@@ -467,6 +481,7 @@ def compose_interventions(
             "Source-only structural mode excludes knowledge changes. Nominated knowledge packs are preflighted jointly in the combined configuration. A failing component preflight alone does not forbid a mechanically valid joint candidate.",
             "Publication requires successful joint application, exact path/source correspondence, no changed Python syntax failure and mechanically valid joint knowledge preflight when requested. These are limited mechanical observations, not a whole build or runtime check.",
             "Joint evidence origins partition only the successful preflight's checked local paths by the exact changed-file scope, with up to limit paths per group. Unchanged BASE means not changed by either component, not stale or insufficient; no claim-specific authority, behavioral or semantic adequacy is established.",
+            *(["Optional component contract comparison independently nominates the same declaration focuses in A, B and the joint overlay. Matches align only uniquely reported candidate calls in byte-identical contributed paths; unmatched, unavailable and ambiguous counts concern reported witnesses, not completeness. Changed assessments are syntactic declaration-shape observations, not semantic compatibility, runtime binding or publication gates."] if compare_component_call_contracts else []),
             "Optional contract evidence concerns the combined overlay, not inferred runtime compatibility. Git objects may remain in the shared store; no target execution, active-checkout application, reviewed admission, commit, merge or release is authorized.",
         ],
     }
