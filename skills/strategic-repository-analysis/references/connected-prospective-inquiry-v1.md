@@ -196,6 +196,11 @@ and reversibility matter.
 
 ## 4. Adversarial Review — exactly where could it break?
 
+For substantial intellectual challenge and generative response, the optional
+[Adversarial Review Skill](../../adversarial-review/SKILL.md) develops this
+responsibility further. This bounded reference and existing contracted
+architectural review remain independently usable.
+
 **Trigger:** the consequence, inference, comparison, proposed contract, architecture, selected action, user requirement or work-closure claim has material downside, conflicting source evidence, an unverified bridge, hidden consumers or weakly supported certainty.
 
 **Do this:**

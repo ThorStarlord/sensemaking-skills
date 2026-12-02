@@ -102,6 +102,14 @@ Match the consumption boundary to the warranted responsibility and its result:
   [Architecture Synthesis](../../architecture-synthesis/SKILL.md); for substantial
   explanatory understanding use [Situational Diagnosis](../../situational-diagnosis/SKILL.md);
   for substantial value framing use [Priority Framing](../../priority-framing/SKILL.md).
+  For productive conceptual understanding use
+  [Generative Understanding](../../generative-understanding/SKILL.md);
+  for substantial critique use [Adversarial Review](../../adversarial-review/SKILL.md);
+  for coherent realization use [Implementation Planning](../../implementation-planning/SKILL.md);
+  for consequential experience and transfer use
+  [Reflective Learning](../../reflective-learning/SKILL.md);
+  and for relationships among possibilities use
+  [Possibility Consolidation](../../possibility-consolidation/SKILL.md).
   Each returns its own intellectual result, not a mandatory contracted
   artifact; lightweight methods and direct work remain sufficient when
   warranted. For other specialists, when the question requires a specialist's

@@ -7,6 +7,10 @@ worth investigating. This is an authored, experimental development of the
 existing integrated capability, not a new specialist, protocol, required
 output, or claim of cognitive superiority.
 
+The optional [Generative Understanding Skill](../../generative-understanding/SKILL.md)
+develops the substantial conceptual and relational operations with worked
+examples. This reference remains sufficient for bounded inquiry.
+
 Understanding is generative when an explanation makes a previously
 unintelligible distinction, relationship, possibility, limit or question
 intelligible. More description, a causal diagram, an exhaustive inventory,

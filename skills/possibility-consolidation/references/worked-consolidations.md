@@ -99,3 +99,23 @@ do not require separate runtime stages or duplicate evidence
 records. This is a transferable intellectual operation,
 not an automatic clustering or equivalence rule. No
 independent cognitive benefit is claimed.
+
+## 5. Actual component-to-joint return
+
+Concurrent #1213 extends the actual #1199 partition example. The
+source-qualified replay 46829220904 compared independently rehearsed
+component and joint contracts; it matched 13 exact contributed calls.
+Three B calls with explicit timeout were SHAPE_MISMATCH in isolation
+and BINDABLE_BY_DECLARATION when the complementary A declaration was
+present. The fourth B witness did not change; no universal call-binding
+claim follows. Detached output and the joint contract set were unchanged
+by optional comparison. The first two runs stopped before comparison at
+shell quoting; the corrected wrapper retained the original assertions.
+
+The lesson is to preserve both contribution identity and the changed
+relationship in the combined arrangement. Separate contributions can
+be individually valid material without individually realizing the joint
+behavior. A new joint observation is needed rather than inferring its
+meaning from a union of component judgments. If source is rewritten,
+exact occurrence correspondence may no longer exist. This is a scoped
+actual syntactic result, not runtime behavior or proof of cognition.

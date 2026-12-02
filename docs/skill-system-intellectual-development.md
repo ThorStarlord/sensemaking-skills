@@ -510,6 +510,22 @@ continuation, and source-grounded value contrasts. These are substantive
 method resources, not a second controller, required six-stage sequence,
 new ontology or independent cognitive qualification.
 
+### Generative Understanding and complementary intellectual development
+
+Five additional owner-authorized experimental packages develop distinct
+substantial responsibilities: [Generative Understanding](../skills/generative-understanding/SKILL.md),
+[Adversarial Review](../skills/adversarial-review/SKILL.md),
+[Implementation Planning](../skills/implementation-planning/SKILL.md),
+[Reflective Learning](../skills/reflective-learning/SKILL.md) and
+[Possibility Consolidation](../skills/possibility-consolidation/SKILL.md).
+Their shared developmental question is whether prior understanding can
+become useful material for a different, independent judgment rather
+than merely another retained answer. The [development workpiece](normal-use/2026-12-02-generative-understanding-and-complementary-skills.md)
+develops a new creative case, its strongest counterexample, an exact
+source-qualified receiving plan, actual engineering development and
+shared-foundation contrasts. These packages do not prescribe eleven
+stages, create another controller, or establish independent cognition.
+
 ## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains

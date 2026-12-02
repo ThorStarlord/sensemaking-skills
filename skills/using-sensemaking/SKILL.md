@@ -98,6 +98,19 @@ Each provides substantive intellectual instruments and worked cases, not a
 mandatory stage. Use a bounded reference, direct work, or a contracted
 specialist when that is the actual responsibility. No new authority follows.
 
+**Generative Understanding and complementary intellectual Skills.**
+Use [Generative Understanding](../generative-understanding/SKILL.md) to
+develop explanations and conceptual distinctions that change what can be
+understood or constructed. Use [Adversarial Review](../adversarial-review/SKILL.md)
+for substantive challenge and stronger responses; [Implementation Planning](../implementation-planning/SKILL.md)
+for coherent realization and useful intermediate states;
+[Reflective Learning](../reflective-learning/SKILL.md) for actual
+experience and conditional transfer; and [Possibility Consolidation](../possibility-consolidation/SKILL.md)
+for intelligible relationships among distinct expressions and shared
+foundations. These are optional specialist resources, not a sequence.
+Direct reasoning, existing bounded references and contracted workflows
+remain available. Invocation does not add authority or mandatory artifacts.
+
 **Divergent expressions.** Preserve questions, frames and incomplete
 expressions before assigning enduring possibility identities. For a bounded
 divergent inquiry, the conditional reference in section 9 supplies those
