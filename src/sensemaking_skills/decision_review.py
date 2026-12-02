@@ -15,7 +15,9 @@ import re
 from pathlib import Path
 from typing import Any, Mapping
 
-from .semantic_architecture.consequence_standing import assessment_supersession
+from .semantic_architecture.consequence_standing import (
+    assessment_supersession, linked_assessment_targets,
+)
 from .semantic_architecture.authored_identity import (
     iter_committed_authored_packs, tracked_authored_claim_ids,
 )
@@ -189,13 +191,14 @@ def record_decision_review(
         ):
             raise ValueError(f"consequence lacks an unambiguous authored possibility link: {consequence}")
 
+    assessment_targets = linked_assessment_targets(claims, relations)
     superseded_by, cyclic = assessment_supersession(claims, relations)
     for assessment in assessment_refs:
         record = claims.get(assessment)
         if not record or record.get("kind") != "observation":
             raise ValueError(f"assessment_ref is not an authored observation: {assessment}")
         attributes = record.get("attributes") or {}
-        if attributes.get("consequence_ref") not in consequence_refs:
+        if assessment_targets.get(assessment) not in consequence_refs:
             raise ValueError(f"assessment does not resolve a cited consequence: {assessment}")
         # Match consequence-standing semantics: an authored SUPERSEDED status is
         # historical evidence, and a same-prediction supersedes edge makes the

@@ -416,6 +416,16 @@ memory can be valuable, but more retained representation does not establish
 later decision leverage: compare the actual use opportunity and ordinary
 source/report recall before adding another retention responsibility.
 
+A judgment about a proposed repair can change when its original failure
+world is not admissible under an existing contract. Reconstruct the
+strongest valid neighboring case before retaining or withdrawing the
+diagnosis. For a real invariant, distinguish whether the issue is
+creation of an invalid object, misinterpretation of a valid object,
+or a different scope at a later consumer. A source-inspected counterexample
+can narrow the reason for intervention without establishing that any
+user encountered it. Do not keep a disproven mechanism merely because
+the original repair sounds attractive.
+
 **Transform the result:** distinguish changed evidence under the same
 frame from a warranted change of evaluative purpose or criterion.
 Preserve the earlier dated judgment. If a newly discovered consequence
