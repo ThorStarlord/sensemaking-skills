@@ -335,6 +335,20 @@ turns on such effects, grade the evidence by the classes in
 `ontology-first-entry-v1.md` section 4 and do not infer a stronger class from a
 weaker one.
 
+### Reconstruct what changed the possibility of acting
+
+For consequential work, distinguish a changed domain situation from a
+changed intellectual method. Identify a concrete choice before and after
+the discovery. Was an option infeasible, unnoticed, considered but
+reasonably rejected, or merely undocumented? Which source, relationship,
+artifact or reasoning operation changed that condition? Reconstruct a
+nearest rival explanation (ordinary agent competence, different evidence,
+circumstances or another method). Delimit the reusable result. Retain a
+conditional adaptation when consequential and attributable enough for
+later use. A successful outcome alone does not establish method contribution;
+an informative failure may expose a better way to reason. A later agent
+must be able to reject the lesson when the enabling conditions differ.
+
 ## 13A. Cross-episode capability learning
 
 Cross-context learning preserves what another context needs to continue one

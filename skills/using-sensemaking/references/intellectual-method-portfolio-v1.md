@@ -195,6 +195,17 @@ Intellectual Development. They are development objects rather than new
 Skills, a maturity ladder or a mandatory sequence. Evaluate their actual
 contribution to a live question against direct or smaller compositions.
 
+### Capability-first development
+
+Prefer substantive intellectual development inside a coherent capability
+to a new distribution unit for every supporting operation. A capability
+may have a rich internal repertoire and remain independently useful; it
+may be a compact entry with selectively read references. File length and
+invocation counts do not measure intellectual power. Preserve named-method
+access and standalone stop boundaries. Develop composition when useful
+results transform one another, not because method names are adjacent.
+See [independently useful compound capabilities](../../../docs/skill-system-intellectual-development.md#independently-useful-compound-capabilities).
+
 ## 7. Maintaining this portfolio
 
 Update the relevant row when a source method, activation boundary or actual

@@ -372,6 +372,35 @@ must vary together with each proposed intervention. This is a bounded
 construction, not a new controller, general design method framework,
 automatic selection or independent cognitive qualification.
 
+### Independently useful compound capabilities
+
+Owner-endorsed continuation (2026-12-01): prioritize intellectual power
+over the granularity or size of Skill packaging. Develop a coherent
+capability to produce a meaningful standalone result using whatever
+subordinate operations help; preserve adaptive composition between
+capabilities rather than mandatory handoffs inside an inquiry.
+Independent usefulness can be developed before deeper integration.
+Neither independent superiority nor integrated advantage is established
+by authored instructions alone.
+
+Divergent Exploration is a promising exemplar: its compact entry and
+deeper instruments support conceptual invention, changed causal worlds,
+contradiction transformation and recursive generation without a Skill
+for each operation. Develop consequence depth, comparative judgment,
+constructive critique, synthesis, orientation and adaptive construction
+in the same spirit. Coverage, consolidation and reassessment can be
+requested independently without requiring separate package units. Ranked
+portfolios and priority purposes remain outputs and comparison frames.
+
+The [compound capability workpieces](normal-use/2026-12-01-compound-intellectual-capability-practice.md)
+apply these principles to actual source-bound questions and motivate
+richer operations in existing reference owners. Preserve the five existing
+integrated profiles, named-method portfolio, single controller and current
+packaging boundaries. Conceptual families are conversational lenses,
+not a new registry, ontology, routing layer or curriculum. Reconsider a
+boundary when a real intellectual activity benefits. Build a better
+explorer, evaluator, architect and thinker, not a larger catalog.
+
 ## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains

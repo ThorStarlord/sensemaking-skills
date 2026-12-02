@@ -38,6 +38,35 @@ only if it could generate a materially different option. Compare the new
 configuration with preservation and explicit priority/tradeoff choices;
 do not prefer synthesis merely because it combines earlier concerns.
 
+### Develop the comparison, not just the ranking
+
+Compare strong versions of materially different alternatives through a
+concrete beneficiary episode. Hold the relevant end and constraints
+stable. What can the actor do with A that B cannot enable? What does B
+preserve that A sacrifices? Do not count effects of a shared mechanism as
+independent benefits. Compare the best ordinary/direct alternative.
+
+Distinguish dominance, genuine tradeoff and conditional preference.
+One option may preserve the other's effects at lower cost; another may
+deliver a different valuable outcome with a real sacrifice; a third may
+win only while an uncertain premise holds. Develop the premise under
+which the preference changes. If it depends on an unobserved benefit,
+state the conditional preference instead of inventing scores.
+
+Compare omission cost in both directions: what worthwhile future might
+building this now foreclose, and what learning or future agency might
+waiting sacrifice? A reversible useful realization may produce both
+value and evidence; inexpensive inquiry may delay both. Compare a staged
+commitment preserving important options with full commitment or deliberate
+nonaction when the difference matters.
+
+If options complement one another, reconstruct the combined experience,
+shared resources and newly incurred tradeoff, then compare the arrangement
+with its strongest constituent. A smaller decision can settle a meaningful
+uncertainty without settling a whole product identity. Return a considered
+recommendation, decisive contrast, accepted downside and reversal conditions.
+This method can stand alone without a portfolio, critique ceremony or build.
+
 ## 4. Determine what kind of result actually occurred
 
 | Result | What can be claimed | What must not be inferred |

@@ -76,6 +76,22 @@ constraint transformation; if later options matter, use developmental
 trajectory reasoning. Return a changed or reaffirmed priority frame, not
 a candidate ranking or commitment.
 
+### Make competing values concrete
+
+Choose a situation where legitimate ends actually compete and construct
+two experiences, one preserving each. What is lost, by whom, when, and
+can it be restored? Change the arrangement before simply weighting the
+criteria: can one end enable the other, or can sufficiency coexist with
+optional excellence? If not, explain the real sacrifice. A non-negotiable
+constraint cannot be traded away for an unrelated large benefit.
+
+Distinguish a proxy from its end through two cases: the proxy improves
+while the beneficiary is worse off; the end improves without the proxy.
+More available skills may mean less effective reasoning if the agent
+spends the saved effort finding and interpreting procedures. The end is
+developed intellectual activity, not a particular count or packaging.
+Develop the value frame through the concrete contrast before ranking.
+
 ## 3. Return a usable priority frame
 
 A compact ordinary response can state:
