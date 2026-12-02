@@ -98,6 +98,19 @@ infer coverage, sufficient inspection, or that broader verification can be
 omitted. An empty or bounded focal group does not clear a verification
 obligation. Use the ordinary plan when invocation candidates are needed.
 
+When a change may alter an architectural relationship that CI itself
+observes, use `--include-workflow-expectations` if available on the
+existing verification plan. The literal committed run-block view
+requires both filename and symbol text in a recognized step, preserves
+assertion-shaped lines in the same step, and accepts up to four explicit
+`--workflow-term` context nominations. Read the actual step: co-occurrence
+does not show that an assertion applies to the symbol. Do not equate a
+fixed-target output comparison with preserved expectations on an evolving
+self-repository target. If a legitimate architectural change alters an
+implementation-specific assertion, preserve the underlying verification
+responsibility and review the changed witness; do not merely remove the
+check. Manual source reading remains a valid alternative.
+
 ## Committed-change review
 
 When reviewing an actual change rather than planning one, reuse the same

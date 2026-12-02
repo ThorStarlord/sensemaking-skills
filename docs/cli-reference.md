@@ -121,6 +121,13 @@ file candidate, separate non-executable guard scenarios, authored records that
 did not map to a test file, and explicit gaps. It does not execute or generate
 tests and does not establish coverage, pass status, test analysis, semantic
 truth or authorization.
+Opt in to `--include-workflow-expectations` to inspect bounded literal
+committed local GitHub Actions run blocks mentioning both the selected
+Python filename and symbol. `--workflow-term TEXT` adds up to four
+contextual text nominations within matching steps. The separate
+workflow_expectations result retains source blob and line provenance,
+assertion-shaped text, omissions and unsupported forms; it neither
+maps assertions to the symbol semantically nor runs workflows.
 `workspace-query --operation context-for|workspace-impact --repo .` compares
 tracked changed file names and Git's untracked entries, not every file inside a
 wholly untracked directory; `change_scope` discloses the granularity and

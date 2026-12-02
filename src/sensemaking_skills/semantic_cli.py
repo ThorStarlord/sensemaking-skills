@@ -583,11 +583,16 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Build and verify a replacement for this commit's cached snapshot before publishing it")
     @click.option("--inspection-focus", is_flag=True,
                   help="Separate focal test-body syntax from broader authored verification candidates (requires --json)")
+    @click.option("--include-workflow-expectations", is_flag=True,
+                  help="Inspect committed workflow run blocks mentioning the filename and symbol")
+    @click.option("--workflow-term", "workflow_terms", multiple=True,
+                  help="Additional literal context in matching workflow steps (repeat up to four)")
     @click.option("--json", "output_json", is_flag=True)
     def semantic_verification_plan(
         source_path: str, symbol: str, limit: int, repo_dir: Path, ref: str,
         repository_label: str | None, index_dir: Path | None, refresh: bool,
-        output_json: bool, inspection_focus: bool,
+        output_json: bool, inspection_focus: bool, include_workflow_expectations: bool,
+        workflow_terms: tuple[str, ...],
     ) -> None:
         """Compose authored verification, direct tests and guard scenarios."""
         from .workspace_knowledge import run_verification_plan
@@ -600,6 +605,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 limit=limit, repository=repository_label,
                 index_dir=index_dir, refresh=refresh,
                 inspection_focus=inspection_focus,
+                include_workflow_expectations=include_workflow_expectations,
+                workflow_terms=workflow_terms,
             )
         except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
             raise click.ClickException(str(exc)) from exc
