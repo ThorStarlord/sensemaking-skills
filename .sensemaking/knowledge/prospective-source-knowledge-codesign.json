@@ -823,6 +823,45 @@
         "scope": "Actual same-agent repository construction and scoped mechanical output repair. #1099 original and corrected wrapper used identical candidate bytes; #1100 changes only witness ordering, per-kind omission and disclosure in optional composition output.",
         "claim_ceiling": "No proof of independent fresh-host Skill loading, causal cognitive benefit, optimal semantic ranking, universal availability or cross-domain transfer."
       }
+    },
+    {
+      "id": "cap:paired-source-knowledge-intervention-contrast",
+      "kind": "capability",
+      "statement": "Paired intervention contrast admits independently nominated source-addition, single-pack or joint knowledge co-design modes on either side while preserving the same exact committed BASE decision and possibility. Each candidate receives its own verified disposable rehearsal and, when requested, mechanical knowledge preflight; the result retains candidate-specific scope and status alongside shared BASE evidence.",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/prospective_contrast.py",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-01-transformative-design-paired-codesign.md",
+        "file:src/sensemaking_skills/prospective_contrast.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ],
+      "attributes": {
+        "scope": "Optional side-specific structural modes on existing patch-rehearsal-contrast; existing contained patch limits and independent rehearsal admission retained. No candidate indexing, acceptance, or automatic choice.",
+        "claim_ceiling": "Bounded mechanical candidate comparison, not semantic truth, whole-snapshot validity, runtime behavior, generalized design synergy or independent cognitive improvement."
+      }
+    },
+    {
+      "id": "observation:actual-paired-source-knowledge-intervention-contrast-20261201",
+      "kind": "observation",
+      "statement": "Actual hosted run 46799121169 at c769f14f replayed three paired historical interventions: complete six-path source/pack versus byte-identical pack alone (valid versus missing evidence), source-only versus complete (preflight not requested versus valid), and five-path joint versus dependent pack alone (valid versus missing evidence). Exact Git path fingerprints, candidate digests, separate scopes and competing-mode refusal were checked; no active checkout change or candidate admission.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-12-01-transformative-design-paired-codesign.md",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-01-transformative-design-paired-codesign.md",
+        "file:src/sensemaking_skills/prospective_contrast.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ],
+      "attributes": {
+        "source_revision": "c769f14f9dace6a320c0f9212b7dd71b44dee09e",
+        "scope": "Three actual paired comparisons generated from committed historical trees; execution-only wrapper 1c71fd5c. Mechanical validity and evidence availability only.",
+        "claim_ceiling": "Does not establish semantic correctness, general comparative performance, causal synergy, alternative superiority, independent agent use or improved cognition."
+      }
     }
   ],
   "relations": [
@@ -1795,6 +1834,48 @@
         "file:src/sensemaking_skills/knowledge_intervention.py",
         "file:skills/using-sensemaking/references/portable-construction-loop-v1.md",
         "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:paired-codesign-composition",
+      "subject": "cap:paired-source-knowledge-intervention-contrast",
+      "predicate": "references",
+      "object": "cap:prospective-knowledge-intervention-composition",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-01-transformative-design-paired-codesign.md",
+        "file:src/sensemaking_skills/prospective_contrast.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:paired-codesign-goal",
+      "subject": "cap:paired-source-knowledge-intervention-contrast",
+      "predicate": "serves_goal",
+      "object": "goal:compounding-product-knowledge",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-01-transformative-design-paired-codesign.md",
+        "file:src/sensemaking_skills/prospective_contrast.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:actual-paired-codesign",
+      "subject": "observation:actual-paired-source-knowledge-intervention-contrast-20261201",
+      "predicate": "references",
+      "object": "cap:paired-source-knowledge-intervention-contrast",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-01-transformative-design-paired-codesign.md",
+        "file:src/sensemaking_skills/prospective_contrast.py",
+        "file:src/sensemaking_skills/semantic_cli.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
       ]
     }
   ]

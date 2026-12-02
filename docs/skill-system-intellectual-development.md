@@ -363,7 +363,10 @@ on each side of a comparison. The original committed intent and reviewed
 knowledge are shared, while candidate implementations, candidate pack
 nominations and their evidence remain independent. See the
 [paired contrast CLI](semantic-architecture/persistent-knowledge-cli.md#paired-developmental-intervention-contrast)
-and the existing Transformative Design profile. The design-derived method
+and the existing Transformative Design profile. The
+[actual construction record](../artifacts/history/2026-12-01-transformative-design-paired-codesign.md)
+reports three successful historical comparisons with scoped mechanical
+preflight evidence. The design-derived method
 insight is to distinguish invariant common conditions from conditions that
 must vary together with each proposed intervention. This is a bounded
 construction, not a new controller, general design method framework,
