@@ -281,6 +281,23 @@ or qualification of independent cognitive benefit. Existing methods and
 direct work remain alternatives. Pursue later method or domain-pack
 development through an independently valuable, scope-qualified responsibility.
 
+### Explicit intellectual accessibility and integrated practice
+
+The owner authorized a bounded [intellectual method accessibility initiative](../artifacts/history/2026-12-01-intellectual-method-accessibility.md).
+The [named-method guide](../GETTING_STARTED.md#request-an-intellectual-method-directly)
+exposes individual activities through the existing public controller, while the
+portable portfolio and existing reference owners remain the substantive method
+sources. Direct user requests and autonomous agent composition are complementary
+interaction forms, not two controllers or a new routing mechanism.
+
+The [retained Auteur assessment](normal-use/2026-12-01-intellectual-method-accessibility-auteur-assessment.md)
+applies coverage, consolidation, inquiry comparison, depth and reassessment
+to an actual historical possibility landscape. A new discriminating branch
+(retain the end and structural account while revising expression) changes
+the proposed inquiry, not the author or product decision. It demonstrates
+authored same-agent use, not independent improvement, human demand or native
+method activation. No standalone Skill is justified by this comparison alone.
+
 ## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains
