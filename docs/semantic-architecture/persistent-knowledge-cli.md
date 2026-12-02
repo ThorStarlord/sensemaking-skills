@@ -2545,8 +2545,19 @@ possibility rehearsals retain their existing payloads.
 
 ### Paired developmental intervention contrast
 
-When a consequential choice genuinely compares two concrete regular-file text
-patches for the same retained possibility and architectural decision, use:
+Compare two concrete regular-file text patches against the same exact BASE
+without having to author a possibility or decision first:
+
+```bash
+sensemaking-skills semantic patch-rehearsal-contrast --repo . --ref BASE_SHA \
+  --patch-a a.patch --patch-b b.patch --json
+```
+
+This is useful when the agent is still discovering the problem and its
+possible realizations. Independently nominate an existing BASE opportunity
+with `--possibility` and/or an existing BASE decision with `--decision-focus`
+when that context is relevant. For example, use both together for a
+retained developmental question:
 
 ```bash
 sensemaking-skills semantic patch-rehearsal-contrast --repo . --ref BASE_SHA \
@@ -2556,10 +2567,15 @@ sensemaking-skills semantic patch-rehearsal-contrast --repo . --ref BASE_SHA \
 ```
 
 Both patches are independently admitted and applied in disposable worktrees;
-the caller must give an immutable full commit SHA. Both use the same bounds,
-nominated BASE possibility and decision. Optionally nominate 2..8 exact claims
-for independent source assessments on each candidate. Distinct patches only.
-Shared BASE decision/possibility/condition operands are compared for equality;
+the caller must give an immutable full commit SHA. Both use the same bounds
+and any explicitly nominated BASE possibility and decision. Optionally nominate
+2..8 exact BASE claims for independent source assessments on each candidate.
+Distinct patches only. Unrequested decision, possibility and revisit projections
+(including reference_contrast) are null, not failed or empty evidence.
+When a context is requested, the original identity and equality requirements
+remain; explicitly invalid nominations still refuse. The invocation with both
+contexts retains its prior payload. Shared nominated BASE
+decision/possibility/condition operands are compared for equality;
 working overlaps, path matches, completeness disclosures and claim-set
 assessments stay separate. The union of verified patch paths reports before
 and after digests, syntax status, A-only/B-only membership or matching/different
@@ -2591,7 +2607,7 @@ sensemaking-skills semantic patch-rehearsal-contrast --repo . --ref BASE_SHA \
   --knowledge-update-b .sensemaking/knowledge/existing-b.json --json
 ```
 
-The same shared BASE operands and bounds apply; candidate-specific pack
+The same exact BASE, any nominated context and bounds apply; candidate-specific pack
 nominations, exact path changes, and knowledge preflight results remain
 separate. Structural path rows include the existing rehearsal change kind
 and may have an absent BASE preimage. The `candidate_a` / `candidate_b`
@@ -2608,7 +2624,8 @@ invocation retains its prior payload.
 #### Compare different implementation contracts under the same design question
 
 Two credible designs may change different responsibilities even while serving
-the same beneficiary outcome and exact BASE decision. Repeat
+the same beneficiary outcome. A retained BASE decision can be nominated but is
+not required. Repeat
 `--call-contract-focus-a PATH#SYMBOL` and/or `--call-contract-focus-b PATH#SYMBOL`
 for 2..8 distinct changed Python declaration foci per nominated side. One
 side may remain unrequested. Independently add

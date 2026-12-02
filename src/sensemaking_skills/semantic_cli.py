@@ -966,8 +966,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--ref", required=True, help="Exact committed BASE SHA shared by both candidates")
     @click.option("--patch-a", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
     @click.option("--patch-b", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
-    @click.option("--possibility", required=True, help="Exact BASE opportunity claim")
-    @click.option("--decision-focus", required=True, help="Exact Git-authored BASE decision claim")
+    @click.option("--possibility", help="Optional exact BASE opportunity claim")
+    @click.option("--decision-focus", help="Optional exact Git-authored BASE decision claim")
     @click.option("--claim-set-evidence", multiple=True,
                   help="Optional 2..8 distinct exact BASE claims assessed independently for both patches")
     @click.option("--knowledge-proposal-a", help="One new direct candidate A knowledge pack")
@@ -990,7 +990,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--json", "output_json", is_flag=True)
     def semantic_patch_rehearsal_contrast(
         repo_dir: Path, ref: str, patch_a: Path, patch_b: Path,
-        possibility: str, decision_focus: str, claim_set_evidence: tuple[str, ...],
+        possibility: str | None, decision_focus: str | None, claim_set_evidence: tuple[str, ...],
         limit: int, output_json: bool,
         knowledge_proposal_a: str | None, knowledge_proposal_b: str | None,
         knowledge_update_a: str | None, knowledge_update_b: str | None,
@@ -1000,7 +1000,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         include_unchanged_contract_consumers_a: bool,
         include_unchanged_contract_consumers_b: bool,
     ) -> None:
-        """Contrast two actual patch candidates under one BASE decision and possibility."""
+        """Contrast two actual patch candidates on one BASE; retained premises optional."""
         from .prospective_contrast import rehearse_intervention_contrast
 
         try:
