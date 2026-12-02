@@ -836,6 +836,43 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         _emit(payload, output_json=output_json)
 
 
+    @semantic_group.command(name="intervention-compose")
+    @click.option("--repo", "repo_dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
+                  default=Path("."), show_default=True)
+    @click.option("--ref", required=True, help="Exact committed BASE SHA for both components")
+    @click.option("--patch-a", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--patch-b", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--knowledge-pack-a", multiple=True, help="Explicit changed knowledge packs in A")
+    @click.option("--knowledge-pack-b", multiple=True, help="Explicit changed knowledge packs in B")
+    @click.option("--output", "output_path", required=True, type=click.Path(dir_okay=False, path_type=Path),
+                  help="New exclusive .patch outside the target checkout")
+    @click.option("--call-contract-focus", multiple=True,
+                  help="Optional 2..8 changed Python path#symbol nominations in the joint patch")
+    @click.option("--include-unchanged-contract-consumers", is_flag=True)
+    @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_intervention_compose(
+        repo_dir: Path, ref: str, patch_a: Path, patch_b: Path,
+        knowledge_pack_a: tuple[str, ...], knowledge_pack_b: tuple[str, ...],
+        output_path: Path, call_contract_focus: tuple[str, ...],
+        include_unchanged_contract_consumers: bool, limit: int, output_json: bool,
+    ) -> None:
+        """Construct a new detached candidate from complementary disjoint patches."""
+        from .knowledge_intervention import compose_interventions
+
+        try:
+            payload = compose_interventions(
+                repo=repo_dir, ref=ref, patch_a=patch_a, patch_b=patch_b,
+                knowledge_packs_a=knowledge_pack_a, knowledge_packs_b=knowledge_pack_b,
+                output_path=output_path, call_contract_focuses=call_contract_focus,
+                include_unchanged_contract_consumers=include_unchanged_contract_consumers,
+                limit=limit,
+            )
+        except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+
     @semantic_group.command(name="patch-rehearsal")
     @click.option("--repo", "repo_dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
                   default=Path("."), show_default=True)
