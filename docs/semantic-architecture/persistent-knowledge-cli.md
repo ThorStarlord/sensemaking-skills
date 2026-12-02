@@ -2529,6 +2529,44 @@ effects, rename attribution, AST-omitted comments/type comments and semantic
 equivalence are not established. AST digests are meaningful within the same
 parser runtime, not a cross-Python-version identity contract.
 
+### Prospective architectural routes within a rehearsed candidate
+
+Repeat `--source-route FROM_PATH TO_PATH` for 1..4 distinct directed Python
+path pairs in ordinary `semantic patch-rehearsal`. For example:
+
+```bash
+sensemaking-skills semantic patch-rehearsal --repo . --ref BASE \
+  --patch-file proposed.patch --allow-source-additions \
+  --source-route src/sensemaking_skills/semantic_architecture/refactor_preview.py src/sensemaking_skills/semantic_architecture/source_access.py --json
+```
+
+The optional `candidate_source_routes` projection retains the exact BASE and
+patch digest, and independently observes each selected route on the literal
+committed BASE and its overlay of admitted changed Python bytes. It reuses the
+existing import-candidate traversal (six hops and 80 inspected files per side,
+512 KiB per file) and verifies every changed Python preimage against the literal
+BASE blob. Added Python paths must be absent from the literal BASE tree.
+Changed Python sources are bounded by the existing route byte limit; a missing,
+nonregular, transformed or oversized preimage refuses this projection rather
+than silently mixing acquisition bases. No additional patch scope is admitted.
+
+The candidate inventory adds only actual admitted Python additions; unchanged
+paths retain literal BASE membership and blobs. Each candidate edge identifies
+`VERIFIED_PATCH_BYTES` (null Git object, exact after SHA-256) or
+`LITERAL_COMMITTED_BASE` (committed object and digest). The candidate has no
+committed target ref. Its result is a bounded source observation, not an
+assertion about an entire normalized checkout. Unavailable endpoints and
+incomplete negative searches stay NOT_COMPARABLE. A changed path sequence,
+different hop count or bounded no-witness observation is not runtime dependency
+addition/removal, compatibility, sufficiency or action authorization.
+
+The projection composes with existing source additions and knowledge co-design
+on the full rehearsal. BASE review remains BASE; candidate pack preflight
+remains separate and does not accept or index the pack. Ordinary invocation
+without route nominations retains its prior result shape. For questions
+requiring only committed source, use the cheaper committed source-route
+command rather than a rehearsal. No tests or target code execute.
+
 ### Prospective possibility reconsideration
 
 Opt in to inspecting the exact selected BASE opportunity's recorded structured
