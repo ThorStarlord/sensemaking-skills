@@ -31,11 +31,11 @@ Sensemaking does not control the coding-agent host's network access, tool permis
 
 ## Trust boundary for Git operations
 
-Sensemaking runs Git against the checkout it is asked to read. Git can run programs that the checkout's own configuration names: a `core.fsmonitor` program, and clean or smudge filters. Sensemaking disables fsmonitor and repository hooks on every checkout-reading path. It also disables configured filters where that does not change results, as in knowledge build, knowledge inspection and the temporary checkout.
+Sensemaking runs Git against the checkout it is asked to read. Git can run programs that the checkout's own configuration names: a `core.fsmonitor` program, and clean or smudge filters. The shared guarded Git inspection path disables fsmonitor and repository hooks. It also disables configured filters where that does not change results, as in knowledge build, knowledge inspection and the temporary checkout.
 
-Four operations keep a repository's configured clean and smudge filters running, because disabling them would change their output for legitimate repositories (for example git-lfs repositories would appear modified): `impact-preview`, `knowledge-proposal-check`, `release audit`, and campaign target snapshot generation.
+The following operations deliberately retain configured clean and smudge filter behavior because disabling it could change results for legitimate repositories (for example git-lfs repositories would appear modified): `impact-preview`, `knowledge-proposal-check`, `release audit`, campaign target snapshot generation, and the retained source-only exploratory execution framework/target integrity inspections. The latter use the shared guard for inspection; clone, provider execution and other operations are not covered by that guard.
 
-The accepted operating model assumes that the checkout's `.git/config` and `.git/hooks` are trusted, and that global and system Git configuration is trusted. Do not run these four operations against a checkout of unknown origin, such as an archive or shared folder you have not reviewed, unless you have separately isolated it. This is a bounded residual risk. It is not elimination of repository-configured program execution.
+The accepted operating model assumes that the checkout's `.git/config` and `.git/hooks` are trusted, and that global and system Git configuration is trusted. Do not run these operations against a checkout of unknown origin, such as an archive or shared folder you have not reviewed, unless you have separately isolated it. This is a bounded residual risk. It is not elimination of repository-configured program execution.
 
 ## Public disclosure
 

@@ -18,9 +18,9 @@ The correction moves the real execution path INTO the pinned framework:
 | Provider call gated | `campaign_accounting.permit.ProviderPermit` — a one-shot, registry-backed permit issued by the Phase 4 durable boundary **after** the durable `INVOKED` transition and consumed atomically before provider entry. `exploratory_execution.ClaudeProvider.__call__` refuses — **before importing `claude_agent_sdk`** — any call without a genuine, consumed, attempt-bound permit. |
 | Approval provenance | `exploratory_execution.ProductionSignedCommitVerifier` binds: trusted repository (normalized origin), governed protected branch (`refs/remotes/origin/main`), `git verify-commit`, signer fingerprint registered in the **framework-governed** approver registry (`approver-registry.yaml`, part of the pinned tree) mapped to `claimed_approver_identity`, the signed commit's `approval.yaml` blob byte-identical to the operative approval, and signed-document `campaign_id`/`policy_digest`/identity/statement agreement. |
 | Configuration binding | The runner constructs the verifier, provider, and validator from the pinned framework + validated configuration; the real campaign **rejects any injected component**. `ClaudeProvider` additionally verifies its own model/target/SHA/framework/artifact against the invocation context at call time. |
-| Target integrity | `exploratory_execution.TargetCheckout` materializes the approved repository at the exact SHA, verified origin, clean index/worktree, no untracked files, no submodules; re-verified before every attempt; the provider's `cwd` is the target checkout. |
+| Target integrity | `exploratory_execution.TargetCheckout` materializes the approved repository at the exact SHA, verified origin, Git-reported clean index/worktree, no nonignored untracked files, no declared or reported active submodules; re-verified before every attempt; the provider's `cwd` is the target checkout. |
 | Filesystem contract | The provider has **no Write tool** (Read/Glob/Grep only), no ambient settings (`setting_sources=[]`), performs no artifact persistence, and creates no output paths. It returns `ProviderResponse(raw bytes, tokens, cost)`; the Phase 4 recorder preserves the raw request, raw output, artifact, and validation result. |
-| Framework drift | `framework_tree_unchanged` proves the checkout is byte-identical to the pin across committed tree, index, working tree, AND untracked files — full tree, no path carve-out, checked pre-run and after every attempt. |
+| Framework drift | `framework_tree_unchanged` checks exact pinned HEAD before and after guarded pin-to-worktree diff and clean porcelain status (including nonignored untracked files), with no path carve-out; checked pre-run and after every attempt. It is not an atomic raw-byte filesystem audit; the trusted Git configuration boundary remains. |
 | Lifecycle | Clock re-read before every attempt; window re-checked per attempt; remaining slots derived from the ledger (resume-safe); mint failure after reservation → durable `ABORTED_BEFORE_INVOCATION` + stop. |
 | Report | `build_execution_report` emits every Issue #122 field: authorized/reserved/invocation counts, every attempt ID and state, structural and substantive pass rates (pinned validator classification), failure categories, interrupted/aborted attempts, drift status, cost/token totals, per-attempt artifact paths, no-omission statement, and `EXPLORATORY_NOT_CANONICAL_EVIDENCE`. |
 
@@ -90,9 +90,9 @@ Two approval mechanisms exist; the validated approval's provenance
    checkout, and the genuine `allowed_approver_identities`.
 
 The registry cannot be updated "after pinning" and the old pin reused:
-`framework_tree_unchanged` requires the execution checkout to be
-byte-identical to the pin across the committed tree, index, working tree,
-and untracked files, and any registry edit changes the tree. Registration
+`framework_tree_unchanged` requires the pinned HEAD and Git-reported
+clean index/worktree, including nonignored untracked paths. An ordinary
+tracked registry edit changes the tree or the reported working state. Registration
 must precede the final repin; approval must follow it.
 
 No human approval, no provider call, and no campaign reservation are

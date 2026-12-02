@@ -9,25 +9,31 @@ configuration field and a policy allowlist member) BEFORE execution, not
 merely recorded after it. No module here is treated as incidental
 infrastructure outside the configuration.
 
-This module provides the drift proof: the execution checkout must be
-byte-identical to the pinned framework commit across ALL of:
+This module checks the resolved HEAD against the framework pin and
+requires a Git-reported clean checkout: both the pin-to-worktree diff
+and porcelain status (including nonignored untracked files) must be
+empty, with the pin rechecked after inspection. HEAD equality already
+establishes committed revision identity;
+it does not establish working-tree identity.
 
-* the committed tree (``git diff <pin> HEAD`` empty);
-* the index and working tree (``git diff <pin>`` empty);
-* untracked files (``git status --porcelain --untracked-files=all`` empty,
-  which also covers symlink/path substitutions the index cannot see);
-* the resolved HEAD (``rev-parse HEAD`` == pin).
-
-There is deliberately NO path carve-out: every file that can influence
-execution -- skills, skeletons, registries, schemas, validators,
-``scripts/``, ``src/`` -- is protected by the full-tree proof.
+There is deliberately NO path carve-out in those Git checks. This is
+not an independent raw-byte filesystem audit: ignored files and Git's
+configured normalization and index semantics remain outside that claim.
+The existing trusted-configuration boundary applies.
 """
 
 from __future__ import annotations
 
 import hashlib
-import subprocess
+import locale
 from pathlib import Path
+
+from sensemaking_skills.semantic_architecture.worktree_context import (
+    GitReadError,
+    guarded_git_text,
+)
+
+_LOCALE = locale.getpreferredencoding(False)
 
 #: The governed identity of the framework repository whose signed commits
 #: and pinned tree are trusted for campaign execution. The runner supplies
@@ -69,52 +75,45 @@ _EXECUTION_MODULES: list[str] = [
 
 def checkout_sha(repo_root: Path) -> str:
     """The exact HEAD commit of ``repo_root`` (for the execution record)."""
-    result = subprocess.run(
-        ["git", "-C", str(repo_root), "rev-parse", "HEAD"],
-        capture_output=True, text=True, timeout=60, check=False,
-    )
-    if result.returncode != 0:
-        raise RuntimeError(f"cannot resolve checkout SHA: {result.stderr.strip()}")
-    return result.stdout.strip()
-
-
-def _git_ok(repo_root: Path, args: list[str]) -> bool:
     try:
-        result = subprocess.run(
-            ["git", "-C", str(repo_root)] + args,
-            capture_output=True, text=True, timeout=120, check=False,
-        )
-    except (OSError, subprocess.SubprocessError):
-        return False
-    return result.returncode == 0
+        return guarded_git_text(
+            repo_root, "rev-parse", "HEAD", disable_filters=False,
+            encoding=_LOCALE, errors="strict", timeout=60,
+        ).strip()
+    except GitReadError as exc:
+        raise RuntimeError(f"cannot resolve checkout SHA: {exc.detail}") from exc
 
 
 def framework_tree_unchanged(pinned_sha: str, repo_root: Path) -> bool:
-    """True iff ``repo_root`` is byte-identical to ``pinned_sha``.
+    """Require the pinned HEAD and a Git-reported clean checkout.
 
-    Proves all four conditions: HEAD resolves to the pin, the committed
-    tree matches the pin, index+working tree match the pin, and there are
-    no untracked files (which would silently introduce bytes the pin never
-    contained). ``git status --porcelain --untracked-files=all`` exits 0
-    even when untracked files exist, so its OUTPUT must be empty -- the
-    return code alone is not proof. Fails closed on any git error.
+    Keep both the pin-to-worktree comparison and porcelain status: the
+    latter also reports staged and nonignored untracked paths. A status
+    return code of zero is not by itself evidence of cleanliness.
+    Git inspection uses the shared guard with the existing trusted-filter
+    policy. Fail closed on a Git read error.
     """
     repo_root = Path(repo_root)
-    if checkout_sha(repo_root) != pinned_sha:
-        return False
-    if not _git_ok(repo_root, ["diff", "--quiet", pinned_sha, "HEAD"]):
-        return False
-    if not _git_ok(repo_root, ["diff", "--quiet", pinned_sha]):
-        return False
     try:
-        result = subprocess.run(
-            ["git", "-C", str(repo_root), "status", "--porcelain",
-             "--untracked-files=all"],
-            capture_output=True, text=True, timeout=120, check=False,
+        if checkout_sha(repo_root) != pinned_sha:
+            return False
+        guarded_git_text(
+            repo_root, "diff", "--quiet", "--no-ext-diff", "--no-textconv",
+            pinned_sha, "--", disable_filters=False,
+            encoding=_LOCALE, errors="strict", timeout=120,
         )
-    except (OSError, subprocess.SubprocessError):
+        status = guarded_git_text(
+            repo_root, "status", "--porcelain", "--untracked-files=all",
+            disable_filters=False, encoding=_LOCALE, errors="strict", timeout=120,
+        )
+        if status.strip():
+            return False
+        # Re-read the pin rather than compare two already equal tree locators.
+        # This catches a changed HEAD at the end of inspection; it is not an
+        # atomic snapshot or a substitute for the caller\'s checkout isolation.
+        return checkout_sha(repo_root) == pinned_sha
+    except (GitReadError, RuntimeError, UnicodeError):
         return False
-    return result.returncode == 0 and result.stdout.strip() == ""
 
 
 def module_digest(path: Path) -> str:

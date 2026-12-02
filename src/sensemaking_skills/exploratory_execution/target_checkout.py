@@ -8,8 +8,8 @@ reserved, that the checkout IS the approved target:
 * the ``origin`` remote, normalized, equals the approved target repository;
 * ``HEAD`` is exactly the approved target SHA;
 * the index and working tree are clean;
-* there are no untracked files (an untracked file could silently alter
-  the analysis);
+* Git reports no nonignored untracked files (an extra visible file could
+  silently alter the analysis);
 * there are no submodules and no ``.gitmodules`` file (submodule drift
   could silently change what the model reads).
 
@@ -28,11 +28,19 @@ re-verifies checkout integrity immediately before every attempt.
 
 from __future__ import annotations
 
+import locale
 import os
 import subprocess
 from pathlib import Path
 
+from sensemaking_skills.semantic_architecture.worktree_context import (
+    GitReadError,
+    guarded_git_text,
+)
+
 from .production_verifier import _norm_repo_url
+
+_LOCALE = locale.getpreferredencoding(False)
 
 
 class TargetCheckoutError(Exception):
@@ -95,44 +103,45 @@ class TargetCheckout:
         checkout.verify_integrity()
         return checkout
 
-    # -- subprocess seam (tests stub these) --------------------------------
-    def _run(self, args: list[str]) -> subprocess.CompletedProcess:
-        return subprocess.run(
-            ["git", "-C", str(self._path)] + args,
-            capture_output=True, text=True, timeout=120, check=False,
-        )
+    def _run(self, args: list[str]) -> str:
+        # Preserve the existing normalization/filter behavior; these are
+        # trusted-configuration inspections, not a sandbox for untrusted Git.
+        return guarded_git_text(
+            self._path, *args, disable_filters=False,
+            encoding=_LOCALE, errors="strict", timeout=120,
+        ).strip()
 
     def _origin_url(self) -> str:
-        result = self._run(["remote", "get-url", "origin"])
-        if result.returncode != 0:
+        try:
+            return self._run(["remote", "get-url", "origin"])
+        except (GitReadError, UnicodeError) as exc:
             raise TargetCheckoutError(
                 f"target checkout at {self._path} has no 'origin' remote"
-            )
-        return result.stdout.strip()
+            ) from exc
 
     def _head_sha(self) -> str:
-        result = self._run(["rev-parse", "HEAD"])
-        if result.returncode != 0:
+        try:
+            return self._run(["rev-parse", "HEAD"])
+        except (GitReadError, UnicodeError) as exc:
             raise TargetCheckoutError(
                 f"target checkout at {self._path} has no resolvable HEAD"
-            )
-        return result.stdout.strip()
+            ) from exc
 
     def _porcelain_status(self) -> str:
-        result = self._run(["status", "--porcelain", "--untracked-files=all"])
-        if result.returncode != 0:
+        try:
+            return self._run(["status", "--porcelain", "--untracked-files=all"])
+        except (GitReadError, UnicodeError) as exc:
             raise TargetCheckoutError(
                 f"target checkout at {self._path}: cannot read git status"
-            )
-        return result.stdout.strip()
+            ) from exc
 
     def _submodule_status(self) -> str:
-        result = self._run(["submodule", "status"])
-        if result.returncode != 0:
+        try:
+            return self._run(["submodule", "status"])
+        except (GitReadError, UnicodeError) as exc:
             raise TargetCheckoutError(
                 f"target checkout at {self._path}: cannot read submodule status"
-            )
-        return result.stdout.strip()
+            ) from exc
 
     def verify_integrity(self) -> None:
         """Re-verify every approved-target property. Raises on any drift.
