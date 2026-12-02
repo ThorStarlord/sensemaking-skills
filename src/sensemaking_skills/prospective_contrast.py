@@ -76,6 +76,50 @@ def _reference_contrast(a: dict, b: dict) -> list[dict]:
     return rows
 
 
+def _contract_focus_contrast(
+    a: dict, b: dict, focuses_a: tuple[str, ...], focuses_b: tuple[str, ...],
+) -> list[dict]:
+    """Align only identical nominated declarations, never distinct roles or calls."""
+    def by_focus(report: dict, nominations: tuple[str, ...]) -> dict:
+        observed = report.get("candidate_call_contract_set")
+        if not nominations:
+            if observed is not None:
+                raise ValueError("unexpected paired rehearsal contract set")
+            return {}
+        if (observed is None or observed["base_ref"] != report["base_ref"]
+                or observed["patch_sha256"] != report["patch_sha256"]):
+            raise ValueError("paired rehearsal contract operand identity disagrees")
+        rows = observed["focuses"]
+        if [row["path"] + "#" + row["symbol"] for row in rows] != list(nominations):
+            raise ValueError("paired rehearsal contract nominations disagree")
+        return {(row["path"], row["symbol"]): row["context"]["signatures"] for row in rows}
+
+    left, right = by_focus(a, focuses_a), by_focus(b, focuses_b)
+    rows = []
+    shape_keys = ("positional", "keyword_only", "variadic_positional", "variadic_keyword")
+    for path, symbol in sorted(left.keys() | right.keys()):
+        x, y = left.get((path, symbol)), right.get((path, symbol))
+        base_comparison = shape_comparison = "NOT_ASSESSED"
+        if x is not None and y is not None:
+            if x["base"] != y["base"]:
+                raise ValueError("paired rehearsal BASE contract operands disagree")
+            base_comparison = "SAME_BASE_OPERAND"
+            if x["candidate"]["status"] == y["candidate"]["status"] == "OBSERVED_DECLARATION":
+                shape_comparison = (
+                    "SAME_REPORTED_DECLARATION_SHAPE"
+                    if all(x["candidate"][key] == y["candidate"][key] for key in shape_keys)
+                    else "DIFFERENT_REPORTED_DECLARATION_SHAPE"
+                )
+        rows.append({
+            "path": path, "symbol": symbol,
+            "a": x["candidate"]["status"] if x is not None else "NOT_NOMINATED",
+            "b": y["candidate"]["status"] if y is not None else "NOT_NOMINATED",
+            "base_operand_comparison": base_comparison,
+            "candidate_declaration_shape_contrast": shape_comparison,
+        })
+    return rows
+
+
 def rehearse_intervention_contrast(
     *, repo: str | Path, ref: str, patch_a: str | Path, patch_b: str | Path,
     possibility: str, decision_focus: str, claim_evidence_set: tuple[str, ...] = (),
@@ -84,6 +128,10 @@ def rehearse_intervention_contrast(
     knowledge_update_a: str | None = None, knowledge_update_b: str | None = None,
     knowledge_pack_set_a: tuple[str, ...] = (), knowledge_pack_set_b: tuple[str, ...] = (),
     allow_source_additions_a: bool = False, allow_source_additions_b: bool = False,
+    call_contract_focuses_a: tuple[str, ...] = (),
+    call_contract_focuses_b: tuple[str, ...] = (),
+    include_unchanged_contract_consumers_a: bool = False,
+    include_unchanged_contract_consumers_b: bool = False,
 ) -> dict[str, Any]:
     """Return paired path/premise evidence, not a candidate ranking or verdict.
 
@@ -117,13 +165,22 @@ def rehearse_intervention_contrast(
     mode_b = mode(
         knowledge_proposal_b, knowledge_update_b, knowledge_pack_set_b, allow_source_additions_b,
     )
+    if ((include_unchanged_contract_consumers_a and not call_contract_focuses_a)
+            or (include_unchanged_contract_consumers_b and not call_contract_focuses_b)):
+        raise ValueError("unchanged contract consumers require contract nominations on that contrast side")
+    # Common question and BASE do not imply common implementation foci.
     a, b = (
         rehearse_patch(
             repo=repo, ref=ref, patch_file=patch, possibility=possibility,
             decision_focus=decision_focus, include_possibility_revisit=True,
             claim_evidence_set=claim_evidence_set, limit=limit, **options,
+            **({"call_contract_focuses": focuses,
+                "include_unchanged_contract_consumers": unchanged} if focuses else {}),
         )
-        for patch, options in ((patch_a, mode_a), (patch_b, mode_b))
+        for patch, options, focuses, unchanged in (
+            (patch_a, mode_a, call_contract_focuses_a, include_unchanged_contract_consumers_a),
+            (patch_b, mode_b, call_contract_focuses_b, include_unchanged_contract_consumers_b),
+        )
     )
     if a["base_ref"] != ref or b["base_ref"] != ref or a["repository"] != b["repository"]:
         raise ValueError("paired rehearsal BASE identity disagrees")
@@ -170,7 +227,7 @@ def rehearse_intervention_contrast(
             "claim_set_evidence": claims,
             **{key: report[key] for key in (
                 "candidate_knowledge", "candidate_knowledge_set", "candidate_source_additions",
-                "disposable_index_used", "candidate_objects_may_remain_in_shared_git_store",
+                "candidate_call_contract_set", "disposable_index_used", "candidate_objects_may_remain_in_shared_git_store",
             ) if key in report},
         }
 
@@ -182,6 +239,9 @@ def rehearse_intervention_contrast(
         "shared_base_revisit_condition": condition,
         "path_contrast": _path_contrast(a, b),
         "reference_contrast": _reference_contrast(revisit_a, revisit_b),
+        **({"contract_focus_contrast": _contract_focus_contrast(
+            a, b, call_contract_focuses_a, call_contract_focuses_b,
+        )} if call_contract_focuses_a or call_contract_focuses_b else {}),
         "candidate_a": candidate(a, decision_a, possibility_a, revisit_a),
         "candidate_b": candidate(b, decision_b, possibility_b, revisit_b),
         "active_checkout_patch_applied": False, "target_code_executed": False,
@@ -197,6 +257,8 @@ def rehearse_intervention_contrast(
             "Claim sets, when nominated, retain each candidate's independent source observations, authored-entry assessments, omissions and read budget. Shared paths or equal reference statuses do not establish semantic equivalence or independent corroboration.",
             *(["Structural sides retain their own source-addition or knowledge preflight result, including failed/unavailable validation and disposable-index disclosures. Missing preflight is not a failed preflight. Different scopes or equal statuses do not establish equivalence; no candidate pack is accepted or indexed. Git candidate objects may remain in the shared store."]
               if mode_a or mode_b else []),
+            *(["Each nominated contract set retains its own verified patch identity, declarations, direct call witnesses and omissions. Only identical path#symbol nominations align; NOT_NOMINATED is not absence of a declaration or failure. Equal BASE operands or reported candidate parameter shapes do not establish equivalent behavior. No call occurrence pairing, cross-symbol equivalence, complete consumer coverage or migration order is inferred."]
+              if call_contract_focuses_a or call_contract_focuses_b else []),
             "Neither runtime effects, feasibility, adequacy, ranking, semantic reconsideration, acceptance nor authorization is established.",
         ],
     }
