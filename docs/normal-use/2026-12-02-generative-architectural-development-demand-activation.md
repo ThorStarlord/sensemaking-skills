@@ -119,3 +119,24 @@ No external repository mutation. Retain the product construction
 and source-grounded observation; no separate intellectual-method
 artifact or mandatory activation policy is warranted. Strategic
 disposition REAFFIRM; bounded responsibility complete on integration.
+
+### Post-merge evidence reconciliation
+
+#1225 Product Validation (46847649284) and Release Candidate
+Distribution (46847649273) passed. Semantic Context Re-entry
+[46847649259](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46847649259)
+failed at the source-relationship consumer, job 143343933889,
+Python here-document line 52. That assertion required a direct
+semantic_cli reference to temporary_commit_checkout through
+knowledge_sources, the very import route intentionally removed.
+The actual fixed-target output comparison did not qualify this
+different, evolving self-repository operand.
+
+The correction retains the legacy alias's no-local-definition,
+no-test-candidate and direct-reference checks, positively identifies
+the remaining workspace_knowledge consumer of that alias, and
+requires the CLI's direct reference at the source_access owner.
+It also asserts that the old CLI-to-alias route is absent in the
+returned direct reference set. No source-relationship mechanism,
+workflow trigger, command coverage, or required check is disabled.
+The corrected exact-head hosted result must be observed separately.

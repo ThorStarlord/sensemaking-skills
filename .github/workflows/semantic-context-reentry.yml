@@ -1820,7 +1820,11 @@ jobs:
           assert alias["counts"]["definitions"] == 0
           assert alias["verification_scenarios"]["coverage_status"] == "NOT_ASSESSED"
           assert alias["direct_references"]
-          assert any(row["path"].endswith("semantic_cli.py") for row in alias["direct_references"])
+          # PR #1225 redirected the CLI to the implementation owner to avoid
+          # eager knowledge-builder activation. Workspace knowledge still uses
+          # the compatibility alias. Preserve positive witnesses at both routes.
+          assert any(row["path"].endswith("workspace_knowledge.py") for row in alias["direct_references"])
+          assert not any(row["path"].endswith("semantic_cli.py") for row in alias["direct_references"])
           assert alias["test_candidates"] == []
           assert any(
               row["resolved_path"] == "src/sensemaking_skills/semantic_architecture/source_access.py"
@@ -1846,6 +1850,7 @@ jobs:
           assert defined["counts"]["definitions"] == 1
           assert any(row["path"].endswith("patch_rehearsal.py") for row in defined["direct_references"])
           assert any(row["path"].endswith("source_relationships.py") for row in defined["direct_references"])
+          assert any(row["path"].endswith("semantic_cli.py") for row in defined["direct_references"])
           scenario_side = load("change-context-scenarios.json")["source_relationships"]["symbol_context"]
           scenarios = scenario_side["verification_scenarios"]
           assert scenarios["counts"]["guards"] >= 5
