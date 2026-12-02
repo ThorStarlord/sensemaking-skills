@@ -1,0 +1,121 @@
+name: Actual invariant declaration contract transfer (execution branch only)
+on:
+  push:
+    branches: [claude/actual-invariant-contract-transfer-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-invariant-contract-transfer-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE: "29a4cacd1a23d2b2923574317f002abb81348035"
+      OLD_SOURCE: "1881c39c98a4ccfd93df3377a98ab56f4f2c0394"
+      BASE: "785bf66cf10425b2fcd79a42b02940e74bb34b8b"
+      TARGET: "bf7a3b3d34dd0a089313e9df69ac52032403c60e"
+      DECL: "src/sensemaking_skills/semantic_architecture/worktree_context.py"
+      CALLER_A: "src/sensemaking_skills/exploratory_execution/execution_identity.py"
+      CALLER_B: "src/sensemaking_skills/exploratory_execution/target_checkout.py"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare real complete and caller-only historical changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" -- "$DECL" "$CALLER_A" "$CALLER_B" > "$RUNNER_TEMP/complete.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" -- "$CALLER_A" "$CALLER_B" > "$RUNNER_TEMP/callers.patch"
+          common=(--repo . --ref "$BASE" --limit 80 --json)
+          focuses=(--call-contract-focus "$DECL#guarded_git_text" --call-contract-focus "$DECL#_git")
+          paired=(--call-contract-focus-a "$DECL#guarded_git_text" --call-contract-focus-a "$DECL#_git" --call-contract-focus-b "$DECL#guarded_git_text" --call-contract-focus-b "$DECL#_git")
+          git worktree add --quiet --detach "$RUNNER_TEMP/old-source" "$OLD_SOURCE"
+          python -m pip install -e "$RUNNER_TEMP/old-source"
+          if sensemaking-skills semantic patch-rehearsal "${common[@]}" --patch-file "$RUNNER_TEMP/callers.patch" "${focuses[@]}" > "$RUNNER_TEMP/old-refused.json" 2> "$RUNNER_TEMP/old-refused.err"; then
+            echo "Old changed-only admission unexpectedly allowed invariant declarations"; exit 1
+          fi
+          grep -F "must name actual changed Python files" "$RUNNER_TEMP/old-refused.err"
+          sensemaking-skills semantic patch-rehearsal "${common[@]}" --patch-file "$RUNNER_TEMP/complete.patch" "${focuses[@]}" > "$RUNNER_TEMP/old-complete.json"
+          python -m pip install -e .
+          git worktree remove --force "$RUNNER_TEMP/old-source"
+          sensemaking-skills semantic patch-rehearsal-contrast "${common[@]}" --patch-a "$RUNNER_TEMP/complete.patch" --patch-b "$RUNNER_TEMP/callers.patch" "${paired[@]}" > "$RUNNER_TEMP/paired.json"
+          sensemaking-skills semantic patch-rehearsal "${common[@]}" --patch-file "$RUNNER_TEMP/callers.patch" "${focuses[@]}" --include-unchanged-contract-consumers > "$RUNNER_TEMP/invariant-consumers.json"
+          for flag in --include-verification-plan --call-contract-stage-path; do
+            extra=("$flag")
+            if [[ "$flag" == --call-contract-stage-path ]]; then extra+=("$CALLER_A"); fi
+            if sensemaking-skills semantic patch-rehearsal "${common[@]}" --patch-file "$RUNNER_TEMP/callers.patch" "${focuses[@]}" "${extra[@]}" > "$RUNNER_TEMP/refused.json" 2> "$RUNNER_TEMP/refused.err"; then
+              echo "Unexpected invariant stage/verification admission"; exit 1
+            fi
+            grep -F "require changed-file contract focuses" "$RUNNER_TEMP/refused.err"
+          done
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          base,target,decl=(os.environ[k] for k in ("BASE","TARGET","DECL"))
+          callers={os.environ["CALLER_A"],os.environ["CALLER_B"]}
+          def digest(ref,path):
+              return hashlib.sha256(subprocess.check_output(["git","show",ref+":"+path])).hexdigest()
+          def load(name):
+              return json.loads((root/(name+".json")).read_text())
+          q=load("paired")
+          assert q["base_ref"]==base
+          assert q["shared_base_decision"] is None and q["shared_base_possibility_ecology"] is None
+          assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","semantic_truth_established","selection_performed","action_authorized"))
+          rows={r["path"]:r for r in q["path_contrast"]}
+          assert set(rows)==callers|{decl} and rows[decl]["contrast"]=="A_ONLY_PATCH_PATH"
+          for path,row in rows.items():
+              for side in ("a","b"):
+                  if row[side] is not None:
+                      assert row[side]["before_sha256"]==digest(base,path)
+                      assert row[side]["after_sha256"]==digest(target,path)
+          a=q["candidate_a"]["candidate_call_contract_set"]
+          b=q["candidate_b"]["candidate_call_contract_set"]
+          assert a==load("old-complete")["candidate_call_contract_set"]
+          assert a["scope"]=="EXPLICIT_CHANGED_PYTHON_CONTRACT_SET"
+          assert b["scope"]=="EXPLICIT_PYTHON_CONTRACT_SET"
+          assert len(a["focuses"])==len(b["focuses"])==2
+          for focus in b["focuses"]:
+              assert focus["declaration_origin"]=="BYTE_IDENTICAL_BASE_AND_OVERLAY"
+              signatures=focus["context"]["signatures"]
+              assert signatures["base"]==signatures["candidate"]
+              assert signatures["base"]["source_sha256"]==digest(base,decl)
+              for group in focus["context"]["call_groups"]:
+                  if group["scope"]=="OTHER_CHANGED_FILES":
+                      assert {r["path"] for r in group["source_inventory"]["files"]}==callers
+          fa=next(f for f in a["focuses"] if f["symbol"]=="guarded_git_text")
+          fb=next(f for f in b["focuses"] if f["symbol"]=="guarded_git_text")
+          def explicit_timeout_calls(f):
+              return [r for g in f["context"]["call_groups"] if g["scope"]=="OTHER_CHANGED_FILES" and g["origin"]=="DISPOSABLE_CANDIDATE_OVERLAY" for r in g["calls"] if r["call_shape"] and "timeout" in r["call_shape"]["keyword_names"] and not r["call_shape"]["starred_positional_count"] and not r["call_shape"]["keyword_unpacking_count"]]
+          ca,cb=explicit_timeout_calls(fa),explicit_timeout_calls(fb)
+          assert ca and len(ca)==len(cb)
+          assert all(c["against_candidate"]["status"]=="BINDABLE_BY_DECLARATION" for c in ca)
+          assert all(c["against_candidate"]["status"]=="SHAPE_MISMATCH" and {"kind":"UNEXPECTED_KEYWORD","parameter":"timeout"} in c["against_candidate"]["issues"] for c in cb)
+          inv=load("invariant-consumers")
+          assert inv["candidate_call_contract_set"]["scope"]=="EXPLICIT_PYTHON_CONTRACT_SET"
+          for f in inv["candidate_call_contract_set"]["focuses"]:
+              assert f["declaration_origin"]=="BYTE_IDENTICAL_BASE_AND_OVERLAY"
+              assert any(g["scope"]=="OTHER_UNCHANGED_FILES" for g in f["context"]["call_groups"])
+          print("ACTUAL_INVARIANT_CONTRACT_TRANSFER="+json.dumps({"changed_paths_complete":len(rows),"changed_paths_callers_only":len(callers),"explicit_timeout_calls":len(cb),"complete":"BINDABLE_BY_DECLARATION","callers_only":"SHAPE_MISMATCH","legacy_all_changed_exact_equal":True,"invariant_consumer_groups":True}))
+          print("ACTUAL_INVARIANT_CONTRACT_TRANSFER=PASS")
+          PY
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+      - name: Retain reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: actual-invariant-contract-transfer
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+            ${{ runner.temp }}/*.err
+          retention-days: 14
