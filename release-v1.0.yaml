@@ -104,6 +104,8 @@ skill_inventory:
     - workflow-planner
   experimental:
     - divergent-exploration
+    - depth-exploration
+    - convergent-evaluation
 
 claims:
   - id: campaign-integrity
