@@ -769,9 +769,12 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--ref", default="HEAD", show_default=True)
     @click.option("--scene-path", required=True, help="Repository-relative Godot .tscn file")
     @click.option("--project-root", default=".", show_default=True, help="Literal project.godot parent")
+    @click.option("--resource-property", "resource_properties", multiple=True,
+                  help="Inspect a named literal res:// node property (up to five)")
     @click.option("--json", "output_json", is_flag=True)
     def semantic_scene_composition(
         repo_dir: Path, ref: str, scene_path: str, project_root: str, output_json: bool,
+        resource_properties: tuple[str, ...],
     ) -> None:
         """Inspect literal Godot scene resource declarations and node bindings."""
         from .semantic_architecture.godot_scene import build_scene_composition
@@ -783,7 +786,9 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             validate_workspace_ref(ref)
             root = workspace_checkout_root(repo_dir.resolve())
             sha = resolve_workspace_commit(root, ref)
-            payload = build_scene_composition(root, sha, scene_path, project_root=project_root)
+            payload = build_scene_composition(
+                root, sha, scene_path, project_root=project_root, resource_properties=resource_properties,
+            )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)

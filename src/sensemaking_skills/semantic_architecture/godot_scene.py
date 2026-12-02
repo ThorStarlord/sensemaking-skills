@@ -17,6 +17,7 @@ _ATTR = re.compile(
 )
 _SCRIPT = re.compile(r'script\s*=\s*(' + _EXT + r')\s*$')
 _EXT_ID = re.compile(r'ExtResource\(\s*(' + _QUOTED + r')\s*\)$')
+_PROPERTY = re.compile(r"([A-Za-z_][A-Za-z_0-9]*)\s*=\s*(.*)$")
 
 
 def _literal_path(path: str) -> str:
@@ -32,6 +33,16 @@ def _quoted(value: str | None) -> str | None:
     if value is None or not re.fullmatch(_QUOTED, value) or "\\" in value:
         return None
     return value[1:-1]
+
+
+def _resource_path(uri: str | None, project_root: str) -> str | None:
+    if not uri or not uri.startswith("res://"):
+        return None
+    try:
+        relative = _literal_path(uri[6:])
+        return _literal_path(relative if project_root == "." else project_root + "/" + relative)
+    except ValueError:
+        return None
 
 
 def _attributes(line: str, section: str) -> dict[str, str] | None:
@@ -80,7 +91,9 @@ def _source_lines(text: str):
         raise ValueError("unterminated quoted or compound value in scene source")
 
 
-def scan_scene_composition(raw: bytes, project_root: str = ".") -> dict[str, Any]:
+def scan_scene_composition(
+    raw: bytes, project_root: str = ".", *, resource_properties: tuple[str, ...] = (),
+) -> dict[str, Any]:
     """Recognize literal format-3 external declarations and node bindings.
 
     Pure source inspection; membership, object identity and runtime meaning
@@ -90,9 +103,14 @@ def scan_scene_composition(raw: bytes, project_root: str = ".") -> dict[str, Any
         raise ValueError("scene exceeds the 512-KiB inspection bound")
     if project_root != ".":
         _literal_path(project_root)
+    if (len(resource_properties) > 5 or len(set(resource_properties)) != len(resource_properties)
+            or any(not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", name) or len(name) > 128
+                   for name in resource_properties)):
+        raise ValueError("select up to five distinct literal node resource property names")
     text = raw.decode("utf-8-sig")
     declarations: list[dict[str, Any]] = []
     bindings: list[dict[str, Any]] = []
+    properties: list[dict[str, Any]] = []
     issues: list[dict[str, Any]] = []
     issue_total = 0
     node = None
@@ -134,13 +152,7 @@ def scan_scene_composition(raw: bytes, project_root: str = ".") -> dict[str, Any
                 if len(declarations) >= _MAX_ROWS:
                     raise ValueError("scene exceeds the 200-declaration inspection bound")
                 uri = _quoted(attrs.get("path"))
-                target = None
-                if uri and uri.startswith("res://"):
-                    try:
-                        relative = _literal_path(uri[6:])
-                        target = _literal_path(relative if project_root == "." else project_root + "/" + relative)
-                    except ValueError:
-                        pass
+                target = _resource_path(uri, project_root)
                 if target is None:
                     issue(number, "UNSUPPORTED_RESOURCE_PATH")
                 declarations.append({
@@ -160,6 +172,20 @@ def scan_scene_composition(raw: bytes, project_root: str = ".") -> dict[str, Any
                 if "instance" in attrs:
                     binding(number, "NODE_INSTANCE", attrs["instance"])
             continue
+        if node is not None and resource_properties:
+            prop = _PROPERTY.fullmatch(line)
+            if prop is not None and prop[1] in resource_properties:
+                if len(properties) >= _MAX_ROWS:
+                    raise ValueError("scene exceeds the 200-property inspection bound")
+                uri = None if continues else _quoted(prop[2])
+                target = _resource_path(uri, project_root)
+                if target is None:
+                    issue(number, "UNSUPPORTED_NOMINATED_RESOURCE_PROPERTY")
+                properties.append({
+                    **node, "property": prop[1], "property_line": number,
+                    "uri": uri, "target_path": target,
+                    "status": "LITERAL_RESOURCE_PATH" if target else "NOT_ASSESSED",
+                })
         if node is not None and re.match(r"script\s*=", line):
             match = None if continues else _SCRIPT.fullmatch(line)
             if match is not None:
@@ -188,6 +214,8 @@ def scan_scene_composition(raw: bytes, project_root: str = ".") -> dict[str, Any
             row["target_path"] = declaration["target_path"]
     return {
         "declarations": declarations, "bindings": bindings,
+        **({"requested_resource_properties": list(resource_properties), "resource_properties": properties}
+           if resource_properties else {}),
         "issue_total": issue_total, "issues": issues,
         "issues_omitted": issue_total - len(issues),
         "source_sha256": hashlib.sha256(raw).hexdigest(),
@@ -196,6 +224,7 @@ def scan_scene_composition(raw: bytes, project_root: str = ".") -> dict[str, Any
 
 def build_scene_composition(
     root: str | Path, ref: str, scene_path: str, *, project_root: str = ".",
+    resource_properties: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Inspect one exact committed scene, then classify its literal targets."""
     from .source_access import committed_file_entries, read_committed_blob, workspace_checkout_root
@@ -218,11 +247,12 @@ def build_scene_composition(
     if not isinstance(oid, str):
         raise ValueError("scene blob identity unavailable")
     raw = read_committed_blob(root, oid, max_bytes=_MAX_BYTES)
-    result = scan_scene_composition(raw, project_root)
-    targets = tuple(dict.fromkeys(row["target_path"] for row in result["declarations"]
+    result = scan_scene_composition(raw, project_root, resource_properties=resource_properties)
+    path_rows = result["declarations"] + result.get("resource_properties", [])
+    targets = tuple(dict.fromkeys(row["target_path"] for row in path_rows
                                   if row["target_path"] is not None))
     target_entries = committed_file_entries(root, ref, targets, literal_objects=True)
-    for row in result["declarations"] + result["bindings"]:
+    for row in path_rows + result["bindings"]:
         row["target_entry"] = target_entries.get(row["target_path"])
     return {
         "code": "SEMANTIC_GODOT_SCENE_COMPOSITION", "target_ref": ref,
@@ -234,8 +264,9 @@ def build_scene_composition(
         "limits": [
             "Selected Godot format-3 text scene only; no full grammar or engine parser.",
             "Recognizes single-line external declarations, node headers and literal external script/instance bindings; unsupported recognized forms are disclosed.",
-            "Only authored res:// paths under the nominated project are checked for literal tree membership. UID resolution, inherited scene expansion, internal resources, dynamic loads, class_name, other property references and runtime behavior are not assessed.",
+            "Only authored res:// paths under the nominated project are checked for literal tree membership. UID resolution, inherited scene expansion, internal resources, dynamic loads, class_name, non-nominated property references and runtime behavior are not assessed.",
             "No target resource contents are read; no project code, engine, import or tests are executed. Absence is not proof of no dependency.",
-            "512 KiB scene; at most 200 declarations and 200 bindings; 20 issue details.",
+            "Optional explicitly nominated properties recognize only single-line quoted res:// values on recognized nodes; their authored path is not an engine-resolved transition or actual property type.",
+            "512 KiB scene; at most 200 declarations, 200 bindings, 200 nominated property rows, 250 distinct literal target paths and 20 issue details.",
         ],
     }
