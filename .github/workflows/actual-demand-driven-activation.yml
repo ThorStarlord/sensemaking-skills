@@ -1,0 +1,97 @@
+name: Actual demand-driven CLI activation (execution branch only)
+on:
+  push:
+    branches: [claude/actual-demand-driven-activation-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-demand-driven-activation-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: "6bc444e7f0ea2a4f19d1f9d4e19e8673664d849a"
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual CLI activation with a fixed committed target
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install click==8.5.1 PyYAML==6.0.4
+          test -z "$(git status --porcelain)"
+          git worktree add --detach "$RUNNER_TEMP/target" "584e883a2b22556edb66c32499942b1ffcb73277"
+          mkdir "$RUNNER_TEMP/activation"
+          python - <<'PY'
+          import os, sys, json, subprocess, hashlib
+          from pathlib import Path
+          tmp = Path(os.environ["RUNNER_TEMP"])
+          out = tmp / "activation"
+          target = tmp / "target"
+          base = "584e883a2b22556edb66c32499942b1ffcb73277"
+          candidate = "6bc444e7f0ea2a4f19d1f9d4e19e8673664d849a"
+          root = Path.cwd()
+          index = tmp / "knowledge.sqlite"
+          package = "sensemaking_skills"
+          code = """
+          import json,sys
+          from sensemaking_skills.cli import cli
+          before = sorted(k for k in sys.modules if k.startswith("sensemaking_skills"))
+          try:
+              cli.main(args=sys.argv[1:],prog_name="sensemaking-skills",standalone_mode=False)
+          finally:
+              after = sorted(k for k in sys.modules if k.startswith("sensemaking_skills"))
+              print(json.dumps({"before":before,"after":after}),file=sys.stderr)
+          """
+          common = ["--repository","fixed-target","--target-ref",base]
+          p = "src/sensemaking_skills/semantic_architecture/"
+          cases = [
+              ("help",["--help"]),
+              ("semantic-help",["semantic","--help"]),
+              ("route",["semantic","source-route","--repo",str(target),"--ref",base,"--from-path",p+"refactor_preview.py","--to-path",p+"source_access.py","--json"]),
+              ("orient",["semantic","knowledge-orient","--repo",str(target),*common,"--json"]),
+              ("build",["semantic","knowledge-build","--repo",str(target),*common,"--db",str(index),"--json"]),
+              ("query",["semantic","knowledge-query","--db",str(index),*common,"--operation","context-for","--subject",p+"source_access.py","--json"]),
+              ("query-multi",["semantic","knowledge-query","--db",str(index),*common,"--operation","context-for","--path",p+"source_access.py","--path",p+"knowledge_sources.py","--json"]),
+              ("orient-index",["semantic","knowledge-orient","--repo",str(target),*common,"--db",str(index),"--json"]),
+              ("audit",["semantic","knowledge-audit","--repo",str(target),"--repository","fixed-target","--db",str(index),"--indexed-ref",base,"--current-ref",base,"--json"]),
+          ]
+          results = {}
+          tracked = [".semantic_architecture."+n for n in ("knowledge_sources","knowledge_store","knowledge_retrieval","knowledge_architecture","repository_bootstrap","stewardship_validation")] + [".workspace_knowledge"]
+          for version,source in (("base",target),("candidate",root)):
+              if index.exists():
+                  index.unlink()
+              for name,args in cases:
+                  env = dict(os.environ,PYTHONPATH=str(source/"src"),PYTHONDONTWRITEBYTECODE="1")
+                  proc = subprocess.run([sys.executable,"-c",code,*args],cwd=target,env=env,capture_output=True,text=True,check=True)
+                  report = json.loads(proc.stderr.strip().splitlines()[-1])
+                  payload = proc.stdout
+                  (out/f"{version}-{name}.json").write_text(json.dumps({"payload":payload,**report},indent=2))
+                  results[version,name] = (payload,report)
+                  print("ACTIVATION="+json.dumps({"version":version,"case":name,"before":len(report["before"]),"after":len(report["after"]),"before_selected":[n for n in tracked if package+n in report["before"]],"after_selected":[n for n in tracked if package+n in report["after"]],"output_sha256":hashlib.sha256(payload.encode()).hexdigest()}))
+          equal = {}
+          for name,_ in cases:
+              a,b = results["base",name][0],results["candidate",name][0]
+              equal[name] = a==b
+          print("PAYLOAD_EQUAL="+json.dumps(equal,sort_keys=True))
+          assert all(equal.values()), equal
+          # Establish a concrete lower-level boundary, not full import independence.
+          essential = [package+".semantic_architecture."+n for n in ("knowledge_sources","knowledge_store","knowledge_retrieval")]
+          for name in ("help","semantic-help","route"):
+              r = results["candidate",name][1]
+              assert not any(n in r["after"] for n in essential), (name,r)
+          for name in ("build","query","query-multi","orient-index","audit"):
+              assert package+".semantic_architecture.knowledge_store" in results["candidate",name][1]["after"]
+          PY
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-demand-driven-activation
+          path: ${{ runner.temp }}/activation/
+          retention-days: 14
