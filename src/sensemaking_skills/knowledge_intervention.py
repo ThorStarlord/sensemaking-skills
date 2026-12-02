@@ -342,6 +342,24 @@ def compose_interventions(
         return "NOT_REQUESTED"
 
     validation = preflight(joint)
+    # Reuse the checked local paths from joint preflight. The exact disposable
+    # patch scope is already verified: paths outside it come from BASE, not
+    # from either component. This does not verify the meaning of a citation.
+    evidence_origins: dict[str, Any] = {"status": validation, "groups": {}}
+    if validation == "MECHANICALLY_VALID":
+        checked = joint.get("candidate_knowledge_set") or joint["candidate_knowledge"]
+        groups: dict[str, list[str]] = {"A": [], "B": [], "UNCHANGED_BASE": []}
+        for path in sorted(set(checked["validation"]["local_evidence_paths_checked"])):
+            origin = "A" if path in files_a else "B" if path in files_b else "UNCHANGED_BASE"
+            groups[origin].append(path)
+        evidence_origins = {
+            "status": "OBSERVED_PATH_ORIGINS",
+            "groups": {
+                origin: {"count": len(paths), "paths": paths[:limit],
+                         "omitted": max(0, len(paths) - limit)}
+                for origin, paths in groups.items()
+            },
+        }
     syntax_failed = sorted(path for path, row in actual.items() if row["python_syntax"] == "FAIL")
     written = not syntax_failed and (
         validation == "MECHANICALLY_VALID" if packs else validation == "NOT_REQUESTED"
@@ -357,6 +375,7 @@ def compose_interventions(
         "component_a": a, "component_b": b,
         "component_preflight": {"a": preflight(a), "b": preflight(b)},
         "joint_preflight": validation, "python_syntax_failed_paths": syntax_failed,
+        "joint_evidence_origins": evidence_origins,
         "source_versions_verified": True,
         "path_origins": [
             {"path": path, "component": "A" if path in files_a else "B",
@@ -371,6 +390,7 @@ def compose_interventions(
             "Three independently admitted disposable rehearsals on one exact BASE; the joint patch must preserve every component source version. Component preflights do not establish joint validity.",
             "Source-only structural mode excludes knowledge changes. Nominated knowledge packs are preflighted jointly in the combined configuration. A failing component preflight alone does not forbid a mechanically valid joint candidate.",
             "Publication requires successful joint application, exact path/source correspondence, no changed Python syntax failure and mechanically valid joint knowledge preflight when requested. These are limited mechanical observations, not a whole build or runtime check.",
+            "Joint evidence origins partition only the successful preflight's checked local paths by the exact changed-file scope, with up to limit paths per group. Unchanged BASE means not changed by either component, not stale or insufficient; no claim-specific authority, behavioral or semantic adequacy is established.",
             "Optional contract evidence concerns the combined overlay, not inferred runtime compatibility. Git objects may remain in the shared store; no target execution, active-checkout application, reviewed admission, commit, merge or release is authorized.",
         ],
     }

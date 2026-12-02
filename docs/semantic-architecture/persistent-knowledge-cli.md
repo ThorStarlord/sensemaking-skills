@@ -3116,7 +3116,16 @@ and `path_origins`. A component's incomplete knowledge preflight is
 not necessarily a joint failure: the other component may provide its
 required source or authored relationship. Conversely, individually valid
 components need not be jointly valid. The joint preflight never borrows
-the earlier result. No syntax failures may be present in changed Python
+the earlier result. On mechanically valid joint preflight,
+`joint_evidence_origins` partitions the preflight's checked local paths
+into A, B and UNCHANGED_BASE. Each group reports a count, up to
+`--limit` paths and an omitted count. These are the immediate component
+origins, not transitive lineage or claim-specific authority assessments.
+An inherited path may be entirely appropriate; a present path does not
+establish that the proposed implementation is realized. For unsuccessful
+or unrequested joint preflight the projection has no groups. The full
+path list remains in the joint preflight. No additional rehearsal or
+source read is needed. No syntax failures may be present in changed Python
 files, and if knowledge packs are nominated the joint preflight must be
 MECHANICALLY_VALID before the new patch is written. Failure of these
 publication conditions returns NOT_WRITTEN; scope, application and source

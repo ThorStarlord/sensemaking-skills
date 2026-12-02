@@ -118,9 +118,9 @@ The expected discriminators are five source/evidence paths attributed
 to A, one pack attributed to B, exact before/after versions for all
 six, NOT_REQUESTED for A, and a joint preflight that can differ from
 B's isolated outcome. Prior #1189 observed the pack-alone failure and
-full success on actual historical operands. **This invocation of the
-new command has not been executed**; those prior observations do not
-prove its new composition or output contract. A useful follow-up
+full success on actual historical operands. At original construction, this invocation of the new command had not
+been executed. The later developmental replay below exercises a
+three-component arrangement using the same historical source. A useful follow-up
 actual use would compare every joint file digest with the historical
 Git version, check both separate statuses, check the written patch
 digest and preserve the active checkout. If the joint result is not
@@ -177,3 +177,59 @@ Retain the product increment and this scoped practice record.
 PATH-1 reaffirmed; no other repository write, protected transition,
 automatic decision or independent qualification. Local unit and
 synthetic tests NOT_RUN per CLAUDE.md; exact source/diff review only.
+
+## Actual developmental reuse and an evidence-only counterexample
+
+The [actual execution](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46817550263)
+ran the public command at exact Sensemaking revision
+`785bf66cf10425b2fcd79a42b02940e74bb34b8b`, with the historical BASE
+and TARGET above. The completed #1011 contribution was used as material:
+its one implementation file, four other source/evidence files and one
+knowledge pack were extracted separately from real Git history. The
+first two parts were composed into a five-file detached draft, then
+the actual written draft was composed with the pack on the same BASE.
+
+| Actual arrangement | Component preflights | Joint preflight | Output |
+| --- | --- | --- | --- |
+| Implementation + evidence (5 paths) | NOT_REQUESTED / NOT_REQUESTED | NOT_REQUESTED | DRAFT_WRITTEN |
+| Intermediate draft + pack (6 paths) | NOT_REQUESTED / NOT_VALIDATED | MECHANICALLY_VALID | DRAFT_WRITTEN |
+| Evidence + pack, without the implementation (5 paths) | NOT_REQUESTED / NOT_VALIDATED | MECHANICALLY_VALID | DRAFT_WRITTEN |
+
+Every reported before/after digest matched the corresponding historical
+Git blob (or absence for an addition); the full and intermediate written
+patch digests matched their reports, and the second invocation's A digest
+matched the first output. The actual run also verified the evidence-only
+output and clean active checkout. The source file
+`src/sensemaking_skills/patch_rehearsal.py` has different bytes in BASE
+and TARGET and is absent from the evidence-only patch. The pack's code
+authority for `cap:prospective-definition-comparison` names that file.
+The exact same proposed knowledge can therefore pass the scoped
+mechanical admission with either the inherited BASE code or the newly
+constructed implementation. This is not a validator defect: preflight
+does not establish the meaning or adequacy of a source citation.
+
+**Retained construction:** reuse the already returned successful
+preflight local-path inventory and verified component scope to partition
+checked local evidence into immediate A, B and unchanged BASE origins
+in `intervention-compose`. An agent comparing the two valid drafts can
+see which cited paths are actually brought into the new arrangement,
+without another source read or rehearsal. The projection includes
+local evidence, owned paths and mechanically checked code/policy/test
+authority paths collectively; it does not distinguish individual claim
+roles or infer whether an inherited path is sufficient. Keep the
+original manual path/source inspection as the simpler alternative when
+the evidence is obvious. Preserve the successful draft bytes, existing
+preflight semantics and output conditions; do not reject unchanged
+authority automatically. The new projection itself was source/diff
+reviewed and is separate from the earlier observed composition behavior.
+
+**Developmental consequence:** a detached construction can be a useful
+operand, not just a terminal draft. A different arrangement with the
+same mechanically valid knowledge may realize a different capability
+or none at all. For recursive use, retain intermediate reports when
+their provenance matters; each new invocation independently checks the
+same exact BASE and sees only its immediate components. No automatic
+dependency inference, method registry, new Skill, semantic approval,
+or action authority follows. Manual combined patch plus one rehearsal
+remains potentially cheaper. This is one scoped actual historical use,
+not a general multi-step cost or cognitive advantage claim.
