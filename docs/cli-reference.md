@@ -422,3 +422,27 @@ written unchanged.
 
 Operator scripts (validators, ledger tools, execution infrastructure) are
 indexed in `scripts/README.md`.
+
+
+### Godot scene composition
+
+```bash
+sensemaking-skills semantic scene-composition --repo . --ref HEAD \
+  --scene-path game/actors/player_proxy.tscn --json
+```
+
+Inspect one committed Godot 4 format-3 text scene, rather than assuming
+Python imports describe its composition. Explicitly select
+`--project-root SUBDIRECTORY` for a nested Godot project; the nominated
+project.godot and scene must be regular files in the exact commit.
+The report preserves external resource declarations, their literal
+`res://` candidate paths, script assignments and packed-scene instance
+bindings on recognized single-line node headers, with source lines,
+scene Git blob/SHA-256, and referenced target tree-entry identities.
+Duplicate IDs are ambiguous, missing declarations and unsupported
+recognized forms are disclosed. The selected scene is at most 512 KiB,
+with up to 200 declarations and 200 bindings. The engine is not run;
+UID resolution, inherited scene expansion, dynamic loads, other property
+references, internal resources and runtime behavior are not assessed.
+A referenced regular file establishes literal path membership, not
+resource validity or load success. No target checkout is materialized.

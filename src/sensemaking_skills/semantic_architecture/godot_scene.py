@@ -1,0 +1,233 @@
+"""Bounded Godot 4 text-scene composition, not an engine or full parser."""
+from __future__ import annotations
+
+import hashlib
+import re
+from pathlib import Path
+from typing import Any
+
+_MAX_BYTES = 512 * 1024
+_MAX_ROWS = 200
+_QUOTED = r'"(?:[^"\\]|\\.)*"'
+_EXT = r'ExtResource\(\s*' + _QUOTED + r'\s*\)'
+_ARRAY = r'\[\s*(?:' + _QUOTED + r'(?:\s*,\s*' + _QUOTED + r')*)?\s*\]'
+_ATTR = re.compile(
+    r'([A-Za-z_][A-Za-z_0-9]*)\s*=\s*('
+    + "|".join((_QUOTED, _EXT, _ARRAY, r'-?\d+', r'true|false')) + r')(?=\s|$)'
+)
+_SCRIPT = re.compile(r'script\s*=\s*(' + _EXT + r')\s*$')
+_EXT_ID = re.compile(r'ExtResource\(\s*(' + _QUOTED + r')\s*\)$')
+
+
+def _literal_path(path: str) -> str:
+    if (not path or len(path) > 1024 or path.startswith(("/", "~"))
+            or "\\" in path or ":" in path
+            or any(part in ("", ".", "..") for part in path.split("/"))
+            or any(ord(c) < 32 or ord(c) == 127 or 0xD800 <= ord(c) <= 0xDFFF for c in path)):
+        raise ValueError("scene composition requires literal repository-relative paths")
+    return path
+
+
+def _quoted(value: str | None) -> str | None:
+    if value is None or not re.fullmatch(_QUOTED, value) or "\\" in value:
+        return None
+    return value[1:-1]
+
+
+def _attributes(line: str, section: str) -> dict[str, str] | None:
+    prefix = "[" + section + " "
+    if not line.startswith(prefix) or not line.endswith("]"):
+        return None
+    remaining = line[len(prefix):-1].strip()
+    result = {}
+    while remaining:
+        match = _ATTR.match(remaining)
+        if match is None or match[1] in result:
+            return None
+        result[match[1]] = match[2]
+        remaining = remaining[match.end():].lstrip()
+    return result
+
+
+def _source_lines(text: str):
+    """Skip text inside multiline quoted values and semicolon comments."""
+    quoted = False
+    for number, raw in enumerate(text.split("\n"), 1):
+        starts_in_string = quoted
+        escaped = False
+        stop = len(raw)
+        for index, char in enumerate(raw):
+            if escaped:
+                escaped = False
+            elif quoted and char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = not quoted
+            elif not quoted and char == ";":
+                stop = index
+                break
+        if not starts_in_string:
+            yield number, raw[:stop].strip(), quoted
+    if quoted:
+        raise ValueError("unterminated quoted value in scene source")
+
+
+def scan_scene_composition(raw: bytes, project_root: str = ".") -> dict[str, Any]:
+    """Recognize literal format-3 external declarations and node bindings.
+
+    Pure source inspection; membership, object identity and runtime meaning
+    are the caller's separate responsibilities.
+    """
+    if len(raw) > _MAX_BYTES:
+        raise ValueError("scene exceeds the 512-KiB inspection bound")
+    if project_root != ".":
+        _literal_path(project_root)
+    text = raw.decode("utf-8-sig")
+    declarations: list[dict[str, Any]] = []
+    bindings: list[dict[str, Any]] = []
+    issues: list[dict[str, Any]] = []
+    issue_total = 0
+    node = None
+    header_seen = False
+
+    def issue(line: int, reason: str) -> None:
+        nonlocal issue_total
+        issue_total += 1
+        if len(issues) < 20:
+            issues.append({"line": line, "reason": reason})
+
+    def binding(line: int, kind: str, expression: str) -> None:
+        match = _EXT_ID.fullmatch(expression)
+        identifier = _quoted(match[1]) if match else None
+        if not identifier:
+            issue(line, "UNSUPPORTED_RESOURCE_BINDING")
+            return
+        if len(bindings) >= _MAX_ROWS:
+            raise ValueError("scene exceeds the 200-binding inspection bound")
+        bindings.append({**node, "binding_line": line, "kind": kind, "resource_id": identifier})
+
+    for number, line, continues in _source_lines(text):
+        if not line:
+            continue
+        if not header_seen:
+            header = _attributes(line, "gd_scene")
+            if continues or header is None or header.get("format") != "3":
+                raise ValueError("scene composition supports literal Godot format-3 text scenes")
+            header_seen = True
+            continue
+        if line.startswith("["):
+            node = None
+            if line.startswith("[ext_resource"):
+                attrs = None if continues else _attributes(line, "ext_resource")
+                identifier = _quoted(attrs.get("id")) if attrs else None
+                if not identifier:
+                    issue(number, "UNSUPPORTED_EXTERNAL_DECLARATION")
+                    continue
+                if len(declarations) >= _MAX_ROWS:
+                    raise ValueError("scene exceeds the 200-declaration inspection bound")
+                uri = _quoted(attrs.get("path"))
+                target = None
+                if uri and uri.startswith("res://"):
+                    try:
+                        relative = _literal_path(uri[6:])
+                        target = _literal_path(relative if project_root == "." else project_root + "/" + relative)
+                    except ValueError:
+                        pass
+                if target is None:
+                    issue(number, "UNSUPPORTED_RESOURCE_PATH")
+                declarations.append({
+                    "resource_id": identifier, "line": number,
+                    "declared_type": _quoted(attrs.get("type")), "uri": uri,
+                    "uid": _quoted(attrs.get("uid")), "target_path": target,
+                })
+            elif line.startswith("[node"):
+                attrs = None if continues else _attributes(line, "node")
+                name = _quoted(attrs.get("name")) if attrs else None
+                parent = _quoted(attrs.get("parent")) if attrs else None
+                if not name or ("parent" in attrs and parent is None):
+                    issue(number, "UNSUPPORTED_NODE_HEADER")
+                    continue
+                node = {"node_name": name, "parent": parent,
+                        "declared_node_type": _quoted(attrs.get("type")), "node_line": number}
+                if "instance" in attrs:
+                    binding(number, "PACKED_SCENE_INSTANCE", attrs["instance"])
+            continue
+        if node is not None and re.match(r"script\s*=", line):
+            match = None if continues else _SCRIPT.fullmatch(line)
+            if match is not None:
+                binding(number, "NODE_SCRIPT", match[1])
+            elif not re.fullmatch(r"script\s*=\s*null", line):
+                issue(number, "UNSUPPORTED_SCRIPT_PROPERTY")
+    if not header_seen:
+        raise ValueError("scene header is missing")
+    by_id: dict[str, list[dict[str, Any]]] = {}
+    for row in declarations:
+        by_id.setdefault(row["resource_id"], []).append(row)
+    for rows in by_id.values():
+        if len(rows) > 1:
+            issue(rows[0]["line"], "DUPLICATE_EXTERNAL_RESOURCE_ID")
+    for row in bindings:
+        matches = by_id.get(row["resource_id"], [])
+        if len(matches) != 1:
+            row["declaration_status"] = "MISSING" if not matches else "AMBIGUOUS"
+            row["declaration_line"] = None
+            row["target_path"] = None
+            issue(row["binding_line"], "UNRESOLVED_EXTERNAL_BINDING")
+        else:
+            declaration = matches[0]
+            row["declaration_status"] = "FOUND"
+            row["declaration_line"] = declaration["line"]
+            row["target_path"] = declaration["target_path"]
+    return {
+        "declarations": declarations, "bindings": bindings,
+        "issue_total": issue_total, "issues": issues,
+        "issues_omitted": issue_total - len(issues),
+        "source_sha256": hashlib.sha256(raw).hexdigest(),
+    }
+
+
+def build_scene_composition(
+    root: str | Path, ref: str, scene_path: str, *, project_root: str = ".",
+) -> dict[str, Any]:
+    """Inspect one exact committed scene, then classify its literal targets."""
+    from .source_access import committed_file_entries, read_committed_blob, workspace_checkout_root
+
+    root = Path(root).resolve()
+    if workspace_checkout_root(root) != root:
+        raise ValueError("scene composition requires the exact Git checkout root")
+    scene = _literal_path(scene_path)
+    if not scene.endswith(".tscn"):
+        raise ValueError("scene composition requires a .tscn source")
+    if project_root != ".":
+        _literal_path(project_root)
+        if not scene.startswith(project_root + "/"):
+            raise ValueError("scene must be inside the nominated Godot project root")
+    marker = "project.godot" if project_root == "." else project_root + "/project.godot"
+    entries = committed_file_entries(root, ref, (marker, scene), literal_objects=True)
+    if any(row["status"] != "REGULAR_FILE" for row in entries.values()):
+        raise ValueError("scene and nominated project.godot must be committed regular files")
+    oid = entries[scene]["git_object"]
+    if not isinstance(oid, str):
+        raise ValueError("scene blob identity unavailable")
+    raw = read_committed_blob(root, oid, max_bytes=_MAX_BYTES)
+    result = scan_scene_composition(raw, project_root)
+    targets = tuple(dict.fromkeys(row["target_path"] for row in result["declarations"]
+                                  if row["target_path"] is not None))
+    target_entries = committed_file_entries(root, ref, targets, literal_objects=True)
+    for row in result["declarations"] + result["bindings"]:
+        row["target_entry"] = target_entries.get(row["target_path"])
+    return {
+        "code": "SEMANTIC_GODOT_SCENE_COMPOSITION", "target_ref": ref,
+        "scene_path": scene, "scene_git_blob": oid,
+        "source_basis": "LITERAL_COMMITTED_GIT_BLOB", "project_root": project_root,
+        "project_marker": entries[marker],
+        **result,
+        "runtime_composition_established": False, "action_authorized": False,
+        "limits": [
+            "Selected Godot format-3 text scene only; no full grammar or engine parser.",
+            "Recognizes single-line external declarations, node headers and literal external script/instance bindings; unsupported recognized forms are disclosed.",
+            "Only authored res:// paths under the nominated project are checked for literal tree membership. UID resolution, inherited scene expansion, internal resources, dynamic loads, class_name, other property references and runtime behavior are not assessed.",
+            "No target resource contents are read; no project code, engine, import or tests are executed. Absence is not proof of no dependency.",
+            "512 KiB scene; at most 200 declarations and 200 bindings; 20 issue details.",
+        ],
+    }
