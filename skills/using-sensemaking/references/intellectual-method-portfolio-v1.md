@@ -189,7 +189,7 @@ better reasoning, independent evidence or a fixed workflow.
 Methods and their exchanges can develop into integrated intellectual
 activities with distinct beneficiary results. The
 [capability-development profiles](adaptive-skill-composition-v1.md#5c-integrated-cognitive-capability-development)
-describe five conditional compositions: Generative Understanding, Strategic
+describe five conditional compositions: [Generative Understanding](generative-understanding-v1.md), Strategic
 Imagination, Transformative Design, Reflective Judgment and Adaptive
 Intellectual Development. They are development objects rather than new
 Skills, a maturity ladder or a mandatory sequence. Evaluate their actual
