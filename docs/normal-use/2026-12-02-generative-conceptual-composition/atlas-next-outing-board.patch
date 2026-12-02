@@ -1,0 +1,89 @@
+diff --git a/game/scripts/world/larkspur_morning_circuit.gd b/game/scripts/world/larkspur_morning_circuit.gd
+--- a/game/scripts/world/larkspur_morning_circuit.gd
++++ b/game/scripts/world/larkspur_morning_circuit.gd
+@@ -70,8 +70,12 @@
+ 		result = station.alternate_result_text
+ 
+ 	match station.station_id:
+-		&"station.hearth_commons":
+-			result = _commons_result()
++		&"station.hearth_commons":
++			result = (
++				_commons_choices_result()
++				if alternate and not station.alternate_action_text.is_empty()
++				else _commons_result()
++			)
+ 		&"station.renewal_yard":
+ 			renewal_choice = (
+ 				REPAIR_TEACHING_AWNING
+@@ -148,7 +152,53 @@
+ 	) % regional_support_name()
+ 
+ 
+-func _wayhouse_result(base_text: String) -> String:
++func _commons_choices_result() -> String:
++	var progression := get_node_or_null("/root/Progression") as ProgressionService
++	if progression == null or not progression.has_profile():
++		return "Current regional preparation choices are unavailable."
++	var chronos := get_node_or_null("/root/Chronos") as ChronosSession
++	if chronos != null and chronos.is_historical_context_active():
++		return "Present-day preparation is not active in historical context."
++	var profile := progression.profile
++	var remembered := (
++		"Both crises remembered. "
++		if WorldConsequenceCatalog.is_active(profile, WorldConsequenceCatalog.SHARED_COORDINATION)
++		else ""
++	)
++	var available := RegionalPreparationCatalog.available_preparations(profile)
++	var active := RegionalPreparationCatalog.active_preparation(profile)
++	var selection := "None selected."
++	if not active.is_empty():
++		if RegionalPreparationCatalog.preparation_ids().has(active):
++			selection = "%s selected%s." % [
++				RegionalPreparationCatalog.display_name(active),
++				"" if available.has(active) else " (unavailable)",
++			]
++		else:
++			selection = "Stored choice unavailable."
++	if available.is_empty():
++		return remembered + selection + " No current regional choices."
++	var names := PackedStringArray()
++	for preparation_id in available:
++		names.append(RegionalPreparationCatalog.display_name(preparation_id))
++	var service_available := false
++	for hearth_id in [
++		ProgressionCatalog.HEARTH_CAUSEWAY_CAMP,
++		ProgressionCatalog.HEARTH_SKALD_ARCHIVE,
++		ProgressionCatalog.HEARTH_MOSSBELL_GREENWARD,
++	]:
++		if RegionalPreparationCatalog.can_prepare_at(profile, hearth_id):
++			service_available = true
++			break
++	var service_note := (
++		" Choose at an eligible Hearth."
++		if service_available
++		else " No eligible preparation service."
++	)
++	return remembered + selection + " Choices: %s." % ", ".join(names) + service_note
++
++
++func _wayhouse_result(base_text: String) -> String:
+ 	return (
+ 		base_text
+ 		+ " Current Lantern Vale preparation: %s. "
+diff --git a/game/larkspur_commons.tscn b/game/larkspur_commons.tscn
+--- a/game/larkspur_commons.tscn
++++ b/game/larkspur_commons.tscn
+@@ -173,8 +173,10 @@
+ station_id = &"station.hearth_commons"
+ display_name = "Hearth Commons"
+ summary_text = "Travelers, cooks, Hearth stewards, repair notices, and Archive messages overlap here. Ordinary coordination is visible before it becomes heroic."
+-primary_action_text = "Read the regional status board"
+-primary_result_text = "The board is maintained throughout the day by Hearth stewards and route workers."
++primary_action_text = "Read the regional status board"
++primary_result_text = "The board is maintained throughout the day by Hearth stewards and route workers."
++alternate_action_text = "Read the next-outing choices"
++alternate_result_text = "The board separates what the Vale remembers from what is available today."
+ sigrid_reaction = "Nobody is waiting for us to tell them how to live. Good."
+ eira_reaction = "You can tell which problems matter by which notes have three different handwritings on them."
+ 

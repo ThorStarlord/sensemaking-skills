@@ -140,3 +140,36 @@ A shared foundation can be valuable rather than a defect; independence
 only matters when the nominated dependency is consequential.
 Use this distinction to generate a real different arrangement, not
 to require universal redundancy or another review step.
+
+## 5. Agency-bearing continuity — reconsider a retained alternative
+
+The October 28 Atlas synthesis retained a durable world-state
+alternative for an authored consequence requiring a non-History
+fact. The December 2 decision-leverage review preserved that
+reopening distinction. The actual current game sources show a
+separating case: a completed shared-history consequence remains
+true while Hearth-derived preparation availability and the stored
+selection can differ. The new question is not merely whether the
+fact belongs to History. It is whether *an existing independent
+authority already represents it truthfully*. The derived-only
+historical catalog can stay intact while the receiving activity
+composes current operational facts.
+
+The December 2 conceptual-composition workpiece contains an exact
+detached two-file Atlas candidate. It preserves the ordinary status
+board and adds an optional read-only next-outing view: remembered
+history, selected preparation, available alternatives and eligibility
+of existing preparation services. None of those facts authorizes
+a change. The player may keep the existing choice or leave.
+The patch is an unexecuted proposal, not an adopted feature or
+runtime result. The simpler existing board remains a strong rival;
+a genuinely unrepresented persistent choice can still reopen the
+durable-state alternative.
+
+The combined relation is agency-bearing continuity: a preserved
+accomplishment can support a later recipient's ability to choose
+differently if the actual receiving conditions permit it. Recover
+the decision's discriminating condition, distinguish the authority
+of each necessary fact, and work out the new concrete action.
+Do not require extra retention, substitution, a choice or a new
+procedure where ordinary resources already answer the question.
