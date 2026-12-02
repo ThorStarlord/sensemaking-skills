@@ -564,14 +564,17 @@ def _build_overlay_call_contract_context(
         )
         add_group("SAME_FILE", origin, refs, coverage)
         item = changed[side]
+        # Declaration provenance and caller provenance are independent.
+        # An invariant focal declaration does not make patched callers invariant.
+        changed_origin = "COMMITTED_BASE" if side == "base" else "DISPOSABLE_CANDIDATE_OVERLAY"
         if item is None:
-            add_group("OTHER_CHANGED_FILES", origin, [], "NOT_ASSESSED")
+            add_group("OTHER_CHANGED_FILES", changed_origin, [], "NOT_ASSESSED")
         else:
             partial = item["reference_omitted"] or any(
                 row["status"] == "NOT_ASSESSED" or row.get("star_import_observed")
                 or row.get("reference_omitted") for row in item["files"]
             )
-            add_group("OTHER_CHANGED_FILES", origin, item["references"],
+            add_group("OTHER_CHANGED_FILES", changed_origin, item["references"],
                       "VISIBLE_ONLY" if partial else "REPORTED_INVENTORY")
             if changed_reference_context is not None:
                 groups[-1]["source_inventory"] = {
