@@ -17,6 +17,7 @@ import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from .worktree_context import (
     GitReadError, _configured_external_filters, guarded_git_text, inspect_worktree_context,
@@ -74,8 +75,9 @@ def validate_workspace_ref(ref: str) -> None:
         raise ValueError("--ref must be a non-empty revision without a leading '-', whitespace or control characters")
 
 
-def resolve_workspace_commit(root: Path, ref: str) -> str:
-    proc = workspace_git(root, "rev-parse", "--verify", "--quiet", "--end-of-options", f"{ref}^{{commit}}")
+def resolve_workspace_commit(root: Path, ref: str, *, literal_objects: bool = False) -> str:
+    options = ("--no-replace-objects",) if literal_objects else ()
+    proc = workspace_git(root, *options, "rev-parse", "--verify", "--quiet", "--end-of-options", f"{ref}^{{commit}}")
     sha = proc.stdout.strip()
     if proc.returncode or not _WORKSPACE_SHA.fullmatch(sha):
         raise ValueError(f"--ref {ascii(ref)} does not resolve to a commit in this repository")
@@ -93,6 +95,61 @@ def unique_workspace_merge_base(root: Path, base_tip_sha: str, sha: str) -> str:
             "without --pr-merge-base"
         )
     return ancestors[0]
+
+
+_DRIVE = re.compile(r"[A-Za-z]:(?:[\\/]|$)")
+
+
+def _remote_path(url: str) -> str:
+    if _DRIVE.match(url):
+        return url
+    if "://" in url:
+        return urlsplit(url).path
+    head, sep, rest = url.partition(":")
+    if sep and "/" not in head and "\\" not in head:
+        return rest
+    return url
+
+
+def _origin_label(root: Path) -> str | None:
+    proc = workspace_git(root, "config", "--get", "remote.origin.url")
+    if proc.returncode == 1:
+        return None
+    if proc.returncode:
+        raise ValueError("cannot read Git remote configuration")
+    url = proc.stdout.strip()
+    if not url:
+        return None
+    try:
+        path = _remote_path(url)
+    except ValueError:
+        return None
+    segments = [part for part in re.split(r"[\\/]", path) if part]
+    if segments and segments[-1].endswith(".git"):
+        stem = segments[-1][:-4]
+        if stem:
+            segments[-1] = stem
+        else:
+            segments.pop()
+    kept = segments[-2:]
+    if any("@" in part or ":" in part for part in kept):
+        return None
+    label = "/".join(kept)
+    return label if 1 <= len(label) <= 255 else None
+
+
+def _repository_label(root: Path, explicit: str | None) -> tuple[str, str]:
+    if explicit is not None:
+        label = explicit.strip()
+        if not 1 <= len(label) <= 255:
+            raise ValueError("--repository must be 1..255 characters")
+        return label, "explicit"
+    label = _origin_label(root)
+    if label is not None:
+        return label, "origin_remote"
+    if not 1 <= len(root.name) <= 255:
+        raise ValueError("cannot derive a repository label from the checkout; pass --repository")
+    return root.name, "local_path"
 
 
 def contained_producer_path(root: Path, raw: str, *, existing: bool) -> tuple[Path, str]:
@@ -232,6 +289,29 @@ def temporary_commit_checkout(repo_root: str | Path, target_ref: str) -> Iterato
         except ValueError:
             pass
         shutil.rmtree(parent, ignore_errors=True)
+
+
+def committed_tree_paths(root: Path, ref: str) -> set[str]:
+    """Inventory literal committed leaf names, not file contents or workspace state."""
+    if not re.fullmatch(r"[0-9a-f]{40}", ref):
+        raise ValueError("committed tree inventory requires an exact Git SHA")
+    if workspace_checkout_root(root) != root:
+        raise ValueError("repo_root must be the exact Git checkout root")
+    # Object metadata reads do not run working-tree filters; avoid discovering
+    # unrelated filter configuration. Hooks and fsmonitor stay disabled.
+    if guarded_git_text(root, "--no-replace-objects", "cat-file", "-t", ref,
+                        disable_filters=False).strip() != "commit":
+        raise ValueError("committed tree inventory requires a local commit object")
+    raw = guarded_git_text(
+        root, "--no-replace-objects", "ls-tree", "-r", "-z", "--name-only", "--full-tree", ref,
+        disable_filters=False,
+    )
+    if raw and not raw.endswith("\0"):
+        raise ValueError("incomplete committed tree path inventory")
+    paths = raw.split("\0")[:-1] if raw else []
+    if any(not path for path in paths) or len(paths) != len(set(paths)):
+        raise ValueError("cannot establish unique committed tree paths")
+    return set(paths)
 
 
 def committed_file_entries(
