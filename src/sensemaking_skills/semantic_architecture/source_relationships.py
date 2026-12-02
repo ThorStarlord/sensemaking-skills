@@ -1429,7 +1429,8 @@ def build_source_route(
 
 def _search_committed_route(
     root: Path, target_ref: str, entries: Mapping[str, dict[str, str | None]],
-    start: str, destination: str, max_hops: int, max_files: int,
+    start: str, destination: str, max_hops: int, max_files: int, *,
+    overlay_sources: Mapping[str, bytes] | None = None,
 ) -> dict[str, Any]:
     for path in (start, destination):
         if entries.get(path, {}).get("status") != "REGULAR_FILE":
@@ -1456,9 +1457,16 @@ def _search_committed_route(
         try:
             entry = entries[current]
             oid = entry["git_object"]
-            if entry["status"] != "REGULAR_FILE" or not isinstance(oid, str):
-                raise ValueError("committed Python entry is not a regular file")
-            raw = read_committed_blob(root, oid, max_bytes=COMMITTED_PYTHON_MAX_SOURCE_BYTES)
+            if entry["status"] != "REGULAR_FILE":
+                raise ValueError("Python route entry is not a regular file")
+            if overlay_sources is not None and current in overlay_sources:
+                raw = overlay_sources[current]
+                if oid is not None or len(raw) > COMMITTED_PYTHON_MAX_SOURCE_BYTES:
+                    raise ValueError("invalid or oversized verified Python overlay source")
+            else:
+                if not isinstance(oid, str):
+                    raise ValueError("committed Python entry is not a regular file")
+                raw = read_committed_blob(root, oid, max_bytes=COMMITTED_PYTHON_MAX_SOURCE_BYTES)
             tree = ast.parse(raw.decode("utf-8-sig"), filename=current)
         except (OSError, ValueError, RuntimeError, RecursionError, SyntaxError) as exc:
             failures.append({"path": current, "reason": str(exc)[:300]})
@@ -1493,6 +1501,9 @@ def _search_committed_route(
                 "from_path": current, "to_path": next_path, "module_candidate": module,
                 "line": line, "imported_names": list(names), "syntax_kind": syntax_kind,
                 "source_sha256": fingerprint, "source_git_object": oid,
+                **({"source_origin": ("VERIFIED_PATCH_BYTES" if current in overlay_sources
+                                      else "LITERAL_COMMITTED_BASE")}
+                   if overlay_sources is not None else {}),
                 "evidence_ref": f"file:{current}:line:{line}",
                 "basis": "UNIQUE_TRACKED_MODULE_NAME_CANDIDATE",
             }
@@ -1516,7 +1527,8 @@ def _search_committed_route(
     return {
         "code": "SEMANTIC_SOURCE_ROUTE",
         "target_ref": target_ref, "from_path": start, "to_path": destination,
-        "source_basis": "COMMITTED_GIT_BLOB_UTF8",
+        "source_basis": ("LITERAL_COMMITTED_BASE_PLUS_VERIFIED_PATCH_BYTES"
+                         if overlay_sources is not None else "COMMITTED_GIT_BLOB_UTF8"),
         "status": ("FOUND" if found else "NOT_ASSESSED" if incomplete
                    else "NO_ROUTE_FOUND_WITHIN_BOUNDS"),
         "route": route, "hop_count": len(route) if found else None,
@@ -1541,7 +1553,12 @@ def _search_committed_route(
         },
         "runtime_dependency_established": False, "semantic_impact_established": False,
         "tests_executed": False, "action_authorized": False,
-        "explicit_limits": list(_ROUTE_LIMITS),
+        "explicit_limits": (
+            [_ROUTE_LIMITS[0],
+             "Candidate route uses literal committed BASE blobs for unchanged paths and verified patch bytes for changed paths. No candidate commit or checkout-wide source equivalence is asserted.",
+             *_ROUTE_LIMITS[2:]]
+            if overlay_sources is not None else list(_ROUTE_LIMITS)
+        ),
     }
 
 
@@ -1549,6 +1566,14 @@ def _route_comparison_side(
     root: Path, ref: str, start: str, destination: str, max_hops: int, max_files: int,
 ) -> dict[str, Any]:
     entries = committed_python_entries(root, ref)
+    return _route_inventory_side(root, ref, entries, start, destination, max_hops, max_files)
+
+
+def _route_inventory_side(
+    root: Path, ref: str, entries: Mapping[str, dict[str, str | None]],
+    start: str, destination: str, max_hops: int, max_files: int, *,
+    overlay_sources: Mapping[str, bytes] | None = None,
+) -> dict[str, Any]:
     endpoints = {
         "from_path": entries.get(start, {}).get("status", "ABSENT_FROM_TREE"),
         "to_path": entries.get(destination, {}).get("status", "ABSENT_FROM_TREE"),
@@ -1556,7 +1581,10 @@ def _route_comparison_side(
     if any(status != "REGULAR_FILE" for status in endpoints.values()):
         return {"ref": ref, "endpoint_status": endpoints,
                 "status": "ENDPOINT_UNAVAILABLE", "result": None}
-    result = _search_committed_route(root, ref, entries, start, destination, max_hops, max_files)
+    result = _search_committed_route(
+        root, ref, entries, start, destination, max_hops, max_files,
+        **({"overlay_sources": overlay_sources} if overlay_sources is not None else {}),
+    )
     return {"ref": ref, "endpoint_status": endpoints,
             "status": result["status"], "result": result}
 
@@ -1583,22 +1611,7 @@ def build_source_route_comparison(
     base = _route_comparison_side(root, base_ref, start, destination, max_hops, max_files)
     target = (base if base_ref == target_ref else
               _route_comparison_side(root, target_ref, start, destination, max_hops, max_files))
-    statuses = (base["status"], target["status"])
-    dispositions = {
-        ("FOUND", "FOUND"): "WITNESS_ON_BOTH",
-        ("FOUND", "NO_ROUTE_FOUND_WITHIN_BOUNDS"): "BASE_WITNESS_TARGET_NO_WITNESS_WITHIN_BOUNDS",
-        ("NO_ROUTE_FOUND_WITHIN_BOUNDS", "FOUND"): "TARGET_WITNESS_BASE_NO_WITNESS_WITHIN_BOUNDS",
-        ("NO_ROUTE_FOUND_WITHIN_BOUNDS", "NO_ROUTE_FOUND_WITHIN_BOUNDS"): "NO_WITNESS_WITHIN_BOUNDS_ON_EITHER",
-    }
-    comparison = dispositions.get(statuses, "NOT_COMPARABLE")
-    same_sequence = None
-    hop_delta = None
-    if comparison == "WITNESS_ON_BOTH":
-        base_result, target_result = base["result"], target["result"]
-        base_sequence = [(edge["from_path"], edge["to_path"]) for edge in base_result["route"]]
-        target_sequence = [(edge["from_path"], edge["to_path"]) for edge in target_result["route"]]
-        same_sequence = base_sequence == target_sequence
-        hop_delta = target_result["hop_count"] - base_result["hop_count"]
+    comparison, same_sequence, hop_delta = _compare_route_observations(base, target)
     return {
         "code": "SEMANTIC_SOURCE_ROUTE_COMPARISON",
         "base_ref": base_ref, "target_ref": target_ref,
@@ -1617,5 +1630,107 @@ def build_source_route_comparison(
             "NOT_COMPARABLE includes unavailable endpoints and incomplete negative searches; inspect each side.",
             "Witness differences compare returned observations only; they do not establish dependency addition or removal.",
             "Path-sequence equality and hop delta concern the selected witnesses, not equivalence of source, all routes or architecture.",
+        ],
+    }
+
+
+def _compare_route_observations(base: dict, target: dict) -> tuple[str, bool | None, int | None]:
+    statuses = (base["status"], target["status"])
+    dispositions = {
+        ("FOUND", "FOUND"): "WITNESS_ON_BOTH",
+        ("FOUND", "NO_ROUTE_FOUND_WITHIN_BOUNDS"): "BASE_WITNESS_TARGET_NO_WITNESS_WITHIN_BOUNDS",
+        ("NO_ROUTE_FOUND_WITHIN_BOUNDS", "FOUND"): "TARGET_WITNESS_BASE_NO_WITNESS_WITHIN_BOUNDS",
+        ("NO_ROUTE_FOUND_WITHIN_BOUNDS", "NO_ROUTE_FOUND_WITHIN_BOUNDS"): "NO_WITNESS_WITHIN_BOUNDS_ON_EITHER",
+    }
+    comparison = dispositions.get(statuses, "NOT_COMPARABLE")
+    same_sequence = None
+    hop_delta = None
+    if comparison == "WITNESS_ON_BOTH":
+        base_result, target_result = base["result"], target["result"]
+        base_sequence = [(edge["from_path"], edge["to_path"]) for edge in base_result["route"]]
+        target_sequence = [(edge["from_path"], edge["to_path"]) for edge in target_result["route"]]
+        same_sequence = base_sequence == target_sequence
+        hop_delta = target_result["hop_count"] - base_result["hop_count"]
+    return comparison, same_sequence, hop_delta
+
+
+def validate_candidate_route_pairs(pairs: tuple[tuple[str, str], ...]) -> None:
+    """Bound explicitly selected architecture questions before materialization."""
+    if not 1 <= len(pairs) <= 4 or len(set(pairs)) != len(pairs):
+        raise ValueError("candidate source routes require 1..4 distinct directed path pairs")
+    for start, destination in pairs:
+        if _route_path(start) == _route_path(destination):
+            raise ValueError("source route requires two distinct source paths")
+
+
+def build_candidate_source_routes(
+    root: Path, base_ref: str, before: Mapping[str, bytes | None],
+    after: Mapping[str, bytes], pairs: tuple[tuple[str, str], ...],
+) -> dict[str, Any]:
+    """Use only the independently verified rehearsal's captured Python operands.
+
+    An exact literal committed BASE plus explicit admitted Python changes
+    is a different source basis from a normalized checkout. Establish the
+    literal preimage of every modification before constructing the overlay.
+    """
+    validate_candidate_route_pairs(pairs)
+    if not after or set(before) != set(after):
+        raise ValueError("candidate source routes require an exact changed Python scope")
+    entries = committed_python_entries(root, base_ref)
+    candidate_entries = dict(entries)
+    origins = []
+    for path, raw in sorted(after.items()):
+        _route_path(path)
+        if len(raw) > COMMITTED_PYTHON_MAX_SOURCE_BYTES:
+            raise ValueError("candidate route source exceeds the Python byte bound")
+        entry = entries.get(path)
+        preimage = before[path]
+        if preimage is None:
+            if entry is not None:
+                raise ValueError("candidate route addition is not absent from the literal BASE tree")
+            mode = "100644"
+        else:
+            if entry is None or entry["status"] != "REGULAR_FILE" or not isinstance(entry["git_object"], str):
+                raise ValueError("candidate route preimage is not a literal regular BASE file")
+            if read_committed_blob(root, entry["git_object"], max_bytes=COMMITTED_PYTHON_MAX_SOURCE_BYTES) != preimage:
+                raise ValueError("candidate route preimage differs from literal committed BASE bytes")
+            mode = entry["mode"]
+        candidate_entries[path] = {"status": "REGULAR_FILE", "mode": mode, "git_object": None}
+        origins.append({
+            "path": path, "base_git_object": entry["git_object"] if entry is not None else None,
+            "before_sha256": hashlib.sha256(preimage).hexdigest() if preimage is not None else None,
+            "after_sha256": hashlib.sha256(raw).hexdigest(),
+        })
+    results = []
+    for start, destination in pairs:
+        base = _route_inventory_side(root, base_ref, entries, start, destination, 6, 80)
+        candidate = _route_inventory_side(
+            root, base_ref, candidate_entries, start, destination, 6, 80,
+            overlay_sources=after,
+        )
+        comparison, same_sequence, hop_delta = _compare_route_observations(base, candidate)
+        # The overlay has no committed target identity. Keep its BASE address
+        # separately; the enclosing rehearsal supplies its actual patch digest.
+        candidate["ref"] = None
+        if candidate["result"] is not None:
+            candidate["result"].pop("target_ref")
+            candidate["result"]["base_ref"] = base_ref
+        results.append({
+            "from_path": start, "to_path": destination, "base": base, "candidate": candidate,
+            "comparison_status": comparison.replace("TARGET", "CANDIDATE"),
+            "same_witness_path_sequence": same_sequence, "witness_hop_count_delta": hop_delta,
+        })
+    return {
+        "code": "SEMANTIC_CANDIDATE_SOURCE_ROUTES",
+        "base_ref": base_ref, "changed_python_sources": origins,
+        "max_hops_per_side": 6, "max_files_per_side": 80, "routes": results,
+        "runtime_dependency_established": False, "semantic_impact_established": False,
+        "tests_executed": False, "action_authorized": False,
+        "explicit_limits": [
+            "1..4 explicit directed Python path pairs; each side independently searches with the existing bounded import-candidate semantics.",
+            "Literal BASE membership and preimages are verified for every changed Python path. Candidate membership adds only admitted new Python files; no deletion or rename matching.",
+            "Candidate route edges distinguish exact patch bytes (null Git object) from literal BASE blobs. No committed target or equivalence to a whole materialized checkout is asserted.",
+            "Unavailable endpoints and incomplete negatives are NOT_COMPARABLE. Witness changes compare observations, not runtime dependency removal or design acceptance.",
+            "The enclosing rehearsal preserves exact patch identity and ordinary BASE review and preflight; no target execution, candidate knowledge admission or action authorization.",
         ],
     }
