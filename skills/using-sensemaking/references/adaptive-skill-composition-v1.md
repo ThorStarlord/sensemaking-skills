@@ -337,6 +337,11 @@ invent a mechanism just to produce novelty.
 
 ### Strategic Imagination — credible valuable futures and trajectories
 
+For concrete future construction and the development of ends, use
+[Strategic Imagination](strategic-imagination-v1.md) when it can change
+the beneficiary future or present choice, rather than merely extend a
+roadmap.
+
 **Question:** What worthwhile future could become conceivable or feasible
 through a different understanding of value, capabilities and development?
 Use [Creative Prospective Discovery](../../strategic-repository-analysis/references/creative-prospective-discovery-v1.md)
