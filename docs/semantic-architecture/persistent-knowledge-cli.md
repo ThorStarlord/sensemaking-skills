@@ -1380,6 +1380,22 @@ authored decision reviews that reference the same option, with `review_total`
 and `review_omitted`; reviews are later evidence, not automatic changes to the
 option or its preference.
 
+For a returned authored `arch:` alternative, each listed decision review also
+carries `review_evidence_basis`, the same citation-membership comparison
+used by [product possibility value feedback](#product-possibility-value-feedback).
+Eligible predictions are the option's authored `source_option` members, not
+only the consequences displayed by the audit limit. The projection checks
+the review's declared consequence and assessment references against explicit
+references edges and the scoped indexed active/inactive assessment membership.
+A cited prediction with no qualifying assessment remains `NO_ASSESSMENT`;
+it is not refuted. Uncited active, cited inactive, unqualified and omitted
+references are separately disclosed. Each basis remains bounded to 20
+predictions and 20 IDs per list. Basis currency/currentness are NOT_ASSESSED:
+the audit's outer source-byte currency is separate from the citation
+comparison and does not establish changed evaluative warrant. Inspect the
+original review and value criteria before revising a preference. No ranking,
+semantic currentness verdict or decision mutation.
+
 `assessment_statuses` reports only the **active** assessments' statuses.
 `assessment_history` reports every linked assessment with its own authored
 status, whether it is `active`, and any `superseded_by` replacement. An
