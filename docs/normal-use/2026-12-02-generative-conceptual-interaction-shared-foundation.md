@@ -49,6 +49,22 @@ sensemaking-skills semantic intervention-compose --repo . --ref "$base" \
 
 The desired six-path output retains one A-only implementation path, four explicitly shared supporting paths and one B-only knowledge pack. Compare every source fingerprint to the historical target and BASE (or absence), both original operand digests, the independent and joint preflights, the checked evidence-origin partition, written output hash and active checkout cleanliness. An unqualified invocation on those same inputs must continue to refuse overlap. Do not claim the new observation from the previous two disjoint replays; it requires its own returned evidence.
 
+## Actual returned evidence
+
+[Hosted run 46821621486](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46821621486), job 143256481957, completed successfully. Execution-only branch `claude/actual-shared-foundation-20261202` at `c1aba6955ffeedb777ba235fa92bb2acfb80c76b` checked out exact implementation revision `151a6ac6a5e23038ae3a7cdf0326ace4390b8637`; its workflow is not part of the product PR. The original default refused the actual overlapping inputs and did not write an output. With all four historical shared paths explicitly nominated:
+
+| Observation | Actual result |
+| --- | --- |
+| Independent A | 5 paths; NOT_REQUESTED |
+| Independent B | 5 paths; MECHANICALLY_VALID |
+| Joint arrangement | 6 distinct paths; MECHANICALLY_VALID; DRAFT_WRITTEN |
+| Changed-path origins | 1 A-only, 4 SHARED, 1 B-only |
+| Checked local evidence | 1 A, 0 B, 2 SHARED, 1 UNCHANGED_BASE; no omissions |
+
+Both original operand digests matched their captured inputs. All six before/after fingerprints matched the historical Git blobs (or BASE absence for additions); exact joint scope and application passed. The written patch digest was `6482701fe7163e585add851a5df6cf0949d22922e44a1a6bda7346a6ac1c2d2e`. The actual run verified unchanged source HEAD and clean active checkout, with no candidate indexing, semantic truth or action authorization. The source-only code path is attributed to A, the two checked supporting paths to SHARED, and the older generative-strategy report to unchanged BASE. The B-only pack itself is a changed path, not one of its checked local evidence paths.
+
+This is one actual historical composition and default-refusal contrast. It does not exercise all refusal cases (including differently modified overlap, case ambiguity, duplicate packs, budget or output errors), establish whole-candidate runtime behavior, prove an efficiency advantage over manual composition, or qualify independent cognitive development. No local unit/synthetic evidence tests were run.
+
 ## Reciprocal conceptual development
 
 **An accomplishment becomes generative when its retained material is usable without reproducing the earlier work or freezing its earlier arrangement.** The five concepts cooperate here rather than run as five mandatory procedures:
@@ -61,4 +77,4 @@ The desired six-path output retains one A-only implementation path, four explici
 
 The real discriminating counterexample is overlapping *different* file versions: treating both as a shared accomplishment would destroy information, not preserve it. A knowledge pack shared by both sides is also outside this increment because its admission requires more than source identity. The result changes a real attainable engineering activity and sharpens the abstraction: reuse an exact material contribution once, but re-establish the obligations of the new configuration. The shared source alone is not evidence of the new whole's validity. No automatic method or independent cognitive effect follows.
 
-PATH-1 retained. No other repository mutation, strategic reopening, local unit or synthetic evidence tests. Existing hosted qualification remains in force. Actual replay outcome is separate from the source implementation and review.
+PATH-1 retained. No other repository mutation, strategic reopening, local unit or synthetic evidence tests. Existing hosted qualification remains in force. The actual replay establishes the bounded historical mechanical outcome above, not a general qualification.
