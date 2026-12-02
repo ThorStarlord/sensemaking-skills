@@ -614,53 +614,75 @@ def build_overlay_call_contract_set(
     before: Mapping[str, bytes | None], after: Mapping[str, bytes],
     focuses: list[tuple[str, str]], *, limit: int = 25,
     invariant_reference_contexts: Mapping[tuple[str, str], Mapping[str, Any]] | None = None,
+    unchanged_focus_sources: Mapping[str, bytes] | None = None,
 ) -> dict[str, Any]:
-    """Compose explicitly nominated declaration/call views on one verified overlay."""
+    """Compose changed or byte-verified unchanged declarations with changed callers."""
     if not 2 <= len(focuses) <= 8 or len(set(focuses)) != len(focuses):
         raise ValueError("call-contract set requires 2..8 distinct path#symbol focuses")
     if not 1 <= limit <= _MAX_LIMIT or set(before) != set(after):
         raise ValueError("invalid call-contract set scope or limit")
     if invariant_reference_contexts is not None and set(invariant_reference_contexts) != set(focuses):
         raise ValueError("unchanged call-contract evidence must cover the nominated focuses")
+    invariant = unchanged_focus_sources or {}
+    if set(invariant) != {path for path, _ in focuses if path not in after}:
+        raise ValueError("unchanged declaration sources must exactly cover unchanged focuses")
     results = []
     parse_cache: _ParsedSourceCache = {}
     for path, symbol in focuses:
-        if path != _safe_path(path) or path not in after or not path.endswith(".py") or not _SYMBOL.fullmatch(symbol):
-            raise ValueError("call-contract set requires actual changed Python path#symbol focuses")
+        if path != _safe_path(path) or not path.endswith(".py") or not _SYMBOL.fullmatch(symbol):
+            raise ValueError("call-contract set requires contained Python path#symbol focuses")
+        unchanged = path in invariant
+        base_raw = invariant[path] if unchanged else before[path]
+        candidate_raw = invariant[path] if unchanged else after[path]
+        # For one invariant focal declaration, add only that source to the
+        # inventory inputs. The inventory excludes the focus itself; all
+        # other input files remain actual changed files.
+        base_files = {**before, path: base_raw} if unchanged else before
+        candidate_files = {**after, path: candidate_raw} if unchanged else after
         sides = {
             "base": _overlay_guard_side(
-                before[path], path, symbol, limit, "COMMITTED_BASE",
+                base_raw, path, symbol, limit, "COMMITTED_BASE",
                 include_guards=False, parse_cache=parse_cache,
             ),
             "target": _overlay_guard_side(
-                after[path], path, symbol, limit, "DISPOSABLE_CANDIDATE_OVERLAY",
+                candidate_raw, path, symbol, limit,
+                "BYTE_IDENTICAL_BASE_AND_OVERLAY" if unchanged else "DISPOSABLE_CANDIDATE_OVERLAY",
                 include_guards=False, parse_cache=parse_cache,
             ),
         }
         inventory = _build_changed_file_reference_context(
-            before, after, path, symbol, limit=limit, parse_cache=parse_cache,
+            base_files, candidate_files, path, symbol, limit=limit, parse_cache=parse_cache,
         )
         context = _build_overlay_call_contract_context(
-            before[path], after[path], path, symbol, sides,
+            base_raw, candidate_raw, path, symbol, sides,
             changed_reference_context=inventory, parse_cache=parse_cache,
             invariant_reference_context=(
                 invariant_reference_contexts[(path, symbol)]
                 if invariant_reference_contexts is not None else None
             ),
         )
-        results.append({"path": path, "symbol": symbol, "context": context})
+        results.append({
+            "path": path, "symbol": symbol,
+            **({"declaration_origin": "BYTE_IDENTICAL_BASE_AND_OVERLAY"} if unchanged else {}),
+            "context": context,
+        })
     return {
-        "scope": "EXPLICIT_CHANGED_PYTHON_CONTRACT_SET",
+        "scope": ("EXPLICIT_PYTHON_CONTRACT_SET" if invariant else
+                  "EXPLICIT_CHANGED_PYTHON_CONTRACT_SET"),
         "per_focus_reference_limit": limit,
         "focus_count": len(results),
         "focuses": results,
         "runtime_binding_established": False,
         "action_authorized": False,
         "limits": [
-            "One verified patch and committed BASE; 2..8 distinct nominated changed Python declarations. Each focus retains its own bounded same-file and other changed-file direct syntactic caller context.",
+            ("One verified patch and committed BASE; 2..8 distinct nominated changed or byte-verified unchanged Python declaration focuses. Unchanged declaration bytes are identical on both sides; other changed-file inventories contain only actual patch paths."
+             if invariant else
+             "One verified patch and committed BASE; 2..8 distinct nominated changed Python declarations. Each focus retains its own bounded same-file and other changed-file direct syntactic caller context."),
             ("Each nominated focus also retains bounded BASE direct-call references verified against unchanged overlay bytes; unavailable inventories and omitted or unverified calls remain disclosed. No package re-exports or transitive calls are resolved."
              if invariant_reference_contexts is not None else
-             "This set does not scan unchanged files or resolve package re-exports or transitive calls. Use a single focal review with unchanged-consumer opt-in when needed."),
+             ("Only explicitly nominated invariant declaration files are read outside the changed-file scope; other unchanged consumers, package re-exports and transitive calls remain outside this assessment."
+              if invariant else
+              "This set does not scan unchanged files or resolve package re-exports or transitive calls. Use a single focal review with unchanged-consumer opt-in when needed.")),
             "A missing or unsupported declaration leaves that side NOT_ASSESSED; a readable declaration can still be compared with independently observed call shape. No guard comparability prerequisite.",
             "No identity matching between different declarations or call occurrences, aggregate compatibility, migration order, runtime behavior or authorization is inferred.",
         ],

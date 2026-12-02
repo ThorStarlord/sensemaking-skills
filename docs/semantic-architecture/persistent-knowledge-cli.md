@@ -2636,9 +2636,10 @@ to retain the existing byte-verified unchanged BASE direct-call evidence.
 Each nominated `candidate_a` or `candidate_b` retains its own bounded
 `candidate_call_contract_set` from ordinary rehearsal, including
 BASE/patch identity, call groups, declaration evidence and omissions.
-The existing call-contract admission rules remain in force: focuses must
-name actual changed Python files on their respective patch. Structural
-modes can coexist subject to existing rehearsal limits.
+The existing call-contract admission rules remain in force: changed focuses
+name actual patch files; explicitly nominated unchanged focuses require
+byte-verified tracked BASE source and a changed Python caller scope.
+Structural modes can coexist subject to existing rehearsal limits.
 
 The optional `contract_focus_contrast` aligns only exact path#symbol
 identities across the two sets. For common nominations the BASE declaration
@@ -2740,14 +2741,27 @@ than an inferred mismatch.
 
 #### Opt-in prospective contract set
 
-Repeat `--call-contract-focus PATH#SYMBOL` for 2..8 distinct actual changed
-Python declaration foci instead of the single-focus source options.
+Repeat `--call-contract-focus PATH#SYMBOL` for 2..8 distinct changed or
+unchanged Python declaration foci instead of the single-focus source options.
+An unchanged focus is useful when the caller's use of a stable interface,
+not the interface itself, is being redesigned. It requires an actual
+changed Python path elsewhere in the patch and a contained tracked BASE
+file; both sides are read with the existing bounded source reader and
+must match exactly. The focus marks `declaration_origin:
+BYTE_IDENTICAL_BASE_AND_OVERLAY`; the set's scope is
+EXPLICIT_PYTHON_CONTRACT_SET when any focus is invariant. Only that
+focus's source is added to its own inventory inputs, never to the other
+changed-file inventories or the verified changed-path set.
+The existing all-changed scope and payload are preserved. Unavailable
+invariant source refuses rather than inventing a declaration. A missing
+or unsupported symbol retains the ordinary NOT_ASSESSED behavior.
 `candidate_call_contract_set` combines each exact declaration and its
 bounded same-file and changed-file direct syntactic caller evidence on one
 verified patch and BASE review. The per-focus reference limit is the existing
 `--limit`. The set retains separate declaration identities, source
 inventories, omissions and call-shape results. By default it does not rescan
-unchanged repository files or infer inter-contract dependencies, aggregate
+unchanged repository files beyond explicitly nominated invariant declarations,
+or infer inter-contract dependencies, aggregate
 compatibility, migration order or runtime binding. Set nominations cannot
 be combined with the single-focus source/guard/unchanged-consumer options.
 Existing patch admission, possibility and knowledge co-design modes remain unchanged.
@@ -2767,8 +2781,10 @@ The existing single-focus `--include-unchanged-consumers` remains separate.
 
 #### Opt-in prospective contract stage
 
-With a contract set, repeat `--call-contract-stage-path PATH` for 1..8
-distinct changed Python paths to select their candidate versions in a
+The stage and verification-plan projections currently require all contract
+focuses to be actual changed Python paths; they do not silently reinterpret
+an unchanged declaration as a changed file. With a changed-only contract set,
+repeat `--call-contract-stage-path PATH` for 1..8 distinct changed Python paths to select their candidate versions in a
 hypothetical intermediate architecture. Every other changed Python file
 selects its BASE version. `candidate_call_contract_stage` reuses the
 existing same-file and changed-file caller observations: each selected
@@ -3167,7 +3183,7 @@ overlapping path needs an explicitly authored merged patch and ordinary
 rehearsal instead.
 
 Optionally repeat `--call-contract-focus PATH#SYMBOL` for 2..8 changed
-Python declarations in the combined candidate; with those nominations
+or byte-verified unchanged Python declarations in the combined candidate; with those nominations
 `--include-unchanged-contract-consumers` retains the ordinary byte-verified
 unchanged BASE direct calls. These witnesses are acquired for the combined
 overlay, not inferred by adding the isolated results. They inform the

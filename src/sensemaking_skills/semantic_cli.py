@@ -849,7 +849,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--output", "output_path", required=True, type=click.Path(dir_okay=False, path_type=Path),
                   help="New exclusive .patch outside the target checkout")
     @click.option("--call-contract-focus", multiple=True,
-                  help="Optional 2..8 changed Python path#symbol nominations in the joint patch")
+                  help="Optional 2..8 changed or unchanged Python path#symbol nominations")
     @click.option("--include-unchanged-contract-consumers", is_flag=True)
     @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
     @click.option("--json", "output_json", is_flag=True)
@@ -903,7 +903,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--include-call-contract", is_flag=True,
                   help="Compare visible explicit call shapes against both focal declarations")
     @click.option("--call-contract-focus", "call_contract_focuses", multiple=True,
-                  help="Nominate 2..8 changed Python path#symbol contracts in one patch")
+                  help="Nominate 2..8 changed or unchanged Python path#symbol contracts")
     @click.option("--include-unchanged-contract-consumers", is_flag=True,
                   help="Include bounded byte-verified unchanged BASE caller evidence for each contract focus")
     @click.option("--include-verification-plan", is_flag=True,
@@ -983,9 +983,9 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--allow-source-additions-a", is_flag=True, help="Candidate A bounded source additions only")
     @click.option("--allow-source-additions-b", is_flag=True, help="Candidate B bounded source additions only")
     @click.option("--call-contract-focus-a", multiple=True,
-                  help="Candidate A: 2..8 changed Python path#symbol nominations")
+                  help="Candidate A: 2..8 changed or unchanged Python path#symbol nominations")
     @click.option("--call-contract-focus-b", multiple=True,
-                  help="Candidate B: 2..8 changed Python path#symbol nominations")
+                  help="Candidate B: 2..8 changed or unchanged Python path#symbol nominations")
     @click.option("--include-unchanged-contract-consumers-a", is_flag=True,
                   help="Candidate A: byte-verified unchanged BASE direct-call witnesses")
     @click.option("--include-unchanged-contract-consumers-b", is_flag=True,
