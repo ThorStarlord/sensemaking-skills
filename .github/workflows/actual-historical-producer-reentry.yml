@@ -1,0 +1,106 @@
+name: Actual historical producer re-entry (execution branch only)
+on:
+  push:
+    branches: [claude/adaptive-development-identity-actual-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE: "1b5773c157e89cdd87457c66066eace4455e9418"
+      TARGET: "a1d20ea1b9aca221e1fe7cb125f2cdbae463a276"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Replay actual possibility and method episodes across source and destination revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          test -z "$(git status --porcelain)"
+          git worktree add --detach "$RUNNER_TEMP/old" "$TARGET"
+          python - <<'PY'
+          import os, json, subprocess, hashlib
+          from pathlib import Path
+          root=Path.cwd()
+          temp=Path(os.environ["RUNNER_TEMP"])
+          target=os.environ["TARGET"]
+          old=dict(os.environ, PYTHONPATH=str(temp/"old"/"src"))
+          new=dict(os.environ, PYTHONPATH=str(root/"src"))
+          def git(repo,*args):
+              return subprocess.check_output(["git","-C",str(repo),*args])
+          def invoke(repo,producer,episode,out,env):
+              return subprocess.run(["sensemaking-skills","semantic",producer,"record","--repo",str(repo),"--episode",episode,"--draft-only","--output",out,"--json"],env=env,capture_output=True)
+          cases=[
+              ("possibility","artifacts/history/2026-12-01-capability-origin-discovery-synthesis.json",".sensemaking/knowledge/capability-origin-developmental-discovery.json",["poss:capability-origin-developmental-discovery","conseq:capability-origin-developmental-discovery-value"],"possibility identifier already exists"),
+              ("method","artifacts/history/2026-11-29-guarantee-preserving-composition-episode.json",".sensemaking/knowledge/guarantee-preserving-composition-method.json",["observation:method-episode-2026-11-29-guarantee-preserving-composition","lesson:conditional-method-2026-11-29-guarantee-preserving-composition"],"method episode identifiers already exist"),
+          ]
+          out="artifacts/history/actual-replay-draft.json"
+          for producer,episode,pack,ids,error in cases:
+              original=git(root,"show",target+":"+episode)
+              data=json.loads(original)
+              historical=data["source_revision"]
+              archived=json.loads(git(root,"show",target+":"+pack))
+              assert set(ids).issubset(x["id"] for x in archived["claims"])
+              before=temp/(producer+"-before")
+              mature=temp/(producer+"-mature")
+              git(root,"worktree","add","--detach",str(before),historical)
+              git(root,"worktree","add","--detach",str(mature),target)
+              try:
+                  assert not (before/pack).exists()
+                  # Restore only the exact actual episode and missing referenced
+                  # evidence from the mature commit; no fabricated records.
+                  git(before,"checkout",target,"--",episode)
+                  assert (before/episode).read_bytes()==original
+                  supplied=[]
+                  for ref in data["evidence_refs"]:
+                      path=ref.removeprefix("file:")
+                      if not (before/path).exists():
+                          git(before,"checkout",target,"--",path)
+                          supplied.append(path)
+                  a=invoke(before,producer,episode,out,old)
+                  assert a.returncode==0, a.stderr.decode()
+                  prior_bytes=(before/out).read_bytes()
+                  (before/out).unlink()
+                  b=invoke(before,producer,episode,out,new)
+                  assert b.returncode==0,b.stderr.decode()
+                  assert (before/out).read_bytes()==prior_bytes
+                  assert json.loads(a.stdout)==json.loads(b.stdout)
+                  assert [x["id"] for x in json.loads(prior_bytes)["claims"]]==ids
+                  (before/out).unlink()
+                  for env in (old,new):
+                      rejected=invoke(mature,producer,episode,out,env)
+                      assert rejected.returncode!=0 and error.encode() in rejected.stderr,rejected.stderr.decode()
+                      assert not (mature/out).exists()
+                  git(mature,"rm","--",pack)
+                  assert git(mature,"rev-parse","HEAD").decode().strip()==target
+                  assert not (mature/pack).exists()
+                  assert git(mature,"show",target+":"+pack)
+                  a=invoke(mature,producer,episode,out,old)
+                  assert a.returncode==0,a.stderr.decode()
+                  duplicate=(mature/out).read_bytes()
+                  assert [x["id"] for x in json.loads(duplicate)["claims"]]==ids
+                  (mature/out).unlink()
+                  b=invoke(mature,producer,episode,out,new)
+                  assert b.returncode!=0 and error.encode() in b.stderr,b.stderr.decode()
+                  assert not (mature/out).exists()
+                  git(mature,"restore","--source=HEAD","--staged","--worktree","--",pack)
+                  assert not git(mature,"status","--porcelain")
+                  print("ACTUAL_REENTRY="+json.dumps({"producer":producer,"source":historical,"preintegration_equal":True,"proposal_sha256":hashlib.sha256(prior_bytes).hexdigest(),"ids":ids,"restored_missing_evidence":supplied,"mature_clean_both_refuse":True,"removed_pack_old_creates":True,"removed_pack_new_refuses":True}))
+              finally:
+                  git(root,"worktree","remove","--force",str(before))
+                  git(root,"worktree","remove","--force",str(mature))
+          print("ACTUAL_HISTORICAL_REENTRY=PASS")
+          PY
+          git worktree remove "$RUNNER_TEMP/old"
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
