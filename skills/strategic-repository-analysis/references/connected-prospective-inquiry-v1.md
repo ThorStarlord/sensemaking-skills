@@ -104,6 +104,50 @@ beneficiaries and valid simpler futures. Use [systemic reasoning](generative-sys
 or [causal reasoning](generative-causal-mechanism-reasoning-v1.md) when
 their deeper mechanism work matters; neither is a mandatory pass.
 
+### Trace consequences across representations and re-entry
+
+When a consequence is carried by a record, message, projection, interface
+or delegated result, follow the *same concrete intellectual object* as
+each consumer interprets it. Separate the producer's admitted facts,
+the information preserved at transmission, the receiving context's
+available facts and the action the receiver could now justify. The
+actual consequence may arise from an altered interpretation, not from
+the original event.
+
+- Begin with a real valid state and a particular ordinary subsequent
+  action. Trace the exact transforming mechanism: filtering, grouping,
+  conversion, omission, supersession, ownership or scope selection.
+  A condition possible in an imagined intermediate state may already
+  be refused by the producer. Check that boundary before building a repair.
+- Compare the same object at full and focused scope. A missing member
+  in a view is not necessarily missing in the system; a member can
+  also be wrongly admitted in one view and absent in another. Find
+  which invariant should survive selection and which conclusions really
+  depend on scope. Follow a receiving actor's next consequential choice.
+- Develop the nearest valid counter-world rather than weakening every
+  premise at once. If an existing contract defeats the initial failure
+  hypothesis, ask which adjacent *allowed* situation still changes
+  behavior. Withdraw the original objection. Do not preserve it by
+  pretending that an invalid state is normal.
+- When propagation exposes disagreement, compare repair at the producer,
+  transformation, shared relationship or individual consumer. Preserve
+  legitimate information and authority. Prefer the arrangement that
+  makes the same role mean the same thing across consumers, not merely
+  one that makes the outputs look alike.
+
+For example, a later observation may mention a predicted consequence
+without being an assessment of it. If a broad audit treats that observation
+as replacing an assessment, but a focused view excludes it, two later
+agents could inherit different evidential pictures of the same decision.
+The relevant distinction is whether the replacement actually has the
+required role, not whether its identifier happens to refer to the same
+prediction. A valid later assessment must still be able to supersede the
+earlier one. See the source-bound
+[assessment-identity workpiece](../../../docs/normal-use/2026-12-02-consequence-depth-assessment-identity.md)
+for the concrete transformation and its limits. This operation is useful
+when interpretation travels across boundaries; it is not a mandatory
+architecture review for a simple consequence question.
+
 **Useful output:** a short `ConsequenceStructure` in the task report: target/premise; direct consequence; 1-2 material downstream links if real; assumptions/causal bridges; non-effects or divergent forks; beneficiaries/tradeoffs; possible opportunity; undecided grounds; stop. More detail only when the actual decision warrants it.
 
 **Failure to avoid:** `A may produce B` + `B may enable C` does **not** establish "A causes C"; the effect may not exist, B may be merely enabling, and C may lack demonstrated value. Do not assign an `arch:`/`conseq:` identity to general prose just to populate a graph, or widen the architecture/path-specific `mayProduce` endpoints. No mandatory experiment follows from a lack of measured effect.

@@ -15,6 +15,8 @@ from __future__ import annotations
 
 from typing import Any, Collection, Iterable, Mapping
 
+from .knowledge import CONSEQUENCE_ASSESSMENT_STATUSES
+
 NO_ASSESSMENT = "NO_ASSESSMENT"
 MIXED_ASSESSMENTS = "MIXED_ASSESSMENTS"
 SUPERSEDED_ASSESSMENT = "SUPERSEDED"
@@ -36,8 +38,42 @@ _NOTE = (
 def _assessment_status(claim: Mapping[str, Any]) -> str | None:
     if claim.get("kind") != "observation":
         return None
-    status = (claim.get("attributes") or {}).get("assessment_status")
-    return status if isinstance(status, str) else None
+    attrs = claim.get("attributes")
+    status = attrs.get("assessment_status") if isinstance(attrs, Mapping) else None
+    return status if isinstance(status, str) and status in CONSEQUENCE_ASSESSMENT_STATUSES else None
+
+
+def linked_assessment_targets(
+    claims: Mapping[str, Mapping[str, Any]],
+    relations: Iterable[Mapping[str, Any]],
+) -> dict[str, str]:
+    """Project assessment membership, not semantic validity or source currency.
+
+    A generic observation or reference is not an assessment. Require the
+    authored status, declared target and explicit one-prediction reference
+    to agree, including when a producer reads historical raw authored packs.
+    This is the relational membership part of the knowledge contract, not
+    a substitute for full authored-record/snapshot validation.
+    """
+    references: dict[str, set[str]] = {}
+    for edge in relations:
+        if edge.get("predicate") != "references":
+            continue
+        subject, target = edge.get("subject"), edge.get("object")
+        if not isinstance(subject, str) or not isinstance(target, str):
+            continue
+        if not target.startswith("conseq:"):
+            continue
+        if _assessment_status(claims.get(subject) or {}) is not None:
+            references.setdefault(subject, set()).add(target)
+
+    linked: dict[str, str] = {}
+    for subject, targets in references.items():
+        target = claims[subject]["attributes"].get("consequence_ref")
+        if (isinstance(target, str) and targets == {target}
+                and (claims.get(target) or {}).get("kind") == "hypothesis"):
+            linked[subject] = target
+    return linked
 
 
 def _reaches(start: str, target: str, edges: Mapping[str, set[str]]) -> bool:
@@ -60,11 +96,19 @@ def assessment_supersession(
 ) -> tuple[dict[str, set[str]], set[str]]:
     """Derive assessment supersession from same-prediction ``supersedes`` edges.
 
-    An edge applies only when both endpoints are consequence assessments for the
+    An edge applies only when both endpoints are linked assessments for the
     same ``conseq:`` hypothesis. The mapping is superseded -> superseding IDs.
     The set contains assessments on an invalid supersession cycle; callers keep
     those assessments active rather than letting a cycle erase the standing.
     """
+    edges = list(relations)
+    return _assessment_supersession(linked_assessment_targets(claims, edges), edges)
+
+
+def _assessment_supersession(
+    targets: Mapping[str, str],
+    relations: Iterable[Mapping[str, Any]],
+) -> tuple[dict[str, set[str]], set[str]]:
     superseded_by: dict[str, set[str]] = {}
     for relation in relations:
         if relation.get("predicate") != "supersedes":
@@ -72,15 +116,8 @@ def assessment_supersession(
         subject, target = relation.get("subject"), relation.get("object")
         if not isinstance(subject, str) or not isinstance(target, str):
             continue
-        subject_claim = claims.get(subject) or {}
-        target_claim = claims.get(target) or {}
-        if subject_claim.get("kind") != "observation" or target_claim.get("kind") != "observation":
-            continue
-        subject_ref = (subject_claim.get("attributes") or {}).get("consequence_ref")
-        target_ref = (target_claim.get("attributes") or {}).get("consequence_ref")
-        if not isinstance(subject_ref, str) or not subject_ref.startswith("conseq:"):
-            continue
-        if subject_ref != target_ref:
+        subject_ref = targets.get(subject)
+        if subject_ref is None or subject_ref != targets.get(target):
             continue
         superseded_by.setdefault(target, set()).add(subject)
     nodes = set(superseded_by)
@@ -122,20 +159,12 @@ def consequence_standing(
         raise ValueError("consequence standing limit must be between 1 and 500")
     relations = list(relations)
 
+    targets = linked_assessment_targets(claims, relations)
     assessments_by_consequence: dict[str, set[str]] = {}
-    for relation in relations:
-        if relation.get("predicate") != "references":
-            continue
-        subject, target = relation.get("subject"), relation.get("object")
-        if not isinstance(subject, str) or not isinstance(target, str):
-            continue
-        if not target.startswith("conseq:"):
-            continue
-        if _assessment_status(claims.get(subject) or {}) is None:
-            continue
+    for subject, target in targets.items():
         assessments_by_consequence.setdefault(target, set()).add(subject)
 
-    superseded_by, cyclic = assessment_supersession(claims, relations)
+    superseded_by, cyclic = _assessment_supersession(targets, relations)
 
     rows: list[dict] = []
     status_counts: dict[str, int] = {}

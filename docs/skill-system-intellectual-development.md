@@ -416,6 +416,26 @@ review at full and reduced limits; original standing and existing
 possibility feedback were preserved. No independent later-decision effect
 or comparative cost is established. No new Skill or automatic criterion.
 
+### Consequence depth through the identity of evidence
+
+The [assessment-identity workpiece](normal-use/2026-12-02-consequence-depth-assessment-identity.md)
+develops a specific consequential mechanism in the actual evidence
+architecture. An initial cross-prediction hypothesis is withdrawn after
+checking the existing snapshot validator. A different permitted state
+exposes the relevant role distinction: a generic observation can mention
+a consequence without itself being an assessment, but the earlier
+supersession projection could interpret its matching reference attribute
+as a replacement assessment. Following full audit, focused review,
+context re-entry and historical decision admission changes the correct
+repair boundary. Shared linked-assessment membership now supports those
+consumers and preserves valid same-prediction supersession. The depth
+method gains a concrete operation for tracing interpretations across
+representations; reflective judgment and architecture synthesis are
+exercised in selecting the bounded design. This is a source-level
+counterexample and retained construction, not an observed user incident
+or independent cognitive qualification. No additional Skill, controller,
+schema, ranking or general integrity framework.
+
 ### Adaptive Intellectual Development through actual transfer
 
 The [actual operation transfer](../artifacts/history/2026-12-02-adaptive-intellectual-development-actual-transfer.md)

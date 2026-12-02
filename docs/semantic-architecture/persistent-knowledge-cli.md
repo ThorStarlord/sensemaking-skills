@@ -1358,7 +1358,15 @@ continues to distinguish the two-index indexed-payload case described below.
 the same loaded snapshot and the same source-currency result. It joins authored
 `conseq:` `hypothesis` claims with authored `observation` assessments that
 resolve them through an existing `references` relation, and reports one row per
-prediction:
+prediction. Assessment membership requires an observation with a recognized
+assessment status, its declared `consequence_ref` and exactly that
+prediction as its consequence-reference target. Other ordinary references
+remain legitimate but do not acquire assessment meaning. Supersession
+requires two such linked assessments of the same prediction. This shared
+membership rule also governs direct historical decision-review admission;
+it does not replace the full authored-record and snapshot validator.
+
+The view reports:
 
 - `standing`: the single assessed status, `NO_ASSESSMENT`, `SUPERSEDED` or
   `MIXED_ASSESSMENTS` when the authored assessments disagree.
@@ -1405,7 +1413,7 @@ semantic currentness verdict or decision mutation.
 `assessment_history` reports every linked assessment with its own authored
 status, whether it is `active`, and any `superseded_by` replacement. An
 assessment is excluded from current standing by a `supersedes` edge whose two
-endpoints are assessments of the same `conseq:` prediction, or by an authored
+endpoints are linked assessments of the same `conseq:` prediction, or by an authored
 `SUPERSEDED` status for compatibility; its authored status is preserved rather
 than rewritten. `MIXED_ASSESSMENTS` therefore means active assessments
 genuinely disagree. A supersession cycle is exposed as
