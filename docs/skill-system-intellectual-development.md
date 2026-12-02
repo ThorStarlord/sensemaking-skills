@@ -526,6 +526,25 @@ source-qualified receiving plan, actual engineering development and
 shared-foundation contrasts. These packages do not prescribe eleven
 stages, create another controller, or establish independent cognition.
 
+### Intellectual composition through actual construction
+
+After the eleven experimental Skills became mechanically available,
+the owner approved concentrated development through actual use rather
+than more packages. [The Passing Place](normal-use/2026-12-02-generative-intellectual-composition-the-passing-place.md)
+creates a complete Atlas civic encounter and a compact receiving
+expression: reciprocal movement obligations change the design question
+from route width to a joint field inquiry, without pretending that the
+model proves the physical world. A separate source-bound #1199/#1213
+engineering inquiry distinguishes declaration-shape admission from
+forwarding the original timeout values. The actual source trace answers
+the latter narrow question, including the unassessed starred-call
+wrapper, without another tool or product change. The useful shared
+refinement is letting a newly discovered obligation change the
+discriminator, retained within existing adaptive composition guidance.
+Same-agent authored creative and source reasoning; no external adoption,
+runtime execution, independent cognitive qualification, new Skill,
+schema, or controller.
+
 ## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains
