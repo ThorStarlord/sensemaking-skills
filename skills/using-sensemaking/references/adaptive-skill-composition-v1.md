@@ -308,6 +308,11 @@ capability is better than ordinary agent reasoning.
 
 ### Generative Understanding — explanations that reveal affordances
 
+For practical generative operations and worked transformations, read
+[Generative Understanding](generative-understanding-v1.md) when the
+explanatory result itself needs development; the focused methods below
+remain available independently.
+
 **Question:** Which grounded explanation would make an important
 possibility, limitation or discriminating inquiry intelligible that a
 description alone does not? Start with a meaningful observation, outcome

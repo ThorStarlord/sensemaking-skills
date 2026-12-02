@@ -324,6 +324,22 @@ repair. The [Divergent Exploration Skill](../skills/divergent-exploration/SKILL.
 and its [five-domain intellectual workpieces](normal-use/2026-12-01-generative-divergent-exploration-practice.md)
 develop substantive operations directly, with a refinement from application.
 
+### Generative Understanding through substantive application
+
+The [Generative Understanding operations](../skills/using-sensemaking/references/generative-understanding-v1.md)
+develop the existing capability profile: explanatory reconstruction,
+conceptual separation, perspective and meaning reconstruction, boundary
+transformation, counterexample-driven deepening and generative transfer.
+The [four workpieces](normal-use/2026-12-01-generative-understanding-practice.md)
+develop concrete explanations of investment asymmetry, decision
+availability, evidential versus moral resolution, and opportunity-conditioned
+interpretation of agent activity. Application yields a refinement: explain
+the conditions producing an intellectual or practical occasion before
+interpreting a missing response as incapability. These are authored
+operations and same-agent results, not independent cognitive qualification
+or implemented domain designs. No new standalone Skill or runtime is
+required for the integrated capability.
+
 ## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains
