@@ -1,0 +1,136 @@
+name: Actual causal definition reconsideration (execution branch only)
+on:
+  push:
+    branches: [claude/actual-causal-definition-reconsideration-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-causal-definition-reconsideration-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SOURCE: "457740a68bf7dadb8552089964e0feb060cc8b2f"
+      OLD: "6179f8aa9895c37bc2e6689422deffdaecbd924e"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual historical inquiries and their acquisition mechanism
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          test -z "$(git status --porcelain)"
+          mkdir "$RUNNER_TEMP/old-source"
+          git archive "$OLD" src | tar -x -C "$RUNNER_TEMP/old-source"
+          cat > "$RUNNER_TEMP/observe.py" <<'PY'
+          import json, os, subprocess, time
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture import source_relationships as sr
+          from sensemaking_skills.semantic_architecture import possibility_revisit as pr
+          root = Path.cwd()
+          variant = os.environ["VARIANT"]
+          assert Path(sr.__file__).is_relative_to(Path(os.environ["EXPECTED_SOURCE"]).resolve()), sr.__file__
+          counts = {"temporary_checkouts": 0, "relationship_parse_calls": 0, "direct_blob_reads": 0}
+          def instrument(owner, name, counter, predicate=lambda args: True):
+              original = getattr(owner, name)
+              def observe(*args, **kwargs):
+                  if predicate(args):
+                      counts[counter] += 1
+                  return original(*args, **kwargs)
+              setattr(owner, name, observe)
+          instrument(sr, "temporary_commit_checkout", "temporary_checkouts")
+          instrument(sr, "_parse", "relationship_parse_calls")
+          if variant == "new":
+              instrument(sr, "guarded_git_text", "direct_blob_reads",
+                         lambda args: "cat-file" in args and "blob" in args)
+          retrieval = "src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py"
+          architecture = "src/sensemaking_skills/semantic_architecture/knowledge_architecture.py"
+          old_base = "4f42763a116c88993102bd6b6dff5c0a73e1bb59"
+          old_target = "b0051b4dc2bf582bc4cf45a7084d00121c45126e"
+          def changed(base, target, path):
+              return subprocess.check_output(["git", "diff", "--name-only", base, target, "--", path], text=True).splitlines()
+          def measure(operation):
+              for k in counts:
+                  counts[k] = 0
+              start = time.perf_counter()
+              output = operation()
+              return {"output": output, "counts": dict(counts), "elapsed_s": time.perf_counter() - start}
+          assert changed(old_base, old_target, retrieval) == [retrieval]
+          # Real authored condition, actual historical commit pair; scoped
+          # review intentionally leaves other reference paths unassessed.
+          actual = measure(lambda: pr.build_candidate_reconsiderations(
+              root, old_base, old_target, [retrieval], limit=50,
+              explicit_paths=frozenset({retrieval}),
+          ))
+          rows = actual["output"]["candidates"]
+          row = next(c for c in rows if c["claim_id"] == "poss:development-driven-opportunity-reconsideration")
+          ref = next(v for v in row["structured_refs"] if v["value"] == retrieval + "#goal_opportunity_evolution")
+          assert ref["status"] == "NO_MATCH" and ref["reason"] == "SYMBOL_UNCHANGED", ref
+          # A second, genuinely changed definition from #1163. This is a
+          # direct source comparison, not a fabricated authored BASE claim.
+          base = "79a9ea6dc1546ad34d4b0a6eac55753b8e770a5b"
+          target = "d329d03c78b0197f1e76512b9b39b355bd39c740"
+          assert changed(base, target, architecture) == [architecture]
+          compare = sr.build_committed_definition_comparison if variant == "new" else sr.build_source_review_comparison
+          positive = measure(lambda: compare(root, base, target, architecture, symbol="possibility_ecology", limit=25))
+          behavior = positive["output"]["symbol_behavior_comparison"]
+          assert behavior["presence"] == "BOTH" and behavior["source_changed"] is True
+          assert all(not behavior[k]["truncated"] for k in ("base", "target"))
+          result = {
+              "variant": variant,
+              "authored": {"ref": ref, "claim_assessment": row["assessment"],
+                           "summary": actual["output"]["counts"],
+                           "counts": actual["counts"], "elapsed_s": actual["elapsed_s"]},
+              "changed": {"behavior": behavior, "counts": positive["counts"],
+                          "elapsed_s": positive["elapsed_s"]},
+          }
+          Path(os.environ["RUNNER_TEMP"], variant + ".json").write_text(json.dumps(result, indent=2))
+          PY
+          VARIANT=old EXPECTED_SOURCE="$RUNNER_TEMP/old-source/src" PYTHONPATH="$RUNNER_TEMP/old-source/src" python "$RUNNER_TEMP/observe.py"
+          VARIANT=new EXPECTED_SOURCE="$PWD/src" PYTHONPATH="$PWD/src" python "$RUNNER_TEMP/observe.py"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          a, b = (json.loads((root / (v + ".json")).read_text()) for v in ("old", "new"))
+          for field in ("kind", "value", "status", "reason", "evidence_refs"):
+              assert a["authored"]["ref"][field] == b["authored"]["ref"][field], field
+          for field in ("changed_fields", "source_changed", "base_source_sha256", "target_source_sha256"):
+              assert a["authored"]["ref"]["detail"][field] == b["authored"]["ref"]["detail"][field], field
+          assert a["authored"]["claim_assessment"] == b["authored"]["claim_assessment"]
+          assert a["authored"]["summary"] == b["authored"]["summary"]
+          detail = b["authored"]["ref"]["detail"]
+          assert detail["source_basis"] == "COMMITTED_GIT_BLOB_UTF8"
+          assert detail["wider_context_status"] == "NOT_REQUESTED" and detail["wider_context_truncated"] is None
+          for field in ("presence", "changed_fields", "source_changed", "base", "target"):
+              assert a["changed"]["behavior"][field] == b["changed"]["behavior"][field], field
+          for case in ("authored", "changed"):
+              assert a[case]["counts"]["temporary_checkouts"] >= 2, a[case]["counts"]
+              assert a[case]["counts"]["relationship_parse_calls"] > 2, a[case]["counts"]
+              assert b[case]["counts"] == {"temporary_checkouts": 0, "relationship_parse_calls": 0, "direct_blob_reads": 2}, b[case]["counts"]
+          print("CAUSAL_DEFINITION_OBSERVATION=" + json.dumps({
+              case: {v["variant"]: {"counts": v[case]["counts"], "elapsed_s": round(v[case]["elapsed_s"], 3)}
+                     for v in (a, b)} for case in ("authored", "changed")
+          }))
+          print("AUTHORED_REFERENCE=" + json.dumps(b["authored"]["ref"]))
+          print("CHANGED_DEFINITION_FIELDS=" + json.dumps(b["changed"]["behavior"]["changed_fields"]))
+          print("ACTUAL_CAUSAL_DEFINITION_COMPARISON=PASS")
+          PY
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-causal-definition-comparison
+          path: |
+            ${{ runner.temp }}/old.json
+            ${{ runner.temp }}/new.json
+          retention-days: 14
