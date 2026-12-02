@@ -57,9 +57,9 @@ Guardian: "I haven't decided."
 
 Mender: "Good. That's a better reason to look at both than finding a fault with the one you have."
 
-Guardian: "This one has served its purpose." 
+Guardian: "I thought I was finished deciding about this one."
 
-Mender: "Has it? Or have you come to a different purpose?"
+Mender: "Perhaps you were. Until you came to a different purpose."
 
 *For a player who does not want a conversation about their equipment, skip the exchange. For an eligible player who chooses to change Core, use the existing authorized equip operation with the actual instance. For a player who keeps the current Core, no write. If the player wants neither option, let them leave. If Field Crafting is unavailable, show the actual reason and omit the equip invitation. No free reforge, promised upgrade, automatic selection, or forced spend. The wording above is not itself a new entitlement.*
 
