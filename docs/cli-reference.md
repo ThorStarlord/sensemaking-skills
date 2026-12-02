@@ -205,7 +205,10 @@ digests, ambiguity and search bounds; it is not
 a runtime dependency, impact or absence-of-coupling verdict. Add
 `--base-ref OLD` to compare the same question at two exact commits, with
 separate endpoint and search status for each revision. A missing endpoint or
-incomplete negative search is not an observed dependency change. See the
+incomplete negative search is not an observed dependency change. For a single
+committed ref, use `--avoid-edge IMPORTER.py CANDIDATE.py` to seek a bounded
+syntactic witness avoiding that directed pair without editing source or
+changing module matching; this is not runtime failure or independence. See the
 [source-route contract](semantic-architecture/persistent-knowledge-cli.md#source-qualified-architectural-routes).
 
 For an explicit proposed text patch that has not been applied to the active checkout,

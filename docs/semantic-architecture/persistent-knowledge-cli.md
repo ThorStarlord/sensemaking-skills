@@ -3384,3 +3384,28 @@ before making an architectural judgment. This does not match renamed files,
 establish all routes, infer dependency addition/removal or establish runtime
 behavior, architectural conformance or semantic effects. No snapshot is
 constructed by the comparison builder; no target code is executed.
+
+### Investigate a substitute witness without altering the source
+
+On the single-ref invocation, optionally pass
+`--avoid-edge IMPORTER.py CANDIDATE.py`. Both excluded-edge endpoints
+must be distinct existing regular Python paths in the exact committed
+tree. The search does not traverse that ordered pair; it retains the
+entire original module inventory, unique-candidate matching, ambiguity
+and source read rules. Excluding an edge is not deleting a module,
+removing an import statement, resolving an ambiguous import, changing
+the target revision, or simulating a runtime failure.
+
+Compare an ordinary witness with the constrained result at the same
+exact commit and bounds. The optional `excluded_edge` field identifies
+the nominated pair; `search.excluded_edge_candidates_skipped` counts
+encountered uniquely matched import candidates skipped (possibly more
+than one syntax occurrence, possibly zero). An unencountered edge is not
+proved absent. A positive witness avoiding the edge demonstrates a
+different syntactic route; it does not establish independence of all
+other relationships, completeness of alternatives or safe removal.
+Negative and incomplete searches retain their ordinary meanings,
+restricted to the constrained traversal. No option is needed for the
+ordinary result, and the default payload is unchanged. `--base-ref`
+cannot be combined with this option; run separate single-ref inquiries
+when both revisions matter.

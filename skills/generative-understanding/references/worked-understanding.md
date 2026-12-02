@@ -114,3 +114,29 @@ resources alone, or when the receiving activity is valuable
 in its own right. Assess applicability in the actual context.
 Transfer does not mean repeating the answer, and independence
 does not mean rejecting all inherited experience.
+
+## 4. Conditional substitutability — find the relation that survives
+
+Actual hosted source inquiry 46839101150 held the exact historical
+committed source fixed while excluding one explicit candidate edge
+from route traversal. In the extraction BASE, preview reached the
+builder directly, and after excluding that edge it reached the
+builder through source_relationships. The historical TARGET shows
+the same one-hop/two-hop distinction to the new source_access owner.
+But when asking about source_relationships itself, excluding its
+direct edge to source_access produced no witness within the bounds.
+The common destination and multiple apparent routes do not imply
+that every participant has a substitute, or that runtime behavior
+survives actual removal.
+
+An alternative is relative to the enabling relationship being varied,
+the outcome that must remain possible and the conditions of use.
+Construct a substitute that preserves that outcome; if it preserves
+only a narrower outcome, name the difference. An alternative source
+citation does not independently corroborate a provider report if
+both inherit that report, and a direct source observation can answer
+a narrower question without reconstructing an inaccessible execution.
+A shared foundation can be valuable rather than a defect; independence
+only matters when the nominated dependency is consequential.
+Use this distinction to generate a real different arrangement, not
+to require universal redundancy or another review step.
