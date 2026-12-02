@@ -851,6 +851,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--call-contract-focus", multiple=True,
                   help="Optional 2..8 changed or unchanged Python path#symbol nominations")
     @click.option("--include-unchanged-contract-consumers", is_flag=True)
+    @click.option("--compare-component-contracts", is_flag=True,
+                  help="Compare the same nominated declarations and identical contributed calls in each component and the joint overlay")
     @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
     @click.option("--json", "output_json", is_flag=True)
     def semantic_intervention_compose(
@@ -858,7 +860,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         knowledge_pack_a: tuple[str, ...], knowledge_pack_b: tuple[str, ...],
         shared_path: tuple[str, ...],
         output_path: Path, call_contract_focus: tuple[str, ...],
-        include_unchanged_contract_consumers: bool, limit: int, output_json: bool,
+        include_unchanged_contract_consumers: bool, compare_component_contracts: bool,
+        limit: int, output_json: bool,
     ) -> None:
         """Construct a detached candidate from complementary patches."""
         from .knowledge_intervention import compose_interventions
@@ -870,6 +873,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 shared_paths=shared_path,
                 output_path=output_path, call_contract_focuses=call_contract_focus,
                 include_unchanged_contract_consumers=include_unchanged_contract_consumers,
+                compare_component_call_contracts=compare_component_contracts,
                 limit=limit,
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:

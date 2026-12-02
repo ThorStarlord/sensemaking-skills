@@ -3195,9 +3195,35 @@ rehearsal instead.
 Optionally repeat `--call-contract-focus PATH#SYMBOL` for 2..8 changed
 or byte-verified unchanged Python declarations in the combined candidate; with those nominations
 `--include-unchanged-contract-consumers` retains the ordinary byte-verified
-unchanged BASE direct calls. These witnesses are acquired for the combined
+unchanged BASE direct calls. By default these witnesses are acquired only for the combined
 overlay, not inferred by adding the isolated results. They inform the
 agent's review and are not a runtime compatibility or acceptance gate.
+
+Add `--compare-component-contracts` with the same 2..8 explicit contract
+focuses to inspect each of A, B and the joint overlay independently. All
+three rehearsals must admit the requested focuses under the existing
+changed/byte-verified invariant declaration rules; each component must
+include changed Python source, and a nominated new declaration must be
+available in every required overlay under those rules. The existing
+unchanged-consumer opt-in, when supplied, applies to all three. The
+`component_contract_comparison` projection reports A-to-joint and
+B-to-joint declaration shape contrasts and matches only uniquely reported
+candidate call occurrences in each component's verified, byte-identical
+contributed files. A match requires the same path, line, column, full file
+SHA-256, reported callee and argument shape. The component and joint
+syntactic assessments are kept separately, including their evidence
+references. Unmatched unique, unavailable and ambiguous counts refer to
+reported occurrences, not missing runtime calls or inventory completeness.
+Calls in unchanged consumer files, BASE occurrences, changed file versions
+and unreported references are not paired. A shared contribution may be
+observed in both comparisons; these are not independent corroborations.
+This can expose how a complementary declaration changes the assessment of
+an unchanged contributed call, without asserting resolution, binding,
+execution, compatibility or suitability. It does not add an acceptance or
+publication gate for syntactic assessments. Identity disagreements fail
+closed; the ordinary output shape and joint-only scope remain the default.
+The optional comparison uses the three existing rehearsals, with extra
+contract acquisition and reporting cost, not a fourth contrast rehearsal.
 
 A successful result creates a detached patch (mode 0600 where supported)
 at the exclusive external path. It does not accept a proposal, apply a
