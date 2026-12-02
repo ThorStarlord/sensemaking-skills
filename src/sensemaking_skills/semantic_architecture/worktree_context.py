@@ -27,7 +27,7 @@ class GitReadError(ValueError):
 
 def _git(
     root: Path, *args: str, disable_filters: tuple[str, ...] = (),
-    no_match_ok: bool = False,
+    no_match_ok: bool = False, timeout: float = 30,
 ) -> bytes:
     overrides = [part for name in disable_filters for part in ("-c", f"{name}=")]
     try:
@@ -39,7 +39,7 @@ def _git(
             env={**os.environ, "GIT_OPTIONAL_LOCKS": "0", "GIT_TERMINAL_PROMPT": "0"},
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
-            timeout=30,
+            timeout=timeout,
             check=False,
         )
         if result.returncode and not (no_match_ok and result.returncode == 1):
@@ -74,7 +74,8 @@ def _configured_external_filters(root: Path) -> tuple[str, ...]:
 
 
 def guarded_git_text(root: Path, *args: str, disable_filters: bool = True,
-                     encoding: str = "utf-8", errors: str = "surrogateescape") -> str:
+                     encoding: str = "utf-8", errors: str = "surrogateescape",
+                     timeout: float = 30) -> str:
     """Return Git output with fsmonitor, configured external filters and repository hooks disabled.
 
     Read-only in intent, with one exception: a diff against the worktree may still refresh the
@@ -92,7 +93,7 @@ def guarded_git_text(root: Path, *args: str, disable_filters: bool = True,
     # disable_filters=False keeps the repository's configured clean and smudge filters running, as
     # those callers did before. It still disables fsmonitor and repository hooks, which change no output.
     disabled = _configured_external_filters(root) if disable_filters else ()
-    return _git(root, *args, disable_filters=disabled).decode(encoding, errors)
+    return _git(root, *args, disable_filters=disabled, timeout=timeout).decode(encoding, errors)
 
 
 def _status_changes(
