@@ -1,0 +1,102 @@
+name: Actual developmental composition (execution branch only)
+on:
+  push:
+    branches: [claude/actual-developmental-composition-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-developmental-composition-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE: "785bf66cf10425b2fcd79a42b02940e74bb34b8b"
+      BASE: "c1f95ed50a0791a57faa4e96bba2e6415df446e8"
+      TARGET: "ddccfe08d9c4b7fca64730cae9821772cd9eeed9"
+      PACK: ".sensemaking/knowledge/comparative-prospective-construction.json"
+      CODE: "src/sensemaking_skills/patch_rehearsal.py"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Reconstruct a completed contribution as reusable material
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          test -z "$(git status --porcelain)"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" -- "$CODE" > "$RUNNER_TEMP/code.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" -- "$PACK" > "$RUNNER_TEMP/pack.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" -- . ":(exclude)$CODE" ":(exclude)$PACK" > "$RUNNER_TEMP/evidence.patch"
+          # Build and retain an actual intermediate draft, then reuse its bytes.
+          sensemaking-skills semantic intervention-compose --repo . --ref "$BASE" --patch-a "$RUNNER_TEMP/code.patch" --patch-b "$RUNNER_TEMP/evidence.patch" --output "$RUNNER_TEMP/intermediate.patch" --json > "$RUNNER_TEMP/intermediate.json"
+          sensemaking-skills semantic intervention-compose --repo . --ref "$BASE" --patch-a "$RUNNER_TEMP/intermediate.patch" --patch-b "$RUNNER_TEMP/pack.patch" --knowledge-pack-b "$PACK" --output "$RUNNER_TEMP/complete.patch" --json > "$RUNNER_TEMP/complete.json"
+          # A different arrangement includes documentation and the pack but
+          # deliberately omits the implementation. Observe, do not assume,
+          # whether the narrower preflight distinguishes that omission.
+          sensemaking-skills semantic intervention-compose --repo . --ref "$BASE" --patch-a "$RUNNER_TEMP/evidence.patch" --patch-b "$RUNNER_TEMP/pack.patch" --knowledge-pack-b "$PACK" --output "$RUNNER_TEMP/evidence-only.patch" --json > "$RUNNER_TEMP/evidence-only.json"
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          base, target = os.environ["BASE"], os.environ["TARGET"]
+          code, pack = os.environ["CODE"], os.environ["PACK"]
+          def digest(raw):
+              return hashlib.sha256(raw).hexdigest()
+          def git_bytes(ref, path):
+              return subprocess.check_output(["git", "show", ref + ":" + path])
+          def read(name, expect):
+              q = json.loads((root / (name + ".json")).read_text())
+              assert q["code"] == "SEMANTIC_INTERVENTION_COMPOSE"
+              assert q["base_ref"] == base and q["source_versions_verified"]
+              assert not any(q[k] for k in ("active_checkout_changed", "candidate_bytes_indexed", "semantic_truth_established", "action_authorized"))
+              rows = {r["path"]: r for r in q["path_origins"]}
+              assert set(rows) == expect
+              for p, row in rows.items():
+                  assert row["after_sha256"] == digest(git_bytes(target, p)), p
+                  present = subprocess.run(["git", "cat-file", "-e", base + ":" + p], capture_output=True).returncode == 0
+                  assert row["before_sha256"] == (digest(git_bytes(base, p)) if present else None), p
+              assert q["joint_rehearsal"]["application"]["git_apply"] == "PASS"
+              if q["status"] == "DRAFT_WRITTEN":
+                  output = root / (name + ".patch")
+                  assert output.is_file()
+                  raw = output.read_bytes()
+                  assert digest(raw) == q["patch_sha256"] and len(raw) == q["patch_bytes"]
+              else:
+                  assert q["status"] == "NOT_WRITTEN" and not (root / (name + ".patch")).exists()
+              return q
+          paths = set(subprocess.check_output(["git", "diff", "--name-only", base, target], text=True).splitlines())
+          assert len(paths) == 6 and {pack, code} <= paths
+          mid = read("intermediate", paths - {pack})
+          complete = read("complete", paths)
+          narrow = read("evidence-only", paths - {code})
+          assert mid["status"] == "DRAFT_WRITTEN"
+          assert mid["joint_preflight"] == "NOT_REQUESTED"
+          assert complete["component_a"]["patch_sha256"] == mid["patch_sha256"]
+          assert complete["component_preflight"] == {"a": "NOT_REQUESTED", "b": "NOT_VALIDATED"}
+          assert complete["joint_preflight"] == "MECHANICALLY_VALID" and complete["status"] == "DRAFT_WRITTEN"
+          assert narrow["component_preflight"] == {"a": "NOT_REQUESTED", "b": "NOT_VALIDATED"}
+          assert narrow["joint_preflight"] in {"MECHANICALLY_VALID", "NOT_VALIDATED"}
+          assert digest(git_bytes(base, code)) != digest(git_bytes(target, code))
+          print("INTERMEDIATE=" + json.dumps({"status": mid["status"], "paths": len(mid["path_origins"]), "preflight": mid["joint_preflight"], "sha256": mid["patch_sha256"]}))
+          print("COMPLETE=" + json.dumps({"status": complete["status"], "paths": len(complete["path_origins"]), "isolated": complete["component_preflight"], "joint": complete["joint_preflight"], "sha256": complete["patch_sha256"]}))
+          print("EVIDENCE_ONLY=" + json.dumps({"status": narrow["status"], "paths": len(narrow["path_origins"]), "joint": narrow["joint_preflight"], "implementation_changed": False}))
+          print("ACTUAL_DEVELOPMENTAL_COMPOSITION=PASS")
+          PY
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+      - name: Retain actual outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: actual-developmental-composition
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+          retention-days: 14
