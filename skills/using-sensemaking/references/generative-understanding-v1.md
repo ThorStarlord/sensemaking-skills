@@ -126,6 +126,30 @@ exposure to a relevant task can all be prerequisites for a particular
 activity, but they are not the same kind of event, and game timing cannot
 establish an agent's cognition or a reader's response.
 
+## An application-developed move: explain opportunity before interpreting response
+
+When the outcome of interest is an exercise of agency or a capability,
+reconstruct how the occasion for it comes into being. A successful earlier
+action may preempt a later occasion; a prerequisite may be absent; or an
+actor may encounter the occasion but lack a feasible or intelligible
+response. Conversely, an already sufficient direct action may make a
+specialized response unnecessary. Distinguish these explanations before
+interpreting observed absence as incapacity, refusal or lack of value.
+
+Work on a concrete contrast: one case in which the occasion cannot arise,
+one in which it arises but a meaningful response remains inaccessible,
+and, if relevant, one in which it is available and chosen or declined.
+Use the actual causal/meaning relation to decide what contrast matters.
+For a prospective case, preserve the conditional nature of every outcome.
+For example, a fast boss clear can prevent a later cast; an available
+cast with insufficient Stability pressure is different; a feasible
+response deliberately declined is different again. If this distinction
+changes design, investigate the conditions that produce a decision before
+changing its reward or the agent's skill. Do not require standardized
+logging or a universal opportunity model. The move emerged from
+same-agent application to actual source-described cases, not from
+independent qualification.
+
 ## Make the result generative
 
 Follow the explanatory distinction into a specific changed consequence:
