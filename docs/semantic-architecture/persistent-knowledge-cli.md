@@ -2204,14 +2204,24 @@ For source-pinned indexing, commit the reviewed source/knowledge changes and reb
 ## Committed-change product and architecture review context
 
 For an authored `symbol:path/to/file.py#definition` revisit condition on a
-changed committed file, reconsideration uses the existing paired source
-comparison's unique, visible definition on each side with complete reported
-behavior fields. The nested comparison status and exact definition source
-hashes are qualified separately from unrelated file, caller and guard inventory
-limits; wider truncation remains disclosed. Ambiguous, unavailable or locally
-truncated definition comparisons remain NOT_ASSESSED. An equal definition is
-not evidence that its helpers, imported bindings or transitive behavior are
-unchanged. Working-only symbol changes are not inspected.
+changed committed file, reconsideration acquires only the literal regular Git
+blob at the nominated path in each exact revision (UTF-8, at most 512 KiB per
+blob). It checks the blob identity, parses the unique top-level definition
+and reuses the existing bounded source-level behavior comparison. This
+does not require a detached worktree or repository-wide caller/test/guard
+inventory for the symbol inquiry. The wider explicit source-review command
+is unchanged. Detail reports `source_basis: COMMITTED_GIT_BLOB_UTF8`, both
+blob identities and exact definition-segment hashes. The source basis is
+committed content, not checkout-normalized or filter-transformed text;
+line-ending differences in committed text may be visible. The existing
+`symbol_context_comparison_status` now describes the narrower comparison;
+`wider_context_status: NOT_REQUESTED` and null
+`wider_context_truncated` do not claim a complete wider inventory.
+Ambiguous, unavailable, oversized or locally truncated definition comparisons
+remain NOT_ASSESSED. An equal definition is not evidence that its helpers,
+imported bindings or transitive behavior are unchanged. Working-only symbol
+changes are not inspected. The broader BASE index and requested review
+projections retain their existing acquisition and source-safety requirements.
 
 
 The existing review command composes its product outline, committed and opt-in
