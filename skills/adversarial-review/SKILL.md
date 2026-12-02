@@ -37,6 +37,10 @@ the original question.
   is not an objection to a properly limited claim. Distinguish unsupported
   criticism, legitimate tradeoffs, open empirical questions and defects.
 
+Consult [Adversarial perspectives and contestation](references/perspective-and-contestation.md)
+when different interests, value priorities, incentives or a constructive
+exchange between reviewers could change the result.
+
 ## Make the critique productive
 
 Develop the target's strongest response: narrow the claim, explain why

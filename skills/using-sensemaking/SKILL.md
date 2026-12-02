@@ -102,7 +102,9 @@ specialist when that is the actual responsibility. No new authority follows.
 Use [Generative Understanding](../generative-understanding/SKILL.md) to
 develop explanations and conceptual distinctions that change what can be
 understood or constructed. Use [Adversarial Review](../adversarial-review/SKILL.md)
-for substantive challenge and stronger responses; [Implementation Planning](../implementation-planning/SKILL.md)
+for substantive challenge and stronger responses; [Failure Mode Review](../failure-mode-review/SKILL.md)
+for understanding failure-producing mechanisms and developing corrections;
+[Implementation Planning](../implementation-planning/SKILL.md)
 for coherent realization and useful intermediate states;
 [Reflective Learning](../reflective-learning/SKILL.md) for actual
 experience and conditional transfer; and [Possibility Consolidation](../possibility-consolidation/SKILL.md)
