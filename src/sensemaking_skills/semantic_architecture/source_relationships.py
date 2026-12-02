@@ -1413,8 +1413,9 @@ def _route_path(path: str) -> str:
 def build_source_route(
     root: str | Path, target_ref: str, from_path: str, to_path: str, *,
     max_hops: int = 6, max_files: int = 80,
+    avoid_edge: tuple[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Find one bounded directed witness in exact-source Python import syntax."""
+    """Find one bounded directed witness, optionally excluding one candidate edge."""
     if not re.fullmatch(r"[0-9a-f]{40}", target_ref):
         raise ValueError("source route requires a full 40-character Git SHA")
     if not 1 <= max_hops <= 6 or not 1 <= max_files <= 250:
@@ -1424,13 +1425,23 @@ def build_source_route(
         raise ValueError("source route requires two distinct source paths")
     root = Path(root).resolve()
     entries = committed_python_entries(root, target_ref)
-    return _search_committed_route(root, target_ref, entries, start, destination, max_hops, max_files)
+    if avoid_edge is not None:
+        left, right = (_route_path(path) for path in avoid_edge)
+        if left == right or any(entries.get(path, {}).get("status") != "REGULAR_FILE"
+                                for path in (left, right)):
+            raise ValueError("avoided edge requires two distinct committed regular Python paths")
+        avoid_edge = (left, right)
+    return _search_committed_route(
+        root, target_ref, entries, start, destination, max_hops, max_files,
+        **({"avoid_edge": avoid_edge} if avoid_edge is not None else {}),
+    )
 
 
 def _search_committed_route(
     root: Path, target_ref: str, entries: Mapping[str, dict[str, str | None]],
     start: str, destination: str, max_hops: int, max_files: int, *,
     overlay_sources: Mapping[str, bytes] | None = None,
+    avoid_edge: tuple[str, str] | None = None,
 ) -> dict[str, Any]:
     for path in (start, destination):
         if entries.get(path, {}).get("status") != "REGULAR_FILE":
@@ -1450,6 +1461,7 @@ def _search_committed_route(
     unresolved = 0
     ambiguous_total = 0
     hop_frontier = 0
+    avoided_candidates = 0
     found = False
     while queue and inspected < max_files and not found:
         current, depth = queue.popleft()
@@ -1494,6 +1506,11 @@ def _search_committed_route(
                     })
                 continue
             next_path = matches[0]
+            # Preserve module inventory and ambiguity semantics.
+            # Exclusion constrains traversal, not the committed source.
+            if avoid_edge == (current, next_path):
+                avoided_candidates += 1
+                continue
             if next_path in discovered:
                 continue
             discovered.add(next_path)
@@ -1532,12 +1549,16 @@ def _search_committed_route(
         "status": ("FOUND" if found else "NOT_ASSESSED" if incomplete
                    else "NO_ROUTE_FOUND_WITHIN_BOUNDS"),
         "route": route, "hop_count": len(route) if found else None,
+        **({"excluded_edge": {"from_path": avoid_edge[0], "to_path": avoid_edge[1]}}
+           if avoid_edge is not None else {}),
         "search": {
             "max_hops": max_hops, "max_files": max_files,
             "source_file_byte_limit": COMMITTED_PYTHON_MAX_SOURCE_BYTES,
             "inspected_files": inspected, "discovered_paths": len(discovered),
             "queued_uninspected_paths": len(queue),
             "hop_frontier_paths": hop_frontier,
+            **({"excluded_edge_candidates_skipped": avoided_candidates}
+               if avoid_edge is not None else {}),
             "file_budget_exhausted": budget_exhausted,
             "parse_or_read_failure_total": len(failures),
             "parse_or_read_failures": failures[:_ROUTE_DETAIL_LIMIT],
@@ -1557,7 +1578,11 @@ def _search_committed_route(
             [_ROUTE_LIMITS[0],
              "Candidate route uses literal committed BASE blobs for unchanged paths and verified patch bytes for changed paths. No candidate commit or checkout-wide source equivalence is asserted.",
              *_ROUTE_LIMITS[2:]]
-            if overlay_sources is not None else list(_ROUTE_LIMITS)
+            if overlay_sources is not None else [
+                *_ROUTE_LIMITS,
+                *(["The nominated directed edge is excluded from traversal after unique module matching. Source bytes, module membership and ambiguity are unchanged. A skipped candidate count is not a count of distinct runtime dependencies. Zero skipped candidates does not establish that the edge is absent. A positive witness avoids the nominated syntactic edge only; a negative is scoped to this bounded constrained search, not removal safety or runtime independence."]
+                  if avoid_edge is not None else []),
+            ]
         ),
     }
 

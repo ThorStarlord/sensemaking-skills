@@ -770,12 +770,15 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--base-ref", default=None, help="Optional committed revision for paired route evidence")
     @click.option("--from-path", required=True, help="Repository-relative starting Python file")
     @click.option("--to-path", required=True, help="Repository-relative destination Python file")
+    @click.option("--avoid-edge", nargs=2, default=None,
+                  help="Single-ref only: exclude one directed Python path pair from traversal")
     @click.option("--max-hops", type=click.IntRange(1, 6), default=6, show_default=True)
     @click.option("--max-files", type=click.IntRange(1, 250), default=80, show_default=True)
     @click.option("--json", "output_json", is_flag=True)
     def semantic_source_route(
         repo_dir: Path, ref: str, base_ref: str | None, from_path: str, to_path: str,
         max_hops: int, max_files: int, output_json: bool,
+        avoid_edge: tuple[str, str] | None,
     ) -> None:
         """Find or compare bounded source-qualified Python import-candidate routes."""
         from .semantic_architecture.source_relationships import (
@@ -789,12 +792,15 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         try:
             _validate_ref_text(ref)
             if base_ref is not None:
+                if avoid_edge is not None:
+                    raise ValueError("--avoid-edge is supported only for single-ref source-route")
                 _validate_ref_text(base_ref)
             root = _checkout_root(repo_dir.resolve())
             sha = _resolve_commit(root, ref)
             if base_ref is None:
                 payload = build_source_route(
                     root, sha, from_path, to_path, max_hops=max_hops, max_files=max_files,
+                    **({"avoid_edge": avoid_edge} if avoid_edge is not None else {}),
                 )
             else:
                 base_sha = _resolve_commit(root, base_ref)
