@@ -24,7 +24,14 @@ The existing `build_source_review_comparison` remains the owner of broad source 
 
 An execution-only workflow [46824652204](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46824652204) compares the earlier exact source `6179f8aa9895c37bc2e6689422deffdaecbd924e` and the new implementation `457740a68bf7dadb8552089964e0feb060cc8b2f` on the real authored condition above. It also compares the changed `possibility_ecology` definition in the actual [#1163](https://github.com/ThorStarlord/sensemaking-skills/pull/1163) BASE `79a9ea6dc1546ad34d4b0a6eac55753b8e770a5b` to TARGET `d329d03c78b0197f1e76512b9b39b355bd39c740`. The latter is a direct definition comparison, not an invented BASE opportunity or authored trigger. Both use the real historical Git objects. Count actual temporary checkout acquisitions and relationship parse calls, plus raw blob reads in the new mechanism. Elapsed time is descriptive for one hosted environment, not a general performance benchmark. The workflow remains on an execution branch, not in the product tree.
 
-The replay result is not presumed from the code. Source/diff review and ordinary hosted checks remain separate; local unit/synthetic evidence tests NOT_RUN under the current construction policy.
+**Returned evidence:** hosted run [46824652204](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46824652204), job 143266620365, completed successfully; exact execution workflow revision `b193d7dc800517a8b2a04fd43566eb97a0798b28`. Both cases preserved the reported comparison fields and source fingerprints. The authored reference retained NO_MATCH / SYMBOL_UNCHANGED, the overall opportunity assessment and all reconsideration summary counts; its two committed file blob IDs differ, while the nominated definition segment digest remains `e86288dd231f0a504d6ef5cabe72cb61768b7d9129dda7bb2e808b95350f23ad`. The #1163 definition comparison retained the complete reported before/after behavior operands and changed fields (docstring_summary, docstring_sha256, source_sha256).
+
+| Actual inquiry | Old checkout acquisitions | Old relationship parse calls | New checkout acquisitions | New relationship parse calls | New raw blob reads | Old elapsed | New elapsed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Authored scoped reconsideration | 2 | 6160 | 0 | 0 | 2 | 10.636 s | 0.367 s |
+| Changed definition comparison | 2 | 6160 | 0 | 0 | 2 | 10.256 s | 0.127 s |
+
+The zero new relationship parse calls do not imply zero parsing: the new path parses the two nominated blobs. Counts are acquisition observations in these two historical inquiries; elapsed values are one sequential run, not a controlled speed benchmark or whole-review latency. Active checkout identity and cleanliness were preserved. The second case is not a qualified positive authored-trigger replay. Missing/nonregular/oversized or transformed-source cases were not separately exercised by this historical run. Source/diff review and ordinary hosted checks remain separate; local unit/synthetic evidence tests NOT_RUN under the current construction policy.
 
 ## Reciprocal discovery
 
