@@ -1,0 +1,107 @@
+name: Actual strategic portable Skill source handoff (execution branch only)
+on:
+  push:
+    branches: [claude/actual-strategic-portable-skill-handoff-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-strategic-portable-skill-handoff-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE: "bca394005243bb76427c9bce8e13a2a1e09aab54"
+      TARGET: "e3f087a6ff968769d1a6dcebc4b264c48cd3cccd"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Deliver actual source and prior lesson to a receiving context
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          git worktree add --quiet --detach "$RUNNER_TEMP/target" "$TARGET"
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          tmp=Path(os.environ["RUNNER_TEMP"])
+          target=tmp/"target"
+          ref=os.environ["TARGET"]
+          source=os.environ["SOURCE"]
+          paths=(
+              "using-sensemaking/SKILL.md",
+              "using-sensemaking/references/long-horizon-strategic-development-v1.md",
+              "architecture-synthesis/SKILL.md",
+              "architecture-synthesis/references/integration-across-scales.md",
+          )
+          claim=".sensemaking/knowledge/invariant-operand-lifting-method.json#lesson:conditional-method-2026-11-28-invariant-operand-lifting"
+          question="Can redirecting a direct import leave a residual architectural route through an unchanged intermediate source file, and what further development would become possible if we can assess this before committing?"
+          common=["--repo",str(target),"--package-skill","--expected-source-ref",ref,"--companion-skill","architecture-synthesis","--resume-claim",claim,"--question",question,"--json"]
+          opts=[v for path in paths for v in ("--include-skill-source",path)]
+          def run(command, name, extra):
+              return json.loads(subprocess.check_output(["sensemaking-skills",command,*common,"--output",str(tmp/name),*extra]))
+          ordinary=run("handoff","ordinary",[])
+          q=run("handoff","portable",opts)
+          alias=run("analyze","alias",opts)
+          p=q["portable_skill_source"]
+          assert "portable_skill_source" not in ordinary
+          assert q["continuity"]==ordinary["continuity"]
+          assert q["target"]==ordinary["target"]
+          assert q["installed_skill"]==ordinary["installed_skill"]
+          assert q["source_expectation"]==ordinary["source_expectation"]
+          assert q["companion_skills"]==ordinary["companion_skills"]
+          assert p==alias["portable_skill_source"]
+          assert p["status"]=="CAPTURED_SELECTED_PACKAGE_SOURCE"
+          assert [row["path"] for row in p["documents"]]==list(paths)
+          total=0
+          for doc in p["documents"]:
+              raw=doc["text"].encode("utf-8")
+              committed=subprocess.check_output(["git","show",ref+":skills/"+doc["path"]])
+              assert raw==committed==subprocess.check_output(["git","show",source+":skills/"+doc["path"]])
+              assert len(raw)==doc["bytes"] and hashlib.sha256(raw).hexdigest()==doc["sha256"]
+              total+=len(raw)
+              assert doc["source_expectation"]["loaded_skill_identity"]=="NOT_OBSERVED"
+              print("ACTUAL_PORTABLE_SOURCE="+json.dumps({"path":doc["path"],"bytes":len(raw),"sha256":doc["sha256"],"source_status":doc["source_expectation"]["status"]}))
+          assert p["total_bytes"]==total and total<=p["byte_limit"]
+          assert not p["dependency_closure_established"] and not p["action_authorized"]
+          assert not q["analysis_performed"] and not q["semantic_truth_established"] and not q["action_authorized"]
+          assert q["continuity"]["selected_claims"][0]["claim_id"]==claim.split("#")[1]
+          assert q["continuity"]["selected_claims"][0]["target_ref"]==ref
+          stored=json.loads((tmp/"portable"/"handoff.json").read_text(encoding="utf-8"))
+          assert stored==q
+          markdown=(tmp/"portable"/"handoff.md").read_text(encoding="utf-8")
+          assert all(doc["sha256"] in markdown and doc["text"] in markdown for doc in p["documents"])
+          assert "Read the explicitly captured using-sensemaking/SKILL.md source" in q["prompt"]
+          assert "Read the explicitly captured using-sensemaking/SKILL.md source" not in ordinary["prompt"]
+          refused=[
+              ["--include-skill-source",paths[1]],
+              ["--include-skill-source",paths[0],"--include-skill-source","reflective-learning/SKILL.md"],
+              ["--include-skill-source",paths[0],"--include-skill-source","using-sensemaking/references/../SKILL.md"],
+          ]
+          for i,extra in enumerate(refused):
+              dest=tmp/f"refused-{i}"
+              result=subprocess.run(["sensemaking-skills","handoff",*common,"--output",str(dest),*extra],capture_output=True,text=True)
+              assert result.returncode!=0 and not dest.exists(),(result.returncode,result.stderr)
+          print("ACTUAL_STRATEGIC_PORTABLE_HANDOFF="+json.dumps({"documents":len(paths),"bytes":total,"exact_committed_bytes":True,"existing_target_and_continuity_equal":True,"alias_equal":True,"explicit_refusals":len(refused),"selected_claim":claim.split("#")[1],"target_ref":ref,"package_source_ref":source}))
+          print("ACTUAL_STRATEGIC_PORTABLE_HANDOFF=PASS")
+          PY
+          test -z "$(git -C "$RUNNER_TEMP/target" status --porcelain)"
+          git worktree remove "$RUNNER_TEMP/target"
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-strategic-portable-handoff
+          path: |
+            ${{ runner.temp }}/ordinary/
+            ${{ runner.temp }}/portable/
+            ${{ runner.temp }}/alias/
+          retention-days: 14
