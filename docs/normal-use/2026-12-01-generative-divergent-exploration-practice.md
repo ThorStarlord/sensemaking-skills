@@ -379,6 +379,58 @@ Skill is automatically selected for each. Further general cataloguing
 would produce less here than using the new operation in consequential
 work.
 
+### 7. Re-exercise the refined operation: learn a build before owning it
+
+Read the revised instruments at `16559c3e758d6b0d3e5b2224eefd89a91b95d335`. Apply
+two-sided recurrence to the concrete Atlas prospective-build nomination,
+using the same pinned itemization and economy sources in section 1.
+Do not merely add another loot-control setting.
+
+**World 1 — attention follows desired future ownership.** The player
+nominates an alternate legal build while keeping the active three
+characters. A relevant future discovery could make that alternative
+viable. But a player must know enough about an unfamiliar mechanic to
+nominate it intelligently. After another cycle, highly informed players
+are better able to direct scarce discovery; novices may remain inside
+the build they already understand. The exclusivity has shifted from
+gear possession to prior knowledge and reward optimization. This is
+a conditional counterexample, not observed behavior.
+
+**World 2 — practice precedes the ownership decision.** Before spending
+materials or reassigning one unique item, let the player explore an
+authored, nonpersistent version of a legal tactical interaction in a
+bounded training opportunity. Compare the plain Guardian protection
+choice with the optional ally-facing opening in Workpiece A. The
+player tries using the resulting moment with a different legal party
+member, then returns to the real roster without receiving equipment,
+currency, progression, or historical rewards. The playable workpiece
+would expose timing, target, or positioning differences, not imply
+that either build is balanced or owned. OhMyGame's historical
+disposable controlled scenarios suggest the abstract relation
+"exercise without persistent reward"; Atlas would still have to
+authorize and implement its own lawful consumer-specific experience.
+A clear existing item comparison or ordinary eventual recipe path
+may be sufficient instead.
+
+The revised operation discovers a different desirable end: **informed
+aspiration before acquisition**. A rare discovery can now matter
+because the player understands the choice it would open, not because
+a tooltip or the market assigns it high status. A player who does not
+obtain the relic gains knowledge, not an entitlement to its prestige
+identity. If a training route becomes mandatory homework or exposes
+all surprises in advance, it defeats the purpose; preserve optional
+discovery, an ordinary source-grounded explanation and the choice not
+to rehearse. Compare whether players form meaningful alternate build
+goals, rather than count preview interactions.
+
+This is a new same-context generative result from the *revised*
+procedure: the original loot question became an inquiry about how
+players acquire knowledge of possible desires. It is not a proposed
+default feature, authorization to write Atlas, evidence of human
+demand, or proof of method superiority. The substantive output is
+the contrast and new activity; the existing method is adequate to
+express it, so no further procedural layer is added here.
+
 **Evidence ceiling:** authored applications and refinement in one active
 context using pinned original sources; no independent comparison,
 native-harness invocation, real gameplay, dispatched external agents,
