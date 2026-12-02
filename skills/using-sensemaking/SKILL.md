@@ -83,9 +83,9 @@ analysis. Keep later coverage, comparison and construction separately scoped.
 
 For a substantive divergent inquiry, orient to the **invoked method versus the
 actual target repository**, the owner's requested outcome/scope, and what is
-still an open product end. Load the portable divergent reference even when
-question/frame shifts have not yet been observed: identifying those shifts may
-be part of the work. Use source-grounded knowledge to change the questions and
+still an open product end. The specialized Skill handles generative work;
+consult the portable reference when its inquiry/continuity distinctions
+matter, including when question/frame shifts are still only possible. Use source-grounded knowledge to change the questions and
 possibilities considered, not merely to decorate familiar suggestions with
 citations. A narrow brainstorm or clear local edit does not need this ceremony.
 

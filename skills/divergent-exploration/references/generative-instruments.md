@@ -76,6 +76,25 @@ build can use, but if the rare owner becomes an admission requirement the
 old exclusion returns. Specify the fallback and the actual non-owner
 choice. Sometimes a real resource tradeoff remains; a compromise is valid.
 
+### Two-sided recurrence: follow the changed opportunity
+
+When the proposed improvement acts through a relationship, do not stop at
+the successful first actor. Construct the counterparty's next concrete
+choice, then return to the first actor after another ordinary cycle.
+Can the counterpart still meaningfully act without the new mechanism?
+What happens if participants start organizing around the new advantage?
+Try a rival world in which the counterpart has an alternative means of
+acting or interpreting. The resulting changed access, dependency, or
+unexpected complement is fresh generative material. A relocated
+contradiction may inspire a genuinely different mechanism.
+
+A reward can make its owner more versatile yet make non-owners less
+welcome; a truth-telling scene can free one character yet deprive the
+other of interpretive agency; delegation can improve throughput yet
+make a receiving agent dependent on the coordinator's framing. Specify
+the particular new choice, not a generic warning about second-order
+effects. A single-actor or settled local task needs no such detour.
+
 ## 5. Counterfactual world and narrative engine
 
 Change a governing relation or a revisable assumption while keeping
@@ -126,7 +145,12 @@ piece in text, design or an authorized reversible build. Inspect the
 new relationship, event, tradeoff or missing condition exposed by that
 object. Apply a different operation to it. The second-generation result
 should be visibly dependent on the first (and not just another brainstorm
-from the seed). Return to the original problem and ask what it can now
+from the seed). If the result is still abstract, make two small concrete
+worlds that hold the meaningful commitment constant but change who can
+interpret, act or benefit at the decisive event. Develop each far enough
+that an actual next choice differs. Use the contrast to invent a new
+question or relation; do not confuse a changed label, numeric coefficient
+or point of view alone with a different operative possibility. Return to the original problem and ask what it can now
 mean. Do not loop for a fixed number of rounds; stop when further
 transformations do not change a useful possibility or question.
 

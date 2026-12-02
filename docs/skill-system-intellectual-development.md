@@ -318,7 +318,11 @@ to an actual historical possibility landscape. A new discriminating branch
 (retain the end and structural account while revising expression) changes
 the proposed inquiry, not the author or product decision. It demonstrates
 authored same-agent use, not independent improvement, human demand or native
-method activation. No standalone Skill is justified by this comparison alone.
+method activation. No standalone Skill was justified by that comparison alone. The owner
+subsequently selected a generative development initiative, not a delivery
+repair. The [Divergent Exploration Skill](../skills/divergent-exploration/SKILL.md)
+and its [five-domain intellectual workpieces](normal-use/2026-12-01-generative-divergent-exploration-practice.md)
+develop substantive operations directly, with a refinement from application.
 
 ## 11. Open questions and prospective responsibilities
 
