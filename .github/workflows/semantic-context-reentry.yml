@@ -1166,13 +1166,82 @@ jobs:
           assert option_link["consequence_total"] == 6
           assert option_link["consequence_returned_total"] == 6
           assert option_link["consequence_omitted_total"] == 0
-          assert option_link["review_total"] == 1
+          # Historical review identities are invariants; their earlier singleton
+          # inventory is not. Compare the complete current authored review pack
+          # independently of the projection, preserving both actual reviews.
+          import subprocess
+          review_pack = json.loads(subprocess.check_output(
+              ["git", "show", os.environ["GRAPH_REF"] +
+               ":.sensemaking/knowledge/decision-reviews.json"], encoding="utf-8",
+          ))
+          option_id = "arch:git-reviewed-local-memory"
+          referenced = {}
+          for edge in review_pack["relations"]:
+              if edge["predicate"] == "references":
+                  referenced.setdefault(edge["subject"], set()).add(edge["object"])
+          authored_reviews = {
+              claim["id"]: claim["attributes"]
+              for claim in review_pack["claims"]
+              if claim["kind"] == "decision"
+              and claim["attributes"].get("review_of") == option_id
+              and option_id in referenced.get(claim["id"], set())
+          }
+          anchors = {
+              "decision:review-2026-11-22-local-memory-consequence-review":
+                  "5c842354983c81b7c9cc4ef61b0b94e940ac3dde",
+              "decision:review-2026-12-02-local-memory-decision-leverage":
+                  "366af034eceb3834fb20162422b6988e65d2509b",
+          }
+          assert anchors.keys() <= authored_reviews.keys()
+          for identifier, revision in anchors.items():
+              assert authored_reviews[identifier]["source_revision"] == revision
+              assert authored_reviews[identifier]["disposition"] == "retain_with_limitation"
           assert option_link["review_omitted"] == 0
-          assert option_link["reviews"] == [{
-              "decision_id": "decision:review-2026-11-22-local-memory-consequence-review",
-              "disposition": "retain_with_limitation",
-              "source_revision": "5c842354983c81b7c9cc4ef61b0b94e940ac3dde",
-          }]
+          returned_reviews = {row["decision_id"]: row for row in option_link["reviews"]}
+          assert option_link["review_total"] == len(option_link["reviews"]) == len(returned_reviews)
+          assert set(returned_reviews) == set(authored_reviews)
+          for identifier, attrs in authored_reviews.items():
+              review = returned_reviews[identifier]
+              assert review["disposition"] == attrs["disposition"], identifier
+              assert review["source_revision"] == attrs["source_revision"], identifier
+
+          # The two retained reviews cite the same six predictions and four
+          # active assessments; a changed evaluative criterion is not a new
+          # assessment. Inspect each actual nested basis without requiring
+          # later reviews to use the same evidence.
+          for identifier in anchors:
+              attrs = authored_reviews[identifier]
+              cited_predictions = set(attrs["consequence_refs"])
+              cited_assessments = set(attrs["assessment_refs"])
+              assert cited_predictions == original_ids
+              assert len(cited_assessments) == 4
+              assert cited_predictions | cited_assessments <= referenced[identifier]
+              basis = returned_reviews[identifier]["review_evidence_basis"]
+              assert basis["review_source_revision"] == anchors[identifier]
+              assert not basis["truncated"]
+              assert basis["consequence_total"] == 6 and basis["consequence_omitted"] == 0
+              assert basis["source_currency"] == "NOT_ASSESSED"
+              assert basis["decision_currentness"] == "NOT_ASSESSED"
+              assert basis["reconsideration"] == "AGENT_OWNED"
+              basis_rows = {row["consequence_id"]: row for row in basis["consequences"]}
+              assert len(basis["consequences"]) == len(basis_rows) == 6
+              assert set(basis_rows) == cited_predictions
+              returned_active = set()
+              for cid, item in basis_rows.items():
+                  active = {row["assessment_id"] for row in rows[cid]["assessment_history"]
+                            if row["active"]}
+                  expected_cited = sorted(active & cited_assessments)
+                  assert item["standing_at_indexed_revision"] == rows[cid]["standing"]
+                  assert item["cited_active"] == {
+                      "ids": expected_cited, "total": len(expected_cited), "omitted": 0,
+                  }
+                  assert item["cited_inactive"] == {"ids": [], "total": 0, "omitted": 0}
+                  assert item["active_not_cited"] == {"ids": [], "total": 0, "omitted": 0}
+                  returned_active.update(item["cited_active"]["ids"])
+              assert returned_active == cited_assessments
+              assert basis["unqualified_consequence_refs"]["total"] == 0
+              assert basis["assessment_refs_not_qualified_in_scope"]["total"] == 0
+              assert basis["malformed_consequence_refs"] == basis["malformed_assessment_refs"] == 0
           assert standing["returned_consequence_total"] == standing["consequence_total"]
           assert standing["omitted"] == 0
           expected_groups = {}
