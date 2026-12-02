@@ -156,6 +156,8 @@ For an explicitly nominated BASE opportunity, `--possibility poss:ID --include-p
 
 For two concrete interventions competing under one exact BASE decision and possibility, `semantic patch-rehearsal-contrast` aligns their verified path and structured revisit-reference evidence, and preserves independently nominated claim-set assessments. Optional side-specific modes admit source additions or single/joint knowledge co-design while retaining each candidate's own preflight. Side-specific contract-set nominations retain each candidate's bounded declaration and direct-call evidence, aligning only exact common foci. See [paired developmental intervention contrast](semantic-architecture/persistent-knowledge-cli.md#paired-developmental-intervention-contrast).
 
+For two explicitly complementary, disjoint prepared patches, `semantic intervention-compose` constructs and independently rehearses their joint candidate, preserves each component's source versions and knowledge preflight, and writes an exclusive detached patch only after joint mechanical checks. See [complementary intervention construction](semantic-architecture/persistent-knowledge-cli.md#construct-a-complementary-intervention-from-two-detached-patches).
+
 Use `semantic workspace-review-context --base-ref BASE --ref HEAD --json` to prepare
 BASE-revision product intent and per-changed-file architectural context from two
 committed Git revisions. For PR reviews, add `--pr-merge-base` with BASE as the

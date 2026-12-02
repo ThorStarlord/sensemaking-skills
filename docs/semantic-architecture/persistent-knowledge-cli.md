@@ -3083,6 +3083,63 @@ any Git operation; unset the named overrides and invoke with an explicit
 repository and revision. This protects the intended checkout/index routing,
 not a general sandbox guarantee.
 
+### Construct a complementary intervention from two detached patches
+
+When two prepared interventions are deliberately complementary rather than
+competing, construct a third, reviewable candidate without changing the
+target checkout:
+
+```bash
+sensemaking-skills semantic intervention-compose --repo . --ref BASE_SHA \
+  --patch-a source-and-evidence.patch --patch-b proposal.patch \
+  --knowledge-pack-b .sensemaking/knowledge/new-proposal.json \
+  --output /outside/checkout/combined.patch --json
+```
+
+Supply an exact 40-character committed BASE SHA, two different regular
+UTF-8 text patches and a new exclusive external output. This first slice
+requires **disjoint file paths**, not merely disjoint hunks. The combined
+scope remains at most eight files and 256 KiB; no deletion, rename, copy,
+binary, mode, control-path or filtered-file changes. Repeat
+`--knowledge-pack-a` or `--knowledge-pack-b` for every explicitly changed
+direct knowledge pack in that component. A side without packs uses the
+existing source-addition admission, excluding knowledge paths. Single
+pack add/update is determined from the committed BASE entry; multiple
+packs use joint co-design. New files still require existing BASE directories.
+
+The operation captures both input patches once, independently rehearses
+each and the proposed union against the same exact committed BASE,
+and checks the joint path set and every file's before/after digest and
+change kind against its originating component. The result preserves
+`component_a`, `component_b`, `joint_rehearsal`, their preflight outcomes
+and `path_origins`. A component's incomplete knowledge preflight is
+not necessarily a joint failure: the other component may provide its
+required source or authored relationship. Conversely, individually valid
+components need not be jointly valid. The joint preflight never borrows
+the earlier result. No syntax failures may be present in changed Python
+files, and if knowledge packs are nominated the joint preflight must be
+MECHANICALLY_VALID before the new patch is written. Failure of these
+publication conditions returns NOT_WRITTEN; scope, application and source
+identity failures refuse the operation. An overlapping path needs an
+explicitly authored merged patch and ordinary rehearsal instead.
+
+Optionally repeat `--call-contract-focus PATH#SYMBOL` for 2..8 changed
+Python declarations in the combined candidate; with those nominations
+`--include-unchanged-contract-consumers` retains the ordinary byte-verified
+unchanged BASE direct calls. These witnesses are acquired for the combined
+overlay, not inferred by adding the isolated results. They inform the
+agent's review and are not a runtime compatibility or acceptance gate.
+
+A successful result creates a detached patch (mode 0600 where supported)
+at the exclusive external path. It does not accept a proposal, apply a
+patch to the target, index candidate bytes, execute code/tests, establish
+semantic compatibility, commit or authorize a later action. Three bounded
+rehearsals can cost more than a simple manually authored joint patch and
+one rehearsal; use the direct route if independent component provenance
+does not matter. See the
+[concrete complementary construction workpiece](../normal-use/2026-12-02-complementary-intervention-construction.md)
+for a source-grounded example and evidence limits.
+
 ## Source-qualified architectural routes
 
 ```bash
