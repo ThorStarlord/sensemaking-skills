@@ -27,7 +27,7 @@ A proposal usable in the draft #59 six-field confirmation view, after the user s
 | Prerequisites | Confirm the chosen target's exact revision and source access; distinguish historical draft observation from canonical source. |
 | Conflicting work | Do not re-run Episode 27 as construction or assume the archived relay is adopted. |
 
-Example substantive return A, authored here: the Silent Archive station did not spend in 0/19 default-party cells because Sigrid responded before it. Infinite Hunger's Keeper can apply Unsated before Excess Harvest, and the latter's completion heals itself and applies Unsated. Therefore automatic cancellation competes with normal cover; independent residual recovery pressure may be a different opportunity. Source does not establish that such pressure remains in an ordinary default party. This is a different answer from "raise the interrupt bonus."
+Example substantive return A, authored here: the Silent Archive station spent its charge in 0/19 relay-armed default-party cells because Sigrid responded before it. Infinite Hunger's Keeper can apply Unsated before Excess Harvest, and the latter's completion heals itself and applies Unsated. Therefore automatic cancellation competes with normal cover; independent residual recovery pressure may be a different opportunity. Source does not establish that such pressure remains in an ordinary default party. This is a different answer from "raise the interrupt bonus."
 
 ### Responsibility B — incentive and beneficiary (Atlas design read-only)
 

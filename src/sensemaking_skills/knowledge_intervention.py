@@ -7,11 +7,14 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
+import tempfile
 from pathlib import Path
 from typing import Any
 
 from .patch_rehearsal import (
-    _MAX_FILES, _CLAIM_OVERLAY_FILE_LIMIT, _check_candidate_filters,
+    _MAX_FILES, _MAX_PATCH_BYTES, _CLAIM_OVERLAY_FILE_LIMIT, _check_candidate_filters,
+    _read_patch,
     _new_file_path, _require_unredirected_git_environment, _staged_text_patch,
     _verify_staged_scope, rehearse_patch,
 )
@@ -74,6 +77,18 @@ def _external_output(root: Path, output_path: Path) -> Path:
     if (output.is_relative_to(root) or output.is_relative_to(common)
             or output.is_relative_to(git_dir)):
         raise ValueError("candidate output must be outside the target checkout and Git metadata")
+    return output
+
+
+def _write_exclusive_patch(root: Path, output: Path, patch: bytes) -> Path:
+    output = _external_output(root, output)
+    fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(patch)
+    except OSError:
+        output.unlink(missing_ok=True)
+        raise
     return output
 
 
@@ -190,15 +205,7 @@ def construct_knowledge_intervention(
         written = written and rehearsal["candidate_knowledge_composition"]["all_source_versions_verified"]
     if written:
         # Recheck exclusivity and containment before publication. No overwrite.
-        output = _external_output(root, output)
-        # A draft can contain unpublished work; do not grant group/other access.
-        fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-        try:
-            with os.fdopen(fd, "wb") as stream:
-                stream.write(patch)
-        except OSError:
-            output.unlink(missing_ok=True)
-            raise
+        output = _write_exclusive_patch(root, output, patch)
     return {
         "code": "SEMANTIC_KNOWLEDGE_INTERVENTION_DRAFT",
         "status": "DRAFT_WRITTEN" if written else "NOT_WRITTEN",
@@ -216,5 +223,154 @@ def construct_knowledge_intervention(
             "The patch is an unreviewed candidate outside the target checkout. Mechanical validity is not semantic acceptance, runtime correctness or build equivalence.",
             "Git candidate objects may remain in the shared object store; the temporary worktree is not a security sandbox.",
             "No application, staging, reviewed admission, commit, merge or release of the active target is authorized. Recheck exact BASE, sources and review before applying.",
+        ],
+    }
+
+
+def compose_interventions(
+    *, repo: str | Path, ref: str, patch_a: str | Path, patch_b: str | Path,
+    output_path: str | Path, knowledge_packs_a: tuple[str, ...] = (),
+    knowledge_packs_b: tuple[str, ...] = (), limit: int = 25,
+    call_contract_focuses: tuple[str, ...] = (),
+    include_unchanged_contract_consumers: bool = False,
+) -> dict[str, Any]:
+    """Construct a third candidate from two explicitly complementary patches.
+
+    This is a disjoint-file union, not an automatic merge of alternatives.
+    An independently incomplete knowledge proposal can become admissible
+    in a joint configuration; no side's preflight is inherited by the union.
+    """
+    _require_unredirected_git_environment()
+    if not re.fullmatch(r"[0-9a-f]{40}", ref):
+        raise ValueError("intervention composition requires an exact committed BASE SHA")
+    if not 1 <= limit <= 100:
+        raise ValueError("intervention composition requires limit 1..100")
+    if include_unchanged_contract_consumers and not call_contract_focuses:
+        raise ValueError("unchanged contract consumers require contract nominations")
+    root = _checkout_root(Path(repo).expanduser().resolve())
+    sha = _resolve_commit(root, ref)
+    if sha != ref:
+        raise ValueError("intervention composition BASE identity disagrees")
+    output = _external_output(root, Path(output_path))
+
+    packs = knowledge_packs_a + knowledge_packs_b
+    if (len(packs) > _MAX_FILES
+            or len({path.casefold() for path in packs}) != len(packs)
+            or any(not _literal_path(path) or not _is_pack(path) for path in packs)):
+        raise ValueError("composition requires distinct explicit direct knowledge packs")
+
+    def mode(selected: tuple[str, ...]) -> dict[str, Any]:
+        # Even source-only components use structural admission so that an
+        # undeclared knowledge modification cannot enter the union.
+        if not selected:
+            return {"allow_source_additions": True}
+        if len(selected) > 1:
+            return {"knowledge_pack_set": selected}
+        status = committed_regular_file_status(root, sha, selected[0])
+        if status == "ABSENT_FROM_TREE":
+            return {"knowledge_proposal": selected[0]}
+        if status == "REGULAR_FILE":
+            return {"knowledge_update": selected[0]}
+        raise ValueError("nominated knowledge pack is not an absent or regular BASE file")
+
+    left, right = (_read_patch(Path(path).expanduser()) for path in (patch_a, patch_b))
+    if left == right:
+        raise ValueError("composition requires two distinct patches")
+    # Preserve the captured patch bytes; only a separating newline may be
+    # supplied. Git and exact source fingerprints, not diff concatenation,
+    # establish the meaning of the resulting candidate.
+    combined = left + (b"" if left.endswith(b"\n") else b"\n") + right
+    if len(combined) > _MAX_PATCH_BYTES:
+        raise ValueError("combined patch exceeds the 256 KiB bound")
+
+    def verified_files(report: dict, raw: bytes) -> dict:
+        if (report["base_ref"] != sha
+                or report["patch_sha256"] != hashlib.sha256(raw).hexdigest()
+                or report["patch_bytes"] != len(raw)
+                or report["application"] != {
+                    "git_apply_check": "PASS", "git_apply": "PASS",
+                    "changed_paths_verified": True,
+                }
+                or report["active_checkout_patch_applied"] or report["target_code_executed"]
+                or report["patched_bytes_indexed"] or report["action_authorized"]):
+            raise ValueError("rehearsal did not preserve composition operand identity")
+        rows = {row["path"]: row for row in report["files"]}
+        if len(rows) != len(report["files"]):
+            raise ValueError("ambiguous rehearsal path identity")
+        return rows
+
+    with tempfile.TemporaryDirectory(prefix="sensemaking-compose-") as directory:
+        scratch = Path(directory).resolve()
+
+        def rehearse(name: str, raw: bytes, selected: tuple[str, ...],
+                     **options: Any) -> tuple[dict, dict]:
+            # Use the same external-path boundary for private input copies.
+            path = _external_output(root, scratch / (name + ".patch"))
+            path.write_bytes(raw)
+            report = rehearse_patch(
+                repo=root, ref=sha, patch_file=path, limit=limit,
+                **mode(selected), **options,
+            )
+            return report, verified_files(report, raw)
+
+        a, files_a = rehearse("a", left, knowledge_packs_a)
+        b, files_b = rehearse("b", right, knowledge_packs_b)
+        if a["repository"] != b["repository"]:
+            raise ValueError("component rehearsal repository identity disagrees")
+        if set(path.casefold() for path in files_a) & set(path.casefold() for path in files_b):
+            raise ValueError("composition requires disjoint file paths; author an explicit merged patch instead")
+        expected = {**files_a, **files_b}
+        if (len(expected) > _MAX_FILES
+                or len({path.casefold() for path in expected}) != len(expected)):
+            raise ValueError("combined patch requires at most eight distinct non-ambiguous paths")
+        joint, actual = rehearse(
+            "joint", combined, packs,
+            call_contract_focuses=call_contract_focuses,
+            include_unchanged_contract_consumers=include_unchanged_contract_consumers,
+        )
+        if (joint["repository"] != a["repository"] or set(actual) != set(expected)
+                or any(actual[path][key] != expected[path][key]
+                       for path in expected
+                       for key in ("before_sha256", "after_sha256", "change_kind"))):
+            raise ValueError("combined rehearsal did not preserve component source versions")
+
+    def preflight(report: dict) -> str:
+        if "candidate_knowledge_set" in report:
+            return report["candidate_knowledge_set"]["status"]
+        if "candidate_knowledge" in report:
+            return report["candidate_knowledge"]["status"]
+        return "NOT_REQUESTED"
+
+    validation = preflight(joint)
+    syntax_failed = sorted(path for path, row in actual.items() if row["python_syntax"] == "FAIL")
+    written = not syntax_failed and (
+        validation == "MECHANICALLY_VALID" if packs else validation == "NOT_REQUESTED"
+    )
+    if written:
+        output = _write_exclusive_patch(root, output, combined)
+    return {
+        "code": "SEMANTIC_INTERVENTION_COMPOSE",
+        "status": "DRAFT_WRITTEN" if written else "NOT_WRITTEN",
+        "base_ref": sha, "repository": joint["repository"],
+        "patch_sha256": hashlib.sha256(combined).hexdigest(),
+        "patch_bytes": len(combined), "output": str(output) if written else None,
+        "component_a": a, "component_b": b,
+        "component_preflight": {"a": preflight(a), "b": preflight(b)},
+        "joint_preflight": validation, "python_syntax_failed_paths": syntax_failed,
+        "source_versions_verified": True,
+        "path_origins": [
+            {"path": path, "component": "A" if path in files_a else "B",
+             "before_sha256": row["before_sha256"], "after_sha256": row["after_sha256"]}
+            for path, row in sorted(actual.items())
+        ],
+        "joint_rehearsal": joint,
+        "active_checkout_changed": False, "candidate_bytes_indexed": False,
+        "semantic_truth_established": False, "action_authorized": False,
+        "limits": [
+            "Explicit disjoint-file union, not same-file merge, compatibility proof, automatic design selection or semantic synthesis.",
+            "Three independently admitted disposable rehearsals on one exact BASE; the joint patch must preserve every component source version. Component preflights do not establish joint validity.",
+            "Source-only structural mode excludes knowledge changes. Nominated knowledge packs are preflighted jointly in the combined configuration. A failing component preflight alone does not forbid a mechanically valid joint candidate.",
+            "Publication requires successful joint application, exact path/source correspondence, no changed Python syntax failure and mechanically valid joint knowledge preflight when requested. These are limited mechanical observations, not a whole build or runtime check.",
+            "Optional contract evidence concerns the combined overlay, not inferred runtime compatibility. Git objects may remain in the shared store; no target execution, active-checkout application, reviewed admission, commit, merge or release is authorized.",
         ],
     }
