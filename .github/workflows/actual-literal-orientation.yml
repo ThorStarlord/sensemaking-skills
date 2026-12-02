@@ -1,0 +1,103 @@
+name: Actual literal orientation comparison (execution branch only)
+on:
+  push:
+    branches: [claude/actual-literal-orientation-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-literal-orientation-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: "226f3ebbb97d578ae0d921d7168bb64e310f97d1"
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual committed orientation on clean and changed workspaces
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install click==8.5.1 PyYAML==6.0.4
+          test -z "$(git status --porcelain)"
+          git worktree add --detach "$RUNNER_TEMP/target" "67026d768ebfffb2adcd04a4d2ae1fa35252daba"
+          mkdir "$RUNNER_TEMP/orientation"
+          python - <<'PY'
+          import os, sys, subprocess, json, hashlib
+          from pathlib import Path
+          root = Path.cwd()
+          tmp = Path(os.environ["RUNNER_TEMP"])
+          target = tmp / "target"
+          out = tmp / "orientation"
+          base = "67026d768ebfffb2adcd04a4d2ae1fa35252daba"
+          historical = "584e883a2b22556edb66c32499942b1ffcb73277"
+          code = """
+          import sys,json
+          from sensemaking_skills.cli import cli
+          try:
+              cli.main(args=sys.argv[1:],prog_name="sensemaking-skills",standalone_mode=False)
+          finally:
+              print(json.dumps(sorted(k for k in sys.modules if k.startswith("sensemaking_skills"))),file=sys.stderr)
+          """
+          def git(*args):
+              return subprocess.check_output(["git","-C",str(target),*args])
+          def invoke(source,rev,tag,extra=()):
+              trace = out/(tag+".trace.json")
+              env = dict(os.environ,PYTHONPATH=str(source/"src"),PYTHONDONTWRITEBYTECODE="1",GIT_TRACE2_EVENT=str(trace))
+              args = ["semantic","workspace-orient","--repo",str(target),"--ref",rev,"--repository","actual-orientation",*extra,"--json"]
+              proc = subprocess.run([sys.executable,"-c",code,*args],cwd=target,env=env,capture_output=True,text=True,check=True)
+              payload=json.loads(proc.stdout)
+              loaded=json.loads(proc.stderr.strip().splitlines()[-1])
+              starts=[e.get("argv",[]) for e in map(json.loads,trace.read_text().splitlines()) if e.get("event")=="start"]
+              verbs=[v for args in starts for v in args if v in {"worktree","status","ls-files","ls-tree","diff","cat-file"}]
+              report={"case":tag,"revision":rev,"source":payload["source_checkout"],"tracked":payload["tracked_file_count"],"inspected":payload["inspected_file_count"],"module_count":len(loaded),"knowledge_modules":[n for n in loaded if n.endswith((".knowledge_sources",".knowledge_store",".knowledge_retrieval",".workspace_knowledge"))],"git_verbs":verbs}
+              print("ORIENTATION="+json.dumps(report))
+              (out/(tag+".json")).write_text(json.dumps({"payload":payload,"loaded":loaded,"report":report},indent=2))
+              return proc.stdout,payload,report
+          def projection(p):
+              return {k:v for k,v in p.items() if k not in {"source_scope","limits","source_checkout","workspace_context"}}
+          before = git("worktree","list","--porcelain")
+          expected = set(git("--no-replace-objects","ls-tree","-r","-z","--name-only",base).split(b"\x00"))-{b""}
+          a=invoke(target,base,"clean-base")
+          b=invoke(root,base,"clean-candidate")
+          c=invoke(root,base,"clean-literal",["--literal-tree"])
+          assert a[0]==b[0]
+          assert projection(b[1])==projection(c[1])
+          assert c[1]["tracked_file_count"]==len(expected)
+          assert c[1]["workspace_context"]["status"]=="NOT_ASSESSED"
+          assert not c[2]["knowledge_modules"] and not b[2]["knowledge_modules"]
+          assert not any(v in c[2]["git_verbs"] for v in ("worktree","status","ls-files","diff"))
+          # Actual earlier version of a consequential source file, in a
+          # disposable checkout; never modify either canonical source tree.
+          overlay=target/"src/sensemaking_skills/semantic_cli.py"
+          overlay.write_bytes(git("show",historical+":src/sensemaking_skills/semantic_cli.py"))
+          # The selected historical source predates the demand-site transformation.
+          original_status=git("status","--porcelain")
+          assert original_status
+          d=invoke(target,historical,"historical-base")
+          e=invoke(root,historical,"historical-candidate")
+          f=invoke(root,historical,"historical-literal",["--literal-tree"])
+          assert d[0]==e[0]
+          assert projection(e[1])==projection(f[1])
+          assert e[1]["source_checkout"]=="temporary_worktree"
+          assert "worktree" in e[2]["git_verbs"]
+          assert f[1]["source_checkout"]=="literal_commit_tree"
+          assert not any(v in f[2]["git_verbs"] for v in ("worktree","status","ls-files","diff"))
+          assert f[1]["workspace_context"]["status"]=="NOT_ASSESSED"
+          assert not f[2]["knowledge_modules"] and not e[2]["knowledge_modules"]
+          assert original_status==git("status","--porcelain")
+          assert before==git("worktree","list","--porcelain")
+          assert f[1]["tracked_file_count"]==len(set(git("--no-replace-objects","ls-tree","-r","-z","--name-only",historical).split(b"\x00"))-{b""})
+          print("RESULT: clean and off-ref default stdout identical; literal name projections equal; no status or worktree operations in literal mode; target unchanged.")
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-literal-tree-orientation
+          path: ${{ runner.temp }}/orientation/
+          retention-days: 14
