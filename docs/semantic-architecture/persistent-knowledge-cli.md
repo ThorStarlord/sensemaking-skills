@@ -1225,7 +1225,12 @@ Git evidence when assessing it later. Neither generating the proposal nor
 retrieving it establishes a beneficiary effect or comparative benefit.
 
 A new synthesis must remain `HYPOTHETICAL` or `NOT_ASSESSED`; claiming
-implementation requires ordinary reconciliation. The producer does not generate
+implementation requires ordinary reconciliation. Its possibility identity,
+and the optional value-prediction identity, must be absent at the cited
+historical revision, current committed target HEAD and in current
+index-tracked worktree knowledge. A staged removal from the working
+overlay is not permission to recreate a committed identity. This check
+does not reinterpret the historical evidence. The producer does not generate
 a candidate, rank possibilities, choose a goal, claim value or authorize work.
 The output is an `UNREVIEWED_DRAFT`; ordinary `knowledge-proposal-check` and Git
 review remain necessary. After review, existing `product-outline` and
@@ -1476,6 +1481,13 @@ current tracked worktree identity checks remain separate from historical
 committed evidence. The tracked-ID scan defaults to the common contained
 resolver, while an explicit resolver remains supported. Existing private
 producer helper names remain aliases for the shared source functions.
+The possibility and method-episode producers check their proposed claim
+identities against the historical evidence revision, current committed
+HEAD and index-tracked worktree knowledge separately, as the decision
+review producer does. Method `no_change` still creates no proposal.
+The current-revision read is for collision detection only; it does not
+substitute current claims for historical evidence or assess index-only,
+untracked or detached drafts, concurrent changes or global uniqueness.
 No snapshot is built or queried by this traversal and no proposal is
 automatically reviewed, accepted or promoted.
 
