@@ -50,7 +50,20 @@ sensemaking-skills semantic intervention-compose --repo . --ref "$base" \
 
 The actual question is whether a verified B-contributed call with explicit timeout can change its reported shape assessment without changing its own bytes, when A supplies the complementary declaration. Check both original Git source versions, call identity, both independently observed assessments, default joint-only behavior, identical detached output and unchanged active checkout. The inherited #1209 replay supplies the historical expected contrast, not evidence that this new composition path passed.
 
-REPLAY_RESULT_PLACEHOLDER
+### Observed result
+
+[Actual replay 46829220904](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46829220904) / job 143281814678: PASS. The execution-only branch runs the source pinned at `528a399d9436c578ad3ca5cfc06ed60f287a13da`. Two earlier attempts ([46828957709](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46828957709), [46829080307](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46829080307)) stopped at shell array quoting errors before the comparison; the wrapper was repaired, without weakening the assertions.
+
+| Component-to-joint comparison | Focus | Matched exact contributed calls | Changed assessments |
+| --- | --- | ---: | ---: |
+| A | `_git` | 9 | 0 |
+| A | `guarded_git_text` | 0 | 0 |
+| B | `_git` | 0 | 0 |
+| B | `guarded_git_text` | 4 | 3 |
+
+The three explicit timeout calls in B are SHAPE_MISMATCH (unexpected keyword timeout) in isolation and BINDABLE_BY_DECLARATION in the independent joint rehearsal. All 13 matched observations preserve full caller-file SHA-256 and reported syntax, with zero unmatched unique, unavailable or ambiguous reported occurrences in these four contrasts. The unchanged fourth B witness is not evidence that all calls bind. No runtime binding or target execution was established.
+
+The actual detached candidate reconstructs the three selected historical source paths, with one A and two B origins and exact Git before/after fingerprints. Both ordinary joint-only composition and opt-in triad composition write byte-identical output, SHA-256 `3ec3780c9ce7b7d6b8229026321726a3b14f013efcabca8216fd45c67d7fc857`, and the existing joint call-contract set compares equal. The ordinary output omits component-contract evidence. The no-nomination invocation refuses without writing a patch; all three reports preserve independent patch and BASE identities; active checkout identity and cleanliness are preserved. Knowledge preflight NOT_REQUESTED. These observations concern this actual disjoint historical slice, not every potential overlap, declaration, caller, or source revision. No new local unit/synthetic tests were run.
 
 ## Developmental consequence
 
