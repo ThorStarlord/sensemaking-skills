@@ -14,7 +14,7 @@ from typing import Any
 
 from .patch_rehearsal import (
     _MAX_FILES, _MAX_PATCH_BYTES, _CLAIM_OVERLAY_FILE_LIMIT, _check_candidate_filters,
-    _read_patch,
+    _read_patch, _apply_git, _patch_paths,
     _new_file_path, _require_unredirected_git_environment, _staged_text_patch,
     _verify_staged_scope, rehearse_patch,
 )
@@ -227,16 +227,56 @@ def construct_knowledge_intervention(
     }
 
 
+def _exclusive_component_patch(
+    root: Path, sha: str, raw: bytes, mode: dict[str, Any],
+    expected: dict[str, dict], retained_paths: list[str],
+) -> bytes:
+    """Extract a literal staged file partition, not a textual hunk merge."""
+    with temporary_commit_checkout(root, sha) as checkout:
+        checkout, tracked = verified_tracked_sources(checkout, sha)
+        options = dict(mode)
+        update = options.pop("knowledge_update", None)
+        if update is not None:
+            options.update(knowledge_proposal=update, existing_pack=True)
+        paths, added = _patch_paths(checkout, raw, tracked, sha, **options)
+        if set(paths) != set(expected) or added != {
+            path for path, row in expected.items() if row["change_kind"] == "ADDED"
+        }:
+            raise ValueError("component partition admission disagrees with rehearsal")
+        for path in paths:
+            if path not in added and (
+                hashlib.sha256(_source(checkout, tracked, path).read_bytes()).hexdigest()
+                != expected[path]["before_sha256"]
+            ):
+                raise ValueError("component partition BASE bytes disagree with rehearsal")
+        _apply_git(checkout, raw, "--index", "--check")
+        _apply_git(checkout, raw, "--index")
+        changes = changed_paths_since_indexed_ref(checkout, sha)
+        if (changes["paths"] != frozenset(paths)
+                or changes["staged"] != frozenset(paths)
+                or changes["unstaged"] or changes["untracked"]):
+            raise ValueError("component partition overlay differs from verified scope")
+        _verify_staged_scope(checkout, sha, paths, added)
+        tracked = set(filter(None, guarded_git_text(checkout, "ls-files", "-z").split("\0")))
+        for path in paths:
+            if (hashlib.sha256(_source(checkout, tracked, path).read_bytes()).hexdigest()
+                    != expected[path]["after_sha256"]):
+                raise ValueError("component partition candidate bytes disagree with rehearsal")
+        return _staged_text_patch(checkout, sha, retained_paths)
+
+
 def compose_interventions(
     *, repo: str | Path, ref: str, patch_a: str | Path, patch_b: str | Path,
     output_path: str | Path, knowledge_packs_a: tuple[str, ...] = (),
-    knowledge_packs_b: tuple[str, ...] = (), limit: int = 25,
+    knowledge_packs_b: tuple[str, ...] = (), shared_paths: tuple[str, ...] = (),
+    limit: int = 25,
     call_contract_focuses: tuple[str, ...] = (),
     include_unchanged_contract_consumers: bool = False,
 ) -> dict[str, Any]:
     """Construct a third candidate from two explicitly complementary patches.
 
-    This is a disjoint-file union, not an automatic merge of alternatives.
+    Disjoint-file union remains the default. Explicit identical non-pack
+    overlaps may be retained once; divergent file contents are never merged.
     An independently incomplete knowledge proposal can become admissible
     in a joint configuration; no side's preflight is inherited by the union.
     """
@@ -252,6 +292,13 @@ def compose_interventions(
     if sha != ref:
         raise ValueError("intervention composition BASE identity disagrees")
     output = _external_output(root, Path(output_path))
+
+    if (len(shared_paths) > _MAX_FILES
+            or len({path.casefold() for path in shared_paths}) != len(shared_paths)
+            or any(not _literal_path(path)
+                   or path.casefold().startswith(".sensemaking/knowledge/")
+                   for path in shared_paths)):
+        raise ValueError("shared paths require distinct literal non-knowledge file paths")
 
     packs = knowledge_packs_a + knowledge_packs_b
     if (len(packs) > _MAX_FILES
@@ -276,11 +323,11 @@ def compose_interventions(
     left, right = (_read_patch(Path(path).expanduser()) for path in (patch_a, patch_b))
     if left == right:
         raise ValueError("composition requires two distinct patches")
-    # Preserve the captured patch bytes; only a separating newline may be
-    # supplied. Git and exact source fingerprints, not diff concatenation,
-    # establish the meaning of the resulting candidate.
+    # Preserve the captured patch bytes in the disjoint case; only a
+    # separating newline may be supplied. Explicit overlap instead requires
+    # a verified Git-generated exclusive partition below.
     combined = left + (b"" if left.endswith(b"\n") else b"\n") + right
-    if len(combined) > _MAX_PATCH_BYTES:
+    if not shared_paths and len(combined) > _MAX_PATCH_BYTES:
         raise ValueError("combined patch exceeds the 256 KiB bound")
 
     def verified_files(report: dict, raw: bytes) -> dict:
@@ -317,12 +364,34 @@ def compose_interventions(
         b, files_b = rehearse("b", right, knowledge_packs_b)
         if a["repository"] != b["repository"]:
             raise ValueError("component rehearsal repository identity disagrees")
-        if set(path.casefold() for path in files_a) & set(path.casefold() for path in files_b):
+        overlap = set(files_a) & set(files_b)
+        if not shared_paths and (set(path.casefold() for path in files_a)
+                                 & set(path.casefold() for path in files_b)):
             raise ValueError("composition requires disjoint file paths; author an explicit merged patch instead")
+        if overlap != set(shared_paths):
+            raise ValueError("nominated shared paths must equal the complete exact overlap")
         expected = {**files_a, **files_b}
         if (len(expected) > _MAX_FILES
                 or len({path.casefold() for path in expected}) != len(expected)):
             raise ValueError("combined patch requires at most eight distinct non-ambiguous paths")
+        if overlap:
+            a_only = set(files_a) - overlap
+            b_only = sorted(set(files_b) - overlap)
+            if not a_only or not b_only:
+                raise ValueError("shared-foundation composition requires a distinct contribution from each side")
+            if any(files_a[path][key] != files_b[path][key]
+                   for path in overlap
+                   for key in ("before_sha256", "after_sha256", "change_kind")):
+                raise ValueError("shared paths must have identical exact source versions and change kinds")
+            # Independently re-materialize the captured B bytes, then let Git
+            # extract its exclusive path partition. The full union still has
+            # to reproduce every independently rehearsed path exactly.
+            exclusive_b = _exclusive_component_patch(
+                root, sha, right, mode(knowledge_packs_b), files_b, b_only,
+            )
+            combined = left + (b"" if left.endswith(b"\n") else b"\n") + exclusive_b
+            if len(combined) > _MAX_PATCH_BYTES:
+                raise ValueError("combined patch exceeds the 256 KiB bound")
         joint, actual = rehearse(
             "joint", combined, packs,
             call_contract_focuses=call_contract_focuses,
@@ -349,8 +418,11 @@ def compose_interventions(
     if validation == "MECHANICALLY_VALID":
         checked = joint.get("candidate_knowledge_set") or joint["candidate_knowledge"]
         groups: dict[str, list[str]] = {"A": [], "B": [], "UNCHANGED_BASE": []}
+        if overlap:
+            groups["SHARED"] = []
         for path in sorted(set(checked["validation"]["local_evidence_paths_checked"])):
-            origin = "A" if path in files_a else "B" if path in files_b else "UNCHANGED_BASE"
+            origin = ("SHARED" if path in overlap else "A" if path in files_a
+                      else "B" if path in files_b else "UNCHANGED_BASE")
             groups[origin].append(path)
         evidence_origins = {
             "status": "OBSERVED_PATH_ORIGINS",
@@ -377,8 +449,9 @@ def compose_interventions(
         "joint_preflight": validation, "python_syntax_failed_paths": syntax_failed,
         "joint_evidence_origins": evidence_origins,
         "source_versions_verified": True,
+        **({"shared_paths": sorted(overlap)} if overlap else {}),
         "path_origins": [
-            {"path": path, "component": "A" if path in files_a else "B",
+            {"path": path, "component": "SHARED" if path in overlap else "A" if path in files_a else "B",
              "before_sha256": row["before_sha256"], "after_sha256": row["after_sha256"]}
             for path, row in sorted(actual.items())
         ],
@@ -386,8 +459,11 @@ def compose_interventions(
         "active_checkout_changed": False, "candidate_bytes_indexed": False,
         "semantic_truth_established": False, "action_authorized": False,
         "limits": [
-            "Explicit disjoint-file union, not same-file merge, compatibility proof, automatic design selection or semantic synthesis.",
+            ("Explicit shared non-knowledge file versions retained once; no same-file divergent merge, compatibility proof, automatic design selection or semantic synthesis."
+             if overlap else
+             "Explicit disjoint-file union, not same-file merge, compatibility proof, automatic design selection or semantic synthesis."),
             "Three independently admitted disposable rehearsals on one exact BASE; the joint patch must preserve every component source version. Component preflights do not establish joint validity.",
+            *(["Shared paths must equal the full overlap and have identical before/after bytes and change kinds, with a distinct contribution from each side. B-only patch bytes are extracted from an additional independently verified disposable index; the original B operand remains separately reported. SHARED is exact source origin, not semantic independence or suitability for retention."] if overlap else []),
             "Source-only structural mode excludes knowledge changes. Nominated knowledge packs are preflighted jointly in the combined configuration. A failing component preflight alone does not forbid a mechanically valid joint candidate.",
             "Publication requires successful joint application, exact path/source correspondence, no changed Python syntax failure and mechanically valid joint knowledge preflight when requested. These are limited mechanical observations, not a whole build or runtime check.",
             "Joint evidence origins partition only the successful preflight's checked local paths by the exact changed-file scope, with up to limit paths per group. Unchanged BASE means not changed by either component, not stale or insufficient; no claim-specific authority, behavioral or semantic adequacy is established.",
