@@ -86,6 +86,18 @@ compose selectively, or yield to direct reasoning or the existing bounded
 references. Neither creates a strategic stage, new authority or a compulsory
 artifact. Return substantive intellectual results to the active agent.
 
+**Generative Architecture Synthesis, Situational Diagnosis and Priority Framing.**
+Use [Architecture Synthesis](../architecture-synthesis/SKILL.md) for substantial
+coherent construction from concrete activities, independent responsibilities
+and interacting mechanisms. Use [Situational Diagnosis](../situational-diagnosis/SKILL.md)
+for substantial explanatory inquiry into actual events, causal mechanisms,
+observation boundaries and misleading representations. Use
+[Priority Framing](../priority-framing/SKILL.md) when the basis of value,
+sufficiency, competing ends or developmental priority itself needs development.
+Each provides substantive intellectual instruments and worked cases, not a
+mandatory stage. Use a bounded reference, direct work, or a contracted
+specialist when that is the actual responsibility. No new authority follows.
+
 **Divergent expressions.** Preserve questions, frames and incomplete
 expressions before assigning enduring possibility identities. For a bounded
 divergent inquiry, the conditional reference in section 9 supplies those

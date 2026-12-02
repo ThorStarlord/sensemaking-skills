@@ -242,6 +242,14 @@ substantive objections, not a required attack list.
 
 ## 5. Architecture Synthesis — a coherent product-and-technical proposal
 
+For substantial domain-general construction, the
+[Architecture Synthesis Skill](../../architecture-synthesis/SKILL.md)
+provides separating-case abstraction, operative exchanges, cross-scale
+coherence and worked syntheses. This bounded product/technical reference
+and the existing contracted architectural-synthesis procedure remain
+available independently. Do not require both or create an artifact
+merely because a Skill is available.
+
 **Trigger:** the goal and scope are grounded and the current decision calls for a coherent proposed solution rather than further unconstrained possibility generation. Option comparisons, consequence analysis and meaningful critique inform this proposal, but need not be redone when already adequate.
 
 **Do this:**
