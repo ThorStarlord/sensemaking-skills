@@ -25,6 +25,7 @@ profiles:
       - priority-framing
       - generative-understanding
       - adversarial-review
+      - failure-mode-review
       - implementation-planning
       - reflective-learning
       - possibility-consolidation

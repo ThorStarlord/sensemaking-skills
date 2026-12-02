@@ -252,14 +252,15 @@ For substantial intellectual inquiry, explicitly invoke the specialized
 [`priority-framing`](skills/priority-framing/SKILL.md),
 [`generative-understanding`](skills/generative-understanding/SKILL.md),
 [`adversarial-review`](skills/adversarial-review/SKILL.md),
+[`failure-mode-review`](skills/failure-mode-review/SKILL.md),
 [`implementation-planning`](skills/implementation-planning/SKILL.md),
 [`reflective-learning`](skills/reflective-learning/SKILL.md), or
 [`possibility-consolidation`](skills/possibility-consolidation/SKILL.md) Skill,
 or request the relevant method through `using-sensemaking`.
-These eleven experimental Skills develop substantive intellectual results
+These twelve experimental Skills develop substantive intellectual results
 through selectively loaded instruments and worked applications: possibilities,
 consequences, judgment, architecture, diagnosis, values, understanding,
-challenge, construction planning, learning and consolidation. All eleven
+challenge, corrective inquiry, construction planning, learning and consolidation. All twelve
 are available in both installation profiles. They are not additional repository
 controllers, automatic routes, mandatory stages, or native support claims.
 
@@ -286,6 +287,7 @@ command, installation profile, router or fixed sequence is required.
 | Convergent Reassessment of the prior comparison | Do the new consequences change our judgment? Revised or reaffirmed preference with historical provenance. |
 | Generative Understanding of this phenomenon | What deeper relationship makes it intelligible? Productive concept, explanation or new question. |
 | Adversarial Review of this proposal | What could invalidate or strengthen it? Grounded objections, responses and possible refinements. |
+| Failure Mode Review of this outcome | What produces the undesirable result and how could we correct it? Causal contrast, corrective response and its limits. |
 | Architecture Synthesis of these supported conclusions | How can the parts make a coherent whole that enables meaningful activity? Concrete integrated design, not approval or automatic PRD. |
 | Implementation Planning for the authorized outcome | What changes realize it? Work plan, dependencies and verification. |
 | Compare implementation priorities for authorized changes | Which concrete responsibility should proceed first? A warranted ordering under current authority. |

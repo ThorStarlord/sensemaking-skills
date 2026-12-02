@@ -567,3 +567,17 @@ backlog, selected Level-3 path or Level-4 revision. Review the current
 reconciliation and relevant sources at the time of selection; no protected
 authority, release, implementation, other-repository write or independent
 qualification follows from this documentation.
+
+### Critical and corrective intelligence
+
+The owner-authorized [Adversarial Review](../skills/adversarial-review/SKILL.md)
+extension and [Failure Mode Review](../skills/failure-mode-review/SKILL.md)
+experimental package develop different intellectual results: consequential
+challenge and reconstructive response versus understanding failure-producing
+mechanisms and corrective intervention. See the [source-grounded workpiece](normal-use/2026-12-02-generative-critical-and-corrective-intelligence.md)
+for engineering, game and narrative applications. Reuse Situational Diagnosis,
+Reflective Learning and the existing normal-use failure vocabulary where useful.
+The symmetric dangers of uncritical construction and excessive review do not
+justify a compulsory critic or automatic detector. Judge the capability through
+changed understanding and concrete work, not the number of objections or records.
+No empirical improvement or new strategic direction is established.

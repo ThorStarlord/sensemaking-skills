@@ -105,6 +105,8 @@ Match the consumption boundary to the warranted responsibility and its result:
   For productive conceptual understanding use
   [Generative Understanding](../../generative-understanding/SKILL.md);
   for substantial critique use [Adversarial Review](../../adversarial-review/SKILL.md);
+  for failure mechanisms and corrective interventions use
+  [Failure Mode Review](../../failure-mode-review/SKILL.md);
   for coherent realization use [Implementation Planning](../../implementation-planning/SKILL.md);
   for consequential experience and transfer use
   [Reflective Learning](../../reflective-learning/SKILL.md);
