@@ -1,0 +1,74 @@
+name: Actual generative transformation (execution branch only)
+on:
+  push:
+    branches: [claude/actual-generative-transformation-staged-extraction-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-generative-transformation-staged-extraction-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE: "a982f58885b0aae3820520ce1bc8f59ea7a67f95"
+      BASE: "6a89e6cd7c1e138f7e04cbcd16c90b03b421f73e"
+      TARGET: "0521788a1882954838d8f86b345fa382e7e0f768"
+      DIR: "src/sensemaking_skills/semantic_architecture"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Construct and compare historical architectural stages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          test -z "$(git status --porcelain)"
+          mkdir "$RUNNER_TEMP/transformation"
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          base, target, directory = (os.environ[k] for k in ("BASE","TARGET","DIR"))
+          out = Path(os.environ["RUNNER_TEMP"]) / "transformation"
+          def p(name): return directory + "/" + name + ".py"
+          builder, access, caller, intermediate, store, architecture = map(p, ("knowledge_sources","source_access","refactor_preview","source_relationships","knowledge_store","knowledge_architecture"))
+          stages = {
+              "A": [caller],
+              "D": [builder, access],
+              "C": [builder, access, caller, intermediate],
+              "B": [builder, access, caller, intermediate, store, architecture],
+          }
+          pairs = ((caller,builder),(caller,access),(access,builder),(store,builder))
+          for name, paths in stages.items():
+              raw = subprocess.check_output(["git","diff","--no-ext-diff","--no-textconv","--no-renames",base,target,"--",*paths])
+              (out / (name+".patch")).write_bytes(raw)
+          # Compare alternatives as actual detached proposals on the same committed base.
+          # This is a source inquiry, not execution of any historical target code.
+          for left,right in (("A","C"),("D","C"),("C","B")):
+              args=["sensemaking-skills","semantic","patch-rehearsal-contrast","--repo",".","--ref",base,"--patch-a",str(out/(left+".patch")),"--patch-b",str(out/(right+".patch")),"--limit","80","--json"]
+              if access in stages[left]: args.append("--allow-source-additions-a")
+              if access in stages[right]: args.append("--allow-source-additions-b")
+              for pair in pairs: args.extend(("--source-route",*pair))
+              report=json.loads(subprocess.check_output(args))
+              (out/(left+"-"+right+".json")).write_text(json.dumps(report,indent=2))
+              result = {"comparison":left+"-"+right,"base":report["base_ref"],"candidates":{},"routes":report["source_route_contrast"]}
+              for name,side in ((left,"candidate_a"),(right,"candidate_b")):
+                  row=report[side]
+                  rs=row["candidate_source_routes"]
+                  result["candidates"][name]={"sha":row["patch_sha256"],"changed_python":rs["changed_python_sources"],"routes":[{"from":r["from_path"],"to":r["to_path"],"status":r["candidate"]["status"],"witness":[{"from":e["from_path"],"to":e["to_path"],"origin":e.get("source_origin"),"sha":e.get("source_sha256")} for e in (r["candidate"]["result"] or {}).get("route",[])]} for r in rs["routes"]]}
+              print("ACTUAL_TRANSFORMATION="+json.dumps(result,separators=(",",":")))
+          PY
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-generative-transformation
+          path: ${{ runner.temp }}/transformation/
+          retention-days: 14
