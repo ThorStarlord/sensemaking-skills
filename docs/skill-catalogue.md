@@ -4,7 +4,7 @@
 selection rule. It is subordinate to each Skill's own `skills/<name>/SKILL.md`,
 `docs/system-capability-atlas-v1.md`, and `docs/canonical-vocabulary.yaml`.
 
-The repository ships 58 Skills under `skills/`. This page says what each one
+The repository ships 63 Skills under `skills/`. This page says what each one
 is for and how visible it should normally be. Per the operating discipline,
 **choose the responsibility first, then the Skill**; a Skill's existence is not
 a reason to invoke it.
@@ -78,6 +78,11 @@ shipped
 | `architecture-synthesis` | Specialized experimental generative construction: coherent arrangements, operative exchanges, cross-scale integration and developmental architecture; proposed design, not approval. |
 | `situational-diagnosis` | Specialized experimental explanatory inquiry: reconstruct actual situations, distinguish evidence from the event, contrast mechanisms and locate consequential boundaries. |
 | `priority-framing` | Specialized experimental value inquiry: develop beneficiary ends, interacting values, sufficiency, aspiration and developmental criteria; no ranking or adoption implied. |
+| `generative-understanding` | Specialized experimental intellectual capability: develop productive explanations, conceptual distinctions and analogical understanding; no mandatory workflow or action authority. |
+| `adversarial-review` | Specialized experimental intellectual capability: challenge consequential claims and designs through grounded objections and generative responses; no mandatory workflow or action authority. |
+| `implementation-planning` | Specialized experimental intellectual capability: develop coherent construction trajectories, intermediate value and dependencies; no mandatory workflow or action authority. |
+| `reflective-learning` | Specialized experimental intellectual capability: develop conditional understanding and future intellectual repertoire from actual experience; no mandatory workflow or action authority. |
+| `possibility-consolidation` | Specialized experimental intellectual capability: reconcile distinct possibilities, shared foundations and complementary contributions; no mandatory workflow or action authority. |
 | `strategic-repository-analysis` | Model current capability state and compare construction paths; name the decision-changing uncertainty. |
 | `strategic-repository-reconciliation` | Reconcile returned evidence against a prior analysis without automatic strategy mutation. |
 | `multi-repository-strategic-analysis` | Level-3 analysis over an explicitly selected repository set. |
@@ -95,7 +100,7 @@ shipped
 
 This domain is shipped for explicit product-management work but is not part of the default repository-engineering cognitive surface. Contracts in
 `docs/product-management/`, manifests in `skill-manifests/pm/`. Every setup target
-installs these Skills with the rest of the 58 unless `--profile entrypoint` is given.
+installs these Skills with the rest of the 63 unless `--profile entrypoint` is given.
 `--include product-management` adds them to that profile.
 
 | Group | Skills |

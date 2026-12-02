@@ -23,6 +23,11 @@ profiles:
       - architecture-synthesis
       - situational-diagnosis
       - priority-framing
+      - generative-understanding
+      - adversarial-review
+      - implementation-planning
+      - reflective-learning
+      - possibility-consolidation
       - strategic-repository-reconciliation
       - strategic-sensemaking-loop
       - multi-repository-strategic-analysis

@@ -109,6 +109,11 @@ skill_inventory:
     - architecture-synthesis
     - situational-diagnosis
     - priority-framing
+    - generative-understanding
+    - adversarial-review
+    - implementation-planning
+    - reflective-learning
+    - possibility-consolidation
 
 claims:
   - id: campaign-integrity
