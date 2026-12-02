@@ -933,12 +933,24 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--decision-focus", required=True, help="Exact Git-authored BASE decision claim")
     @click.option("--claim-set-evidence", multiple=True,
                   help="Optional 2..8 distinct exact BASE claims assessed independently for both patches")
+    @click.option("--knowledge-proposal-a", help="One new direct candidate A knowledge pack")
+    @click.option("--knowledge-proposal-b", help="One new direct candidate B knowledge pack")
+    @click.option("--knowledge-update-a", help="One existing direct candidate A knowledge pack")
+    @click.option("--knowledge-update-b", help="One existing direct candidate B knowledge pack")
+    @click.option("--knowledge-pack-a", multiple=True, help="Candidate A joint co-design: 2..8 explicit packs")
+    @click.option("--knowledge-pack-b", multiple=True, help="Candidate B joint co-design: 2..8 explicit packs")
+    @click.option("--allow-source-additions-a", is_flag=True, help="Candidate A bounded source additions only")
+    @click.option("--allow-source-additions-b", is_flag=True, help="Candidate B bounded source additions only")
     @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
     @click.option("--json", "output_json", is_flag=True)
     def semantic_patch_rehearsal_contrast(
         repo_dir: Path, ref: str, patch_a: Path, patch_b: Path,
         possibility: str, decision_focus: str, claim_set_evidence: tuple[str, ...],
         limit: int, output_json: bool,
+        knowledge_proposal_a: str | None, knowledge_proposal_b: str | None,
+        knowledge_update_a: str | None, knowledge_update_b: str | None,
+        knowledge_pack_a: tuple[str, ...], knowledge_pack_b: tuple[str, ...],
+        allow_source_additions_a: bool, allow_source_additions_b: bool,
     ) -> None:
         """Contrast two actual patch candidates under one BASE decision and possibility."""
         from .prospective_contrast import rehearse_intervention_contrast
@@ -948,6 +960,11 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 repo=repo_dir, ref=ref, patch_a=patch_a, patch_b=patch_b,
                 possibility=possibility, decision_focus=decision_focus,
                 claim_evidence_set=claim_set_evidence, limit=limit,
+                knowledge_proposal_a=knowledge_proposal_a, knowledge_proposal_b=knowledge_proposal_b,
+                knowledge_update_a=knowledge_update_a, knowledge_update_b=knowledge_update_b,
+                knowledge_pack_set_a=knowledge_pack_a, knowledge_pack_set_b=knowledge_pack_b,
+                allow_source_additions_a=allow_source_additions_a,
+                allow_source_additions_b=allow_source_additions_b,
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc

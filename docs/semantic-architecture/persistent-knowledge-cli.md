@@ -2536,6 +2536,39 @@ generic review records and definition inventories; use the ordinary rehearsal
 to recover them. No sharing verification across candidate contexts, ranking,
 runtime behavior, semantic reconsideration or action authorization.
 
+A decision can instead compare two explicit *source-and-knowledge* designs.
+Each side independently selects at most one existing structural mode:
+
+- `--knowledge-proposal-a PATH` / `--knowledge-proposal-b PATH`: one new pack.
+- `--knowledge-update-a PATH` / `--knowledge-update-b PATH`: one existing pack.
+- Repeat `--knowledge-pack-a PATH` or `--knowledge-pack-b PATH` for 2..8 joint packs on that side.
+- `--allow-source-additions-a` / `--allow-source-additions-b`: bounded source additions without pack changes.
+
+For example, compare two implementations that require different knowledge changes,
+or a co-designed candidate with an ordinary source-only intervention:
+
+```bash
+sensemaking-skills semantic patch-rehearsal-contrast --repo . --ref BASE_SHA \
+  --patch-a a.patch --patch-b b.patch --possibility poss:ID \
+  --decision-focus decision:ID \
+  --knowledge-proposal-a .sensemaking/knowledge/new-a.json \
+  --knowledge-update-b .sensemaking/knowledge/existing-b.json --json
+```
+
+The same shared BASE operands and bounds apply; candidate-specific pack
+nominations, exact path changes, and knowledge preflight results remain
+separate. Structural path rows include the existing rehearsal change kind
+and may have an absent BASE preimage. The `candidate_a` / `candidate_b`
+objects retain their own `candidate_knowledge`, `candidate_knowledge_set` or
+`candidate_source_additions` result when requested, including disposable-index
+and Git-object disclosures. An absent preflight is not a failing preflight;
+`NOT_VALIDATED` includes unavailable checks. Compare the actual proposal
+scopes, evidence and reasons, not just status labels. Candidate knowledge
+never enters the BASE index, and the comparison cannot choose or promote a
+candidate. All ordinary rehearsal safety bounds remain; no deletion, rename,
+copy, binary, mode or prohibited path expansion. The default text-patch
+invocation retains its prior payload.
+
 ### Opt-in focal behavioral contract rehearsal
 
 ```bash
