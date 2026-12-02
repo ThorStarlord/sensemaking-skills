@@ -354,6 +354,24 @@ direct route or a meaningful ending remains legitimate. These are
 authored intellectual results, not established preferences or independent
 comparative evidence. No new standalone Skill, runtime or goal authority.
 
+### Transformative Design through concrete construction
+
+Rather than first adding a new method package, the next development episode
+changed a real product relationship: the existing paired developmental
+intervention contrast now permits independent source/knowledge co-design
+on each side of a comparison. The original committed intent and reviewed
+knowledge are shared, while candidate implementations, candidate pack
+nominations and their evidence remain independent. See the
+[paired contrast CLI](semantic-architecture/persistent-knowledge-cli.md#paired-developmental-intervention-contrast)
+and the existing Transformative Design profile. The
+[actual construction record](../artifacts/history/2026-12-01-transformative-design-paired-codesign.md)
+reports three successful historical comparisons with scoped mechanical
+preflight evidence. The design-derived method
+insight is to distinguish invariant common conditions from conditions that
+must vary together with each proposed intervention. This is a bounded
+construction, not a new controller, general design method framework,
+automatic selection or independent cognitive qualification.
+
 ## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains
