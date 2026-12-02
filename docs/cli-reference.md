@@ -197,7 +197,9 @@ dynamic strings/calls and name collisions block the patch.
 For a directed architectural source inquiry between two known tracked Python
 files, `sensemaking-skills semantic source-route --repo . --ref HEAD --from-path FILE --to-path FILE --json`
 finds one bounded import-candidate witness using exact committed AST source.
-It reports edge lines, source digests, ambiguity and search bounds; it is not
+It inventories the literal Git tree and reads reached regular blobs directly,
+without a temporary checkout. It reports edge lines, blob identities, source
+digests, ambiguity and search bounds; it is not
 a runtime dependency, impact or absence-of-coupling verdict. Add
 `--base-ref OLD` to compare the same question at two exact commits, with
 separate endpoint and search status for each revision. A missing endpoint or

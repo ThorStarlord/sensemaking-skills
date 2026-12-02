@@ -160,3 +160,7 @@ subagents, native-host use, other-repository mutation, publication
 release, author ratification or field observation. Further
 refinement should occur through consequential real use, not
 mandatory evaluation administration.
+
+## Returned parallel architecture evidence
+
+During Skill construction, [#1210](https://github.com/ThorStarlord/sensemaking-skills/pull/1210) merged at `a42a3f49dc755ca6de30755b48fcf7ce7b4c3bb5`. Its [workpiece and actual replay](2026-12-02-generative-architectural-intelligence-committed-route.md) show nine historical route inquiries retaining their prior observations apart from explicit source basis and identity additions, reducing 13 temporary checkout acquisitions to zero and using 31 direct regular blob reads. The #1207 definition query remained identical. The new Architecture Synthesis worked case develops the actual arrangement: immutable tree membership and reached source bytes are different evidence resources; share bounded literal acquisition without coupling interpretations, retaining broad and mutable-checkout mechanisms for their different obligations. The insight refines the existing separating-case, subtraction and developmental architecture instruments. These exact hosted results are not independent cognitive benefit, global performance proof, or permission to migrate unrelated consumers. Concurrent source changes preserved in the integration merge.

@@ -160,3 +160,11 @@ change, the narrow route cannot supply the evidence. A larger
 unified review would not be a stronger design merely because
 it contains more context. This is an actual source-grounded
 choice, not a universal performance claim.
+
+## 5. Actual developmental architecture — acquire only the reached objects
+
+Concurrent #1210 developed the #1207 literal-blob reader into a shared lower-level source-access responsibility. A route inquiry needs committed Python module membership and the bytes of reached nodes, not a working filesystem representation of every file. Separate exact tree metadata from demand-driven blob acquisition; preserve bounded BFS, ambiguity, hop limits and incomplete-negative semantics. A verified blob reader supplies both the narrow definition and route consumers without merging their interpretations. Rich review, snapshot construction and patch rehearsal keep their independent acquisition requirements.
+
+Actual historical run 46826092342 passed all nine route inquiries with old results preserved apart from intentional source-basis and identity additions. Temporary checkout acquisitions fell from 13 to zero; 31 reached direct blob reads replaced 31 checkout parses (the blobs are still parsed). The earlier named-definition inquiry returned identical full output. These are bounded observations, not general performance or import-resolution proof. A cached checkout is a strong alternative when normalized checkout bytes are needed; retaining it solely for a literal committed route would manage an accidental dependency.
+
+New synthesis insight: **the acquisition architecture can be determined by the intellectual obligation of the consumer rather than by a shared environment**. Re-exercise on #1209: a common declaration relationship does not require common evidence origin. In both cases, isolate what truly must be shared and let independent operands retain their own acquisition/interpretation contract. Do not turn this into a universal new source layer or presume every consumer can migrate. A genuinely different source question may require materialization.
