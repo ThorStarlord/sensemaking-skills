@@ -233,6 +233,47 @@
         "scope": "Actual fixed-target source and audit replay, execution-only wrapper c60dd5f0; qualified historical review citation basis and prior-output compatibility.",
         "claim_ceiling": "No independent cognitive effect, later recall, cost comparison, general malformed/omitted citation behavior or automatic decision revision."
       }
+    },
+    {
+      "id": "cap:possibility-method-identity-continuity",
+      "kind": "capability",
+      "statement": "Possibility and method-episode producers qualify proposed claim identity against the historical evidence revision, exact current committed HEAD and current index-tracked worktree packs separately. When historical source equals HEAD they reuse the existing projection. Historical inputs remain independent of destination availability; staged removal of a committed record does not permit recreating its identity.",
+      "epistemic_status": "declared",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/possibility_synthesis.py",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-adaptive-intellectual-development-actual-transfer.md",
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "scope": "Existing explicit record producers, including optional value prediction and method lesson identities; no_change remains proposal-free. Existing committed source traversal and tracked guard reused.",
+        "claim_ceiling": "Producer collision refusal only, not semantic equivalence, global uniqueness, reviewed admission, concurrent or index-only collision protection."
+      }
+    },
+    {
+      "id": "observation:actual-possibility-method-identity-continuity-20261202",
+      "kind": "observation",
+      "statement": "Actual hosted run 46807568691 at 1b5773c1 replayed archived capability-origin possibility and guarantee-preserving composition method episodes. Old/new legitimate historical proposal payloads and bytes matched; both old/new rejected mature clean targets. When each actual committed pack was staged for removal, old code created the same existing claim IDs and new code refused before writing. Disposable targets were restored.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-12-02-adaptive-intellectual-development-actual-transfer.md",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-adaptive-intellectual-development-actual-transfer.md",
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ],
+      "attributes": {
+        "source_revision": "1b5773c157e89cdd87457c66066eace4455e9418",
+        "scope": "Two archived detached proposal replays on fixed exact historical and mature targets with actual tracked episode/evidence bytes; execution-only wrapper c99da803.",
+        "claim_ceiling": "Scoped reproduced duplicate-proposal creation and refusal, not an observed ordinary-use incident, independent cognitive effect, measured cost benefit or exhaustive collision protection."
+      }
     }
   ],
   "relations": [
@@ -568,6 +609,51 @@
         "file:docs/semantic-architecture/persistent-knowledge-cli.md",
         "file:.sensemaking/knowledge/decision-reviews.json",
         "file:.sensemaking/knowledge/consequence-assessments.json"
+      ]
+    },
+    {
+      "id": "rel:possibility-method-identity-review-precedent",
+      "subject": "cap:possibility-method-identity-continuity",
+      "predicate": "references",
+      "object": "cap:review-identity-continuity",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-adaptive-intellectual-development-actual-transfer.md",
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:possibility-method-identity-goal",
+      "subject": "cap:possibility-method-identity-continuity",
+      "predicate": "serves_goal",
+      "object": "goal:longterm-stewardship",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-adaptive-intellectual-development-actual-transfer.md",
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
+      ]
+    },
+    {
+      "id": "rel:actual-possibility-method-identity",
+      "subject": "observation:actual-possibility-method-identity-continuity-20261202",
+      "predicate": "references",
+      "object": "cap:possibility-method-identity-continuity",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-02-adaptive-intellectual-development-actual-transfer.md",
+        "file:artifacts/history/2026-11-29-developmental-option-revaluation-review-identity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/method_adaptation.py",
+        "file:src/sensemaking_skills/semantic_architecture/authored_identity.py",
+        "file:docs/semantic-architecture/persistent-knowledge-cli.md"
       ]
     }
   ]

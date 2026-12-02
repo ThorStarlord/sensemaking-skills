@@ -108,6 +108,18 @@ allow. Record the actual target result separately from the source precedent;
 a successful transfer of a technical principle is not automatically transfer
 of a method. A rejection or useful unchanged application is a valid result.
 
+When a prior distinction is the useful transferable result, identify
+the role each operand played in that judgment and its different role in
+the receiving decision. Ask for a concrete configuration where conflating
+those roles changes the outcome. For example, an exact historical source
+supports an authored possibility or lesson but cannot establish current
+destination identity availability; a staged removal can conceal an
+existing committed identity. Preserve the historical evidence, inspect the
+destination separately and reuse an already qualified operand only if
+its role and identity still suffice. The transferred result can warrant
+a small repair without an additional method, trial or retained episode.
+Skip when direct reasoning already resolves the question.
+
 Where a target adaptation reveals a previously hidden assumption in the
 source method, return it as a conditional candidate for shared development
 rather than silently revising the original or generalizing from one example.
