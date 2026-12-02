@@ -1,0 +1,159 @@
+name: Actual committed route architecture (execution branch only)
+on:
+  push:
+    branches: [claude/actual-committed-route-architecture-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-committed-route-architecture-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SOURCE: "047c949204546248786585ba1631cce7d57d48d3"
+      OLD: "4033df69b63db4489b0fb1d50adef88572208888"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Revisit the actual architectural extraction and prior definition inquiry
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          test -z "$(git status --porcelain)"
+          mkdir "$RUNNER_TEMP/old-source"
+          git archive "$OLD" src | tar -x -C "$RUNNER_TEMP/old-source"
+          cat > "$RUNNER_TEMP/observe.py" <<'PY'
+          import json, os, subprocess, time
+          from pathlib import Path
+          from sensemaking_skills.semantic_architecture import source_relationships as sr
+          from sensemaking_skills.semantic_architecture import possibility_revisit as pr
+          root = Path.cwd()
+          variant = os.environ["VARIANT"]
+          assert Path(sr.__file__).is_relative_to(Path(os.environ["EXPECTED_SOURCE"]).resolve()), sr.__file__
+          counts = {"temporary_checkouts": 0, "checkout_parse_calls": 0, "direct_blob_reads": 0}
+          def instrument(owner, name, counter):
+              original = getattr(owner, name)
+              def observe(*args, **kwargs):
+                  counts[counter] += 1
+                  return original(*args, **kwargs)
+              setattr(owner, name, observe)
+          instrument(sr, "temporary_commit_checkout", "temporary_checkouts")
+          instrument(sr, "_parse", "checkout_parse_calls")
+          if variant == "new":
+              instrument(sr, "read_committed_blob", "direct_blob_reads")
+          def measure(operation):
+              for k in counts:
+                  counts[k] = 0
+              start = time.perf_counter()
+              output = operation()
+              return {"output": output, "counts": dict(counts), "elapsed_s": time.perf_counter() - start}
+          base = "6a89e6cd7c1e138f7e04cbcd16c90b03b421f73e"
+          target = "0521788a1882954838d8f86b345fa382e7e0f768"
+          p = "src/sensemaking_skills/semantic_architecture/"
+          src = p + "source_access.py"
+          builder = p + "knowledge_sources.py"
+          # These are the exact four consumers and query directions recorded in
+          # the November 27 architectural transformation workpiece.
+          consumers = [p + "source_relationships.py", p + "refactor_preview.py",
+                       p + "knowledge_architecture.py", p + "knowledge_store.py"]
+          cases = {}
+          for name in consumers:
+              key = Path(name).stem
+              cases[key + ":builder"] = measure(lambda: sr.build_source_route_comparison(
+                  root, base, target, name, builder))
+              out = cases[key + ":builder"]["output"]
+              assert out["base"]["status"] == "FOUND", out
+              assert out["target"]["status"] == "NO_ROUTE_FOUND_WITHIN_BOUNDS", out
+              assert out["comparison_status"] == "BASE_WITNESS_TARGET_NO_WITNESS_WITHIN_BOUNDS", out
+              cases[key + ":access"] = measure(lambda: sr.build_source_route_comparison(
+                  root, base, target, name, src))
+              out = cases[key + ":access"]["output"]
+              assert out["base"]["status"] == "ENDPOINT_UNAVAILABLE", out
+              assert out["target"]["status"] == "FOUND" and out["target"]["result"]["hop_count"] == 1, out
+              assert out["comparison_status"] == "NOT_COMPARABLE", out
+          cases["access:builder"] = measure(lambda: sr.build_source_route(root, target, src, builder))
+          assert cases["access:builder"]["output"]["status"] == "NO_ROUTE_FOUND_WITHIN_BOUNDS"
+          for case in cases.values():
+              def check_edges(out):
+                  for edge in out["route"]:
+                      raw = subprocess.check_output(["git", "show", out["target_ref"] + ":" + edge["from_path"]])
+                      import hashlib
+                      assert hashlib.sha256(raw).hexdigest() == edge["source_sha256"]
+                      if variant == "new":
+                          oid = subprocess.check_output(["git", "rev-parse", out["target_ref"] + ":" + edge["from_path"]], text=True).strip()
+                          assert oid == edge["source_git_object"]
+              out = case["output"]
+              if out["code"] == "SEMANTIC_SOURCE_ROUTE":
+                  check_edges(out)
+              else:
+                  for side in ("base", "target"):
+                      if out[side]["result"] is not None:
+                          check_edges(out[side]["result"])
+          # Exercise the previous retained #1207 authored question after moving
+          # its byte acquisition into the shared lower-level source owner.
+          retrieval = p + "knowledge_retrieval.py"
+          previous = measure(lambda: pr.build_candidate_reconsiderations(
+              root, "4f42763a116c88993102bd6b6dff5c0a73e1bb59",
+              "b0051b4dc2bf582bc4cf45a7084d00121c45126e", [retrieval],
+              limit=50, explicit_paths=frozenset({retrieval})))
+          row = next(x for x in previous["output"]["candidates"] if x["claim_id"] == "poss:development-driven-opportunity-reconsideration")
+          ref = next(x for x in row["structured_refs"] if x["value"] == retrieval + "#goal_opportunity_evolution")
+          assert ref["status"] == "NO_MATCH" and ref["reason"] == "SYMBOL_UNCHANGED", ref
+          Path(os.environ["RUNNER_TEMP"], variant + ".json").write_text(json.dumps({"cases": cases, "prior": previous}, indent=2))
+          PY
+          VARIANT=old EXPECTED_SOURCE="$RUNNER_TEMP/old-source/src" PYTHONPATH="$RUNNER_TEMP/old-source/src" python "$RUNNER_TEMP/observe.py"
+          VARIANT=new EXPECTED_SOURCE="$PWD/src" PYTHONPATH="$PWD/src" python "$RUNNER_TEMP/observe.py"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          old, new = (json.loads((root / (v + ".json")).read_text()) for v in ("old", "new"))
+          assert old["cases"].keys() == new["cases"].keys()
+          assert old["prior"]["output"] == new["prior"]["output"]
+          assert new["prior"]["counts"]["direct_blob_reads"] == 2
+          def comparable(value):
+              if isinstance(value, dict):
+                  return {k: comparable(v) for k, v in value.items()
+                          if k not in ("source_basis", "source_git_object")}
+              if isinstance(value, list):
+                  return [comparable(v) for v in value if not (
+                      isinstance(v, str) and v.startswith("Route evidence reads literal committed Git blobs"))]
+              return value
+          totals = {}
+          for name in old["cases"]:
+              a, b = old["cases"][name], new["cases"][name]
+              assert comparable(a["output"]) == comparable(b["output"]), name
+              assert a["counts"]["temporary_checkouts"] > 0, name
+              assert b["counts"]["temporary_checkouts"] == b["counts"]["checkout_parse_calls"] == 0, name
+              assert b["counts"]["direct_blob_reads"] == a["counts"]["checkout_parse_calls"], name
+              print("ACTUAL_ROUTE_CASE=" + json.dumps({
+                  "name": name, "old": a["counts"], "new": b["counts"],
+                  "old_s": round(a["elapsed_s"], 3), "new_s": round(b["elapsed_s"], 3),
+                  "status": b["output"].get("comparison_status", b["output"].get("status")),
+              }))
+          for label, record in (("old", old), ("new", new)):
+              totals[label] = {k: sum(c["counts"][k] for c in record["cases"].values())
+                               for k in ("temporary_checkouts", "checkout_parse_calls", "direct_blob_reads")}
+              totals[label]["elapsed_s"] = round(sum(c["elapsed_s"] for c in record["cases"].values()), 3)
+          print("ACTUAL_ROUTE_TOTALS=" + json.dumps(totals))
+          print("PRIOR_DEFINITION_RECONSIDERATION=IDENTICAL")
+          print("ACTUAL_COMMITTED_ROUTE_ARCHITECTURE=PASS")
+          PY
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-committed-route-architecture
+          path: |
+            ${{ runner.temp }}/old.json
+            ${{ runner.temp }}/new.json
+          retention-days: 14
