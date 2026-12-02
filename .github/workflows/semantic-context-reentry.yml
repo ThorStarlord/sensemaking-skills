@@ -1206,15 +1206,20 @@ jobs:
               assert review["source_revision"] == attrs["source_revision"], identifier
 
           # The two retained reviews cite the same six predictions and four
-          # active assessments; a changed evaluative criterion is not a new
-          # assessment. Inspect each actual nested basis without requiring
-          # later reviews to use the same evidence.
+          # assessments. A changed criterion is not a new assessment; a later
+          # supersession also need not rewrite those authored citations.
+          historical_assessment_ids = {
+              "observation:consequence-assessment-candidate-recall-correction-20261028",
+              "observation:consequence-assessment-persistence-authority-20261028",
+              "observation:consequence-assessment-knowledge-surface-bootstrap-20261028",
+              "observation:consequence-assessment-prospective-decision-memory-reuse-20261028",
+          }
           for identifier in anchors:
               attrs = authored_reviews[identifier]
               cited_predictions = set(attrs["consequence_refs"])
               cited_assessments = set(attrs["assessment_refs"])
               assert cited_predictions == original_ids
-              assert len(cited_assessments) == 4
+              assert cited_assessments == historical_assessment_ids
               assert cited_predictions | cited_assessments <= referenced[identifier]
               basis = returned_reviews[identifier]["review_evidence_basis"]
               assert basis["review_source_revision"] == anchors[identifier]
@@ -1226,19 +1231,24 @@ jobs:
               basis_rows = {row["consequence_id"]: row for row in basis["consequences"]}
               assert len(basis["consequences"]) == len(basis_rows) == 6
               assert set(basis_rows) == cited_predictions
-              returned_active = set()
+              returned_cited = set()
               for cid, item in basis_rows.items():
-                  active = {row["assessment_id"] for row in rows[cid]["assessment_history"]
-                            if row["active"]}
-                  expected_cited = sorted(active & cited_assessments)
+                  assessment_history = rows[cid]["assessment_history"]
+                  active = {row["assessment_id"] for row in assessment_history if row["active"]}
+                  inactive = {row["assessment_id"] for row in assessment_history if not row["active"]}
                   assert item["standing_at_indexed_revision"] == rows[cid]["standing"]
-                  assert item["cited_active"] == {
-                      "ids": expected_cited, "total": len(expected_cited), "omitted": 0,
-                  }
-                  assert item["cited_inactive"] == {"ids": [], "total": 0, "omitted": 0}
-                  assert item["active_not_cited"] == {"ids": [], "total": 0, "omitted": 0}
-                  returned_active.update(item["cited_active"]["ids"])
-              assert returned_active == cited_assessments
+                  assert item["supersession_integrity"] == rows[cid]["supersession_integrity"]
+                  for key, expected in (
+                      ("cited_active", active & cited_assessments),
+                      ("cited_inactive", inactive & cited_assessments),
+                      ("active_not_cited", active - cited_assessments),
+                  ):
+                      assert item[key] == {
+                          "ids": sorted(expected), "total": len(expected), "omitted": 0,
+                      }, (identifier, cid, key)
+                  returned_cited.update(item["cited_active"]["ids"])
+                  returned_cited.update(item["cited_inactive"]["ids"])
+              assert returned_cited == cited_assessments
               assert basis["unqualified_consequence_refs"]["total"] == 0
               assert basis["assessment_refs_not_qualified_in_scope"]["total"] == 0
               assert basis["malformed_consequence_refs"] == basis["malformed_assessment_refs"] == 0
