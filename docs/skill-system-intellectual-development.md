@@ -340,6 +340,20 @@ operations and same-agent results, not independent cognitive qualification
 or implemented domain designs. No new standalone Skill or runtime is
 required for the integrated capability.
 
+### Strategic Imagination through the development of ends
+
+The [Strategic Imagination reference](../skills/using-sensemaking/references/strategic-imagination-v1.md)
+develops concrete worthwhile futures, changing beneficiary ends,
+co-development of subject and world, and present decisions transformed by
+those futures. Its [source-bound workpieces](normal-use/2026-12-01-strategic-imagination-practice.md)
+construct post-build adventuring, development of authorial judgment and
+meaningful re-entry to an undertaking. Application yields the conditional
+refinement of voluntary continuation: a valuable future should not
+automatically turn achieved success into a further obligation. A simpler
+direct route or a meaningful ending remains legitimate. These are
+authored intellectual results, not established preferences or independent
+comparative evidence. No new standalone Skill, runtime or goal authority.
+
 ## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains

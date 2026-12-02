@@ -102,6 +102,34 @@ can construct other arrangements; this does not authorize their adoption.
 Retain a promising new end as a candidate, not an approved strategy.
 A well-understood present end can remain preferable.
 
+## Application-derived refinement: design for voluntary continuation
+
+When imagining a developmental future, ask what happens if the
+beneficiary succeeds at the next meaningful activity and declines the
+following one. Construct the available ending concretely: what has
+actually been achieved, retained or learned, what commitments remain,
+what would returning cost, and what valuable action is now optional?
+An end that can be inhabited without an indefinite new obligation can
+be more desirable than one whose value is continually deferred.
+
+Use the distinction to compare real first interventions. A useful
+small construction or intellectual result can be valuable even when its
+later anticipated use never occurs. A foundational step with little
+independent value may still be warranted for a valuable future; assess
+its actual necessary conditions and downside rather than fabricate an
+immediate payoff. Do not demand that every intermediate state is a
+finished product, deny legitimate obligations, or preserve every option
+regardless of cost. The insight is about the quality of voluntary
+development, not a new termination gate or general theory of preference.
+
+For example, an author can accept a useful recommendation without
+committing to a curriculum; a saved undertaking can remain intelligible
+without activating another Session; a player can complete a build and
+continue with a new valued activity or stop. These possible endings
+and their differing return costs can alter the best present investment.
+The refinement emerged from same-agent source-grounded applications;
+the proposed experiences and transfer remain unobserved.
+
 ## Return the intellectual result
 
 Explain the futures themselves: the beneficiary activity, plausible
