@@ -34,7 +34,7 @@ from .semantic_architecture.prospective_source import (
 from .semantic_architecture.prospective_stage import project_call_contract_stage
 from .semantic_architecture.source_relationships import (
     build_changed_test_reference_set, build_committed_direct_reference_set,
-    build_source_relationship_set,
+    build_source_relationship_set, build_candidate_source_routes, validate_candidate_route_pairs,
 )
 from .semantic_architecture.verification_plan import (
     build_prospective_verification_set, build_verification_plan,
@@ -695,11 +695,14 @@ def rehearse_patch(
     knowledge_composition_paths: tuple[str, ...] = (),
     decision_focus: str | None = None,
     include_possibility_revisit: bool = False,
+    source_route_pairs: tuple[tuple[str, str], ...] = (),
 ) -> dict[str, Any]:
     """Apply a bounded candidate patch and compose existing BASE review evidence."""
     _require_unredirected_git_environment()
     if not 1 <= limit <= 100:
         raise ValueError("patch rehearsal requires limit 1..100")
+    if source_route_pairs:
+        validate_candidate_route_pairs(source_route_pairs)
     if decision_focus is not None and not ID_PATTERN.fullmatch(decision_focus):
         raise ValueError("--decision-focus requires an exact decision claim identifier")
     if include_possibility_revisit and possibility is None:
@@ -803,6 +806,8 @@ def rehearse_patch(
             if (not a_paths < set(paths) or not a_paths.intersection(knowledge_pack_set)
                     or not set(knowledge_pack_set) - a_paths):
                 raise ValueError("knowledge composition requires an exact nonempty path partition with a nominated pack on each side")
+        if source_route_pairs and not any(path.endswith(".py") for path in paths):
+            raise ValueError("candidate source routes require changed Python source")
         if source_path is not None and source_path not in paths:
             raise ValueError("--source-path must name an actual changed Python file in the patch")
         unchanged_focus_paths = sorted({path for path, _ in contract_focuses if path not in paths})
@@ -861,7 +866,7 @@ def rehearse_patch(
             if item["after_sha256"] == item["before_sha256"]:
                 raise ValueError(f"rehearsed file has no byte change: {path}")
             if path.endswith(".py"):
-                if source_path is not None or contract_focuses or include_possibility_revisit:
+                if source_path is not None or contract_focuses or include_possibility_revisit or source_route_pairs:
                     candidate_python_sources[path] = raw
                 try:
                     ast.parse(raw, filename=path)
@@ -876,6 +881,12 @@ def rehearse_patch(
                         before[path], raw, path, source_symbol, limit=limit,
                     )
             files.append(item)
+        candidate_routes = (
+            build_candidate_source_routes(
+                root, sha, {path: before[path] for path in candidate_python_sources},
+                candidate_python_sources, source_route_pairs,
+            ) if source_route_pairs else None
+        )
         if candidate_behavior is not None:
             candidate_behavior["changed_file_guard_consumer_context"] = (
                 build_changed_file_guard_consumer_context(
@@ -1237,6 +1248,9 @@ def rehearse_patch(
                             "changed_paths_verified": True},
             "review_basis": "DISPOSABLE_PATCH_OVERLAY_BASE_KNOWLEDGE",
             "review": review,
+            **({"candidate_source_routes": {
+                **candidate_routes, "patch_sha256": hashlib.sha256(patch).hexdigest(),
+            }} if candidate_routes is not None else {}),
             **({"candidate_behavior": {
                 **candidate_behavior, "base_ref": sha,
                 "patch_sha256": hashlib.sha256(patch).hexdigest(),
