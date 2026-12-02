@@ -17,7 +17,6 @@ from collections.abc import Iterator
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
 
 # Preserve the existing private workspace import names for source consumers.
 from .semantic_architecture.source_access import (
@@ -27,7 +26,9 @@ from .semantic_architecture.source_access import (
     validate_workspace_ref as _validate_ref_text,
     resolve_workspace_commit as _resolve_commit,
     unique_workspace_merge_base as _unique_pr_merge_base,
+    _remote_path as _remote_path, _origin_label as _origin_label, _repository_label,
 )
+from .workspace_orientation import run_workspace_orient as run_workspace_orient
 from .semantic_architecture.knowledge import ID_PATTERN, KnowledgeSnapshot
 from .semantic_architecture.knowledge_sources import (
     build_knowledge_snapshot, temporary_commit_checkout, verified_tracked_sources,
@@ -38,7 +39,6 @@ from .semantic_architecture.knowledge_store import (
 )
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
 from .semantic_architecture.possibility_revisit import build_candidate_reconsiderations
-from .semantic_architecture.repository_bootstrap import orient_repository
 from .semantic_architecture.source_relationships import build_source_relationships, build_source_review_comparison
 from .semantic_architecture.verification_plan import (
     build_verification_inspection_view, build_verification_plan,
@@ -60,7 +60,6 @@ _WORKSPACE_OPERATIONS = frozenset({"context-for", "workspace-impact"})
 _MAX_PATHS = 8
 _KEEP_SNAPSHOTS = 8
 _SNAPSHOT_FILE = re.compile(r"[0-9a-f]{40}\.sqlite")
-_DRIVE = re.compile(r"[A-Za-z]:(?:[\\/]|$)")
 
 
 def _path_in_commit(root: Path, commit: str, path: str) -> bool:
@@ -72,58 +71,6 @@ def _path_in_commit(root: Path, commit: str, path: str) -> bool:
 def _path_is_ignored(root: Path, path: str) -> bool:
     """Whether Git ignore rules exclude a working-tree path from source scope."""
     return _git(root, "check-ignore", "-q", "--", path).returncode == 0
-
-
-def _remote_path(url: str) -> str:
-    if _DRIVE.match(url):
-        return url
-    if "://" in url:
-        return urlsplit(url).path
-    head, sep, rest = url.partition(":")
-    if sep and "/" not in head and "\\" not in head:
-        return rest
-    return url
-
-
-def _origin_label(root: Path) -> str | None:
-    proc = _git(root, "config", "--get", "remote.origin.url")
-    if proc.returncode == 1:
-        return None
-    if proc.returncode:
-        raise ValueError("cannot read Git remote configuration")
-    url = proc.stdout.strip()
-    if not url:
-        return None
-    try:
-        path = _remote_path(url)
-    except ValueError:
-        return None
-    segments = [part for part in re.split(r"[\\/]", path) if part]
-    if segments and segments[-1].endswith(".git"):
-        stem = segments[-1][:-4]
-        if stem:
-            segments[-1] = stem
-        else:
-            segments.pop()
-    kept = segments[-2:]
-    if any("@" in part or ":" in part for part in kept):
-        return None
-    label = "/".join(kept)
-    return label if 1 <= len(label) <= 255 else None
-
-
-def _repository_label(root: Path, explicit: str | None) -> tuple[str, str]:
-    if explicit is not None:
-        label = explicit.strip()
-        if not 1 <= len(label) <= 255:
-            raise ValueError("--repository must be 1..255 characters")
-        return label, "explicit"
-    label = _origin_label(root)
-    if label is not None:
-        return label, "origin_remote"
-    if not 1 <= len(root.name) <= 255:
-        raise ValueError("cannot derive a repository label from the checkout; pass --repository")
-    return root.name, "local_path"
 
 
 def _default_index_dir() -> Path:
@@ -354,53 +301,6 @@ def _normalize_path(text: str) -> str:
     if value.startswith("./"):
         value = value[2:]
     return value
-
-
-def run_workspace_orient(
-    *, repo: str | Path, ref: str = "HEAD", repository: str | None = None,
-    max_files: int = 5000, sample_limit: int = 16,
-) -> dict[str, Any]:
-    """Orient a checkout from committed paths without a prepared knowledge index.
-
-    Reuse bounded source-pinned orientation, resolving Git identity and using
-    a safe detached checkout when the active workspace is dirty or off-ref.
-    """
-    if not 1 <= max_files <= 20000:
-        raise ValueError("max_files must be 1..20000")
-    if not 1 <= sample_limit <= 50:
-        raise ValueError("sample_limit must be 1..50")
-    _validate_ref_text(ref)
-    repo_dir = Path(repo).expanduser().resolve()
-    if not repo_dir.is_dir():
-        raise ValueError(f"repository directory not found: {repo_dir}")
-    root = _checkout_root(repo_dir)
-    sha = _resolve_commit(root, ref)
-    label, label_source = _repository_label(root, repository)
-    context = inspect_worktree_context(root, sha)
-
-    if context["head_matches_indexed_ref"] and context["worktree_clean"]:
-        source_root, tracked = verified_tracked_sources(root, sha)
-        payload = orient_repository(
-            source_root, tracked, repository=label, target_ref=sha,
-            max_files=max_files, sample_limit=sample_limit,
-        )
-        source_checkout = "active_checkout"
-    else:
-        with temporary_commit_checkout(root, sha) as checkout:
-            source_root, tracked = verified_tracked_sources(checkout, sha)
-            payload = orient_repository(
-                source_root, tracked, repository=label, target_ref=sha,
-                max_files=max_files, sample_limit=sample_limit,
-            )
-        source_checkout = "temporary_worktree"
-
-    payload["source_checkout"] = source_checkout
-    payload["workspace_context"] = context
-    payload["repository_identity_source"] = label_source
-    payload["repository_label_verified"] = False
-    payload["working_changes_read"] = False
-    payload["code"] = "SEMANTIC_REPOSITORY_ORIENTATION"
-    return payload
 
 
 def _attach_workspace_query_metadata(

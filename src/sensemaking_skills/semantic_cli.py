@@ -448,18 +448,20 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Optional label; otherwise derived from origin or checkout directory")
     @click.option("--max-files", type=click.IntRange(1, 20000), default=5000, show_default=True)
     @click.option("--sample-limit", type=click.IntRange(1, 50), default=16, show_default=True)
+    @click.option("--literal-tree", is_flag=True,
+                  help="Read committed tree names directly; do not inspect working-tree status")
     @click.option("--json", "output_json", is_flag=True)
     def semantic_workspace_orient(
         repo_dir: Path, ref: str, repository_label: str | None,
-        max_files: int, sample_limit: int, output_json: bool,
+        max_files: int, sample_limit: int, output_json: bool, literal_tree: bool,
     ) -> None:
         """Orient a Git checkout without prepared identity, clean tree or knowledge index."""
-        from .workspace_knowledge import run_workspace_orient
+        from .workspace_orientation import run_workspace_orient
 
         try:
             payload = run_workspace_orient(
                 repo=repo_dir, ref=ref, repository=repository_label,
-                max_files=max_files, sample_limit=sample_limit,
+                max_files=max_files, sample_limit=sample_limit, literal_tree=literal_tree,
             )
         except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
             raise click.ClickException(str(exc)) from exc

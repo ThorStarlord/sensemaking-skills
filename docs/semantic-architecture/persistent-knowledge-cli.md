@@ -393,6 +393,17 @@ Options: `--repo DIR` (default `.`), `--ref REV` (default `HEAD`),
 Use the existing `knowledge-orient --db` for optional indexed counts and
 `workspace-query` for reviewed claims and relationships.
 
+For path discovery alone, use `semantic workspace-orient --ref REV --literal-tree --json`.
+This opt-in mode reads the named commit's literal leaf paths without
+materializing any checkout, reading target file contents or inspecting
+working-tree status. It retains the same bounded name projection,
+reports `source_checkout: literal_commit_tree`, and explicitly marks
+`workspace_context.status: NOT_ASSESSED`. Symlink and gitlink names
+are inventory entries, not proof of regular files; submodule contents
+and working-source availability are not assessed. The existing
+checkout-backed default and its workspace disclosures are unchanged.
+Neither orientation mode activates the knowledge index builder or store.
+
 ## Zero-setup workspace query (workspace-query)
 
 `semantic workspace-query` answers a reviewed-knowledge query without a prior

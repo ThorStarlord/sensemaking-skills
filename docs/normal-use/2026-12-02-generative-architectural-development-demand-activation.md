@@ -140,3 +140,10 @@ It also asserts that the old CLI-to-alias route is absent in the
 returned direct reference set. No source-relationship mechanism,
 workflow trigger, command coverage, or required check is disabled.
 The corrected exact-head hosted result must be observed separately.
+
+The corrected PR #1226 exact-head runs passed: Product Validation
+46850067766, Semantic Context Re-entry 46850067694 and Release
+Candidate Distribution 46850067814. The stale witness is reconciled.
+The next [literal orientation increment](2026-12-02-cumulative-product-development-literal-orientation.md)
+retains the source-access boundary and further removes unnecessary
+index activation from workspace-orient.
