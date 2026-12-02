@@ -297,6 +297,25 @@ Do **not** require a five-option quota, numerical scores, a mandatory
 repository-wide strategic reanalysis, or a formal specification for routine
 work. A product strategy is an interpretive compass, not an automatic backlog.
 
+### Plan a realizable capability, not a sequence of files
+
+Translate the selected design into a meaningful end-to-end behavior
+that would actually help its beneficiary. Trace the truth source, producer,
+consumer, authority and observable result; order changes by real
+prerequisites rather than code location. Identify the preserved baseline
+and a failure/recovery route. A useful slice may require several components
+or none new. Do not fragment a coherent experience into independently green
+but unusable parts merely to minimize diffs.
+
+Compare a retained reversible slice, disposable probe and larger direct
+construction when materially different. Protect existing consumers and
+migration/re-entry where contracts change. What premise could make this
+slice a dead end? What observation during construction would reveal it?
+Which parts remain independently useful if the larger future is abandoned?
+Plan enough to build the next coherent authorized increment, then let the
+realized object reveal whether the remaining plan still fits. Ordinary
+direct edits require no extra planning.
+
 ## 3. BUILDER: perform real work and revise the design with evidence
 
 - Inspect the real interfaces, callers and contracts before editing. Implement

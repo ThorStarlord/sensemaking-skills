@@ -72,6 +72,17 @@ Keep *three diminishing-return claims* separate:
 
 An extra generic essay may have low marginal value while a genuinely independent comparison of the same question has high prospective value if the required conditions exist. The latter is neither automatically feasible nor authorized. Stop when another pass is unlikely to change a consequential premise, interpretation or choice for the present responsibility; do not announce global saturation.
 
+### Coverage as a generative contrast
+
+Coverage is not having a name for every lens. Pick the strongest repeated
+cluster and its shared operative premise. Construct a contrasting world
+preserving the end but changing an actor, enabling condition, locus of
+control or horizon. Compare actual choices and outcomes. If only a
+variant, name the relation that kept it in the cluster. If genuinely
+different, return the new possibility with the assessment, not a selection.
+Compare the expected contribution of another such move with developing
+the strongest existing possibility. Stop at purpose-relative sufficiency.
+
 ## 4. Possibility consolidation
 
 Start with original source-qualified identities. Separate:
@@ -86,6 +97,17 @@ Start with original source-qualified identities. Separate:
 A group is a **view**, not an assertion that its members are identical. Preserve original expressions, attribution, source revisions, overlapping membership and disagreement. State what the view **abstracts away**. The equivalence criterion may differ across pairs; do not infer A=C merely because A resembles B in goal and B resembles C in method.
 
 The source-based GD-D/DE-F2 case demonstrates near-duplicate *experiential method* without retiring either origin. Plural interpretations, conditional truth and different observation conditions remain distinguishable even though all involve multiple perspectives.
+
+### Consolidate without destroying productive differences
+
+Express nearby candidates as concrete mechanisms, contexts and beneficiary
+choices. Try substitution: could one replace the other without losing the
+effect that matters? Try composition: could each supply something the other
+lacks? Try a separating case: when would one yield a different experience
+or cost? Preserve the distinction if it matters. A useful grouping need
+not imply duplication. If consolidation exposes a missing combination or
+unarticulated premise, return it as a new expression rather than rewriting
+historical identities.
 
 ## 5. Comparative evaluation and priority
 

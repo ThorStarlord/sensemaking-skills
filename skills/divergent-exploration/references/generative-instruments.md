@@ -154,6 +154,25 @@ or point of view alone with a different operative possibility. Return to the ori
 mean. Do not loop for a fixed number of rounds; stop when further
 transformations do not change a useful possibility or question.
 
+## 9. Separate the value of success from access to success
+
+When a promising possibility creates an advantage, imagine two
+participants after the first ordinary successful use: one with the
+advantage, one without it. Construct each next legitimate choice.
+If the non-owner's choice becomes inferior or unavailable, change the
+relation through which success confers access rather than merely reducing
+the advantage. Imagine excellence producing a different kind of value
+without controlling admission, or creating new possibilities for both
+actors. Then construct a rival world where ordinary practice already
+provides that access and the new solution is unnecessary.
+
+A rare item's unique expression can remain exclusive while a normal party
+member has an independent route to the same functional contribution.
+A deep reasoning reference can be optional while an active agent can reach
+a sound answer without discovery or handoff ceremony. Distinguish unique
+expression from exclusive enabling conditions. The new possibility is
+the changed arrangement, not a renamed access concern.
+
 A strong outcome need not be entirely new to the world. It can be a
 better question, meaningful synthesis, rigorous rediscovery, or concrete
 alternative with a better-developed causal account. Keep counterexamples

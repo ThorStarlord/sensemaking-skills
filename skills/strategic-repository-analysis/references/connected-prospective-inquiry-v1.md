@@ -52,6 +52,58 @@ retain the existing conditional consequence and authority boundaries.
 5. Ask whether a consequence exposes a **genuinely different desired end**, a familiar end through a different mechanism, an alternative future question, or nothing new. Keep a non-adopted possibility hypothetical unless separately curated under actual policy.
 6. State **what is knowable**, what is hypothetical, what evidence would change the judgment, and why additional consequence depth is or is not worth pursuing.
 
+### Consequence-depth instruments
+
+Depth is not a longer list of impacts. It reveals how the situation
+becomes different through the propagation of change. Work on one actual
+mechanism or proposed world. Choose operations that develop it.
+
+- **Propagate state, not labels.** Write the relevant state before the
+  intervention, the event that changes it, and the state the next actor
+  receives. Distinguish changed capability, resource, information,
+  entitlement, obligation and interpretation. Derive the next actor's
+  feasible choices rather than assuming their intended response. A
+  consequence without a transmission mechanism is a question, not a link.
+- **Follow ordinary success twice.** Suppose the intervention works.
+  Reconstruct the next episode: what becomes easier, scarce, attractive,
+  obligatory or unnecessary? Follow the return to the original actor.
+  A rare item might improve party efficiency; repeated invitations might
+  create more opportunities to acquire equipment; access differences
+  could amplify without increasing item power. Compare the non-owner's
+  next legitimate choice. Actual feedback depends on selection, reward
+  access and repeated use, not a loop-shaped diagram.
+- **Find the displaced constraint.** After removing a bottleneck, trace
+  the newly binding resource or responsibility. Faster execution may
+  shift cost to review; easier method discovery may make interpretation
+  scarce. Can a downstream actor absorb the change, substitute a route,
+  or become unnecessary? Do not presume every improvement creates a
+  new bottleneck.
+- **Construct the nearest reversal.** Vary one material premise while
+  preserving the purpose and baseline. Contrast absence of adoption,
+  successful repeated use and a credible competing response where each
+  changes the mechanism. Find the threshold, lag or boundary at which
+  the initial advantage disappears or reverses, without inventing
+  numbers. Optional excellence can become exclusion when institutions
+  make it an admission requirement.
+- **Follow the changing horizon.** Compare immediate effectiveness with
+  accumulation, exit and re-entry, option creation, locked-in investment,
+  delayed costs and changed meaning of success. What new choice becomes
+  available after success, including stopping? Follow material costs to
+  the participant who bears them. Preserve ordinary direct benefits if
+  distant speculative effects fail.
+- **Construct the strongest alternative world.** If the desired result
+  could arise without the proposed mechanism, make that rival causal
+  route concrete. Distinguish what is essential from what accelerates,
+  substitutes, decorates or prevents a negative outcome. Identify a
+  discriminating observation or design implication.
+
+When a move exposes a new variable, construct two situations differing
+in that variable. Return the developed consequences themselves, including
+unexpected enabling conditions, self-defeating success, unintended
+beneficiaries and valid simpler futures. Use [systemic reasoning](generative-systemic-reasoning-v1.md)
+or [causal reasoning](generative-causal-mechanism-reasoning-v1.md) when
+their deeper mechanism work matters; neither is a mandatory pass.
+
 **Useful output:** a short `ConsequenceStructure` in the task report: target/premise; direct consequence; 1-2 material downstream links if real; assumptions/causal bridges; non-effects or divergent forks; beneficiaries/tradeoffs; possible opportunity; undecided grounds; stop. More detail only when the actual decision warrants it.
 
 **Failure to avoid:** `A may produce B` + `B may enable C` does **not** establish "A causes C"; the effect may not exist, B may be merely enabling, and C may lack demonstrated value. Do not assign an `arch:`/`conseq:` identity to general prose just to populate a graph, or widen the architecture/path-specific `mayProduce` endpoints. No mandatory experiment follows from a lack of measured effect.
@@ -70,6 +122,21 @@ retain the existing conditional consequence and authority boundaries.
 4. Record a sourced **AssessmentRevisionAccount** in the existing report/decision surface: predecessor, new grounds, changed/unchanged judgment, unaffected members, counterarguments, reversal conditions and status. Appropriate outcomes include *same preference, new rationale*; *same preference, narrower applicability*; *local pairwise reorder*; *incomparable*; *no change*; *more evidence needed*; or **actual decision reconsideration only with its proper actor/authority**.
 5. Keep historical snapshots intact. A pairwise preference does not become a global total order. Never infer owner adoption, a strategic thesis change or authorized execution from an assessment.
 
+### Reassessment that develops judgment
+
+Reconstruct the best reason the old judgment was reasonable before the
+new result. Compare the same alternatives under the changed condition.
+Does the discovery affect feasibility, the effect, the value of the
+effect, the frame of comparison, or only confidence in a claim? A future
+may remain strategically attractive even when another inquiry becomes
+cheaper or a different construction prerequisite becomes necessary.
+Do not mistake three different purposes for one preference reversal.
+If a new consequence makes a formerly excluded alternative credible,
+compare it without rewriting the earlier record. For an actual prior
+commitment, distinguish adjustment within it from reversing it; sunk
+effort alone is not a reason to retain it, but remaining cost, reliance
+and reversibility matter.
+
 **Useful output:** "Originally A preferred to B for [purpose] because [source]; new consequence C depends on [premise]; therefore [same/narrowed/changed/incomparable] under [conditions]; others [unchanged/not assessed]; this does/does not reopen an actual decision; stop/next hinge." In low-stakes work, one paragraph suffices.
 
 **Failure to avoid:** unfamiliar new information may affect a mechanism but not the previously evaluated product goal; do not rerank simply to be "responsive." If existing policy reserves the decision for the owner, present options and bounded evidence, not an invented selection.
@@ -87,6 +154,34 @@ retain the existing conditional consequence and authority boundaries.
 3. State **impact if true**: would the challenge negate an effect, narrow a comparison, disrupt a component contract, harm a beneficiary, or prohibit a protected action?
 4. Answer with a **rebuttal grounded in source**, accepted defect, narrowed claim, modified proposal, explicitly tolerated risk, bounded inquiry, or unresolved uncertainty. A solution idea must address the *original* weakness; a changed design can create a new consequence.
 5. Preserve a **ChallengeResponseAccount**: target, challenge/grounds, response/grounds, unresolved issue, warranted correction/inquiry and verification needed for any claimed repair. Hand evidence back to the active agent; a critic does not own the final authority.
+
+### Constructive adversarial instruments
+
+- **Steelman before breaking.** Develop the strongest plausible version
+  of the actual claim or design, including its strongest existing
+  mitigation. Attack the remaining operative premise, not the weakest
+  expression.
+- **Stress normal success.** Simulate an ordinary actor using the
+  feature as intended, then repeated use or reasonable optimization.
+  Find where valid individual choices produce an invalid collective
+  outcome. Also try quiet failure: the feature is available but the
+  actor can accomplish the same activity more easily without it.
+- **Create a minimal counterexample.** Hold genuine constraints constant
+  and change one condition until the asserted guarantee fails. If it
+  cannot fail under those premises, narrow or withdraw the objection.
+  Identify the actual affected consumer or invariant.
+- **Repair the mechanism, preserve its value.** Separate legitimate
+  purpose from faulty arrangement. Develop a repair whose causal
+  relationship blocks the failure while retaining the desired effect,
+  or explain why a tradeoff, narrower claim or abandonment is necessary.
+  Re-run the original hypothetical failure in the repaired world,
+  including the next actor's response. Relocating harm is not repair.
+
+For example, a design can preserve explicit approval while making
+refusal practically invisible. A usable alternative after nonacceptance
+can preserve both decision support and authority. Compare beneficiary
+activity, not the number of approval buttons. These are instruments for
+substantive objections, not a required attack list.
 
 **Useful output:** a few source-linked objections with substantive responses, or one decisive objection. Prefer depth on material failure mechanisms over a large enumeration of generic threats.
 
@@ -107,6 +202,37 @@ retain the existing conditional consequence and authority boundaries.
 5. **Traceability:** for material design elements explain `beneficiary/outcome -> requirement/constraint -> technical responsibility/contract -> expected consequence -> assumption/evidence -> relevant challenge/response`. State accepted tradeoffs and non-selected alternatives.
 6. **Coherence check:** look for contradictory requirements, two owners for one responsibility, contracts with no consumer, unintended authority transfer, false evidence claims, unbounded changes and unaddressed material harms. No implementation or verification is implied by coherence.
 7. **Approval and continuation:** record explicitly what is proposed, what an authorized actor has selected (if anything), what requires owner approval, and whether a separate engineering plan/build is warranted.
+
+### Synthesize from behavior, not component enumeration
+
+Start from a concrete ordinary use episode and a materially different
+failure, revision or re-entry episode. Identify what must remain true in
+both, what must change and who can make that change. These are design
+obligations, not yet components.
+
+Construct rival coherent arrangements when ownership or causal structure
+is genuinely open. Allocate durable facts, interpretation, decision
+authority, mutation and recovery to actual responsibilities. Walk a
+specific object through creation, consumption, change, failure and
+recovery. Which consumers depend on its identity? Which information must
+travel with it? Which state can be derived instead of retained? A boundary
+that works in ordinary use may be poor for recovery.
+
+Find an abstraction that preserves a meaningful invariant across otherwise
+different situations. It earns its place by changing behavior or cost:
+e.g., separate a proposed genre direction from accepted narrative identity
+so a new recommendation cannot retroactively alter a committed story.
+Common shape alone is insufficient. Compare a direct mechanism, recomposed
+existing capabilities and a new abstraction; remove parts that make no
+behavioral contribution. A synthesis may be simpler than every original
+alternative.
+
+Rehearse a thin realizable slice and one plausible extension. Distinguish
+where the later capability naturally attaches from speculative flexibility
+that imposes present cost. Follow an interruption or rejected choice
+through the design, then revise if it reveals conflicting ownership,
+hidden authority transfer or duplicate truth. Return the coherent design
+and reasons it works, not merely a component catalog or diagram.
 
 **Useful output:** a `DesignRationaleView` in a proposal/PRD+technical-spec set, or a short section linking existing artifacts. If no coherent design is warranted, preserving alternatives/open premises is valid completion. Never manufacture an `architecture_spec` artifact ID or register a stage without a real producer/consumer.
 
