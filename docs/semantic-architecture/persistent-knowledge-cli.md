@@ -3220,10 +3220,18 @@ sensemaking-skills semantic source-route --repo . --ref HEAD \
 ```
 
 Use this for an explicitly selected directional architectural inquiry, not a
-repository-wide inferred impact graph. The existing Python import-candidate
-reader is applied lazily to reachable tracked files in a disposable exact
-committed checkout. Each returned edge has importer path, candidate target
-path, candidate module, import syntax/line, source SHA-256 and file citation.
+repository-wide inferred impact graph. The source-access boundary first
+inventories Python-named entries in the selected literal Git tree (replacement
+objects disabled). The existing Python import-candidate reader then acquires
+and verifies only the regular committed blobs reached by the traversal.
+There is no temporary checkout or semantic snapshot for this operation.
+Each returned edge has importer path, candidate target path, candidate
+module, import syntax/line, committed blob identity, source SHA-256 and file
+citation; the result reports `source_basis: COMMITTED_GIT_BLOB_UTF8`.
+This basis is literal committed content, not checkout-normalized or
+filter-transformed text. Endpoints must be regular files. Nonregular
+tracked Python-named entries remain candidates (and may introduce ambiguity
+or read gaps) but are never parsed; directories are not module candidates.
 Root/src and relative-import conventions are the same bounded conventions as
 source relationships; a package-member candidate may be an attribute or
 re-export rather than an actual import. Ambiguous module-to-file mappings are
@@ -3246,9 +3254,12 @@ tests are run and no action is authorized. Manual source inspection and
 
 The source-route command resolves the checkout root and exact commit through
 the existing committed-source access boundary, rather than importing the
-workspace knowledge query implementation for identity helpers. Workspace
-consumers retain their previous private aliases and the distinct Git adapter
-contract. The Campaign capability bridge imports its query dependency only
+workspace knowledge query implementation for identity helpers. Named-definition
+reconsideration now also consumes the shared bounded blob reader. Materialized
+source relationship scans, snapshot builds and patch rehearsals retain their
+existing source contracts; they are not silently converted to this route.
+Workspace consumers retain their previous private aliases and the distinct
+Git adapter contract. The Campaign capability bridge imports its query dependency only
 when consuming reviewed routes. This separation does not establish complete
 runtime dependency closure or change cache, source or authorization contracts.
 
@@ -3261,11 +3272,13 @@ sensemaking-skills semantic source-route --repo . --base-ref BASE --ref TARGET \
 ```
 
 The optional `--base-ref` selects `SEMANTIC_SOURCE_ROUTE_COMPARISON`.
-Without it the existing single-revision contract is unchanged. Both sides
-use the same explicit normalized path pair and the same per-revision search
-bounds; the full existing route result is retained at `base.result` and
-`target.result` when both endpoints at that revision are regular files.
-Each side reports literal committed endpoint status (`REGULAR_FILE`,
+Without it the single-revision search is returned. Both sides use the same
+explicit normalized path pair and per-revision search bounds. Within each side
+one committed tree inventory supplies both endpoint classification and module
+candidates; traversal reads only reached regular blobs. The full route result
+is retained at `base.result` and `target.result` when both endpoints at that
+revision are regular files. Each side reports literal committed endpoint
+status (`REGULAR_FILE`,
 `ABSENT_FROM_TREE` or `NOT_REGULAR_FILE`). If either is unavailable,
 that side is `ENDPOINT_UNAVAILABLE` and its result is null, not an empty
 search. Same-ref comparisons reuse one observation.

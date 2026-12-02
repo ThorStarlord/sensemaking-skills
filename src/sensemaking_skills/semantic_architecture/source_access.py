@@ -235,13 +235,15 @@ def temporary_commit_checkout(repo_root: str | Path, target_ref: str) -> Iterato
 
 
 def committed_file_entries(
-    root: Path, ref: str, paths: tuple[str, ...],
+    root: Path, ref: str, paths: tuple[str, ...], *, literal_objects: bool = False,
 ) -> dict[str, dict[str, str | None]]:
     """Read exact literal regular-file identities in one committed tree.
 
     No file contents or working-tree state are read. A missing entry in a
     successfully inspected tree is distinct from an unreadable tree. Nonregular
     entries (including directory, symlink and submodule) remain explicit.
+    Literal-object consumers disable Git replacement objects for tree lookup;
+    existing callers retain their source-acquisition contract by default.
     """
     if not re.fullmatch(r"[0-9a-f]{40}", ref):
         raise ValueError("committed entry comparison requires an exact Git SHA")
@@ -253,7 +255,8 @@ def committed_file_entries(
                 or any(part in ("", ".", "..") for part in path.split("/"))
                 or any(ord(ch) < 32 or 0xD800 <= ord(ch) <= 0xDFFF for ch in path)):
             raise ValueError("committed entry comparison requires literal repository-relative paths")
-    if guarded_git_text(root, "cat-file", "-t", ref).strip() != "commit":
+    options = ("--no-replace-objects",) if literal_objects else ()
+    if guarded_git_text(root, *options, "cat-file", "-t", ref).strip() != "commit":
         raise ValueError("committed entry comparison requires a local commit object")
     result: dict[str, dict[str, str | None]] = {
         path: {"status": "ABSENT_FROM_TREE", "mode": None, "git_object": None}
@@ -265,7 +268,7 @@ def committed_file_entries(
         # When a directory and its descendant are both nominated, Git may
         # descend without emitting the directory itself. Retain tree entries
         # and filter the result to the exact requested names below.
-        root, "--literal-pathspecs", "ls-tree", "-t", "-z", "--full-tree", ref, "--", *paths,
+        root, *options, "--literal-pathspecs", "ls-tree", "-t", "-z", "--full-tree", ref, "--", *paths,
     )
     seen: set[str] = set()
     for entry in filter(None, raw.split("\0")):
@@ -288,6 +291,68 @@ def committed_file_entries(
             "git_object": oid,
         }
     return result
+
+
+COMMITTED_PYTHON_MAX_SOURCE_BYTES = 512 * 1024
+
+
+def read_committed_blob(root: Path, oid: str, *, max_bytes: int) -> bytes:
+    """Read a bounded literal Git blob, verifying its object identity.
+
+    Callers first establish regular-file tree membership. This function reads
+    an object, not a path; no checkout, filter, or filesystem source is used.
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}", oid) or max_bytes < 0:
+        raise ValueError("committed blob requires an exact SHA-1 and nonnegative byte bound")
+    size = int(guarded_git_text(root, "--no-replace-objects", "cat-file", "-s", oid).strip())
+    if not 0 <= size <= max_bytes:
+        raise ValueError(f"committed source exceeds the {max_bytes}-byte bound")
+    # The guard decodes without newline conversion; surrogateescape is
+    # reversible, including invalid UTF-8. The consumer chooses its parser.
+    raw = guarded_git_text(
+        root, "--no-replace-objects", "cat-file", "blob", oid,
+        errors="surrogateescape",
+    ).encode("utf-8", "surrogateescape")
+    header = f"blob {len(raw)}".encode("ascii") + b"\0"
+    if (len(raw) != size
+            or hashlib.sha1(header + raw, usedforsecurity=False).hexdigest() != oid):
+        raise ValueError("committed blob bytes disagree with tree identity")
+    return raw
+
+
+def committed_python_entries(root: Path, ref: str) -> dict[str, dict[str, str | None]]:
+    """Inventory Python-named entries in a literal commit, not source bytes.
+
+    Retain nonregular entries, including directories, for endpoint and
+    ambiguity classification. Route traversal decides which blobs to read.
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}", ref):
+        raise ValueError("committed Python inventory requires an exact Git SHA")
+    if Path(guarded_git_text(root, "rev-parse", "--show-toplevel").strip()).resolve() != root:
+        raise ValueError("repo_root must be the exact Git checkout root")
+    if guarded_git_text(root, "--no-replace-objects", "cat-file", "-t", ref).strip() != "commit":
+        raise ValueError("committed Python inventory requires a local commit object")
+    raw = guarded_git_text(
+        root, "--no-replace-objects", "ls-tree", "-r", "-t", "-z", "--full-tree", ref,
+    )
+    entries: dict[str, dict[str, str | None]] = {}
+    for item in filter(None, raw.split("\0")):
+        metadata, sep, path = item.partition("\t")
+        fields = metadata.split()
+        if not sep or len(fields) != 3:
+            raise ValueError("cannot establish committed Python entry identity")
+        if not path.endswith(".py"):
+            continue
+        mode, kind, oid = fields
+        if path in entries or not re.fullmatch(r"[0-9a-f]{40}", oid):
+            raise ValueError("cannot establish unique committed Python entry identity")
+        entries[path] = {
+            "status": "REGULAR_FILE" if kind == "blob" and mode in {"100644", "100755"}
+                      else "NOT_REGULAR_FILE",
+            "mode": mode,
+            "git_object": oid,
+        }
+    return entries
 
 
 def committed_regular_file_status(root: Path, ref: str, path: str) -> str:

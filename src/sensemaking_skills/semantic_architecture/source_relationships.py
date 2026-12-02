@@ -5,7 +5,8 @@ import the target, which tests reference it, what public symbols does it
 define, and which repository files does it import? A selected symbol can also
 carry a behavioral surface and direct guard-derived verification scenarios. It
 reads a clean temporary checkout of one exact Git revision and parses bytes
-with ``ast``.
+with ``ast``. Narrow definition and directional route inquiries instead read
+literal committed blobs through the shared source-access boundary.
 
 It does not establish runtime dependency, call order, test coverage, semantic
 impact or change authorization. Dynamic imports, reflection, non-Python
@@ -22,7 +23,8 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 
 from .source_access import (
-    _source, committed_file_entries, committed_regular_file_status,
+    COMMITTED_PYTHON_MAX_SOURCE_BYTES, _source, committed_file_entries,
+    committed_python_entries, committed_regular_file_status, read_committed_blob,
     temporary_commit_checkout, verified_tracked_sources,
 )
 from .source_syntax import (
@@ -32,7 +34,6 @@ from .source_syntax import (
     _parse_python_source, _reference_nodes, _safe_path, _visible_call_sites,
 )
 from .verification_scenarios import build_guard_scenarios, compare_guard_scenarios
-from .worktree_context import guarded_git_text
 
 # Committed-entrypoint bound is local so static guard evidence retains its
 # literal boundary hints without resolving imported values.
@@ -1177,14 +1178,11 @@ def _behavior_comparison(
     }
 
 
-_DEFINITION_MAX_SOURCE_BYTES = 512 * 1024
-
-
 def _committed_definition_side(
     root: Path, ref: str, path: str, symbol: str, limit: int,
 ) -> dict[str, Any]:
     """Read only the literal committed regular blob needed by this inquiry."""
-    entry = committed_file_entries(root, ref, (path,))[path]
+    entry = committed_file_entries(root, ref, (path,), literal_objects=True)[path]
     side: dict[str, Any] = {
         "status": entry["status"], "ref": ref, "git_object": entry["git_object"],
         "definitions_total": None, "behavior": None,
@@ -1194,19 +1192,7 @@ def _committed_definition_side(
     oid = entry["git_object"]
     if not isinstance(oid, str) or not re.fullmatch(r"[0-9a-f]{40}", oid):
         raise ValueError("committed definition has no exact regular blob identity")
-    size = int(guarded_git_text(root, "--no-replace-objects", "cat-file", "-s", oid).strip())
-    if not 0 <= size <= _DEFINITION_MAX_SOURCE_BYTES:
-        raise ValueError("committed definition source exceeds the 512 KiB bound")
-    # The guard decodes without newline conversion; surrogateescape is
-    # reversible, including invalid UTF-8. Parse only after checking the blob.
-    raw = guarded_git_text(
-        root, "--no-replace-objects", "cat-file", "blob", oid,
-        errors="surrogateescape",
-    ).encode("utf-8", "surrogateescape")
-    header = f"blob {len(raw)}".encode("ascii") + b"\0"
-    if (len(raw) != size
-            or hashlib.sha1(header + raw, usedforsecurity=False).hexdigest() != oid):
-        raise ValueError("committed definition blob bytes disagree with tree identity")
+    raw = read_committed_blob(root, oid, max_bytes=COMMITTED_PYTHON_MAX_SOURCE_BYTES)
     source = raw.decode("utf-8-sig")
     try:
         tree = ast.parse(source, filename=path)
@@ -1402,10 +1388,10 @@ def build_source_review_comparison(
     }
 
 
-_ROUTE_MAX_SOURCE_BYTES = 512 * 1024
 _ROUTE_DETAIL_LIMIT = 20
 _ROUTE_LIMITS = (
     "Each edge is a Python AST import module-name candidate mapped to exactly one tracked path, not a verified import or runtime dependency.",
+    "Route evidence reads literal committed Git blobs (UTF-8, with BOM support), not checkout-normalized or filter-transformed bytes. Nonregular source entries are not parsed.",
     "Module names use the existing root/src and relative-import conventions; package-member candidates may be attributes or re-exports rather than modules actually imported.",
     "The search follows outgoing import candidates only. Conditional, local and type-checking imports are included; dynamic imports, package initialization, reflection and external resolution are NOT ASSESSED.",
     "The first witnessed path is a shortest-hop path in the explored candidate graph, not necessarily a globally shortest or unique dependency path.",
@@ -1436,131 +1422,141 @@ def build_source_route(
     start, destination = _route_path(from_path), _route_path(to_path)
     if start == destination:
         raise ValueError("source route requires two distinct source paths")
-    with temporary_commit_checkout(Path(root).resolve(), target_ref) as checkout:
-        checkout, tracked = verified_tracked_sources(checkout, target_ref)
-        for path in (start, destination):
-            _source(checkout, tracked, path)
-        modules: dict[str, list[str]] = {}
-        for path in sorted(tracked):
-            if path.endswith(".py"):
-                modules.setdefault(_module_for_path(path), []).append(path)
-        queue = deque([(start, 0)])
-        discovered = {start}
-        parent: dict[str, dict[str, Any]] = {}
-        failures: list[dict[str, str]] = []
-        ambiguities: list[dict[str, Any]] = []
-        inspected = 0
-        unresolved = 0
-        ambiguous_total = 0
-        hop_frontier = 0
-        found = False
-        while queue and inspected < max_files and not found:
-            current, depth = queue.popleft()
-            inspected += 1
-            try:
-                if _source(checkout, tracked, current).stat().st_size > _ROUTE_MAX_SOURCE_BYTES:
-                    raise ValueError("source exceeds 512 KiB parse budget")
-                tree, _, raw, error = _parse(checkout, tracked, current)
-            except (OSError, ValueError, RuntimeError, RecursionError) as exc:
-                failures.append({"path": current, "reason": str(exc)[:300]})
+    root = Path(root).resolve()
+    entries = committed_python_entries(root, target_ref)
+    return _search_committed_route(root, target_ref, entries, start, destination, max_hops, max_files)
+
+
+def _search_committed_route(
+    root: Path, target_ref: str, entries: Mapping[str, dict[str, str | None]],
+    start: str, destination: str, max_hops: int, max_files: int,
+) -> dict[str, Any]:
+    for path in (start, destination):
+        if entries.get(path, {}).get("status") != "REGULAR_FILE":
+            raise ValueError(f"source route endpoint is not a committed regular Python file: {path}")
+    modules: dict[str, list[str]] = {}
+    for path, entry in sorted(entries.items()):
+        # A directory is not a tracked module path. Other nonregular entries
+        # remain candidates so their ambiguity/read gaps are not erased.
+        if entry["mode"] != "040000":
+            modules.setdefault(_module_for_path(path), []).append(path)
+    queue = deque([(start, 0)])
+    discovered = {start}
+    parent: dict[str, dict[str, Any]] = {}
+    failures: list[dict[str, str]] = []
+    ambiguities: list[dict[str, Any]] = []
+    inspected = 0
+    unresolved = 0
+    ambiguous_total = 0
+    hop_frontier = 0
+    found = False
+    while queue and inspected < max_files and not found:
+        current, depth = queue.popleft()
+        inspected += 1
+        try:
+            entry = entries[current]
+            oid = entry["git_object"]
+            if entry["status"] != "REGULAR_FILE" or not isinstance(oid, str):
+                raise ValueError("committed Python entry is not a regular file")
+            raw = read_committed_blob(root, oid, max_bytes=COMMITTED_PYTHON_MAX_SOURCE_BYTES)
+            tree = ast.parse(raw.decode("utf-8-sig"), filename=current)
+        except (OSError, ValueError, RuntimeError, RecursionError, SyntaxError) as exc:
+            failures.append({"path": current, "reason": str(exc)[:300]})
+            continue
+        fingerprint = hashlib.sha256(raw).hexdigest()
+        # Deterministic source-order candidate expansion. Retain the first
+        # witnessed edge to each path; BFS never revisits a discovered path.
+        candidates = sorted(
+            (line, module, names, type(node).__name__)
+            for node in ast.walk(tree)
+            if isinstance(node, (ast.Import, ast.ImportFrom))
+            for module, line, names in _import_candidates(current, node)
+        )
+        for line, module, names, syntax_kind in candidates:
+            matches = modules.get(module, [])
+            if not matches:
+                unresolved += 1
                 continue
-            if tree is None or raw is None or error is not None:
-                failures.append({"path": current, "reason": (error or "parse unavailable")[:300]})
+            if len(matches) != 1:
+                ambiguous_total += 1
+                if len(ambiguities) < _ROUTE_DETAIL_LIMIT:
+                    ambiguities.append({
+                        "from_path": current, "line": line, "module_candidate": module,
+                        "candidate_path_count": len(matches), "candidate_paths": matches[:_ROUTE_DETAIL_LIMIT],
+                    })
                 continue
-            fingerprint = hashlib.sha256(raw).hexdigest()
-            # Deterministic source-order candidate expansion. Retain the first
-            # witnessed edge to each path; BFS never revisits a discovered path.
-            candidates = sorted(
-                (line, module, names, type(node).__name__)
-                for node in ast.walk(tree)
-                if isinstance(node, (ast.Import, ast.ImportFrom))
-                for module, line, names in _import_candidates(current, node)
-            )
-            for line, module, names, syntax_kind in candidates:
-                matches = modules.get(module, [])
-                if not matches:
-                    unresolved += 1
-                    continue
-                if len(matches) != 1:
-                    ambiguous_total += 1
-                    if len(ambiguities) < _ROUTE_DETAIL_LIMIT:
-                        ambiguities.append({
-                            "from_path": current, "line": line, "module_candidate": module,
-                            "candidate_path_count": len(matches), "candidate_paths": matches[:_ROUTE_DETAIL_LIMIT],
-                        })
-                    continue
-                next_path = matches[0]
-                if next_path in discovered:
-                    continue
-                discovered.add(next_path)
-                parent[next_path] = {
-                    "from_path": current, "to_path": next_path, "module_candidate": module,
-                    "line": line, "imported_names": list(names), "syntax_kind": syntax_kind,
-                    "source_sha256": fingerprint, "evidence_ref": f"file:{current}:line:{line}",
-                    "basis": "UNIQUE_TRACKED_MODULE_NAME_CANDIDATE",
-                }
-                if next_path == destination:
-                    found = True
-                    break
-                if depth + 1 < max_hops:
-                    queue.append((next_path, depth + 1))
-                else:
-                    hop_frontier += 1
-        route: list[dict[str, Any]] = []
-        if found:
-            current = destination
-            while current != start:
-                edge = parent[current]
-                route.append(edge)
-                current = edge["from_path"]
-            route.reverse()
-        budget_exhausted = bool(queue and not found and inspected >= max_files)
-        incomplete = bool(failures or ambiguous_total or budget_exhausted)
-        return {
-            "code": "SEMANTIC_SOURCE_ROUTE",
-            "target_ref": target_ref, "from_path": start, "to_path": destination,
-            "status": ("FOUND" if found else "NOT_ASSESSED" if incomplete
-                       else "NO_ROUTE_FOUND_WITHIN_BOUNDS"),
-            "route": route, "hop_count": len(route) if found else None,
-            "search": {
-                "max_hops": max_hops, "max_files": max_files,
-                "source_file_byte_limit": _ROUTE_MAX_SOURCE_BYTES,
-                "inspected_files": inspected, "discovered_paths": len(discovered),
-                "queued_uninspected_paths": len(queue),
-                "hop_frontier_paths": hop_frontier,
-                "file_budget_exhausted": budget_exhausted,
-                "parse_or_read_failure_total": len(failures),
-                "parse_or_read_failures": failures[:_ROUTE_DETAIL_LIMIT],
-                "ambiguous_candidate_total": ambiguous_total,
-                "ambiguous_candidates": ambiguities,
-                "unresolved_candidate_total": unresolved,
-                "search_partial": incomplete,
-                "detail_limit": _ROUTE_DETAIL_LIMIT,
-                "detail_truncated": (len(failures) > _ROUTE_DETAIL_LIMIT
-                                     or ambiguous_total > len(ambiguities)
-                                     or any(x["candidate_path_count"] > len(x["candidate_paths"])
-                                            for x in ambiguities)),
-            },
-            "runtime_dependency_established": False, "semantic_impact_established": False,
-            "tests_executed": False, "action_authorized": False,
-            "explicit_limits": list(_ROUTE_LIMITS),
-        }
+            next_path = matches[0]
+            if next_path in discovered:
+                continue
+            discovered.add(next_path)
+            parent[next_path] = {
+                "from_path": current, "to_path": next_path, "module_candidate": module,
+                "line": line, "imported_names": list(names), "syntax_kind": syntax_kind,
+                "source_sha256": fingerprint, "source_git_object": oid,
+                "evidence_ref": f"file:{current}:line:{line}",
+                "basis": "UNIQUE_TRACKED_MODULE_NAME_CANDIDATE",
+            }
+            if next_path == destination:
+                found = True
+                break
+            if depth + 1 < max_hops:
+                queue.append((next_path, depth + 1))
+            else:
+                hop_frontier += 1
+    route: list[dict[str, Any]] = []
+    if found:
+        current = destination
+        while current != start:
+            edge = parent[current]
+            route.append(edge)
+            current = edge["from_path"]
+        route.reverse()
+    budget_exhausted = bool(queue and not found and inspected >= max_files)
+    incomplete = bool(failures or ambiguous_total or budget_exhausted)
+    return {
+        "code": "SEMANTIC_SOURCE_ROUTE",
+        "target_ref": target_ref, "from_path": start, "to_path": destination,
+        "source_basis": "COMMITTED_GIT_BLOB_UTF8",
+        "status": ("FOUND" if found else "NOT_ASSESSED" if incomplete
+                   else "NO_ROUTE_FOUND_WITHIN_BOUNDS"),
+        "route": route, "hop_count": len(route) if found else None,
+        "search": {
+            "max_hops": max_hops, "max_files": max_files,
+            "source_file_byte_limit": COMMITTED_PYTHON_MAX_SOURCE_BYTES,
+            "inspected_files": inspected, "discovered_paths": len(discovered),
+            "queued_uninspected_paths": len(queue),
+            "hop_frontier_paths": hop_frontier,
+            "file_budget_exhausted": budget_exhausted,
+            "parse_or_read_failure_total": len(failures),
+            "parse_or_read_failures": failures[:_ROUTE_DETAIL_LIMIT],
+            "ambiguous_candidate_total": ambiguous_total,
+            "ambiguous_candidates": ambiguities,
+            "unresolved_candidate_total": unresolved,
+            "search_partial": incomplete,
+            "detail_limit": _ROUTE_DETAIL_LIMIT,
+            "detail_truncated": (len(failures) > _ROUTE_DETAIL_LIMIT
+                                 or ambiguous_total > len(ambiguities)
+                                 or any(x["candidate_path_count"] > len(x["candidate_paths"])
+                                        for x in ambiguities)),
+        },
+        "runtime_dependency_established": False, "semantic_impact_established": False,
+        "tests_executed": False, "action_authorized": False,
+        "explicit_limits": list(_ROUTE_LIMITS),
+    }
 
 
 def _route_comparison_side(
     root: Path, ref: str, start: str, destination: str, max_hops: int, max_files: int,
 ) -> dict[str, Any]:
-    entries = committed_file_entries(root, ref, (start, destination))
+    entries = committed_python_entries(root, ref)
     endpoints = {
-        "from_path": entries[start]["status"],
-        "to_path": entries[destination]["status"],
+        "from_path": entries.get(start, {}).get("status", "ABSENT_FROM_TREE"),
+        "to_path": entries.get(destination, {}).get("status", "ABSENT_FROM_TREE"),
     }
     if any(status != "REGULAR_FILE" for status in endpoints.values()):
         return {"ref": ref, "endpoint_status": endpoints,
                 "status": "ENDPOINT_UNAVAILABLE", "result": None}
-    result = build_source_route(
-        root, ref, start, destination, max_hops=max_hops, max_files=max_files,
-    )
+    result = _search_committed_route(root, ref, entries, start, destination, max_hops, max_files)
     return {"ref": ref, "endpoint_status": endpoints,
             "status": result["status"], "result": result}
 
