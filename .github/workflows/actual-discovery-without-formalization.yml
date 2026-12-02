@@ -1,0 +1,119 @@
+name: Actual discovery without prior formalization (execution branch only)
+on:
+  push:
+    branches: [claude/actual-discovery-without-formalization-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-discovery-without-formalization-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE: "bbcedeea7e832094e220ebbd46e41ec33bd46885"
+      OLD_SOURCE: "66752369e29b91322480c3282575b6d3d64b47e5"
+      BASE: "c1f95ed50a0791a57faa4e96bba2e6415df446e8"
+      TARGET: "ddccfe08d9c4b7fca64730cae9821772cd9eeed9"
+      PACK: ".sensemaking/knowledge/comparative-prospective-construction.json"
+      CODE: "src/sensemaking_skills/patch_rehearsal.py"
+      POSS: "poss:prospective-intervention-rehearsal"
+      DECISION: "decision:proposal-check-file-scoped-source-contract"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual historical alternative realizations before and after formalization
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" -- > "$RUNNER_TEMP/complete.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" -- . ":(exclude)$CODE" > "$RUNNER_TEMP/evidence-only.patch"
+          args=(--repo . --ref "$BASE" --patch-a "$RUNNER_TEMP/complete.patch" --patch-b "$RUNNER_TEMP/evidence-only.patch" --knowledge-proposal-a "$PACK" --knowledge-proposal-b "$PACK" --limit 80 --json)
+          git worktree add --quiet --detach "$RUNNER_TEMP/old-source" "$OLD_SOURCE"
+          python -m pip install -e "$RUNNER_TEMP/old-source"
+          if sensemaking-skills semantic patch-rehearsal-contrast "${args[@]}" > "$RUNNER_TEMP/old-discovery.json" 2> "$RUNNER_TEMP/old-discovery.err"; then
+            echo "Old command unexpectedly allowed no nominations"; exit 1
+          fi
+          grep -F "Missing option '--possibility'" "$RUNNER_TEMP/old-discovery.err"
+          sensemaking-skills semantic patch-rehearsal-contrast "${args[@]}" --possibility "$POSS" --decision-focus "$DECISION" > "$RUNNER_TEMP/old-both.json"
+          python -m pip install -e .
+          git worktree remove --force "$RUNNER_TEMP/old-source"
+          sensemaking-skills semantic patch-rehearsal-contrast "${args[@]}" > "$RUNNER_TEMP/discovery.json"
+          sensemaking-skills semantic patch-rehearsal-contrast "${args[@]}" --possibility "$POSS" > "$RUNNER_TEMP/possibility.json"
+          sensemaking-skills semantic patch-rehearsal-contrast "${args[@]}" --decision-focus "$DECISION" > "$RUNNER_TEMP/decision.json"
+          sensemaking-skills semantic patch-rehearsal-contrast "${args[@]}" --possibility "$POSS" --decision-focus "$DECISION" > "$RUNNER_TEMP/both.json"
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          base, target = os.environ["BASE"], os.environ["TARGET"]
+          code, pack = os.environ["CODE"], os.environ["PACK"]
+          def load(name):
+              q=json.loads((root/(name+".json")).read_text())
+              assert q["code"]=="SEMANTIC_PATCH_REHEARSAL_CONTRAST"
+              assert q["base_ref"]==base
+              assert not any(q[k] for k in ("active_checkout_patch_applied","target_code_executed","tests_executed","patched_bytes_indexed","semantic_truth_established","selection_performed","action_authorized"))
+              for side, patch in (("a","complete.patch"),("b","evidence-only.patch")):
+                  rec=q["candidate_"+side]
+                  assert rec["patch_sha256"]==hashlib.sha256((root/patch).read_bytes()).hexdigest()
+                  assert rec["application"]["git_apply"]=="PASS"
+                  assert rec["candidate_knowledge"]["status"]=="MECHANICALLY_VALID"
+                  assert not rec["candidate_knowledge"]["accepted"]
+              assert q["candidate_a"]["candidate_knowledge"]["proposal_sha256"]==q["candidate_b"]["candidate_knowledge"]["proposal_sha256"]
+              paths={r["path"]:r for r in q["path_contrast"]}
+              assert len(paths)==6 and paths[code]["contrast"]=="A_ONLY_PATCH_PATH"
+              assert paths[pack]["contrast"]=="SAME_CANDIDATE_BYTES"
+              for path,row in paths.items():
+                  for side in ("a","b"):
+                      if row[side] is None: continue
+                      blob=subprocess.check_output(["git","show",target+":"+path])
+                      assert row[side]["after_sha256"]==hashlib.sha256(blob).hexdigest()
+                      if row[side]["change_kind"]=="ADDED":
+                          assert row[side]["before_sha256"] is None
+                      else:
+                          blob=subprocess.check_output(["git","show",base+":"+path])
+                          assert row[side]["before_sha256"]==hashlib.sha256(blob).hexdigest()
+              return q
+          old, both=load("old-both"),load("both")
+          # Compare the existing richer output on a fixed target and exact operands.
+          assert old==both, [key for key in both if both[key]!=old.get(key)]
+          poss_keys=("shared_base_possibility_ecology","shared_base_revisit_condition","reference_contrast")
+          poss_candidate=("possibility_patch_path_context","possibility_context_truncated","revisit_assessment","revisit_coverage_status","revisit_truncated")
+          dec_candidate=("decision_working_source_overlap","decision_truncated")
+          for name,want_poss,want_dec in (("discovery",False,False),("possibility",True,False),("decision",False,True),("both",True,True)):
+              q=load(name)
+              assert q["path_contrast"]==both["path_contrast"]
+              assert q["shared_base_decision"]==(both["shared_base_decision"] if want_dec else None)
+              for key in poss_keys:
+                  assert q[key]==(both[key] if want_poss else None), (name,key)
+              for side in ("a","b"):
+                  cand,full=q["candidate_"+side],both["candidate_"+side]
+                  for key in poss_candidate:
+                      assert cand[key]==(full[key] if want_poss else None), (name,side,key)
+                  for key in dec_candidate:
+                      assert cand[key]==(full[key] if want_dec else None), (name,side,key)
+                  for key in ("patch_sha256","application","review_scope","candidate_knowledge"):
+                      assert cand[key]==full[key], (name,side,key)
+              print("ACTUAL_ROUTE="+json.dumps({"route":name,"possibility":want_poss,"decision":want_dec,"path_count":len(q["path_contrast"]),"preflight":["MECHANICALLY_VALID","MECHANICALLY_VALID"]}))
+          print("LEGACY_BOTH_EXACT_EQUALITY=PASS")
+          print("ACTUAL_DISCOVERY_BEFORE_FORMALIZATION=PASS")
+          PY
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+      - name: Retain reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: actual-discovery-without-formalization
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+            ${{ runner.temp }}/*.err
+          retention-days: 14
