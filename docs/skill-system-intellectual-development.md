@@ -436,6 +436,23 @@ counterexample and retained construction, not an observed user incident
 or independent cognitive qualification. No additional Skill, controller,
 schema, ranking or general integrity framework.
 
+### Adaptive Intellectual Development through actual transfer
+
+The [actual operation transfer](../artifacts/history/2026-12-02-adaptive-intellectual-development-actual-transfer.md)
+reconsiders the preceding workpieces, distinguishes useful intellectual
+results from redundant description and unobserved independent effects,
+and applies a narrow recombination to a fresh construction. Historical
+evidence and current destination identity have different roles even when
+they involve the same authored records. The existing possibility and
+method-episode producers gain the previously observed decision-review
+continuity boundary. Actual legitimate proposals were reproduced and
+duplicate-identity creation refused in staged-removal contrasts. Retain
+the existing method portfolio and a conditional transfer refinement; do
+not create another method package or mandatory reflective cycle. The next
+responsibility should have independent beneficiary value, with no
+automatic need to extend the repertoire. Independent cognitive or
+cost improvement remains unestablished.
+
 ## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains

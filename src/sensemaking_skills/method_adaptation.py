@@ -637,7 +637,16 @@ def record_method_episode(
     observation_id = "observation:method-episode-" + episode_id
     lesson_id = "lesson:conditional-method-" + episode_id
     known_ids = _known_claim_ids(root, tracked)
-    if observation_id in known_ids or lesson_id in known_ids:
+    # The cited episode revision, committed destination and tracked working
+    # bytes have different roles. Reuse the historical projection at HEAD.
+    head = _git(root, "rev-parse", "HEAD")
+    current_kinds = (
+        reviewed_kinds if head == source_revision else _reviewed_claim_kinds(root, head)
+    )
+    if any(
+        identifier in known_ids or identifier in reviewed_kinds or identifier in current_kinds
+        for identifier in (observation_id, lesson_id)
+    ):
         raise ValueError("method episode identifiers already exist in reviewed knowledge")
 
     observation = {

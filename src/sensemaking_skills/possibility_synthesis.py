@@ -298,10 +298,16 @@ def record_possibility_synthesis(
 
     possibility_id = "poss:" + slug
     known_ids = _known_claim_ids(root, tracked)
-    if possibility_id in claims or possibility_id in known_ids:
+    # Historical evidence is not the identity registry of the destination.
+    # A staged deletion must not permit recreating an existing HEAD record.
+    head = _git(root, "rev-parse", "HEAD")
+    current_claims = claims if head == source_revision else _claims_at_revision(root, head)
+    if possibility_id in claims or possibility_id in current_claims or possibility_id in known_ids:
         raise ValueError("possibility identifier already exists in reviewed knowledge")
     prediction_id = "conseq:" + slug + "-value"
-    if value_frame is not None and (prediction_id in claims or prediction_id in known_ids):
+    if value_frame is not None and (
+        prediction_id in claims or prediction_id in current_claims or prediction_id in known_ids
+    ):
         raise ValueError("value prediction identifier already exists in reviewed knowledge")
 
     source_paths = set(
