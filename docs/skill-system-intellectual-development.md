@@ -401,6 +401,21 @@ not a new registry, ontology, routing layer or curriculum. Reconsider a
 boundary when a real intellectual activity benefits. Build a better
 explorer, evaluator, architect and thinker, not a larger catalog.
 
+### Reflective Judgment through a consequential choice
+
+The [local-memory reconsideration](../artifacts/history/2026-12-02-reflective-judgment-decision-leverage.md) preserves
+the original October 28 comparison and November 22 review. Actual Atlas
+source evidence distinguishes faithful representation and same-session
+retrieval from later decision leverage, and reports real initial authoring
+overhead. The architecture remains preferred within its authorized
+selective scope; the revised criterion asks what later decision the
+additional retention could materially improve relative to the cost and
+ordinary source/report alternative. The existing audit gains a bounded
+architectural review citation-basis view, exercised on the real retained
+review at full and reduced limits; original standing and existing
+possibility feedback were preserved. No independent later-decision effect
+or comparative cost is established. No new Skill or automatic criterion.
+
 ## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains

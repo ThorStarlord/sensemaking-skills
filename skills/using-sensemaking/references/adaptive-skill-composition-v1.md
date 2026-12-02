@@ -405,6 +405,17 @@ Use [Priority Framing](priority-framing-v1.md), then
 for the relevant comparison when needed; use depth, counterevidence or
 adversarial challenge to test the load-bearing criterion or premise.
 
+For a consequential criterion, distinguish the beneficiary outcome from
+an enabling condition or a convenient proxy. Construct the nearest real
+case where the proxy improves without improving the outcome, and a case
+where the outcome can be achieved by a simpler route. Recompare the
+actual alternatives, including their marginal contribution and displaced
+costs. A revised criterion may narrow when an arrangement is worthwhile
+without reversing the chosen architecture. For example, faithful durable
+memory can be valuable, but more retained representation does not establish
+later decision leverage: compare the actual use opportunity and ordinary
+source/report recall before adding another retention responsibility.
+
 **Transform the result:** distinguish changed evidence under the same
 frame from a warranted change of evaluative purpose or criterion.
 Preserve the earlier dated judgment. If a newly discovered consequence
