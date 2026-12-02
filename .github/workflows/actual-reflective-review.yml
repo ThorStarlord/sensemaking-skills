@@ -1,0 +1,103 @@
+name: Actual reflective architectural review (execution branch only)
+on:
+  push:
+    branches: [claude/reflective-judgment-actual-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE: "f7cd24d2eada11170ade9e7f21b12638371745ee"
+      TARGET: "366af034eceb3834fb20162422b6988e65d2509b"
+      REPO_ID: "ThorStarlord/sensemaking-skills"
+      OPTION: "arch:git-reviewed-local-memory"
+      REVIEW: "decision:review-2026-11-22-local-memory-consequence-review"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare actual retained review evidence at fixed committed target
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          test -z "$(git status --porcelain)"
+          git worktree add --detach "$RUNNER_TEMP/old" "$TARGET"
+          db="$RUNNER_TEMP/actual.sqlite"
+          sensemaking-skills semantic knowledge-build --repo . --repository "$REPO_ID" --target-ref "$TARGET" --temporary-checkout --db "$db" --json > "$RUNNER_TEMP/build.json"
+          args=(--db "$db" --repo . --repository "$REPO_ID" --indexed-ref "$TARGET" --current-ref "$TARGET" --temporary-checkout --json)
+          PYTHONPATH="$RUNNER_TEMP/old/src" sensemaking-skills semantic knowledge-audit "${args[@]}" --limit 500 > "$RUNNER_TEMP/old-full.json"
+          sensemaking-skills semantic knowledge-audit "${args[@]}" --limit 500 > "$RUNNER_TEMP/new-full.json"
+          limit=$(python -c 'import json,os; from pathlib import Path; rows=json.loads((Path(os.environ["RUNNER_TEMP"])/"new-full.json").read_text())["consequence_standing"]["consequences"]; print(next(i for i,x in enumerate(rows,1) if x["source_option"]==os.environ["OPTION"]))')
+          PYTHONPATH="$RUNNER_TEMP/old/src" sensemaking-skills semantic knowledge-audit "${args[@]}" --limit "$limit" > "$RUNNER_TEMP/old-small.json"
+          sensemaking-skills semantic knowledge-audit "${args[@]}" --limit "$limit" > "$RUNNER_TEMP/new-small.json"
+          qargs=(--db "$db" --repository "$REPO_ID" --target-ref "$TARGET" --operation possibility-ecology --subject poss:detached-possibility-stewardship --limit 25 --json)
+          PYTHONPATH="$RUNNER_TEMP/old/src" sensemaking-skills semantic knowledge-query "${qargs[@]}" > "$RUNNER_TEMP/old-poss.json"
+          sensemaking-skills semantic knowledge-query "${qargs[@]}" > "$RUNNER_TEMP/new-poss.json"
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          def load(name):
+              return json.loads((root/name).read_text())
+          def authored(path):
+              return json.loads(subprocess.check_output(["git","show",os.environ["TARGET"]+":"+path]))
+          reviewpack=authored(".sensemaking/knowledge/decision-reviews.json")
+          review=next(x for x in reviewpack["claims"] if x["id"]==os.environ["REVIEW"])
+          edges=reviewpack["relations"]
+          attrs=review["attributes"]
+          def refs(kind):
+              ids=set(attrs[kind])
+              return {x["object"] for x in edges if x["predicate"]=="references" and x["subject"]==review["id"] and x["object"] in ids}
+          def link(q):
+              return next(x for x in q["decision_links"] if x["source_option"]==os.environ["OPTION"])
+          def basis(q):
+              return next(x for x in link(q)["reviews"] if x["decision_id"]==review["id"])["review_evidence_basis"]
+          def normalize(q):
+              for group in q["decision_links"]:
+                  for rv in group["reviews"]:
+                      rv.pop("review_evidence_basis",None)
+              q["explicit_limits"]=[x for x in q["explicit_limits"] if not x.startswith("Architectural review evidence basis compares")]
+              return q
+          full=load("new-full.json")["consequence_standing"]
+          small=load("new-small.json")["consequence_standing"]
+          b=basis(full)
+          assert b==basis(small)
+          assert b["review_source_revision"]==attrs["source_revision"]
+          assert b["consequence_total"]==6 and b["consequence_omitted"]==0
+          assert not b["truncated"]
+          assert set(x["consequence_id"] for x in b["consequences"])==refs("consequence_refs")
+          assert {v for x in b["consequences"] for v in x["cited_active"]["ids"]}==refs("assessment_refs")
+          assert sum(x["cited_active"]["total"] for x in b["consequences"])==4
+          assert not any(x["cited_inactive"]["total"] or x["active_not_cited"]["total"] for x in b["consequences"])
+          byid={x["consequence_id"]:x for x in b["consequences"]}
+          assert byid["conseq:candidate-recall-in-later-discovery"]["standing_at_indexed_revision"]=="NOT_YET_OBSERVABLE"
+          assert byid["conseq:target-maintenance-burden"]["standing_at_indexed_revision"]=="NO_ASSESSMENT"
+          assert byid["conseq:citation-noise"]["standing_at_indexed_revision"]=="NO_ASSESSMENT"
+          assert byid["conseq:prospective-decision-memory-reuse"]["standing_at_indexed_revision"]=="OBSERVED_CONSISTENT"
+          assert b["decision_currentness"]=="NOT_ASSESSED" and b["source_currency"]=="NOT_ASSESSED" and b["reconsideration"]=="AGENT_OWNED"
+          assert not link(small)["complete"] and link(small)["consequence_returned_total"]==1
+          print("ACTUAL_BASIS="+json.dumps({"review":review["id"],"disposition":attrs["disposition"],"predictions":{x["consequence_id"]:{"standing":x["standing_at_indexed_revision"],"cited_active":x["cited_active"]["total"]} for x in b["consequences"]},"small_returned":link(small)["consequence_returned_total"],"small_basis_total":b["consequence_total"]}))
+          assert normalize(full)==load("old-full.json")["consequence_standing"]
+          assert normalize(small)==load("old-small.json")["consequence_standing"]
+          assert load("new-poss.json")==load("old-poss.json")
+          print("ACTUAL_REFLECTIVE_REVIEW=PASS")
+          PY
+          git worktree remove "$RUNNER_TEMP/old"
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+      - name: Retain actual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: actual-reflective-review
+          path: ${{ runner.temp }}/*.json
+          retention-days: 14
