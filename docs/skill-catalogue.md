@@ -4,7 +4,7 @@
 selection rule. It is subordinate to each Skill's own `skills/<name>/SKILL.md`,
 `docs/system-capability-atlas-v1.md`, and `docs/canonical-vocabulary.yaml`.
 
-The repository ships 53 Skills under `skills/`. This page says what each one
+The repository ships 55 Skills under `skills/`. This page says what each one
 is for and how visible it should normally be. Per the operating discipline,
 **choose the responsibility first, then the Skill**; a Skill's existence is not
 a reason to invoke it.
@@ -73,6 +73,8 @@ shipped
 | Skill | Purpose |
 | --- | --- |
 | `divergent-exploration` | Specialized experimental generative inquiry: transform questions, concepts, ends, mechanisms and worlds; no selection or implementation implied. |
+| `depth-exploration` | Specialized experimental generative consequence inquiry: develop causal worlds, feedback, experiential and developmental consequences; no selection implied. |
+| `convergent-evaluation` | Specialized experimental generative comparative judgment: discover value, transform tradeoffs, develop better choices and determine warranted commitment; selection only within authority. |
 | `strategic-repository-analysis` | Model current capability state and compare construction paths; name the decision-changing uncertainty. |
 | `strategic-repository-reconciliation` | Reconcile returned evidence against a prior analysis without automatic strategy mutation. |
 | `multi-repository-strategic-analysis` | Level-3 analysis over an explicitly selected repository set. |
@@ -90,7 +92,7 @@ shipped
 
 This domain is shipped for explicit product-management work but is not part of the default repository-engineering cognitive surface. Contracts in
 `docs/product-management/`, manifests in `skill-manifests/pm/`. Every setup target
-installs these Skills with the rest of the 53 unless `--profile entrypoint` is given.
+installs these Skills with the rest of the 55 unless `--profile entrypoint` is given.
 `--include product-management` adds them to that profile.
 
 | Group | Skills |
@@ -139,8 +141,8 @@ to their current procedures, including conditional
 [Priority Framing](../skills/using-sensemaking/references/priority-framing-v1.md).
 Neither changes the shipped Skill count, install profiles or authority.
 
-To request an individual intellectual activity without invoking a new
-standalone Skill, use the [named-method guide](../GETTING_STARTED.md#request-an-intellectual-method-directly)
+To request an individual intellectual activity through the existing
+controller, with or without a specialized Skill, use the [named-method guide](../GETTING_STARTED.md#request-an-intellectual-method-directly)
 through the existing public controller. The portable portfolio remains the
 procedural source navigator; user-facing requests are not runtime commands,
 new Skill identifiers or an automatic sequence.

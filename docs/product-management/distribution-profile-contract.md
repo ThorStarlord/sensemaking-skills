@@ -8,12 +8,13 @@
 
 | Name | Kind | Skills | Selected by |
 | --- | --- | --- | --- |
-| `full` | profile | every packaged Skill (53) | `--profile full`, or no flag |
-| `entrypoint` | profile | 20 | `--profile entrypoint` |
+| `full` | profile | every packaged Skill (55) | `--profile full`, or no flag |
+| `entrypoint` | profile | 22 | `--profile entrypoint` |
 | `product-management` | add-on | 27 PM Skills | `--include product-management`, repeatable |
 
-`--include` is additive and never removes a Skill. `entrypoint` plus `product-management` installs 47. The December 1 experimental Divergent Exploration addition
-changes the current full/entrypoint counts, not M3's historical observations.
+`--include` is additive and never removes a Skill. `entrypoint` plus `product-management` installs 49. The December 1–2 experimental Divergent Exploration, Depth
+Exploration and Convergent Evaluation additions change the current
+full/entrypoint counts, not M3's historical observations.
 
 A profile selects which packaged Skill trees are copied. It does not change workflow liveness (ADR 0027), execution authority or any Skill's release tier.
 
@@ -21,7 +22,7 @@ A profile selects which packaged Skill trees are copied. It does not change work
 
 Members are selected by dependency closure from `using-sensemaking`, not by domain or tier:
 
-`using-sensemaking`, `repository-semantic-steward`, `repo-sensemaker`, `strategic-repository-analysis`, `divergent-exploration`, `strategic-repository-reconciliation`, `strategic-sensemaking-loop`, `multi-repository-strategic-analysis`, `external-evidence-packet`, `owner-decision-capsule`, `thesis-review-packet`, `architectural-review`, `change-impact-analysis`, `output-reconciler`, `repair-verifier`, `workflow-planner`, `problem-framer`, `unknowns-mapper`, `sensemaking-docs-reconciler`, `handoff`.
+`using-sensemaking`, `repository-semantic-steward`, `repo-sensemaker`, `strategic-repository-analysis`, `divergent-exploration`, `depth-exploration`, `convergent-evaluation`, `strategic-repository-reconciliation`, `strategic-sensemaking-loop`, `multi-repository-strategic-analysis`, `external-evidence-packet`, `owner-decision-capsule`, `thesis-review-packet`, `architectural-review`, `change-impact-analysis`, `output-reconciler`, `repair-verifier`, `workflow-planner`, `problem-framer`, `unknowns-mapper`, `sensemaking-docs-reconciler`, `handoff`.
 
 **Excluded:** `coding-agent-native-campaign` (owner decision H: a specialized exploratory approval protocol, not a general dependency of Campaign durability; available under `full`), `docs-aligner`, `to-issues`, `skill-maintainer`, `usage-researcher`, `setup-sensemaking-skills`, and the 27 PM Skills.
 

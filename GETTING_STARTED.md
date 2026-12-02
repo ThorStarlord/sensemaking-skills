@@ -70,13 +70,13 @@ sensemaking-skills setup-skills --target claude --scope project --project-root /
 
 Use `--dry-run` to preview. Divergent installed Skill trees are preserved unless `--force` is explicit. After upgrading the package, `--update` replaces only the copies that are unchanged since `setup-skills` recorded installing them (from a Git checkout, also unrecorded copies identical to a committed version). Each replacement is staged and verified before the existing Skill is moved; ordinary publication errors attempt to restore the prior directory. See the [recoverable installation guidance](INSTALLATION.md#updating-installed-skills) for failure and recovery boundaries.
 
-With no `--profile` flag, every packaged Skill is installed (53), as before. To install a smaller, dependency-closed set:
+With no `--profile` flag, every packaged Skill is installed (55), as before. To install a smaller, dependency-closed set:
 
 ```bash
-# the public entrypoint and the Skills its repository-understanding path needs (20)
+# the public entrypoint and the Skills its repository-understanding path needs (22)
 sensemaking-skills setup-skills --target claude --scope user --profile entrypoint
 
-# the same profile plus the Product Management domain pack (47)
+# the same profile plus the Product Management domain pack (49)
 sensemaking-skills setup-skills --target claude --scope user --profile entrypoint --include product-management
 ```
 
@@ -231,12 +231,16 @@ if the user identifies a misinterpretation; neither prompt selects a feature.
 
 ### Request an intellectual method directly
 
-For substantial divergent inquiry, explicitly invoke the specialized
-[`divergent-exploration`](skills/divergent-exploration/SKILL.md) Skill or
-request it through `using-sensemaking`. Its generative instruments work on
-concrete possibilities, not just named lenses; they are available in both
-installation profiles. The Skill is experimental, not a new repository
-controller, automatic route, or native support claim.
+For substantial intellectual inquiry, explicitly invoke the specialized
+[`divergent-exploration`](skills/divergent-exploration/SKILL.md),
+[`depth-exploration`](skills/depth-exploration/SKILL.md), or
+[`convergent-evaluation`](skills/convergent-evaluation/SKILL.md) Skill,
+or request the relevant method through `using-sensemaking`.
+These experimental Skills develop concrete possibilities, consequence
+structures and comparative judgments through selectively loaded
+intellectual instruments and worked applications. All three are available
+in both installation profiles. They are not additional repository
+controllers, automatic routes, mandatory stages, or native support claims.
 
 Use the same public `using-sensemaking` entrypoint when you want a particular
 intellectual activity rather than a complete repository-development mission.
@@ -256,8 +260,8 @@ command, installation profile, router or fixed sequence is required.
 | Possibility Consolidation of these expressions | Which are genuinely distinct, variants, complements or restatements? Reconciled view with original provenance. |
 | Comparative Evaluation for exploration priority | Which question **and investigation approach** merit further attention? Conditional comparison and optional inquiry portfolio. |
 | Comparative Evaluation for strategic attractiveness | Which sufficiently investigated future is more compelling, and why? Comparative judgment, not adoption. |
-| Convergent Evaluation of these directions | What direction, if any, is warranted? Scoped selection, recommendation or justified nonselection. |
-| Focused Depth Exploration of candidate C1 | If this possibility holds, what follows and when could it fail? Conditional consequences. |
+| Convergent Evaluation of these directions | What should we do, and what could make a better choice? Comparative judgment, generated alternative, scoped selection, recommendation or justified nonselection. |
+| Depth Exploration of candidate C1 | If this possibility holds, what follows, including after success becomes ordinary? Conditional consequences and latent possibilities. |
 | Convergent Reassessment of the prior comparison | Do the new consequences change our judgment? Revised or reaffirmed preference with historical provenance. |
 | Adversarial Review of this proposal | Which exact claim or design could fail? Source-grounded objections and responses. |
 | Architecture Synthesis of these supported conclusions | How do outcomes, requirements and responsibilities fit? Coherent proposal, not approval or automatic PRD. |

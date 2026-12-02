@@ -18,6 +18,8 @@ profiles:
       - repo-sensemaker
       - strategic-repository-analysis
       - divergent-exploration
+      - depth-exploration
+      - convergent-evaluation
       - strategic-repository-reconciliation
       - strategic-sensemaking-loop
       - multi-repository-strategic-analysis

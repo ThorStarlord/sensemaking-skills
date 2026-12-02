@@ -32,6 +32,16 @@ ecosystems:
         availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
         status: current
         status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
+      - id: depth-exploration
+        purpose: develop conditional consequence structures, causal worlds and latent developmental possibilities
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
+      - id: convergent-evaluation
+        purpose: develop comparative judgment, generative convergence and scoped recommendations or selections
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
       - id: strategic-repository-analysis
         purpose: model repository evolution paths and strategic tradeoffs
         artifact: strategic_repository_analysis

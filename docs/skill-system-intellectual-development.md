@@ -472,6 +472,27 @@ new intellectual instruments and worked applications are authored guidance
 and source-inspected reasoning, not independent cognitive qualification.
 No new packaged Skill, semantic controller, ontology or automatic selection.
 
+### Generative Depth Exploration and Convergent Evaluation
+
+The owner explicitly approved ambitious development of these two
+intellectual capabilities after the earlier generative transfer work.
+[Depth Exploration](../skills/depth-exploration/SKILL.md) develops
+particular possibilities into causal, systemic, developmental and
+experiential worlds; the [instruments](../skills/depth-exploration/references/developmental-and-generative-depth.md)
+follow both failure and extraordinary success into changed baselines.
+[Convergent Evaluation](../skills/convergent-evaluation/SKILL.md)
+develops comparative judgment and [generative convergence](../skills/convergent-evaluation/references/generative-convergence.md),
+including conditional preference, productive commitments and new
+alternatives that must earn their own warrant. Their separate experimental
+packages expose substantive reusable operations through compact
+entrypoints and selective references; existing bounded continuity
+guidance and direct agent reasoning remain sufficient for ordinary
+tasks. [Actual source-grounded intellectual applications](normal-use/2026-12-02-generative-depth-and-convergent-evaluation.md)
+exercise and refine the operations through engineering, cooperative
+game design and narrative work. Neither package creates another
+controller, compulsory artifact, ontology, automatic router or claim
+of independently demonstrated cognitive improvement.
+
 ## 11. Open questions and prospective responsibilities
 
 The orientation is compatible with ADR 0038; its technical realization remains
