@@ -41,6 +41,13 @@ retain the existing conditional consequence and authority boundaries.
 
 ## 2. Focused Depth Exploration — if X, what follows?
 
+For a substantial generative consequence inquiry, the specialized
+[Depth Exploration Skill](../../depth-exploration/SKILL.md) supplies
+causal, systemic, experiential and developmental instruments and
+worked examples. This profile remains the bounded source/continuity
+contract; either can be used proportionately, without a mandatory
+new Skill invocation or artifact.
+
 **Trigger:** a particular source-grounded premise, prospective capability or relationship can change a meaningful product/architecture/strategy assessment, but its downstream consequences are too shallow to decide the next question.
 
 **Do this:**

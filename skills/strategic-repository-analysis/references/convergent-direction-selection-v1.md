@@ -4,6 +4,13 @@
 
 **Result:** an attributable **source-grounded recommendation**, an actual **scoped selection made within valid authority**, or a clearly reasoned **nonselection/handoff**. It is not a new public Skill, ranking engine, mandatory workflow, decision authorization or implementation trigger.
 
+For substantial comparative intellectual work, the specialized
+[Convergent Evaluation Skill](../../convergent-evaluation/SKILL.md)
+develops value discovery, preference reversal, generative convergence
+and commitment judgment. This reference remains the bounded direction
+selection and optional continuity contract. Use either proportionately;
+neither adds a compulsory stage or authorization.
+
 ## 1. Name the choice before evaluating options
 
 Identify the actual user goal, bounded decision question, current canonical source revision, product/engineering authority and intended commitment. Name its **typed target**. Examples:

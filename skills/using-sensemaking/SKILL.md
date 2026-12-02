@@ -75,6 +75,17 @@ a landscape, not a strategy or work order. The existing bounded reference
 remains useful for lightweight inquiry and continuity when needed. Do not
 make the new Skill a mandatory step.
 
+**Generative Depth Exploration and Convergent Evaluation.** For an explicit
+substantial consequence inquiry, use [Depth Exploration](../depth-exploration/SKILL.md)
+to develop the actual conditional world, causal interactions, success-induced
+constraints and latent possibilities. For an explicit substantial comparison
+or a consequential choice, use [Convergent Evaluation](../convergent-evaluation/SKILL.md)
+to develop strong alternatives, value, conditional preference, generative
+synthesis and the warranted scale of commitment. Either can stand alone,
+compose selectively, or yield to direct reasoning or the existing bounded
+references. Neither creates a strategic stage, new authority or a compulsory
+artifact. Return substantive intellectual results to the active agent.
+
 **Divergent expressions.** Preserve questions, frames and incomplete
 expressions before assigning enduring possibility identities. For a bounded
 divergent inquiry, the conditional reference in section 9 supplies those
