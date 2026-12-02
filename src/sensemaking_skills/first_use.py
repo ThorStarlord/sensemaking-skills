@@ -7,6 +7,7 @@ active agent still invokes the installed ``using-sensemaking`` entrypoint.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -429,11 +430,92 @@ def _companion_lines(rows: list[dict[str, Any]]) -> list[str]:
     return lines
 
 
+def _portable_skill_sources(
+    skill: dict[str, Any], companions: list[dict[str, Any]],
+    nominations: tuple[str, ...], expectation: dict[str, Any],
+) -> dict[str, Any]:
+    """Capture explicitly selected Markdown from the observed package trees.
+
+    Match the bytes to the already reported tree observation; do not
+    silently include a changed or linked source. No dependency closure.
+    """
+    if skill.get("selection_basis") != "EXECUTING_PACKAGE_SOURCE":
+        raise ValueError("portable Skill source requires --package-skill")
+    if not 1 <= len(nominations) <= 8 or len(set(nominations)) != len(nominations):
+        raise ValueError("portable Skill source requires 1..8 distinct paths")
+    if f"{ENTRY_SKILL}/SKILL.md" not in nominations:
+        raise ValueError("portable Skill source requires the explicit using-sensemaking/SKILL.md entrypoint")
+    selected = {
+        ENTRY_SKILL: (skill["skill_dir"], skill["tree_sha256"], expectation),
+        **{row["skill_id"]: (row["skill_dir"], row["tree_sha256"], row["source_expectation"])
+           for row in companions if row["availability"] == "AVAILABLE"},
+    }
+    fingerprints: dict[str, dict[str, str]] = {}
+    documents = []
+    remaining = 128 * 1024
+    for nomination in nominations:
+        parts = nomination.split("/")
+        if (len(nomination) > 240 or len(parts) < 2
+                or any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", part)
+                       for part in parts)
+                or not nomination.endswith(".md")
+                or (parts[1:] != ["SKILL.md"] and not
+                    (len(parts) >= 3 and parts[1] == "references"))):
+            raise ValueError("portable Skill source requires literal SKILL.md or references/*.md paths")
+        name, relative = parts[0], "/".join(parts[1:])
+        if name not in selected:
+            raise ValueError("portable Skill source must name the entrypoint or an available nominated companion")
+        root_text, expected_digest, source_expectation = selected[name]
+        root = Path(root_text)
+        if name not in fingerprints:
+            fingerprint = _skill_tree_fingerprint(root)
+            if fingerprint is None or _tree_digest(fingerprint) != expected_digest:
+                raise ValueError(f"portable Skill tree changed or is unavailable: {name}")
+            fingerprints[name] = fingerprint
+        if relative not in fingerprints[name]:
+            raise ValueError(f"portable Skill source is not an observed regular file: {nomination}")
+        source = root
+        for part in parts[1:]:
+            source /= part
+            if _is_link_like(source):
+                raise ValueError(f"portable Skill source link refused: {nomination}")
+        if (_is_link_like(root) or not source.is_file()
+                or not source.resolve().is_relative_to(root.resolve())):
+            raise ValueError(f"portable Skill source is not contained: {nomination}")
+        with source.open("rb") as stream:
+            raw = stream.read(remaining + 1)
+        if len(raw) > remaining or b"\0" in raw:
+            raise ValueError("portable Skill source exceeds the 128 KiB aggregate bound or contains NUL")
+        digest = hashlib.sha256(raw).hexdigest()
+        if digest != fingerprints[name][relative]:
+            raise ValueError(f"portable Skill source changed during capture: {nomination}")
+        remaining -= len(raw)
+        documents.append({
+            "path": nomination, "skill_id": name, "relative_path": relative,
+            "sha256": digest, "bytes": len(raw), "text": raw.decode("utf-8"),
+            "skill_tree_sha256": expected_digest,
+            "source_expectation": source_expectation,
+        })
+    return {
+        "status": "CAPTURED_SELECTED_PACKAGE_SOURCE",
+        "documents": documents, "total_bytes": 128 * 1024 - remaining,
+        "byte_limit": 128 * 1024, "loaded_skill_identity": "NOT_OBSERVED",
+        "dependency_closure_established": False, "action_authorized": False,
+        "limits": [
+            "Only explicitly nominated UTF-8 Markdown files from the selected package entry and available nominated companion trees are included.",
+            "File SHA-256 identifies exact captured bytes; the tree digest matches the existing selected-tree observation. Requested commit and build-record comparisons retain their independent limits.",
+            "Portable text is source for inspection, not native Skill loading, verified dependency closure, package authentication, a target repository copy or a grant of authority.",
+            "Read omitted references and original target evidence when material. If the receiving host cannot access them, narrow the result or disclose the limitation.",
+        ],
+    }
+
+
 def _prompt(
     skill: dict[str, Any], target: Path, output: Path, question: str | None,
     *, git: dict[str, Any], inventory: dict[str, Any],
     continuity: dict[str, Any], source_expectation: dict[str, Any],
     companion_skills: list[dict[str, Any]] | None = None,
+    portable_skill_source: dict[str, Any] | None = None,
 ) -> str:
     asked = (question or "").strip() or (
         "Perform a bounded repository orientation and identify the most "
@@ -470,6 +552,13 @@ def _prompt(
             "This source is not a harness-installed or automatically loaded Skill.",
             "Use the named source and its available sibling Skill references explicitly.",
             "If the host cannot read/load that source, disclose the limitation; do not claim native invocation.",
+            "",
+        ])
+    if portable_skill_source is not None:
+        lines.extend([
+            "If the receiving context cannot access local Skill paths, read the explicitly captured source documents in this handoff (portable_skill_source in JSON).",
+            "Use the selected entrypoint and relevant nominated references. Their recorded hashes identify delivered text, not native Skill loading or a complete dependency tree.",
+            "Obtain omitted references and target evidence separately when material. Do not infer unavailable content or permission.",
             "",
         ])
     if companion_skills:
@@ -805,6 +894,23 @@ def _render_markdown(payload: dict[str, Any]) -> str:
             lines.append("Read per-pair capability_opportunity_evolution for exact role transitions, record presence, witnesses and limits.")
         lines.append(f"- Skipped receipts: {len(indexed['skipped_receipts'])}")
         lines.append("Read the exact paired index provenance, direct relationship deltas and limits in handoff.json.")
+    portable = payload.get("portable_skill_source")
+    if portable is not None:
+        lines.extend([
+            "", "## Portable selected Skill source", "",
+            "These explicitly nominated documents are captured package text, not installed or loaded Skills.",
+            "The JSON text preserves exact bytes when re-encoded as UTF-8. Markdown fences only present the text.",
+        ])
+        for document in portable["documents"]:
+            # Use a fence longer than any backtick run in the source itself.
+            fence = chr(96) * max(3, 1 + max((len(run) for run in re.findall(chr(96) + "+", document["text"])), default=0))
+            lines.extend([
+                "", f"### {document['path']}", "",
+                f"SHA-256: {document['sha256']} ({document['bytes']} bytes)",
+                f"Requested source comparison: {document['source_expectation']['status']}", "",
+                fence + "text", document["text"], fence,
+            ])
+        lines.extend(["", *[f"- {limit}" for limit in portable["limits"]]])
     lines.extend([
         "",
         "## How to use",
@@ -845,9 +951,12 @@ def prepare_handoff(
     compare_resume_knowledge: bool = False,
     resume_goal_opportunity_focus: str | None = None,
     resume_capability_opportunity_focus: str | None = None,
+    portable_skill_source_paths: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Write a verified handoff and return its payload."""
 
+    if portable_skill_source_paths and not package_skill:
+        raise ValueError("portable Skill source requires --package-skill")
     if expected_source_ref is not None and not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", expected_source_ref):
         raise ValueError("expected source ref must be a full lowercase Git commit ID")
     if compare_resume and not resume_from:
@@ -881,6 +990,8 @@ def prepare_handoff(
         skill, companion_skills, expected_source_ref,
         package_build=entry_expectation.get("build_tree_comparison"),
     )
+    portable = (_portable_skill_sources(skill, companions, portable_skill_source_paths, entry_expectation)
+                if portable_skill_source_paths else None)
     continuity = {"inventory": continuity_inventory(target),
                   "selected_receipts": selected_receipts(target, resume_from)}
     git = _git_facts(target)
@@ -937,11 +1048,13 @@ def prepare_handoff(
     if companions:
         payload["companion_skills"] = companions
         payload["limits"].append("Companion Skill observations cover explicitly nominated sibling trees only; package currency, exact commit comparisons and install-record metadata remain distinct. A companion build comparison requires a matching complete package tree at the requested build ref and its captured member ID; entry equality alone is insufficient. No loaded bytes or dependency closure are established.")
+    if portable is not None:
+        payload["portable_skill_source"] = portable
     payload["prompt"] = _prompt(
         skill, target, output_dir, question,
         git=payload["target"]["git"], inventory=payload["target"]["inventory"],
         continuity=continuity, source_expectation=payload["source_expectation"],
-        companion_skills=companions,
+        companion_skills=companions, portable_skill_source=portable,
     )
     (output_dir / "handoff.json").write_text(
         json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=True) + "\n",
