@@ -12,7 +12,8 @@ infrastructure outside the configuration.
 This module checks the resolved HEAD against the framework pin and
 requires a Git-reported clean checkout: both the pin-to-worktree diff
 and porcelain status (including nonignored untracked files) must be
-empty. HEAD equality already establishes committed revision identity;
+empty, with the pin rechecked after inspection. HEAD equality already
+establishes committed revision identity;
 it does not establish working-tree identity.
 
 There is deliberately NO path carve-out in those Git checks. This is
@@ -105,9 +106,14 @@ def framework_tree_unchanged(pinned_sha: str, repo_root: Path) -> bool:
             repo_root, "status", "--porcelain", "--untracked-files=all",
             disable_filters=False, encoding=_LOCALE, errors="strict", timeout=120,
         )
+        if status.strip():
+            return False
+        # Re-read the pin rather than compare two already equal tree locators.
+        # This catches a changed HEAD at the end of inspection; it is not an
+        # atomic snapshot or a substitute for the caller\'s checkout isolation.
+        return checkout_sha(repo_root) == pinned_sha
     except (GitReadError, RuntimeError, UnicodeError):
         return False
-    return status.strip() == ""
 
 
 def module_digest(path: Path) -> str:
