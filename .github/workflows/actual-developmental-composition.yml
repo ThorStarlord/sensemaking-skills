@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SOURCE: "785bf66cf10425b2fcd79a42b02940e74bb34b8b"
+      SOURCE: "66752369e29b91322480c3282575b6d3d64b47e5"
       BASE: "c1f95ed50a0791a57faa4e96bba2e6415df446e8"
       TARGET: "ddccfe08d9c4b7fca64730cae9821772cd9eeed9"
       PACK: ".sensemaking/knowledge/comparative-prospective-construction.json"
@@ -87,6 +87,21 @@ jobs:
           print("INTERMEDIATE=" + json.dumps({"status": mid["status"], "paths": len(mid["path_origins"]), "preflight": mid["joint_preflight"], "sha256": mid["patch_sha256"]}))
           print("COMPLETE=" + json.dumps({"status": complete["status"], "paths": len(complete["path_origins"]), "isolated": complete["component_preflight"], "joint": complete["joint_preflight"], "sha256": complete["patch_sha256"]}))
           print("EVIDENCE_ONLY=" + json.dumps({"status": narrow["status"], "paths": len(narrow["path_origins"]), "joint": narrow["joint_preflight"], "implementation_changed": False}))
+          assert mid["joint_evidence_origins"] == {"status": "NOT_REQUESTED", "groups": {}}
+          for name, result in (("complete", complete), ("evidence-only", narrow)):
+              assert result["joint_evidence_origins"]["status"] == "OBSERVED_PATH_ORIGINS"
+              groups = result["joint_evidence_origins"]["groups"]
+              checked = set(result["joint_rehearsal"]["candidate_knowledge"]["validation"]["local_evidence_paths_checked"])
+              expected = {"A": set(), "B": set(), "UNCHANGED_BASE": set()}
+              origins = {row["path"]: row["component"] for row in result["path_origins"]}
+              for path in checked:
+                  expected[origins.get(path, "UNCHANGED_BASE")].add(path)
+              for origin, paths in expected.items():
+                  assert groups[origin] == {"count": len(paths), "paths": sorted(paths)[:25], "omitted": max(0, len(paths)-25)}
+              print("EVIDENCE_ORIGINS_" + name + "=" + json.dumps(groups))
+          assert code in complete["joint_evidence_origins"]["groups"]["A"]["paths"]
+          assert code in narrow["joint_evidence_origins"]["groups"]["UNCHANGED_BASE"]["paths"]
+          print("ACTUAL_EVIDENCE_ORIGIN_PROJECTION=PASS")
           print("ACTUAL_DEVELOPMENTAL_COMPOSITION=PASS")
           PY
           test "$(git rev-parse HEAD)" = "$SOURCE"
