@@ -42,6 +42,21 @@ ecosystems:
         availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
         status: current
         status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
+      - id: architecture-synthesis
+        purpose: construct coherent integrated arrangements and meaningful operative exchanges
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
+      - id: situational-diagnosis
+        purpose: reconstruct actual situations and discriminate explanatory mechanisms and evidence boundaries
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
+      - id: priority-framing
+        purpose: develop qualitative value frames, competing ends and developmental priorities without ranking
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
       - id: strategic-repository-analysis
         purpose: model repository evolution paths and strategic tradeoffs
         artifact: strategic_repository_analysis
