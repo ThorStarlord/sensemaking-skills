@@ -27,7 +27,18 @@ Compare four actual directional questions in the complete historical extraction:
 
 In the first [actual run 46831157418](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46831157418), the full extraction and four exact committed comparisons passed all preceding assertions, including both kinds of edge provenance and valid candidate knowledge preflight. The run stopped at the first assertion for the incomplete alternative: my initial expectation incorrectly treated a caller-only direct redirect as removal of its route to the old builder. Inspection of the original `refactor_preview.py` and `source_relationships.py` explains why: the former still imports the latter, which at BASE imports `knowledge_sources.py`. A credible partially developed intervention may remove a direct edge without removing the relevant witnessed relationship; the intended new source-access endpoint is also absent. This is a genuine correction of the agent's architectural expectation, not a product defect or test relaxation. The corrected replay requires the exact two-hop residual witness and both source origins, plus the unavailable replacement endpoint. No source implementation was changed in response to this returned evidence.
 
-REPLAY_RESULT_PLACEHOLDER
+### Returned evidence
+
+[Corrected actual replay 46831308855](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/46831308855), job 143288782334, PASS. The exact implementation revision is `929273d6732192ca467e2b38eb0739153afb0395`; only the execution wrapper changed after the first run. The actual eight-path patch (six Python paths, three additions and five modifications) has SHA-256 `522081161c566be21bb1e52fa54b7551072640850a1c1833b411d595ecfc4dcf`. Candidate knowledge preflight is MECHANICALLY_VALID, unchanged from ordinary rehearsal; all eight after fingerprints match the historical target, all six Python preimages/addition identities verified against literal BASE. Existing review scope, application evidence and ordinary file results are equal with/without the new nomination.
+
+| Actual route question | Committed BASE | Complete candidate | Incomplete caller-only alternative |
+| --- | --- | --- | --- |
+| Refactor preview to builder | FOUND (1 hop) | NO_ROUTE_FOUND_WITHIN_BOUNDS | FOUND (2 hops) |
+| Refactor preview to source access | ENDPOINT_UNAVAILABLE | FOUND (1 hop) | ENDPOINT_UNAVAILABLE |
+| Source access to builder | ENDPOINT_UNAVAILABLE | NO_ROUTE_FOUND_WITHIN_BOUNDS | Not nominated |
+| CLI to builder | FOUND | FOUND | Not nominated |
+
+All four complete candidate observations match independently computed committed TARGET route observations, including search counters, endpoint classifications, witness path sequence, hop comparison and exact source SHA-256; the deliberate differences are candidate identity and edge-source origin. Two complete-candidate witness edges: one verified patch source and one inherited literal BASE source. The incomplete candidate's exact residual witness is `refactor_preview.py:22 -> source_relationships.py:24 -> knowledge_sources.py`. The first edge comes from the exact admitted caller bytes; the second from unchanged BASE blob `8607c8631faa289078ede7aaf17ead6af0b70e6f`. The replacement endpoint is explicitly unavailable, NOT_COMPARABLE. No active checkout changes, target execution, tests, candidate indexing, semantic acceptance or action authorization. The execution-only workflow is not merged. These observations establish a bounded source-level distinction, not runtime dependency independence.
 
 ## Limits and continuation
 
