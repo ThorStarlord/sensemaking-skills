@@ -272,6 +272,28 @@ decision. A new intellectual procedure is not necessarily warranted
 by one useful integrated application; retain only the decision-relevant
 learning under the existing method-design and reconciliation boundaries.
 
+### Let a new obligation change the discriminator
+
+When the attractive resolution of a problem exposes a second independent
+obligation, construct a concrete case that satisfies the original one
+but leaves the other unsatisfied. Let that case change the question
+rather than simply accumulate objections. An earlier output may remain
+correct yet cease to answer the new question. Seek the different
+observation or construction that would discriminate the new case; use
+direct reasoning or the existing source operation when adequate.
+
+For example, a one-way cart interval can address ordinary traffic while
+failing urgent opposing movements; a tabletop model can reveal that
+conflict without establishing actual terrain. Separately, a declaration
+that admits an explicit timeout keyword can still ignore its value.
+An exact call-shape comparison does not answer value forwarding, but a
+direct source trace can answer the narrow question without expanding
+the tool. [The Passing Place workpiece](../../../docs/normal-use/2026-12-02-generative-intellectual-composition-the-passing-place.md)
+develops the creative and actual engineering contrasts. This is a
+conditional application-developed move, not a required extra inquiry,
+new procedure, proof of independent improvement, or reason to alter the
+prior claim ceiling. Skip when the original obligation is sufficient.
+
 ## 5b. Develop the composition itself when actual experience warrants it
 
 The active agent can adapt how it combines existing methods rather than
