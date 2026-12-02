@@ -99,8 +99,14 @@ jobs:
                       assert cand[key]==(full[key] if want_poss else None), (name,side,key)
                   for key in dec_candidate:
                       assert cand[key]==(full[key] if want_dec else None), (name,side,key)
-                  for key in ("patch_sha256","application","review_scope","candidate_knowledge"):
+                  for key in ("patch_sha256","application","candidate_knowledge"):
                       assert cand[key]==full[key], (name,side,key)
+                  # Decision nomination is part of review scope metadata.
+                  # Compare every other field, and the actual conditional ID.
+                  expected_scope=dict(full["review_scope"])
+                  assert expected_scope.pop("decision_focus_id")==os.environ["DECISION"]
+                  if want_dec: expected_scope["decision_focus_id"]=os.environ["DECISION"]
+                  assert cand["review_scope"]==expected_scope, (name,side,"review_scope")
               print("ACTUAL_ROUTE="+json.dumps({"route":name,"possibility":want_poss,"decision":want_dec,"path_count":len(q["path_contrast"]),"preflight":["MECHANICALLY_VALID","MECHANICALLY_VALID"]}))
           print("LEGACY_BOTH_EXACT_EQUALITY=PASS")
           print("ACTUAL_DISCOVERY_BEFORE_FORMALIZATION=PASS")
