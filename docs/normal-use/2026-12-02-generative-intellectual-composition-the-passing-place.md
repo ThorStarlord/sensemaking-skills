@@ -225,7 +225,7 @@ Each participant remains independently competent. The Roadwarden
 understands operational obligations; the keeper understands material and
 ecological constraints; the Mender contributes a candidate arrangement.
 The keeper's observation changes the design's feasible location, and
-the operational countercase changes whether her suggested timing
+the operational countercase changes whether the Roadwarden's proposed timing
 arrangement is enough. The new joint activity is a specific investigation
 that neither original demand described. The scene preserves the
 possibility of a difficult future choice. Local civilization is doing
