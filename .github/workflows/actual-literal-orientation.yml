@@ -25,6 +25,7 @@ jobs:
           python -m pip install click==8.5.1 PyYAML==6.0.4
           test -z "$(git status --porcelain)"
           git worktree add --detach "$RUNNER_TEMP/target" "67026d768ebfffb2adcd04a4d2ae1fa35252daba"
+          git worktree add --detach "$RUNNER_TEMP/base-code" "67026d768ebfffb2adcd04a4d2ae1fa35252daba"
           mkdir "$RUNNER_TEMP/orientation"
           python - <<'PY'
           import os, sys, subprocess, json, hashlib
@@ -33,6 +34,7 @@ jobs:
           tmp = Path(os.environ["RUNNER_TEMP"])
           target = tmp / "target"
           out = tmp / "orientation"
+          base_code = tmp / "base-code"
           base = "67026d768ebfffb2adcd04a4d2ae1fa35252daba"
           historical = "584e883a2b22556edb66c32499942b1ffcb73277"
           code = """
@@ -62,7 +64,7 @@ jobs:
               return {k:v for k,v in p.items() if k not in {"source_scope","limits","source_checkout","workspace_context"}}
           before = git("worktree","list","--porcelain")
           expected = set(git("--no-replace-objects","ls-tree","-r","-z","--name-only",base).split(b"\x00"))-{b""}
-          a=invoke(target,base,"clean-base")
+          a=invoke(base_code,base,"clean-base")
           b=invoke(root,base,"clean-candidate")
           c=invoke(root,base,"clean-literal",["--literal-tree"])
           assert a[0]==b[0]
@@ -78,7 +80,7 @@ jobs:
           # The selected historical source predates the demand-site transformation.
           original_status=git("status","--porcelain")
           assert original_status
-          d=invoke(target,historical,"historical-base")
+          d=invoke(base_code,historical,"historical-base")
           e=invoke(root,historical,"historical-candidate")
           f=invoke(root,historical,"historical-literal",["--literal-tree"])
           assert d[0]==e[0]
@@ -95,6 +97,7 @@ jobs:
           print("RESULT: clean and off-ref default stdout identical; literal name projections equal; no status or worktree operations in literal mode; target unchanged.")
           PY
           test -z "$(git status --porcelain)"
+          test -z "$(git -C "$RUNNER_TEMP/base-code" status --porcelain)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
