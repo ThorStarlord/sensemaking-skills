@@ -998,6 +998,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Candidate A: byte-verified unchanged BASE direct-call witnesses")
     @click.option("--include-unchanged-contract-consumers-b", is_flag=True,
                   help="Candidate B: byte-verified unchanged BASE direct-call witnesses")
+    @click.option("--source-route", "source_route_pairs", nargs=2, multiple=True,
+                  help="Compare 1..4 identical directed Python path pairs in both candidate overlays")
     @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
     @click.option("--json", "output_json", is_flag=True)
     def semantic_patch_rehearsal_contrast(
@@ -1011,6 +1013,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         call_contract_focus_a: tuple[str, ...], call_contract_focus_b: tuple[str, ...],
         include_unchanged_contract_consumers_a: bool,
         include_unchanged_contract_consumers_b: bool,
+        source_route_pairs: tuple[tuple[str, str], ...],
     ) -> None:
         """Contrast two actual patch candidates on one BASE; retained premises optional."""
         from .prospective_contrast import rehearse_intervention_contrast
@@ -1029,6 +1032,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 call_contract_focuses_b=call_contract_focus_b,
                 include_unchanged_contract_consumers_a=include_unchanged_contract_consumers_a,
                 include_unchanged_contract_consumers_b=include_unchanged_contract_consumers_b,
+                source_route_pairs=source_route_pairs,
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc

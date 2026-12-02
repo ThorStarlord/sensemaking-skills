@@ -11,6 +11,9 @@ from pathlib import Path
 from typing import Any
 
 from .patch_rehearsal import rehearse_patch
+from .semantic_architecture.source_relationships import (
+    _compare_route_observations, validate_candidate_route_pairs,
+)
 
 
 def _path_contrast(a: dict, b: dict) -> list[dict]:
@@ -200,6 +203,37 @@ def compare_component_contracts(
     return rows
 
 
+def _source_route_contrast(
+    a: dict, b: dict, pairs: tuple[tuple[str, str], ...],
+) -> list[dict]:
+    """Compare independently rehearsed candidate witnesses, not dependencies."""
+    left, right = a["candidate_source_routes"], b["candidate_source_routes"]
+    for report, routes in ((a, left), (b, right)):
+        if (routes["base_ref"] != report["base_ref"]
+                or routes["patch_sha256"] != report["patch_sha256"]
+                or (routes["max_hops_per_side"], routes["max_files_per_side"]) != (6, 80)
+                or tuple((row["from_path"], row["to_path"]) for row in routes["routes"]) != pairs):
+            raise ValueError("paired candidate source route operands disagree")
+    rows = []
+    for x, y in zip(left["routes"], right["routes"]):
+        if x["base"] != y["base"]:
+            raise ValueError("paired source route BASE observations disagree")
+        status, same_sequence, hop_delta = _compare_route_observations(
+            x["candidate"], y["candidate"],
+        )
+        rows.append({
+            "from_path": x["from_path"], "to_path": x["to_path"],
+            "a_status": x["candidate"]["status"], "b_status": y["candidate"]["status"],
+            "comparison_status": status.replace("BASE_WITNESS", "A_WITNESS")
+                .replace("TARGET_WITNESS", "B_WITNESS")
+                .replace("BASE_NO_WITNESS", "A_NO_WITNESS")
+                .replace("TARGET_NO_WITNESS", "B_NO_WITNESS"),
+            "same_witness_path_sequence": same_sequence,
+            "b_minus_a_witness_hop_count": hop_delta,
+        })
+    return rows
+
+
 def rehearse_intervention_contrast(
     *, repo: str | Path, ref: str, patch_a: str | Path, patch_b: str | Path,
     possibility: str | None = None, decision_focus: str | None = None,
@@ -213,6 +247,7 @@ def rehearse_intervention_contrast(
     call_contract_focuses_b: tuple[str, ...] = (),
     include_unchanged_contract_consumers_a: bool = False,
     include_unchanged_contract_consumers_b: bool = False,
+    source_route_pairs: tuple[tuple[str, str], ...] = (),
 ) -> dict[str, Any]:
     """Return paired path evidence and explicitly requested premise context, not a ranking.
 
@@ -222,6 +257,8 @@ def rehearse_intervention_contrast(
     # Require an immutable commit address, not a moving branch resolved twice.
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", ref):
         raise ValueError("patch rehearsal contrast requires an exact committed BASE SHA")
+    if source_route_pairs:
+        validate_candidate_route_pairs(source_route_pairs)
     def mode(
         proposal: str | None, update: str | None, packs: tuple[str, ...],
         additions: bool,
@@ -255,6 +292,7 @@ def rehearse_intervention_contrast(
             repo=repo, ref=ref, patch_file=patch, possibility=possibility,
             decision_focus=decision_focus, include_possibility_revisit=possibility is not None,
             claim_evidence_set=claim_evidence_set, limit=limit, **options,
+            **({"source_route_pairs": source_route_pairs} if source_route_pairs else {}),
             **({"call_contract_focuses": focuses,
                 "include_unchanged_contract_consumers": unchanged} if focuses else {}),
         )
@@ -320,7 +358,8 @@ def rehearse_intervention_contrast(
             "claim_set_evidence": claims,
             **{key: report[key] for key in (
                 "candidate_knowledge", "candidate_knowledge_set", "candidate_source_additions",
-                "candidate_call_contract_set", "disposable_index_used", "candidate_objects_may_remain_in_shared_git_store",
+                "candidate_call_contract_set", "candidate_source_routes",
+                "disposable_index_used", "candidate_objects_may_remain_in_shared_git_store",
             ) if key in report},
         }
 
@@ -332,6 +371,8 @@ def rehearse_intervention_contrast(
         "shared_base_revisit_condition": condition,
         "path_contrast": _path_contrast(a, b),
         "reference_contrast": reference_contrast,
+        **({"source_route_contrast": _source_route_contrast(a, b, source_route_pairs)}
+           if source_route_pairs else {}),
         **({"contract_focus_contrast": _contract_focus_contrast(
             a, b, call_contract_focuses_a, call_contract_focuses_b,
         )} if call_contract_focuses_a or call_contract_focuses_b else {}),
@@ -354,6 +395,8 @@ def rehearse_intervention_contrast(
               if mode_a or mode_b else []),
             *(["Each nominated contract set retains its own verified patch identity, declarations, direct call witnesses and omissions. Only identical path#symbol nominations align; NOT_NOMINATED is not absence of a declaration or failure. Equal BASE operands or reported candidate parameter shapes do not establish equivalent behavior. No call occurrence pairing, cross-symbol equivalence, complete consumer coverage or migration order is inferred."]
               if call_contract_focuses_a or call_contract_focuses_b else []),
+            *(["Identical explicit route questions use independently verified candidate Python overlays and equal literal BASE observations. Inspect candidate_a and candidate_b for patch identity, complete bounded observations and edge origins. Unavailable endpoints and incomplete negatives are NOT_COMPARABLE; witness differences do not establish dependency removal, behavior or a preferred design."]
+              if source_route_pairs else []),
             "Neither runtime effects, feasibility, adequacy, ranking, semantic reconsideration, acceptance nor authorization is established.",
         ],
     }

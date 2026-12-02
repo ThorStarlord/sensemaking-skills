@@ -2702,6 +2702,30 @@ compare unequal coverage as a quality score or infer semantic equivalence
 from an equal parameter shape. No automatic design or migration selection.
 The ordinary contrast payload is unchanged without these flags.
 
+#### Compare architectural relationships across alternative candidate arrangements
+
+Repeat `--source-route FROM_PATH TO_PATH` for 1..4 distinct directed
+repository-relative Python path pairs common to both patches. Both candidates
+must change Python source and satisfy the existing candidate-route admission
+rules (including literal BASE preimages). Each independently rehearses the
+same route questions with the existing six-hop, 80-file-per-side and
+512-KiB-per-file bounds. The `candidate_a.candidate_source_routes` and
+`candidate_b.candidate_source_routes` results retain their respective patch
+digests, source origins, BASE and candidate witnesses and omissions. Their
+BASE observations must agree before the paired contrast is returned.
+`source_route_contrast` aligns the exact directed pairs and compares candidate
+witness statuses, selected witness sequences and B-minus-A hop count when
+both witnesses exist. A missing endpoint or an incomplete negative stays
+NOT_COMPARABLE; no-witness-within-bounds is not dependency absence.
+No relation is inferred from an unchanged path or shared patch scope.
+
+This can expose why a superficially smaller change fails to realize an
+architectural separation, or where a useful partial realization merits further
+construction. A successful bounded no-witness result is not a guarantee of
+runtime isolation, and neither side is selected. Ordinary contrast remains
+unchanged without the option. Use individual rehearsals when the design
+questions or relevant bounds differ.
+
 ### Opt-in focal behavioral contract rehearsal
 
 ```bash
