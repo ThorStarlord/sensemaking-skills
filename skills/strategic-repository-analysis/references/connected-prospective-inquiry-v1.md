@@ -278,6 +278,12 @@ through the design, then revise if it reveals conflicting ownership,
 hidden authority transfer or duplicate truth. Return the coherent design
 and reasons it works, not merely a component catalog or diagram.
 
+For a substantial synthesis where inventing the right abstraction, changing
+the arrangement, discovering a new composable capability, or anticipating
+useful evolution matters, use the [generative architecture synthesis instruments](architecture-synthesis-instruments.md).
+These develop the design itself. They are not a second design pipeline,
+required report, automated choice or reason to expand a bounded repair.
+
 **Useful output:** a `DesignRationaleView` in a proposal/PRD+technical-spec set, or a short section linking existing artifacts. If no coherent design is warranted, preserving alternatives/open premises is valid completion. Never manufacture an `architecture_spec` artifact ID or register a stage without a real producer/consumer.
 
 **Failure to avoid:** a structurally detailed spec with no beneficiary/end/requirements is not an adequate product solution. A PRD target metric is not measured baseline; a plan is not implementation; a preference is not a selecting actor; owner-approved product scope is not inferred from a diagram.

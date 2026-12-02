@@ -2605,6 +2605,37 @@ candidate. All ordinary rehearsal safety bounds remain; no deletion, rename,
 copy, binary, mode or prohibited path expansion. The default text-patch
 invocation retains its prior payload.
 
+#### Compare different implementation contracts under the same design question
+
+Two credible designs may change different responsibilities even while serving
+the same beneficiary outcome and exact BASE decision. Repeat
+`--call-contract-focus-a PATH#SYMBOL` and/or `--call-contract-focus-b PATH#SYMBOL`
+for 2..8 distinct changed Python declaration foci per nominated side. One
+side may remain unrequested. Independently add
+`--include-unchanged-contract-consumers-a` or
+`--include-unchanged-contract-consumers-b` with that side's nominations
+to retain the existing byte-verified unchanged BASE direct-call evidence.
+
+Each nominated `candidate_a` or `candidate_b` retains its own bounded
+`candidate_call_contract_set` from ordinary rehearsal, including
+BASE/patch identity, call groups, declaration evidence and omissions.
+The existing call-contract admission rules remain in force: focuses must
+name actual changed Python files on their respective patch. Structural
+modes can coexist subject to existing rehearsal limits.
+
+The optional `contract_focus_contrast` aligns only exact path#symbol
+identities across the two sets. For common nominations the BASE declaration
+operands must compare equal (including source fingerprint or explicit
+unavailability); observed candidate parameter shapes can then be reported
+as same or different. Other rows remain NOT_NOMINATED on the unrequested
+side; unobserved declarations are NOT_ASSESSED for shape comparison.
+These are not missing components, compatibility results or a ranking.
+Inspect each candidate's own call witnesses and responsibility arrangement;
+do not pair different symbols by similar names, match calls by line,
+compare unequal coverage as a quality score or infer semantic equivalence
+from an equal parameter shape. No automatic design or migration selection.
+The ordinary contrast payload is unchanged without these flags.
+
 ### Opt-in focal behavioral contract rehearsal
 
 ```bash
