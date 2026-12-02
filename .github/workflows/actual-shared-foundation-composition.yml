@@ -1,0 +1,105 @@
+name: Actual shared foundation composition (execution branch only)
+on:
+  push:
+    branches: [claude/actual-shared-foundation-20261202]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-shared-foundation-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE: "151a6ac6a5e23038ae3a7cdf0326ace4390b8637"
+      BASE: "c1f95ed50a0791a57faa4e96bba2e6415df446e8"
+      TARGET: "ddccfe08d9c4b7fca64730cae9821772cd9eeed9"
+      PACK: ".sensemaking/knowledge/comparative-prospective-construction.json"
+      CODE: "src/sensemaking_skills/patch_rehearsal.py"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref:  ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Reuse the common foundation of two actual historical configurations
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          test -z "$(git status --porcelain)"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" -- . ":(exclude)$PACK" > "$RUNNER_TEMP/a.patch"
+          git diff --no-ext-diff --no-textconv --no-renames "$BASE" "$TARGET" -- . ":(exclude)$CODE" > "$RUNNER_TEMP/b.patch"
+          mapfile -t paths < <(git diff --name-only "$BASE" "$TARGET" -- . ":(exclude)$CODE" ":(exclude)$PACK")
+          test "${#paths[@]}" = 4
+          options=()
+          for path in "${paths[@]}"; do
+            options+=(--shared-path "$path")
+          done
+          # The original default must still refuse the real overlapping inputs.
+          if sensemaking-skills semantic intervention-compose --repo . --ref "$BASE" --patch-a "$RUNNER_TEMP/a.patch" --patch-b "$RUNNER_TEMP/b.patch" --knowledge-pack-b "$PACK" --output "$RUNNER_TEMP/refused.patch" --json > "$RUNNER_TEMP/refused.json" 2> "$RUNNER_TEMP/refused.log"; then
+            echo "Unexpected unqualified overlap admission"; exit 1
+          fi
+          grep -F "composition requires disjoint file paths" "$RUNNER_TEMP/refused.log"
+          test ! -e "$RUNNER_TEMP/refused.patch"
+          sensemaking-skills semantic intervention-compose --repo . --ref "$BASE" --patch-a "$RUNNER_TEMP/a.patch" --patch-b "$RUNNER_TEMP/b.patch" --knowledge-pack-b "$PACK" "${options[@]}" --output "$RUNNER_TEMP/joint.patch" --json > "$RUNNER_TEMP/joint.json"
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          base, target = os.environ["BASE"], os.environ["TARGET"]
+          code, pack = os.environ["CODE"], os.environ["PACK"]
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          def git_bytes(ref, path):
+              return subprocess.check_output(["git", "show", ref + ":" + path])
+          paths = set(subprocess.check_output(["git", "diff", "--name-only", base, target], text=True).splitlines())
+          shared = paths - {code, pack}
+          q = json.loads((root / "joint.json").read_text())
+          assert len(paths) == 6 and len(shared) == 4
+          assert q["status"] == "DRAFT_WRITTEN" and q["joint_preflight"] == "MECHANICALLY_VALID"
+          assert q["base_ref"] == base and q["source_versions_verified"]
+          assert set(q["shared_paths"]) == shared
+          for side, exclusive in (("a", code), ("b", pack)):
+              component = q["component_" + side]
+              assert component["patch_sha256"] == digest((root / (side + ".patch")).read_bytes())
+              assert {row["path"] for row in component["files"]} == shared | {exclusive}
+          assert q["component_preflight"] == {"a": "NOT_REQUESTED", "b": "MECHANICALLY_VALID"}
+          rows = {row["path"]: row for row in q["path_origins"]}
+          assert len(rows) == len(q["path_origins"]) == 6 and set(rows) == paths
+          for path, row in rows.items():
+              present = subprocess.run(["git", "cat-file", "-e", base + ":" + path], capture_output=True).returncode == 0
+              assert row["before_sha256"] == (digest(git_bytes(base, path)) if present else None), path
+              assert row["after_sha256"] == digest(git_bytes(target, path)), path
+              assert row["component"] == ("SHARED" if path in shared else "A" if path == code else "B")
+          raw = (root / "joint.patch").read_bytes()
+          assert q["patch_sha256"] == digest(raw) and q["patch_bytes"] == len(raw)
+          assert q["joint_rehearsal"]["application"]["git_apply"] == "PASS"
+          assert not any(q[k] for k in ("active_checkout_changed", "candidate_bytes_indexed", "semantic_truth_established", "action_authorized"))
+          groups = q["joint_evidence_origins"]["groups"]
+          checked = set(q["joint_rehearsal"]["candidate_knowledge"]["validation"]["local_evidence_paths_checked"])
+          expected = {"A": set(), "B": set(), "SHARED": set(), "UNCHANGED_BASE": set()}
+          for path in checked:
+              expected[rows[path]["component"] if path in rows else "UNCHANGED_BASE"].add(path)
+          assert q["joint_evidence_origins"]["status"] == "OBSERVED_PATH_ORIGINS"
+          for origin, members in expected.items():
+              assert groups[origin] == {"count": len(members), "paths": sorted(members), "omitted": 0}
+          assert code in groups["A"]["paths"]
+          print("SHARED_FOUNDATION=" + json.dumps({"shared_paths": sorted(shared), "origins": groups, "isolated": q["component_preflight"], "joint": q["joint_preflight"], "patch_sha256": q["patch_sha256"]}))
+          print("ACTUAL_SHARED_FOUNDATION_COMPOSITION=PASS")
+          PY
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain)"
+      - name: Retain actual outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: actual-shared-foundation-composition
+          path: |
+            ${{ runner.temp }}/*.json
+            ${{ runner.temp }}/*.patch
+            ${{ runner.temp }}/refused.log
+          retention-days: 14
