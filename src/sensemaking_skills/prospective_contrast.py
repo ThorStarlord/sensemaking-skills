@@ -122,7 +122,8 @@ def _contract_focus_contrast(
 
 def rehearse_intervention_contrast(
     *, repo: str | Path, ref: str, patch_a: str | Path, patch_b: str | Path,
-    possibility: str, decision_focus: str, claim_evidence_set: tuple[str, ...] = (),
+    possibility: str | None = None, decision_focus: str | None = None,
+    claim_evidence_set: tuple[str, ...] = (),
     limit: int = 25,
     knowledge_proposal_a: str | None = None, knowledge_proposal_b: str | None = None,
     knowledge_update_a: str | None = None, knowledge_update_b: str | None = None,
@@ -133,7 +134,7 @@ def rehearse_intervention_contrast(
     include_unchanged_contract_consumers_a: bool = False,
     include_unchanged_contract_consumers_b: bool = False,
 ) -> dict[str, Any]:
-    """Return paired path/premise evidence, not a candidate ranking or verdict.
+    """Return paired path evidence and explicitly requested premise context, not a ranking.
 
     Each side independently nominates its structural admission and preflight
     mode; the other side's knowledge or staged evidence is never borrowed.
@@ -172,7 +173,7 @@ def rehearse_intervention_contrast(
     a, b = (
         rehearse_patch(
             repo=repo, ref=ref, patch_file=patch, possibility=possibility,
-            decision_focus=decision_focus, include_possibility_revisit=True,
+            decision_focus=decision_focus, include_possibility_revisit=possibility is not None,
             claim_evidence_set=claim_evidence_set, limit=limit, **options,
             **({"call_contract_focuses": focuses,
                 "include_unchanged_contract_consumers": unchanged} if focuses else {}),
@@ -186,29 +187,41 @@ def rehearse_intervention_contrast(
         raise ValueError("paired rehearsal BASE identity disagrees")
     if a["patch_sha256"] == b["patch_sha256"]:
         raise ValueError("patch rehearsal contrast requires distinct patch bytes")
-    decision_a, decision_b = a["review"]["decision_focus"], b["review"]["decision_focus"]
-    invariant_keys = ("working_source_overlap", "truncated")
-    shared_decision = {k: v for k, v in decision_a.items() if k not in invariant_keys}
-    if (shared_decision != {k: v for k, v in decision_b.items() if k not in invariant_keys}
-            or shared_decision["decision"]["id"] != decision_focus):
-        raise ValueError("paired rehearsal BASE decision operands disagree")
-    possibility_a, possibility_b = a["possibility_context"], b["possibility_context"]
-    ecology = possibility_a["possibility_ecology"]
-    if (ecology != possibility_b["possibility_ecology"]
-            or ecology["focus"]["claim_id"] != possibility):
-        raise ValueError("paired rehearsal BASE possibility operands disagree")
-    revisit_a, revisit_b = a["candidate_possibility_revisit"], b["candidate_possibility_revisit"]
-    for report, revisit in ((a, revisit_a), (b, revisit_b)):
-        if (revisit["base_ref"] != ref or revisit["patch_sha256"] != report["patch_sha256"]
-                or revisit["possibility_id"] != possibility):
-            raise ValueError("paired rehearsal revisit operand identity disagrees")
-    condition_keys = ("possibility_id", "condition_source_ref", "revisit_when",
-                      "unparsed_refs", "unstructured_text")
-    condition = {key: revisit_a[key] for key in condition_keys}
-    if condition != {key: revisit_b[key] for key in condition_keys}:
-        raise ValueError("paired rehearsal BASE revisit condition disagrees")
+    # An exact shared BASE is necessary for a structural comparison; a
+    # recorded opportunity or decision is useful context, not a prerequisite.
+    # When supplied, keep the original exact-operand equality requirements.
+    decision_a = decision_b = shared_decision = None
+    if decision_focus is not None:
+        decision_a, decision_b = a["review"]["decision_focus"], b["review"]["decision_focus"]
+        invariant_keys = ("working_source_overlap", "truncated")
+        shared_decision = {k: v for k, v in decision_a.items() if k not in invariant_keys}
+        if (shared_decision != {k: v for k, v in decision_b.items() if k not in invariant_keys}
+                or shared_decision["decision"]["id"] != decision_focus):
+            raise ValueError("paired rehearsal BASE decision operands disagree")
 
-    def candidate(report: dict, decision: dict, context: dict, revisit: dict) -> dict:
+    possibility_a = possibility_b = ecology = revisit_a = revisit_b = condition = None
+    reference_contrast = None
+    if possibility is not None:
+        possibility_a, possibility_b = a["possibility_context"], b["possibility_context"]
+        ecology = possibility_a["possibility_ecology"]
+        if (ecology != possibility_b["possibility_ecology"]
+                or ecology["focus"]["claim_id"] != possibility):
+            raise ValueError("paired rehearsal BASE possibility operands disagree")
+        revisit_a, revisit_b = a["candidate_possibility_revisit"], b["candidate_possibility_revisit"]
+        for report, revisit in ((a, revisit_a), (b, revisit_b)):
+            if (revisit["base_ref"] != ref or revisit["patch_sha256"] != report["patch_sha256"]
+                    or revisit["possibility_id"] != possibility):
+                raise ValueError("paired rehearsal revisit operand identity disagrees")
+        condition_keys = ("possibility_id", "condition_source_ref", "revisit_when",
+                          "unparsed_refs", "unstructured_text")
+        condition = {key: revisit_a[key] for key in condition_keys}
+        if condition != {key: revisit_b[key] for key in condition_keys}:
+            raise ValueError("paired rehearsal BASE revisit condition disagrees")
+        reference_contrast = _reference_contrast(revisit_a, revisit_b)
+
+    def candidate(
+        report: dict, decision: dict | None, context: dict | None, revisit: dict | None,
+    ) -> dict:
         claims = report.get("candidate_claim_set_evidence")
         if claim_evidence_set and (claims is None or claims["claim_ids"] != list(claim_evidence_set)):
             raise ValueError("paired rehearsal claim evidence nominations disagree")
@@ -217,13 +230,13 @@ def rehearse_intervention_contrast(
             "application": report["application"],
             "review_scope": report["review"]["review_scope"],
             "review_truncated": report["review"]["truncated"],
-            "decision_working_source_overlap": decision["working_source_overlap"],
-            "decision_truncated": decision["truncated"],
-            "possibility_patch_path_context": context["patch_path_context"],
-            "possibility_context_truncated": context["truncated"],
-            "revisit_assessment": revisit["assessment"],
-            "revisit_coverage_status": revisit["coverage_status"],
-            "revisit_truncated": revisit["truncated"],
+            "decision_working_source_overlap": decision["working_source_overlap"] if decision is not None else None,
+            "decision_truncated": decision["truncated"] if decision is not None else None,
+            "possibility_patch_path_context": context["patch_path_context"] if context is not None else None,
+            "possibility_context_truncated": context["truncated"] if context is not None else None,
+            "revisit_assessment": revisit["assessment"] if revisit is not None else None,
+            "revisit_coverage_status": revisit["coverage_status"] if revisit is not None else None,
+            "revisit_truncated": revisit["truncated"] if revisit is not None else None,
             "claim_set_evidence": claims,
             **{key: report[key] for key in (
                 "candidate_knowledge", "candidate_knowledge_set", "candidate_source_additions",
@@ -238,7 +251,7 @@ def rehearse_intervention_contrast(
         "shared_base_possibility_ecology": ecology,
         "shared_base_revisit_condition": condition,
         "path_contrast": _path_contrast(a, b),
-        "reference_contrast": _reference_contrast(revisit_a, revisit_b),
+        "reference_contrast": reference_contrast,
         **({"contract_focus_contrast": _contract_focus_contrast(
             a, b, call_contract_focuses_a, call_contract_focuses_b,
         )} if call_contract_focuses_a or call_contract_focuses_b else {}),
@@ -252,6 +265,8 @@ def rehearse_intervention_contrast(
             ("Two distinct explicit patches independently rehearse against one immutable BASE with the same BASE nominations and bounds; structural modes and pack nominations are candidate-local. No verification trust or candidate overlay is reused across rehearsals."
              if mode_a or mode_b else
              "Two distinct explicit ordinary text patches independently rehearse against one immutable BASE with the same nominations and bounds. No verification trust or candidate overlay is reused across rehearsals."),
+            *(["A null decision, possibility or revisit projection means that context was not nominated, not an observed absence or a failed assessment. No knowledge record is required merely to compare interventions."]
+              if decision_focus is None or possibility is None else []),
             "Shared BASE operands must compare equal; candidate-specific path and working overlap evidence remains separate. Generic review records and ordinary definition inventories are not reproduced; run each ordinary rehearsal for those details.",
             "Both sides' patch-path digests and syntax observations are reported; an absent patch path is not a verified invariant source read. Reference contrast aligns only the original parsed structured condition references; unassessed or absent definition operands are not equality evidence.",
             "Claim sets, when nominated, retain each candidate's independent source observations, authored-entry assessments, omissions and read budget. Shared paths or equal reference statuses do not establish semantic equivalence or independent corroboration.",
