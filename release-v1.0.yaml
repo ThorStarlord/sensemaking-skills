@@ -106,6 +106,9 @@ skill_inventory:
     - divergent-exploration
     - depth-exploration
     - convergent-evaluation
+    - architecture-synthesis
+    - situational-diagnosis
+    - priority-framing
 
 claims:
   - id: campaign-integrity

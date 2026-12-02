@@ -70,13 +70,13 @@ sensemaking-skills setup-skills --target claude --scope project --project-root /
 
 Use `--dry-run` to preview. Divergent installed Skill trees are preserved unless `--force` is explicit. After upgrading the package, `--update` replaces only the copies that are unchanged since `setup-skills` recorded installing them (from a Git checkout, also unrecorded copies identical to a committed version). Each replacement is staged and verified before the existing Skill is moved; ordinary publication errors attempt to restore the prior directory. See the [recoverable installation guidance](INSTALLATION.md#updating-installed-skills) for failure and recovery boundaries.
 
-With no `--profile` flag, every packaged Skill is installed (55), as before. To install a smaller, dependency-closed set:
+With no `--profile` flag, every packaged Skill is installed (58), as before. To install a smaller, dependency-closed set:
 
 ```bash
-# the public entrypoint and the Skills its repository-understanding path needs (22)
+# the public entrypoint and the Skills its repository-understanding path needs (25)
 sensemaking-skills setup-skills --target claude --scope user --profile entrypoint
 
-# the same profile plus the Product Management domain pack (49)
+# the same profile plus the Product Management domain pack (52)
 sensemaking-skills setup-skills --target claude --scope user --profile entrypoint --include product-management
 ```
 
@@ -233,13 +233,17 @@ if the user identifies a misinterpretation; neither prompt selects a feature.
 
 For substantial intellectual inquiry, explicitly invoke the specialized
 [`divergent-exploration`](skills/divergent-exploration/SKILL.md),
-[`depth-exploration`](skills/depth-exploration/SKILL.md), or
-[`convergent-evaluation`](skills/convergent-evaluation/SKILL.md) Skill,
+[`depth-exploration`](skills/depth-exploration/SKILL.md),
+[`convergent-evaluation`](skills/convergent-evaluation/SKILL.md),
+[`architecture-synthesis`](skills/architecture-synthesis/SKILL.md),
+[`situational-diagnosis`](skills/situational-diagnosis/SKILL.md), or
+[`priority-framing`](skills/priority-framing/SKILL.md) Skill,
 or request the relevant method through `using-sensemaking`.
 These experimental Skills develop concrete possibilities, consequence
-structures and comparative judgments through selectively loaded
-intellectual instruments and worked applications. All three are available
-in both installation profiles. They are not additional repository
+structures, comparative judgments, coherent arrangements, explanatory
+understanding and value frames through selectively loaded intellectual
+instruments and worked applications. All six are available in both
+installation profiles. They are not additional repository
 controllers, automatic routes, mandatory stages, or native support claims.
 
 Use the same public `using-sensemaking` entrypoint when you want a particular
@@ -254,7 +258,7 @@ command, installation profile, router or fixed sequence is required.
 | Request after invoking `using-sensemaking` | Question / expected result |
 | --- | --- |
 | Priority Framing for this goal | What matters and why? A value/priority frame, not a rank. |
-| Situational Diagnosis of this target | What is true now? Source-grounded current-state understanding. |
+| Situational Diagnosis of this target | What is happening and why? Source-grounded explanatory understanding, including the limits of observations. |
 | Divergent Exploration of these possible futures; do not rank | What else could be possible? Questions, frames, fragments and distinct possibilities. |
 | Coverage Assessment of the retained landscape | Which dimensions remain, and would another lens help? Purpose-relative sufficiency and diminishing returns. |
 | Possibility Consolidation of these expressions | Which are genuinely distinct, variants, complements or restatements? Reconciled view with original provenance. |
@@ -264,7 +268,7 @@ command, installation profile, router or fixed sequence is required.
 | Depth Exploration of candidate C1 | If this possibility holds, what follows, including after success becomes ordinary? Conditional consequences and latent possibilities. |
 | Convergent Reassessment of the prior comparison | Do the new consequences change our judgment? Revised or reaffirmed preference with historical provenance. |
 | Adversarial Review of this proposal | Which exact claim or design could fail? Source-grounded objections and responses. |
-| Architecture Synthesis of these supported conclusions | How do outcomes, requirements and responsibilities fit? Coherent proposal, not approval or automatic PRD. |
+| Architecture Synthesis of these supported conclusions | How can the parts make a coherent whole that enables meaningful activity? Concrete integrated design, not approval or automatic PRD. |
 | Implementation Planning for the authorized outcome | What changes realize it? Work plan, dependencies and verification. |
 | Compare implementation priorities for authorized changes | Which concrete responsibility should proceed first? A warranted ordering under current authority. |
 | Implement this authorized change | Make the selected outcome real with normal target tools and verification. |

@@ -20,6 +20,9 @@ profiles:
       - divergent-exploration
       - depth-exploration
       - convergent-evaluation
+      - architecture-synthesis
+      - situational-diagnosis
+      - priority-framing
       - strategic-repository-reconciliation
       - strategic-sensemaking-loop
       - multi-repository-strategic-analysis

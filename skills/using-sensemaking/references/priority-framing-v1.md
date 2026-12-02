@@ -13,6 +13,12 @@ basis of a prior comparison into question. **Skip when:** the goal, authority,
 scope and comparison basis are stable enough for direct work or a focused
 evaluation. Priority Framing must not precede every Divergent Exploration.
 
+For substantial intellectual development of the value frame, the
+[Priority Framing Skill](../../priority-framing/SKILL.md) supplies
+concrete value contrasts, sufficiency/aspiration, interacting values
+and developmental instruments. This bounded reference retains its
+continuity guidance; either may be sufficient.
+
 ## 1. Identify what the priority is for
 
 Recover explicit governing intent, beneficiary, target, time horizon, resources,
