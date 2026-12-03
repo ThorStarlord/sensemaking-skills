@@ -60,6 +60,21 @@ ORIENT, ASSESS, CHOOSE, COMPOSE, INTERPRET, RECONCILE, CONTINUE or STOP: a loop,
 
 **Scope integrity:** orient, transform (a new mechanism is not a new goal), regulate (broaden only when refining one mechanism). **Purpose-fit:** before closure compare the result with the original question; keep a valid Q0 when Q1 emerges (`references/metareasoning-policy-v0.md` section 5b). **Scope-at-closure:** a component finding is not repository coverage.
 
+### Recognition cues for intellectual capabilities
+
+Each question below says when a kind of thinking is needed. It is a question about the situation, not a rule, and not a dispatch order. Load the named specialist only when the situation makes the question live.
+
+- **Generative Understanding:** Does the ordinary explanation leave a consequential relation obscure, so that a better distinction would change what can be asked or built? (`../generative-understanding/SKILL.md`)
+- **Divergent Exploration:** Do the options differ only in degree, or keep recurring while something held fixed (beneficiary, end, timescale) could change the question? (`../divergent-exploration/SKILL.md`)
+- **Depth Exploration:** Would the choice change if this possibility were followed past its first effect: another actor's response, a delayed effect, or the next binding constraint once it succeeds? (`../depth-exploration/SKILL.md`)
+- **Convergent Evaluation:** Is a preference forming against a convenient set, a weak alternative, or criteria that may miss what makes an option valuable? (`../convergent-evaluation/SKILL.md`)
+- **Architecture Synthesis:** Is a design being assembled from components rather than from an actual use episode and a materially different case it must also survive? (`../architecture-synthesis/SKILL.md`)
+- **Adversarial Review:** Is an attractive conclusion about to bear weight where consequence is high, reversal costly or evidence conflicting, before its strongest objection has had a fair chance to change it? (`../adversarial-review/SKILL.md`)
+- **Failure Mode Review:** Is something going wrong or recurring, including in this agent's own reasoning (drift, proxy capture, premature closure), where a mechanism rather than a symptom would change the next action? (`../failure-mode-review/SKILL.md`)
+- **Reflective Learning:** Did what happened differ from what was expected in a way that changes how to reason next time, not only a fact? (`../reflective-learning/SKILL.md`)
+
+Apparent success of local work is not evidence that the result still answers the original question. Check that before a handoff, a commitment or closure.
+
 ## 4. Decision-changing uncertainty and warranted action
 
 Ask: *what fact could make the next action wrong?* Investigate until the next action is stable, then act or stop.
