@@ -1,0 +1,197 @@
+name: Actual cold workspace-query baseline (execution branch only)
+on:
+  push:
+    branches: [claude/actual-cold-workspace-query-baseline-20261203]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    if: github.ref == 'refs/heads/claude/actual-cold-workspace-query-baseline-20261203'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: sensemaking
+            repository: ThorStarlord/sensemaking-skills
+            target: 18c0a0e21945d4538bbd1d1fb598d40309a24c0a
+            parent: e36e3d53253b2dd072b60bb5c1ff9d0b44c96466
+            query: semantic knowledge source provenance
+            path: src/sensemaking_skills/workspace_knowledge.py
+          - name: auteur
+            repository: ThorStarlord/auteur
+            target: b2f71016e04d11a37a8559008c8d56e59538cc24
+            parent: 657348304f4ff76f8bccbef7e9bec4a834064059
+            query: studio canvas working accepted
+            path: src/auteur/beginner/studio_store.py
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 18c0a0e21945d4538bbd1d1fb598d40309a24c0a
+          path: implementation
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.target }}
+          path: target
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned baseline CLI
+        run: |
+          python -m pip install click==8.5.1 PyYAML==6.0.4
+          python -m pip install --no-deps ./implementation
+      - name: Measure complete actual cold and warm CLI requests
+        shell: bash
+        env:
+          TARGET_NAME: ${{ matrix.name }}
+          TARGET_REF: ${{ matrix.target }}
+          TARGET_PARENT: ${{ matrix.parent }}
+          QUERY_TEXT: ${{ matrix.query }}
+          QUERY_PATH: ${{ matrix.path }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import copy, hashlib, json, math, os, platform, shutil, sqlite3, statistics, subprocess, sys, time
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"]) / "target"
+          out = Path(os.environ["RUNNER_TEMP"]) / "cold-query-baseline"
+          out.mkdir()
+          ref = os.environ["TARGET_REF"]
+          parent = os.environ["TARGET_PARENT"]
+          cli = shutil.which("sensemaking-skills")
+          assert cli, "installed CLI missing"
+          def git(*args):
+              return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
+          assert git("rev-parse", "HEAD") == ref
+          assert git("rev-parse", ref+"^") == parent
+          assert not git("status", "--porcelain")
+          assert (root / os.environ["QUERY_PATH"]).is_file()
+          metadata = {
+              "implementation": "18c0a0e21945d4538bbd1d1fb598d40309a24c0a",
+              "repository": os.environ["TARGET_NAME"], "target_ref": ref, "parent": parent,
+              "python": sys.version, "platform": platform.platform(),
+              "git": git("--version"), "repetitions": 5,
+              "cold_definition": "fresh derived-cache directory and new CLI process; OS page cache not flushed",
+              "timing_scope": "process launch through JSON output and exit; includes Git acquisition, snapshot build, persistence, verification, query and cleanup; excludes target checkout/setup",
+              "p95": "nearest rank; with five observations equals the maximum",
+              "normalization": "only workspace_index.index_path replaced when comparing identical scenario/state repeats",
+              "dependencies": subprocess.check_output([sys.executable, "-m", "pip", "freeze"], text=True).splitlines(),
+          }
+          (out / "environment.json").write_text(json.dumps(metadata, indent=2))
+          cases = {
+              "search": ["--operation", "search", "--query-text", os.environ["QUERY_TEXT"]],
+              "context": ["--operation", "context-for", os.environ["QUERY_PATH"]],
+          }
+          def command(args, cache):
+              return [cli, "semantic", "workspace-query", *args, "--repo", str(root), "--ref", ref,
+                      "--repository", os.environ["TARGET_NAME"], "--index-dir", str(cache), "--json"]
+          def run(args, cache, *, profile=None):
+              cmd = command(args, cache)
+              env = dict(os.environ)
+              if profile is not None:
+                  env["GIT_TRACE2_EVENT"] = str(profile.with_suffix(".git.jsonl"))
+                  cmd = [sys.executable, "-m", "cProfile", "-o", str(profile.with_suffix(".prof")), *cmd]
+              start = time.perf_counter_ns()
+              p = subprocess.run(cmd, cwd=root, env=env, capture_output=True, text=True, timeout=240)
+              elapsed = (time.perf_counter_ns()-start)/1e9
+              if p.returncode:
+                  print(p.stderr, file=sys.stderr)
+                  raise RuntimeError(f"CLI exit {p.returncode}: {p.stderr}")
+              return elapsed, json.loads(p.stdout)
+          def normalized(payload):
+              result = copy.deepcopy(payload)
+              result["workspace_index"]["index_path"] = "<isolated-index>"
+              return result
+          def snapshot_record(payload, cache):
+              db = Path(payload["workspace_index"]["index_path"])
+              assert db.is_relative_to(cache) and db.is_file()
+              with sqlite3.connect(db.as_uri()+"?mode=ro", uri=True) as conn:
+                  rows = conn.execute("SELECT repository,target_ref,digest FROM snapshots").fetchall()
+                  assert len(rows) == 1 and rows[0][:2] == (os.environ["TARGET_NAME"], ref)
+                  claims = conn.execute("SELECT COUNT(*) FROM claims").fetchone()[0]
+                  relations = conn.execute("SELECT COUNT(*) FROM relations").fetchone()[0]
+              return {"digest": rows[0][2], "claims": claims, "relations": relations, "bytes": db.stat().st_size}
+          def summary(values):
+              return {"samples_seconds": values, "median_seconds": statistics.median(values),
+                      "p95_seconds": sorted(values)[math.ceil(.95*len(values))-1]}
+          rows = []
+          oracle = {}
+          snapshot_oracle = None
+          dirty_path = root / "README.md"
+          untracked = root / "sensemaking-cold-probe-untracked.txt"
+          for state in ("clean", "dirty", "off-revision"):
+              if state == "dirty":
+                  assert not untracked.exists()
+                  with dirty_path.open("ab") as stream:
+                      stream.write(b"\nDisposable benchmark-only dirty overlay.\n")
+                  untracked.write_text("Disposable benchmark-only untracked overlay.\n")
+                  assert git("status", "--porcelain")
+              elif state == "off-revision":
+                  git("restore", "--", "README.md")
+                  untracked.unlink()
+                  git("checkout", "--detach", parent)
+                  assert not git("status", "--porcelain")
+              assert git("rev-parse", "HEAD") == (parent if state == "off-revision" else ref)
+              for operation, args in cases.items():
+                  cold_times, warm_times = [], []
+                  for repeat in range(5):
+                      cache = out / "caches" / f"{state}-{operation}-{repeat}"
+                      assert not cache.exists()
+                      for mode in ("cold", "warm"):
+                          elapsed, payload = run(args, cache)
+                          index = payload["workspace_index"]
+                          context = payload["workspace_context"]
+                          assert payload["target_ref"] == index["indexed_ref"] == ref
+                          assert payload["claims"], f"empty knowledge result: {state}/{operation}"
+                          assert index["index_state"] == ("built" if mode == "cold" else "reused")
+                          assert context["worktree_clean"] == (state != "dirty")
+                          assert context["head_matches_indexed_ref"] == (state != "off-revision")
+                          assert payload["semantic_truth_established"] is False
+                          assert payload["action_authorized"] is False
+                          if mode == "cold":
+                              assert index["build_source"] == ("active_checkout" if state == "clean" else "temporary_worktree")
+                          record = snapshot_record(payload, cache)
+                          identity = {k:record[k] for k in ("digest", "claims", "relations")}
+                          if snapshot_oracle is None:
+                              snapshot_oracle = identity
+                          assert snapshot_oracle == identity
+                          normalized_payload = normalized(payload)
+                          key = f"{state}-{operation}-{mode}"
+                          if key not in oracle:
+                              oracle[key] = normalized_payload
+                              (out / f"{key}.json").write_text(json.dumps(normalized_payload, indent=2, sort_keys=True))
+                          assert oracle[key] == normalized_payload, f"nondeterministic payload: {key}"
+                          (cold_times if mode == "cold" else warm_times).append(elapsed)
+                      shutil.rmtree(cache)
+                  profile_cache = out / "caches" / f"{state}-{operation}-profile"
+                  profile = out / f"{state}-{operation}"
+                  _, profile_payload = run(args, profile_cache, profile=profile)
+                  assert normalized(profile_payload) == oracle[f"{state}-{operation}-cold"]
+                  events = [json.loads(line) for line in profile.with_suffix(".git.jsonl").read_text().splitlines()]
+                  starts = [e for e in events if e.get("event") == "start"]
+                  exits = [e for e in events if e.get("event") == "exit"]
+                  row = {"state": state, "operation": operation, "cold": summary(cold_times), "warm": summary(warm_times),
+                         "snapshot": snapshot_record(profile_payload, profile_cache),
+                         "git_starts_in_separate_profile": len(starts),
+                         "git_exit_seconds_in_separate_profile": [e.get("t_abs") for e in exits]}
+                  rows.append(row)
+                  shutil.rmtree(profile_cache)
+                  print("BASELINE="+json.dumps(row), flush=True)
+                  (out / "results.json").write_text(json.dumps(rows, indent=2))
+          git("checkout", "--detach", ref)
+          assert not git("status", "--porcelain")
+          print("BASELINE_COMPLETE="+json.dumps({"cases":len(rows),"snapshot":snapshot_oracle}), flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cold-query-baseline-${{ matrix.name }}
+          path: ${{ runner.temp }}/cold-query-baseline/
+          retention-days: 14
