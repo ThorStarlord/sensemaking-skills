@@ -38,11 +38,7 @@ into a receipt.
 Follow this lifecycle for every session. A host or authority limitation on
 writing a receipt must be reported; it does not grant additional authority.
 
-| Moment | What to do | `state` | `stop.disposition` | `persistence` |
-|---|---|---|---|---|
-| After Section 1 (goal + authority) is established | **Open** the receipt | `in_progress` | `IN_PROGRESS` | `pending` |
-| After each responsibility completes, or a finding/question appears | **Update** it in place | `in_progress` | `IN_PROGRESS` | `pending` |
-| At any stop (Section 8 of the Skill) | **Finalize** it | `final` | terminal value | how it was persisted |
+The lifecycle table (when to open, update and finalize) and the minimal example are in [session-receipt-template-v1.md](session-receipt-template-v1.md), so an author reads one short file. The rules below govern what each moment requires.
 
 **Target-only diagnostic entry:** "Use using-sensemaking on repo X" supplies a
 valid read-only goal. Preserve the user's actual wording in `goal.statement`
@@ -359,57 +355,6 @@ workspace or host session, state that limit in the session report. No audit
 pointer changes the receipt schema or grants write, commit or publication
 authority. See `decision-observability-v1.md` for the evidence distinctions.
 
-## 8. Minimal example (a narrow task)
+## 8. Minimal example
 
-```yaml
-artifact_id: sensemaking_session_receipt
-schema_version: 1
-session_ref: 2026-10-24-rename-config-field
-state: final
-created_at: "2026-10-24T09:00:00Z"
-updated_at: "2026-10-24T09:12:00Z"
-target_repository: example/app
-source_identity:
-  start_ref: 1111111111111111111111111111111111111111
-  end_ref: 2222222222222222222222222222222222222222
-  worktree_clean_at_end: true
-skill_identity:
-  load_mode: harness_discovered
-  sensemaking_source_ref: null
-goal:
-  statement: Rename config field retry_max to max_retries and update its two tests.
-  source: owner_message
-  source_ref: null
-delegation:
-  granted: [read, local_write, run_local_commands, commit, push]
-  withheld: [merge, release]
-continuity:
-  resumes: null
-  campaign_ref: null
-  resolves_questions: []
-responsibilities:
-  - id: R-1
-    responsibility: ordinary implementation
-    capability: ordinary_coding
-    status: completed
-    reason: Task was mechanically narrow and locally evidenced; repository sensemaking not warranted.
-    artifact_refs: []
-    validation:
-      - command: pytest tests/test_config.py -q
-        result: PASS
-findings: []
-open_questions: []
-stop:
-  disposition: GOAL_SATISFIED
-  reason: Field renamed, tests pass, change pushed to the feature branch.
-next:
-  warranted_responsibility: null
-  blocked_on: [authority:merge]
-persistence: committed
-claim_ceiling: Local tests only; hosted CI not observed.
-action_authorized_by_receipt: false
-immutable: true
-```
-
-A narrow task produces a narrow receipt. Ceremony does not grow with the
-schema: empty lists are valid and expected.
+Moved to [session-receipt-template-v1.md](session-receipt-template-v1.md), next to the lifecycle table. This reference keeps no second copy of the example.
