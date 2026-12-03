@@ -437,9 +437,12 @@ Facts that bound its use:
 - `workspace_index` fields: `indexed_ref`, `ref_requested`, `repository`,
   `repository_identity_source` (`explicit`, `origin_remote` or `local_path`),
   `repository_label_verified` (always `false`), `index_path`, `index_state`
-  (`built` or `reused`), `build_source` (`active_checkout`, `temporary_worktree`,
-  or `null` when reused) and `equivalent_operations` (the build plus the operation
-  when built; the operation alone when reused).
+  (`built` or `reused`), `build_source` (`active_checkout`, `committed_object_view`,
+  `temporary_worktree` or `null` when reused) and `equivalent_operations` (the build plus the operation
+  when built; the operation alone when reused). `committed_object_view` means the
+  exact committed objects were read with no worktree created; `temporary_worktree`
+  means a temporary checkout was created (opt-in source profiles and committed
+  sources the object view does not establish exactly).
 - The label comes from the `origin` remote path (last two segments, `.git`
   removed) or, without an origin, from the checkout directory name. The origin
   URL, its credentials and its host are never printed. An origin whose kept path

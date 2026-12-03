@@ -131,6 +131,11 @@ def _snapshot_for(
                 include_js_module_imports=include_js_module_imports, max_js_imports=max_js_imports,
                 checkout_snapshot=(root, checkout_tracked_paths(root)),
             )
+        # The build read working-tree bytes. If the worktree stopped matching the commit
+        # meanwhile, the snapshot would be published under a clean SHA with dirty content.
+        after = inspect_worktree_context(root, sha, known_top=root)
+        if not (after["head_matches_indexed_ref"] and after["worktree_clean"]):
+            raise ValueError("active checkout changed while its snapshot was being built; retry the query")
         return snapshot, "active_checkout"
     if not include_js_module_imports:
         # Read the exact committed objects with Git's checkout conversion, without
@@ -144,7 +149,8 @@ def _snapshot_for(
                 snapshot = build_knowledge_snapshot(view, repository=label, target_ref=sha)
             finally:
                 view.close()
-            return snapshot, "temporary_worktree"
+            # No worktree was created: report the acquisition that actually happened.
+            return snapshot, "committed_object_view"
     with temporary_commit_checkout(root, sha) as checkout:
         snapshot = build_knowledge_snapshot(
             checkout, repository=label, target_ref=sha,

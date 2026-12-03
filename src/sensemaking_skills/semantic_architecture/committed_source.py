@@ -9,7 +9,8 @@ through Git object access instead:
 * filter refusal and conversion attributes come from ``check-attr
   --attr-source=<commit>``, so the active working tree's ``.gitattributes``
   never participates;
-* blob bytes come from one persistent ``cat-file --batch`` process;
+* blob bytes come from one persistent ``cat-file --batch`` process whose
+  every request has a deadline;
 * the bytes a checkout would have written (its end-of-line conversion) are
   reproduced exactly for the common case and obtained from
   ``cat-file --filters`` (Git's own checkout conversion) for every other case.
@@ -21,11 +22,15 @@ Anything this view cannot establish exactly raises
 from __future__ import annotations
 
 import io
+import os
 import re
 import subprocess
+import threading
+import time
 from pathlib import Path
 
 _GIT_TIMEOUT = 120
+_BATCH_READ_TIMEOUT = 60
 _REGULAR_MODES = frozenset({"100644", "100755"})
 _GITLINK_MODE = "160000"
 _SYMLINK_MODE = "120000"
@@ -37,6 +42,13 @@ _AUTOCRLF_OFF = frozenset({"false", "no", "off", "0", "input"})
 # Bytes that make Git's text/binary heuristic depend on counts, or that Git may
 # treat specially. Any of them, or a CR, routes the file to Git's own conversion.
 _AMBIGUOUS = re.compile(rb"[\x00-\x08\x0b-\x1f\x7f\r]")
+# Names a Windows checkout cannot represent faithfully. Routing these to the
+# checkout path keeps behaviour identical to the established build.
+_PLATFORM_INVALID = (
+    re.compile(r"^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)", re.IGNORECASE),
+    re.compile(r'[<>:"|?*\x00-\x1f]'),
+    re.compile(r"[. ]$"),
+)
 
 
 class CommittedSourceUnsupported(Exception):
@@ -59,22 +71,30 @@ def _git(root: Path, *args: str, stdin: bytes | None = None) -> bytes:
 
 
 def _conversion_config(root: Path) -> dict[str, str]:
-    """Effective ``core.autocrlf``/``core.eol`` values in one Git read (last value wins)."""
+    """Checkout-relevant ``core.autocrlf``/``core.eol`` as a fresh worktree would see them.
+
+    A new temporary worktree never inherits this worktree's ``config.worktree``
+    entries (``extensions.worktreeConfig``), so those are excluded. Last value wins.
+    Any failure to read configuration means the exact checkout path must decide.
+    """
     try:
         proc = subprocess.run(
-            ["git", "-c", "core.fsmonitor=false", "-C", str(root), "config", "--get-regexp",
-             r"^core\.(autocrlf|eol)$"],
+            ["git", "-c", "core.fsmonitor=false", "-C", str(root), "config", "--show-scope",
+             "--get-regexp", r"^core\.(autocrlf|eol)$"],
             capture_output=True, timeout=_GIT_TIMEOUT, check=False,
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
-        raise ValueError(f"Git configuration unavailable: {exc}") from exc
+        raise CommittedSourceUnsupported(f"Git configuration unavailable: {exc}") from exc
     if proc.returncode == 1:
         return {}  # no matching keys
     if proc.returncode:
-        raise ValueError("Git configuration unreadable")
+        raise CommittedSourceUnsupported("Git configuration unreadable or too old for scope inspection")
     values: dict[str, str] = {}
     for line in proc.stdout.decode("utf-8", "replace").splitlines():
-        key, sep, value = line.partition(" ")
+        scope, _, entry = line.partition("\t")
+        if scope == "worktree":
+            continue
+        key, sep, value = entry.partition(" ")
         values[key.lower()] = value if sep else "true"  # a bare key means boolean true
     return values
 
@@ -123,6 +143,9 @@ class CommittedSourceView:
         self._batch: subprocess.Popen | None = None
         self._autocrlf: str | None = None
         self._core_eol_set = False
+        self._watchdog: threading.Thread | None = None
+        self._watch_stop = threading.Event()
+        self._request_deadline: float | None = None
 
     # -- acquisition -------------------------------------------------------
 
@@ -147,14 +170,18 @@ class CommittedSourceView:
             self.tracked.add(path)
             self._modes[path] = mode
             self._oids[path] = oid
+        self._check_checkout_representable()
         if not self.tracked:
             return
         # Attributes are read from the commit itself; the working tree never participates.
         listed = b"".join(name.encode("utf-8", "surrogateescape") + b"\0" for name in sorted(self.tracked))
-        raw_attrs = _git(
-            self.root, f"--attr-source={self.sha}", "check-attr", "-z", "--stdin", *_ATTRIBUTES,
-            stdin=listed,
-        )
+        try:
+            raw_attrs = _git(
+                self.root, f"--attr-source={self.sha}", "check-attr", "-z", "--stdin", *_ATTRIBUTES,
+                stdin=listed,
+            )
+        except ValueError as exc:
+            raise CommittedSourceUnsupported(str(exc)) from exc  # e.g. Git older than --attr-source
         fields = raw_attrs.split(b"\0")
         for index in range(0, len(fields) - 2, 3):
             path = fields[index].decode("utf-8", "surrogateescape")
@@ -162,7 +189,24 @@ class CommittedSourceView:
             value = fields[index + 2].decode("utf-8", "surrogateescape")
             self._attrs.setdefault(path, {})[attribute] = value
 
+    def _check_checkout_representable(self) -> None:
+        """Route inventories a checkout could collapse or misname to the checkout path.
+
+        Case-colliding names are indistinguishable on case-insensitive filesystems,
+        and some names are invalid on Windows. The established build's outcome for
+        them is whatever the checkout produces, so this view does not guess it.
+        """
+        folded: dict[str, str] = {}
+        for path in self.tracked:
+            if folded.setdefault(path.casefold(), path) != path:
+                raise CommittedSourceUnsupported("case-colliding tracked paths need checkout semantics")
+            for part in path.split("/"):
+                if any(pattern.search(part) for pattern in _PLATFORM_INVALID):
+                    raise CommittedSourceUnsupported("platform-invalid tracked path needs checkout semantics")
+
     def _check_refusals(self) -> None:
+        # Guarantees no tracked path has a filter attribute, so no external filter can
+        # run in any read below, including the cat-file --filters fallback.
         for attrs in self._attrs.values():
             if attrs.get("filter", "unspecified") not in _UNSET:
                 raise ValueError("temporary checkout refused: target_ref assigns Git filters to tracked paths")
@@ -177,26 +221,54 @@ class CommittedSourceView:
 
     def _batch_process(self) -> subprocess.Popen:
         if self._batch is None:
-            self._batch = subprocess.Popen(
-                ["git", "-c", "core.fsmonitor=false", "-C", str(self.root), "cat-file", "--batch"],
-                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-            )
+            try:
+                self._batch = subprocess.Popen(
+                    ["git", "-c", "core.fsmonitor=false", "-C", str(self.root), "cat-file", "--batch"],
+                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                    env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+                )
+            except OSError as exc:
+                raise ValueError(f"Git committed-blob reader unavailable: {exc}") from exc
         return self._batch
+
+    def _abandon_batch(self) -> None:
+        """Deadline handler: stop a silent git process so the blocked read returns EOF."""
+        process = self._batch
+        if process is not None:
+            process.kill()
+
+    def _watch_deadlines(self) -> None:
+        """One watchdog per view: kill git if a single request outlives its deadline."""
+        while not self._watch_stop.wait(0.5):
+            deadline = self._request_deadline
+            if deadline is not None and time.monotonic() > deadline:
+                self._abandon_batch()
+                return
 
     def _raw_blob(self, relative: str) -> bytes:
         process = self._batch_process()
         oid = self._oids[relative]
         assert process.stdin is not None and process.stdout is not None
-        process.stdin.write(oid.encode("ascii") + b"\n")
-        process.stdin.flush()
-        header = process.stdout.readline().decode("ascii", "replace").rstrip("\n").split(" ")
-        if len(header) != 3 or header[0] != oid or header[1] != "blob":
-            raise ValueError(f"committed blob unavailable: {relative}")
-        size = int(header[2])
-        data = process.stdout.read(size)
-        if len(data) != size or process.stdout.read(1) != b"\n":
-            raise ValueError(f"committed blob read incomplete: {relative}")
-        return data
+        if self._watchdog is None:
+            self._watchdog = threading.Thread(target=self._watch_deadlines, daemon=True)
+            self._watchdog.start()
+        self._request_deadline = time.monotonic() + _BATCH_READ_TIMEOUT
+        try:
+            process.stdin.write(oid.encode("ascii") + b"\n")
+            process.stdin.flush()
+            header = process.stdout.readline().decode("ascii", "replace").rstrip("\n").split(" ")
+            if len(header) != 3 or header[0] != oid or header[1] != "blob":
+                raise ValueError(f"committed blob unavailable: {relative}")
+            size = int(header[2])
+            data = process.stdout.read(size)
+            if len(data) != size or process.stdout.read(1) != b"\n":
+                raise ValueError(f"committed blob read incomplete: {relative}")
+            return data
+        except OSError as exc:
+            # Broken pipe after the deadline killed the process, or a failed write.
+            raise ValueError(f"committed blob read failed: {relative}: {exc}") from exc
+        finally:
+            self._request_deadline = None
 
     def _exact_checkout_bytes(self, relative: str) -> bytes:
         """Git's own checkout conversion for one committed path, with no worktree."""
@@ -206,8 +278,10 @@ class CommittedSourceView:
         )
 
     def _conversion_is_plain(self, attrs: dict[str, str]) -> bool:
+        # Any explicit value (including the legacy "-crlf", which means -text) is Git's
+        # business: such a path goes through cat-file --filters, not the arithmetic below.
         return not self._core_eol_set and all(
-            attrs.get(name, "unspecified") in _UNSET for name in _CONVERSION_ATTRIBUTES
+            attrs.get(name, "unspecified") == "unspecified" for name in _CONVERSION_ATTRIBUTES
         )
 
     def checkout_bytes(self, relative: str) -> bytes:
@@ -246,6 +320,10 @@ class CommittedSourceView:
         return CommittedFile(self, relative)
 
     def close(self) -> None:
+        self._watch_stop.set()
+        if self._watchdog is not None:
+            self._watchdog.join(timeout=_GIT_TIMEOUT)
+            self._watchdog = None
         process = self._batch
         if process is None:
             return
@@ -259,17 +337,20 @@ class CommittedSourceView:
             process.wait(timeout=_GIT_TIMEOUT)
         except subprocess.TimeoutExpired:
             process.kill()
+            process.wait()
         if process.stdout is not None:
             process.stdout.close()
 
 
 def open_committed_source(root: Path, sha: str) -> CommittedSourceView:
-    """Open an exact committed view, or refuse with the checkout path's contract."""
+    """Open an exact committed view, or refuse with the checkout path's contract.
+
+    The caller has already resolved ``sha`` as a local commit (workspace_knowledge
+    resolves the ref first). A missing object fails the tree listing and falls
+    back to the checkout path, which reports the established error text.
+    """
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise ValueError("target_ref must be a full 40-character Git SHA")
-    # The caller has already resolved sha as a local commit (workspace_knowledge
-    # resolves the ref first). A missing object fails the tree listing below and
-    # falls back to the checkout path, which reports the established error text.
     view = CommittedSourceView(root, sha)
     try:
         view._load()
