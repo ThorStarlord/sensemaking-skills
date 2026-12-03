@@ -85,6 +85,7 @@ A **responsibility** is the class of work the current evidence demands; a **Skil
 | the repository's future is open | possibility exploration and strategic analysis | `strategic-repository-analysis` |
 | structural alternatives would change a future's value or feasibility | architecture synthesis and consequence depth | `repository-semantic-steward` architecture exploration |
 | a provisional direction needs independent scrutiny | adversarial challenge | `architectural-review`; `pre-mortem` only when the PM domain pack is installed (if absent, state that the second lens was not applied) |
+| a claim, explanation, design, plan or patch needs substantive challenge: defects, counterexamples, premise stress | adversarial challenge | `adversarial-review` ([Adversarial Review](../adversarial-review/SKILL.md)) |
 | problem definition unclear | problem framing | `problem-framer` |
 | unknowns block a decision | unknown mapping or research | `unknowns-mapper` |
 | docs and implementation disagree | docs/contract reconciliation | `sensemaking-docs-reconciler` |
@@ -93,6 +94,8 @@ A **responsibility** is the class of work the current evidence demands; a **Skil
 | an owner-reserved choice | decision packaging | `owner-decision-capsule` |
 | reasoning must survive sessions or a delegated mission continues | strategic continuation | `strategic-sensemaking-loop` |
 | a warranted direction is authorized for realization, or the task is narrow and evidenced | implementation | portable construction loop, normal coding tools |
+
+**A prescribed outcome is not a prescribed method.** A request that fixes the output (defects, a verdict, a classification) does not fix the method that finds it. Before a consequential challenge proceeds without a named specialist, name what that specialist's method would search for that your direct checks would not; then check that, or load the specialist. Declining it is a judgment with a stated limit, not an evidence-free default.
 
 Do not choose a Skill merely because it exists. A strategic disposition (`BUILD`, `INVESTIGATE`, `DEFER`, `NO_CHANGE`, `OWNER_DECISION`, `THESIS_REVIEW`) is not implementation authorization; `BUILD` nominates the smallest bounded responsibility, whose authority you still check. Use `multi-repository-strategic-analysis` only for an explicitly supplied repository set; never add repositories silently. Reserved dispositions go to their packets: `OWNER_DECISION` to `owner-decision-capsule`, `THESIS_REVIEW` to `thesis-review-packet`, decision-changing external evidence to `external-evidence-packet`. After consequential strategic evidence returns, `strategic-repository-reconciliation` shows how it changed prior claims; a packet or reconciliation decides nothing and mutates no strategy.
 
