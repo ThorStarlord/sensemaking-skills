@@ -116,9 +116,10 @@ the semantic knowledge index (which reads only `intent.md`, `context.md`,
 **A local commit is not proof that a receipt left the host.** A cloud or CI
 checkout can be as ephemeral as `/tmp`. Therefore:
 
-- if the session may commit, commit the receipt with (or as) the session's last
-  change and set `persistence: committed`; push it only if push is separately
-  authorized. If the commit remains local, disclose that it may be lost with
+- if the session may commit, commit the session's work first, then commit the
+  receipt in a later commit (`end_ref` names the work commit, see the section 5
+  field notes), and set `persistence: committed`; push it only if push is
+  separately authorized. If the commit remains local, disclose that it may be lost with
   the local repository or host;
 - if a host uploads run outputs (CI artifact, runner store), set
   `persistence: host_uploaded`;
