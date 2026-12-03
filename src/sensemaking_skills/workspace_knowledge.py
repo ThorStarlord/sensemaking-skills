@@ -27,8 +27,10 @@ from .semantic_architecture.source_access import (
     resolve_workspace_commit as _resolve_commit,
     unique_workspace_merge_base as _unique_pr_merge_base,
     _remote_path as _remote_path, _origin_label as _origin_label, _repository_label,
+    validated_source_memo, checkout_tracked_paths,
 )
 from .workspace_orientation import run_workspace_orient as run_workspace_orient
+from .semantic_architecture.committed_source import CommittedSourceUnsupported, open_committed_source
 from .semantic_architecture.knowledge import ID_PATTERN, KnowledgeSnapshot
 from .semantic_architecture.knowledge_sources import (
     build_knowledge_snapshot, temporary_commit_checkout, verified_tracked_sources,
@@ -115,15 +117,34 @@ def _ensure_directory(path: Path) -> None:
 def _snapshot_for(
     root: Path, sha: str, label: str, *,
     include_js_module_imports: bool = False, max_js_imports: int = 1000,
+    worktree_context: dict[str, object] | None = None,
 ) -> tuple[KnowledgeSnapshot, str]:
     # Preserve the fast clean-HEAD path without running configured Git
     # clean/process filters during the dirtiness decision.
-    context = inspect_worktree_context(root, sha)
+    context = worktree_context if worktree_context is not None else inspect_worktree_context(root, sha)
     if context["head_matches_indexed_ref"] and context["worktree_clean"]:
-        return build_knowledge_snapshot(
-            root, repository=label, target_ref=sha,
-            include_js_module_imports=include_js_module_imports, max_js_imports=max_js_imports,
-        ), "active_checkout"
+        # The observation above already proved HEAD == sha and a clean worktree; only the
+        # tracked inventory is still needed, so do not repeat the status read.
+        with validated_source_memo():
+            snapshot = build_knowledge_snapshot(
+                root, repository=label, target_ref=sha,
+                include_js_module_imports=include_js_module_imports, max_js_imports=max_js_imports,
+                checkout_snapshot=(root, checkout_tracked_paths(root)),
+            )
+        return snapshot, "active_checkout"
+    if not include_js_module_imports:
+        # Read the exact committed objects with Git's checkout conversion, without
+        # materializing a worktree. Anything it cannot establish exactly falls back.
+        try:
+            view = open_committed_source(root, sha)
+        except CommittedSourceUnsupported:
+            pass
+        else:
+            try:
+                snapshot = build_knowledge_snapshot(view, repository=label, target_ref=sha)
+            finally:
+                view.close()
+            return snapshot, "temporary_worktree"
     with temporary_commit_checkout(root, sha) as checkout:
         snapshot = build_knowledge_snapshot(
             checkout, repository=label, target_ref=sha,
@@ -202,6 +223,7 @@ def _publish_refreshed_snapshot(
 def _workspace_read_scope(
     root: Path, sha: str, label: str, clone_dir: Path, database: Path, refresh: bool,
     *, include_js_module_imports: bool = False, max_js_imports: int = 1000,
+    worktree_context: dict[str, object] | None = None,
 ) -> Iterator[tuple[_VerifiedRead, str, str | None]]:
     """Admit or build an exact cache and lend its checked operand to one consumer.
 
@@ -233,6 +255,7 @@ def _workspace_read_scope(
         snapshot, source = _snapshot_for(
             root, sha, label,
             include_js_module_imports=include_js_module_imports, max_js_imports=max_js_imports,
+            worktree_context=worktree_context,
         )
         if refresh:
             _publish_refreshed_snapshot(root, sha, label, clone_dir, database, snapshot)
@@ -307,8 +330,11 @@ def _attach_workspace_query_metadata(
     payload: dict[str, Any], *, root: Path, sha: str, ref: str,
     label: str, label_source: str, database: Path, state: str,
     build_source: str | None, operation: str,
+    workspace_context: dict[str, object] | None = None,
 ) -> None:
-    payload["workspace_context"] = inspect_worktree_context(root, sha)
+    payload["workspace_context"] = (
+        workspace_context if workspace_context is not None else inspect_worktree_context(root, sha)
+    )
     payload["code"] = "SEMANTIC_KNOWLEDGE_QUERY"
     payload["workspace_index"] = {
         "indexed_ref": sha,
@@ -391,10 +417,14 @@ def run_workspace_query(
         base_index_dir = Path(index_dir) if index_dir is not None else _default_index_dir()
         profile_index_dir = base_index_dir / f"js-module-imports-v1-max-{max_js_imports}"
     clone_dir, database = _cache_paths(root, profile_index_dir, sha)
+    # One worktree observation per query, taken before any admission or build, so the
+    # snapshot decision and the reported workspace state describe the same moment.
+    workspace_context = inspect_worktree_context(root, sha, known_top=root)
     try:
         with _workspace_read_scope(
             root, sha, label, clone_dir, database, refresh,
             include_js_module_imports=include_js_module_imports, max_js_imports=max_js_imports,
+            worktree_context=workspace_context,
         ) as (scope, state, build_source):
             changes = (
                 changed_paths_since_indexed_ref(root, sha, untracked_expansion="entry_paths")
@@ -439,6 +469,7 @@ def run_workspace_query(
     _attach_workspace_query_metadata(
         payload, root=root, sha=sha, ref=ref, label=label, label_source=label_source,
         database=database, state=state, build_source=build_source, operation=operation,
+        workspace_context=workspace_context,
     )
     if include_js_module_imports:
         payload["workspace_index"]["observation_profile"] = "js-module-imports-v1"

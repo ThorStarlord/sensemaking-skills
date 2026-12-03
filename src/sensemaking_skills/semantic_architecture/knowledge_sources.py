@@ -17,6 +17,7 @@ from .knowledge import (
     AUTHORED_SCHEMA_VERSIONS, KnowledgeClaim, KnowledgeRelation, KnowledgeSnapshot, read_authored_claim,
     read_authored_relation, stable_id, validate_snapshot,
 )
+from .committed_source import CommittedSourceUnsupported, CommittedSourceView
 from .models import ObservationKind
 from .probes import probe_js_module_imports, probe_manifest_dependencies, probe_python_imports
 # Retain the previous import surface for existing consumers. The definitions
@@ -404,6 +405,7 @@ def build_knowledge_snapshot(
     max_manifest_dependencies: int = 1000,
     include_repository_structure: bool = False,
     max_structural_files: int = 600,
+    checkout_snapshot: tuple[Path, set[str]] | None = None,
 ) -> KnowledgeSnapshot:
     if not repository.strip() or len(repository) > 255:
         raise ValueError("explicit repository identity is required")
@@ -415,7 +417,17 @@ def build_knowledge_snapshot(
         raise ValueError("max_manifest_dependencies must be between 0 and 10000")
     if not 1 <= max_structural_files <= 2000:
         raise ValueError("max_structural_files must be between 1 and 2000")
-    root, tracked = verified_tracked_sources(repo_root, target_ref)
+    if isinstance(repo_root, CommittedSourceView):
+        # Exact committed view: already clean by construction; no checkout to verify.
+        if (include_python_imports or include_js_module_imports or include_manifest_dependencies
+                or include_repository_structure):
+            raise CommittedSourceUnsupported("opt-in source profiles need a checkout")
+        root, tracked = repo_root, repo_root.tracked
+    elif checkout_snapshot is not None:
+        # The caller has just observed this exact checkout clean at target_ref.
+        root, tracked = checkout_snapshot
+    else:
+        root, tracked = verified_tracked_sources(repo_root, target_ref)
     # The validated source boundary is one exact clean checkout. Retain only
     # path/digest entries during this build; no reuse across builds or revisions.
     fingerprint_memo: dict[Path, str] = {}
