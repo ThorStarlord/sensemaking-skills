@@ -110,7 +110,7 @@ Read fields from `../workflow-planner/references/artifact-contracts.yaml`; verif
 
 Ask what evidence warrants changing. A returned result is not an automatic state update; durable change goes through the Steward or ADRs. A corrected target reopens the original diagnosis, not write authority.
 
-**Create a session receipt for every session using this Skill** [owner: 2026-10-27]: open, update and finalize it per `references/session-receipt-v1.md` under `.sensemaking/receipts/`. If the location is unwritable, say so; never invent a receipt or grant yourself Git authority. Uncommitted receipts carry `persistence: working_tree_only`.
+**Create a session receipt for every session using this Skill** [owner: 2026-10-27]: open, update and finalize it per `references/session-receipt-v1.md` under `.sensemaking/receipts/`. When you open or finalize one, read its lifecycle (section 2) and minimal example (section 8), and its schema (section 5) for allowed values. Read sections 4 and 6 only when consuming earlier receipts or repairing a failed validation. If the location is unwritable, say so; never invent a receipt or grant yourself Git authority. Uncommitted receipts carry `persistence: working_tree_only`.
 
 ## 8. Continue, stop or escalate
 
