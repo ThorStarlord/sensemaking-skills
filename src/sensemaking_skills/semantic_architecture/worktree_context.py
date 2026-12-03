@@ -146,7 +146,9 @@ def _status_changes(
     return frozenset(tracked), frozenset(staged), frozenset(unstaged), frozenset(untracked_paths)
 
 
-def inspect_worktree_context(repo_root: Path, indexed_ref: str) -> dict[str, object]:
+def inspect_worktree_context(
+    repo_root: Path, indexed_ref: str, *, known_top: Path | None = None,
+) -> dict[str, object]:
     """Inspect HEAD and dirtiness without indexing or running source filters.
 
     Untracked paths are counted in Git's normal mode: a wholly untracked
@@ -161,7 +163,11 @@ def inspect_worktree_context(repo_root: Path, indexed_ref: str) -> dict[str, obj
     root = Path(repo_root).expanduser().resolve()
     if not root.is_dir():
         raise ValueError("target must be a Git repository directory")
-    top = Path(_git(root, "rev-parse", "--show-toplevel").decode("utf-8").strip()).resolve()
+    if known_top is not None:
+        # The caller already resolved the checkout top (workspace_checkout_root), so skip one process.
+        top = Path(known_top).resolve()
+    else:
+        top = Path(_git(root, "rev-parse", "--show-toplevel").decode("utf-8").strip()).resolve()
     disabled = _configured_external_filters(top)
     head = _git(top, "rev-parse", "HEAD", disable_filters=disabled).decode("ascii").strip()
     tracked, _, _, untracked = _status_changes(top, disabled)

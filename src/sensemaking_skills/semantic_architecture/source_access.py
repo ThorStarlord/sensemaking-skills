@@ -16,8 +16,11 @@ import subprocess
 import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 from urllib.parse import urlsplit
+
+from .committed_source import CommittedSourceView
 
 from .worktree_context import (
     GitReadError, _configured_external_filters, guarded_git_text, inspect_worktree_context,
@@ -445,9 +448,50 @@ def committed_regular_file_status(root: Path, ref: str, path: str) -> str:
     return str(committed_file_entries(root, ref, (path,))[path]["status"])
 
 
+_VALIDATED_SOURCES: ContextVar[dict | None] = ContextVar("_VALIDATED_SOURCES", default=None)
+
+
+@contextmanager
+def validated_source_memo() -> Iterator[None]:
+    """Reuse containment/symlink validation of one clean checkout inside one build.
+
+    The checkout is fixed for the duration of a build, so a path validated once
+    validates identically on every later read in that build. The memo lives only
+    in this context and is discarded afterwards; it never persists across builds.
+    Tracked-file membership is still checked on every call.
+    """
+    token = _VALIDATED_SOURCES.set({})
+    try:
+        yield
+    finally:
+        _VALIDATED_SOURCES.reset(token)
+
+
+def checkout_tracked_paths(root: Path) -> set[str]:
+    """Tracked paths of a checkout the caller has already observed clean at its HEAD."""
+    tracked = set(_git(root, "ls-files", "-z").split("\0"))
+    tracked.discard("")
+    return tracked
+
+
 def _source(root: Path, tracked: set[str], relative: str) -> Path:
+    if isinstance(root, CommittedSourceView):
+        # A committed view applies the same tracked/regular-file checks without a checkout.
+        return root.source(relative)
     if relative not in tracked:
         raise ValueError(f"source not tracked at target Git revision: {relative}")
+    memo = _VALIDATED_SOURCES.get()
+    if memo is None:
+        return _validated_checkout_path(root, relative)
+    key = (root, relative)
+    cached = memo.get(key)
+    if cached is None:
+        cached = _validated_checkout_path(root, relative)
+        memo[key] = cached
+    return cached
+
+
+def _validated_checkout_path(root: Path, relative: str) -> Path:
     candidate = (root / relative).resolve()
     try:
         candidate.relative_to(root)
