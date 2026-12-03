@@ -374,6 +374,16 @@ def _possibility_rehearsal_context(
                          component["implemented_by_relation_id"],
                          component["implemented_by_relation_evidence_refs"])
 
+    # The focus revisit condition names files and symbols by the same parser the
+    # revisit comparison uses. Reporting it beside the evidence matches makes
+    # disagreement between the two channels visible without changing either verdict.
+    revisit_condition = focus.get("revisit_when")
+    revisit_named = {
+        item["value"] if item["kind"] == "file" else item["value"].partition("#")[0]
+        for item in (parse_revisit_condition(revisit_condition)["refs"]
+                     if isinstance(revisit_condition, str) else [])
+        if item["kind"] in ("file", "symbol")
+    }
     path_context = []
     base_entries = committed_file_entries(checkout, sha, tuple(item["path"] for item in files))
     for item in files:
@@ -392,6 +402,7 @@ def _possibility_rehearsal_context(
             "path": path, "base_tree_status": status,
             "status": "AUTHORED_MATCH" if matches else "NOT_ASSESSED",
             "matches": matches,
+            "named_by_revisit": path in revisit_named,
         })
     return {
         "base_ref": sha, "possibility_id": possibility,
@@ -500,6 +511,7 @@ def _possibility_revisit_context(
             "File references compare actual changed paths. Symbol references compare unique visible top-level definitions on both sides using exact source and AST digests, independently of the ordinary definition display limit (at most eight parsed references).",
             "A path outside the verified patch has no matching patch path; this is not a path-existence, dependency or semantic check. Missing, duplicate, unsupported or unparseable definitions are NOT ASSESSED.",
             "Definition changes do not establish changed runtime behavior, and unchanged definitions do not assess their dependencies. FIRED is a prompt for agent reconsideration, not a semantic or authority verdict.",
+            "Evidence-linked paths report named_by_revisit in patch_path_context; a path with an evidence match and named_by_revisit false is outside this assessment, and that flag does not change assessment or coverage_status.",
         ],
     }
 
