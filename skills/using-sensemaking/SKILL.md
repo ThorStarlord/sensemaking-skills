@@ -60,6 +60,8 @@ ORIENT, ASSESS, CHOOSE, COMPOSE, INTERPRET, RECONCILE, CONTINUE or STOP: a loop,
 
 **Scope integrity:** orient, transform (a new mechanism is not a new goal), regulate (broaden only when refining one mechanism). **Purpose-fit:** before closure compare the result with the original question; keep a valid Q0 when Q1 emerges (`references/metareasoning-policy-v0.md` section 5b). **Scope-at-closure:** a component finding is not repository coverage.
 
+**Before a choice closes, check the reasoning as well as the result.** These are questions, not gates; each names an operation a first pass often skips. If options differ only in degree, or keep recurring while one fixed factor (beneficiary, end, timescale) goes unvaried, vary that factor. If a preference formed against a convenient or weak set of alternatives, build a stronger one. If the choice stops at an option's first effect, trace its next actor, delayed effect or next binding constraint. If a design was assembled from components, test it against one real use episode and one materially different case. If an explanation leaves a consequential relation obscure, find the distinction that makes it visible. If a symptom recurs, including in this agent's own process, name its mechanism. Where the direct operation cannot settle the question, the matching specialist in section 9 is the deeper route.
+
 ## 4. Decision-changing uncertainty and warranted action
 
 Ask: *what fact could make the next action wrong?* Investigate until the next action is stable, then act or stop.
@@ -113,7 +115,7 @@ Read fields from `../workflow-planner/references/artifact-contracts.yaml`; verif
 
 Ask what evidence warrants changing. A returned result is not an automatic state update; durable change goes through the Steward or ADRs. A corrected target reopens the original diagnosis, not write authority.
 
-**Create a session receipt for every session using this Skill** [owner: 2026-10-27]: open, update and finalize it per `references/session-receipt-v1.md` under `.sensemaking/receipts/`. When you open or finalize one, read its lifecycle (section 2) and minimal example (section 8), and its schema (section 5) for allowed values. Read sections 4 and 6 only when consuming earlier receipts or repairing a failed validation. If the location is unwritable, say so; never invent a receipt or grant yourself Git authority. Uncommitted receipts carry `persistence: working_tree_only`.
+**Create a session receipt for every session using this Skill** [owner: 2026-10-27]: open, update and finalize it under `.sensemaking/receipts/` per `references/session-receipt-v1.md`. To open or finalize one, read `references/session-receipt-template-v1.md` (when to write, how to write values, minimal example) and replace every value with this session's actual facts. Take allowed values from section 5 of `session-receipt-v1.md` only when the template does not show them. Read other parts of `session-receipt-v1.md` only at their triggers: section 2 when finalizing before a PR merges or correcting an earlier receipt; section 3 when a receipt will be committed or uploaded; sections 4 and 6 when consuming earlier receipts or repairing a failed validation. If the location is unwritable, say so; never invent a receipt or grant yourself Git authority. Uncommitted receipts carry `persistence: working_tree_only`.
 
 ## 8. Continue, stop or escalate
 
