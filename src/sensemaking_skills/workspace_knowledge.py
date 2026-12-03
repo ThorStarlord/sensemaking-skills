@@ -143,14 +143,17 @@ def _snapshot_for(
         try:
             view = open_committed_source(root, sha)
         except CommittedSourceUnsupported:
-            pass
-        else:
+            view = None
+        if view is not None:
             try:
                 snapshot = build_knowledge_snapshot(view, repository=label, target_ref=sha)
+            except CommittedSourceUnsupported:
+                snapshot = None  # a file needs Git's checkout conversion: use the checkout below
             finally:
                 view.close()
-            # No worktree was created: report the acquisition that actually happened.
-            return snapshot, "committed_object_view"
+            if snapshot is not None:
+                # No worktree was created: report the acquisition that actually happened.
+                return snapshot, "committed_object_view"
     with temporary_commit_checkout(root, sha) as checkout:
         snapshot = build_knowledge_snapshot(
             checkout, repository=label, target_ref=sha,

@@ -12,11 +12,13 @@ through Git object access instead:
 * blob bytes come from one persistent ``cat-file --batch`` process whose
   every request has a deadline;
 * the bytes a checkout would have written (its end-of-line conversion) are
-  reproduced exactly for the common case and obtained from
-  ``cat-file --filters`` (Git's own checkout conversion) for every other case.
+  reproduced exactly for the plain configuration (no explicit conversion
+  attributes, ``core.autocrlf`` true, false, input or unset, no ``core.eol``).
 
-Anything this view cannot establish exactly raises
-``CommittedSourceUnsupported`` so the caller keeps the original checkout path.
+Anything this view cannot establish exactly, including any file that needs
+Git's checkout conversion, raises ``CommittedSourceUnsupported`` so the caller
+keeps the original checkout path. Serving those files per file would cost one
+Git process each, which is slower than the single checkout it replaces.
 """
 
 from __future__ import annotations
@@ -205,8 +207,7 @@ class CommittedSourceView:
                     raise CommittedSourceUnsupported("platform-invalid tracked path needs checkout semantics")
 
     def _check_refusals(self) -> None:
-        # Guarantees no tracked path has a filter attribute, so no external filter can
-        # run in any read below, including the cat-file --filters fallback.
+        # Guarantees no tracked path has a filter attribute, so no external filter can run.
         for attrs in self._attrs.values():
             if attrs.get("filter", "unspecified") not in _UNSET:
                 raise ValueError("temporary checkout refused: target_ref assigns Git filters to tracked paths")
@@ -228,7 +229,7 @@ class CommittedSourceView:
                     env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
                 )
             except OSError as exc:
-                raise ValueError(f"Git committed-blob reader unavailable: {exc}") from exc
+                raise CommittedSourceUnsupported(f"Git committed-blob reader unavailable: {exc}") from exc
         return self._batch
 
     def _abandon_batch(self) -> None:
@@ -258,24 +259,18 @@ class CommittedSourceView:
             process.stdin.flush()
             header = process.stdout.readline().decode("ascii", "replace").rstrip("\n").split(" ")
             if len(header) != 3 or header[0] != oid or header[1] != "blob":
-                raise ValueError(f"committed blob unavailable: {relative}")
+                raise CommittedSourceUnsupported(f"committed blob unavailable: {relative}")
             size = int(header[2])
             data = process.stdout.read(size)
             if len(data) != size or process.stdout.read(1) != b"\n":
-                raise ValueError(f"committed blob read incomplete: {relative}")
+                raise CommittedSourceUnsupported(f"committed blob read incomplete: {relative}")
             return data
-        except OSError as exc:
-            # Broken pipe after the deadline killed the process, or a failed write.
-            raise ValueError(f"committed blob read failed: {relative}: {exc}") from exc
+        except (OSError, ValueError) as exc:
+            # A killed or dead reader (deadline, broken pipe) or a malformed header: the view
+            # cannot finish exactly, so the build falls back to the checkout path.
+            raise CommittedSourceUnsupported(f"committed blob read failed: {relative}: {exc}") from exc
         finally:
             self._request_deadline = None
-
-    def _exact_checkout_bytes(self, relative: str) -> bytes:
-        """Git's own checkout conversion for one committed path, with no worktree."""
-        return _git(
-            self.root, f"--attr-source={self.sha}", "cat-file", "--filters",
-            f"--path={relative}", f"{self.sha}:{relative}",
-        )
 
     def _conversion_is_plain(self, attrs: dict[str, str]) -> bool:
         # Any explicit value (including the legacy "-crlf", which means -text) is Git's
@@ -290,22 +285,22 @@ class CommittedSourceView:
             return cached
         attrs = self._attrs.get(relative, {})
         text_attr = attrs.get("text", "unspecified")
+        # Only conversions this view reproduces exactly without per-file Git processes are
+        # served here. Anything else makes the build fall back to the checkout path, which is
+        # one bulk checkout instead of one `cat-file --filters` process per file.
         if not self._conversion_is_plain(attrs):
-            data = self._exact_checkout_bytes(relative)
-        elif text_attr == "unset":
+            raise CommittedSourceUnsupported("explicit conversion attributes need Git's checkout conversion")
+        if text_attr == "unset":
             data = self._raw_blob(relative)  # -text: never converted
         elif text_attr == "unspecified" and self._autocrlf in _AUTOCRLF_TRUE:
             raw = self._raw_blob(relative)
             if _AMBIGUOUS.search(raw):
-                data = self._exact_checkout_bytes(relative)
-            elif b"\n" in raw:
-                data = raw.replace(b"\n", b"\r\n")
-            else:
-                data = raw
+                raise CommittedSourceUnsupported("CR or control bytes need Git's checkout conversion")
+            data = raw.replace(b"\n", b"\r\n") if b"\n" in raw else raw
         elif text_attr == "unspecified" and (self._autocrlf is None or self._autocrlf in _AUTOCRLF_OFF):
             data = self._raw_blob(relative)  # no checkout conversion applies
         else:
-            data = self._exact_checkout_bytes(relative)
+            raise CommittedSourceUnsupported("text attribute needs Git's checkout conversion")
         self._memo[relative] = data
         return data
 
