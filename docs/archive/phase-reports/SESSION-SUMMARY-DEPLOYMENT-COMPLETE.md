@@ -1,5 +1,7 @@
 # Session Summary: Production Deployment Complete
 
+> **Historical context (editorial note, 2026-12-04):** The original May–June 2026 record below describes the then-reported rollout, approval or plan. It is preserved as historical evidence, not current readiness, deployment authority or proof of present capability. Consult [current STATUS](../../../STATUS.md) and [ADR 0021's superseding disposition](../../adr/0021-production-readiness-requirements.md) before making a present release/deployment decision. [Recalled-warrant review](../../normal-use/2026-12-04-recalled-warrant-currency.md) explains the distinction. Do not execute archived rollout instructions on the basis of this record.
+
 **Session Date**: 2026-05-25 (started), 2026-06-03 (completed)  
 **Overall Status**: ✅ **PRODUCTION DEPLOYMENT 100% COMPLETE**  
 **System Status**: ✅ **GENERAL AVAILABILITY LAUNCHED**  

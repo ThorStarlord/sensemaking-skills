@@ -654,3 +654,22 @@ publication paths. This closes the source-derived persistent-mismatch gap at
 the final observation, not all concurrency risks. The preconstruction
 receipt, concrete diff and countercases preserve the method adaptation;
 independent learning, comparison and collective evolution remain separate.
+
+### Adaptive intellectual mastery — depth, criticism and economical intervention
+
+The fourth development increment is
+[adaptive intellectual mastery](normal-use/2026-12-04-adaptive-intellectual-mastery.md).
+It includes the concurrent [recalled-warrant correction](normal-use/2026-12-04-recalled-warrant-currency.md)
+as returned evidence, not as a new task queue. PR #1261 and #1262 hosted
+checks passed. Current AMS and Generative Method Design already support
+critical correction and adaptive depth; recognition is not a demonstrated
+new retrieval problem. Select the real receiving limitation instead of
+adding another method. Direct-entry historical deployment records can
+bypass the archive index. Twelve scoped editorial annotations and the
+existing index make current authority visible without replacing historical
+claims. The existing pilot-results evidence caveat is preserved. Retain
+the distinction between historical claim quality, present warrant and
+actual reader behavior. This is concrete corrective construction and
+same-agent synthesis of earlier experience, not independent learning,
+comparative benefit or proof that the entire archive is safe. No additional
+shared method, runtime, projection or qualification machinery.
