@@ -2788,8 +2788,17 @@ jobs:
               item for item in reconsiderations['candidates']
               if item['claim_id'] == 'poss:possibility-reconsideration-from-change'
           )
+          # A symbol revisit ref (SYMBOL_BEHAVIOR_CHANGED) is a designed firing
+          # condition (possibility_revisit.py), so it counts toward FIRED. Every
+          # symbol that fired must sit in a file this PR changed.
+          assert all(
+              ref['value'].partition('#')[0] in changed
+              for ref in target_condition['structured_refs']
+              if ref['kind'] == 'symbol' and ref['status'] == 'FIRED'
+          )
           expected_fire = any(
-              ref['kind'] == 'file' and ref['value'] in changed
+              (ref['kind'] == 'file' and ref['value'] in changed)
+              or (ref['kind'] == 'symbol' and ref['status'] == 'FIRED')
               for ref in target_condition['structured_refs']
           )
           assert (target_condition['assessment'] == 'FIRED') == expected_fire
