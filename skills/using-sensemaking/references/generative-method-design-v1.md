@@ -86,7 +86,7 @@ the prospective value of a better decision, option discovery, avoided rework,
 additional effort, uncertainty, retained complexity and transferability. Use no
 universal scalar score, automatic complementarity classifier or fixed recipe.
 
-### 3a. Composition that opens a new intellectual activity
+### Composition that opens a new intellectual activity
 
 When complementary operations already exist, ask which *receiving question*
 cannot be answered by their outputs in isolation without another meaningful
@@ -111,7 +111,7 @@ shows the question changing the constructed source projection and the
 conditional method revision. A direct source read can be the stronger
 alternative; an authored revision is not independent learning evidence.
 
-### 3b. Methodological transfer — preserve the operation, adapt its conditions
+### 3a. Methodological transfer — preserve the operation, adapt its conditions
 
 Use when a method or conditional lesson from an actual source domain or
 episode may change a target intellectual responsibility. Skip for routine
@@ -155,7 +155,7 @@ rather than silently revising the original or generalizing from one example.
 Use existing SCL, Method Adaptation/Trial and review surfaces when warranted.
 No independent transfer or causal benefit follows from a same-agent analogy.
 
-### 3c. Cognitive economy — allocate intellectual investment by consequence
+### 3b. Cognitive economy — allocate intellectual investment by consequence
 
 Use when several credible inquiry, composition or construction routes
 compete for effort, or repeated method delivery/analysis may undermine the
