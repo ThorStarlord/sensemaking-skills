@@ -67,7 +67,9 @@ def parse_revisit_condition(condition: str) -> dict[str, Any]:
         raw = match.group("value").rstrip(".")
         value: str | None = None
         if kind == "file":
-            value = _normalized_path(raw)
+            # A '#' belongs to a symbol reference. Accepting it as a path would
+            # compare a non-existent path and report a false NO_MATCH.
+            value = None if "#" in raw else _normalized_path(raw)
         elif kind == "claim":
             value = raw if _CLAIM.fullmatch(raw) else None
         elif kind == "symbol":
@@ -125,7 +127,13 @@ def _claims_at_commit(
                 data = json.loads(raw)
             except json.JSONDecodeError as exc:
                 raise ValueError(f"knowledge file is not valid JSON at {sha}: {name}") from exc
-            records = data.get("claims", []) if isinstance(data, dict) else []
+            if not isinstance(data, dict):
+                # A non-object root would otherwise enumerate as zero claims, which a
+                # review could read as a complete empty opportunity set.
+                raise ValueError(f"knowledge file root is not an object at {sha}: {name}")
+            records = data.get("claims", [])
+            if not isinstance(records, list):
+                raise ValueError(f"knowledge file claims is not a list at {sha}: {name}")
             if reusable and pack_cache is not None:
                 pack_cache[key] = records
         # Always reconstruct and check the full claim inventory per revision.

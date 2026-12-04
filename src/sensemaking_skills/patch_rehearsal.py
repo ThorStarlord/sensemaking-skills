@@ -518,6 +518,9 @@ def _possibility_revisit_context(
     }
 
 
+_SWEEP_UNPARSED_SHOWN = 8
+
+
 def _revisit_sweep_context(
     root: Path, sha: str, files: list[dict[str, Any]],
     before: dict[str, bytes | None], candidate_sources: dict[str, bytes], limit: int,
@@ -532,8 +535,11 @@ def _revisit_sweep_context(
     counts = {"FIRED": 0, "NOT_ASSESSED": 0, "NO_MATCH": 0}
     without_condition = 0
     with_unstructured_text = 0
+    with_structured_boundary = 0
+    with_partial_coverage = 0
     shared_inventories: dict[str, tuple[dict, dict] | None] = {}
     fired: list[dict[str, Any]] = []
+    boundaries: list[dict[str, Any]] = []
     for claim_id in sorted(claims):
         claim = claims[claim_id]
         if claim.get("kind") != "opportunity":
@@ -549,30 +555,64 @@ def _revisit_sweep_context(
             inventories=shared_inventories,
         )
         counts[result["assessment"]] += 1
+        # Individual coverage: the focus label reads COMPLETE_FOR_STRUCTURED_REFS for any
+        # condition whose structured refs were assessed, even when prose remains. The sweep
+        # does not carry that reading forward, so prose-bearing conditions are PARTIAL here.
+        individual_coverage = (
+            "PARTIAL" if result["coverage_status"] == "PARTIAL" or result["unstructured_text"]
+            else "COMPLETE_FOR_STRUCTURED_REFS"
+        )
+        if individual_coverage == "PARTIAL":
+            with_partial_coverage += 1
         if result["unstructured_text"]:
             with_unstructured_text += 1
+        # A structured boundary is an opportunity with no explicit reference, an unassessed
+        # reference or an unparsed token. It is recorded even when the opportunity fired: a
+        # FIRED entry keeps its own boundary. An opportunity whose references were all
+        # assessed but whose prose remains is not listed; with_unstructured_text carries it.
+        structured_refs = result["structured_refs"]
+        unassessed_refs = [row for row in structured_refs if row["status"] == "NOT_ASSESSED"]
+        if not structured_refs or unassessed_refs or result["unparsed_refs"]:
+            with_structured_boundary += 1
+            boundaries.append({
+                "claim_id": claim_id,
+                "assessment": result["assessment"],
+                "coverage_status": individual_coverage,
+                "no_structured_reference": not structured_refs,
+                "not_assessed_refs": [
+                    {"kind": row["kind"], "value": row["value"], "reason": row["reason"]}
+                    for row in unassessed_refs
+                ],
+                "unparsed_refs": list(result["unparsed_refs"][:_SWEEP_UNPARSED_SHOWN]),
+                "unparsed_refs_total": len(result["unparsed_refs"]),
+            })
         if result["assessment"] == "FIRED":
             fired.append({
                 "claim_id": claim_id,
-                "coverage_status": result["coverage_status"],
+                "coverage_status": individual_coverage,
                 "fired_refs": [
                     {"kind": row["kind"], "value": row["value"], "reason": row["reason"]}
                     for row in result["structured_refs"] if row["status"] == "FIRED"
                 ],
             })
     shown = fired[:limit]
-    # Prose is never interpreted, so any remaining prose or unassessed condition keeps the
-    # sweep PARTIAL. This deliberately does not reuse the focus label for prose-bearing conditions.
-    partial = bool(counts["NOT_ASSESSED"] or with_unstructured_text or without_condition)
+    boundaries_shown = boundaries[:limit]
+    # The aggregate is PARTIAL when any single opportunity is partial, including one that
+    # fired, and when any condition is unconditioned. This is the same individual rule as above,
+    # so the aggregate cannot read COMPLETE beside a partial opportunity.
+    partial = bool(with_partial_coverage or without_condition)
     return {
         "scope": "ALL_BASE_OPPORTUNITIES_WITH_REVISIT_CONDITIONS_AGAINST_VERIFIED_PATCH",
         "opportunities_with_revisit_when": sum(counts.values()),
         "without_revisit_when": without_condition,
         "with_unstructured_text": with_unstructured_text,
+        "with_structured_boundary": with_structured_boundary,
         "counts": counts,
         "coverage_status": "PARTIAL" if partial else "COMPLETE_FOR_STRUCTURED_REFS",
         "fired": shown,
         "truncated": len(fired) > len(shown),
+        "structured_boundaries": boundaries_shown,
+        "structured_boundaries_truncated": len(boundaries) > len(boundaries_shown),
         "candidate_bytes_indexed": False,
         "semantic_truth_established": False,
         "reconsideration_established": False,
@@ -583,6 +623,7 @@ def _revisit_sweep_context(
             "FIRED is a prompt for agent reconsideration against the verified candidate patch. It is not a semantic consequence, transitive dependency or decision verdict.",
             "A file reference fires on any byte change to its path, including comments and formatting. Claim references are NOT ASSESSED here; the committed review judges some claim references this sweep cannot.",
             "Conditions with unstructured prose are judged only by their explicit references; prose is never interpreted, so coverage stays PARTIAL.",
+            "Aggregate coverage is PARTIAL when any opportunity is partial, including one that fired, and when any condition is unconditioned. Prose makes an opportunity individually PARTIAL because it is never interpreted. structured_boundaries lists opportunities with no explicit reference, an unassessed reference or an unparsed token, each with its own reasons; a FIRED entry's coverage_status is its individual boundary.",
             "The sweep reads BASE claims only. Candidate bytes are not indexed as BASE knowledge, and no opportunity is changed or authorized.",
         ],
     }
