@@ -19,6 +19,11 @@ Anything this view cannot establish exactly, including any file that needs
 Git's checkout conversion, raises ``CommittedSourceUnsupported`` so the caller
 keeps the original checkout path. Serving those files per file would cost one
 Git process each, which is slower than the single checkout it replaces.
+
+A Git filter attribute is refused with ``ValueError`` rather than
+``CommittedSourceUnsupported``, so the caller does not take the checkout
+fallback. The checkout path refuses the same commit with the same message
+(``source_access``), so the outcome is unchanged.
 """
 
 from __future__ import annotations
