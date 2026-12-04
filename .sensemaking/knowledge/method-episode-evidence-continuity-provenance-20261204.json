@@ -1,0 +1,110 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "observation:method-episode-evidence-continuity-provenance-20261204",
+      "kind": "observation",
+      "statement": "Agent-authored method episode: Real CLI runs: fresh build CURRENT_ACQUISITION with a build_provenance_note; reuse STORED_STATEMENT with build_source null; a legacy cache NOT_RECORDED; --refresh wrote the label; content digests of the pre-change and new-code databases were equal; a bogus stored label fell back to NOT_RECORDED; payload and digest tampering failed closed and --refresh recovered. Method context refused an absolute path with no index created and built an index for a valid path. The adversarial review found an undisclosed coverage relaxation, missing in-payload disclosure, a hard-coded review_index_reused and a stale comment; each is fixed or recorded as a limit.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-12-04-evidence-continuity-method-episode.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-04-evidence-continuity-method-episode.json",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:tests/test_revisit_coverage_integrity.py",
+        "file:docs/normal-use/2026-12-04-evidence-continuity.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "actor": "active Claude Code coding agent (claude-haiku-5-5)",
+        "source_revision": "e77fd628ef13265c8958d1a5f758c08bdd691530",
+        "evidence_paths_not_in_source_revision": [
+          "artifacts/history/2026-12-04-evidence-continuity-method-episode.json"
+        ],
+        "decision": "Keep the acquisition behind a reused workspace index as a stored statement beside the snapshot, outside the content digest, so a reuse can say what produced the snapshot without claiming a new acquisition and without changing cache identity.",
+        "method_disposition": "adapt",
+        "procedure_before": "A reused index reported build_source null and no record of how its snapshot was acquired, so a reader could not tell a stored snapshot from a current acquisition.",
+        "procedure_after": "Record the first-store acquisition in build_source_at_store, outside the digest. Report STORED_STATEMENT on reuse with the stored value, CURRENT_ACQUISITION only on a fresh build, and NOT_RECORDED for legacy or unrecognized values. A reuse never rewrites a legacy cache.",
+        "scope": "Workspace-query index cache for one repository at committed revisions. The active-checkout path was not exercised because the worktree was dirty.",
+        "counterevidence": "A stored statement is not verified by digest and a reuse does not re-establish it. A legacy cache stays NOT_RECORDED until a refresh. A concurrent first store can leave a row with another operation's statement, a race that predates this change. The clean active-checkout path was not run, and patch rehearsal's review index is not persisted on origin/main either.",
+        "claim_ceiling": "Adaptation record for one repository's index cache. No decision influence, comparative benefit or independent later-agent use is observed.",
+        "prior_lesson_id": "lesson:conditional-method-2026-12-04-evidence-identity-adaptation",
+        "decision_ref": "NONE"
+      }
+    },
+    {
+      "id": "lesson:conditional-method-evidence-continuity-provenance-20261204",
+      "kind": "lesson",
+      "statement": "Conditional method candidate from episode evidence-continuity-provenance-20261204: Record the first-store acquisition in build_source_at_store, outside the digest. Report STORED_STATEMENT on reuse with the stored value, CURRENT_ACQUISITION only on a fresh build, and NOT_RECORDED for legacy or unrecognized values. A reuse never rewrites a legacy cache.",
+      "authority_kind": "document",
+      "authority_ref": "artifacts/history/2026-12-04-evidence-continuity-method-episode.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-04-evidence-continuity-method-episode.json",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:tests/test_revisit_coverage_integrity.py",
+        "file:docs/normal-use/2026-12-04-evidence-continuity.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "method": "Record the first-store acquisition in build_source_at_store, outside the digest. Report STORED_STATEMENT on reuse with the stored value, CURRENT_ACQUISITION only on a fresh build, and NOT_RECORDED for legacy or unrecognized values. A reuse never rewrites a legacy cache.",
+        "method_before": "A reused index reported build_source null and no record of how its snapshot was acquired, so a reader could not tell a stored snapshot from a current acquisition.",
+        "actor": "active Claude Code coding agent (claude-haiku-5-5)",
+        "source_revision": "e77fd628ef13265c8958d1a5f758c08bdd691530",
+        "scope": "Workspace-query index cache for one repository at committed revisions. The active-checkout path was not exercised because the worktree was dirty.",
+        "conditions": "Applies when the acquisition that produced a cached snapshot lies outside the content identity and a consumer could otherwise read a reuse as a fresh acquisition.",
+        "counterevidence": "A stored statement is not verified by digest and a reuse does not re-establish it. A legacy cache stays NOT_RECORDED until a refresh. A concurrent first store can leave a row with another operation's statement, a race that predates this change. The clean active-checkout path was not run, and patch rehearsal's review index is not persisted on origin/main either.",
+        "revisit_when": "A consumer needs the acquisition verified rather than stored, or a second acquisition path writes the label without the same admission checks.",
+        "original_outcome": "Real CLI runs: fresh build CURRENT_ACQUISITION with a build_provenance_note; reuse STORED_STATEMENT with build_source null; a legacy cache NOT_RECORDED; --refresh wrote the label; content digests of the pre-change and new-code databases were equal; a bogus stored label fell back to NOT_RECORDED; payload and digest tampering failed closed and --refresh recovered. Method context refused an absolute path with no index created and built an index for a valid path. The adversarial review found an undisclosed coverage relaxation, missing in-payload disclosure, a hard-coded review_index_reused and a stale comment; each is fixed or recorded as a limit.",
+        "claim_ceiling": "Adaptation record for one repository's index cache. No decision influence, comparative benefit or independent later-agent use is observed.",
+        "method_disposition": "adapt",
+        "prior_lesson_id": "lesson:conditional-method-2026-12-04-evidence-identity-adaptation",
+        "decision_ref": "NONE"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:method-episode-evidence-continuity-provenance-20261204-references-prior",
+      "subject": "observation:method-episode-evidence-continuity-provenance-20261204",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-12-04-evidence-identity-adaptation",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-04-evidence-continuity-method-episode.json",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:tests/test_revisit_coverage_integrity.py",
+        "file:docs/normal-use/2026-12-04-evidence-continuity.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:method-episode-evidence-continuity-provenance-20261204-learned-from",
+      "subject": "lesson:conditional-method-evidence-continuity-provenance-20261204",
+      "predicate": "learned_from",
+      "object": "observation:method-episode-evidence-continuity-provenance-20261204",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-04-evidence-continuity-method-episode.json",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:tests/test_revisit_coverage_integrity.py",
+        "file:docs/normal-use/2026-12-04-evidence-continuity.md"
+      ],
+      "epistemic_status": "declared"
+    },
+    {
+      "id": "rel:method-episode-evidence-continuity-provenance-20261204-revises-candidate",
+      "subject": "lesson:conditional-method-evidence-continuity-provenance-20261204",
+      "predicate": "references",
+      "object": "lesson:conditional-method-2026-12-04-evidence-identity-adaptation",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-04-evidence-continuity-method-episode.json",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
+        "file:src/sensemaking_skills/workspace_knowledge.py",
+        "file:tests/test_revisit_coverage_integrity.py",
+        "file:docs/normal-use/2026-12-04-evidence-continuity.md"
+      ],
+      "epistemic_status": "declared"
+    }
+  ]
+}
