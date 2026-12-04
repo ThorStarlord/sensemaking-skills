@@ -74,7 +74,12 @@ Two facts follow from the instrumentation. Each rehearsal creates exactly one BA
 
 **Challenge.** A shared index would be correct about the bytes if the digest verifies them. The loss is the independence of the BASE evidence on each side. This is a narrower loss than a full duplication, so the decision is a judgement about the value of that cross-check, not about correctness.
 
-**Counter-finding: checkout conversion changes the digest.** In a scratch clone whose system config sets `core.autocrlf=true`, the active-checkout build read CRLF bytes (committed `docs/adr/0001-*.md` has 0 CR; the clone file has 189). The active build gave digest `fe7697aa...`; the committed view and the temporary checkout gave `cd53e010...` for the same SHA. Every `source_sha256` differed. `verified_tracked_sources` (`source_access.py:214-231`) checks only status, not blob equality, so a converted clone is accepted as clean. The paired contrast is unaffected, because both of its BASE paths read committed bytes. The gap is real for the active-checkout path and is recorded as an opportunity (section 8).
+**Counter-finding: local checkout conversion changes the digest for one SHA.** A first comparison mixed two local configurations and was confounded; the corrected comparison is within each configuration:
+
+- In a worktree with `core.autocrlf=false`, the committed view (`open_committed_source`) and the temporary checkout both give digest `cd53e010...`.
+- In a scratch clone with `core.autocrlf=true` (from the system config), the temporary checkout and the active checkout both wrote CRLF bytes and give digest `fe7697aa...`. The committed view refuses the CR-bearing blobs (`CommittedSourceUnsupported`), so it falls back to the checkout path.
+
+Committed `docs/adr/0001-*.md` has 0 CR; the clone file has 189. An adversarial reviewer re-checked all 5,865 tracked regular files in the clone: each working file equals either its raw blob or its LF-to-CRLF conversion. `verified_tracked_sources` (`source_access.py:214-231`) checks only status, so it accepts a converted checkout as clean, and neither the temporary nor the active path refuses converted bytes. The paired contrast is unaffected on this machine, because its BASE takes the committed view and then the temporary checkout, which agree within the configuration. The gap is recorded as an opportunity (section 8).
 
 ## 6. Alternative arrangements
 
@@ -98,7 +103,7 @@ A fresh adversarial reviewer (read-only, no tests) examined the design, the savi
 
 ## 8. Newly warranted opportunities
 
-1. **Fail closed on checkout conversion.** `verified_tracked_sources` should check each tracked path's blob identity (for example `git hash-object --no-filters`) against the index, so a converted clone is refused or routed to the committed view. Its docstring already promises exact clean committed bytes. The change affects a shared boundary (knowledge-build, rehearsal, orientation), so it needs its own change and an owner-visible decision on refusal versus fallback.
+1. **Fail closed on checkout conversion.** The committed view already refuses CR-bearing blobs under conversion, but the temporary and active paths accept converted bytes, so one SHA can carry two digests. A shared EOL predicate (for example one `git ls-files --eol` pass) should refuse non-text tracked paths whose working form differs from the committed blob, in both `verified_tracked_sources` and the `_snapshot_for` fast path. Its docstring already promises exact clean committed bytes. The change affects a shared boundary (knowledge-build, rehearsal, orientation), so it needs its own change and an owner-visible decision on refusal versus fallback.
 2. **Measure checkout setup before changing it.** Checkout create+remove dominates the paired run, and its setup varied by a factor of about five on the same BASE. The cause is unexplained (filesystem or antivirus scanning is plausible and not tested). Measure before any mechanism change.
 3. **Concurrent first store.** A second writer can record another operation's statement while reporting `CURRENT_ACQUISITION` (`knowledge_store.py:147-156`). This predates this change and is left as a documented limit.
 4. **Active-checkout guard on the shared boundary.** Assume-unchanged and skip-worktree entries should be detected before an active build, and the active path should be refused or routed to the committed view when checkout conversion makes the tree differ from the committed bytes. This belongs with item 1 as one change.
@@ -113,5 +118,5 @@ A fresh adversarial reviewer (read-only, no tests) examined the design, the savi
 - Single runs for timings. The two sides differ noticeably and are not explained. The instrumented per-side times and the cProfile contrast total come from different runs, so they do not sum to one another.
 - The paired contrast used one BASE and two patches. The result does not generalise to other BASE shapes without measurement.
 - No unit or synthetic test was run for the semantic CLI change; the real-path checks above are the only evidence.
-- The digest-divergence finding is reproduced in one scratch clone with system `core.autocrlf=true`; it is not checked on other machines.
+- The digest divergence is between two local configurations of one commit (`core.autocrlf` true and false). Other EOL settings, such as `core.eol` or `.gitattributes` text rules, were not checked.
 - Admission is a repository-local adaptation record. It is not evidence of general methodological superiority, transfer, or independent learning.
