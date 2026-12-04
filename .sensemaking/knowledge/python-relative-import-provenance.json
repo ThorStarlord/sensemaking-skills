@@ -66,7 +66,7 @@
         "assessed_ref": "87e42c34105eddfd495d6ad8d4622476651ab8e2",
         "synthesis_basis": "Use the existing stable ID over importer path and relative literal, retaining original observation and reference edge IDs, importer evidence and shared non-relative lexical IDs.",
         "value_hypothesis": "A development agent can distinguish identical relative Python import spellings originating in different files and packages in the existing opt-in persistent knowledge, without merging unrelated source-local meanings or asserting resolved module identity.",
-        "revisit_when": "Reconsider if a source-local relative concept cites a different importer, original observation/edge identity or non-relative/default knowledge changes, or a concrete consumer requires resolved module identity.",
+        "revisit_when": "Reconsider if a source-local relative concept (file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py) cites a different importer, original observation/edge identity or non-relative/default knowledge changes, or a concrete consumer requires resolved module identity.",
         "counterevidence": "Per-edge source citations already permit manual differentiation. One source-local concept per importing file intentionally does not identify equal resolved modules even within a package; absolute lexical concepts remain shared. No runtime resolution, measured productivity or independent cognition.",
         "claim_ceiling": "Actual source-local literal identity improvement on one fixed repository at two bounds, exact unaffected/default/probe compatibility and public fresh-index query plus immutable historical index refusal. No runtime module identity, dependency graph correctness, comparative efficiency or independent cognitive improvement.",
         "agent_owned": true
@@ -105,7 +105,7 @@
           "criterion": "Actual .models cross-package example separates by importer; every relative edge retains ID/citation/fingerprint and points to matching importer-local literal claim; non-relative and default outputs preserved; real limited and public indexed queries usable.",
           "comparison_baseline": "Existing globally shared module lexical identity and manual edge source inspection.",
           "expected_observation": "Distinct actual importer-local claims with exact source fingerprints, no runtime/architecture inference, unchanged raw probe and absolute/default outputs.",
-          "would_change_decision_if": "Reconsider if a source-local relative concept cites a different importer, original observation/edge identity or non-relative/default knowledge changes, or a concrete consumer requires resolved module identity.",
+          "would_change_decision_if": "Reconsider if a source-local relative concept (file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py) cites a different importer, original observation/edge identity or non-relative/default knowledge changes, or a concrete consumer requires resolved module identity.",
           "cost_and_downside": "More derived relative concept rows, explicit old/new index projection difference; no schema or resolver."
         },
         "assumptions": [
@@ -113,7 +113,7 @@
         ],
         "mechanism": "Use the existing stable ID over importer path and relative literal, retaining original observation and reference edge IDs, importer evidence and shared non-relative lexical IDs.",
         "counterevidence": "Per-edge source citations already permit manual differentiation. One source-local concept per importing file intentionally does not identify equal resolved modules even within a package; absolute lexical concepts remain shared. No runtime resolution, measured productivity or independent cognition.",
-        "would_change_decision_if": "Reconsider if a source-local relative concept cites a different importer, original observation/edge identity or non-relative/default knowledge changes, or a concrete consumer requires resolved module identity.",
+        "would_change_decision_if": "Reconsider if a source-local relative concept (file:src/sensemaking_skills/semantic_architecture/knowledge_sources.py) cites a different importer, original observation/edge identity or non-relative/default knowledge changes, or a concrete consumer requires resolved module identity.",
         "claim_ceiling": "Conditional criterion recorded at a5e7a4e8 before implementation."
       }
     },

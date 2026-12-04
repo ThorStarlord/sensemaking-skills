@@ -771,7 +771,7 @@
           }
         ],
         "assessed_ref": "d0af33beb52e94b375d6a471e9990df11c8c424d",
-        "revisit_when": "Only a revision of ADR 0029's scope through the Level-4 process, which applies if that commitment becomes decision-changing."
+        "revisit_when": "Only a revision of ADR 0029's scope through the Level-4 process (file:docs/adr/0029-current-product-boundary.md), which applies if that commitment becomes decision-changing."
       }
     },
     {
@@ -875,7 +875,7 @@
           }
         ],
         "assessed_ref": "d0af33beb52e94b375d6a471e9990df11c8c424d",
-        "revisit_when": "Explicit owner direction plus a concrete responsibility whose correctness depends on atomic cross-repository activation; acting on it also needs ADR 0029's scope revised."
+        "revisit_when": "Explicit owner direction plus a concrete responsibility whose correctness depends on atomic cross-repository activation; acting on it also needs ADR 0029's scope revised (file:docs/adr/0029-current-product-boundary.md)."
       }
     },
     {
@@ -1035,7 +1035,7 @@
         ],
         "assessed_ref": "7858c9eb847cee68449a4153c98f35f016025db7",
         "value_hypothesis": "Fewer repeated discoveries and less recency anchoring in target repositories; possibility memory gains value outside this repository's own knowledge plane.",
-        "revisit_when": "An independent discovery session in a target repository holds knowledge-edit authority (first real use), or ADR 0032 is accepted with a candidate field.",
+        "revisit_when": "An independent discovery session in a target repository holds knowledge-edit authority (first real use), or ADR 0032 (file:docs/adr/0032-session-and-query-receipts.md) is accepted with a candidate field.",
         "statement_history": [
           {
             "statement": "When the portable using-sensemaking Skill performs repository-only discovery in a target repository with authority to write knowledge, it retains the compared candidate responsibilities (selected and declined, with reasons and revisit_when) as possibility records for later discovery.",

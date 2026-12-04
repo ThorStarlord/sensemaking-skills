@@ -65,7 +65,7 @@
         "assessed_ref": "26a00e84df457d7f2fd929a8086d00adeb758618",
         "synthesis_basis": "Extend the existing exclusive decision-review producer with the detached output scope already used for methods/possibilities; reuse existing preflight and exact bytes.",
         "value_hypothesis": "A returning development agent can preserve a consequential source-attributed decision review outside active knowledge, mechanically check the exact candidate at a named unoccupied destination, and recover it after authorized reviewed integration without changing its original option or possibility.",
-        "revisit_when": "Reconsider if actual decision draft bytes differ from ordinary generation, active knowledge changes prematurely, validation is weakened, or a real user cannot recover or safely preflight the review.",
+        "revisit_when": "Reconsider if actual decision draft bytes (file:src/sensemaking_skills/decision_review.py) differ from ordinary generation, active knowledge changes prematurely, validation is weakened, or a real user cannot recover or safely preflight the review.",
         "counterevidence": "A disposable ordinary review or manual detached authoring remains viable. No measured effort savings, independent use, source-currentness audit, or proof of prevention of every accidental inclusion.",
         "claim_ceiling": "Actual bounded production and detached preflight, fixed-target byte compatibility, and committed detached index exclusion for one genuine possibility review; historical architecture producer compatibility only. No measured effort, comprehensive security, independent cognitive benefit or automatic authority.",
         "agent_owned": true
@@ -103,7 +103,7 @@
           "criterion": "Actual focused-evolution review generated as detached and ordinary identical bytes; detached preflight destination absent, safe-path refusal, reviewed final preflight and indexed review without rewriting original possibility.",
           "comparison_baseline": "Ordinary producer in disposable target or manual detached preparation.",
           "expected_observation": "Same actual decision and relation bytes from old ordinary and new detached modes; no activation before authorized copy; recovered reviewed decision with prior assessment and method links.",
-          "would_change_decision_if": "Reconsider if actual decision draft bytes differ from ordinary generation, active knowledge changes prematurely, validation is weakened, or a real user cannot recover or safely preflight the review.",
+          "would_change_decision_if": "Reconsider if actual decision draft bytes (file:src/sensemaking_skills/decision_review.py) differ from ordinary generation, active knowledge changes prematurely, validation is weakened, or a real user cannot recover or safely preflight the review.",
           "cost_and_downside": "Small optional output mode; separate review and preflight still necessary."
         },
         "assumptions": [
@@ -111,7 +111,7 @@
         ],
         "mechanism": "Extend the existing exclusive decision-review producer with the detached output scope already used for methods/possibilities; reuse existing preflight and exact bytes.",
         "counterevidence": "A disposable ordinary review or manual detached authoring remains viable. No measured effort savings, independent use, source-currentness audit, or proof of prevention of every accidental inclusion.",
-        "would_change_decision_if": "Reconsider if actual decision draft bytes differ from ordinary generation, active knowledge changes prematurely, validation is weakened, or a real user cannot recover or safely preflight the review.",
+        "would_change_decision_if": "Reconsider if actual decision draft bytes (file:src/sensemaking_skills/decision_review.py) differ from ordinary generation, active knowledge changes prematurely, validation is weakened, or a real user cannot recover or safely preflight the review.",
         "claim_ceiling": "Conditional prediction recorded in preconstruction record e667b2cc."
       }
     },

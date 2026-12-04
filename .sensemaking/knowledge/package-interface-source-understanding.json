@@ -67,7 +67,7 @@
         "assessed_ref": "d0ddf702ecb4d821a003ed90be026fd6d8b94420",
         "synthesis_basis": "Read top-level explicit ImportFrom syntax in uniquely mapped package initializers, preserve source digest and import/consumer reference evidence in a distinct bounded channel, and merge candidate test identities into the existing plan.",
         "value_hypothesis": "A coding agent changing a concrete Python implementation symbol can recover otherwise missed syntactic consumers through a one-hop explicit package re-export and inspect the corresponding existing verification candidates, without treating those references as runtime binding or test coverage.",
-        "revisit_when": "Reconsider if actual package candidate syntax is misattributed, direct results or test identity semantics change, limits conceal omissions, or a real consumer requires a different resolution scope.",
+        "revisit_when": "Reconsider if actual package candidate syntax (file:src/sensemaking_skills/semantic_architecture/source_relationships.py) is misattributed, direct results or test identity semantics change, limits conceal omissions, or a real consumer requires a different resolution scope.",
         "counterevidence": "Manual inspection and grep remain viable; dynamic exports, multi-hop routes, lexical binding, runtime use and indirect coverage not assessed. No measured comparative benefit or independent cognitive improvement.",
         "claim_ceiling": "Actual one-hop source syntax and verification-candidate improvement for two real public package symbols on one fixed repository, with one real negative case and actual bound. No runtime binding, call graph, coverage, measured productivity or independent cognition.",
         "agent_owned": true
@@ -107,7 +107,7 @@
           "criterion": "Actual probes and map symbol queries recover CLI and test candidate lines through explicit package initializer; preserve direct source results, deduplicate verification targets and retain NOT_RUN; limit and no-route cases honest.",
           "comparison_baseline": "Current direct-import symbol inspection, plus manual package source/grep.",
           "expected_observation": "Actual package re-export line and source digest, original consumer import and reference lines, actual test names and separate verification provenance, no runtime/coverage claims.",
-          "would_change_decision_if": "Reconsider if actual package candidate syntax is misattributed, direct results or test identity semantics change, limits conceal omissions, or a real consumer requires a different resolution scope.",
+          "would_change_decision_if": "Reconsider if actual package candidate syntax (file:src/sensemaking_skills/semantic_architecture/source_relationships.py) is misattributed, direct results or test identity semantics change, limits conceal omissions, or a real consumer requires a different resolution scope.",
           "cost_and_downside": "Additional bounded syntax scan and composition; no general call graph or runtime analysis."
         },
         "assumptions": [
@@ -115,7 +115,7 @@
         ],
         "mechanism": "Read top-level explicit ImportFrom syntax in uniquely mapped package initializers, preserve source digest and import/consumer reference evidence in a distinct bounded channel, and merge candidate test identities into the existing plan.",
         "counterevidence": "Manual inspection and grep remain viable; dynamic exports, multi-hop routes, lexical binding, runtime use and indirect coverage not assessed. No measured comparative benefit or independent cognitive improvement.",
-        "would_change_decision_if": "Reconsider if actual package candidate syntax is misattributed, direct results or test identity semantics change, limits conceal omissions, or a real consumer requires a different resolution scope.",
+        "would_change_decision_if": "Reconsider if actual package candidate syntax (file:src/sensemaking_skills/semantic_architecture/source_relationships.py) is misattributed, direct results or test identity semantics change, limits conceal omissions, or a real consumer requires a different resolution scope.",
         "claim_ceiling": "Conditional criterion recorded at bb6cd23e before implementation."
       }
     },
