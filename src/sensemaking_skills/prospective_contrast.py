@@ -354,6 +354,7 @@ def rehearse_intervention_contrast(
             "possibility_context_truncated": context["truncated"] if context is not None else None,
             "revisit_assessment": revisit["assessment"] if revisit is not None else None,
             "revisit_coverage_status": revisit["coverage_status"] if revisit is not None else None,
+            "revisit_condition_coverage": revisit["condition_coverage"] if revisit is not None else None,
             "revisit_truncated": revisit["truncated"] if revisit is not None else None,
             "claim_set_evidence": claims,
             **{key: report[key] for key in (

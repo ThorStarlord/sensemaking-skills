@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS snapshots (
   source_scope TEXT NOT NULL,
   limits TEXT NOT NULL,
   schema_version INTEGER NOT NULL,
+  build_source_at_store TEXT,
   PRIMARY KEY (repository,target_ref)
 );
 CREATE TABLE IF NOT EXISTS claims (
@@ -87,9 +88,34 @@ def _read_only(db_path: str | Path) -> sqlite3.Connection:
         raise ValueError(f"cannot read semantic knowledge index: {exc}") from exc
 
 
-def store_snapshot(db_path: str | Path, snapshot: KnowledgeSnapshot, *, source_root: str | Path) -> dict:
-    """Atomically store snapshot, preserving older revisions and refusing drift."""
+BUILD_SOURCES = frozenset({"committed_object_view", "temporary_worktree", "active_checkout"})
+
+
+def _stored_build_source(snap: sqlite3.Row) -> str | None:
+    """The acquisition recorded at first store, or None for a cache that predates the column.
+
+    This is a stored statement. It is outside the content digest, so it is not verified
+    by digest validation; it is reported as such and never as a fresh acquisition.
+    """
+    if "build_source_at_store" not in snap.keys():
+        return None
+    value = snap["build_source_at_store"]
+    return value if value in BUILD_SOURCES else None
+
+
+def store_snapshot(
+    db_path: str | Path, snapshot: KnowledgeSnapshot, *, source_root: str | Path,
+    build_source: str | None = None,
+) -> dict:
+    """Atomically store snapshot, preserving older revisions and refusing drift.
+
+    ``build_source`` records how this write acquired its bytes. It is kept beside the
+    snapshot row, not in the content digest: the same committed content acquired by any
+    path must keep one identity, so the acquisition path cannot be part of it.
+    """
     validate_snapshot(snapshot)
+    if build_source is not None and build_source not in BUILD_SOURCES:
+        raise ValueError(f"unknown build source: {build_source}")
     path = Path(db_path).expanduser().absolute()
     root = Path(source_root).resolve()
     resolved = path.resolve()
@@ -110,6 +136,11 @@ def store_snapshot(db_path: str | Path, snapshot: KnowledgeSnapshot, *, source_r
                 raise ValueError("unsupported index version; explicit migration required")
             with conn:
                 conn.executescript(_SCHEMA)
+                # Additive, nullable column for caches written before it existed. Reads check
+                # for it, so no schema-version bump (which would invalidate every warm cache).
+                columns = {row[1] for row in conn.execute("PRAGMA table_info(snapshots)")}
+                if "build_source_at_store" not in columns:
+                    conn.execute("ALTER TABLE snapshots ADD COLUMN build_source_at_store TEXT")
                 conn.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
                 key = (snapshot.repository, snapshot.target_ref)
                 digest = fingerprint(snapshot)
@@ -124,8 +155,10 @@ def store_snapshot(db_path: str | Path, snapshot: KnowledgeSnapshot, *, source_r
                             "claim_count": len(snapshot.claims), "relation_count": len(snapshot.relations),
                             "already_indexed": True, "semantic_truth_established": False}
                 conn.execute(
-                    "INSERT INTO snapshots VALUES (?,?,?,?,?,?)",
-                    (*key, digest, _dumps(snapshot.source_scope), _dumps(snapshot.limits), SCHEMA_VERSION),
+                    "INSERT INTO snapshots (repository,target_ref,digest,source_scope,limits,schema_version,build_source_at_store) "
+                    "VALUES (?,?,?,?,?,?,?)",
+                    (*key, digest, _dumps(snapshot.source_scope), _dumps(snapshot.limits), SCHEMA_VERSION,
+                     build_source),
                 )
                 conn.executemany(
                     "INSERT INTO claims VALUES (?,?,?,?,?,?,?)",
@@ -228,6 +261,8 @@ class _VerifiedRead:
         self._connection: sqlite3.Connection | None = _read_only(db_path)
         try:
             self._records = _verified_snapshot_records(self._connection, repository, target_ref)
+            # Read in the same verified transaction as the rows, but not digest-covered.
+            self.stored_build_source = _stored_build_source(self._records[0])
         except BaseException:
             self.close()
             raise
