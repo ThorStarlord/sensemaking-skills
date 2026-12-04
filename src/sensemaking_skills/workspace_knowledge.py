@@ -339,6 +339,8 @@ def _index_provenance(state: str, stored_build_source: str | None) -> dict[str, 
     """Current acquisition versus the stored statement from the first write of these rows.
 
     CURRENT_ACQUISITION: this operation built the cache and acquired these bytes.
+        stored_build_source, when present, is the cache's recorded statement and may
+        differ if an earlier operation stored the rows first.
     STORED_STATEMENT: a reused cache; the acquisition recorded when it was first stored.
         It is not digest-verified and is not a fresh acquisition or verification.
     NOT_RECORDED: a reused cache that predates the stored statement; only a rebuild
@@ -346,11 +348,24 @@ def _index_provenance(state: str, stored_build_source: str | None) -> dict[str, 
     """
     if state == "built":
         provenance = "CURRENT_ACQUISITION"
+        note = (
+            "build_source is the acquisition this operation performed. stored_build_source, "
+            "when present, is the cache's recorded statement and may differ."
+        )
     elif stored_build_source is not None:
         provenance = "STORED_STATEMENT"
+        note = (
+            "stored_build_source is the acquisition recorded at first store, outside the content "
+            "digest. It is not digest-verified and is not an acquisition by this operation."
+        )
     else:
         provenance = "NOT_RECORDED"
-    return {"stored_build_source": stored_build_source, "build_provenance": provenance}
+        note = "This reused cache holds no valid acquisition statement; only --refresh can record one."
+    return {
+        "stored_build_source": stored_build_source,
+        "build_provenance": provenance,
+        "build_provenance_note": note,
+    }
 
 
 def _attach_workspace_query_metadata(
@@ -578,10 +593,15 @@ def run_method_context(
         raise ValueError("nominated methods require exact lesson IDs")
     if len(source_paths) > 8:
         raise ValueError("method context accepts at most eight source paths")
-    # Reject a bad question before any index is selected or built: a failed request
-    # must not leave a multi-megabyte cache behind.
+    # Reject a bad request before any index is selected or built: a failed request
+    # must not leave a multi-megabyte cache behind. Source paths get the same syntax
+    # check the reader applies to each context-for subject, before the index is built.
     validate_method_request(question, limit)
     paths = tuple(dict.fromkeys(_normalize_path(path) for path in source_paths))
+    for path in paths:
+        if not is_repository_file_path(path):
+            raise ValueError("method context source path must be a repository-relative source path "
+                             "(no globs, absolute paths, traversal or trailing slash)")
     _validate_ref_text(ref)
     repo_dir = Path(repo).expanduser().resolve()
     if not repo_dir.is_dir():

@@ -409,7 +409,7 @@ def _possibility_rehearsal_context(
     return {
         "base_ref": sha, "possibility_id": possibility,
         "possibility_ecology": ecology, "patch_path_context": path_context,
-        "review_index_reused": True, "index_state": index["index_state"],
+        "review_index_reused": index["index_state"] == "reused", "index_state": index["index_state"],
         "truncated": bool(query["truncated"] or ecology["truncated"]),
         "coverage_complete": False, "implementation_verified": False,
         "action_authorized": False,
