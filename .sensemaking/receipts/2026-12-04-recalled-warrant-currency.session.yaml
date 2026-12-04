@@ -1,0 +1,93 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-12-04-recalled-warrant-currency
+state: final
+created_at: "2026-12-04T08:50:00Z"
+updated_at: "2026-12-04T08:50:00Z"
+target_repository: ThorStarlord/sensemaking-skills
+source_identity:
+  start_ref: 55f9406ae647395778ae50606e6b268d807c6ac5
+  end_ref: 55f9406ae647395778ae50606e6b268d807c6ac5
+  worktree_clean_at_end: null
+skill_identity:
+  load_mode: manual_explicit_load
+  sensemaking_source_ref: null
+goal:
+  statement: "Select a consequential real problem in the Generative Intellectual Mastery portfolio and construct a source-grounded workpiece that corrects a decision-context record."
+  source: owner_message
+  source_ref: null
+delegation:
+  granted: [read, commit, push, open_pr, merge]
+  withheld: [release, deploy, knowledge_edit, external_publication]
+continuity:
+  resumes: 2026-12-04-generative-intellectual-mastery
+  campaign_ref: null
+  resolves_questions: []
+responsibilities:
+  - id: R-1
+    responsibility: "Select the next consequential problem and test whether recalled readiness context still licenses action."
+    capability: using-sensemaking
+    status: completed
+    reason: "Selected recalled warrant currency over source acquisition, assurance, and the batch/mandate and successor-capacity work already completed in PRs #1258 and #1260. The auto-memory index's 2026-05-25 'approved for deployment' block was source-valid but no longer warranted."
+    artifact_refs: [docs/normal-use/2026-12-04-recalled-warrant-currency.md]
+    validation:
+      - command: "Source inspection of STATUS.md lines 6, 121, 215, 369, 560; ADR 0017, 0018 and 0021 status headers; archived PHASE-4-5-PRODUCTION-GATE.md approval wording; legacy planner fail-closed receipt"
+        result: PASS
+  - id: R-2
+    responsibility: "Correct recalled readiness and ADR claims; update STATUS.md currency."
+    capability: using-sensemaking
+    status: completed
+    reason: "Memory index now defers to STATUS.md; new superseded-record note created; ADR 0017 and 0018 corrected to superseded; STATUS.md header, orientation and two dated entries updated. Archived phase-4 records left unchanged."
+    artifact_refs: [STATUS.md, docs/normal-use/2026-12-04-recalled-warrant-currency.md]
+    validation:
+      - command: "Read-back of edited memory sections and STATUS.md orientation; relative link target existence check for the new workpiece and STATUS entries"
+        result: PASS
+      - command: "Unit and synthetic tests"
+        result: NOT_RUN
+  - id: R-3
+    responsibility: "Commit workpiece and related notes; open a pull request; merge under the construction rule."
+    capability: ordinary_coding
+    status: partial
+    reason: "Commit, push and pull request are prepared at this receipt boundary. Canonical merge is not yet observed at this boundary; it is recorded in the pull request, not in this immutable receipt."
+    artifact_refs: []
+    validation:
+      - command: "Canonical merge at receipt boundary"
+        result: NOT_RUN
+findings:
+  - id: F-1
+    statement: "The auto-memory index's 2026-05-25 block named production deployment as the next step and recorded approval that the current repository record does not carry as authority."
+    epistemic_status: OBSERVED
+    evidence_refs: [docs/normal-use/2026-12-04-recalled-warrant-currency.md, STATUS.md]
+    disposition: resolved
+  - id: F-2
+    statement: "ADRs 0017 and 0018 are SUPERSEDED on 2026-08-18 and were never Accepted; memory notes presented them as operative."
+    epistemic_status: OBSERVED
+    evidence_refs: [docs/adr/0017-readiness-criteria-for-new-features.md, docs/adr/0018-workflow-routing-policy.md]
+    disposition: resolved
+  - id: F-3
+    statement: "A source-valid record can lose its warrant without its content changing; the supersession was carried by later repository state, not by any marker on the record itself."
+    epistemic_status: INFERRED
+    evidence_refs: [docs/normal-use/2026-12-04-recalled-warrant-currency.md]
+    disposition: open
+  - id: F-4
+    statement: "The archived phase-4 gate record states approval for production deployment and was left unchanged as historical evidence; a keyword search of the archived deployment guide found no superseded or historical marker."
+    epistemic_status: OBSERVED
+    evidence_refs: [docs/archive/phase-reports/PHASE-4-5-PRODUCTION-GATE.md, docs/archive/phase-reports/DEPLOYMENT-GUIDE-2026-05-25.md]
+    disposition: open
+open_questions:
+  - id: Q-1
+    question: "Would an agent that loads only the memory index now choose a different next step than one that reads STATUS.md first?"
+    source: empirical
+    blocking: false
+    options: []
+    durable_ref: docs/normal-use/2026-12-04-recalled-warrant-currency.md
+stop:
+  disposition: SCOPE_EXHAUSTED
+  reason: "The selected workpiece, currency corrections and receipt are complete. Merge is recorded in the pull request. The portfolio's next materially different consequential problem is not selected here."
+next:
+  warranted_responsibility: "Audit remaining memory entries with readiness or proven language against STATUS.md and accepted ADRs, starting with entries dated before 2026-09; select the next materially different consequential portfolio problem."
+  blocked_on: []
+persistence: committed
+claim_ceiling: "Same-agent source inspection and authored correction of a user-level memory index, one ADR note and STATUS.md currency. No runtime, schema or validator change; no observed later decision change; no independent cognitive benefit claim. Unit and synthetic tests NOT_RUN."
+action_authorized_by_receipt: false
+immutable: true
