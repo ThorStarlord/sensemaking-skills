@@ -334,9 +334,14 @@ def _release_temporary_checkout(root: Path, checkout: Path, parent: Path) -> str
 def _listed_as_worktree(root: Path, checkout: Path) -> bool:
     """Whether Git still lists `checkout` as a worktree; True when that cannot be established."""
     try:
-        listing = _git(root, "worktree", "list", "--porcelain")
+        # workspace_git decodes as UTF-8, which is how Git writes worktree paths. The locale
+        # codec used by _git would mangle a non-ASCII temporary path and miss the registration.
+        proc = workspace_git(root, "worktree", "list", "--porcelain")
     except ValueError:
         return True
+    if proc.returncode:
+        return True
+    listing = proc.stdout
     wanted = os.path.normcase(os.path.normpath(str(checkout)))
     return any(
         os.path.normcase(os.path.normpath(line[len("worktree "):])) == wanted
