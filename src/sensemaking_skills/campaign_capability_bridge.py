@@ -144,6 +144,12 @@ def build_capability_bridge(
             "requested_ref": ref,
             "indexed_ref": workspace_index.get("indexed_ref"),
             "index_state": workspace_index.get("index_state"),
+            # Forward the producer's provenance and its interpretation together.
+            # A reused snapshot is not a fresh source acquisition.
+            "build_source": workspace_index.get("build_source"),
+            "stored_build_source": workspace_index.get("stored_build_source"),
+            "build_provenance": workspace_index.get("build_provenance"),
+            "build_provenance_note": workspace_index.get("build_provenance_note"),
             "source_scope": route_query.get("source_scope"),
             "workspace_context": workspace_context,
         },
