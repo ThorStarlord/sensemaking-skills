@@ -581,3 +581,50 @@ The symmetric dangers of uncritical construction and excessive review do not
 justify a compulsory critic or automatic detector. Judge the capability through
 changed understanding and concrete work, not the number of objections or records.
 No empirical improvement or new strategic direction is established.
+
+## 12. Generative Intellectual Mastery — owner-authorized development orientation (2026-12-04)
+
+The owner accepted the portfolio proposed after reviewing the five trajectories,
+ontological research and recent intellectual composition/agency work. Develop
+depth and integrated accomplishment rather than multiply capability labels.
+This is an authorized developmental orientation within ADR 0038, not a new
+Level-4 choice, automatic portfolio execution, or completion of cognitive
+mastery. Retain the five trajectories and their non-equivalence.
+
+| Development program | Selected emphasis | Disposition |
+| --- | --- | --- |
+| Integrated intellectual capability development | Develop compound activities that transform real decisions and useful outcomes | Active, first priority |
+| Generative ontological intelligence | Invent and criticize consequential distinctions and domain models | Active |
+| Generative strategic intelligence and value formation | Originate worthwhile ends and coherent developmental alternatives, not just improve means | Active, first priority |
+| Longitudinal intellectual agency | Continue and transform purposes and meaningful questions across contexts | Active |
+| Experience-driven cognitive development | Apply, adapt or reject experience in later consequential activity; distinguish authored guidance from actual learning | Active; independent qualification open |
+| Cognitive economy | Develop intellectual leverage and function-preserving simplification, not merely context compression | Continuous where warranted |
+| Collective and evolutionary intelligence | Complementary intellectual contribution and scoped transfer | Exploratory; machinery deferred under #917 |
+
+The [November 27 Level-3 reconciliation](../artifacts/history/2026-11-27-long-horizon-strategic-development-reconciliation.md)
+already judged PATH-1 still relevant but insufficient alone. Reaffirm that
+judgment rather than manufacture a new strategic path: persistent semantic
+stewardship is the foundation for the broader sustained beneficiary outcome.
+A dedicated intellectual-development epic is useful when it produces
+independently valuable work. The six active emphases are complementary lenses,
+not stages, feature requests, a second controller or a mandatory program
+checklist. Preserve the direct capable-agent comparator. The open issues
+[#872](https://github.com/ThorStarlord/sensemaking-skills/issues/872),
+[#874](https://github.com/ThorStarlord/sensemaking-skills/issues/874) and
+[#917](https://github.com/ThorStarlord/sensemaking-skills/issues/917) retain
+their actual scope and qualification boundaries. Ordinary valuable construction
+need not wait on an unavailable independent executor.
+
+The first integrated increment is [decision-ready delegation](normal-use/2026-12-04-generative-intellectual-mastery-decision-ready-delegation.md):
+an actual DSH draft source inquiry differentiates representational labor,
+intellectual decision and exact authenticated authorization; a separating
+case refutes a tempting objective-drift premise. Compare five real design
+futures, produce a six-field receiving proposal and a concrete editable
+candidate design, and adapt the operation against actual historical receipt
+reading observations. Retain function-preserving substitution in existing
+Generative Method Design and the consequential-activity refinement in
+Strategic Imagination. DSH is read-only; no new package, schema, controller,
+actual target dispatch, independent method qualification or demonstrated
+cognitive superiority. The completed increment is not completion of the
+portfolio. Continue depth development through other independently worthwhile
+beneficiary outcomes when a consequential question can change.
