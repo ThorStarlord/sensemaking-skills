@@ -97,6 +97,26 @@
         "would_change_decision_if": "Event records are found to be authored without any real event, which would make their presence uninformative",
         "claim_ceiling": "Hypothetical successor of the store-wide revisit sweep. No record mechanism, event reviewer, claim-reference evaluation, independent use or decision effect is established."
       }
+    },
+    {
+      "id": "observation:consequence-assessment-experiential-revisit-event-20261204",
+      "kind": "observation",
+      "statement": "Consequence assessment 2026-12-04 (NOT_OBSERVED) for conseq:experiential-revisit-event-observation-value: possibility-ecology for poss:experiential-revisit-event-observation at 682b3683 listed the consequence prediction and realization but not the 2026-12-04 firing record, which is a free-standing observation. The reviewer-visibility effect is therefore not yet observed through the existing ecology surface. The 2026-12-04 sweep fired the successor on a byte change to possibility_revisit.py, not on an experiential event, so the only record is a firing record.",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-04-sweep-coverage-integrity.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-04-sweep-coverage-integrity.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "consequence_ref": "conseq:experiential-revisit-event-observation-value",
+        "assessment_status": "NOT_OBSERVED",
+        "observed_effect": "possibility-ecology for poss:experiential-revisit-event-observation at 682b3683 listed the consequence prediction and realization but not the 2026-12-04 firing record, which is a free-standing observation. The reviewer-visibility effect is therefore not yet observed through the existing ecology surface.",
+        "assessed_at_revision": "682b3683b38b6391911e2949a6ca2b39c3e6c805",
+        "counterevidence": "One query on one committed revision with an active checkout index (build_source active_checkout). A consequence assessment is not a judgment that any experiential condition was satisfied.",
+        "claim_ceiling": "Records the firing and one reviewer-visibility test. No experiential event occurred, the seven experiential conditions remain unassessed, and no independent later reviewer has used the record.",
+        "scope": "Reviewer visibility of the experiential condition through possibility-ecology at one committed revision."
+      }
     }
   ],
   "relations": [
@@ -185,6 +205,15 @@
         "file:docs/normal-use/2026-12-03-pre-commit-revisit-sweep.md"
       ],
       "epistemic_status": "hypothetical"
+    },
+    {
+      "id": "rel:observation-consequence-assessment-experiential-revisit-event-20261204-references-1",
+      "subject": "observation:consequence-assessment-experiential-revisit-event-20261204",
+      "predicate": "references",
+      "object": "conseq:experiential-revisit-event-observation-value",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-04-sweep-coverage-integrity.md"
+      ]
     }
   ]
 }

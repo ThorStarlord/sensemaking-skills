@@ -76,6 +76,63 @@
         "claim_ceiling": "Partial construction bridge implemented and exercised in same-mission Campaign continuations; component implementation, independent later-agent use, decision influence, comparative value and authorization are not established.",
         "agent_owned": true
       }
+    },
+    {
+      "id": "conseq:goal-family-construction-bridge-value",
+      "kind": "hypothesis",
+      "statement": "A later agent resumes a selected goal-family construction candidate from the bridge's joined view of goal membership, retained possibilities, assumptions, required capabilities and routes, without rebuilding those links by hand, and the default view does not omit a realization condition the selection needs.",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-23-goal-family-construction-bridge-synthesis.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-23-goal-family-construction-bridge-synthesis.json",
+        "file:docs/normal-use/2026-12-04-sweep-coverage-integrity.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "concept": "ConsequenceHypothesis",
+        "source_possibility": "poss:goal-family-construction-bridge",
+        "category": "benefit",
+        "analysis_ref": "docs/normal-use/2026-12-04-sweep-coverage-integrity.md",
+        "source_revision": "c804d06cda46cb5fd419c31b68cd9412f196a1dd",
+        "origin": {
+          "ref": "docs/normal-use/2026-12-04-sweep-coverage-integrity.md",
+          "date": "2026-12-04",
+          "author": "active Claude Code coding agent"
+        },
+        "value_frame": {
+          "beneficiary": "A later agent resuming a selected goal-family construction candidate",
+          "criterion": "The default joined view names the candidate's goal membership, retained possibilities, assumptions, required capabilities and routes without truncating a realization condition",
+          "comparison_baseline": "Manual joins across workspace-query, method context and Campaign records",
+          "expected_observation": "A later selection reuses the joined view and reports no omitted route at the default limit",
+          "would_change_decision_if": "The default view is repeatedly truncated before the needed routes, or a later agent finds the Campaign or handoff surface already sufficient for the same join",
+          "cost_and_downside": "At the 2026-12-04 size the default output is about 107 KB and can still omit relations; each prediction costs an agent a small authoring effort."
+        },
+        "assumptions": [],
+        "mechanism": "The bridge joins a candidate's possibility-ecology record with its required-capability routes at one committed revision, so the joins a later agent would otherwise make by hand are returned together.",
+        "counterevidence": "The bridge's own counterevidence says Campaign, strategy and handoff surfaces already preserve much of this context. At its default limit the 2026-12-04 recovery omitted 4 of 12 relationships and reported coverage_complete false. No anticipated value was recorded before this claim.",
+        "would_change_decision_if": "The default view is repeatedly truncated before the needed routes, or a later agent finds the Campaign or handoff surface sufficient for the same join.",
+        "claim_ceiling": "One same-agent first recovery at c804d06c. No independent later-agent use, no decision influence and no comparative benefit."
+      }
+    },
+    {
+      "id": "observation:consequence-assessment-goal-family-bridge-20261204",
+      "kind": "observation",
+      "statement": "Consequence assessment 2026-12-04 (PARTIALLY_OBSERVED) for conseq:goal-family-construction-bridge-value: Recovery breadth observed at the default limit; compactness failed; no decision change observed. The sweep selection came from the sweep's own defect and a fresh adversarial review. The first recovery joined goal membership, retained possibilities, assumptions, required capabilities and routes in one view; at the default limit it was about 107 KB, omitted 4 of 12 relationships and reported coverage_complete false.",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-04-sweep-coverage-integrity.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-04-sweep-coverage-integrity.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "consequence_ref": "conseq:goal-family-construction-bridge-value",
+        "assessment_status": "PARTIALLY_OBSERVED",
+        "observed_effect": "Recovery breadth observed at the default limit; compactness failed; no decision change observed. The sweep selection came from the sweep's own defect and a fresh adversarial review.",
+        "assessed_at_revision": "c804d06cda46cb5fd419c31b68cd9412f196a1dd",
+        "counterevidence": "One use by the same agent that authored the candidate. The sweep selection did not come from the bridge.",
+        "claim_ceiling": "Recovery breadth at one default limit. Compactness, decision influence, comparative benefit and independent use are not observed.",
+        "scope": "First recovery of the goal-family bridge at the default limit, at one committed revision."
+      }
     }
   ],
   "relations": [
@@ -288,6 +345,24 @@
         "conceptual_relation": "conflicts_with",
         "establishment": "authored"
       }
+    },
+    {
+      "id": "rel:observation-consequence-assessment-goal-family-bridge-20261204-references-1",
+      "subject": "observation:consequence-assessment-goal-family-bridge-20261204",
+      "predicate": "references",
+      "object": "conseq:goal-family-construction-bridge-value",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-04-sweep-coverage-integrity.md"
+      ]
+    },
+    {
+      "id": "rel:conseq-goal-family-construction-bridge-value-references-1",
+      "subject": "conseq:goal-family-construction-bridge-value",
+      "predicate": "references",
+      "object": "poss:goal-family-construction-bridge",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-04-sweep-coverage-integrity.md"
+      ]
     }
   ]
 }
