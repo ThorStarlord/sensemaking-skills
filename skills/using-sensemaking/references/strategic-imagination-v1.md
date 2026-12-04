@@ -156,6 +156,35 @@ contains the source-grounded design and a credible simpler alternative.
 Treat the intended value as conditional until an actual receiving decision;
 do not claim measured savings or create a new strategic gate.
 
+## Application-derived refinement: discover what survives success
+
+When an apparently successful transformation admits different worthwhile
+futures, hold the immediate accomplishment fixed and construct two credible
+aftermaths. Vary the relationship that matters: what the beneficiary can
+now do, understand, choose or sustain; whose help is indispensable; what
+authority, resources or practical knowledge remain available. Different
+aftermaths may be legitimate even when both accomplish the same original
+goal. A changed goal need not be a larger goal.
+
+Work backward from the preferred aftermath to concrete present investments
+that would make its value possible. Distinguish the investment's standalone
+value, required conditions and unproved downstream effects. Compare the
+rival in which the original accomplishment alone is sufficient. An
+exceptional role ending on paper may leave tacit dependency; transmitting
+usable judgment and preserving legitimate disagreement can make an exit
+more valuable. Conversely continued authorized support can be valuable
+where the task remains unfinished. Do not invent a requirement to relinquish
+authority or a universal test of independence.
+
+The [successor-capacity workpiece](../../../docs/normal-use/2026-12-04-generative-mastery-successor-capacity.md)
+holds a conditional narrative victory and lawful sunset fixed while
+constructing two materially different ordinary mornings. It generates a
+new creative end and a specific prior handover opportunity, not an accepted
+story or empirical benefit claim. Use the question-meaning operation in
+[Generative Ontology Inquiry](generative-ontology-inquiry-v1.md) when apparent
+continuity hides a distinct question. Skip this operation when direct
+completion is already the worthwhile end.
+
 ## Return the intellectual result
 
 Explain the futures themselves: the beneficiary activity, plausible

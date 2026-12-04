@@ -30,6 +30,29 @@ When two domains appear analogous, map the actual roles and relations, then name
 
 When a live unfamiliar domain or inadequate conceptual model calls for richer construction, use the optional [Domain Ontology Generation and Conceptual Transformation](domain-ontology-generation-v1.md) instrument. It develops substantive models, separating cases, synthesis and revision rather than requiring a new ontology artifact.
 
+### Separate the question's meaning from its identity
+
+When a reworded question could change an important future judgment, compare
+what would count as an answer to the old and new question. Construct a case
+where one answer is known and the other remains open (and, where useful, the
+reverse). A shared ID, smaller immediate inquiry, or unchanged graph is not
+semantic equivalence or resolution. The new question may introduce a
+different axis rather than be a subset. Preserve a prior question only if
+its unresolved meaning matters to the current purpose; respect a deliberate
+change of focus instead of treating every previous question as a debt.
+
+Likewise, distinguish an immediate result, the persistence of its form, and
+the durable powers or conditions the result makes available. A formally
+expired role can leave a practical dependence on its former holder; a
+continuing arrangement can permit genuine successor agency. Construct the
+actual separating cases, not a permanent taxonomy or inference of authority.
+Use [Strategic Imagination](strategic-imagination-v1.md) when this distinction
+generates a materially different desirable future. See the [successor-capacity
+workpiece](../../../docs/normal-use/2026-12-04-generative-mastery-successor-capacity.md)
+for an actual historical question revision and a noncanonical creative
+contrast. Direct reasoning remains appropriate when the distinction adds
+nothing.
+
 ## Retain only what helps the next use
 
 For a durable distinction preserve a source-qualified referent, context, meaningful relation, result it enabled, limitations/counterexample, and reconsideration condition. Existing documentation and supported knowledge types can carry this meaning. A new schema needs an actual producer/consumer problem and the existing review/authority path, not conceptual novelty. Do not overwrite historical meanings or treat a candidate interpretation as ratified intent.
