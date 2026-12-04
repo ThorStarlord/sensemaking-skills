@@ -27,7 +27,7 @@ from .semantic_architecture.source_access import (
     resolve_workspace_commit as _resolve_commit,
     unique_workspace_merge_base as _unique_pr_merge_base,
     _remote_path as _remote_path, _origin_label as _origin_label, _repository_label,
-    validated_source_memo, checkout_tracked_paths,
+    validated_source_memo, checkout_tracked_paths, representation_witness,
 )
 from .workspace_orientation import run_workspace_orient as run_workspace_orient
 from .semantic_architecture.committed_source import CommittedSourceUnsupported, open_committed_source
@@ -122,7 +122,14 @@ def _snapshot_for(
     # Preserve the fast clean-HEAD path without running configured Git
     # clean/process filters during the dirtiness decision.
     context = worktree_context if worktree_context is not None else inspect_worktree_context(root, sha)
-    if context["head_matches_indexed_ref"] and context["worktree_clean"]:
+    # A clean status normalises line endings, so it cannot show that the active bytes are the
+    # representation this configuration would check out. The same witness the build path applies
+    # decides here: a mismatch falls through to the committed representation, and a Git failure
+    # raises (fail closed).
+    if (
+        context["head_matches_indexed_ref"] and context["worktree_clean"]
+        and representation_witness(root)["status"] != "mismatch"
+    ):
         # The observation above already proved HEAD == sha and a clean worktree; only the
         # tracked inventory is still needed, so do not repeat the status read.
         with validated_source_memo():

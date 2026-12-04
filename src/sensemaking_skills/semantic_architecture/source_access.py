@@ -262,9 +262,8 @@ def _witness_git(root: Path, args: list[str], stdin: bytes | None = None) -> byt
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise ValueError(f"representation check unavailable: {exc}") from exc
     if proc.returncode:
-        raise ValueError(
-            f"representation check failed: {proc.stderr.decode('utf-8', 'replace').strip()}"
-        )
+        detail = proc.stderr.decode("utf-8", "replace").strip()
+        raise ValueError(f"representation check failed: {ascii(detail)}")
     return proc.stdout
 
 
@@ -320,7 +319,7 @@ def representation_witness(root: Path) -> dict[str, object]:
             return {"status": "not_applicable", "reason": "conversion attributes are set on a tracked path",
                     "example_path": ascii(path)}
     mismatched: list[str] = []
-    checked = 0
+    covered: set[str] = set()
     for record in _witness_git(root, ["ls-files", "--eol", "-z"]).split(b"\0"):
         if not record:
             continue
@@ -330,11 +329,18 @@ def representation_witness(root: Path) -> dict[str, object]:
         index_class, worktree_class, path = match.group(1), match.group(2), match.group(3)
         if path not in regular_set:
             continue
-        checked += 1
+        covered.add(path)
         text_unset = attributes.get(path, {}).get("text") == "unset"
         expected = "crlf" if converts and not text_unset and index_class == "lf" else index_class
         if worktree_class != expected:
             mismatched.append(path)
+    if covered != regular_set:
+        # A regular path without a line-ending record would be silently unwitnessed: refuse instead.
+        raise ValueError(
+            f"representation check unavailable: {len(regular_set - covered)} regular paths had no "
+            "line-ending record"
+        )
+    checked = len(covered)
     return {
         "status": "mismatch" if mismatched else "canonical",
         "checked_count": checked,
