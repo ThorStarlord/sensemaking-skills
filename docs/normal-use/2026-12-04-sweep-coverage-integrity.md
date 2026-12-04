@@ -2,6 +2,8 @@
 
 Code: the coverage correction on `claude/experience-mission-20261204`, based on `origin/main` at `c804d06c`. Predecessor: [PR 1239](https://github.com/ThorStarlord/sensemaking-skills/pull/1239) (`5a35e625`), reconciled by [PR 1240](https://github.com/ThorStarlord/sensemaking-skills/pull/1240) (`c804d06c`).
 
+> Status: the prose rule in "What changed" and the "Real-path evidence" table describe the first correction. The evidence-continuity change superseded the prose rule; see [Coverage contract](#coverage-contract-evidence-continuity-change). The 2026-12-03 note's reason ("PARTIAL on every run because of prose") is superseded in the same way: the aggregate on the current store stays PARTIAL because seven opportunities carry no explicit reference.
+
 ## What was wrong
 
 Two defects in the sweep introduced by PR 1239, both confirmed from source and from the real CLI on the same patch with old and new code.
@@ -11,12 +13,12 @@ Two defects in the sweep introduced by PR 1239, both confirmed from source and f
 
 ## What changed
 
-- Each opportunity's individual coverage is PARTIAL when its focus coverage is PARTIAL or it carries prose. The aggregate is PARTIAL when any individual opportunity is partial, including one that fired, or when any condition is unconditioned.
+- *Superseded for prose by the evidence-continuity change.* `coverage_status` is structured-reference scope only: an opportunity is PARTIAL when it has no explicit reference, an unassessed reference or an unparsed token, and prose never sets it. The aggregate is PARTIAL when any opportunity, including one that fired, is partial, or when any condition is unconditioned.
 - `structured_boundaries` lists every opportunity with no explicit reference, an unassessed reference, or an unparsed token, with its own reasons. An opportunity whose references were all assessed but whose prose remains is not listed; `with_unstructured_text` carries it.
 - The counter `with_unassessed_structured_refs` is renamed `with_structured_boundary`, because it also counts opportunities with no reference at all.
 - Shared parser hardening in `possibility_revisit.py`: a `#` inside a `file:` reference is now unparsed rather than a path. Previously `file:src/a.py#helper` compared a non-existent path and produced a confident NO_MATCH. No revisit condition in the store or in the git history of `.sensemaking/knowledge` contains such a reference.
 - Shared claim enumeration: a knowledge pack whose root is not a JSON object, or whose `claims` value is not a list, now raises a `ValueError` instead of enumerating as zero claims or failing with an unrelated exception. The history scan found no such blob (288 unique blobs, 301 commits touching the directory).
-- The focused path (`_possibility_revisit_context`) and the committed review are unchanged. The focus label remains `COMPLETE_FOR_STRUCTURED_REFS` for prose-bearing conditions, as before.
+- The focused path (`_possibility_revisit_context`) and the committed review keep the same `coverage_status` rule. For a prose-bearing condition with complete structured references the label is `COMPLETE_FOR_STRUCTURED_REFS`, and the new `condition_coverage` field reports `UNINTERPRETED_TEXT_REMAINS`.
 
 ## Real-path evidence (not a test suite)
 
@@ -51,9 +53,21 @@ Committed-review regression: `workspace-review-context --base-ref 5a35e625 --ref
 - **A structured prompt is not satisfaction of an experiential condition.** The successor opportunity fired here on a file change. Its experiential condition ("a later real revisit reads an experiential event record") was not touched by this change and is not satisfied by a FIRED entry.
 - **Historical counts.** PR 1238's commit message said "15 of 41". The correct denominator is 33 opportunities with a condition at that time; the zero-reference count went 15 to 7 within those 33. The current store has 42 opportunities, 34 with a condition, 7 prose-only without a reference, and 1 claim reference.
 
+## Coverage contract (evidence-continuity change)
+
+- `coverage_status` is structured-reference scope. It is `COMPLETE_FOR_STRUCTURED_REFS` only when every opportunity's references are explicit, assessed and parsed. It is `PARTIAL` when an opportunity, including one that fired, has no explicit reference, an unassessed reference, an unparsed token, or a reference beyond the 8-reference limit (`_MAX_REFS`). Prose never sets it.
+- `condition_coverage` discloses the whole condition: `STRUCTURED_REFERENCES_INCOMPLETE` when structured references are incomplete; otherwise `UNINTERPRETED_TEXT_REMAINS` when prose beside complete references was not interpreted; otherwise `COMPLETE`.
+- `semantic_satisfaction` is always `NOT_ASSESSED`. No reference firing establishes that a condition is satisfied.
+- The focused path, the sweep and the committed review use the same two functions (`structured_coverage_status`, `condition_coverage_status`). `prospective_contrast` passes `condition_coverage` through as `revisit_condition_coverage`.
+- Regression cases: `tests/test_revisit_coverage_integrity.py`, five cases under the owner-authorized narrow exception. Four of the five fail on the pre-change code, and all five pass on the new code.
+
+## Possibility-ecology projection measurement (evidence-continuity change)
+
+The figures recorded in `observation:consequence-assessment-goal-family-bridge-20261204` (about 107 KB, 4 of 12 relationships omitted, `coverage_complete` false) come from `semantic workspace-query --operation possibility-ecology --subject poss:goal-family-construction-bridge --ref c804d06cda46cb5fd419c31b68cd9412f196a1dd` at its default limit. Re-measured on the new code: 107,566 bytes, `relationship_total` 12, `relationship_omitted` 4, `coverage_complete` false, `truncated` true. The Campaign capability-outcome bridge was not run, so these figures do not describe it.
+
 ## Limits
 
-- Unit and synthetic evidence tests: NOT_RUN, per the construction-phase rule. No test was added or run for this change.
+- Unit tests: the construction-phase rule applies, except for the five owner-authorized regression cases in `tests/test_revisit_coverage_integrity.py`, which were run (five pass on the new code; four fail on the pre-change code). No other test was added or run.
 - The real-path runs are a single-agent exercise of the CLI on one committed base. They establish that output shape and labels changed as described, not that the sweep improves any decision.
-- The focused and committed-review labels still read `COMPLETE_FOR_STRUCTURED_REFS` beside prose. That is inconsistent with the sweep, and changing it would alter a shared contract, so it is left for an owner decision.
+- Resolved in the evidence-continuity change: the focused and committed-review labels read `COMPLETE_FOR_STRUCTURED_REFS` beside prose by definition, and `condition_coverage` discloses the prose on every path. No label contract moved.
 - Local index access: the default cache entry for the current commit is a Windows link that the tool refuses. Runs used `--index-dir` (review) or a scratch `LOCALAPPDATA` (method context), both built from the exact committed revision. The default cache was not modified.

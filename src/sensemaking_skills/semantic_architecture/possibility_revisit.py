@@ -40,6 +40,20 @@ _LIMITS = (
 )
 
 
+def structured_coverage_status(*, structured_incomplete: bool) -> str:
+    """Structured-reference coverage only. Prose never affects this label."""
+    return "PARTIAL" if structured_incomplete else "COMPLETE_FOR_STRUCTURED_REFS"
+
+
+def condition_coverage_status(*, structured_incomplete: bool, uninterpreted_text: bool) -> str:
+    """Whole-condition disclosure: structured gaps first, then prose that was never read."""
+    if structured_incomplete:
+        return "STRUCTURED_REFERENCES_INCOMPLETE"
+    if uninterpreted_text:
+        return "UNINTERPRETED_TEXT_REMAINS"
+    return "COMPLETE"
+
+
 def _normalized_path(value: str) -> str | None:
     value = _LINE_SUFFIX.sub("", value).rstrip(".")
     value = value.removeprefix("./")
@@ -62,6 +76,7 @@ def parse_revisit_condition(condition: str) -> dict[str, Any]:
     refs: list[dict[str, str]] = []
     seen: set[tuple[str, str]] = set()
     unparsed: list[str] = []
+    over_limit: list[str] = []
     for match in _REF.finditer(condition):
         kind = match.group("kind")
         raw = match.group("value").rstrip(".")
@@ -88,13 +103,18 @@ def parse_revisit_condition(condition: str) -> dict[str, Any]:
         if len(refs) < _MAX_REFS:
             refs.append({"kind": kind, "value": value, "raw": match.group(0)})
         else:
+            # A valid reference beyond the cap is not assessed, so it stays in unparsed_refs
+            # for consumers. It is also reported separately as over_limit, which is truncation,
+            # not a malformed token.
+            over_limit.append(match.group(0))
             unparsed.append(match.group(0))
     stripped = _REF.sub("", condition).strip()
     return {
         "refs": refs,
         "unparsed_refs": unparsed,
+        "over_limit_refs": over_limit,
         "unstructured_text": stripped or None,
-        "truncated": len(refs) >= _MAX_REFS and bool(unparsed),
+        "truncated": bool(over_limit),
     }
 
 
@@ -139,6 +159,12 @@ def _claims_at_commit(
         # Always reconstruct and check the full claim inventory per revision.
         # The cached decoded records are read-only operands, never admissions.
         for record in records:
+            if not isinstance(record, dict):
+                # A non-object record would raise an unrelated AttributeError mid-enumeration.
+                raise ValueError(f"knowledge claim record is not an object at {sha}: {name}")
+            attributes = record.get("attributes")
+            if attributes is not None and not isinstance(attributes, dict):
+                raise ValueError(f"knowledge claim attributes is not an object at {sha}: {name}")
             identifier = record.get("id")
             if not isinstance(identifier, str) or not identifier:
                 raise ValueError(f"knowledge file has an invalid claim id at {sha}: {name}")
@@ -379,6 +405,8 @@ def build_candidate_reconsiderations(
             assessment = "NOT_ASSESSED"
         else:
             assessment = "NO_MATCH"
+        # Structured coverage is independent of prose and of whether a reference fired.
+        structured_incomplete = bool(not_assessed or not refs or parsed["unparsed_refs"])
         realization = ((attributes.get("dimensions") or {}).get("realization") or {}).get("value")
         evaluations.append({
             "claim_id": claim_id,
@@ -390,10 +418,20 @@ def build_candidate_reconsiderations(
             "structured_refs": refs,
             "unstructured_text": parsed["unstructured_text"],
             "unparsed_refs": parsed["unparsed_refs"],
+            "over_limit_refs": parsed["over_limit_refs"],
             "assessment": assessment,
+            "coverage_status": structured_coverage_status(structured_incomplete=structured_incomplete),
+            "condition_coverage": condition_coverage_status(
+                structured_incomplete=structured_incomplete,
+                uninterpreted_text=parsed["unstructured_text"] is not None,
+            ),
             "reasons": sorted({
                 *(ref["reason"] for ref in refs if ref.get("reason")),
-                *(["UNPARSED_REFERENCE"] if parsed["unparsed_refs"] else []),
+                *(["UNPARSED_REFERENCE"] if [
+                    token for token in parsed["unparsed_refs"]
+                    if token not in parsed["over_limit_refs"]
+                ] else []),
+                *(["REFERENCE_LIMIT_EXCEEDED"] if parsed["over_limit_refs"] else []),
             }),
             "consumer_note": (
                 "A fired reference is a reconsideration prompt; inspect the changed "
@@ -421,12 +459,11 @@ def build_candidate_reconsiderations(
         "returned": len(returned),
         "omitted": len(omitted),
         "omitted_fired": sum(1 for item in omitted if item["assessment"] == "FIRED"),
+        "structured_incomplete": sum(1 for item in evaluations if item["coverage_status"] == "PARTIAL"),
+        "with_uninterpreted_text": sum(1 for item in evaluations if item["unstructured_text"] is not None),
     }
     truncated = bool(omitted) or any(item["truncated"] for item in returned)
-    coverage = (
-        "PARTIAL" if truncated or counts["not_assessed"] or counts["conditions_with_unassessed_refs"]
-        else "COMPLETE_FOR_STRUCTURED_REFS"
-    )
+    structured_incomplete_total = truncated or counts["structured_incomplete"] > 0
     return {
         "scope": "all authored opportunity claims with a revisit_when at BASE",
         "reference_scope": ("explicit_paths_only" if explicit_paths is not None else "whole_change"),
@@ -434,9 +471,17 @@ def build_candidate_reconsiderations(
         "candidates": returned,
         "counts": counts,
         "selection_order": ["FIRED", "NO_MATCH", "NOT_ASSESSED"],
-        "coverage_status": coverage,
+        "coverage_status": structured_coverage_status(structured_incomplete=structured_incomplete_total),
+        "condition_coverage": condition_coverage_status(
+            structured_incomplete=structured_incomplete_total,
+            uninterpreted_text=counts["with_uninterpreted_text"] > 0,
+        ),
+        "semantic_satisfaction": "NOT_ASSESSED",
+        "reconsideration_established": False,
+        "semantic_truth_established": False,
         "truncated": truncated,
         "explicit_limits": [*list(_LIMITS),
+            "coverage_status is structured-reference coverage. Prose never makes it PARTIAL; condition_coverage discloses uninterpreted text separately.",
             "Explicit path review leaves excluded/unavailable file and symbol refs and whole-claim comparison NOT_ASSESSED.",
             "An unchanged committed symbol with working-tree changes remains NOT_ASSESSED; committed FIRED results do not assess working bytes.",
         ],

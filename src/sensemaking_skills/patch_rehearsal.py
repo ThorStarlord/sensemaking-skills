@@ -17,7 +17,9 @@ from typing import Any, Callable
 
 from .semantic_architecture.knowledge import ID_PATTERN
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
-from .semantic_architecture.possibility_revisit import _claims_at_commit, parse_revisit_condition
+from .semantic_architecture.possibility_revisit import (
+    _claims_at_commit, condition_coverage_status, parse_revisit_condition, structured_coverage_status,
+)
 from .semantic_architecture.prospective_knowledge import (
     build_candidate_claim_evidence, build_candidate_claim_relation_delta,
     build_candidate_claim_set_evidence, build_candidate_composition_witnesses,
@@ -502,7 +504,11 @@ def _possibility_revisit_context(
         "unparsed_refs": parsed["unparsed_refs"],
         "unstructured_text": parsed["unstructured_text"],
         "assessment": "FIRED" if fired else "NOT_ASSESSED" if partial else "NO_MATCH",
-        "coverage_status": "PARTIAL" if partial else "COMPLETE_FOR_STRUCTURED_REFS",
+        "coverage_status": structured_coverage_status(structured_incomplete=partial),
+        "condition_coverage": condition_coverage_status(
+            structured_incomplete=partial, uninterpreted_text=parsed["unstructured_text"] is not None,
+        ),
+        "semantic_satisfaction": "NOT_ASSESSED",
         "truncated": parsed["truncated"],
         "candidate_bytes_indexed": False,
         "semantic_truth_established": False,
@@ -510,6 +516,7 @@ def _possibility_revisit_context(
         "action_authorized": False,
         "limits": [
             "The original indexed BASE condition is compared to verified patch operands only. Surrounding prose is not interpreted; candidate claim comparison is NOT ASSESSED.",
+            "coverage_status is structured-reference coverage and is not changed by prose. condition_coverage reports whether uninterpreted text remains. Neither is semantic satisfaction, which is NOT ASSESSED.",
             "File references compare actual changed paths. Symbol references compare unique visible top-level definitions on both sides using exact source and AST digests, independently of the ordinary definition display limit (at most eight parsed references).",
             "A path outside the verified patch has no matching patch path; this is not a path-existence, dependency or semantic check. Missing, duplicate, unsupported or unparseable definitions are NOT ASSESSED.",
             "Definition changes do not establish changed runtime behavior, and unchanged definitions do not assess their dependencies. FIRED is a prompt for agent reconsideration, not a semantic or authority verdict.",
@@ -555,13 +562,11 @@ def _revisit_sweep_context(
             inventories=shared_inventories,
         )
         counts[result["assessment"]] += 1
-        # Individual coverage: the focus label reads COMPLETE_FOR_STRUCTURED_REFS for any
-        # condition whose structured refs were assessed, even when prose remains. The sweep
-        # does not carry that reading forward, so prose-bearing conditions are PARTIAL here.
-        individual_coverage = (
-            "PARTIAL" if result["coverage_status"] == "PARTIAL" or result["unstructured_text"]
-            else "COMPLETE_FOR_STRUCTURED_REFS"
-        )
+        # Individual coverage is the focused rule: structured references only. Prose does not
+        # make a complete structured scope PARTIAL; whether prose remains is disclosed separately
+        # in condition_coverage, so the two questions are never merged into one label.
+        individual_coverage = result["coverage_status"]
+        individual_condition = result["condition_coverage"]
         if individual_coverage == "PARTIAL":
             with_partial_coverage += 1
         if result["unstructured_text"]:
@@ -578,6 +583,7 @@ def _revisit_sweep_context(
                 "claim_id": claim_id,
                 "assessment": result["assessment"],
                 "coverage_status": individual_coverage,
+                "condition_coverage": individual_condition,
                 "no_structured_reference": not structured_refs,
                 "not_assessed_refs": [
                     {"kind": row["kind"], "value": row["value"], "reason": row["reason"]}
@@ -590,6 +596,7 @@ def _revisit_sweep_context(
             fired.append({
                 "claim_id": claim_id,
                 "coverage_status": individual_coverage,
+                "condition_coverage": individual_condition,
                 "fired_refs": [
                     {"kind": row["kind"], "value": row["value"], "reason": row["reason"]}
                     for row in result["structured_refs"] if row["status"] == "FIRED"
@@ -608,7 +615,11 @@ def _revisit_sweep_context(
         "with_unstructured_text": with_unstructured_text,
         "with_structured_boundary": with_structured_boundary,
         "counts": counts,
-        "coverage_status": "PARTIAL" if partial else "COMPLETE_FOR_STRUCTURED_REFS",
+        "coverage_status": structured_coverage_status(structured_incomplete=partial),
+        "condition_coverage": condition_coverage_status(
+            structured_incomplete=partial, uninterpreted_text=with_unstructured_text > 0,
+        ),
+        "semantic_satisfaction": "NOT_ASSESSED",
         "fired": shown,
         "truncated": len(fired) > len(shown),
         "structured_boundaries": boundaries_shown,
@@ -622,8 +633,8 @@ def _revisit_sweep_context(
             "NO_MATCH and NOT_ASSESSED counts are not evidence of irrelevance: unstructured conditions and unavailable operands are not assessed.",
             "FIRED is a prompt for agent reconsideration against the verified candidate patch. It is not a semantic consequence, transitive dependency or decision verdict.",
             "A file reference fires on any byte change to its path, including comments and formatting. Claim references are NOT ASSESSED here; the committed review judges some claim references this sweep cannot.",
-            "Conditions with unstructured prose are judged only by their explicit references; prose is never interpreted, so coverage stays PARTIAL.",
-            "Aggregate coverage is PARTIAL when any opportunity is partial, including one that fired, and when any condition is unconditioned. Prose makes an opportunity individually PARTIAL because it is never interpreted. structured_boundaries lists opportunities with no explicit reference, an unassessed reference or an unparsed token, each with its own reasons; a FIRED entry's coverage_status is its individual boundary.",
+            "Conditions with unstructured prose are judged only by their explicit references; prose is never interpreted, so condition_coverage is UNINTERPRETED_TEXT_REMAINS while coverage_status can still be COMPLETE_FOR_STRUCTURED_REFS.",
+            "coverage_status is structured-reference coverage: PARTIAL when any opportunity, including one that fired, has no explicit reference, an unassessed reference or an unparsed token, or when any condition is unconditioned. condition_coverage is the whole-condition disclosure. Semantic satisfaction of any condition is NOT ASSESSED. structured_boundaries lists those opportunities with their own reasons; a FIRED entry's coverage_status and condition_coverage are its individual values.",
             "The sweep reads BASE claims only. Candidate bytes are not indexed as BASE knowledge, and no opportunity is changed or authorized.",
         ],
     }

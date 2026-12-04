@@ -443,6 +443,7 @@ Facts that bound its use:
   exact committed objects were read with no worktree created; `temporary_worktree`
   means a temporary checkout was created (opt-in source profiles and committed
   sources the object view does not establish exactly).
+- `build_provenance` states what this run did. `CURRENT_ACQUISITION` means this run built the index, and `build_source` is the acquisition it performed. `STORED_STATEMENT` means the index was reused: `build_source` is `null` because no acquisition happened, and `stored_build_source` is the acquisition recorded when the snapshot was first stored. That value sits beside the snapshot, outside the content digest, so it is a stored statement rather than a verification in this run. `NOT_RECORDED` means the index was reused and holds no valid statement, which is the case for caches written before the field existed. A `--refresh` rebuild records one. Digest verification is unchanged: a tampered snapshot fails closed and is not served.
 - The label comes from the `origin` remote path (last two segments, `.git`
   removed) or, without an origin, from the checkout directory name. The origin
   URL, its credentials and its host are never printed. An origin whose kept path

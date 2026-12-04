@@ -187,16 +187,11 @@ def _nominated_composition_evidence(entries: list[dict[str, Any]]) -> dict[str, 
     }
 
 
-def method_context(
-    question: str, initial: Mapping[str, Any],
-    explain: Callable[[str], Mapping[str, Any]], *, limit: int = 8,
-    path_contexts: Mapping[str, Mapping[str, Any]] | None = None,
-    nominated_explanations: Mapping[str, Mapping[str, Any] | None] | None = None,
-) -> dict[str, Any]:
-    """Compose reviewed lesson discovery and optional exact nominated context.
+def validate_method_request(question: str, limit: int) -> tuple[str, ...]:
+    """Validate a method-context request before any index is acquired; return content words.
 
-    The question is used for literal lexical relevance only. Procedure
-    applicability, lessons learned, causation and authority stay agent-owned.
+    A rejected question must not leave a cache behind, so callers run this before
+    selecting or building an index.
     """
     if not isinstance(question, str) or len(question) > 300 or any(ord(c) < 32 for c in question):
         raise ValueError("question must be one line of at most 300 characters")
@@ -208,6 +203,21 @@ def method_context(
     content_words = tuple(w for w in tokens if w not in _FUNCTION_WORDS)
     if not content_words:
         raise ValueError("question must contain a decision-relevant content word")
+    return content_words
+
+
+def method_context(
+    question: str, initial: Mapping[str, Any],
+    explain: Callable[[str], Mapping[str, Any]], *, limit: int = 8,
+    path_contexts: Mapping[str, Mapping[str, Any]] | None = None,
+    nominated_explanations: Mapping[str, Mapping[str, Any] | None] | None = None,
+) -> dict[str, Any]:
+    """Compose reviewed lesson discovery and optional exact nominated context.
+
+    The question is used for literal lexical relevance only. Procedure
+    applicability, lessons learned, causation and authority stay agent-owned.
+    """
+    content_words = validate_method_request(question, limit)
 
     # Context-for carries explicit source/ownership routes. Evidence references
     # are provenance, not file ownership or proof that a method applies.

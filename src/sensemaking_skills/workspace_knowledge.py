@@ -203,7 +203,7 @@ def _check_refresh_destination(database: Path) -> None:
 
 def _publish_refreshed_snapshot(
     root: Path, sha: str, label: str, clone_dir: Path, database: Path,
-    snapshot: KnowledgeSnapshot,
+    snapshot: KnowledgeSnapshot, build_source: str | None,
 ) -> None:
     """Build and verify a fresh derived cache before replacing its old name.
 
@@ -214,7 +214,7 @@ def _publish_refreshed_snapshot(
     _check_refresh_destination(database)
     with tempfile.TemporaryDirectory(prefix=".refresh-", dir=clone_dir) as staging:
         candidate = Path(staging) / database.name
-        store_snapshot(candidate, snapshot, source_root=root)
+        store_snapshot(candidate, snapshot, source_root=root, build_source=build_source)
         with _verified_read_scope(candidate, repository=label, target_ref=sha):
             pass
         _check_refresh_destination(candidate)
@@ -267,10 +267,10 @@ def _workspace_read_scope(
             worktree_context=worktree_context,
         )
         if refresh:
-            _publish_refreshed_snapshot(root, sha, label, clone_dir, database, snapshot)
+            _publish_refreshed_snapshot(root, sha, label, clone_dir, database, snapshot, source)
         else:
             try:
-                store_snapshot(database, snapshot, source_root=root)
+                store_snapshot(database, snapshot, source_root=root, build_source=source)
             except ValueError as exc:
                 if existed:
                     raise ValueError(
@@ -335,10 +335,28 @@ def _normalize_path(text: str) -> str:
     return value
 
 
+def _index_provenance(state: str, stored_build_source: str | None) -> dict[str, Any]:
+    """Current acquisition versus the stored statement from the first write of these rows.
+
+    CURRENT_ACQUISITION: this operation built the cache and acquired these bytes.
+    STORED_STATEMENT: a reused cache; the acquisition recorded when it was first stored.
+        It is not digest-verified and is not a fresh acquisition or verification.
+    NOT_RECORDED: a reused cache that predates the stored statement; only a rebuild
+        (--refresh) can establish how its bytes were acquired.
+    """
+    if state == "built":
+        provenance = "CURRENT_ACQUISITION"
+    elif stored_build_source is not None:
+        provenance = "STORED_STATEMENT"
+    else:
+        provenance = "NOT_RECORDED"
+    return {"stored_build_source": stored_build_source, "build_provenance": provenance}
+
+
 def _attach_workspace_query_metadata(
     payload: dict[str, Any], *, root: Path, sha: str, ref: str,
     label: str, label_source: str, database: Path, state: str,
-    build_source: str | None, operation: str,
+    build_source: str | None, stored_build_source: str | None, operation: str,
     workspace_context: dict[str, object] | None = None,
 ) -> None:
     payload["workspace_context"] = (
@@ -354,6 +372,7 @@ def _attach_workspace_query_metadata(
         "index_path": str(database),
         "index_state": state,
         "build_source": build_source,
+        **_index_provenance(state, stored_build_source),
         "equivalent_operations": ["build", operation] if state == "built" else [operation],
     }
 
@@ -477,7 +496,8 @@ def run_workspace_query(
         )
     _attach_workspace_query_metadata(
         payload, root=root, sha=sha, ref=ref, label=label, label_source=label_source,
-        database=database, state=state, build_source=build_source, operation=operation,
+        database=database, state=state, build_source=build_source,
+        stored_build_source=scope.stored_build_source, operation=operation,
         workspace_context=workspace_context,
     )
     if include_js_module_imports:
@@ -546,7 +566,7 @@ def run_method_context(
 
     The method context is read-only; applicability remains agent-owned.
     """
-    from .method_adaptation import method_context
+    from .method_adaptation import method_context, validate_method_request
 
     if len(nominated_lesson_ids) > 8:
         raise ValueError("method context accepts at most eight nominated lesson IDs")
@@ -558,6 +578,9 @@ def run_method_context(
         raise ValueError("nominated methods require exact lesson IDs")
     if len(source_paths) > 8:
         raise ValueError("method context accepts at most eight source paths")
+    # Reject a bad question before any index is selected or built: a failed request
+    # must not leave a multi-megabyte cache behind.
+    validate_method_request(question, limit)
     paths = tuple(dict.fromkeys(_normalize_path(path) for path in source_paths))
     _validate_ref_text(ref)
     repo_dir = Path(repo).expanduser().resolve()
@@ -579,7 +602,8 @@ def run_method_context(
             initial = read("search", "lesson:")
             _attach_workspace_query_metadata(
                 initial, root=root, sha=pinned_ref, ref=ref, label=label, label_source=label_source,
-                database=database, state=state, build_source=build_source, operation="search",
+                database=database, state=state, build_source=build_source,
+                stored_build_source=scope.stored_build_source, operation="search",
             )
 
             # The raw explanation of an explicitly nominated lesson can also
@@ -791,6 +815,7 @@ def run_workspace_changes(
         "index_path": str(database),
         "index_state": state,
         "build_source": build_source,
+        **_index_provenance(state, scope.stored_build_source),
         "equivalent_operations": ["build", "changes"] if state == "built" else ["changes"],
     }
     payload["workspace_base_index"] = {
@@ -802,6 +827,7 @@ def run_workspace_changes(
         "index_path": str(base_db),
         "index_state": base_state,
         "build_source": base_source,
+        **_index_provenance(base_state, base_scope.stored_build_source),
     }
     return payload
 
@@ -1114,6 +1140,7 @@ def run_workspace_review_context(
             "repository_label_verified": False,
             "index_path": str(database), "index_state": state,
             "build_source": build_source,
+            **_index_provenance(state, scope.stored_build_source),
             "equivalent_operations": ["product-outline", "context-for", "workspace-impact"],
         },
         "semantic_truth_established": False, "action_authorized": False,
