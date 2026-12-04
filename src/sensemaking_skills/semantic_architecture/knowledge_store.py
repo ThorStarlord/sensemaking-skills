@@ -1101,21 +1101,23 @@ _LINE_ENDING_EXPLAIN_MAX_BYTES = 2_000_000
 
 
 def _line_ending_explained(
-    root: Path, indexed_ref: str, current_ref: str, path: str, recorded: str,
+    root: Path, indexed_ref: str, current_ref: str, path: str, recorded: str, actual: str,
 ) -> bool:
-    """Whether a recorded digest is a line-ending representation of an unchanged committed blob.
+    """Whether a byte mismatch is only a line-ending representation of one unchanged committed blob.
 
     True only when the committed object at the indexed revision equals the object at the
-    current revision (Git says the committed bytes did not change), and the recorded digest
-    equals the digest of that blob's exact bytes or of its CRLF form. Anything else, including
-    an index built from working-tree bytes that no committed blob explains, is drift.
+    current revision (Git says the committed bytes did not change), and both the recorded
+    digest and the digest of the bytes read now are digests of that blob's exact bytes or of
+    its CRLF form. Anything else, including an edit that no committed form explains, is drift.
     Binary and carriage-return-bearing blobs are compared only as exact bytes.
     """
     from .source_access import committed_file_entries, read_committed_blob
 
     try:
-        before = committed_file_entries(root, indexed_ref, (path,))[path]
-        after = committed_file_entries(root, current_ref, (path,))[path]
+        # Literal objects: this compares committed object identity, so replacement refs must not
+        # redirect the tree lookup at either revision.
+        before = committed_file_entries(root, indexed_ref, (path,), literal_objects=True)[path]
+        after = committed_file_entries(root, current_ref, (path,), literal_objects=True)[path]
         if (before["status"] != "REGULAR_FILE" or after["status"] != "REGULAR_FILE"
                 or before["git_object"] != after["git_object"]):
             return False
@@ -1127,7 +1129,8 @@ def _line_ending_explained(
     forms = {raw}
     if b"\0" not in raw and b"\r" not in raw and b"\n" in raw:
         forms.add(raw.replace(b"\n", b"\r\n"))
-    return any(hashlib.sha256(form).hexdigest() == recorded for form in forms)
+    form_digests = {hashlib.sha256(form).hexdigest() for form in forms}
+    return recorded in form_digests and actual in form_digests
 
 
 def audit_knowledge_sources(
@@ -1159,7 +1162,8 @@ def audit_knowledge_sources(
         digests: dict[str, str | None] = {}
         # A byte mismatch whose committed blob is unchanged since the indexed revision
         # is a checkout-representation difference, not source drift (see _line_ending_explained).
-        explained_memo: dict[str, bool] = {}
+        # Keyed by the recorded digest too: records may cite the same path with different digests.
+        explained_memo: dict[tuple[str, str], bool] = {}
         representation_explained: set[str] = set()
         # Source currency per claim, excluding the authored pack the record lives
         # in: a pack's own bytes are container provenance, not cited evidence.
@@ -1196,11 +1200,12 @@ def audit_knowledge_sources(
                     if actual is None:
                         missing.append(path)
                     elif actual != previous_hash:
-                        if path not in explained_memo:
-                            explained_memo[path] = _line_ending_explained(
-                                root, indexed_ref, current_ref, path, previous_hash,
+                        memo_key = (path, previous_hash)
+                        if memo_key not in explained_memo:
+                            explained_memo[memo_key] = _line_ending_explained(
+                                root, indexed_ref, current_ref, path, previous_hash, actual,
                             )
-                        if explained_memo[path]:
+                        if explained_memo[memo_key]:
                             representation_explained.add(path)
                         else:
                             changed.append(path)

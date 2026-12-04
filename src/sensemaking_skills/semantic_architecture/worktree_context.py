@@ -151,10 +151,13 @@ def hidden_index_flag_paths(top: Path) -> frozenset[str]:
 
     An `assume-unchanged` entry (`ls-files -v` tag `h`) and a `skip-worktree`
     entry (tag `S`) are not compared with the working tree by `git status` or
-    `git diff`, so a clean-state predicate cannot see their bytes. Reads the
-    index only; no worktree bytes, filters or hooks are involved.
+    `git diff`, so a clean-state predicate cannot see their bytes. Sparse-checkout
+    exclusions are skip-worktree entries too, and are reported the same way: the
+    active tree is then not the committed tree. Reads the index only; no worktree
+    bytes, filters or hooks are involved. The pathspec `:/` makes the result cover
+    the whole repository even when `top` is a subdirectory.
     """
-    raw = _git(top, "ls-files", "-v", "-z")
+    raw = _git(top, "ls-files", "-v", "-z", "--full-name", "--", ":/")
     hidden: set[str] = set()
     for entry in raw.split(b"\x00"):
         if len(entry) < 3:

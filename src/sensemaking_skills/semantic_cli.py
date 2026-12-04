@@ -220,8 +220,9 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                     context = inspect_worktree_context(repo_root, target_ref)
                     if context["hidden_index_flag_count"]:
                         raise ValueError(
-                            "assume-unchanged or skip-worktree index entries hide working-tree bytes "
-                            "from Git; index the committed revision with --temporary-checkout"
+                            "assume-unchanged or skip-worktree index entries (sparse-checkout exclusions "
+                            "included) are not compared with the working tree; index the committed "
+                            "revision with --temporary-checkout"
                         )
                     if not (context["head_matches_indexed_ref"] and context["worktree_clean"]):
                         raise ValueError(

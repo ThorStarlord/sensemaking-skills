@@ -227,8 +227,9 @@ def verified_tracked_sources(repo_root: str | Path, target_ref: str) -> tuple[Pa
         raise ValueError("target_ref does not equal the checked-out Git HEAD")
     if context["hidden_index_flag_count"]:
         raise ValueError(
-            "assume-unchanged or skip-worktree index entries hide working-tree bytes from Git: "
-            "source bytes cannot be pinned; use a temporary committed checkout"
+            "assume-unchanged or skip-worktree index entries (sparse-checkout exclusions included) "
+            "are not compared with the working tree: source bytes cannot be pinned; "
+            "use a temporary committed checkout"
         )
     if not context["worktree_clean"]:
         raise ValueError("dirty or untracked worktree: source bytes cannot be pinned")
@@ -286,7 +287,10 @@ def temporary_commit_checkout(repo_root: str | Path, target_ref: str) -> Iterato
     checkout = parent / "checkout"
     added = False
     try:
-        _git(root, "-c", f"core.hooksPath={no_hooks}", "-c", "core.fsmonitor=false", *disabled,
+        # core.sparseCheckout=false: a sparse setting would leave excluded paths absent, so the
+        # temporary tree would not be the committed tree. The checkout must hold every path.
+        _git(root, "-c", f"core.hooksPath={no_hooks}", "-c", "core.fsmonitor=false",
+             "-c", "core.sparseCheckout=false", *disabled,
              "worktree", "add", "--quiet", "--detach", str(checkout), target_ref, timeout=300)
         added = True
         if _filtered_paths(checkout):
@@ -294,32 +298,39 @@ def temporary_commit_checkout(repo_root: str | Path, target_ref: str) -> Iterato
         yield checkout
     except BaseException as exc:
         # The operation's own failure is never replaced by a cleanup failure; the cleanup
-        # failure is attached to it as a note.
-        residue = _release_temporary_checkout(root, checkout if added else None, parent)
+        # failure is attached to it as a note. A failed add may still have left a registration
+        # and a directory, so removal is always attempted.
+        residue = _release_temporary_checkout(root, checkout, parent, expected=added)
         if residue is not None:
             exc.add_note(f"temporary checkout cleanup also failed: {residue}")
         raise
-    residue = _release_temporary_checkout(root, checkout, parent)
+    residue = _release_temporary_checkout(root, checkout, parent, expected=True)
     if residue is not None:
         warnings.warn(f"temporary checkout cleanup failed: {residue}", RuntimeWarning, stacklevel=2)
 
 
-def _release_temporary_checkout(root: Path, checkout: Path | None, parent: Path) -> str | None:
+def _release_temporary_checkout(
+    root: Path, checkout: Path, parent: Path, *, expected: bool,
+) -> str | None:
     """Remove only this operation's temporary worktree and directory; report what remains.
 
+    `expected` is True when `worktree add` succeeded; a failure of removal is then residue. When
+    the add failed, a removal failure is residue only if a directory was left behind.
     No repository-wide prune runs here, because it could drop other worktrees' entries.
     Returns None when nothing remains, otherwise a description for the caller to surface.
     """
     problems: list[str] = []
-    if checkout is not None:
-        try:
-            _git(root, "worktree", "remove", "--force", str(checkout))
-        except ValueError as exc:
-            problems.append(f"git worktree remove failed for {checkout}: {exc}")
+    worktree_problem: str | None = None
+    try:
+        _git(root, "worktree", "remove", "--force", str(checkout))
+    except ValueError as exc:
+        if expected or checkout.exists():
+            worktree_problem = f"git worktree remove failed for {checkout}: {exc}"
     shutil.rmtree(parent, ignore_errors=True)
     if parent.exists():
         problems.append(f"temporary directory remains at {parent}")
-    if problems and checkout is not None:
+    if worktree_problem is not None:
+        problems.append(worktree_problem)
         problems.append("worktree metadata may remain; after the directory is gone, "
                         "'git worktree prune' removes stale entries")
     return "; ".join(problems) or None

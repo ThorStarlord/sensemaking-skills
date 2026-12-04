@@ -71,13 +71,16 @@ Fingerprints below are the first 12 hex digits.
 
 1. `hidden_index_flag_paths` (worktree_context.py) reads `ls-files -v` tags. `inspect_worktree_context` counts hidden entries as not clean. `verified_tracked_sources`, `framework_tree_unchanged`, `TargetCheckout.verify_integrity` and `knowledge-build` refuse with the reason. `changed_paths_since_indexed_ref` reports hidden entries as unverified changes. The workspace query falls through to the committed view.
 2. `temporary_commit_checkout` (source_access.py) reports cleanup residue. Success emits `RuntimeWarning`; failure attaches a note to the operation's own exception. Only the worktree this call created is removed; no prune runs.
-3. `audit_knowledge_sources` (knowledge_store.py) explains a digest mismatch as line-ending representation only when the committed object is identical at the indexed and current revisions and the recorded digest equals the blob's exact bytes or its CRLF form. The explanation is disclosed in `representation_explained_sources`.
+3. `audit_knowledge_sources` (knowledge_store.py) explains a digest mismatch as line-ending representation only when the committed object is identical at the indexed and current revisions (literal object lookup) and both the recorded digest and the digest of the bytes read now are digests of that blob's exact bytes or its CRLF form. The explanation memo is keyed by path and recorded digest. The explanation is disclosed in `representation_explained_sources`.
+4. `temporary_commit_checkout` (source_access.py) creates the temporary tree with `core.sparseCheckout=false`. Before this, a sparse repository's temporary tree held only the materialized paths, so a snapshot of it silently covered less than the commit (observed: a two-path sparse repository materialized one path).
+5. The hidden-entry predicate also sets the dirty flag in `campaigns/target_snapshot.py` and `worktree_clean` in `semantic_architecture/stewardship_validation.py`. `hidden_index_flag_paths` reads with the pathspec `:/`, so it covers the whole repository from any subdirectory (observed: a subdirectory argument previously returned no entries).
 
 ## 8. Performance and compatibility
 
 - No identity format, stored value or snapshot schema changed. Existing indexes and committed notes are not reinterpreted.
 - The new read costs one `ls-files -v` process per inspection (O8). The clean fast path is unchanged for repositories without hidden entries.
 - `knowledge-build` now refuses a dirty active checkout before reading it rather than after. The outcome is the same refusal, with a clearer reason.
+- Only sparse repositories change result: the active path refuses a sparse checkout, and the temporary tree of such a repository is complete instead of partial. Non-sparse repositories are unaffected.
 - Audit reads blobs only for paths whose digests mismatch.
 - `inspect_worktree_context` gains `hidden_index_flag_count`; `changed_paths_since_indexed_ref` gains `unverified_hidden_index_paths`. Both are additive.
 
@@ -95,4 +98,5 @@ The representation witness for the active fast path (O4). Candidate: a single `g
 - Hosted CI was not waited on, per the repository merge rule.
 - Scratch repositories used system `core.autocrlf=true` and an explicit repository-local value per clone. Results for other platforms and for `core.eol` were not observed.
 - Relation equality was checked for one import and structure fixture, not for every source family.
+- Sparse checkouts (`git sparse-checkout`) set skip-worktree on excluded paths. The predicate counts those entries, so the active path refuses a sparse checkout (observed: `hidden_index_flag_count` = 1 for a two-path repository). The refusal message names sparse-checkout exclusions. A consumer that indexed only the materialized paths of a sparse checkout now gets this refusal; the remedy is `--temporary-checkout`, whose tree is complete (observed: both paths present, zero hidden entries). The committed view was not affected.
 - Not established: that the active fast path's digest is ever compared against a committed-view digest in production consumers; that any consumer outside the audit reads the explanation field.

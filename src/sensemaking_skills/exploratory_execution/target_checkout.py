@@ -168,8 +168,8 @@ class TargetCheckout:
             raise TargetCheckoutError(
                 f"target checkout is not clean:\n{status}"
             )
-        # assume-unchanged and skip-worktree entries hide their edits from status;
-        # the analysis would read those unverified working-tree bytes.
+        # assume-unchanged and skip-worktree entries are not compared with the working tree by
+        # status, so their edits (and sparse-checkout exclusions) are not verified as the target.
         try:
             hidden = hidden_index_flag_paths(self._path)
         except GitReadError as exc:
@@ -178,8 +178,9 @@ class TargetCheckout:
             ) from exc
         if hidden:
             raise TargetCheckoutError(
-                "target checkout has assume-unchanged or skip-worktree entries that hide "
-                "working-tree bytes:\n" + "\n".join(sorted(hidden)[:20])
+                "target checkout has assume-unchanged or skip-worktree entries (sparse-checkout "
+                "exclusions included) that are not compared with the working tree:\n"
+                + "\n".join(sorted(hidden)[:20])
             )
         if (self._path / ".gitmodules").exists():
             raise TargetCheckoutError(

@@ -24,6 +24,10 @@ from sensemaking_skills.campaign_semantics import (
     TransitionRecord,
     target_snapshot_sha256,
 )
+from sensemaking_skills.semantic_architecture.worktree_context import (
+    GitReadError,
+    hidden_index_flag_paths,
+)
 
 from .errors import (
     CampaignIntegrityError,
@@ -130,6 +134,13 @@ def _worktree_digest(root: Path) -> tuple[str, bool]:
     _feed(hasher, b"git-index", index)
     _feed(hasher, b"git-status", status_bytes)
 
+    # Status does not compare assume-unchanged or skip-worktree entries with the working tree;
+    # the digest above still hashes their bytes, but the target is not reported as clean.
+    try:
+        hidden = hidden_index_flag_paths(root)
+    except GitReadError as exc:
+        raise CampaignWorkspaceError(f"target repository index flags cannot be read: {exc.detail}") from exc
+
     for raw_path in paths:
         _feed(hasher, b"path", raw_path)
         relative = os.fsdecode(raw_path)
@@ -157,7 +168,7 @@ def _worktree_digest(root: Path) -> tuple[str, bool]:
         else:
             _feed(hasher, b"kind", f"special:{stat.S_IFMT(info.st_mode):o}".encode("ascii"))
 
-    return hasher.hexdigest(), bool(status_bytes)
+    return hasher.hexdigest(), bool(status_bytes) or bool(hidden)
 
 
 def capture_target_snapshot(target_repo: str | Path) -> TargetSnapshot:
