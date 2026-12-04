@@ -2788,16 +2788,67 @@ jobs:
               item for item in reconsiderations['candidates']
               if item['claim_id'] == 'poss:possibility-reconsideration-from-change'
           )
-          expected_fire = any(
-              ref['kind'] == 'file' and ref['value'] in changed
-              for ref in target_condition['structured_refs']
-          )
-          assert (target_condition['assessment'] == 'FIRED') == expected_fire
-          if expected_fire:
-              assert any(
-                  ref['status'] == 'FIRED'
-                  for ref in target_condition['structured_refs']
+          # This retained condition names both paths and unique top-level
+          # Python definitions. Derive the expected witnesses from the actual
+          # committed operands, not a file-only approximation or the aggregate
+          # verdict being checked. A changed helper in the same file does not
+          # imply that the nominated definition changed.
+          import ast
+          import hashlib
+
+          def definition_witness(revision, path, symbol):
+              raw = subprocess.check_output([
+                  'git', '--no-replace-objects', 'show', f'{revision}:{path}',
+              ])
+              source = raw.decode('utf-8-sig')
+              definitions = [
+                  node for node in ast.parse(source, filename=path).body
+                  if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+                  and node.name == symbol
+              ]
+              assert len(definitions) == 1, (revision, path, symbol)
+              node = definitions[0]
+              segment = ast.get_source_segment(source, node)
+              assert segment is not None, (revision, path, symbol)
+              return (
+                  hashlib.sha256(segment.encode('utf-8')).hexdigest(),
+                  tuple(ast.unparse(item) for item in node.decorator_list),
               )
+
+          expected_statuses = []
+          assert target_condition['structured_refs']
+          assert not target_condition['unparsed_refs']
+          for ref in target_condition['structured_refs']:
+              if ref['kind'] == 'file':
+                  fired = ref['value'] in changed
+                  assert ref['reason'] == ('CHANGED_PATH' if fired else 'PATH_UNCHANGED')
+              else:
+                  # This targeted consumer expects the retained condition's
+                  # currently authored file and symbol kinds; another kind
+                  # requires explicitly adapting the expectation.
+                  assert ref['kind'] == 'symbol', ref
+                  path, symbol = ref['value'].split('#', 1)
+                  if path not in changed:
+                      fired = False
+                      assert ref['reason'] == 'PATH_UNCHANGED'
+                  else:
+                      before = definition_witness(packet['base_ref'], path, symbol)
+                      after = definition_witness(packet['target_ref'], path, symbol)
+                      fired = before != after
+                      assert ref['reason'] == (
+                          'SYMBOL_BEHAVIOR_CHANGED' if fired else 'SYMBOL_UNCHANGED'
+                      ), ref
+                      detail = ref['detail']
+                      assert detail['base_source_sha256'] == before[0], ref
+                      assert detail['target_source_sha256'] == after[0], ref
+                      assert detail['source_changed'] == (before[0] != after[0]), ref
+              expected = 'FIRED' if fired else 'NO_MATCH'
+              assert ref['status'] == expected, (ref, expected)
+              expected_statuses.append(expected)
+          assert target_condition['assessment'] == (
+              'FIRED' if 'FIRED' in expected_statuses else 'NO_MATCH'
+          ), target_condition
+          assert target_condition['coverage_status'] == 'COMPLETE_FOR_STRUCTURED_REFS'
           cited = set(source_review['changed_cited_paths'])
           containers = set(source_review['changed_record_containers'])
           supporting = set(source_review['changed_supporting_paths'])
