@@ -36,6 +36,7 @@ from pathlib import Path
 from sensemaking_skills.semantic_architecture.worktree_context import (
     GitReadError,
     guarded_git_text,
+    hidden_index_flag_paths,
 )
 
 from .production_verifier import _norm_repo_url
@@ -166,6 +167,20 @@ class TargetCheckout:
         if status:
             raise TargetCheckoutError(
                 f"target checkout is not clean:\n{status}"
+            )
+        # assume-unchanged and skip-worktree entries are not compared with the working tree by
+        # status, so their edits (and sparse-checkout exclusions) are not verified as the target.
+        try:
+            hidden = hidden_index_flag_paths(self._path)
+        except GitReadError as exc:
+            raise TargetCheckoutError(
+                f"target checkout at {self._path}: cannot read index entry flags: {exc.detail}"
+            ) from exc
+        if hidden:
+            raise TargetCheckoutError(
+                "target checkout has assume-unchanged or skip-worktree entries (sparse-checkout "
+                "exclusions included) that are not compared with the working tree:\n"
+                + "\n".join(sorted(hidden)[:20])
             )
         if (self._path / ".gitmodules").exists():
             raise TargetCheckoutError(

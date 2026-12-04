@@ -31,6 +31,7 @@ from pathlib import Path
 from sensemaking_skills.semantic_architecture.worktree_context import (
     GitReadError,
     guarded_git_text,
+    hidden_index_flag_paths,
 )
 
 _LOCALE = locale.getpreferredencoding(False)
@@ -107,6 +108,10 @@ def framework_tree_unchanged(pinned_sha: str, repo_root: Path) -> bool:
             disable_filters=False, encoding=_LOCALE, errors="strict", timeout=120,
         )
         if status.strip():
+            return False
+        # Status and diff do not compare assume-unchanged or skip-worktree entries
+        # with the working tree, so their bytes are unverified: not a clean tree.
+        if hidden_index_flag_paths(repo_root):
             return False
         # Re-read the pin rather than compare two already equal tree locators.
         # This catches a changed HEAD at the end of inspection; it is not an

@@ -21,7 +21,7 @@ from .knowledge import (
 )
 from .authored_contract_validation import _validate_authored_contract_flows
 from .source_access import _local_evidence_path, _source
-from .worktree_context import GitReadError, guarded_git_text
+from .worktree_context import GitReadError, guarded_git_text, hidden_index_flag_paths
 
 _LOCALE = locale.getpreferredencoding(False)  # the codec text=True used before
 
@@ -150,6 +150,13 @@ def _inspect_knowledge_proposals(
         if destination_path.exists() or any(conflicts(name) for name in committed | tracked):
             raise ValueError("detached draft requires a new unoccupied knowledge destination")
     worktree_clean = not bool(_git(root, "--no-optional-locks", "status", "--porcelain", "--untracked-files=all"))
+    # Hidden index entries (assume-unchanged, skip-worktree) are not compared by status: not clean.
+    # Read only when status is clean, so a dirty preflight is never made to fail on this read.
+    if worktree_clean:
+        try:
+            worktree_clean = not hidden_index_flag_paths(root)
+        except GitReadError as exc:
+            raise ValueError(f"Git source inspection failed: {exc.detail}") from exc
     claims = []
     relations = []
     pack_records = []

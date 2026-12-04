@@ -146,6 +146,28 @@ def _status_changes(
     return frozenset(tracked), frozenset(staged), frozenset(unstaged), frozenset(untracked_paths)
 
 
+def hidden_index_flag_paths(top: Path) -> frozenset[str]:
+    """Tracked paths whose index entry hides working-tree changes from status and diff.
+
+    An `assume-unchanged` entry (`ls-files -v` tag `h`) and a `skip-worktree`
+    entry (tag `S`) are not compared with the working tree by `git status` or
+    `git diff`, so a clean-state predicate cannot see their bytes. Sparse-checkout
+    exclusions are skip-worktree entries too, and are reported the same way: the
+    active tree is then not the committed tree. Reads the index only; no worktree
+    bytes, filters or hooks are involved. The pathspec `:/` makes the result cover
+    the whole repository even when `top` is a subdirectory.
+    """
+    raw = _git(top, "ls-files", "-v", "-z", "--full-name", "--", ":/")
+    hidden: set[str] = set()
+    for entry in raw.split(b"\x00"):
+        if len(entry) < 3:
+            continue
+        tag = entry[:1].decode("ascii", "replace")
+        if tag == "S" or tag.islower():
+            hidden.add(entry[2:].decode("utf-8", "surrogateescape"))
+    return frozenset(hidden)
+
+
 def inspect_worktree_context(
     repo_root: Path, indexed_ref: str, *, known_top: Path | None = None,
 ) -> dict[str, object]:
@@ -171,7 +193,9 @@ def inspect_worktree_context(
     disabled = _configured_external_filters(top)
     head = _git(top, "rev-parse", "HEAD", disable_filters=disabled).decode("ascii").strip()
     tracked, _, _, untracked = _status_changes(top, disabled)
-    dirty = bool(tracked or untracked)
+    # Hidden index entries are unverified, not clean: Git status cannot show their edits.
+    hidden = hidden_index_flag_paths(top)
+    dirty = bool(tracked or untracked or hidden)
     return {
         "current_head": head,
         "indexed_ref": indexed_ref,
@@ -179,6 +203,7 @@ def inspect_worktree_context(
         "worktree_clean": not dirty,
         "modified_tracked_count": len(tracked),
         "untracked_count": len(untracked),
+        "hidden_index_flag_count": len(hidden),
         "untracked_count_scope": "normal_mode_entries",
         "uncommitted_changes_not_indexed": dirty,
         "source_alignment_not_semantic_truth": True,
@@ -264,9 +289,16 @@ def changed_paths_since_indexed_ref(
         untracked = _git(top, *untracked_args, disable_filters=disabled).split(b"\x00")
         untracked_paths = _names(untracked)
         directory_entries = frozenset()
-    paths = tracked_paths | staged_paths | untracked_paths
+    # Hidden entries may differ from the cited revision without any status or diff
+    # signal. Report them as unverified changes (conservative), not as clean.
+    hidden = hidden_index_flag_paths(top)
+    if path_filter is not None:
+        wanted = set(path_filter)
+        hidden = frozenset(path for path in hidden if path in wanted)
+    paths = tracked_paths | staged_paths | untracked_paths | hidden
     return {
         "paths": paths,
+        "unverified_hidden_index_paths": hidden,
         # Change classes for callers that must decide which paths deserve
         # review context first. A partially staged file appears in both
         # "staged" and "unstaged"; membership is not exclusive.

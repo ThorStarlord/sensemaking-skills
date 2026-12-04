@@ -216,12 +216,25 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 with temporary_commit_checkout(repo_root, target_ref) as checkout:
                     snapshot = build(checkout)
             else:
-                snapshot = build(repo_root)
-                # The build read working-tree bytes; refuse if the checkout moved meanwhile,
+                def _require_clean_checkout(stage: str) -> None:
+                    context = inspect_worktree_context(repo_root, target_ref)
+                    if context["hidden_index_flag_count"]:
+                        raise ValueError(
+                            "assume-unchanged or skip-worktree index entries (sparse-checkout exclusions "
+                            "included) are not compared with the working tree; index the committed "
+                            "revision with --temporary-checkout"
+                        )
+                    if not (context["head_matches_indexed_ref"] and context["worktree_clean"]):
+                        raise ValueError(
+                            "active checkout is not a clean checkout of --target-ref" if stage == "before"
+                            else "active checkout changed while its snapshot was being built; retry"
+                        )
+
+                # Refuse a dirty checkout before reading it, and again if it moved meanwhile,
                 # as the workspace query path already does.
-                after = inspect_worktree_context(repo_root, target_ref)
-                if not (after["head_matches_indexed_ref"] and after["worktree_clean"]):
-                    raise ValueError("active checkout changed while its snapshot was being built; retry")
+                _require_clean_checkout("before")
+                snapshot = build(repo_root)
+                _require_clean_checkout("after")
             payload = store_snapshot(db_path, snapshot, source_root=repo_root, build_source=build_source)
         except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
             raise _refusal(exc, temporary_checkout=temporary_checkout) from exc

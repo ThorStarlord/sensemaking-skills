@@ -157,6 +157,9 @@ def _worktree_digest(root: Path) -> tuple[str, bool]:
         else:
             _feed(hasher, b"kind", f"special:{stat.S_IFMT(info.st_mode):o}".encode("ascii"))
 
+    # The digest hashes assume-unchanged and skip-worktree bytes, so a hidden edit still changes it.
+    # The dirty flag stays as status reports it: changing it would change snapshot_sha256 and
+    # drift every historical Campaign bound in such a repository. Owner decision pending.
     return hasher.hexdigest(), bool(status_bytes)
 
 

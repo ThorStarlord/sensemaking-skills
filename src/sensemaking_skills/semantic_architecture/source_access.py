@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import warnings
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -224,6 +225,12 @@ def verified_tracked_sources(repo_root: str | Path, target_ref: str) -> tuple[Pa
     context = inspect_worktree_context(root, target_ref)
     if not context["head_matches_indexed_ref"]:
         raise ValueError("target_ref does not equal the checked-out Git HEAD")
+    if context["hidden_index_flag_count"]:
+        raise ValueError(
+            "assume-unchanged or skip-worktree index entries (sparse-checkout exclusions included) "
+            "are not compared with the working tree: source bytes cannot be pinned; "
+            "use a temporary committed checkout"
+        )
     if not context["worktree_clean"]:
         raise ValueError("dirty or untracked worktree: source bytes cannot be pinned")
     tracked = set(_git(root, "ls-files", "-z").split("\0"))
@@ -279,19 +286,74 @@ def temporary_commit_checkout(repo_root: str | Path, target_ref: str) -> Iterato
     no_hooks.mkdir()
     checkout = parent / "checkout"
     try:
-        _git(root, "-c", f"core.hooksPath={no_hooks}", "-c", "core.fsmonitor=false", *disabled,
+        # core.sparseCheckout=false: a sparse setting would leave excluded paths absent, so the
+        # temporary tree would not be the committed tree. The checkout must hold every path.
+        _git(root, "-c", f"core.hooksPath={no_hooks}", "-c", "core.fsmonitor=false",
+             "-c", "core.sparseCheckout=false", *disabled,
              "worktree", "add", "--quiet", "--detach", str(checkout), target_ref, timeout=300)
         if _filtered_paths(checkout):
             raise ValueError("temporary checkout refused: target_ref assigns Git filters to tracked paths")
         yield checkout
-    finally:
-        # Remove only this worktree; a repository-wide prune could drop other
-        # worktrees' entries. An interrupted run leaves an entry Git lists as prunable.
-        try:
-            _git(root, "worktree", "remove", "--force", str(checkout))
-        except ValueError:
-            pass
-        shutil.rmtree(parent, ignore_errors=True)
+    except BaseException as exc:
+        # The operation's own failure is never replaced by a cleanup failure; the cleanup
+        # failure is attached to it as a note. A failed add may still have left a registration
+        # and a directory, so removal is always attempted.
+        residue = _release_temporary_checkout(root, checkout, parent)
+        if residue is not None:
+            exc.add_note(f"temporary checkout cleanup also failed: {residue}")
+        raise
+    residue = _release_temporary_checkout(root, checkout, parent)
+    if residue is not None:
+        warnings.warn(f"temporary checkout cleanup failed: {residue}", RuntimeWarning, stacklevel=2)
+
+
+def _release_temporary_checkout(root: Path, checkout: Path, parent: Path) -> str | None:
+    """Remove only this operation's temporary worktree and directory; report what remains.
+
+    A failed removal is residue only while Git still lists the checkout as a worktree, so a
+    failed add that left a directory but no registration is not reported. No repository-wide
+    prune runs here, because it could drop other worktrees' entries.
+    Returns None when nothing remains, otherwise a description for the caller to surface.
+    """
+    removal_error: str | None = None
+    try:
+        _git(root, "worktree", "remove", "--force", str(checkout))
+    except ValueError as exc:
+        removal_error = str(exc)
+    shutil.rmtree(parent, ignore_errors=True)
+    problems: list[str] = []
+    if parent.exists():
+        problems.append(f"temporary directory remains at {parent}")
+    if removal_error is not None and _listed_as_worktree(root, checkout):
+        problems.append(f"git worktree remove failed for {checkout}: {removal_error}")
+        problems.append("worktree metadata may remain; after the directory is gone, "
+                        "'git worktree prune' removes stale entries")
+    return "; ".join(problems) or None
+
+
+def _listed_as_worktree(root: Path, checkout: Path) -> bool:
+    """Whether Git still lists `checkout` as a worktree; True when that cannot be established.
+
+    Compared as bytes: Git writes each worktree path as its raw bytes, and os.fsencode gives the
+    checkout path the same bytes. No decoding step can therefore hide a registration, whatever
+    the temporary directory's name or its platform encoding.
+    """
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0"}
+    try:
+        proc = subprocess.run(
+            ["git", "-c", "core.fsmonitor=false", "worktree", "list", "--porcelain"],
+            cwd=str(root), env=env, stdin=subprocess.DEVNULL, capture_output=True,
+            timeout=_WORKSPACE_GIT_TIMEOUT, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return True
+    if proc.returncode:
+        return True
+    wanted = os.path.normcase(os.path.normpath(os.fsencode(str(checkout))))
+    return any(
+        os.path.normcase(os.path.normpath(line[len(b"worktree "):])) == wanted
+        for line in proc.stdout.split(b"\n") if line.startswith(b"worktree ")
+    )
 
 
 def committed_tree_paths(root: Path, ref: str) -> set[str]:

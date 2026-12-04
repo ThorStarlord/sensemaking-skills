@@ -111,7 +111,14 @@ A fresh adversarial reviewer (read-only, no tests) examined the design, the savi
 
 ## 9. Fresh receiving agent
 
-(Pending. A fresh agent with the revised lesson and the generative inquiry instrument is to apply them to `gh issue 880`, unguarded Git reads in exploratory execution. The agent must record whether it recovered the method before its decision, whether it checked the source, whether it applied, adapted or rejected the method, and its result. Retrieval, use, outcome and comparative benefit are reported separately.)
+A fresh agent applied the revised lesson and the generative inquiry instrument to `gh issue 880` (unguarded Git reads in exploratory execution), on the repository state at the time of its run.
+
+- **Retrieval.** The agent recovered the method through the source-only route. The indexed route was blocked by the fail-closed check on a stale index. Two lessons were retrieved and read. The evidence-continuity lesson was retrieved but set aside as out of scope.
+- **Source check.** The agent checked the named callers. It found `guarded_git_text` in `execution_identity.py` and `target_checkout.py`, and raw `subprocess.run` calls in `production_verifier.py` and in the clone in `target_checkout.py`.
+- **Application.** The method was applied, not rejected. The agent recommended no code change for the issue's named reads, since they already used the guard after `bf7a3b3d` (#1199). It treated the residual raw calls as separate responsibilities.
+- **Result.** No code change. Its probe result was not verified in this session.
+- **Independent verification (2026-12-04).** I confirmed the guard on the named reads by source inspection and closed #880 as resolved within its original scope, recording the residual raw calls and the hidden-index-flag gap in the closure comment. A scratch fsmonitor canary fired on a raw `git diff` control and not on the guarded call. This is a single scratch check, not a rerun of the original canary.
+- **Comparative benefit.** Not established. There was no control run, so the agent's result says nothing about whether the method outperforms unassisted reasoning.
 
 ## 10. Limits
 
