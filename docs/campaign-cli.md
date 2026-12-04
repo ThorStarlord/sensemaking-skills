@@ -177,7 +177,12 @@ Projects the compact construction bridge for the bound capability outcome. It
 joins the durable Campaign binding to the selected possibility's explicitly
 declared `requires_capability` and `implemented_by` routes at one committed
 revision, so continuation does not require manually cross-referencing Campaign
-state with a separate `semantic workspace-query` call.
+state with a separate `semantic workspace-query` call. Its JSON `source_identity`
+also forwards the producing query's `build_source`, `stored_build_source`,
+`build_provenance` and `build_provenance_note` alongside `index_state`. These
+are the source query's observations and limits, not a new acquisition by the
+bridge or digest verification of a stored acquisition statement. See the
+[workspace index contract](semantic-architecture/persistent-knowledge-cli.md).
 
 ```bash
 sensemaking-skills campaign capability-outcome bridge \
