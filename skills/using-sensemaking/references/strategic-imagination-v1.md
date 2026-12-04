@@ -130,6 +130,32 @@ and their differing return costs can alter the best present investment.
 The refinement emerged from same-agent source-grounded applications;
 the proposed experiences and transfer remain unobserved.
 
+## Application-derived refinement: free the beneficiary's consequential activity
+
+A future may be valuable because it changes which part of an existing activity
+the beneficiary spends their finite attention on. Do not treat all friction
+as waste. Distinguish the judgment or experience that constitutes the value,
+the conditions that make it legitimate, and the particular carrier that
+currently consumes effort. Develop an alternative future in which the
+beneficiary can spend more of their effort on the constitutive activity, not
+simply complete more transactions. Contrast a rival that removes the
+constitutive activity itself and a direct/no-change future.
+
+For an actual delegated coordination problem, an agent can prepare a
+decision-ready candidate while the user continues to choose the exact
+authorized responsibility. This changes the intended value from faster
+dispatch to more room for consequential deliberation. It does not infer a
+wish to delegate protected approval. A convenient form that hides decisive
+scope or encourages automatic acceptance would defeat the proposed value.
+A completed candidate may be useful even without any new UI or later dispatch.
+
+Use [function-preserving substitution](generative-method-design-v1.md#3d-function-preserving-substitution--develop-value-not-just-efficiency)
+where the preserved outcome and alternative arrangement require deeper work.
+The [decision-ready delegation workpiece](../../../docs/normal-use/2026-12-04-generative-intellectual-mastery-decision-ready-delegation.md)
+contains the source-grounded design and a credible simpler alternative.
+Treat the intended value as conditional until an actual receiving decision;
+do not claim measured savings or create a new strategic gate.
+
 ## Return the intellectual result
 
 Explain the futures themselves: the beneficiary activity, plausible

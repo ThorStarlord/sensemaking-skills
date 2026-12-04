@@ -260,6 +260,53 @@ an optional operation under existing AMS, Learning / Reconciliation and
 receipt contracts, not a new controller or evidence of independent
 longitudinal competence.
 
+### 3d. Function-preserving substitution — develop value, not just efficiency
+
+Use when an existing intellectual or product activity is costly, and removing
+its visible steps might also remove the value, evidence or authority it was
+built to preserve. This is an optional generative operation combining
+conceptual separation, strategic imagination, cognitive economy, architectural
+synthesis and criticism; skip it when ordinary simplification is sufficient.
+
+Work with an actual beneficiary and a specific activity. Describe a concrete
+successful encounter, including what the beneficiary actually decides or
+accomplishes. Separate the outcome-constituting work (e.g. informed judgment),
+its necessary enabling conditions (e.g. exact source and authenticated
+authorization), and the current carriers (e.g. manually transcribed fields).
+Do not assume a current carrier is unnecessary: construct a separating case
+where it changes while the purported invariant holds, and a countercase where
+its removal loses the outcome. Source-check the mechanism and any premise that
+would justify an architectural intervention.
+
+Generate a replacement arrangement from the preserved function rather than
+from the current interface. Compare keeping the current arrangement, removing
+only the avoidable carrier, changing the end, and a materially more ambitious
+alternative when real. Ask what valuable activity becomes available with the
+released capacity. Construct a usable candidate result (a worked design,
+explanation, decision or other product), not merely a recommendation to
+optimize. Backcast its necessary conditions and distinguish them from
+implementation convenience. Keep explicit authority and source ownership
+unchanged unless separately revised. A new end, attractive possibility or
+valid representation is not authority.
+
+For example, an editable recommendation draft can remove clerical
+transcription without replacing the user's exact approval of a selected
+Session responsibility. Conversely reducing review time by concealing scope
+would destroy part of the value. A conditional source pointer can reduce
+delivered text only if the receiving reader actually uses it; the observed
+pointer-only receipt case did not. Prefer a directly usable form, preserve
+the direct fallback, and measure actual beneficiary activity where warranted,
+not just bytes, clicks, number of methods or generated artifacts. A
+function-preserving transformation is not automatically more economical or
+more valuable; return counterevidence and revise or reject it.
+
+See the [decision-ready delegation workpiece](../../../docs/normal-use/2026-12-04-generative-intellectual-mastery-decision-ready-delegation.md)
+for an actual source contrast, rejected premise, alternative futures,
+concrete receiving design and historical delivery countercase. This is
+same-agent method construction and application, not independent learning or
+a new universal ontology. Use the existing learning/reconciliation surface
+only for consequential scope-qualified experience.
+
 ## 4. Make the proposed method accountable in actual work
 
 Before a consequential application, state the prior procedure, proposed

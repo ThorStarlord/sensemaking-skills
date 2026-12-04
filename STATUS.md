@@ -404,6 +404,8 @@ full delegation
 != protected-transition authority
 ~~~
 
+**2026-12-04 — Intellectual mastery continuation:** [Owner-authorized development portfolio](docs/skill-system-intellectual-development.md#12-generative-intellectual-mastery--owner-authorized-development-orientation-2026-12-04) and [decision-ready delegation workpiece](docs/normal-use/2026-12-04-generative-intellectual-mastery-decision-ready-delegation.md) deepen integrated capability, ontology, strategic value formation, agency, experience and intellectual economy. The November 27 reconciliation already treats PATH-1 as necessary but insufficient alone; retain it as semantic foundation for long-horizon beneficiary development. DSH read-only; source-grounded design and conditional method development, not target implementation or independent cognitive qualification. #872/#874 remain open; #917's evolutionary machinery remains deferred. No new Skill, controller or strategic reopening. Local unit/synthetic tests NOT_RUN.
+
 ### Current strategic decision to support
 
 **Decision:** how should the existing persistent semantic stewardship substrate help the active coding agent make better source-grounded decisions **during real construction**, without introducing another orchestration layer?
