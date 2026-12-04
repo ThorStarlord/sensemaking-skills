@@ -1097,6 +1097,39 @@ def _authored_pack_path(item: dict) -> str | None:
     return None
 
 
+_LINE_ENDING_EXPLAIN_MAX_BYTES = 2_000_000
+
+
+def _line_ending_explained(
+    root: Path, indexed_ref: str, current_ref: str, path: str, recorded: str,
+) -> bool:
+    """Whether a recorded digest is a line-ending representation of an unchanged committed blob.
+
+    True only when the committed object at the indexed revision equals the object at the
+    current revision (Git says the committed bytes did not change), and the recorded digest
+    equals the digest of that blob's exact bytes or of its CRLF form. Anything else, including
+    an index built from working-tree bytes that no committed blob explains, is drift.
+    Binary and carriage-return-bearing blobs are compared only as exact bytes.
+    """
+    from .source_access import committed_file_entries, read_committed_blob
+
+    try:
+        before = committed_file_entries(root, indexed_ref, (path,))[path]
+        after = committed_file_entries(root, current_ref, (path,))[path]
+        if (before["status"] != "REGULAR_FILE" or after["status"] != "REGULAR_FILE"
+                or before["git_object"] != after["git_object"]):
+            return False
+        raw = read_committed_blob(
+            root, str(before["git_object"]), max_bytes=_LINE_ENDING_EXPLAIN_MAX_BYTES,
+        )
+    except ValueError:
+        return False
+    forms = {raw}
+    if b"\0" not in raw and b"\r" not in raw and b"\n" in raw:
+        forms.add(raw.replace(b"\n", b"\r\n"))
+    return any(hashlib.sha256(form).hexdigest() == recorded for form in forms)
+
+
 def audit_knowledge_sources(
     db_path: str | Path, *,
     repository: str, indexed_ref: str,
@@ -1124,6 +1157,10 @@ def audit_knowledge_sources(
             ("relation", r) for r in authored_relations
         ]
         digests: dict[str, str | None] = {}
+        # A byte mismatch whose committed blob is unchanged since the indexed revision
+        # is a checkout-representation difference, not source drift (see _line_ending_explained).
+        explained_memo: dict[str, bool] = {}
+        representation_explained: set[str] = set()
         # Source currency per claim, excluding the authored pack the record lives
         # in: a pack's own bytes are container provenance, not cited evidence.
         currency: dict[str, dict] = {}
@@ -1159,7 +1196,14 @@ def audit_knowledge_sources(
                     if actual is None:
                         missing.append(path)
                     elif actual != previous_hash:
-                        changed.append(path)
+                        if path not in explained_memo:
+                            explained_memo[path] = _line_ending_explained(
+                                root, indexed_ref, current_ref, path, previous_hash,
+                            )
+                        if explained_memo[path]:
+                            representation_explained.add(path)
+                        else:
+                            changed.append(path)
                 status = (
                     "source_missing_or_unsafe" if missing else
                     "source_changed" if changed else "unchanged_source_bytes"
@@ -1224,6 +1268,9 @@ def audit_knowledge_sources(
             "repository": repository, "indexed_ref": indexed_ref,
             "current_ref": current_ref, "record_count": len(records),
             "source_status_counts": totals,
+            # Digest mismatches explained by line endings of an unchanged committed blob; disclosed,
+            # not counted as drift.
+            "representation_explained_sources": sorted(representation_explained),
             "consequence_standing": consequence_standing(
                 authored_claims, authored_relations, currency=currency, limit=limit,
             ),
@@ -1247,6 +1294,7 @@ def audit_knowledge_sources(
                 "Unchanged files may contain stale interpretations; unindexed sources are NOT ASSESSED.",
                 "Changed source evidence requires inspection, not automatic invalidation.",
                 "Record-aware pack assessment is additive; it does not erase conservative byte drift.",
+                "A digest that differs only by line-ending representation of an unchanged committed blob is disclosed in representation_explained_sources, not reported as drift.",
             ],
             "semantic_truth_established": False, "action_authorized": False,
         }

@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import warnings
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -224,6 +225,11 @@ def verified_tracked_sources(repo_root: str | Path, target_ref: str) -> tuple[Pa
     context = inspect_worktree_context(root, target_ref)
     if not context["head_matches_indexed_ref"]:
         raise ValueError("target_ref does not equal the checked-out Git HEAD")
+    if context["hidden_index_flag_count"]:
+        raise ValueError(
+            "assume-unchanged or skip-worktree index entries hide working-tree bytes from Git: "
+            "source bytes cannot be pinned; use a temporary committed checkout"
+        )
     if not context["worktree_clean"]:
         raise ValueError("dirty or untracked worktree: source bytes cannot be pinned")
     tracked = set(_git(root, "ls-files", "-z").split("\0"))
@@ -278,20 +284,45 @@ def temporary_commit_checkout(repo_root: str | Path, target_ref: str) -> Iterato
     no_hooks = parent / "no-hooks"
     no_hooks.mkdir()
     checkout = parent / "checkout"
+    added = False
     try:
         _git(root, "-c", f"core.hooksPath={no_hooks}", "-c", "core.fsmonitor=false", *disabled,
              "worktree", "add", "--quiet", "--detach", str(checkout), target_ref, timeout=300)
+        added = True
         if _filtered_paths(checkout):
             raise ValueError("temporary checkout refused: target_ref assigns Git filters to tracked paths")
         yield checkout
-    finally:
-        # Remove only this worktree; a repository-wide prune could drop other
-        # worktrees' entries. An interrupted run leaves an entry Git lists as prunable.
+    except BaseException as exc:
+        # The operation's own failure is never replaced by a cleanup failure; the cleanup
+        # failure is attached to it as a note.
+        residue = _release_temporary_checkout(root, checkout if added else None, parent)
+        if residue is not None:
+            exc.add_note(f"temporary checkout cleanup also failed: {residue}")
+        raise
+    residue = _release_temporary_checkout(root, checkout, parent)
+    if residue is not None:
+        warnings.warn(f"temporary checkout cleanup failed: {residue}", RuntimeWarning, stacklevel=2)
+
+
+def _release_temporary_checkout(root: Path, checkout: Path | None, parent: Path) -> str | None:
+    """Remove only this operation's temporary worktree and directory; report what remains.
+
+    No repository-wide prune runs here, because it could drop other worktrees' entries.
+    Returns None when nothing remains, otherwise a description for the caller to surface.
+    """
+    problems: list[str] = []
+    if checkout is not None:
         try:
             _git(root, "worktree", "remove", "--force", str(checkout))
-        except ValueError:
-            pass
-        shutil.rmtree(parent, ignore_errors=True)
+        except ValueError as exc:
+            problems.append(f"git worktree remove failed for {checkout}: {exc}")
+    shutil.rmtree(parent, ignore_errors=True)
+    if parent.exists():
+        problems.append(f"temporary directory remains at {parent}")
+    if problems and checkout is not None:
+        problems.append("worktree metadata may remain; after the directory is gone, "
+                        "'git worktree prune' removes stale entries")
+    return "; ".join(problems) or None
 
 
 def committed_tree_paths(root: Path, ref: str) -> set[str]:
