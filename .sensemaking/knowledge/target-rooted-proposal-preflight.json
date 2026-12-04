@@ -64,7 +64,7 @@
         "assessed_ref": "ab056850f053c2165613a1bc6ee1ec8abb2d391d",
         "synthesis_basis": "Pass raw path arguments to the existing target-rooted contained proposal inspector, instead of prematurely validating existence or file type in invocation directory.",
         "value_hypothesis": "A development agent can mechanically preflight actual target-relative proposal and logical-destination paths against an explicitly chosen repository from a separate implementation checkout or other working directory, without redundant directory-dependent failures.",
-        "revisit_when": "Reconsider if actual target-relative validation differs by invocation directory, target-missing or unsafe files are accepted, or absolute/root-invoked preflight behavior changes.",
+        "revisit_when": "Reconsider if actual target-relative validation (file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py) differs by invocation directory, target-missing or unsafe files are accepted, or absolute/root-invoked preflight behavior changes.",
         "counterevidence": "Absolute paths or changing directory already provide a viable workaround. Only proposal-check argument validation is addressed; no cross-repository promotion, complete security guarantee, measured time saving or independent learning.",
         "claim_ceiling": "Actual repair of target-relative CLI path handling for one real detached review and one ordinary reviewed pack, on a fixed target with varied caller directories. No changed inspector semantics, measured time saving, complete security guarantee, independent cognition or new method adaptation.",
         "agent_owned": true
@@ -101,7 +101,7 @@
           "criterion": "Actual prior detached review preflight fails under old relative caller invocation; new relative/absolute and target/caller invocation payloads agree with old correct target invocation; actual ordinary pack and unsafe cases preserve guards.",
           "comparison_baseline": "Old producer/preflight with manual cd or contained absolute path.",
           "expected_observation": "Exact real target preflight from multiple caller directories, old failure reproduced, new target-missing/caller-present and unsafe/occupied paths refused.",
-          "would_change_decision_if": "Reconsider if actual target-relative validation differs by invocation directory, target-missing or unsafe files are accepted, or absolute/root-invoked preflight behavior changes.",
+          "would_change_decision_if": "Reconsider if actual target-relative validation (file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py) differs by invocation directory, target-missing or unsafe files are accepted, or absolute/root-invoked preflight behavior changes.",
           "cost_and_downside": "Minimal existing CLI boundary change; no validator or path policy change."
         },
         "assumptions": [
@@ -109,7 +109,7 @@
         ],
         "mechanism": "Pass raw path arguments to the existing target-rooted contained proposal inspector, instead of prematurely validating existence or file type in invocation directory.",
         "counterevidence": "Absolute paths or changing directory already provide a viable workaround. Only proposal-check argument validation is addressed; no cross-repository promotion, complete security guarantee, measured time saving or independent learning.",
-        "would_change_decision_if": "Reconsider if actual target-relative validation differs by invocation directory, target-missing or unsafe files are accepted, or absolute/root-invoked preflight behavior changes.",
+        "would_change_decision_if": "Reconsider if actual target-relative validation (file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py) differs by invocation directory, target-missing or unsafe files are accepted, or absolute/root-invoked preflight behavior changes.",
         "claim_ceiling": "Conditional criterion committed at 477c29ad before implementation."
       }
     },
