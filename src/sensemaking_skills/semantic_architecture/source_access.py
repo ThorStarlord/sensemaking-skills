@@ -248,7 +248,7 @@ def verified_tracked_sources(
     return root, tracked
 
 
-_CONVERSION_CHECK_ATTRIBUTES = ("text", "eol", "ident", "crlf", "working-tree-encoding")
+_CONVERSION_CHECK_ATTRIBUTES = ("text", "eol", "ident", "crlf", "working-tree-encoding", "filter")
 _EOL_RECORD = re.compile(r"i/(\S*)\s+w/(\S*)\s+attr/[^\t]*\t(.*)\Z", re.DOTALL)
 
 
@@ -260,7 +260,7 @@ def _witness_git(root: Path, args: list[str], stdin: bytes | None = None) -> byt
             capture_output=True, timeout=_WORKSPACE_GIT_TIMEOUT, check=False,
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
-        raise ValueError(f"representation check unavailable: {exc}") from exc
+        raise ValueError(f"representation check unavailable: {ascii(str(exc))}") from exc
     if proc.returncode:
         detail = proc.stderr.decode("utf-8", "replace").strip()
         raise ValueError(f"representation check failed: {ascii(detail)}")
@@ -271,11 +271,12 @@ def representation_witness(root: Path) -> dict[str, object]:
     """Whether each tracked file's working bytes are the representation this configuration checks out.
 
     Applies only to the plain configuration: no ``core.eol``, and no tracked path with an
-    ``eol``, ``ident``, ``crlf`` or ``working-tree-encoding`` attribute or a ``text`` attribute
-    other than unset. Under it, a checkout writes a text blob whose index line endings are all
-    LF as CRLF when ``core.autocrlf`` is true, and writes every other class unchanged; the
-    classes were observed for LF, CRLF, mixed, no-newline and binary content. Reads Git's index
-    entries and attribute metadata, not file bytes. A clean status cannot show a difference
+    ``eol``, ``ident``, ``crlf``, ``working-tree-encoding`` or ``filter`` attribute or a ``text``
+    attribute other than unset. Under it, a checkout writes a text blob whose index line endings
+    are all LF as CRLF when ``core.autocrlf`` is true, and writes every other class unchanged; the
+    classes were observed for LF, CRLF, mixed, no-newline and binary content. Index entries and
+    attribute metadata come from Git's index, and the working-tree line-ending classes come from
+    ``ls-files --eol``, which reads the working bytes. A clean status cannot show a difference
     from this rule, because status normalises line endings; this is the check that can.
 
     Returns ``status`` ``canonical`` or ``mismatch`` with counts and sample paths, or
@@ -314,11 +315,11 @@ def representation_witness(root: Path) -> dict[str, object]:
         text = found.get("text", "unspecified")
         if text not in ("unspecified", "unset") or any(
             found.get(name, "unspecified") != "unspecified"
-            for name in ("eol", "ident", "crlf", "working-tree-encoding")
+            for name in ("eol", "ident", "crlf", "working-tree-encoding", "filter")
         ):
             return {"status": "not_applicable", "reason": "conversion attributes are set on a tracked path",
                     "example_path": ascii(path)}
-    mismatched: list[str] = []
+    mismatched: set[str] = set()
     covered: set[str] = set()
     for record in _witness_git(root, ["ls-files", "--eol", "-z"]).split(b"\0"):
         if not record:
@@ -333,7 +334,7 @@ def representation_witness(root: Path) -> dict[str, object]:
         text_unset = attributes.get(path, {}).get("text") == "unset"
         expected = "crlf" if converts and not text_unset and index_class == "lf" else index_class
         if worktree_class != expected:
-            mismatched.append(path)
+            mismatched.add(path)
     if covered != regular_set:
         # A regular path without a line-ending record would be silently unwitnessed: refuse instead.
         raise ValueError(
