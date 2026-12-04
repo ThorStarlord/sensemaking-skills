@@ -225,10 +225,11 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                             "revision with --temporary-checkout"
                         )
                     if not (context["head_matches_indexed_ref"] and context["worktree_clean"]):
-                        raise ValueError(
-                            "active checkout is not a clean checkout of --target-ref" if stage == "before"
-                            else "active checkout changed while its snapshot was being built; retry"
-                        )
+                        if stage != "before":
+                            raise ValueError("active checkout changed while its snapshot was being built; retry")
+                        if not context["worktree_clean"]:
+                            raise ValueError("active checkout is dirty; index the committed revision with --temporary-checkout")
+                        raise ValueError("active checkout HEAD does not match --target-ref; use --temporary-checkout")
 
                 # Refuse a dirty checkout before reading it, and again if it moved meanwhile,
                 # as the workspace query path already does.
