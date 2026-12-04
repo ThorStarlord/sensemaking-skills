@@ -86,7 +86,32 @@ the prospective value of a better decision, option discovery, avoided rework,
 additional effort, uncertainty, retained complexity and transferability. Use no
 universal scalar score, automatic complementarity classifier or fixed recipe.
 
-### 3a. Methodological transfer — preserve the operation, adapt its conditions
+### 3a. Composition that opens a new intellectual activity
+
+When complementary operations already exist, ask which *receiving question*
+cannot be answered by their outputs in isolation without another meaningful
+transformation. Construct the joint intellectual result rather than merely
+bundle the outputs. Preserve each operand's identity, local interpretation,
+conditions and evidence ceiling. Use the domain's actual relations to join
+them; a shared word, local identifier, or abstract category may not suffice.
+
+A source-grounded scene inquiry illustrates the distinction: one-scene
+composition identifies external declarations, script bindings and configured
+resource properties. Cross-scene resource-role comparison can identify which
+selected scenes instantiate a common component and which nodes bind a common
+script with independently configured destinations. If filtering by the
+nominated target would drop a consequential counterpart, preserve that
+counterpart from the same source context rather than expand all relationships.
+Co-occurrence is not a mechanism, and no selected-scene result establishes
+global coverage or runtime reachability. This principle specializes to the
+receiving domain; it is not a universal graph or an obligatory report.
+
+The [actual receiving workpiece](../../../docs/normal-use/2026-12-04-generative-intellectual-composition-scene-resource-uses.md)
+shows the question changing the constructed source projection and the
+conditional method revision. A direct source read can be the stronger
+alternative; an authored revision is not independent learning evidence.
+
+### 3b. Methodological transfer — preserve the operation, adapt its conditions
 
 Use when a method or conditional lesson from an actual source domain or
 episode may change a target intellectual responsibility. Skip for routine
@@ -130,7 +155,7 @@ rather than silently revising the original or generalizing from one example.
 Use existing SCL, Method Adaptation/Trial and review surfaces when warranted.
 No independent transfer or causal benefit follows from a same-agent analogy.
 
-### 3b. Cognitive economy — allocate intellectual investment by consequence
+### 3c. Cognitive economy — allocate intellectual investment by consequence
 
 Use when several credible inquiry, composition or construction routes
 compete for effort, or repeated method delivery/analysis may undermine the
