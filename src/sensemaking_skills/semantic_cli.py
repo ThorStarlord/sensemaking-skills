@@ -39,7 +39,7 @@ _TEMPORARY_CHECKOUT_REFUSALS = (
     "dirty or untracked worktree: source bytes cannot be pinned",
     "target_ref does not equal the checked-out Git HEAD",
     # Prefix: the representation refusal carries counts and sample paths after this text.
-    "active checkout bytes are not in the representation this configuration would check out",
+    "working bytes are not in the representation this configuration would check out",
 )
 _TEMPORARY_CHECKOUT_HINT = (
     " (pass --temporary-checkout to read the committed revision from a temporary worktree)"

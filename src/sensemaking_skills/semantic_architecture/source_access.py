@@ -241,9 +241,9 @@ def verified_tracked_sources(
         witness = representation_witness(root)
         if witness["status"] == "mismatch":
             raise ValueError(
-                "active checkout bytes are not in the representation this configuration would check "
-                f"out ({witness['mismatch_count']} tracked files, first {ascii(witness['mismatched_paths'][:3])}); "
-                "the same commit would be indexed under a different digest: use a temporary committed checkout"
+                "working bytes are not in the representation this configuration would check out "
+                f"({witness['mismatch_count']} tracked files, first {ascii(witness['mismatched_paths'][:3])}); "
+                "the same commit would be indexed under a different digest"
             )
     return root, tracked
 
@@ -265,6 +265,18 @@ def _witness_git(root: Path, args: list[str], stdin: bytes | None = None) -> byt
         detail = proc.stderr.decode("utf-8", "replace").strip()
         raise ValueError(f"representation check failed: {ascii(detail)}")
     return proc.stdout
+
+
+def _git_bool(value: str) -> bool | None:
+    """Git's reading of a boolean config value; ``None`` when this check does not read it."""
+    lowered = value.strip().lower()
+    if lowered in {"", "false", "no", "off"}:
+        return False
+    if lowered in {"true", "yes", "on"}:
+        return True
+    if lowered.lstrip("+-").isdigit():  # Git reads any integer: zero is false, otherwise true
+        return int(lowered) != 0
+    return None
 
 
 def _unscoped_conversion_config(root: Path) -> dict[str, str]:
@@ -289,10 +301,12 @@ def _unscoped_conversion_config(root: Path) -> dict[str, str]:
     for line in proc.stdout.decode("utf-8", "replace").splitlines():
         key, sep, value = line.partition(" ")
         values[key.lower()] = value if sep else "true"  # a bare key means boolean true
-    if values.get("extensions.worktreeconfig", "").lower() in {"true", "yes", "on", "1"}:
+    worktree_flag = values.get("extensions.worktreeconfig")
+    if worktree_flag is not None and _git_bool(worktree_flag) is not False:
+        # Worktree-scoped values may apply and cannot be excluded without scope reporting.
         raise ValueError(
-            "representation check unavailable: worktree-scoped configuration cannot be excluded "
-            "on this Git version (scope reporting needs Git 2.26 or later)"
+            "representation check unavailable: worktree-scoped configuration may apply and cannot "
+            "be excluded without scope reporting"
         )
     return {key: value for key, value in values.items() if key != "extensions.worktreeconfig"}
 
@@ -320,7 +334,14 @@ def representation_witness(root: Path) -> dict[str, object]:
         values = _unscoped_conversion_config(root)
     if "core.eol" in values:
         return {"status": "not_applicable", "reason": "core.eol is set"}
-    converts = values.get("core.autocrlf", "").lower() in {"true", "yes", "on", "1"}
+    autocrlf = values.get("core.autocrlf")
+    if autocrlf is None or autocrlf.strip().lower() == "input":
+        converts = False  # input converts CRLF to LF on commit and writes LF on checkout
+    else:
+        parsed = _git_bool(autocrlf)
+        if parsed is None:
+            return {"status": "not_applicable", "reason": "core.autocrlf has a value this check does not read"}
+        converts = parsed
     # Regular files only, as the source reader accepts: symbolic links and submodules have no
     # line-ending representation to witness.
     regular: list[bytes] = []
