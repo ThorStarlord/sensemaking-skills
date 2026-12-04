@@ -1,13 +1,13 @@
 artifact_id: sensemaking_session_receipt
 schema_version: 1
 session_ref: 2026-12-04-generative-intellectual-integration
-state: in_progress
+state: final
 created_at: "2026-12-04T09:27:44Z"
-updated_at: "2026-12-04T09:27:44Z"
+updated_at: "2026-12-04T09:31:18Z"
 target_repository: ThorStarlord/sensemaking-skills
 source_identity:
   start_ref: 52bc61927125f07155ba3d19403068fa0818ddd1
-  end_ref: null
+  end_ref: 12ecb8472635579942a052c5a04d70619d7be015
   worktree_clean_at_end: null
 skill_identity:
   load_mode: manual_explicit_load
@@ -36,19 +36,70 @@ responsibilities:
   - id: R-2
     responsibility: "Extend detached composition to admit an explicitly authored full joint resolution with bounded divergent overlap."
     capability: ordinary_coding
-    status: in_progress
-    reason: "Require exact complete nominated non-knowledge overlap, preserve all exclusive source versions, independently rehearse three operands, report explicit resolution rather than infer synthesis. Do not add automatic merge or authority. Preserve existing disjoint and identical-shared behavior."
+    status: completed
+    reason: "Add explicit resolved-patch and resolved-path opt-ins. Require complete divergent non-knowledge overlap, unchanged exclusive source versions, common BASE and change kinds, and independently rehearse the three operands. Retain exact joint draft and per-path version identity; do not claim semantic preservation or transformed call occurrence equivalence."
+    artifact_refs: [src/sensemaking_skills/knowledge_intervention.py, src/sensemaking_skills/semantic_cli.py, docs/semantic-architecture/persistent-knowledge-cli.md, docs/cli-reference.md]
+    validation:
+      - command: "Exact source and scoped Git diff review of admission, captured operands, joint checks, output boundary and existing modes"
+        result: PASS
+      - command: "Local unit/synthetic tests and actual resolved composition CLI replay"
+        result: NOT_RUN
+  - id: R-3
+    responsibility: "Retain the integrated intellectual result, historical reconstruction and receiving recipe."
+    capability: using-sensemaking
+    status: completed
+    reason: "Record actual historical selected source identities and exact reconstructed shared text, alternatives, countercases and executable local replay recipe with explicit unexecuted status. Connect concurrent Atlas design and the fifth increment without claiming target implementation or new shared method."
+    artifact_refs: [docs/normal-use/2026-12-04-generative-intellectual-integration.md, docs/skill-system-intellectual-development.md]
+    validation:
+      - command: "Pinned source, added relative link targets (7 occurrences, zero missing), diff and claim ceiling review"
+        result: PASS
+      - command: "Canonical local receipt validator and independent Method Trial"
+        result: NOT_RUN
+  - id: R-4
+    responsibility: "Integrate the bounded new composition capability."
+    capability: strategic-sensemaking-loop
+    status: partial
+    reason: "Source-reviewed work committed on its feature branch. Canonical merge and hosted checks not yet observed at this receipt boundary."
     artifact_refs: []
-    validation: []
-findings: []
-open_questions: []
+    validation:
+      - command: "Canonical merge at receipt boundary"
+        result: NOT_RUN
+findings:
+  - id: F-1
+    statement: "The selected historical source slices share one divergent document but have two A-only and three B-only implementation files. The joint document text exactly equals the reconstructed B document plus the actual A suffix."
+    epistemic_status: OBSERVED
+    evidence_refs: [docs/normal-use/2026-12-04-generative-intellectual-integration.md]
+    disposition: resolved
+  - id: F-2
+    statement: "Explicit resolution mode preserves all exclusive file versions and BASE/change-kind correspondence while treating the overlapping output as an authored new decision rather than a mechanical semantic union."
+    epistemic_status: DERIVED
+    evidence_refs: [src/sensemaking_skills/knowledge_intervention.py, docs/semantic-architecture/persistent-knowledge-cli.md]
+    disposition: resolved
+  - id: F-3
+    statement: "A successful ordinary joint patch rehearsal alone does not establish exact correspondence to each prior independently prepared contribution. Direct rehearsal remains a valid cheaper alternative where that correspondence is irrelevant."
+    epistemic_status: DERIVED
+    evidence_refs: [docs/normal-use/2026-12-02-complementary-intervention-construction.md, docs/normal-use/2026-12-04-generative-intellectual-integration.md]
+    disposition: resolved
+open_questions:
+  - id: Q-1
+    question: "Does actual use of the explicit resolution mode on the retained historical source arrangement satisfy its expected mechanical result, including refused invalid variants and preserved independent scope?"
+    source: empirical
+    blocking: false
+    options: []
+    durable_ref: docs/normal-use/2026-12-04-generative-intellectual-integration.md
+  - id: Q-2
+    question: "Does a later independent agent use or adapt the integrated intellectual operations to create a more valuable substantive outcome?"
+    source: empirical
+    blocking: false
+    options: []
+    durable_ref: docs/skill-system-intellectual-development.md
 stop:
-  disposition: IN_PROGRESS
-  reason: "Continuing authorized bounded integrated construction."
+  disposition: INTERRUPTED
+  reason: "Finalize the reviewed bounded construction. Further composition modes have no warrant from this case; broader portfolio and independent qualification remain open."
 next:
-  warranted_responsibility: null
+  warranted_responsibility: "Recover integration evidence; exercise the existing integrated instruments on an independently valuable real endeavor. Prefer substantive realized results over further automatic capability proliferation."
   blocked_on: []
-persistence: pending
-claim_ceiling: "Same-agent source-grounded selection, historical text reconstruction and prospective source-level construction; no independent learning, new product execution, or target-repository mutation."
+persistence: committed
+claim_ceiling: "Actual historical source text comparison and retained source-level construction. No local validator, actual resolved CLI replay, independent agent, runtime compatibility, automatic semantic synthesis, target mutation or comparative cognitive improvement established."
 action_authorized_by_receipt: false
-immutable: false
+immutable: true
