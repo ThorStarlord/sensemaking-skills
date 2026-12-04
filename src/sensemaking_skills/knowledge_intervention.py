@@ -270,6 +270,7 @@ def compose_interventions(
     *, repo: str | Path, ref: str, patch_a: str | Path, patch_b: str | Path,
     output_path: str | Path, knowledge_packs_a: tuple[str, ...] = (),
     knowledge_packs_b: tuple[str, ...] = (), shared_paths: tuple[str, ...] = (),
+    resolved_patch: str | Path | None = None, resolved_paths: tuple[str, ...] = (),
     limit: int = 25,
     call_contract_focuses: tuple[str, ...] = (),
     include_unchanged_contract_consumers: bool = False,
@@ -278,7 +279,10 @@ def compose_interventions(
     """Construct a third candidate from two explicitly complementary patches.
 
     Disjoint-file union remains the default. Explicit identical non-pack
-    overlaps may be retained once; divergent file contents are never merged.
+    overlaps may be retained once. An explicit full joint patch may resolve
+    nominated divergent non-pack overlaps; the agent authors that patch,
+    and every exclusive contribution must still be preserved byte-for-byte.
+    No textual merge or semantic preservation is inferred.
     An independently incomplete knowledge proposal can become admissible
     in a joint configuration; no side's preflight is inherited by the union.
     """
@@ -303,6 +307,16 @@ def compose_interventions(
                    or path.casefold().startswith(".sensemaking/knowledge/")
                    for path in shared_paths)):
         raise ValueError("shared paths require distinct literal non-knowledge file paths")
+
+    resolution_mode = resolved_patch is not None
+    if resolution_mode != bool(resolved_paths) or (resolution_mode and shared_paths):
+        raise ValueError("explicit resolution requires --resolved-patch and --resolved-path, without shared paths")
+    if (len(resolved_paths) > _MAX_FILES
+            or len({path.casefold() for path in resolved_paths}) != len(resolved_paths)
+            or any(not _literal_path(path)
+                   or path.casefold().startswith(".sensemaking/knowledge/")
+                   for path in resolved_paths)):
+        raise ValueError("resolved paths require distinct literal non-knowledge file paths")
 
     packs = knowledge_packs_a + knowledge_packs_b
     if (len(packs) > _MAX_FILES
@@ -330,7 +344,10 @@ def compose_interventions(
     # Preserve the captured patch bytes in the disjoint case; only a
     # separating newline may be supplied. Explicit overlap instead requires
     # a verified Git-generated exclusive partition below.
-    combined = left + (b"" if left.endswith(b"\n") else b"\n") + right
+    combined = (
+        _read_patch(Path(resolved_patch).expanduser()) if resolved_patch is not None
+        else left + (b"" if left.endswith(b"\n") else b"\n") + right
+    )
     if not shared_paths and len(combined) > _MAX_PATCH_BYTES:
         raise ValueError("combined patch exceeds the 256 KiB bound")
 
@@ -373,16 +390,30 @@ def compose_interventions(
         if a["repository"] != b["repository"]:
             raise ValueError("component rehearsal repository identity disagrees")
         overlap = set(files_a) & set(files_b)
-        if not shared_paths and (set(path.casefold() for path in files_a)
+        if not shared_paths and not resolution_mode and (set(path.casefold() for path in files_a)
                                  & set(path.casefold() for path in files_b)):
             raise ValueError("composition requires disjoint file paths; author an explicit merged patch instead")
-        if overlap != set(shared_paths):
-            raise ValueError("nominated shared paths must equal the complete exact overlap")
+        nominated_overlap = set(resolved_paths if resolution_mode else shared_paths)
+        if overlap != nominated_overlap:
+            raise ValueError(
+                "nominated resolved paths must equal the complete exact overlap" if resolution_mode
+                else "nominated shared paths must equal the complete exact overlap"
+            )
         expected = {**files_a, **files_b}
         if (len(expected) > _MAX_FILES
                 or len({path.casefold() for path in expected}) != len(expected)):
             raise ValueError("combined patch requires at most eight distinct non-ambiguous paths")
-        if overlap:
+        if resolution_mode:
+            # Each nominated overlap is a genuine divergent source version
+            # of the same BASE file (or the same absent BASE entry).
+            # Identical overlap belongs to the existing shared-path mode.
+            if any(files_a[path][key] != files_b[path][key]
+                   for path in overlap for key in ("before_sha256", "change_kind")):
+                raise ValueError("resolved paths must agree on BASE bytes and change kind")
+            if any(files_a[path]["after_sha256"] == files_b[path]["after_sha256"]
+                   for path in overlap):
+                raise ValueError("resolved paths must have divergent component source versions")
+        elif overlap:
             a_only = set(files_a) - overlap
             b_only = sorted(set(files_b) - overlap)
             if not a_only or not b_only:
@@ -408,12 +439,30 @@ def compose_interventions(
         if (joint["repository"] != a["repository"] or set(actual) != set(expected)
                 or any(actual[path][key] != expected[path][key]
                        for path in expected
-                       for key in ("before_sha256", "after_sha256", "change_kind"))):
-            raise ValueError("combined rehearsal did not preserve component source versions")
+                       for key in (("before_sha256", "change_kind")
+                                   if resolution_mode and path in overlap
+                                   else ("before_sha256", "after_sha256", "change_kind")))):
+            raise ValueError(
+                "resolved rehearsal must preserve the complete path union, BASE and exclusive source versions"
+                if resolution_mode else "combined rehearsal did not preserve component source versions"
+            )
+        # The occurrence comparator requires byte-identical contributed files.
+        # It can still compare declaration observations, but a resolved file
+        # is not a same-source call witness, even if one side was chosen.
+        matched_a = {path: row for path, row in files_a.items()
+                     if not resolution_mode or path not in overlap}
+        matched_b = {path: row for path, row in files_b.items()
+                     if not resolution_mode or path not in overlap}
         component_contract_comparison = ({
-            "a_to_joint": compare_component_contracts(a, joint, call_contract_focuses, files_a, actual),
-            "b_to_joint": compare_component_contracts(b, joint, call_contract_focuses, files_b, actual),
+            "a_to_joint": compare_component_contracts(a, joint, call_contract_focuses, matched_a, actual),
+            "b_to_joint": compare_component_contracts(b, joint, call_contract_focuses, matched_b, actual),
+            **({"excluded_resolved_paths": sorted(overlap)} if resolution_mode else {}),
         } if compare_component_call_contracts else None)
+
+    def origin(path: str) -> str:
+        if path in overlap:
+            return "RESOLVED" if resolution_mode else "SHARED"
+        return "A" if path in files_a else "B" if path in files_b else "UNCHANGED_BASE"
 
     def preflight(report: dict) -> str:
         if "candidate_knowledge_set" in report:
@@ -431,11 +480,9 @@ def compose_interventions(
         checked = joint.get("candidate_knowledge_set") or joint["candidate_knowledge"]
         groups: dict[str, list[str]] = {"A": [], "B": [], "UNCHANGED_BASE": []}
         if overlap:
-            groups["SHARED"] = []
+            groups["RESOLVED" if resolution_mode else "SHARED"] = []
         for path in sorted(set(checked["validation"]["local_evidence_paths_checked"])):
-            origin = ("SHARED" if path in overlap else "A" if path in files_a
-                      else "B" if path in files_b else "UNCHANGED_BASE")
-            groups[origin].append(path)
+            groups[origin(path)].append(path)
         evidence_origins = {
             "status": "OBSERVED_PATH_ORIGINS",
             "groups": {
@@ -460,10 +507,28 @@ def compose_interventions(
         "component_preflight": {"a": preflight(a), "b": preflight(b)},
         "joint_preflight": validation, "python_syntax_failed_paths": syntax_failed,
         "joint_evidence_origins": evidence_origins,
-        "source_versions_verified": True,
-        **({"shared_paths": sorted(overlap)} if overlap else {}),
+        "source_versions_verified": not resolution_mode,
+        **({"shared_paths": sorted(overlap)} if overlap and not resolution_mode else {}),
+        **({"resolution": {
+            "mode": "EXPLICIT_AUTHORED_JOINT_PATCH",
+            "exclusive_source_versions_verified": True,
+            "paths": [
+                {"path": path, "base_sha256": actual[path]["before_sha256"],
+                 "a_sha256": files_a[path]["after_sha256"],
+                 "b_sha256": files_b[path]["after_sha256"],
+                 "resolved_sha256": actual[path]["after_sha256"],
+                 "change_kind": actual[path]["change_kind"],
+                 "resolved_version": (
+                     "A" if actual[path]["after_sha256"] == files_a[path]["after_sha256"]
+                     else "B" if actual[path]["after_sha256"] == files_b[path]["after_sha256"]
+                     else "NEW"
+                 )}
+                for path in sorted(overlap)
+            ],
+            "semantic_preservation_established": False,
+        }} if resolution_mode else {}),
         "path_origins": [
-            {"path": path, "component": "SHARED" if path in overlap else "A" if path in files_a else "B",
+            {"path": path, "component": origin(path),
              "before_sha256": row["before_sha256"], "after_sha256": row["after_sha256"]}
             for path, row in sorted(actual.items())
         ],
@@ -473,15 +538,21 @@ def compose_interventions(
         "active_checkout_changed": False, "candidate_bytes_indexed": False,
         "semantic_truth_established": False, "action_authorized": False,
         "limits": [
-            ("Explicit shared non-knowledge file versions retained once; no same-file divergent merge, compatibility proof, automatic design selection or semantic synthesis."
+            ("Explicit authored joint resolution, not automatic merge, compatibility proof or semantic synthesis."
+             if resolution_mode else
+             "Explicit shared non-knowledge file versions retained once; no same-file divergent merge, compatibility proof, automatic design selection or semantic synthesis."
              if overlap else
              "Explicit disjoint-file union, not same-file merge, compatibility proof, automatic design selection or semantic synthesis."),
-            "Three independently admitted disposable rehearsals on one exact BASE; the joint patch must preserve every component source version. Component preflights do not establish joint validity.",
-            *(["Shared paths must equal the full overlap and have identical before/after bytes and change kinds, with a distinct contribution from each side. B-only patch bytes are extracted from an additional independently verified disposable index; the original B operand remains separately reported. SHARED is exact source origin, not semantic independence or suitability for retention."] if overlap else []),
+            ("Three independently admitted disposable rehearsals on one exact BASE; the joint patch preserves all exclusive component source versions and all BASE versions/change kinds. Component preflights do not establish joint validity."
+             if resolution_mode else
+             "Three independently admitted disposable rehearsals on one exact BASE; the joint patch must preserve every component source version. Component preflights do not establish joint validity."),
+            *(["Resolved paths must equal the complete divergent non-knowledge overlap. A/B/NEW compare exact resulting bytes, not contribution semantics. RESOLVED means the supplied joint patch determines the version, not that both intents are preserved. Identical overlap must use the existing shared-path mode. No mixed shared/resolved mode."] if resolution_mode else []),
+            *(["Shared paths must equal the full overlap and have identical before/after bytes and change kinds, with a distinct contribution from each side. B-only patch bytes are extracted from an additional independently verified disposable index; the original B operand remains separately reported. SHARED is exact source origin, not semantic independence or suitability for retention."] if overlap and not resolution_mode else []),
             "Source-only structural mode excludes knowledge changes. Nominated knowledge packs are preflighted jointly in the combined configuration. A failing component preflight alone does not forbid a mechanically valid joint candidate.",
             "Publication requires successful joint application, exact path/source correspondence, no changed Python syntax failure and mechanically valid joint knowledge preflight when requested. These are limited mechanical observations, not a whole build or runtime check.",
             "Joint evidence origins partition only the successful preflight's checked local paths by the exact changed-file scope, with up to limit paths per group. Unchanged BASE means not changed by either component, not stale or insufficient; no claim-specific authority, behavioral or semantic adequacy is established.",
             *(["Optional component contract comparison independently nominates the same declaration focuses in A, B and the joint overlay. Matches align only uniquely reported candidate calls in byte-identical contributed paths; unmatched, unavailable and ambiguous counts concern reported witnesses, not completeness. Changed assessments are syntactic declaration-shape observations, not semantic compatibility, runtime binding or publication gates."] if compare_component_call_contracts else []),
+            *(["All resolved paths are excluded from same-source occurrence matching; declaration observations remain compared."] if resolution_mode and compare_component_call_contracts else []),
             ("Contract evidence concerns each independently rehearsed overlay, not inferred runtime compatibility. Git objects may remain in the shared store; no target execution, active-checkout application, reviewed admission, commit, merge or release is authorized."
              if compare_component_call_contracts else
              "Optional contract evidence concerns the combined overlay, not inferred runtime compatibility. Git objects may remain in the shared store; no target execution, active-checkout application, reviewed admission, commit, merge or release is authorized."),
