@@ -274,10 +274,10 @@ def _git_bool(value: str) -> bool | None:
         return False
     if lowered in {"true", "yes", "on"}:
         return True
-    # Decimal integers only: Git also reads hex and k/m/g suffixes, which are not read here and
-    # give None (not_applicable for core.autocrlf; refusal for extensions.worktreeConfig).
+    # Decimal integers only; hex and k/m/g suffixes give None. The non-zero test avoids int(),
+    # which raises above CPython's default digit limit.
     if re.fullmatch(r"[+-]?[0-9]+", lowered):
-        return int(lowered) != 0
+        return lowered.lstrip("+-").strip("0") != ""
     return None
 
 
