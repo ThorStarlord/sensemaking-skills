@@ -73,14 +73,14 @@ Fingerprints below are the first 12 hex digits.
 2. `temporary_commit_checkout` (source_access.py) reports cleanup residue. Success emits `RuntimeWarning`; failure attaches a note to the operation's own exception. Only the worktree this call created is removed; no prune runs.
 3. `audit_knowledge_sources` (knowledge_store.py) explains a digest mismatch as line-ending representation only when the committed object is identical at the indexed and current revisions (literal object lookup) and both the recorded digest and the digest of the bytes read now are digests of that blob's exact bytes or its CRLF form. The explanation memo is keyed by path and recorded digest. The explanation is disclosed in `representation_explained_sources`.
 4. `temporary_commit_checkout` (source_access.py) creates the temporary tree with `core.sparseCheckout=false`. Before this, a sparse repository's temporary tree held only the materialized paths, so a snapshot of it silently covered less than the commit (observed: a two-path sparse repository materialized one path).
-5. The hidden-entry predicate also sets the dirty flag in `campaigns/target_snapshot.py` and `worktree_clean` in `semantic_architecture/stewardship_validation.py`. `hidden_index_flag_paths` reads with the pathspec `:/`, so it covers the whole repository from any subdirectory (observed: a subdirectory argument previously returned no entries).
+5. `hidden_index_flag_paths` reads with the pathspec `:/`, so it covers the whole repository from any subdirectory (observed: a subdirectory argument previously returned no entries). `worktree_clean` in `semantic_architecture/stewardship_validation.py` also treats hidden entries as not clean. The Campaign target snapshot's `dirty` flag is deliberately unchanged: its digest already hashes hidden bytes, and changing the flag would change `snapshot_sha256` and drift every historical Campaign bound to such a repository. This is an owner decision, left open.
 
 ## 8. Performance and compatibility
 
-- No identity format, stored value or snapshot schema changed. Existing indexes and committed notes are not reinterpreted.
+- No identity format or snapshot schema changed. No existing stored value is rewritten or reinterpreted, and Campaign target snapshots keep their `dirty` flag (section 7, item 5).
 - The new read costs one `ls-files -v` process per inspection (O8). The clean fast path is unchanged for repositories without hidden entries.
 - `knowledge-build` now refuses a dirty active checkout before reading it rather than after. The outcome is the same refusal, with a clearer reason.
-- Only sparse repositories change result: the active path refuses a sparse checkout, and the temporary tree of such a repository is complete instead of partial. Non-sparse repositories are unaffected.
+- Repositories with no assume-unchanged or skip-worktree entries are unaffected. A repository with such entries is refused by the active-checkout knowledge build and verified-source paths, and reports `worktree_clean` false in stewardship validation output. A sparse checkout is one such repository. Its temporary tree is now complete rather than partial, so it is a full checkout and costs more time and disk than before.
 - Audit reads blobs only for paths whose digests mismatch.
 - `inspect_worktree_context` gains `hidden_index_flag_count`; `changed_paths_since_indexed_ref` gains `unverified_hidden_index_paths`. Both are additive.
 

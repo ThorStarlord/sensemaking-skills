@@ -285,14 +285,12 @@ def temporary_commit_checkout(repo_root: str | Path, target_ref: str) -> Iterato
     no_hooks = parent / "no-hooks"
     no_hooks.mkdir()
     checkout = parent / "checkout"
-    added = False
     try:
         # core.sparseCheckout=false: a sparse setting would leave excluded paths absent, so the
         # temporary tree would not be the committed tree. The checkout must hold every path.
         _git(root, "-c", f"core.hooksPath={no_hooks}", "-c", "core.fsmonitor=false",
              "-c", "core.sparseCheckout=false", *disabled,
              "worktree", "add", "--quiet", "--detach", str(checkout), target_ref, timeout=300)
-        added = True
         if _filtered_paths(checkout):
             raise ValueError("temporary checkout refused: target_ref assigns Git filters to tracked paths")
         yield checkout
@@ -300,40 +298,50 @@ def temporary_commit_checkout(repo_root: str | Path, target_ref: str) -> Iterato
         # The operation's own failure is never replaced by a cleanup failure; the cleanup
         # failure is attached to it as a note. A failed add may still have left a registration
         # and a directory, so removal is always attempted.
-        residue = _release_temporary_checkout(root, checkout, parent, expected=added)
+        residue = _release_temporary_checkout(root, checkout, parent)
         if residue is not None:
             exc.add_note(f"temporary checkout cleanup also failed: {residue}")
         raise
-    residue = _release_temporary_checkout(root, checkout, parent, expected=True)
+    residue = _release_temporary_checkout(root, checkout, parent)
     if residue is not None:
         warnings.warn(f"temporary checkout cleanup failed: {residue}", RuntimeWarning, stacklevel=2)
 
 
-def _release_temporary_checkout(
-    root: Path, checkout: Path, parent: Path, *, expected: bool,
-) -> str | None:
+def _release_temporary_checkout(root: Path, checkout: Path, parent: Path) -> str | None:
     """Remove only this operation's temporary worktree and directory; report what remains.
 
-    `expected` is True when `worktree add` succeeded; a failure of removal is then residue. When
-    the add failed, a removal failure is residue only if a directory was left behind.
-    No repository-wide prune runs here, because it could drop other worktrees' entries.
+    A failed removal is residue only while Git still lists the checkout as a worktree, so a
+    failed add that left a directory but no registration is not reported. No repository-wide
+    prune runs here, because it could drop other worktrees' entries.
     Returns None when nothing remains, otherwise a description for the caller to surface.
     """
-    problems: list[str] = []
-    worktree_problem: str | None = None
+    removal_error: str | None = None
     try:
         _git(root, "worktree", "remove", "--force", str(checkout))
     except ValueError as exc:
-        if expected or checkout.exists():
-            worktree_problem = f"git worktree remove failed for {checkout}: {exc}"
+        removal_error = str(exc)
     shutil.rmtree(parent, ignore_errors=True)
+    problems: list[str] = []
     if parent.exists():
         problems.append(f"temporary directory remains at {parent}")
-    if worktree_problem is not None:
-        problems.append(worktree_problem)
+    if removal_error is not None and _listed_as_worktree(root, checkout):
+        problems.append(f"git worktree remove failed for {checkout}: {removal_error}")
         problems.append("worktree metadata may remain; after the directory is gone, "
                         "'git worktree prune' removes stale entries")
     return "; ".join(problems) or None
+
+
+def _listed_as_worktree(root: Path, checkout: Path) -> bool:
+    """Whether Git still lists `checkout` as a worktree; True when that cannot be established."""
+    try:
+        listing = _git(root, "worktree", "list", "--porcelain")
+    except ValueError:
+        return True
+    wanted = os.path.normcase(os.path.normpath(str(checkout)))
+    return any(
+        os.path.normcase(os.path.normpath(line[len("worktree "):])) == wanted
+        for line in listing.splitlines() if line.startswith("worktree ")
+    )
 
 
 def committed_tree_paths(root: Path, ref: str) -> set[str]:

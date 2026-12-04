@@ -1200,12 +1200,16 @@ def audit_knowledge_sources(
                     if actual is None:
                         missing.append(path)
                     elif actual != previous_hash:
-                        memo_key = (path, previous_hash)
-                        if memo_key not in explained_memo:
-                            explained_memo[memo_key] = _line_ending_explained(
-                                root, indexed_ref, current_ref, path, previous_hash, actual,
-                            )
-                        if explained_memo[memo_key]:
+                        # A stored digest that is not a string cannot be a line-ending form: drift.
+                        explained = False
+                        if isinstance(previous_hash, str):
+                            memo_key = (path, previous_hash)
+                            if memo_key not in explained_memo:
+                                explained_memo[memo_key] = _line_ending_explained(
+                                    root, indexed_ref, current_ref, path, previous_hash, actual,
+                                )
+                            explained = explained_memo[memo_key]
+                        if explained:
                             representation_explained.add(path)
                         else:
                             changed.append(path)
