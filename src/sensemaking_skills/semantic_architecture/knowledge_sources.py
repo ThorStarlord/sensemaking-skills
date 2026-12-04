@@ -427,7 +427,9 @@ def build_knowledge_snapshot(
         # The caller has just observed this exact checkout clean at target_ref.
         root, tracked = checkout_snapshot
     else:
-        root, tracked = verified_tracked_sources(repo_root, target_ref)
+        # The representation witness applies only to a snapshot built from the active checkout:
+        # a clean status cannot show that its bytes differ from this configuration's checkout.
+        root, tracked = verified_tracked_sources(repo_root, target_ref, representation=True)
     # The validated source boundary is one exact clean checkout. Retain only
     # path/digest entries during this build; no reuse across builds or revisions.
     fingerprint_memo: dict[Path, str] = {}

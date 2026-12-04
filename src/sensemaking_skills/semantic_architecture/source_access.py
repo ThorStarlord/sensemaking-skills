@@ -21,7 +21,7 @@ from contextvars import ContextVar
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from .committed_source import CommittedSourceView
+from .committed_source import CommittedSourceUnsupported, CommittedSourceView, _conversion_config
 
 from .worktree_context import (
     GitReadError, _configured_external_filters, guarded_git_text, inspect_worktree_context,
@@ -212,7 +212,9 @@ def commit_ancestry_status(root: Path, ancestor: str, descendant: str) -> str:
 
 
 
-def verified_tracked_sources(repo_root: str | Path, target_ref: str) -> tuple[Path, set[str]]:
+def verified_tracked_sources(
+    repo_root: str | Path, target_ref: str, *, representation: bool = False,
+) -> tuple[Path, set[str]]:
     """Fail closed unless target is exactly clean committed Git source bytes."""
     root = Path(repo_root).resolve()
     if not re.fullmatch(r"[0-9a-f]{40}", target_ref):
@@ -235,7 +237,110 @@ def verified_tracked_sources(repo_root: str | Path, target_ref: str) -> tuple[Pa
         raise ValueError("dirty or untracked worktree: source bytes cannot be pinned")
     tracked = set(_git(root, "ls-files", "-z").split("\0"))
     tracked.discard("")
+    if representation:
+        witness = representation_witness(root)
+        if witness["status"] == "mismatch":
+            raise ValueError(
+                "active checkout bytes are not in the representation this configuration would check "
+                f"out ({witness['mismatch_count']} tracked files, first {ascii(witness['mismatched_paths'][:3])}); "
+                "the same commit would be indexed under a different digest: use a temporary committed checkout"
+            )
     return root, tracked
+
+
+_CONVERSION_CHECK_ATTRIBUTES = ("text", "eol", "ident", "crlf", "working-tree-encoding")
+_EOL_RECORD = re.compile(r"i/(\S*)\s+w/(\S*)\s+attr/[^\t]*\t(.*)\Z", re.DOTALL)
+
+
+def _witness_git(root: Path, args: list[str], stdin: bytes | None = None) -> bytes:
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0"}
+    try:
+        proc = subprocess.run(
+            ["git", "-c", "core.fsmonitor=false", *args], cwd=str(root), env=env, input=stdin,
+            capture_output=True, timeout=_WORKSPACE_GIT_TIMEOUT, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ValueError(f"representation check unavailable: {exc}") from exc
+    if proc.returncode:
+        raise ValueError(
+            f"representation check failed: {proc.stderr.decode('utf-8', 'replace').strip()}"
+        )
+    return proc.stdout
+
+
+def representation_witness(root: Path) -> dict[str, object]:
+    """Whether each tracked file's working bytes are the representation this configuration checks out.
+
+    Applies only to the plain configuration: no ``core.eol``, and no tracked path with an
+    ``eol``, ``ident``, ``crlf`` or ``working-tree-encoding`` attribute or a ``text`` attribute
+    other than unset. Under it, a checkout writes a text blob whose index line endings are all
+    LF as CRLF when ``core.autocrlf`` is true, and writes every other class unchanged; the
+    classes were observed for LF, CRLF, mixed, no-newline and binary content. Reads Git's index
+    entries and attribute metadata, not file bytes. A clean status cannot show a difference
+    from this rule, because status normalises line endings; this is the check that can.
+
+    Returns ``status`` ``canonical`` or ``mismatch`` with counts and sample paths, or
+    ``not_applicable`` with a reason (no claim is made, and the caller keeps its behaviour).
+    Raises ``ValueError`` when Git cannot answer; the caller must refuse then.
+    """
+    try:
+        values = _conversion_config(root)
+    except CommittedSourceUnsupported as exc:
+        raise ValueError(f"representation check unavailable: {exc}") from exc
+    if "core.eol" in values:
+        return {"status": "not_applicable", "reason": "core.eol is set"}
+    converts = values.get("core.autocrlf", "").lower() in {"true", "yes", "on", "1"}
+    # Regular files only, as the source reader accepts: symbolic links and submodules have no
+    # line-ending representation to witness.
+    regular: list[bytes] = []
+    for record in _witness_git(root, ["ls-files", "-s", "-z"]).split(b"\0"):
+        meta, _, path = record.partition(b"\t")
+        if path and meta.split(b" ", 1)[0] in (b"100644", b"100755"):
+            regular.append(path)
+    if not regular:
+        return {"status": "canonical", "checked_count": 0, "mismatch_count": 0, "mismatched_paths": []}
+    regular_set = {path.decode("utf-8", "surrogateescape") for path in regular}
+    attrs_raw = _witness_git(
+        root, ["check-attr", "-z", "--stdin", *_CONVERSION_CHECK_ATTRIBUTES],
+        stdin=b"\0".join(regular) + b"\0",
+    )
+    fields = attrs_raw.split(b"\0")
+    attributes: dict[str, dict[str, str]] = {}
+    for position in range(0, len(fields) - 2, 3):
+        path = fields[position].decode("utf-8", "surrogateescape")
+        attributes.setdefault(path, {})[fields[position + 1].decode("ascii", "replace")] = (
+            fields[position + 2].decode("utf-8", "surrogateescape")
+        )
+    for path, found in attributes.items():
+        text = found.get("text", "unspecified")
+        if text not in ("unspecified", "unset") or any(
+            found.get(name, "unspecified") != "unspecified"
+            for name in ("eol", "ident", "crlf", "working-tree-encoding")
+        ):
+            return {"status": "not_applicable", "reason": "conversion attributes are set on a tracked path",
+                    "example_path": ascii(path)}
+    mismatched: list[str] = []
+    checked = 0
+    for record in _witness_git(root, ["ls-files", "--eol", "-z"]).split(b"\0"):
+        if not record:
+            continue
+        match = _EOL_RECORD.match(record.decode("utf-8", "surrogateescape"))
+        if match is None:
+            raise ValueError("representation check unavailable: unexpected ls-files --eol output")
+        index_class, worktree_class, path = match.group(1), match.group(2), match.group(3)
+        if path not in regular_set:
+            continue
+        checked += 1
+        text_unset = attributes.get(path, {}).get("text") == "unset"
+        expected = "crlf" if converts and not text_unset and index_class == "lf" else index_class
+        if worktree_class != expected:
+            mismatched.append(path)
+    return {
+        "status": "mismatch" if mismatched else "canonical",
+        "checked_count": checked,
+        "mismatch_count": len(mismatched),
+        "mismatched_paths": sorted(mismatched)[:20],
+    }
 
 
 def _filtered_paths(checkout: Path) -> list[str]:

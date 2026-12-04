@@ -90,7 +90,7 @@ Closed as resolved within its original scope (resolving commit `bf7a3b3d`, #1199
 
 ## 10. Next responsibility
 
-The representation witness for the active fast path (O4). Candidate: a single `git ls-files --eol` read to confirm each clean tracked text file is in the representation the local configuration would check out, falling back to the committed view otherwise. The routing failure mode is speed, not correctness, so it can be measured before any identity change. This is the smallest step toward alternative E and does not require the migration in section 5.
+The representation witness for the active fast path (O4), taken up in [the representation-witness note](2026-12-04-representation-witness.md). It reads Git's line-ending classes once, applies only to the plain configuration, and refuses a mismatched active build with the temporary-checkout route instead of routing automatically. The committed-view fallback that this section first proposed was not taken, because it changes the acquisition label. This is the smallest step toward alternative E and does not require the migration in section 5.
 
 ## 11. Tests, checks and limits
 
