@@ -1,0 +1,190 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "poss:experiential-revisit-event-observation",
+      "kind": "opportunity",
+      "statement": "A possibility whose revisit condition names an authentic experiential event, such as an independent agent using a plan, can cite the observation claim that records that event. A later reviewer then sees whether the event has been recorded since the prior revision, without treating the record as a judgment that the condition was met.",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:docs/normal-use/2026-12-01-prospective-possibility-revisit.md",
+        "file:docs/normal-use/2026-12-03-pre-commit-revisit-sweep.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "concept": "ProductPossibility",
+        "title": "Experiential revisit conditions as recorded events",
+        "origin": {
+          "ref": "artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+          "date": "2026-12-03",
+          "author": "active Claude Code coding agent"
+        },
+        "dimensions": {
+          "alignment": {
+            "value": "ALIGNED",
+            "basis": "ADR 0038 and the value-directed construction note prioritise recording consequential evidence over adding evaluators."
+          },
+          "ambition": {
+            "value": "MODEST",
+            "basis": "Reuses the existing observation and revisit surfaces; adds no evaluator and no event store."
+          },
+          "horizon": {
+            "value": "NEAR",
+            "basis": "Observation claims and revisit conditions already exist in the reviewed store."
+          },
+          "realization": {
+            "value": "HYPOTHETICAL",
+            "basis": "No producer or reviewer for experiential event records has been built. The need was found by the store-wide revisit sweep, where seven conditions with no structured reference are experiential by design.",
+            "establishment": "inferred"
+          }
+        },
+        "disposition_history": [
+          {
+            "value": "EXPLORATORY",
+            "date": "2026-12-03",
+            "authority": "agent-authored synthesis under current delegated mission",
+            "source": "artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+            "rationale": "After the store-wide revisit sweep, most NOT_ASSESSED results come from conditions with no structured reference. Seven of those are experiential, such as an independent agent using a plan or a later session reading records. A file, symbol or claim reference cannot check them. The focus comparison leaves claim references NOT ASSESSED, and only one opportunity uses one, so a claim-reference evaluator would reach almost no conditions. Observation claims already record events against opportunities, so the open question is whether a later reviewer can see the record beside its condition."
+          }
+        ],
+        "assessed_ref": "5a35e625573eca437a250f8d58ca2f92b2bf9913",
+        "synthesis_basis": "After the store-wide revisit sweep, most NOT_ASSESSED results come from conditions with no structured reference. Seven of those are experiential, such as an independent agent using a plan or a later session reading records. A file, symbol or claim reference cannot check them. The focus comparison leaves claim references NOT ASSESSED, and only one opportunity uses one, so a claim-reference evaluator would reach almost no conditions. Observation claims already record events against opportunities, so the open question is whether a later reviewer can see the record beside its condition.",
+        "value_hypothesis": "A later reviewer can see whether an experiential revisit event was recorded since the prior revision, instead of leaving those seven conditions silently unassessed.",
+        "revisit_when": "A later real revisit reads an experiential event record and either uses it to reconsider a retained opportunity or finds such records uninformative; or file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py changes how claim references are handled.",
+        "counterevidence": "Only seven of the thirty-three opportunities with a revisit condition are experiential in this way. Observation records are authored by the same agent that uses them, so a record is not independent evidence that the event occurred.",
+        "claim_ceiling": "Hypothetical successor of the store-wide revisit sweep. No record mechanism, event reviewer, claim-reference evaluation, independent use or decision effect is established.",
+        "agent_owned": true
+      }
+    },
+    {
+      "id": "conseq:experiential-revisit-event-observation-value",
+      "kind": "hypothesis",
+      "statement": "A later reviewer can see whether an experiential revisit event was recorded since the prior revision, instead of leaving those seven conditions silently unassessed.",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:docs/normal-use/2026-12-01-prospective-possibility-revisit.md",
+        "file:docs/normal-use/2026-12-03-pre-commit-revisit-sweep.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "concept": "ConsequenceHypothesis",
+        "source_possibility": "poss:experiential-revisit-event-observation",
+        "category": "benefit",
+        "analysis_ref": "artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+        "source_revision": "5a35e625573eca437a250f8d58ca2f92b2bf9913",
+        "origin": {
+          "ref": "artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+          "date": "2026-12-03",
+          "author": "active Claude Code coding agent"
+        },
+        "value_frame": {
+          "beneficiary": "A later development agent reviewing a retained opportunity whose condition names an experiential event",
+          "criterion": "Whether a recorded event is visible beside its condition at a later revision, with no judgment that the condition was satisfied",
+          "comparison_baseline": "The same unstructured condition with no record beside it",
+          "expected_observation": "A later review lists the experiential condition with a recorded-event status and leaves satisfaction to the agent",
+          "would_change_decision_if": "Event records are found to be authored without any real event, which would make their presence uninformative",
+          "cost_and_downside": "A reviewer may over-read a present record as satisfaction. Authoring records costs an agent a small amount of effort at each real event."
+        },
+        "assumptions": [],
+        "mechanism": "After the store-wide revisit sweep, most NOT_ASSESSED results come from conditions with no structured reference. Seven of those are experiential, such as an independent agent using a plan or a later session reading records. A file, symbol or claim reference cannot check them. The focus comparison leaves claim references NOT ASSESSED, and only one opportunity uses one, so a claim-reference evaluator would reach almost no conditions. Observation claims already record events against opportunities, so the open question is whether a later reviewer can see the record beside its condition.",
+        "counterevidence": "Only seven of the thirty-three opportunities with a revisit condition are experiential in this way. Observation records are authored by the same agent that uses them, so a record is not independent evidence that the event occurred.",
+        "would_change_decision_if": "Event records are found to be authored without any real event, which would make their presence uninformative",
+        "claim_ceiling": "Hypothetical successor of the store-wide revisit sweep. No record mechanism, event reviewer, claim-reference evaluation, independent use or decision effect is established."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:possibility-experiential-revisit-event-observation-candidate-for-1",
+      "subject": "poss:experiential-revisit-event-observation",
+      "predicate": "candidate_opportunity_for",
+      "object": "goal:compounding-product-knowledge",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:docs/normal-use/2026-12-01-prospective-possibility-revisit.md",
+        "file:docs/normal-use/2026-12-03-pre-commit-revisit-sweep.md"
+      ],
+      "epistemic_status": "hypothetical"
+    },
+    {
+      "id": "rel:possibility-experiential-revisit-event-observation-candidate-for-2",
+      "subject": "poss:experiential-revisit-event-observation",
+      "predicate": "candidate_opportunity_for",
+      "object": "goal:longterm-stewardship",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:docs/normal-use/2026-12-01-prospective-possibility-revisit.md",
+        "file:docs/normal-use/2026-12-03-pre-commit-revisit-sweep.md"
+      ],
+      "epistemic_status": "hypothetical"
+    },
+    {
+      "id": "rel:possibility-experiential-revisit-event-observation-derived-from-capability-1",
+      "subject": "poss:experiential-revisit-event-observation",
+      "predicate": "derived_from",
+      "object": "cap:product-possibility-value-feedback",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:docs/normal-use/2026-12-01-prospective-possibility-revisit.md",
+        "file:docs/normal-use/2026-12-03-pre-commit-revisit-sweep.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "conceptual_relation": "combines",
+        "establishment": "authored"
+      }
+    },
+    {
+      "id": "rel:possibility-experiential-revisit-event-observation-derived-from-capability-2",
+      "subject": "poss:experiential-revisit-event-observation",
+      "predicate": "derived_from",
+      "object": "cap:prospective-intervention-rehearsal",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:docs/normal-use/2026-12-01-prospective-possibility-revisit.md",
+        "file:docs/normal-use/2026-12-03-pre-commit-revisit-sweep.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "conceptual_relation": "combines",
+        "establishment": "authored"
+      }
+    },
+    {
+      "id": "rel:possibility-experiential-revisit-event-observation-requires-1",
+      "subject": "poss:experiential-revisit-event-observation",
+      "predicate": "requires_capability",
+      "object": "cap:product-possibility-value-feedback",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:docs/normal-use/2026-12-01-prospective-possibility-revisit.md",
+        "file:docs/normal-use/2026-12-03-pre-commit-revisit-sweep.md"
+      ],
+      "epistemic_status": "hypothetical"
+    },
+    {
+      "id": "rel:possibility-experiential-revisit-event-observation-value-prediction",
+      "subject": "conseq:experiential-revisit-event-observation-value",
+      "predicate": "references",
+      "object": "poss:experiential-revisit-event-observation",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-03-experiential-revisit-event-episode.json",
+        "file:src/sensemaking_skills/semantic_architecture/possibility_revisit.py",
+        "file:docs/normal-use/2026-12-01-prospective-possibility-revisit.md",
+        "file:docs/normal-use/2026-12-03-pre-commit-revisit-sweep.md"
+      ],
+      "epistemic_status": "hypothetical"
+    }
+  ]
+}
