@@ -17,7 +17,7 @@ from typing import Any, Callable
 
 from .semantic_architecture.knowledge import ID_PATTERN
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
-from .semantic_architecture.possibility_revisit import parse_revisit_condition
+from .semantic_architecture.possibility_revisit import _claims_at_commit, parse_revisit_condition
 from .semantic_architecture.prospective_knowledge import (
     build_candidate_claim_evidence, build_candidate_claim_relation_delta,
     build_candidate_claim_set_evidence, build_candidate_composition_witnesses,
@@ -426,6 +426,7 @@ def _possibility_revisit_context(
     files: list[dict[str, Any]],
     before: dict[str, bytes | None],
     candidate_sources: dict[str, bytes],
+    inventories: dict[str, tuple[dict, dict] | None] | None = None,
 ) -> dict[str, Any]:
     """Compare explicit BASE revisit references against verified patch operands."""
     focus = possibility_context["possibility_ecology"]["focus"]
@@ -434,7 +435,8 @@ def _possibility_revisit_context(
         "refs": [], "unparsed_refs": [], "unstructured_text": None, "truncated": False,
     }
     changed = {item["path"]: item for item in files}
-    inventories: dict[str, tuple[dict, dict] | None] = {}
+    if inventories is None:
+        inventories = {}
     rows = []
     for item in parsed["refs"]:
         kind, value = item["kind"], item["value"]
@@ -512,6 +514,76 @@ def _possibility_revisit_context(
             "A path outside the verified patch has no matching patch path; this is not a path-existence, dependency or semantic check. Missing, duplicate, unsupported or unparseable definitions are NOT ASSESSED.",
             "Definition changes do not establish changed runtime behavior, and unchanged definitions do not assess their dependencies. FIRED is a prompt for agent reconsideration, not a semantic or authority verdict.",
             "Evidence-linked paths report named_by_revisit in patch_path_context; a path with an evidence match and named_by_revisit false is outside this assessment, and that flag does not change assessment or coverage_status.",
+        ],
+    }
+
+
+def _revisit_sweep_context(
+    root: Path, sha: str, files: list[dict[str, Any]],
+    before: dict[str, bytes | None], candidate_sources: dict[str, bytes], limit: int,
+) -> dict[str, Any]:
+    """Apply the focus revisit comparison to every BASE opportunity with a revisit condition.
+
+    Each opportunity is judged by the same function as a nominated possibility,
+    so the sweep judges a claim exactly as the focused comparison does. The
+    candidate is never committed or indexed as BASE knowledge.
+    """
+    claims = _claims_at_commit(root, sha)
+    counts = {"FIRED": 0, "NOT_ASSESSED": 0, "NO_MATCH": 0}
+    without_condition = 0
+    with_unstructured_text = 0
+    shared_inventories: dict[str, tuple[dict, dict] | None] = {}
+    fired: list[dict[str, Any]] = []
+    for claim_id in sorted(claims):
+        claim = claims[claim_id]
+        if claim.get("kind") != "opportunity":
+            continue
+        condition = (claim.get("attributes") or {}).get("revisit_when")
+        if not isinstance(condition, str) or not condition.strip():
+            without_condition += 1
+            continue
+        focus = {"claim_id": claim_id, "revisit_when": condition,
+                 "source_ref": claim.get("source_ref")}
+        result = _possibility_revisit_context(
+            {"possibility_ecology": {"focus": focus}}, files, before, candidate_sources,
+            inventories=shared_inventories,
+        )
+        counts[result["assessment"]] += 1
+        if result["unstructured_text"]:
+            with_unstructured_text += 1
+        if result["assessment"] == "FIRED":
+            fired.append({
+                "claim_id": claim_id,
+                "coverage_status": result["coverage_status"],
+                "fired_refs": [
+                    {"kind": row["kind"], "value": row["value"], "reason": row["reason"]}
+                    for row in result["structured_refs"] if row["status"] == "FIRED"
+                ],
+            })
+    shown = fired[:limit]
+    # Prose is never interpreted, so any remaining prose or unassessed condition keeps the
+    # sweep PARTIAL. This deliberately does not reuse the focus label for prose-bearing conditions.
+    partial = bool(counts["NOT_ASSESSED"] or with_unstructured_text or without_condition)
+    return {
+        "scope": "ALL_BASE_OPPORTUNITIES_WITH_REVISIT_CONDITIONS_AGAINST_VERIFIED_PATCH",
+        "opportunities_with_revisit_when": sum(counts.values()),
+        "without_revisit_when": without_condition,
+        "with_unstructured_text": with_unstructured_text,
+        "counts": counts,
+        "coverage_status": "PARTIAL" if partial else "COMPLETE_FOR_STRUCTURED_REFS",
+        "fired": shown,
+        "truncated": len(fired) > len(shown),
+        "candidate_bytes_indexed": False,
+        "semantic_truth_established": False,
+        "reconsideration_established": False,
+        "action_authorized": False,
+        "limits": [
+            "Each BASE opportunity's explicit file and symbol references are compared with the verified patch's changed paths and unique visible top-level definitions; claim references and unparsed text are NOT ASSESSED.",
+            "NO_MATCH and NOT_ASSESSED counts are not evidence of irrelevance: unstructured conditions and unavailable operands are not assessed.",
+            "FIRED is a prompt for agent reconsideration against the verified candidate patch. It is not a semantic consequence, transitive dependency or decision verdict.",
+            "A file reference fires on any byte change to its path, including comments and formatting. Claim references are NOT ASSESSED here; the committed review judges some claim references this sweep cannot.",
+            "Conditions with unstructured prose are judged only by their explicit references; prose is never interpreted, so coverage stays PARTIAL.",
+            "The sweep reads BASE claims only. Candidate bytes are not indexed as BASE knowledge, and no opportunity is changed or authorized.",
         ],
     }
 
@@ -707,6 +779,7 @@ def rehearse_patch(
     knowledge_composition_paths: tuple[str, ...] = (),
     decision_focus: str | None = None,
     include_possibility_revisit: bool = False,
+    include_revisit_sweep: bool = False,
     source_route_pairs: tuple[tuple[str, str], ...] = (),
 ) -> dict[str, Any]:
     """Apply a bounded candidate patch and compose existing BASE review evidence."""
@@ -878,7 +951,8 @@ def rehearse_patch(
             if item["after_sha256"] == item["before_sha256"]:
                 raise ValueError(f"rehearsed file has no byte change: {path}")
             if path.endswith(".py"):
-                if source_path is not None or contract_focuses or include_possibility_revisit or source_route_pairs:
+                if (source_path is not None or contract_focuses or include_possibility_revisit
+                        or include_revisit_sweep or source_route_pairs):
                     candidate_python_sources[path] = raw
                 try:
                     ast.parse(raw, filename=path)
@@ -1105,6 +1179,10 @@ def rehearse_patch(
             _possibility_revisit_context(possibility_context, files, before, candidate_python_sources)
             if include_possibility_revisit and possibility_context is not None else None
         )
+        revisit_sweep = (
+            _revisit_sweep_context(root, sha, files, before, candidate_python_sources, limit)
+            if include_revisit_sweep else None
+        )
         claim_context = (
             _claim_evidence_rehearsal_context(
                 checkout, tracked, sha, label, claim_evidence, files, limit,
@@ -1289,6 +1367,10 @@ def rehearse_patch(
                 **possibility_revisit, "base_ref": sha,
                 "patch_sha256": hashlib.sha256(patch).hexdigest(),
             }} if possibility_revisit is not None else {}),
+            **({"candidate_revisit_sweep": {
+                **revisit_sweep, "base_ref": sha,
+                "patch_sha256": hashlib.sha256(patch).hexdigest(),
+            }} if revisit_sweep is not None else {}),
             **({"candidate_claim_evidence": {
                 **claim_context, "base_ref": sha,
                 "patch_sha256": hashlib.sha256(patch).hexdigest(),
