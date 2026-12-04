@@ -32,7 +32,11 @@ needs, and the observable limitation or new opportunity. Recover the nearest
 existing procedures and relevant retained experience before inventing a method.
 Use [adaptive composition](adaptive-skill-composition-v1.md), exact nominated
 method recall when available, original sources and the actual conditions of prior
-lessons. A lexical or graph miss does not prove that a method is absent. For explicit
+lessons. A lexical or graph miss does not prove that a method is absent.
+When the problem's conceptual distinctions themselves may constrain a useful
+inquiry, consider the optional [Generative Ontology Inquiry](generative-ontology-inquiry-v1.md).
+It changes the intellectual work only where a different frame produces a
+meaningful result; no model or artifact is mandatory. For explicit
 method-portfolio review or discovery when existing navigation is insufficient,
 consult the [Intellectual Method Portfolio](intellectual-method-portfolio-v1.md)
 and inspect the nominated source procedure; the portfolio is not a router.

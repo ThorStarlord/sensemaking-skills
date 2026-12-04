@@ -1,0 +1,35 @@
+# Generative ontology inquiry v1
+
+**Role:** Optional intellectual instrument for a consequential question whose current conceptual frame may obscure mechanisms, valuable alternatives or development. Works with ordinary source-grounded reasoning; no new Skill, runtime, universal ontology or mandatory phase. Use in existing divergence, synthesis, diagnosis, comparative judgment or semantic stewardship when helpful. For straightforward recall or implementation, ordinary direct work is usually enough.
+
+## Construct a model that changes the work
+
+Start from an actual object of inquiry, relevant source/authority, beneficiary and desired intellectual result. Identify what the current description makes visible and what it leaves undecided. A proposed ontology is useful when it allows a more discriminating question, a different explanation, a new candidate or a better intervention. Do not require an ontology artifact.
+
+Try a contrasting perspective only where it could change the result:
+
+- **Entity and identity:** What is the referent, what persists, what is merely described, and what could be confused with it?
+- **Relational and systemic:** Which arrangement makes a property possible? Can a component retain its identity while the relationship changes? What evidence establishes cooperation or interference?
+- **Process and mechanism:** What ongoing activity, condition or feedback sustains the effect? What rival process could produce the same observation?
+- **Modal and generative:** What is actual versus proposed, conditional, not assessed or foreclosed? What alternative arises if a condition, relationship or boundary changes?
+- **Activity and cognition:** Who is acting on what with what means and authority? What intellectual result changes the next question? What happens to both agent and endeavor?
+- **Value and development:** For whom does this matter? Is it immediate value, enabling value, changed experience or new capacity for future activity? Is the expected change mere accumulation or a qualitative shift?
+- **Plurality:** What does a different domain or perspective distinguish? Which mapping is exact, partial, a specialization or non-equivalent?
+
+Choose a distinction that matters rather than filling all lenses. E.g. a proposed architecture removes a direct import; a relational framing reveals a remaining transitive route. The route is a bounded source observation, not proof of runtime dependence. A fictional character obtains a recording: a value/activity frame distinguishes possession of evidence from control over its disclosure. Do not treat fictional facts as observed real-world facts or transfer the source-route mechanism into the story.
+
+## Make an intellectual transformation
+
+1. State the ordinary answer or strong direct alternative, using the same available evidence. Avoid a straw-man baseline.
+2. Find an overlooked distinction, relation, level or condition that affects the live question. Explain which source anchors it and what remains an inference.
+3. Use it to produce a concrete intellectual result: a revised question, discriminating contrast, mechanism, example, design, counterexample, or conditional alternative. Work it out enough to be usable; a label alone is not a result.
+4. Challenge that result: consider an unchanged relevant condition, alternative explanation, different beneficiary, or case where the distinction breaks. Revisit the model if necessary.
+5. Return the useful result to the active responsibility and state what changed or was reaffirmed. If nothing materially changed, omit the additional framing. Distinguish a result produced in this context from evidence of superior cognition.
+
+When two domains appear analogous, map the actual roles and relations, then name at least the material non-equivalence. Transfer the question or intellectual operation when warranted; never transfer empirical evidence, authority, identity, feasibility, or value judgments by analogy alone.
+
+## Retain only what helps the next use
+
+For a durable distinction preserve a source-qualified referent, context, meaningful relation, result it enabled, limitations/counterexample, and reconsideration condition. Existing documentation and supported knowledge types can carry this meaning. A new schema needs an actual producer/consumer problem and the existing review/authority path, not conceptual novelty. Do not overwrite historical meanings or treat a candidate interpretation as ratified intent.
+
+See [Generative Method Design](generative-method-design-v1.md), [adaptive composition](adaptive-skill-composition-v1.md), and [developmental trajectory reasoning](developmental-trajectory-reasoning-v1.md) for neighboring operations. Use the active agent's judgment, not this instrument, to select responsibility and action. A useful direct answer is a legitimate completion.
