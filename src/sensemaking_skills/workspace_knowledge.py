@@ -28,6 +28,7 @@ from .semantic_architecture.source_access import (
     unique_workspace_merge_base as _unique_pr_merge_base,
     _remote_path as _remote_path, _origin_label as _origin_label, _repository_label,
     validated_source_memo, checkout_tracked_paths, representation_witness,
+    refuse_representation_mismatch,
 )
 from .workspace_orientation import run_workspace_orient as run_workspace_orient
 from .semantic_architecture.committed_source import CommittedSourceUnsupported, open_committed_source
@@ -143,6 +144,10 @@ def _snapshot_for(
         after = inspect_worktree_context(root, sha, known_top=root)
         if not (after["head_matches_indexed_ref"] and after["worktree_clean"]):
             raise ValueError("active checkout changed while its snapshot was being built; retry the query")
+        # Git status also normalizes persistent EOL-only changes made during the
+        # read. Reuse the representation check before returning a publishable
+        # active snapshot. Do not relabel or silently switch a completed read.
+        refuse_representation_mismatch(root, after_snapshot_read=True)
         return snapshot, "active_checkout"
     if not include_js_module_imports:
         # Read the exact committed objects with Git's checkout conversion, without

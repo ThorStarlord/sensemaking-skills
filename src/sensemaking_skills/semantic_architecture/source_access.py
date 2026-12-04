@@ -238,13 +238,7 @@ def verified_tracked_sources(
     tracked = set(_git(root, "ls-files", "-z").split("\0"))
     tracked.discard("")
     if representation:
-        witness = representation_witness(root)
-        if witness["status"] == "mismatch":
-            raise ValueError(
-                "working bytes are not in the representation this configuration would check out "
-                f"({witness['mismatch_count']} tracked files, first {ascii(witness['mismatched_paths'][:3])}); "
-                "the same commit would be indexed under a different digest"
-            )
+        refuse_representation_mismatch(root)
     return root, tracked
 
 
@@ -402,6 +396,24 @@ def representation_witness(root: Path) -> dict[str, object]:
         "mismatch_count": len(mismatched),
         "mismatched_paths": sorted(mismatched)[:20],
     }
+
+
+def refuse_representation_mismatch(root: Path, *, after_snapshot_read: bool = False) -> None:
+    """Apply the existing plain-configuration witness without changing its scope.
+
+    A positive mismatch is a refusal; not_applicable remains no claim. The
+    post-read use detects a mismatch still present at that boundary, not a
+    transient edit restored during the read or an atomic byte guarantee.
+    """
+    witness = representation_witness(root)
+    if witness["status"] != "mismatch":
+        return
+    suffix = "; snapshot was not published; retry the operation" if after_snapshot_read else ""
+    raise ValueError(
+        "working bytes are not in the representation this configuration would check out "
+        f"({witness['mismatch_count']} tracked files, first {ascii(witness['mismatched_paths'][:3])}); "
+        "the same commit would be indexed under a different digest" + suffix
+    )
 
 
 def _filtered_paths(checkout: Path) -> list[str]:

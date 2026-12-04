@@ -307,6 +307,32 @@ same-agent method construction and application, not independent learning or
 a new universal ontology. Use the existing learning/reconciliation surface
 only for consequential scope-qualified experience.
 
+### Experience-driven appropriation — inspect what the successor actually receives
+
+When a previously useful operation informs a different consequential task,
+recover its original success condition, countercase and actual evidence.
+Distinguish the operation's portable relation from the original domain's
+mechanism and representation. Identify the artifact, understanding or
+capacity that the next beneficiary actually receives. If the original
+operation guarded acquisition or preparation, ask whether the relevant
+condition can change before the result is returned. Compare direct work,
+preserving the current arrangement, a bounded adaptation at the actual
+return boundary, and a more ambitious transformation only where real.
+Construct the valuable result and retain a disconfirming case; do not demand
+that every prior method apply or that every boundary repeat every check.
+
+For example, the earlier coordination and creative succession operations
+inform a source-acquisition decision: path-name orientation does not need
+byte-representation verification, while publication of an active snapshot
+with byte fingerprints can benefit from rechecking an existing predicate.
+A persistent mismatch at the final observation warrants refusal, but a
+transient mutation or unsupported configuration may remain unobserved.
+The new operation does not prove atomic integrity or independent agent
+learning. See the [actual construction and countercases](../../../docs/normal-use/2026-12-04-generative-mastery-experience-driven-agency.md).
+Use the existing method trial only when its genuine authority and
+predecision requirements are met; ordinary useful construction remains
+valid without an anchored trial.
+
 ## 4. Make the proposed method accountable in actual work
 
 Before a consequential application, state the prior procedure, proposed
