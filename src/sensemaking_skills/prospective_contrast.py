@@ -16,6 +16,55 @@ from .semantic_architecture.source_relationships import (
 )
 
 
+def _base_snapshot_comparison(a: dict, b: dict) -> dict[str, Any]:
+    """Compare the actual verified review operands, not checkout trees or truth."""
+
+    def operand(report: dict) -> dict:
+        review = report["review"]
+        index = review.get("workspace_index") or {}
+        return {
+            **{key: index.get(key) for key in (
+                "repository", "indexed_ref", "snapshot_digest", "index_state",
+                "build_source", "stored_build_source", "build_provenance",
+                "build_provenance_note",
+            )},
+            "source_scope": review.get("source_scope"),
+        }
+
+    left, right = operand(a), operand(b)
+    comparable = all(
+        item["repository"] == report["repository"]
+        and item["indexed_ref"] == report["base_ref"]
+        and isinstance(item["snapshot_digest"], str)
+        and re.fullmatch(r"[0-9a-f]{64}", item["snapshot_digest"])
+        for item, report in ((left, a), (right, b))
+    )
+    assessment = "NOT_ASSESSED"
+    if comparable:
+        assessment = (
+            "SAME_SNAPSHOT_DIGEST" if left["snapshot_digest"] == right["snapshot_digest"]
+            else "DIFFERENT_SNAPSHOT_DIGEST"
+        )
+    # Preserve each producer's acquisition statement. Equal digests alone
+    # cannot establish independent acquisition or equal worktree preimages.
+    return {
+        "a": left, "b": right,
+        "assessment": assessment,
+        "independent_corroboration_established": False,
+        "checkout_wide_byte_equivalence_established": False,
+        "semantic_truth_established": False,
+        "note": (
+            "Compares the checked BASE semantic snapshot digests from the two "
+            "review transactions. The digest covers bounded indexed records, "
+            "scope and limits, not all committed or materialized source bytes "
+            "or acquisition provenance. A difference warrants inspecting the "
+            "actual source/profile and configuration; no cause is inferred. "
+            "Missing or unbound digest evidence is NOT_ASSESSED. Existing "
+            "nominated BASE equality and candidate preimage checks still apply."
+        ),
+    }
+
+
 def _path_contrast(a: dict, b: dict) -> list[dict]:
     left = {row["path"]: row for row in a["files"]}
     right = {row["path"]: row for row in b["files"]}
@@ -370,6 +419,7 @@ def rehearse_intervention_contrast(
         "shared_base_decision": shared_decision,
         "shared_base_possibility_ecology": ecology,
         "shared_base_revisit_condition": condition,
+        "base_snapshot_comparison": _base_snapshot_comparison(a, b),
         "path_contrast": _path_contrast(a, b),
         "reference_contrast": reference_contrast,
         **({"source_route_contrast": _source_route_contrast(a, b, source_route_pairs)}
@@ -389,7 +439,7 @@ def rehearse_intervention_contrast(
              "Two distinct explicit ordinary text patches independently rehearse against one immutable BASE with the same nominations and bounds. No verification trust or candidate overlay is reused across rehearsals."),
             *(["A null decision, possibility or revisit projection means that context was not nominated, not an observed absence or a failed assessment. No knowledge record is required merely to compare interventions."]
               if decision_focus is None or possibility is None else []),
-            "Shared BASE operands must compare equal; candidate-specific path and working overlap evidence remains separate. Generic review records and ordinary definition inventories are not reproduced; run each ordinary rehearsal for those details.",
+            "Shared nominated BASE operands must compare equal; candidate-specific path and working overlap evidence remains separate. The base_snapshot_comparison separately reports equality or difference of the verified bounded BASE snapshot digests and each acquisition statement; it is not checkout-wide byte equivalence or independent corroboration. Generic review records and ordinary definition inventories are not reproduced; run each ordinary rehearsal for those details.",
             "Both sides' patch-path digests and syntax observations are reported; an absent patch path is not a verified invariant source read. Reference contrast aligns only the original parsed structured condition references; unassessed or absent definition operands are not equality evidence.",
             "Claim sets, when nominated, retain each candidate's independent source observations, authored-entry assessments, omissions and read budget. Shared paths or equal reference statuses do not establish semantic equivalence or independent corroboration.",
             *(["Structural sides retain their own source-addition or knowledge preflight result, including failed/unavailable validation and disposable-index disclosures. Missing preflight is not a failed preflight. Different scopes or equal statuses do not establish equivalence; no candidate pack is accepted or indexed. Git candidate objects may remain in the shared store."]

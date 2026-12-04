@@ -34,6 +34,27 @@ A candidate definition earns its keep through use. If an actual contrast refutes
 
 Keep actual observation, scientific/technical inference, attributed purpose, imagined candidate, and unassessed conditions distinct. A model may be intellectually useful before stronger empirical qualification, but do not make it a fact. When comparing competing models, state what each can explain or generate, what it misses, and what would discriminate them. Retain the stronger ordinary model where it suffices.
 
+### Compose actual evidence operands, not only common concepts
+
+A useful deepening of conceptual, relational, causal, systemic, developmental,
+value, strategic and synthetic intelligence occurs when one result changes the
+design of a receiving activity. A shared commit identifier, person, object or
+named goal is not necessarily a shared observation or opportunity. Identify
+what each activity actually consumed, how the representations were produced,
+which relation is being compared, what was discarded or added, and which
+beneficiary question needs the relation. Then construct a usable comparison or
+new intervention that preserves those differences. Same digest of a bounded
+indexed representation, current acquisition, and independent corroboration
+are different claims; compare the actual operands, not a re-acquisition that
+may describe another event. A mismatch invites a scoped causal inquiry rather
+than an invented diagnosis. A simple direct inquiry remains sufficient when
+the richer comparison would not change judgment.
+
+Optional receiving workpiece: [Integrated generative intelligence and BASE
+evidence](../../../docs/normal-use/2026-12-04-generative-intelligence-baseline-composition.md). This is source-grounded construction, not
+a claim of independent cognitive improvement or a mandatory composition
+protocol.
+
 ## Deliver real intellectual value
 
 Return the appropriate substantive product: a domain understanding, new conceptual distinction, explanatory model, conditional design, discriminating research question, or actionable source-scoped recommendation within authority. Work it out, with source references and plausible countercases. Do not require a graph, template, ontology artifact, new runtime types or all instruments. Preserve prior meanings and consequential reasons for revision if later work needs them, using existing source-linked knowledge and review authority. An authored model is not proof of cognitive capability acquisition; a source-grounded application is not independent comparative evidence.

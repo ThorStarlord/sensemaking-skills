@@ -261,6 +261,8 @@ class _VerifiedRead:
         self._connection: sqlite3.Connection | None = _read_only(db_path)
         try:
             self._records = _verified_snapshot_records(self._connection, repository, target_ref)
+            # This is the digest checked against the records in this read transaction.
+            self.snapshot_digest = self._records[0]["digest"]
             # Read in the same verified transaction as the rows, but not digest-covered.
             self.stored_build_source = _stored_build_source(self._records[0])
         except BaseException:
