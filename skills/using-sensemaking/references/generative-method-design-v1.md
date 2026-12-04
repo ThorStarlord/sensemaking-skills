@@ -233,6 +233,33 @@ record no change where supported. Do not infer a developmental improvement
 from additional prompts, packaged Skills, successful construction or
 same-agent retrospective interpretation.
 
+### Intellectual agency — preserve the question, re-warrant the activity
+
+When continuing a broad delegated endeavor, recover the purpose and actual
+returned intellectual results before inheriting the previous procedure.
+A historical question, its cited evidence, a successor's explicit answer
+claim and the current decision are distinct. If a prior question could
+change today's responsibility, identify it by its original scope; compare
+the relevant source and inspect explicitly declared answers where available.
+A changed cited source is a prompt to investigate, not closure; unchanged
+bytes or a missing answer reference are not proof of no progress. A past
+answer may dissolve the old question or expose a different one. Neither
+the historical blocker nor a completed task automatically governs today.
+
+Choose the intellectual activity that can change the present consequential
+judgment, including a new question, a direct construction, a justified
+deferral, or no further action. Do not produce an agenda merely to exercise
+agency. Anticipate the next evidence needed only where it matters to the
+purpose; retain transferable learning without turning a local result into
+mandatory shared policy. An unavailable independent executor is not solved
+by inventing an independent outcome or by multiplying packages.
+
+See the [actual question-continuity workpiece](../../../docs/normal-use/2026-12-04-generative-intellectual-agency-question-continuity.md) for
+historical separating cases and the bounded receiving projection. This is
+an optional operation under existing AMS, Learning / Reconciliation and
+receipt contracts, not a new controller or evidence of independent
+longitudinal competence.
+
 ## 4. Make the proposed method accountable in actual work
 
 Before a consequential application, state the prior procedure, proposed

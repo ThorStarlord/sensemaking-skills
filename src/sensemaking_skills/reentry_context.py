@@ -151,6 +151,11 @@ def _project(data: dict[str, Any]) -> dict[str, Any]:
     ):
         item = data.get(key) or {}
         projection[key] = {field: _scalar(item.get(field)) for field in fields}
+    # Final successor receipts may explicitly name earlier questions they
+    # answered. Retain the authored references, not a closure verdict.
+    resolves = (data.get("continuity") or {}).get("resolves_questions") or []
+    projection["continuity"]["resolves_questions"] = [_scalar(item) for item in resolves[:_MAX_ITEMS]]
+    projection["continuity"]["resolves_questions_omitted"] = max(0, len(resolves) - _MAX_ITEMS)
     blocked = (data.get("next") or {}).get("blocked_on") or []
     projection["next"]["blocked_on"] = [_scalar(item) for item in blocked[:_MAX_ITEMS]]
     projection["next"]["blocked_on_omitted"] = max(0, len(blocked) - _MAX_ITEMS)

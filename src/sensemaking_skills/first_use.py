@@ -652,6 +652,10 @@ def _prompt(
             "Changed committed paths and authored fields are re-inspection candidates, not stale verdicts.",
             "Read original changed evidence, unassessed anchors, ancestry and omissions before",
             "re-warranting the next responsibility. Unchanged bytes do not establish applicability.",
+            "For a consequential prior question, inspect question_evidence beside the original",
+            "historical projection. A changed durable reference is a re-inspection cue;",
+            "an explicit successor resolution reference is an authored answer claim, not",
+            "proof of current closure. Missing links do not establish unanswered questions.",
         ])
     if continuity.get("indexed_claim_evolution"):
         lines.extend([
@@ -865,7 +869,18 @@ def _render_markdown(payload: dict[str, Any]) -> str:
                 lines.append("  - Committed path evidence: " + (counts or "none selected"))
             if record.get("reason"):
                 lines.append("  - Reason: " + record["reason"])
-        lines.append("See handoff.json for selected claim comparisons, source identities, omissions and limits.")
+            questions = record.get("question_evidence") or {}
+            for question in questions.get("questions", []):
+                declared = len(question["declared_resolution_receipts"])
+                lines.append(
+                    f"  - Historical question {question['question_id']}: "
+                    f"cited path {question['path_status']}; "
+                    f"{declared} selected anchored resolution reference(s). "
+                    "Current resolution not established."
+                )
+            if questions.get("questions_omitted"):
+                lines.append(f"  - Historical question rows omitted: {questions['questions_omitted']}")
+        lines.append("See handoff.json for selected claim comparisons, question evidence, source identities, omissions and limits.")
     if continuity.get("indexed_claim_evolution"):
         indexed = continuity["indexed_claim_evolution"]
         lines.extend(["", "### Indexed claim-set evolution", ""])

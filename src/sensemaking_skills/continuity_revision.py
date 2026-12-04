@@ -174,6 +174,101 @@ def _path_comparison(
     }
 
 
+def _attach_question_evidence(
+    receipts: list[dict[str, Any]], results: list[dict[str, Any]],
+) -> None:
+    """Connect historical questions to actual compared paths and declared answers.
+
+    Use only the already validated, explicitly selected receipt projections
+    and their committed TARGET anchors. Do not discover successors, infer
+    chronology, judge an answer or treat a missing link as an open question.
+    """
+    anchored = []
+    for receipt, result in zip(receipts, results, strict=True):
+        projection = receipt["historical_projection"]
+        if (result["receipt_at_target"] == "MATCH" and projection is not None
+                and projection["state"] == "final"):
+            anchored.append((receipt, projection))
+
+    for receipt, result in zip(receipts, results, strict=True):
+        projection = receipt["historical_projection"]
+        by_path = {row["path"]: row["status"] for row in result["path_comparisons"]}
+        questions = []
+        omitted = None
+        if projection is not None:
+            omitted = projection["open_questions_omitted"]
+            session = projection["session_ref"]
+            repository = projection["target_repository"]
+            origin_matches = [
+                other for other, record in anchored
+                if record["session_ref"] == session and record["target_repository"] == repository
+            ]
+            origin_bound = (
+                len(origin_matches) == 1 and origin_matches[0]["path"] == receipt["path"]
+                and isinstance(session, str) and isinstance(repository, str)
+            )
+            for question in projection["open_questions"]:
+                identifier = question["id"]
+                question_ref = f"{session}#{identifier}" if isinstance(
+                    session, str
+                ) and isinstance(identifier, str) else None
+                durable_ref = question["durable_ref"]
+                path = _literal_reference(durable_ref)
+                status = by_path.get(path, "NOT_ASSESSED")
+                reason = None
+                if durable_ref is None:
+                    reason = "NO_DURABLE_REF"
+                elif path is None:
+                    reason = "UNSUPPORTED_DURABLE_REF"
+                elif result["status"] != "OBSERVED":
+                    reason = "RECEIPT_COMPARISON_UNAVAILABLE"
+                elif path not in by_path:
+                    reason = "PATH_COMPARISON_OMITTED"
+                elif status == "NOT_ASSESSED":
+                    reason = "PATH_ENTRY_NOT_ASSESSED"
+                declarations = []
+                if origin_bound and question_ref is not None:
+                    for other, record in anchored:
+                        if (other["path"] == receipt["path"]
+                                or record["target_repository"] != repository
+                                or record["session_ref"] == session):
+                            continue
+                        if question_ref in record["continuity"].get("resolves_questions", []):
+                            declarations.append({
+                                "receipt_path": other["path"],
+                                "session_ref": record["session_ref"],
+                                "receipt_sha256": other["sha256"],
+                                "declared_resolution_ref": question_ref,
+                            })
+                questions.append({
+                    "question_ref": question_ref,
+                    "question_id": identifier,
+                    "historical_blocking": question["blocking"],
+                    "durable_ref": durable_ref,
+                    "compared_path": path,
+                    "path_status": status,
+                    "path_reason": reason,
+                    "resolution_reference_scope": (
+                        "SELECTED_ANCHORED_FINAL_RECEIPTS_ONLY"
+                        if origin_bound and question_ref is not None else "NOT_ASSESSED"
+                    ),
+                    "declared_resolution_receipts": declarations,
+                    "current_question_resolution_established": False,
+                })
+        result["question_evidence"] = {
+            "historical_projection_available": projection is not None,
+            "questions": questions,
+            "questions_omitted": omitted,
+            "resolution_reference_search_complete": False,
+            "limits": [
+                "Historical question rows are not a current task or blocker list.",
+                "The cited path status comes from this receipt's existing bounded two-tree comparison, not an independent reread or semantic judgment.",
+                "Only explicit resolution references in selected validated final receipts matching committed TARGET bytes and the same declared repository are linked. No chronology or answer verification is inferred.",
+                "Missing declarations are not evidence that a question is unanswered; unselected receipts and bounded resolution-reference omissions are not searched.",
+            ],
+        }
+
+
 def compare_selected_receipts(
     root: Path, target_ref: str, receipts: list[dict[str, Any]],
     claims: list[dict[str, Any]],
@@ -259,6 +354,7 @@ def compare_selected_receipts(
             or claim_status == "NOT_ASSESSED"
             or any(row["status"] == "NOT_ASSESSED" for row in result["claim_comparisons"])
         )
+    _attach_question_evidence(receipts, results)
     return {
         "basis": "EXPLICIT_RECEIPT_END_REF_AND_SAMPLED_TARGET_COMMITTED_TREES",
         "target_ref": target_ref, "receipts": results,
