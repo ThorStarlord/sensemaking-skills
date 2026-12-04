@@ -1161,6 +1161,8 @@ def run_workspace_review_context(
             "index_path": str(database), "index_state": state,
             "build_source": build_source,
             **_index_provenance(state, scope.stored_build_source),
+            # Identifies the verified bounded BASE snapshot, not the whole Git tree.
+            "snapshot_digest": scope.snapshot_digest,
             "equivalent_operations": ["product-outline", "context-for", "workspace-impact"],
         },
         "semantic_truth_established": False, "action_authorized": False,

@@ -2655,7 +2655,18 @@ remain; explicitly invalid nominations still refuse. The invocation with both
 contexts retains its prior payload. Shared nominated BASE
 decision/possibility/condition operands are compared for equality;
 working overlaps, path matches, completeness disclosures and claim-set
-assessments stay separate. The union of verified patch paths reports before
+assessments stay separate. Review-context (including each ordinary rehearsal's
+BASE review) exposes `workspace_index.snapshot_digest` from the same verified
+snapshot read transaction. The paired result's `base_snapshot_comparison`
+reports the two repository/ref-bound digests, source scopes and original
+index acquisition disclosures together, with `SAME_SNAPSHOT_DIGEST`,
+`DIFFERENT_SNAPSHOT_DIGEST` or `NOT_ASSESSED`. Equality means the bounded
+indexed representation (including its source scope and limits) matches,
+not that every checkout byte matches or that independent corroboration is
+established. Different digests expose a difference in those representations
+without diagnosing its cause. This is an additive disclosure, not an
+additional admission gate or replacement for nominated-operand equality
+and patch-preimage checks. The union of verified patch paths reports before
 and after digests, syntax status, A-only/B-only membership or matching/different
 candidate bytes. Every structured revisit reference keeps both original
 observations, status comparison and, where both exact definitions are visible,
