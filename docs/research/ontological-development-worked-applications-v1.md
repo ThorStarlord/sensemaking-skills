@@ -34,7 +34,7 @@ A relational/axiological lens distinguishes physical access, epistemic cost, int
 >
 > "Sit there," she told Mara, indicating the chair nearest the door. "Don't say anything yet."
 >
-> Mara sat. Their father's voice came from Ruth's hand. At the sound of the cupboard closing, Ruth stopped it. She looked at Mara for a long time.
+> Mara sat. Their father's voice came from Ruth's hand. After their father's request, Ruth stopped it. She looked at Mara for a long time.
 >
 > "Did you listen to the end?"
 >
