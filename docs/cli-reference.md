@@ -464,3 +464,34 @@ an empty result does not establish absence outside recognized syntax.
 There is a 200-property-row bound and 250 distinct target-path bound.
 The property observation is not a claim about its script type, runtime
 eligibility or actual transition behavior.
+
+
+### Focused Godot scene resource uses
+
+```bash
+sensemaking-skills semantic scene-resource-uses --repo . --ref HEAD \
+  --scene-path game/chronos_archive.tscn \
+  --scene-path game/ruined_causeway.tscn \
+  --scene-path game/actors/player_proxy.tscn \
+  --resource-path game/actors/player_proxy.tscn \
+  --resource-path game/silent_archive.tscn \
+  --resource-path game/scripts/runtime/combatant.gd \
+  --resource-property target_scene --json
+```
+
+The opt-in source inquiry accepts 1..8 distinct selected scenes and 1..8
+distinct literal repository-relative focus resources within one explicitly
+selected project root (default `.`). It invokes ordinary literal committed
+scene composition for each selected scene at one exact commit, preserving
+scene Git blob, source SHA-256, scanner issues and original observations.
+It returns `SEMANTIC_GODOT_SCENE_RESOURCE_USES`, grouped by focus target
+with literal tree-entry status and per-scene declaration, node binding
+and nominated property witnesses. `NO_RECOGNIZED_MATCH` does not establish
+absence. Same-node contexts pair recognized script/instance bindings and
+nominated literal property rows on the same physical node header where
+at least one matches a focus resource; they do not infer property
+consumption or behavior. No recursive expansion, global incoming-use
+coverage, UID resolution, engine execution or runtime reachability.
+Unavailable selected scenes fail the inquiry instead of silently dropping
+them; scanner issues and omissions stay visible. Ordinary one-scene
+composition is unchanged. Existing per-scene bounds apply.

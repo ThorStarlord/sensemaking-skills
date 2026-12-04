@@ -270,3 +270,118 @@ def build_scene_composition(
             "512 KiB scene; at most 200 declarations, 200 bindings, 200 nominated property rows, 250 distinct literal target paths and 20 issue details.",
         ],
     }
+
+
+def _focused_scene_observation(view: dict[str, Any], path: str) -> dict[str, Any]:
+    """Keep distinct authored relations, including their original witnesses."""
+    declarations = [row for row in view["declarations"] if row["target_path"] == path]
+    bindings = [row for row in view["bindings"] if row["target_path"] == path]
+    properties = [row for row in view.get("resource_properties", []) if row["target_path"] == path]
+    return {
+        "scene_path": view["scene_path"],
+        "assessment": ("RECOGNIZED_MATCH" if declarations or bindings or properties
+                       else "NO_RECOGNIZED_MATCH"),
+        "declarations": declarations,
+        "bindings": bindings,
+        "resource_properties": properties,
+    }
+
+
+def _focused_node_contexts(view: dict[str, Any], focuses: set[str]) -> list[dict[str, Any]]:
+    """Compose script/instance and property observations on the same node header.
+
+    Co-occurrence is a source relationship, not evidence that a script reads
+    a property, that a destination is reachable, or that a node can load.
+    """
+    by_node: dict[int, dict[str, Any]] = {}
+    for kind, rows in (
+        ("bindings", view["bindings"]),
+        ("resource_properties", view.get("resource_properties", [])),
+    ):
+        for row in rows:
+            node = by_node.setdefault(row["node_line"], {
+                key: row[key] for key in ("node_line", "node_name", "parent", "declared_node_type")
+            })
+            node.setdefault("bindings", [])
+            node.setdefault("resource_properties", [])
+            node[kind].append(row)
+    return [
+        node for _, node in sorted(by_node.items())
+        if node["bindings"] and node["resource_properties"]
+        and any(row["target_path"] in focuses
+                for row in node["bindings"] + node["resource_properties"])
+    ]
+
+
+def build_scene_resource_uses(
+    root: str | Path, ref: str, scene_paths: tuple[str, ...],
+    resource_paths: tuple[str, ...], *, project_root: str = ".",
+    resource_properties: tuple[str, ...] = (),
+) -> dict[str, Any]:
+    """Compare explicitly selected resource roles across exact committed scenes.
+
+    Every scene is independently read through the ordinary literal scene
+    composition producer. Do not expand the scene set or follow its references.
+    """
+    from .source_access import committed_file_entries, workspace_checkout_root
+
+    root = Path(root).resolve()
+    if workspace_checkout_root(root) != root:
+        raise ValueError("scene resource uses requires the exact Git checkout root")
+    if project_root != ".":
+        _literal_path(project_root)
+    for name, paths in (("scene", scene_paths), ("resource", resource_paths)):
+        if not 1 <= len(paths) <= 8 or len(set(paths)) != len(paths):
+            raise ValueError(f"select 1..8 distinct {name} paths")
+        for path in paths:
+            _literal_path(path)
+            if project_root != "." and not path.startswith(project_root + "/"):
+                raise ValueError(f"{name} must be inside the nominated Godot project root")
+    if any(not path.endswith(".tscn") for path in scene_paths):
+        raise ValueError("scene resource uses requires .tscn scene sources")
+    # Fail closed if a selected source cannot be inspected; no silently
+    # incomplete selected-scene list. Ordinary scanner issues stay visible.
+    views = [
+        build_scene_composition(
+            root, ref, path, project_root=project_root, resource_properties=resource_properties,
+        )
+        for path in scene_paths
+    ]
+    entries = committed_file_entries(root, ref, resource_paths, literal_objects=True)
+    focuses = set(resource_paths)
+    return {
+        "code": "SEMANTIC_GODOT_SCENE_RESOURCE_USES",
+        "target_ref": ref, "source_basis": "LITERAL_COMMITTED_GIT_BLOB",
+        "project_root": project_root, "project_marker": views[0]["project_marker"],
+        "requested_scene_paths": list(scene_paths),
+        "requested_resource_paths": list(resource_paths),
+        "requested_resource_properties": list(resource_properties),
+        "scenes": [
+            {
+                **{key: view[key] for key in (
+                    "scene_path", "scene_git_blob", "source_sha256",
+                    "issue_total", "issues", "issues_omitted",
+                )},
+                "node_contexts": _focused_node_contexts(view, focuses),
+            }
+            for view in views
+        ],
+        "resources": [
+            {
+                "target_path": path, "target_entry": entries[path],
+                "scene_observations": [_focused_scene_observation(view, path) for view in views],
+            }
+            for path in resource_paths
+        ],
+        "runtime_composition_established": False,
+        "runtime_reachability_established": False,
+        "action_authorized": False,
+        "limits": [
+            "Only the explicitly selected scenes and resource paths are compared; no reverse dependency inventory or automatic recursive expansion.",
+            "Declarations, node script assignments, scene-instance bindings and explicitly nominated literal property references remain separate source observations.",
+            "Node contexts pair recognized bindings and nominated properties on the same physical node header in one scene; this does not establish property consumption, runtime behavior or a valid transition.",
+            "NO_RECOGNIZED_MATCH means no match in the recognized rows of that selected scene, not absence of a resource use. Unsupported forms and scanner issues remain visible.",
+            "Target tree-entry membership is checked literally, not Godot UID resolution or loadability. The engine, target resource contents, inherited scenes and dynamic loads are not inspected.",
+            "1..8 distinct scenes and 1..8 distinct focus resources; each scene inherits the ordinary 512-KiB, 200-per-row-family, 250-target-path and issue-detail bounds; at most five nominated property names.",
+        ],
+    }

@@ -86,6 +86,31 @@ the prospective value of a better decision, option discovery, avoided rework,
 additional effort, uncertainty, retained complexity and transferability. Use no
 universal scalar score, automatic complementarity classifier or fixed recipe.
 
+### Composition that opens a new intellectual activity
+
+When complementary operations already exist, ask which *receiving question*
+cannot be answered by their outputs in isolation without another meaningful
+transformation. Construct the joint intellectual result rather than merely
+bundle the outputs. Preserve each operand's identity, local interpretation,
+conditions and evidence ceiling. Use the domain's actual relations to join
+them; a shared word, local identifier, or abstract category may not suffice.
+
+A source-grounded scene inquiry illustrates the distinction: one-scene
+composition identifies external declarations, script bindings and configured
+resource properties. Cross-scene resource-role comparison can identify which
+selected scenes instantiate a common component and which nodes bind a common
+script with independently configured destinations. If filtering by the
+nominated target would drop a consequential counterpart, preserve that
+counterpart from the same source context rather than expand all relationships.
+Co-occurrence is not a mechanism, and no selected-scene result establishes
+global coverage or runtime reachability. This principle specializes to the
+receiving domain; it is not a universal graph or an obligatory report.
+
+The [actual receiving workpiece](../../../docs/normal-use/2026-12-04-generative-intellectual-composition-scene-resource-uses.md)
+shows the question changing the constructed source projection and the
+conditional method revision. A direct source read can be the stronger
+alternative; an authored revision is not independent learning evidence.
+
 ### 3a. Methodological transfer — preserve the operation, adapt its conditions
 
 Use when a method or conditional lesson from an actual source domain or
