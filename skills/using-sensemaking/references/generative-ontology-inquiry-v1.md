@@ -28,6 +28,8 @@ Choose a distinction that matters rather than filling all lenses. E.g. a propose
 
 When two domains appear analogous, map the actual roles and relations, then name at least the material non-equivalence. Transfer the question or intellectual operation when warranted; never transfer empirical evidence, authority, identity, feasibility, or value judgments by analogy alone.
 
+When a live unfamiliar domain or inadequate conceptual model calls for richer construction, use the optional [Domain Ontology Generation and Conceptual Transformation](domain-ontology-generation-v1.md) instrument. It develops substantive models, separating cases, synthesis and revision rather than requiring a new ontology artifact.
+
 ## Retain only what helps the next use
 
 For a durable distinction preserve a source-qualified referent, context, meaningful relation, result it enabled, limitations/counterexample, and reconsideration condition. Existing documentation and supported knowledge types can carry this meaning. A new schema needs an actual producer/consumer problem and the existing review/authority path, not conceptual novelty. Do not overwrite historical meanings or treat a candidate interpretation as ratified intent.
