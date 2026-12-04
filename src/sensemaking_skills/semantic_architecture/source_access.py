@@ -267,6 +267,36 @@ def _witness_git(root: Path, args: list[str], stdin: bytes | None = None) -> byt
     return proc.stdout
 
 
+def _unscoped_conversion_config(root: Path) -> dict[str, str]:
+    """Checkout settings from an unscoped read, for Git versions that cannot report scope.
+
+    ``config --show-scope`` needs Git 2.26 or later. Without it, an unscoped read is exact only
+    when no worktree-scoped value can exist, which is when ``extensions.worktreeConfig`` is off;
+    otherwise this raises, so the caller refuses rather than read the wrong value.
+    """
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0"}
+    try:
+        proc = subprocess.run(
+            ["git", "-c", "core.fsmonitor=false", "config", "--get-regexp",
+             r"^(core\.(autocrlf|eol)|extensions\.worktreeconfig)$"],
+            cwd=str(root), env=env, capture_output=True, timeout=_WORKSPACE_GIT_TIMEOUT, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ValueError(f"representation check unavailable: {ascii(str(exc))}") from exc
+    if proc.returncode not in (0, 1):  # 1 means no matching keys
+        raise ValueError("representation check unavailable: Git configuration could not be read")
+    values: dict[str, str] = {}
+    for line in proc.stdout.decode("utf-8", "replace").splitlines():
+        key, sep, value = line.partition(" ")
+        values[key.lower()] = value if sep else "true"  # a bare key means boolean true
+    if values.get("extensions.worktreeconfig", "").lower() in {"true", "yes", "on", "1"}:
+        raise ValueError(
+            "representation check unavailable: worktree-scoped configuration cannot be excluded "
+            "on this Git version (scope reporting needs Git 2.26 or later)"
+        )
+    return {key: value for key, value in values.items() if key != "extensions.worktreeconfig"}
+
+
 def representation_witness(root: Path) -> dict[str, object]:
     """Whether each tracked file's working bytes are the representation this configuration checks out.
 
@@ -285,8 +315,9 @@ def representation_witness(root: Path) -> dict[str, object]:
     """
     try:
         values = _conversion_config(root)
-    except CommittedSourceUnsupported as exc:
-        raise ValueError(f"representation check unavailable: {exc}") from exc
+    except CommittedSourceUnsupported:
+        # Scope reporting is unavailable (Git before 2.26) or unreadable; see the fallback's rule.
+        values = _unscoped_conversion_config(root)
     if "core.eol" in values:
         return {"status": "not_applicable", "reason": "core.eol is set"}
     converts = values.get("core.autocrlf", "").lower() in {"true", "yes", "on", "1"}
