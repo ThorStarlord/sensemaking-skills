@@ -673,3 +673,23 @@ actual reader behavior. This is concrete corrective construction and
 same-agent synthesis of earlier experience, not independent learning,
 comparative benefit or proof that the entire archive is safe. No additional
 shared method, runtime, projection or qualification machinery.
+
+### Generative intellectual integration and high-order accomplishment
+
+The fifth increment combines a concurrent complementary contribution and a
+retained new constructive capability. The [Atlas Pinnacle workpiece](normal-use/2026-12-04-atlas-pinnacle-apex-development.md)
+develops actual candidate arrangements, with explicit canon and authority
+limits and reported adversarial revision; it is not an accepted Atlas design.
+[Compose through deliberate transformation](normal-use/2026-12-04-generative-intellectual-integration.md)
+uses actual #1252/#1256 historical source slices to distinguish exact
+exclusive inheritance from divergent common realization. The historical
+joint CLI reference reconstructs exactly from the selected source
+contributions. Extend existing intervention-compose with an explicit
+agent-authored full joint patch, bounded resolved overlap and three
+independent rehearsals; preserve exclusive source versions and disclose
+RESOLVED separately from SHARED. No automatic merge, semantic preservation,
+new Skill or controller. Direct rehearsal remains a valid simpler route.
+The actual retained source construction and historical text comparison
+are not a new CLI replay or independent cognitive qualification. Further
+development should pursue valuable accomplishments using these existing
+instruments, not a new composition mode by default.

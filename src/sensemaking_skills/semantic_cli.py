@@ -963,6 +963,10 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--knowledge-pack-b", multiple=True, help="Explicit changed knowledge packs in B")
     @click.option("--shared-path", multiple=True,
                   help="Explicit identical non-knowledge overlap; nominate every shared path")
+    @click.option("--resolved-patch", type=click.Path(exists=True, dir_okay=False, path_type=Path),
+                  help="Explicit full joint patch for divergent overlap; not an automatic merge")
+    @click.option("--resolved-path", multiple=True,
+                  help="Nominate every divergent non-knowledge overlap; requires --resolved-patch")
     @click.option("--output", "output_path", required=True, type=click.Path(dir_okay=False, path_type=Path),
                   help="New exclusive .patch outside the target checkout")
     @click.option("--call-contract-focus", multiple=True,
@@ -976,6 +980,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         repo_dir: Path, ref: str, patch_a: Path, patch_b: Path,
         knowledge_pack_a: tuple[str, ...], knowledge_pack_b: tuple[str, ...],
         shared_path: tuple[str, ...],
+        resolved_patch: Path | None, resolved_path: tuple[str, ...],
         output_path: Path, call_contract_focus: tuple[str, ...],
         include_unchanged_contract_consumers: bool, compare_component_contracts: bool,
         limit: int, output_json: bool,
@@ -988,6 +993,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 repo=repo_dir, ref=ref, patch_a=patch_a, patch_b=patch_b,
                 knowledge_packs_a=knowledge_pack_a, knowledge_packs_b=knowledge_pack_b,
                 shared_paths=shared_path,
+                resolved_patch=resolved_patch, resolved_paths=resolved_path,
                 output_path=output_path, call_contract_focuses=call_contract_focus,
                 include_unchanged_contract_consumers=include_unchanged_contract_consumers,
                 compare_component_call_contracts=compare_component_contracts,
