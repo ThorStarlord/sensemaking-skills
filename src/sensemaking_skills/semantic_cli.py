@@ -38,6 +38,8 @@ from .semantic_architecture.worktree_context import changed_paths_since_indexed_
 _TEMPORARY_CHECKOUT_REFUSALS = (
     "dirty or untracked worktree: source bytes cannot be pinned",
     "target_ref does not equal the checked-out Git HEAD",
+    # Prefix: the representation refusal carries counts and sample paths after this text.
+    "working bytes are not in the representation this configuration would check out",
 )
 _TEMPORARY_CHECKOUT_HINT = (
     " (pass --temporary-checkout to read the committed revision from a temporary worktree)"
@@ -87,7 +89,7 @@ def _sorted_keys(value: Any) -> Any:
 def _refusal(exc: Exception, *, temporary_checkout: bool) -> click.ClickException:
     """Map a refusal to a one-line ClickException, hinting the flag for pin refusals."""
     message = str(exc)
-    if not temporary_checkout and message in _TEMPORARY_CHECKOUT_REFUSALS:
+    if not temporary_checkout and message.startswith(_TEMPORARY_CHECKOUT_REFUSALS):
         message += _TEMPORARY_CHECKOUT_HINT
     return click.ClickException(message)
 

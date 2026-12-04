@@ -424,10 +424,13 @@ def build_knowledge_snapshot(
             raise CommittedSourceUnsupported("opt-in source profiles need a checkout")
         root, tracked = repo_root, repo_root.tracked
     elif checkout_snapshot is not None:
-        # The caller has just observed this exact checkout clean at target_ref.
+        # The caller has just observed this exact checkout clean at target_ref and has applied
+        # representation_witness itself (the workspace fast path does; see workspace_knowledge).
         root, tracked = checkout_snapshot
     else:
-        root, tracked = verified_tracked_sources(repo_root, target_ref)
+        # Active-checkout builds refuse bytes that this configuration would not check out: a clean
+        # status cannot show that difference, because status normalises line endings.
+        root, tracked = verified_tracked_sources(repo_root, target_ref, representation=True)
     # The validated source boundary is one exact clean checkout. Retain only
     # path/digest entries during this build; no reuse across builds or revisions.
     fingerprint_memo: dict[Path, str] = {}
