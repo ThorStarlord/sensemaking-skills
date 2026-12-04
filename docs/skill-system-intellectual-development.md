@@ -628,3 +628,17 @@ actual target dispatch, independent method qualification or demonstrated
 cognitive superiority. The completed increment is not completion of the
 portfolio. Continue depth development through other independently worthwhile
 beneficiary outcomes when a consequential question can change.
+
+The second integrated depth increment is [successor capacity after a
+successful transformation](normal-use/2026-12-04-generative-mastery-successor-capacity.md).
+An actual Auteur question-only revision reorients from duration to coverage;
+the retained review already discloses this, so no missing review mechanism
+is established. Develop a new strategic end through two concrete original
+narrative aftermaths that hold successful material action and formal sunset
+fixed but vary successor agency and dependence on an earlier authority-holder.
+This changes a possible present creative investment (a meaningful handover
+and later payoff) rather than deciding the story's finale. Existing
+Generative Ontology Inquiry and Strategic Imagination retain the conditional
+operations of question-meaning separation and discovering what survives
+success. Same-agent authored use and read-only beneficiary investigation;
+no target changes, independent cognition, or reader qualification.
