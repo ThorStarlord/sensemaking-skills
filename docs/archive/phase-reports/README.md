@@ -4,6 +4,32 @@ Historical phase/completion/deployment status documents, moved here from the
 repo root during Work Stream 2 (docs & contract reconciliation, 2026-08-10).
 The repo root now keeps a single living status document: `STATUS.md`.
 
+## Current use of historical rollout records (2026-12-04)
+
+Use [STATUS.md](../../../STATUS.md) for the present development/release state.
+The May–June 2026 rollout records below preserve reported historical claims,
+not current deployment authority. [ADR 0021](../../adr/0021-production-readiness-requirements.md)
+is superseded (never Accepted). Direct-entry editorial notes on selected
+approval, launch and operational pages protect readers who do not arrive via
+this index. These notes do not alter the original statements or adjudicate
+whether the reported historical activity actually occurred.
+
+- [Production gate review](PHASE-4-5-PRODUCTION-GATE.md)
+- [Production deployment ready](PRODUCTION-DEPLOYMENT-READY-2026-05-25.md)
+- [Scenario 5 gate approval](PRODUCTION-GATE-APPROVED-SCENARIO-5-FINAL.md)
+- [Deployment guide](DEPLOYMENT-GUIDE-2026-05-25.md)
+- [Shadow](DEPLOYMENT-CHECKLIST-SHADOW-MODE.md), [pilot](DEPLOYMENT-CHECKLIST-PILOT-ROLLOUT.md), and [GA](DEPLOYMENT-CHECKLIST-GENERAL-AVAILABILITY.md) checklists
+- [Deployment entrypoint](README-DEPLOYMENT-2026-05-25.md)
+- [Week 1 status](DEPLOYMENT-STATUS-WEEK1-COMPLETE.md)
+- [Final status](DEPLOYMENT-COMPLETE-FINAL-STATUS.md), [GA announcement](GA-LAUNCH-ANNOUNCEMENT.md), and [session summary](SESSION-SUMMARY-DEPLOYMENT-COMPLETE.md)
+
+The existing [pilot-results evidence caveat](PILOT-ROLLOUT-WEEK2-RESULTS.md)
+addresses a separate question: whether historical participation and
+deployment assertions have sufficient empirical support. Neither note
+supersedes historical evidence itself. See the
+[recalled-warrant review](../../normal-use/2026-12-04-recalled-warrant-currency.md)
+and [adaptive mastery follow-on](../../normal-use/2026-12-04-adaptive-intellectual-mastery.md).
+
 ## What was moved
 
 97 files, including:
