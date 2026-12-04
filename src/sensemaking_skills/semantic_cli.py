@@ -208,17 +208,25 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 max_structural_files=max_structural_files,
             )
 
+        # Label the acquisition at first store (outside the content digest) so that a later
+        # reuse reports STORED_STATEMENT with this path rather than NOT_RECORDED.
+        build_source = "temporary_worktree" if temporary_checkout else "active_checkout"
         try:
             if temporary_checkout:
                 with temporary_commit_checkout(repo_root, target_ref) as checkout:
                     snapshot = build(checkout)
             else:
                 snapshot = build(repo_root)
-            payload = store_snapshot(db_path, snapshot, source_root=repo_root)
+                # The build read working-tree bytes; refuse if the checkout moved meanwhile,
+                # as the workspace query path already does.
+                after = inspect_worktree_context(repo_root, target_ref)
+                if not (after["head_matches_indexed_ref"] and after["worktree_clean"]):
+                    raise ValueError("active checkout changed while its snapshot was being built; retry")
+            payload = store_snapshot(db_path, snapshot, source_root=repo_root, build_source=build_source)
         except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
             raise _refusal(exc, temporary_checkout=temporary_checkout) from exc
         payload["code"] = "SEMANTIC_KNOWLEDGE_INDEXED"
-        payload["source_checkout"] = "temporary_worktree" if temporary_checkout else "active_checkout"
+        payload["source_checkout"] = build_source
         payload["source_scope"] = list(snapshot.source_scope)
         payload["limits"] = list(snapshot.limits)
         _emit(payload, output_json=output_json)
