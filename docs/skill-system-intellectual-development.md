@@ -642,3 +642,15 @@ Generative Ontology Inquiry and Strategic Imagination retain the conditional
 operations of question-meaning separation and discovering what survives
 success. Same-agent authored use and read-only beneficiary investigation;
 no target changes, independent cognition, or reader qualification.
+
+The third integrated increment is [experience-driven agency at the
+publication boundary](normal-use/2026-12-04-generative-mastery-experience-driven-agency.md).
+Recover actual prior results, apply the earlier conceptual operations to a
+new byte-sensitive source-acquisition decision, and distinguish a name-only
+orientation from a snapshot that carries fingerprints. Select a retained
+engineering contribution rather than another method inventory: recheck the
+existing plain-configuration representation witness at both active snapshot
+publication paths. This closes the source-derived persistent-mismatch gap at
+the final observation, not all concurrency risks. The preconstruction
+receipt, concrete diff and countercases preserve the method adaptation;
+independent learning, comparison and collective evolution remain separate.

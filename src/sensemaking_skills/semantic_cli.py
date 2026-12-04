@@ -30,7 +30,7 @@ from .semantic_architecture.impact import build_impact_preview
 # Source-only commands must not initialize the semantic index. Load the
 # builder, store, orientation and proposal consumers at their call sites.
 from .semantic_architecture.source_access import (
-    _git, temporary_commit_checkout, verified_tracked_sources,
+    _git, temporary_commit_checkout, verified_tracked_sources, refuse_representation_mismatch,
 )
 from .semantic_architecture.worktree_context import changed_paths_since_indexed_ref, inspect_worktree_context
 
@@ -238,6 +238,9 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 _require_clean_checkout("before")
                 snapshot = build(repo_root)
                 _require_clean_checkout("after")
+                # The clean check cannot detect a persistent line-ending-only
+                # mismatch. Do not store a snapshot before re-witnessing it.
+                refuse_representation_mismatch(repo_root.resolve(), after_snapshot_read=True)
             payload = store_snapshot(db_path, snapshot, source_root=repo_root, build_source=build_source)
         except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
             raise _refusal(exc, temporary_checkout=temporary_checkout) from exc
