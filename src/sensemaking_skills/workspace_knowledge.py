@@ -96,6 +96,28 @@ def _clone_key(root: Path) -> str:
     return hashlib.sha256(normalized.encode("utf-8", "surrogateescape")).hexdigest()[:16]
 
 
+# Windows FILE_ATTRIBUTE_REPARSE_POINT: set for symlinks, junctions and other reparse links.
+_WINDOWS_REPARSE_POINT = 0x400
+
+
+def _is_linked_path(path: Path) -> bool:
+    """Whether one path is itself a symlink or a Windows reparse point.
+
+    Tests the entry's own link attributes instead of comparing resolve() with
+    the constructed path. Under a package-redirected per-user profile, such as
+    a sandboxed desktop app, an ordinary cache file reports a different final
+    path while carrying no reparse attribute; that comparison refused every
+    reuse of the default cache. A missing entry is not linked.
+    """
+    if path.is_symlink():
+        return True
+    try:
+        attributes = getattr(os.lstat(path), "st_file_attributes", 0)
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    return bool(attributes & _WINDOWS_REPARSE_POINT)
+
+
 def _cache_paths(root: Path, index_dir: str | Path | None, sha: str) -> tuple[Path, Path]:
     base = Path(index_dir).expanduser().resolve() if index_dir is not None else _default_index_dir().resolve()
     if base.is_relative_to(root):
@@ -103,10 +125,7 @@ def _cache_paths(root: Path, index_dir: str | Path | None, sha: str) -> tuple[Pa
     clone_dir = base / _clone_key(root)
     database = clone_dir / f"{sha}.sqlite"
     for candidate in (clone_dir, database):
-        # resolve() differs from the constructed path for a symlink or a Windows junction.
-        if candidate.is_symlink() or (
-            os.path.normcase(str(candidate.resolve())) != os.path.normcase(str(candidate))
-        ):
+        if _is_linked_path(candidate):
             raise ValueError(f"refusing linked index path (symlink or junction): {candidate}")
     return clone_dir, database
 
@@ -200,9 +219,7 @@ def _prune(clone_dir: Path, keep: Path) -> None:
 
 def _check_refresh_destination(database: Path) -> None:
     """Refuse linked/non-file destinations and SQLite sidecar conflicts."""
-    if database.is_symlink() or (
-        os.path.normcase(str(database.resolve())) != os.path.normcase(str(database))
-    ) or (database.exists() and not database.is_file()):
+    if _is_linked_path(database) or (database.exists() and not database.is_file()):
         raise ValueError(f"refusing non-regular or linked refresh destination: {database}")
     for suffix in ("-journal", "-wal", "-shm"):
         sidecar = database.with_name(database.name + suffix)
