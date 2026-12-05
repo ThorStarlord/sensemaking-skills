@@ -240,6 +240,34 @@ No extra installation profile or workflow is required. Use the actual
 intended source and confirm availability as described above. For a
 roadmap-only request, stop after the requested intellectual result.
 
+For an agent that cannot read the producer's Skill paths, the existing
+portable source handoff can deliver the initial realization/continuation
+repertoire explicitly. Run from a CLI whose source is the intended
+framework checkout; substitute the actual commit and target/output paths:
+
+```bash
+sensemaking-skills handoff --repo /path/to/target --package-skill \
+  --expected-source-ref FULL_FRAMEWORK_COMMIT \
+  --companion-skill strategic-repository-analysis \
+  --companion-skill strategic-sensemaking-loop \
+  --include-skill-source using-sensemaking/SKILL.md \
+  --include-skill-source using-sensemaking/references/coherent-product-realization-v1.md \
+  --include-skill-source using-sensemaking/references/developmental-trajectory-reasoning-v1.md \
+  --include-skill-source using-sensemaking/references/long-horizon-strategic-development-v1.md \
+  --include-skill-source strategic-repository-analysis/references/goal-fitness-and-completion-v1.md \
+  --include-skill-source strategic-sensemaking-loop/SKILL.md \
+  --include-skill-source strategic-sensemaking-loop/references/autonomous-terminal-mission-v1.md \
+  --question "Which remaining product-state difference should we realize next?" \
+  --output /path/to/handoff
+```
+
+The seven nominations are a bounded receiving set, not dependency closure
+or a claim that every method is needed. Supply the actual target's governing
+sources, intended target/roadmap if already developed, and relevant selected
+prior receipt where applicable. Inspect the handoff's source comparison and
+limitations before use; acquire other warranted references separately. No
+host installation, native load or useful result follows merely from delivery.
+
 ## Choose how much Sensemaking you need
 
 You do not need to create a Campaign for every task. The coding agent should use the lightest process that preserves the required engineering invariants.
