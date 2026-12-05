@@ -1,0 +1,122 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-12-04-atlas-pinnacle-embodied-mastery
+state: final
+created_at: "2026-12-04T12:00:00Z"
+updated_at: "2026-12-04T12:00:00Z"
+target_repository: ThorStarlord/sensemaking-skills
+source_identity:
+  start_ref: 9ce19eca2840882bf824dd0d466d1b0f691a8966
+  end_ref: 9ce19eca2840882bf824dd0d466d1b0f691a8966
+  worktree_clean_at_end: null
+skill_identity:
+  load_mode: manual_explicit_load
+  sensemaking_source_ref: null
+goal:
+  statement: "Develop the Pinnacle as embodied mastery: a revised, read-only prospective design for the Atlas product-development agent, with alternatives, owner rulings and a trajectory. Atlas stays read-only."
+  source: owner_message
+  source_ref: null
+delegation:
+  granted: [read, local_write, commit, push, open_pr, merge]
+  withheld: [release, deploy, knowledge_edit, external_publication, tracker_write]
+continuity:
+  resumes: 2026-12-04-atlas-pinnacle-apex-development
+  campaign_ref: null
+  resolves_questions: []
+responsibilities:
+  - id: R-1
+    responsibility: "Revise the prospective Pinnacle design against two critics' verified blocking findings."
+    capability: using-sensemaking
+    status: completed
+    reason: "Three independent adversarial reviews found blocking premise, mechanic and canon defects. The revision fixes the verified ones, marks unresolved items as owner or unverified, and records corrections in section 13."
+    artifact_refs: [docs/normal-use/2026-12-04-atlas-pinnacle-embodied-mastery.md]
+    validation:
+      - command: "Read-only git show and grep at Atlas 6aa20c8e: project.godot autoload, record_atlas_corruption_completed callers, choice-area tscn refs, enemy and prototype ranges"
+        result: PASS
+      - command: "Unit and synthetic tests"
+        result: NOT_RUN
+  - id: R-2
+    responsibility: "Write and validate the prospective-design receipt, with no action authorized by it."
+    capability: using-sensemaking
+    status: completed
+    reason: "This receipt records the design state, findings and blocking owner questions, and is validated against the schema before the pull request is opened."
+    artifact_refs: [.sensemaking/receipts/2026-12-04-atlas-pinnacle-embodied-mastery.session.yaml]
+    validation:
+      - command: "python scripts/validate-receipt.py on this receipt"
+        result: PASS
+  - id: R-3
+    responsibility: "Commit, push, open a pull request and merge the design under the construction rule."
+    capability: ordinary_coding
+    status: partial
+    reason: "Commit, push and pull request follow this receipt. The canonical merge is recorded in the pull request, not in this immutable receipt."
+    artifact_refs: []
+    validation:
+      - command: "Canonical merge at receipt boundary"
+        result: NOT_RUN
+findings:
+  - id: F-1
+    statement: "At 6aa20c8e the Echo Chorus first-clear path is not wired: the EndgameAtlas autoload is absent, record_atlas_corruption_completed is undefined in game/, and no game code calls the Atlas session's completion method."
+    epistemic_status: OBSERVED
+    evidence_refs: [docs/normal-use/2026-12-04-atlas-pinnacle-embodied-mastery.md]
+    disposition: open
+  - id: F-2
+    statement: "Eira's Forecast, Sigrid's Intervention Window and the Guard place-anchor are design text, not runtime. The earlier claim that every answer used existing Job grammar was wrong and is corrected."
+    epistemic_status: OBSERVED
+    evidence_refs: [docs/normal-use/2026-12-04-atlas-pinnacle-embodied-mastery.md]
+    disposition: resolved
+  - id: F-3
+    statement: "The informative-failure replay needs new recording at gather, decision, landing and cancellation. Existing telemetry covers casts only, so the replay is not presentation over existing data."
+    epistemic_status: OBSERVED
+    evidence_refs: [docs/normal-use/2026-12-04-atlas-pinnacle-embodied-mastery.md]
+    disposition: open
+  - id: F-4
+    statement: "The History conflicts with canon, which lists Pinnacle progression among things two examples do not justify. The failure return, in-run progression reading and return presentation also need owner ratification, not only provisional decisions."
+    epistemic_status: INFERRED
+    evidence_refs: [docs/normal-use/2026-12-04-atlas-pinnacle-embodied-mastery.md]
+    disposition: open
+  - id: F-5
+    statement: "Phase II's difficulty comes from one non-voice unit and Hushed pressure. Whether that is enough pressure is untested, and the design makes no balance claim."
+    epistemic_status: INFERRED
+    evidence_refs: [docs/normal-use/2026-12-04-atlas-pinnacle-embodied-mastery.md]
+    disposition: open
+  - id: F-6
+    statement: "Hold presence versus persistence is a real trade-off. Persistent holds make one brief hold a near-free answer for the phase. Presence-required holds leave a solo veteran unable to answer two lecterns without an interrupt. The owner must choose, and the choice sets the solo standard."
+    epistemic_status: INFERRED
+    evidence_refs: [docs/normal-use/2026-12-04-atlas-pinnacle-embodied-mastery.md]
+    disposition: open
+  - id: F-7
+    statement: "The one-hold-per-phase constraint removes two-body dominance but makes every phase need an interrupt. Short reach (Shield Bash 2.2 m, Repulse 4.0 m) against backing-off Seekers then leaves a solo Vanguard or Acolyte unable to finish. This conflicts with solo canon unless ruled otherwise."
+    epistemic_status: OBSERVED
+    evidence_refs: [docs/normal-use/2026-12-04-atlas-pinnacle-embodied-mastery.md]
+    disposition: open
+open_questions:
+  - id: Q-1
+    question: "Who repairs the Echo Chorus first-clear path (EndgameAtlas autoload and completion route) before any Pinnacle probe?"
+    source: owner_intent
+    blocking: true
+    options:
+      - option: "Atlas owner repairs it in a separately authorized Atlas increment"
+        consequence: "A Pinnacle probe becomes possible after the repair. Atlas stays outside this mission."
+      - option: "Defer the Pinnacle until Echo Chorus is playable"
+        consequence: "The design stands as a reference. No probe is run."
+    durable_ref: docs/normal-use/2026-12-04-atlas-pinnacle-embodied-mastery.md
+  - id: Q-2
+    question: "Which rulings does the Pinnacle need: the one-hold-per-phase constraint and the solo standard it sets, hold presence or persistence, History ratification (canon lists Pinnacle progression as not justified), durable provenance, failure return, in-run reading, and return presentation outside Atlas?"
+    source: owner_intent
+    blocking: true
+    options:
+      - option: "Keep the one-hold constraint (recommended); solo Vanguard and Acolyte need a companion or a cornering rule"
+        consequence: "Interrupt stays central, so understanding is needed to answer. The solo canon conflict must be ruled on explicitly."
+      - option: "Allow hold-only answers with a holder cost"
+        consequence: "Removes the two-body dominance only if a cost is set, and no cost value exists yet. Solo Vanguard and Acolyte can then answer by hold."
+    durable_ref: docs/normal-use/2026-12-04-atlas-pinnacle-embodied-mastery.md
+stop:
+  disposition: OWNER_DECISION_REQUIRED
+  reason: "The design is revised and the next responsibility depends on Q-1 (Echo Chorus repair) and Q-2 (canonical rulings). Scope is not declared exhausted."
+next:
+  warranted_responsibility: "After Q-1 and Q-2: a non-author paper playtest of the revised rules. No runtime probe before the owner authorizes one."
+  blocked_on: [Q-1, Q-2]
+persistence: committed
+claim_ceiling: "Read-only inspection of Atlas Midgard canon and code at 6aa20c8e, with spot checks and three adversarial reviews. Docs-only prospective design. No runtime, balance, playtest or player evidence. Unit and synthetic tests NOT_RUN."
+action_authorized_by_receipt: false
+immutable: true
