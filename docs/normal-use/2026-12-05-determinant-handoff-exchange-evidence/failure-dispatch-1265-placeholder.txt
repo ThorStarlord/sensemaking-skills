@@ -1,0 +1,26 @@
+You are executing the skill defined at `H:\GithubRepositories\sensemaking-skills\skills\vnext-review-consumer\SKILL.md`. Start by reading that file in full — it defines your role, boundary rules, and the five behavioral differences you're specifically supposed to exercise.
+
+This is a real, live use of this prototype skill as part of an experiment testing whether its declared input (a Repository Sensemaking Brief) is actually sufficient for you to do your job, WITHOUT you reopening the repository to re-investigate. This is the specific thing being measured — read carefully.
+
+## Your declared inputs, exactly as your own SKILL.md says you should receive them
+
+**`repository_sensemaking_brief` (the full vNext brief, verbatim):**
+
+[the complete brief text is pasted below this line — this is everything the diagnostic investigation produced]
+
+---
+(full brief text omitted here for prompt length; substitute the complete brief exactly as returned by repository-diagnostician, including all of Sections 1-15 and the analysis_vnext YAML block, verbatim)
+---
+
+**`proposed_direction`:**
+"Fix the CI-coupling defect in `tests/execution_infra_tests/test_runner.py` (lines 172-188) that is currently causing `main`'s CI to fail on the Phase 6 execution boundary job. Either pin a synthetic fixture campaign package for this specific test instead of copying the real, mutable EXP-0002 campaign package, or update the test's fixed simulated-clock literal to track the real package's current `not_before` value. Scope: this test file only. Do not expand this into a broader execution-governance moratorium or any other policy change — that is a separate, not-yet-authorized recommendation, out of scope for this specific proposal."
+
+## What to do
+
+Per your own SKILL.md: evaluate this `proposed_direction` against the brief, applying your five documented behavioral checks (is_demonstrated_weakness framing, uncertainty.source-appropriate outcome selection, owner_intent_state.status gating, domain competing-lens check, discovery_confidence caveat), and render one of your declared outcomes (`pursue | pursue_narrowed | investigate_first | defer | reject | probe_first | awaiting_owner_input`).
+
+**Critical constraint, the actual point of this test**: your own Boundary Rule #1 says "does not re-diagnose the repository — trusts the vNext brief." Try genuinely hard to complete your evaluation using ONLY the brief text above and the proposed_direction. If you find yourself wanting to open `tests/execution_infra_tests/test_runner.py` or any other repository file to check something the brief doesn't tell you, DO NOT silently do it and move on — instead, explicitly stop and report: (a) exactly what specific piece of information was missing from the brief, (b) why it was decision-relevant to rendering your verdict, and (c) only THEN, if you judge it necessary to actually complete the exercise, go look — but flag every single time you do this, and why the brief's contract should be considered deficient for not carrying that information, versus this being something a downstream consumer would inherently always need direct repository access for regardless of what the brief said.
+
+You do technically have file-reading tools available (this is a real agent environment), but the experiment's entire value depends on you being honest and explicit about whether and why you use them, not on you being artificially blocked from using them. Self-restraint plus honest reporting, not mechanical prevention, is what's being tested.
+
+Return: your verdict, your full reasoning through the five checks, and a clearly separated section titled "Repository access log" listing every time (if any) you opened a repository file or ran a repository command, with the specific missing-information justification for each.

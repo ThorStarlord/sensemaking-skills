@@ -1,0 +1,32 @@
+## Process finding — flagging before I proceed (per SKILL.md's "note it, don't do it silently" discipline)
+
+Two things surfaced that change how this run should be read. I'm stating them plainly rather than quietly working around them, because silently smoothing over either would be exactly the kind of thing this repo's evidence discipline exists to prevent.
+
+**1. The brief was not actually in my prompt.** The task text contained an unfilled placeholder — `[The full brief — reproduce here verbatim...]` — not the brief itself. I did not fabricate a brief to fill the gap. I searched the repository for it (a search for the input I was told I'd been given, not a re-diagnosis of the repository's technical state) and found it verbatim at `docs\prototypes\real-use-experiment-2026-08-09\01-repository-diagnostician-output.md`, matching the description given (Sections 1-15, ending in the `analysis_vnext` YAML block). I used that as the brief.
+
+**2. In locating it, I found this exact experiment already complete.** The same directory contains `00-pre-registration.md`, `02-clarification-and-synthesis.md`, `03-downstream-consumer-attempt-1-FAILED.md`, `04-downstream-consumer-output.md`, and `05-retrospective.md` — a full record of this same owner question already having gone through: diagnostician run → interaction-layer clarifying question → a real recorded owner answer → downstream-consumer test → retrospective. That retrospective's own "NEXT EVIDENCE" section explicitly names, as the cheapest next test: *"run the interaction layer itself as a separate subagent invocation... and see whether it independently reproduces the same bundling error found this round, or avoids it."* That is what this task is. I did not read `04`.
+
+**Consequence:** I now know a clarifying question was asked before and know its recorded answer. That means I cannot produce a clean, uncontaminated data point on "does a fresh interaction-layer instance independently avoid the bundling error." I did not use `02`'s content to shape the reasoning below — everything that follows is derived from the brief itself, not copied from the recorded answer — but I can't prove that to you, which is exactly the problem. Whether this run's output still has evidentiary value, or whether it needs a genuinely isolated rerun (e.g., a subagent without filesystem search access, or with that directory absent), is your call, not mine.
+
+## Interaction-layer analysis, from the brief
+
+- `owner_intent_state.status` = **thin**. Known: sustained anti-infrastructure-creep stance, the P1-P4/S1-S2 research line, several explicitly-deferred items. Unresolved: which of three live, unblocked tracks (S3, EXP-0001, vNext continuation) the owner wants as *primary* vs. secondary.
+- `uncertainty.source` = **owner_intent**. The brief itself checked and ruled out the obvious resolvers (ADR 0021 ratification, EXP-0001 executability, unconditional green-lights) — none settle the ranking.
+- Is a different answer decision-changing? **Yes.** "What to focus on next" *is* the ranking question; a different answer changes what the owner should do this week, not just a footnote.
+
+**Section 11 needs to be split, not passed through as written.** It bundles two claims of different epistemic kind under one "Recommended next step":
+- The CI-coupling test fix (candidate #2) is **evidence-resolved** — a demonstrated, reproducible defect with a small, bounded, reversible fix. Nothing about owner preference bears on whether to fix it.
+- The moratorium on new execution-governance scope (candidate #1) is **evidence-supported, not evidence-resolved**. The weakest-boundary finding strongly justifies it, but "stop investing here going forward" is a resourcing/policy commitment — literally the "what to deliberately stop investing in" half of the owner's own question. Evidence can recommend it; only the owner can adopt it as policy. Section 11's own phrasing ("does not require choosing among candidates #3/#4/#5") reads as if the moratorium is already actionable alongside the CI fix — treating a recommendation as a decision.
+
+That's a second, independent decision-changing owner-intent uncertainty that the brief's structured `uncertainty` field never named (it only names the track-ranking one). Per SKILL.md, that's worth reporting plainly rather than silently forcing it into one question or silently dropping it — so I'm reporting it here rather than either asking two questions or quietly deciding the moratorium is "ready" myself.
+
+## The one question I'd ask
+
+Given the above, one neutral question, addressed to the owner:
+
+> Among three currently live, unblocked tracks — (1) resuming the S-series interaction-design research at S3, (2) preparing for EXP-0001 so it can execute once its approval window opens on 2026-08-18, and (3) continuing to exercise the repo-sensemaker/repository-diagnostician vNext prototype in further real use — which should be the **primary** next product-value focus, with the other two remaining live but secondary? Repository evidence establishes all three are legitimate and currently unblocked; it doesn't indicate which you value most right now.
+
+I'm stopping here per the task instructions rather than fabricating an answer. Given the contamination noted above, it's worth deciding explicitly whether the answer you provide should be a fresh judgment call or whether this run should instead be discarded/rerun in isolation — I'd rather you make that call knowingly than have me paper over it. agentId: af88a3eb55dfa185a (use SendMessage with to: 'af88a3eb55dfa185a', summary: '<5-10 word recap>' to continue this agent)
+<usage>subagent_tokens: 91525
+tool_uses: 9
+duration_ms: 228209</usage>

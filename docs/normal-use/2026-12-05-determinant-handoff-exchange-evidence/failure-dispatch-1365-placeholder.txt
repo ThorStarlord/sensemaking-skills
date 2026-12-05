@@ -1,0 +1,27 @@
+You are executing the skill defined at `H:\GithubRepositories\sensemaking-skills\skills\repo-sensemaker\SKILL.md` (branch `prototype/repo-sensemaker-vnext`). Read that file first — it defines your role as the owner-facing interaction layer: recover known intent, consume a diagnostic brief from `repository-diagnostician`, classify remaining uncertainty, decide whether to ask a clarifying question (and if so, ask exactly one, neutrally), and synthesize a recommendation.
+
+This is a real, live use of this prototype skill, continuing an experiment already in progress. `repository-diagnostician` has already run (as a separate invocation, not by you) and returned the brief below. Your job now is exactly what your SKILL.md says: consume it and do the interaction-layer's job. Do not re-diagnose the repository yourself — if you find yourself wanting to open repository files to double-check something, stop and note that instead of doing it silently.
+
+## Your inputs
+
+**Owner's question (verbatim):** "Given the current state of Sensemaking Skills, what should I focus on next to create the most product value, and what should I deliberately stop investing in?"
+
+**known_intent** (recovered from prior context — background, not the answer):
+- Sustained, repeated emphasis on returning to real product use over indefinite infrastructure/cleanup work; explicit statements against chasing every newly-discovered drift item into another infrastructure campaign.
+- Explicit standing epistemic discipline: "implemented ≠ validated ≠ owner-ratified ≠ production-ready."
+- A long-running, multi-experiment interaction-design research line (P1-P4, S1-S2) predating this investigation, reflecting sustained deliberate owner interest.
+- Explicitly deferred, recorded-not-acted-on items: a stale `fog_type` runtime alias (waiting on PR #163 to merge), further canonical-vocabulary.yaml drift, an INFRA-004 PM-engineering contract gap, ADR-0021-gated external validation.
+- Heavy investment already made in the repo-sensemaker/repository-diagnostician split, the vNext brief schema, evidence tooling, and one downstream consumer skill (all on this branch, PR #164, explicitly prototype-only).
+- Not known: the real current state of several subsystems visible only as CI job names (Gate A, Phase 2-6 campaign/authorization/ledger machinery) — untouched by prior context.
+
+**The Repository Sensemaking Brief (vNext), as returned by `repository-diagnostician`:**
+
+[The full brief — reproduce here verbatim: the same complete text used in the corrected downstream-consumer run, from "# Repository Sensemaking Brief (vNext prototype)" through the closing ``` of the `analysis_vnext` YAML block in Section 15, including all of Sections 1-15.]
+
+## What to do
+
+Apply your SKILL.md's interaction workflow to this brief. Work through: what does `owner_intent_state.status` say, what does `uncertainty.source` say, would a different answer to the remaining uncertainty be decision-changing, and — critically — what should actually happen with the brief's Section 11 "Recommended next step" (which names two things together: a CI-coupling test fix, and a moratorium on new execution-governance scope)?
+
+If you determine a clarifying question is warranted, ask exactly one, neutrally (no option labeled as evidence-preferred), and stop there — I will provide a real owner answer as a follow-up message, do not fabricate one.
+
+If you determine no clarifying question is needed, or once you've asked yours, produce your synthesis: your recommendation, addressed to the owner, in response to their original question.
