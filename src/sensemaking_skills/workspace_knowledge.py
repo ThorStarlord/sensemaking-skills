@@ -8,6 +8,7 @@ The cache is derived convenience, never authority.
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import os
 import re
@@ -63,6 +64,8 @@ _WORKSPACE_OPERATIONS = frozenset({"context-for", "workspace-impact"})
 _MAX_PATHS = 8
 _KEEP_SNAPSHOTS = 8
 _SNAPSHOT_FILE = re.compile(r"[0-9a-f]{40}\.sqlite")
+# ERROR_SHARING_VIOLATION and ERROR_LOCK_VIOLATION: another process holds the file open.
+_SHARING_WINERRORS = frozenset({32, 33})
 
 
 def _path_in_commit(root: Path, commit: str, path: str) -> bool:
@@ -251,9 +254,23 @@ def _publish_refreshed_snapshot(
         try:
             os.replace(candidate, database)
         except OSError as exc:
+            winerror = getattr(exc, "winerror", None)
+            code = f"winerror={winerror}" if winerror is not None else f"errno={exc.errno}"
+            if winerror in _SHARING_WINERRORS or exc.errno == errno.EBUSY:
+                raise ValueError(
+                    f"cannot publish refreshed cache file {database} ({code}): another process appears "
+                    "to hold this cache file open; close other cache users and retry, or select a "
+                    "separate --index-dir outside the checkout"
+                ) from exc
+            # Not contention: the operating system refused the rename itself. The previous cache
+            # file is untouched because os.replace did not complete.
             raise ValueError(
-                f"cannot publish refreshed cache file {database}: {exc}; "
-                "close other cache users and retry, or select a separate --index-dir"
+                f"cannot publish refreshed cache file {database} ({code}): the operating system refused "
+                "to rename the verified staging file into the cache directory. This is a filesystem rename "
+                "failure, not cache contention, so repeating --refresh on this default cache location is "
+                "expected to fail the same way until the filesystem permits the rename; the previous cache "
+                "file was not replaced. Select a separate --index-dir outside the checkout on a filesystem "
+                "where rename succeeds"
             ) from exc
 
 
