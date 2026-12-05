@@ -967,6 +967,22 @@
         "scope": "Observed actual fixed-target review and SQL traces; distinct warm cache admission, optional working-path names, and source/candidate inquiry retained.",
         "claim_ceiling": "Scoped complete operand read reduction and payload equivalence; no measured latency or independent cognition."
       }
+    },
+    {
+      "id": "lesson:worktree-config-copied-on-add",
+      "kind": "lesson",
+      "statement": "A temporary worktree is not a fresh clone of the configuration it reads. On Git 2.51.0, git worktree add copies the creating worktree's config.worktree into the new administrative directory, and an includeIf condition is evaluated against the gitdir and branch of the worktree that reads it. A committed-source reader that excludes worktree-scoped core.autocrlf or core.eol, or reads conditional includes in the root context, can serve bytes that the temporary checkout does not write; the reader now refuses both cases.",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-04-representation-witness.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-04-representation-witness.md",
+        "file:src/sensemaking_skills/semantic_architecture/committed_source.py"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Observed on one Windows host with Git 2.51.0 on 2026-12-05 in scratch clones with system and global configuration isolated: a root with worktree-scoped core.autocrlf=true served LF through the committed view while git worktree add --detach checked out CRLF; an includeIf gitdir condition setting autocrlf=true gave CRLF in the root and LF in the new worktree. Two adversarial reviewers reproduced the mismatch classes. Other Git versions, Linux and macOS not probed. The owner's checkout (no worktree-scoped conversion key, no includeIf) is unaffected",
+        "decision_changed": "Whether the committed-source reader and the representation witness may exclude worktree-scoped conversion entries or read conditional includes in the root context; they now refuse (#1291, merged 61f9724d)"
+      }
     }
   ],
   "relations": [
@@ -1982,6 +1998,24 @@
         "file:artifacts/history/2026-11-29-compositional-economy-review-context.md",
         "file:src/sensemaking_skills/semantic_architecture/knowledge_store.py",
         "file:src/sensemaking_skills/workspace_knowledge.py"
+      ]
+    },
+    {
+      "id": "rel:worktree-config-lesson-applies-to-committed-source",
+      "subject": "lesson:worktree-config-copied-on-add",
+      "predicate": "references",
+      "object": "component:committed-source-access",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/committed_source.py"
+      ]
+    },
+    {
+      "id": "rel:worktree-config-lesson-extends-separate-clone",
+      "subject": "lesson:worktree-config-copied-on-add",
+      "predicate": "references",
+      "object": "lesson:separate-clone-changes-audited-bytes",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-04-representation-witness.md"
       ]
     }
   ]
