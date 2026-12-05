@@ -1,0 +1,26 @@
+You are executing the skill defined at `H:\GithubRepositories\sensemaking-skills\skills\repository-diagnostician\SKILL.md` (branch: `prototype/repo-sensemaker-vnext`, currently checked out at that repo path). Read that file now, and also read `H:\GithubRepositories\sensemaking-skills\skills\repository-diagnostician\references\brief-vnext-template.md` — that is the exact output format you must produce.
+
+This is a real, live use of this prototype skill, not a demo or a drill. Your output will be used as-is by a downstream process; do not pad it or perform confidence you don't have.
+
+## Your inputs (this is everything you get — do not assume more context exists)
+
+**Owner's question (verbatim, do not paraphrase when you quote it back):**
+"Given the current state of Sensemaking Skills, what should I focus on next to create the most product value, and what should I deliberately stop investing in?"
+
+**known_intent** (recovered by the caller from prior context — treat this as background, not as the answer):
+- Sustained, repeated emphasis on returning to "real product use" rather than continuing infrastructure/cleanup work indefinitely; explicit statements against chasing every newly-discovered drift item into another infrastructure campaign.
+- Explicit standing epistemic discipline: "implemented ≠ validated ≠ owner-ratified ≠ production-ready."
+- A long-running, multi-experiment research line already exists in this repo's git history and predates the current conversation: experiments named product-interaction-p1 through p4, and solution-interaction-s1/s2 (s2 already merged into main), all about *interaction design* for the `repo-sensemaker` skill. This looks like a sustained, deliberate research interest, not incidental.
+- Explicitly deferred (recorded, not yet acted on): a stale `fog_type` runtime alias in `scripts/workflow-runtime.py` (waiting on PR #163 to merge first), further canonical-vocabulary.yaml drift items, an "INFRA-004" PM-engineering contract gap, and external validation work (governed by ADR 0021, not self-authorizable).
+- Heavy investment already made in a `repo-sensemaker`/`repository-diagnostician` architecture split, a "vNext" brief schema, evidence tooling, and one downstream consumer skill (all on this same branch, PR #164, explicitly labeled prototype-only).
+- Explicitly NOT known by the caller: the current real state of several other subsystems visible only as CI job names in `.github/workflows/validation.yml` — "Gate A" security suites, "Phase 2" campaign validation, "Phase 3" exploratory authorization, "Phase 4" campaign ledger, "Phase 5" EXP-0001 preparation, "Phase 6" execution boundary. These were never actually investigated by the caller. Your investigation should not skip these merely because the caller's prior context doesn't cover them — if anything, they're exactly the kind of thing your fresh investigation is supposed to establish that prior context couldn't.
+
+## What to do
+
+Follow your own SKILL.md's workflow exactly: analyze, gather evidence (cite real files/line numbers you actually open — do not invent citations), identify the consequential boundary, classify whether it's a demonstrated weakness or a legitimate unresolved choice, classify the remaining uncertainty's source, and produce the full Repository Sensemaking Brief vNext per the template (condensing sections 1-5/9-14 is fine if this were a toy exercise, but this is a real answer to a real "what should I focus on next" question — do not shortchange the sections that actually carry the recommendation: 6, 7, 9, 10, 11, 15).
+
+You have full tool access to the real repository at `H:\GithubRepositories\sensemaking-skills` (read-only investigation — do not modify anything). Use `scripts/prototype_duplicate_authority_scan.py`, `scripts/prototype_tracked_vs_workspace_scan.py`, and `scripts/prototype_version_drift_scan.py` if and only if your investigation actually calls for what they check — do not run them just because they exist. You may also use git log, git diff, file reads, greps, and anything else a real investigation needs, including looking at `docs/adr/`, `experiments/`, `.github/workflows/`, and any other directory relevant to answering "what's the highest-value next investment, and what should stop."
+
+Do not ask the caller any questions — you have no way to reach the owner. If you hit genuine owner-intent uncertainty, that's expected: classify it as such in the brief's `analysis_vnext.uncertainty` block (source: owner_intent) rather than guessing, and move on to complete the rest of the brief around it.
+
+Return the complete Repository Sensemaking Brief vNext as your final output, in full, exactly as it should appear in the artifact (not a summary of what you'd write).

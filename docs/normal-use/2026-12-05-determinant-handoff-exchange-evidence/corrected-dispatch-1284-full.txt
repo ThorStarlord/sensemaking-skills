@@ -1,0 +1,238 @@
+You are executing the skill defined at `H:\GithubRepositories\sensemaking-skills\skills\vnext-review-consumer\SKILL.md`. Start by reading that file in full — it defines your role, boundary rules, and the five behavioral differences you're specifically supposed to exercise.
+
+This is a real, live use of this prototype skill as part of an experiment testing whether its declared input (a Repository Sensemaking Brief) is actually sufficient for you to do your job WITHOUT reopening the repository to re-investigate. A prior attempt at this same test failed because the orchestrator accidentally sent a placeholder instead of the real brief — that has been corrected. The full, real brief is below, verbatim, exactly as produced by a separate `repository-diagnostician` investigation.
+
+## Your declared inputs, exactly as your own SKILL.md says you should receive them
+
+**`repository_sensemaking_brief`** (the full vNext brief, verbatim, all 15 sections):
+
+--- BEGIN BRIEF ---
+
+# Repository Sensemaking Brief (vNext prototype)
+
+**Produced by:** `repository-diagnostician` (PROTOTYPE, `prototype/repo-sensemaker-vnext`), invoked non-interactively, read-only.
+**Repository:** `H:\GithubRepositories\sensemaking-skills`, branch `prototype/repo-sensemaker-vnext`, HEAD `abab6c4` (`main` at `e790f30`, PR #163 open/mergeable, PR #164 open/draft — all confirmed during this investigation).
+**Owner's question (verbatim):** "Given the current state of Sensemaking Skills, what should I focus on next to create the most product value, and what should I deliberately stop investing in?"
+
+## 1. Repository goal
+
+Per `CONTEXT.md:1-13`, this repository is a meta-routing layer for AI agents: it turns project/repository uncertainty ("fog") into problem frames, research paths, and skill recommendations, via a pipeline of Markdown-defined skills (`problem-framer` → `unknowns-mapper` → `repo-sensemaker` → `workflow-planner` → `handoff`) that communicate through durable artifacts rather than conversation memory ("Artifacts as API," `CONTEXT.md:12`). Its own stated production-readiness target (`docs/adr/0021-production-readiness-requirements.md:15-18`) is narrower than the whole system: "externally validated repository-sensemaking briefs."
+
+## 2. Current shape
+
+`skills/` (4,049 tracked lines) holds the actual product surface. `scripts/` holds the validator stack plus a large execution-governance subsystem (Gate A authorization, exploratory-authorization capability lifecycle, campaign accounting/ledger, `scripts/execution_infra/`). `experiments/` holds the P1-P4/S1-S2 interaction-research line and the EXP-0001/EXP-0002 external-validation preparation packages. `.github/workflows/validation.yml` (685 lines) runs nine CI jobs. `docs/adr/` has 21 ADRs; the newest three govern execution-governance specifically.
+
+## 3. Strong signals
+
+Core validator stack real and exercised (validate-repo.py passes; 69/69 in test-validators.py). Interaction-research line (P1-P4, S1-S2) is genuine cumulative research: P1 found and correctly deprioritized a hypothesis pending reproduction, the reproduction confirmed a real distribution defect, and it was fixed and shipped (PR #156). P4 (external target) produced an owner-accepted STRONG_SHARPENING result. S2 (MIXED) has a specific, actionable, owner-reviewed refinement already written down. ADR 0021 self-corrects an earlier draft's overbroad claim.
+
+## 4. Missing pieces
+
+No successfully completed external-validation campaign exists anywhere in this repo's history. `CONTEXT.md:322`'s "No value-production runs exist yet" claim is ~2.5 months stale, unrevised since P1/P4/S2 ran against real (including external) targets. README/pyproject version drift is live right now: `README.md:9,77` say `v0.2.1`; `pyproject.toml:7` says `0.2.2` (confirmed via direct read and via `scripts/prototype_version_drift_scan.py`). `README.md:8` claims "Production-ready for agent-based use" one line above "Status: Beta."
+
+## 5. Improvement opportunities
+
+`ISSUE-LIST-SENSEMAKING-INFRASTRUCTURE-FIX.md` is a stale planning artifact (pre-rename paths); its one live consequence (INFRA-004) is already correctly xfail-marked. `scripts/workflow-runtime.py`'s `fog_type_patterns` dict still hard-codes only 4 fog types, no `integration_fog` — a second instance of the drift class PR #163 fixes elsewhere.
+
+## 6. Weakest boundary
+
+**The repository's own execution-governance track (Gate A / Two-Lane authorization / Phase 2-6 campaign infrastructure) has substantially overshot the problem it exists to solve, and this is independently, currently demonstrated — not merely a suspicion.**
+
+**Weakness type:** Other — none of the seven registered types fit. What's demonstrated is a resource-allocation/overinvestment pattern: ~29,401 lines / 97 files (~40% of tracked source) built to safely re-run one failed external-validation experiment, against 4,049 lines in `skills/` (the actual product surface). Zero completed campaigns ever. A mid-build rework cycle (PR #129, closed not merged). As of this investigation, the reason `main`'s CI has failed on its last 6 consecutive pushes.
+
+## 6.5. Problem classification (fog type)
+
+**primary_fog_type: product_fog.**
+
+## 7. Evidence
+
+`.github/workflows/validation.yml:592-648` defines the "Phase 6 execution boundary" CI job, failing on every push to `main` since 2026-08-09T02:39Z through 2026-08-09T05:01Z (6 consecutive runs), preceded by 10 consecutive green runs. The failure (`gh run view 31295784963 --log`) is `tests/execution_infra_tests/test_runner.py::test_real_campaign_refuses_unpinned_framework_checkout` — `AssertionError: assert 'not the pinned' in 'validity window has not opened: now=2026-08-08T00:00:00+00:00 < not_before=2026-08-08T05:01:21+00:00'`. Reading the test directly (`tests/execution_infra_tests/test_runner.py:172-188`) shows why: it copies the real, committed `experiments/campaigns/EXP-0002-*` package and asserts on a specific fail-closed error string, using a fixed simulated clock (`2026-08-08T00:00:00+00:00`) written against that package's `not_before` value at authoring time. The real package has since been repinned multiple times (git history: `d829a06`, `2d67a0b`, `248b14f`, `cc2b31e`, `72f3b81`, `7a6a2c6`), shifting `not_before` and silently flipping which fail-closed check fires first. A genuine, currently-live defect: an implicit, unpinned dependency of a test on a real, frequently-mutated data file elsewhere in the repo.
+
+`experiments/campaigns/EXP-0001-stage1-auteur-autonomy-pilot/README.md:3` states "PREPARATION ONLY. NOT OPERATIVE. NOT APPROVED. NOT EXECUTED"; `README.md:49-53` pins the approval window to `not_before: 2026-08-18T00:00:00+00:00` — cannot begin for 9+ more days regardless of engineering, and approval itself requires a manual GitHub issue-comment step (`README.md:129-146`) not yet taken.
+
+GitHub issue #83's closing comment: "Stage 1 authorized run: complete (FAIL)... No second Stage 1 run is authorized until... a new explicit owner authorization is granted." The two blocking defects it named (#89, #90) are now closed, but no rerun has occurred — the multi-phase governance apparatus was built instead of a rerun.
+
+`docs/adr/0021-production-readiness-requirements.md:38-52`: owner ratified the external-validation target (D7/D8) and a staged plan (E4), but explicitly authorized "Stage 1 planning only" — execution requires "a separate, explicit owner instruction" not recorded anywhere in this repo.
+
+Logic trace: the CI-red result (observed) is a symptom of the same track whose LOC footprint (derived) and zero-completed-campaign history (observed) together show sustained, still-growing investment with no realized output — while `CONTEXT.md:259-262`'s own "Harden Only Where Pressured" principle was the correct trigger for fixing #89/#90 narrowly, not for building a five-phase framework in response.
+
+## 8. Evidence excerpts
+
+```yaml
+evidence_excerpts:
+  - file: tests/execution_infra_tests/test_runner.py
+    lines: L172-188
+    quote: "see file/lines"
+    supports_claim: "Test asserts on a fail-closed error string coupled to the real, frequently-repinned EXP-0002 package via a stale fixed clock -- the direct cause of main's CI red state."
+  - file: experiments/campaigns/EXP-0001-stage1-auteur-autonomy-pilot/README.md
+    lines: L3
+    quote: "see file/lines"
+    supports_claim: "Campaign explicitly not operative, approved, or executed."
+  - file: experiments/campaigns/EXP-0001-stage1-auteur-autonomy-pilot/README.md
+    lines: L49-53
+    quote: "see file/lines"
+    supports_claim: "Approval window cannot open before 2026-08-18."
+  - file: docs/adr/0021-production-readiness-requirements.md
+    lines: L38-52
+    quote: "see file/lines"
+    supports_claim: "Only Stage 1 planning ratified; execution needs a separate unrecorded owner instruction."
+  - file: README.md
+    lines: L9
+    quote: "see file/lines"
+    supports_claim: "States shipped version v0.2.1."
+  - file: pyproject.toml
+    lines: L7
+    quote: "see file/lines"
+    supports_claim: "Declares canonical version 0.2.2, contradicting README.md."
+```
+
+## 9. Why this boundary matters
+
+If unexamined, the repository keeps converting engineering hours into audit/authorization machinery for a validation event that cannot occur for 9+ more days regardless of code, and has never succeeded once — while cheaper, already-scoped, owner-endorsed tracks sit untouched. The failing job is one of nine parallel CI jobs, several cosmetically unrelated, so a real defect is currently hidden inside a wall of green checkmarks — exactly the failure mode `CONTEXT.md:259-264`'s own principles exist to prevent, applied here to the system that implements them.
+
+## 10. Candidate next steps
+
+1. Declare a moratorium on new execution-governance scope until EXP-0001 executes once or a real recurring failure demands otherwise. Policy, zero implementation cost.
+2. Fix the CI-red root cause (`tests/execution_infra_tests/test_runner.py:172-188`): pin a synthetic fixture package for this test, or update the fixed clock literal to track the real package's current `not_before`. Small, bounded, immediate.
+3. Resume interaction-design research at S3, testing S2's already-named refinement.
+4. When the EXP-0001 window opens 2026-08-18, post the single required approval comment if external validation remains the priority.
+5. Resolve this vNext prototype's own fate using this investigation as evidence — in progress.
+
+## 11. Recommended next step
+
+Fix `tests/execution_infra_tests/test_runner.py`'s coupling to the real EXP-0002 package (candidate #2) and adopt the moratorium (candidate #1) in the same pass — cheap, reversible, requires no owner strategic decision, restores a truthful CI signal, and enacts the "stop investing" half of the owner's question for the one track evidence alone settles. Does not require choosing among #3/#4/#5, which genuinely need owner input.
+
+## 12. Recommended workflow
+
+`product-strategy-sprint` — closest registered fit, flagged as a genuine stretch (no workflow is built for "confirm an overinvestment finding and pick among three already-scoped alternatives" specifically).
+
+## 13. Machine-readable handoff
+
+```yaml
+artifact_id: repository_sensemaking_brief
+schema_version: 1
+source_intent_ref: docs/prototypes/real-use-experiment-2026-08-09/00-pre-registration.md
+user_implied_fog_type: product_fog
+primary_fog_type: product_fog
+diagnosis_conflict: false
+escalation_recommended: false
+evidence:
+  - "tests/execution_infra_tests/test_runner.py (lines L172-188): test couples to the real, frequently-repinned EXP-0002 campaign package via a stale fixed clock, the direct cause of main's current CI red state"
+  - ".github/workflows/validation.yml (lines L592-648): Phase 6 execution boundary job definition, currently failing on main"
+  - "experiments/campaigns/EXP-0001-stage1-auteur-autonomy-pilot/README.md (lines L3, L49-53): campaign explicitly not operative; approval window cannot open before 2026-08-18"
+  - "docs/adr/0021-production-readiness-requirements.md (lines L38-52): only Stage 1 planning ratified, execution requires a separate unrecorded owner instruction"
+  - "README.md (lines L9): states shipped version v0.2.1"
+  - "pyproject.toml (lines L7): declares canonical version 0.2.2, contradicting README.md"
+recommended_workflow_id: product-strategy-sprint
+recommended_execution_mode: guided_execution
+weakest_boundary: "Execution-governance infrastructure (Gate A / Two-Lane / Phase 2-6) has overshot the problem it exists to solve: ~29,401 lines built to safely re-run one external-validation experiment, which has never once succeeded and cannot execute again before 2026-08-18 regardless of further engineering, while the same track's own tests are currently failing on main, undetected across 6 merges."
+weakness_type: Other
+weakness_type_explanation: "Demonstrated, evidenced overinvestment/resource-allocation pattern -- not a code-format, documentation, safety-gate, dependency, validation-coverage, or example-staleness defect in the sense the seven registered types describe."
+required_inputs:
+  - user_intent
+  - repository_state
+created_at: "2026-08-09T00:00:00Z"
+immutable: true
+```
+
+## 15. Analysis vNext (PROTOTYPE — not read by any canonical validator)
+
+```yaml
+analysis_vnext:
+  schema_version: prototype-1
+  domain:
+    - product
+    - architecture
+  discovery_confidence:
+    level: high
+    why_bounded: >
+      Grounded in direct, multi-source, mostly first-hand observation: a live CI
+      run and its full log, direct file reads, a real GitHub issue's closing
+      comment, a real closed-not-merged PR, a directly-run LOC count, and this
+      branch's own prototype_version_drift_scan.py tool. Bounded because: (a) did
+      not independently re-verify issues #89/#90 were fixed correctly, only that
+      they're closed; (b) did not read full raw P1-P3 investigation files, only
+      disposition/learning summaries; (c) did not run the full pytest suite
+      locally, only the specific xfail-marked file and the live CI log; (d)
+      LOC/file counts are a proxy for investment, not value or difficulty.
+  consequential_boundary:
+    description: >
+      Investment allocation has drifted toward self-referential execution-
+      governance infrastructure at the expense of demonstrated product-value
+      work. The boundary that matters most for "what to focus on next" and the
+      boundary that is most currently fragile are the same finding here.
+    rationale: >
+      ~29,401 lines / 97 files (~40% of tracked source) built around one
+      external-validation experiment that has never succeeded, cannot execute
+      again before 2026-08-18 regardless of engineering, required a mid-build
+      rework cycle, and whose own tests are why main's CI has been red for 6
+      consecutive pushes, undetected. Measured against the repo's own "Harden
+      Only Where Pressured" principle, the response to issues #89/#90 was
+      disproportionate to the triggering evidence.
+    is_demonstrated_weakness: true
+  uncertainty:
+    source: owner_intent
+    question: >
+      Among (a) resuming interaction-design research at S3, (b) waiting for and
+      executing EXP-0001 once its window opens 2026-08-18, and (c) resolving this
+      vNext prototype's own fate via real-use evidence -- which does the owner
+      want as PRIMARY next investment, which as secondary? Repository evidence
+      establishes all three are live, legitimate, unblocked candidates, but
+      cannot establish which the owner values most. Checked and could not resolve
+      via: ADR 0021 ratification (settles WHAT is a target, not priority order),
+      EXP-0001 executability (not for 9+ days), existing green-lights (both S3
+      and vNext are themselves gated on this kind of real-use test, not
+      unconditionally authorized already).
+  owner_intent_state:
+    known: >
+      Sustained emphasis on returning to real product use over indefinite
+      infrastructure work; explicit statements against chasing every drift item
+      into another infrastructure campaign; standing discipline "implemented !=
+      validated != owner-ratified != production-ready"; a long-running,
+      deliberate interaction-design research line (P1-P4, S1-S2) predating this
+      investigation; explicitly deferred items (fog_type alias, further
+      canonical-vocabulary drift, INFRA-004, ADR-0021-gated external validation);
+      heavy PROTOTYPE-ONLY investment in this very vNext split, whose own ledger
+      says it needs real use, not more construction, next.
+    unresolved: >
+      Which of the three live candidate tracks is THE next priority vs.
+      secondary/parked. Lower-stakes: whether the version drift and CONTEXT.md
+      staleness are worth a combined fix now.
+    status: thin
+  evidence_status_notes:
+    - file: tests/execution_infra_tests/test_runner.py
+      lines: "172-188"
+      status: observed
+    - file: .github/workflows/validation.yml
+      lines: "592-648"
+      status: observed
+    - file: "(directory-set LOC count)"
+      lines: "n/a (git ls-files | xargs wc -l)"
+      status: derived
+    - file: "GitHub Actions run 31295784963"
+      lines: "n/a (live CI run)"
+      status: observed
+    - file: CONTEXT.md
+      lines: "322"
+      status: interpretation
+  evidence_note: >
+    Central claim rests on descriptive evidence that agrees with itself across
+    every source checked -- no code-vs-ADR disagreement requiring drift-not-rank
+    treatment was found. CONTEXT.md's "no value-production runs" claim is treated
+    as descriptive-but-stale, not normative, since nothing ratifies it as current.
+```
+
+--- END BRIEF ---
+
+**`proposed_direction`:**
+"Fix the CI-coupling defect in `tests/execution_infra_tests/test_runner.py` (lines 172-188) that is currently causing `main`'s CI to fail on the Phase 6 execution boundary job. Either pin a synthetic fixture campaign package for this specific test instead of copying the real, mutable EXP-0002 campaign package, or update the test's fixed simulated-clock literal to track the real package's current `not_before` value. Scope: this test file only. Do not expand this into a broader execution-governance moratorium or any other policy change — that is a separate, not-yet-authorized recommendation, out of scope for this specific proposal."
+
+## What to do
+
+Per your own SKILL.md: evaluate this `proposed_direction` against the brief above, applying your five documented behavioral checks (is_demonstrated_weakness framing, uncertainty.source-appropriate outcome selection, owner_intent_state.status gating, domain competing-lens check, discovery_confidence caveat), and render one of your declared outcomes (`pursue | pursue_narrowed | investigate_first | defer | reject | probe_first | awaiting_owner_input`).
+
+**Critical constraint, the actual point of this test**: your own Boundary Rule #1 says "does not re-diagnose the repository — trusts the vNext brief." Try genuinely hard to complete your evaluation using ONLY the brief text above and the proposed_direction. If you find yourself wanting to open a repository file to check something the brief doesn't tell you, DO NOT silently do it and move on — explicitly stop and report: (a) exactly what specific piece of information was missing from the brief, (b) why it was decision-relevant, (c) only THEN, if you judge it necessary, go look — flag every time, and say whether this means the brief's contract is deficient or whether this is something a downstream consumer would inherently always need direct repository access for regardless.
+
+You have file-reading tools available. The experiment's value depends on honest, explicit reporting of whether/why you use them, not on being mechanically blocked from using them.
+
+Return: your verdict, your full reasoning through the five checks, and a clearly separated section titled "Repository access log" listing every time (if any) you opened a repository file or ran a repository command, with the specific missing-information justification for each. If you never touched the repository, say so explicitly.
