@@ -1,0 +1,95 @@
+
+============================================================
+Installing to: claude
+Scope: user
+Directory: ~\.claude\skills
+============================================================
+  [+] Current (already matches packaged version): ab-test-analysis
+  [+] Current (already matches packaged version): acceptance-criteria
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\adversarial-review -> ~\.claude\skills\adversarial-review
+  [+] Current (already matches packaged version): architectural-review
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\architecture-synthesis -> ~\.claude\skills\architecture-synthesis
+  [+] Current (already matches packaged version): battlecard
+  [+] Current (already matches packaged version): change-impact-analysis
+  [+] Current (already matches packaged version): coding-agent-native-campaign
+  [+] Current (already matches packaged version): competitive-analysis
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\convergent-evaluation -> ~\.claude\skills\convergent-evaluation
+  [+] Current (already matches packaged version): customer-journey
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\depth-exploration -> ~\.claude\skills\depth-exploration
+  [+] [DRY-RUN] Would replace H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\discovery -> ~\.claude\skills\discovery
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\divergent-exploration -> ~\.claude\skills\divergent-exploration
+  [+] Current (already matches packaged version): docs-aligner
+  [+] Current (already matches packaged version): experiment-design
+  [+] Current (already matches packaged version): external-evidence-packet
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\failure-mode-review -> ~\.claude\skills\failure-mode-review
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\generative-understanding -> ~\.claude\skills\generative-understanding
+  [+] Current (already matches packaged version): gtm
+  [+] Current (already matches packaged version): handoff
+  [+] Current (already matches packaged version): hypothesis
+  [+] Current (already matches packaged version): ideal-customer-profile
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\implementation-planning -> ~\.claude\skills\implementation-planning
+  [+] Current (already matches packaged version): interview-synthesis
+  [+] Current (already matches packaged version): launch-checklist
+  [+] Current (already matches packaged version): lean-canvas
+  [+] Current (already matches packaged version): measure-pmf
+  [+] Current (already matches packaged version): multi-repository-strategic-analysis
+  [+] Current (already matches packaged version): north-star
+  [+] Current (already matches packaged version): okr
+  [+] [DRY-RUN] Would replace H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\opportunity-tree -> ~\.claude\skills\opportunity-tree
+  [+] Current (already matches packaged version): output-reconciler
+  [+] Current (already matches packaged version): owner-decision-capsule
+  [+] Current (already matches packaged version): persona
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\possibility-consolidation -> ~\.claude\skills\possibility-consolidation
+  [+] Current (already matches packaged version): pre-mortem
+  [+] Current (already matches packaged version): pricing
+  [+] Current (already matches packaged version): prioritize
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\priority-framing -> ~\.claude\skills\priority-framing
+  [+] Current (already matches packaged version): problem-framer
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\reflective-learning -> ~\.claude\skills\reflective-learning
+  [+] Current (already matches packaged version): release-notes
+  [+] Current (already matches packaged version): repair-verifier
+  [+] Current (already matches packaged version): repo-sensemaker
+  [+] [DRY-RUN] Would replace H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\repository-semantic-steward -> ~\.claude\skills\repository-semantic-steward
+  [+] Current (already matches packaged version): roadmap
+  [+] Current (already matches packaged version): sensemaking-docs-reconciler
+  [+] Current (already matches packaged version): setup-sensemaking-skills
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\situational-diagnosis -> ~\.claude\skills\situational-diagnosis
+  [+] Current (already matches packaged version): skill-maintainer
+  [+] Current (already matches packaged version): stakeholder-update
+  [+] [DRY-RUN] Would replace H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\strategic-repository-analysis -> ~\.claude\skills\strategic-repository-analysis
+  [+] Current (already matches packaged version): strategic-repository-reconciliation
+  [+] [DRY-RUN] Would replace H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\strategic-sensemaking-loop -> ~\.claude\skills\strategic-sensemaking-loop
+  [+] Current (already matches packaged version): strategy
+  [+] Current (already matches packaged version): thesis-review-packet
+  [+] Current (already matches packaged version): to-issues
+  [+] Current (already matches packaged version): to-prd
+  [+] Current (already matches packaged version): unknowns-mapper
+  [+] Current (already matches packaged version): usage-researcher
+  [+] Current (already matches packaged version): user-stories
+  [+] [DRY-RUN] Would replace H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\using-sensemaking -> ~\.claude\skills\using-sensemaking
+  [+] [DRY-RUN] Would replace H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\workflow-planner -> ~\.claude\skills\workflow-planner
+  Workflow installation availability (planned Skill set):
+    available here: 9 of 9 active workflows (installation only; not liveness and not execution authority)
+
+============================================================
+Summary
+============================================================
+[DRY-RUN MODE] No files were actually installed.
+Profile: full
+Add-ons: none
+Skills to install: ab-test-analysis, acceptance-criteria, adversarial-review, architectural-review, architecture-synthesis, battlecard, change-impact-analysis, coding-agent-native-campaign, competitive-analysis, convergent-evaluation, customer-journey, depth-exploration, discovery, divergent-exploration, docs-aligner, experiment-design, external-evidence-packet, failure-mode-review, generative-understanding, gtm, handoff, hypothesis, ideal-customer-profile, implementation-planning, interview-synthesis, launch-checklist, lean-canvas, measure-pmf, multi-repository-strategic-analysis, north-star, okr, opportunity-tree, output-reconciler, owner-decision-capsule, persona, possibility-consolidation, pre-mortem, pricing, prioritize, priority-framing, problem-framer, reflective-learning, release-notes, repair-verifier, repo-sensemaker, repository-semantic-steward, roadmap, sensemaking-docs-reconciler, setup-sensemaking-skills, situational-diagnosis, skill-maintainer, stakeholder-update, strategic-repository-analysis, strategic-repository-reconciliation, strategic-sensemaking-loop, strategy, thesis-review-packet, to-issues, to-prd, unknowns-mapper, usage-researcher, user-stories, using-sensemaking, workflow-planner
+Target locations: 1
+Requested adapter target: claude
+Requested scope: user
+
+Status: SUCCESS
+
+Reload/restart the selected harness if needed; use its normal Skill discovery/invocation surface.
+The setup command does not select or invoke any Skill.
+
+Skill helper commands (for example `semantic`) need a sensemaking-skills CLI from the same source as these Skills.
+These Skills came from sensemaking-skills 1.0.0rc5.dev0.
+Confirm a CLI before relying on it:
+  sensemaking-skills --version
+  sensemaking-skills semantic --help
+The published PyPI distribution may lag this source and lack these commands; see INSTALLATION.md for pinned installs.

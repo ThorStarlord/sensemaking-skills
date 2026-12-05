@@ -1,0 +1,75 @@
+DISTRIBUTION DRIFT SUMMARY
+  installed root: ~\.claude\skills (exists=True)
+  skills checked: 64 | synchronized: 45 | line-ending-only: 0 | content drift: 7 | missing: 12
+  elapsed: 249.98 ms
+  drift: adversarial-review (missing_installed repo_lines=83 installed_lines=None hash_match=False references_match=None)
+  drift: architecture-synthesis (missing_installed repo_lines=96 installed_lines=None hash_match=False references_match=None)
+  drift: convergent-evaluation (missing_installed repo_lines=97 installed_lines=None hash_match=False references_match=None)
+  drift: depth-exploration (missing_installed repo_lines=113 installed_lines=None hash_match=False references_match=None)
+  drift: discovery (content_drift repo_lines=41 installed_lines=41 hash_match=True references_match=False)
+    differing: references/methodology.md
+  drift: divergent-exploration (missing_installed repo_lines=105 installed_lines=None hash_match=False references_match=None)
+  drift: failure-mode-review (missing_installed repo_lines=109 installed_lines=None hash_match=False references_match=None)
+  drift: generative-understanding (missing_installed repo_lines=73 installed_lines=None hash_match=False references_match=None)
+  drift: implementation-planning (missing_installed repo_lines=74 installed_lines=None hash_match=False references_match=None)
+  drift: opportunity-tree (content_drift repo_lines=34 installed_lines=34 hash_match=False references_match=False)
+    differing: references/methodology.md
+  drift: possibility-consolidation (missing_installed repo_lines=72 installed_lines=None hash_match=False references_match=None)
+  drift: priority-framing (missing_installed repo_lines=95 installed_lines=None hash_match=False references_match=None)
+  drift: reflective-learning (missing_installed repo_lines=79 installed_lines=None hash_match=False references_match=None)
+  drift: repository-semantic-steward (content_drift repo_lines=213 installed_lines=172 hash_match=False references_match=False)
+    differing: references/knowledge-contract.md
+    differing: references/recall.md
+    differing: references/reconciliation.md
+  drift: situational-diagnosis (missing_installed repo_lines=92 installed_lines=None hash_match=False references_match=None)
+  drift: strategic-repository-analysis (content_drift repo_lines=733 installed_lines=722 hash_match=False references_match=False)
+    differing: references/architecture-synthesis-instruments.md
+    differing: references/connected-prospective-inquiry-v1.md
+    differing: references/convergent-direction-selection-v1.md
+    differing: references/creative-prospective-discovery-v1.md
+    differing: references/dialectical-contradiction-reasoning-v1.md
+    differing: references/divergent-exploration-v1.md
+    differing: references/evidence-grounded-abductive-inquiry-v1.md
+    differing: references/generative-causal-mechanism-reasoning-v1.md
+    differing: references/generative-systemic-reasoning-v1.md
+    differing: references/possibility-assessment-v1.md
+  drift: strategic-sensemaking-loop (content_drift repo_lines=532 installed_lines=518 hash_match=False references_match=False)
+    differing: references/autonomous-terminal-mission-v1.md
+  drift: using-sensemaking (content_drift repo_lines=142 installed_lines=813 hash_match=False references_match=False)
+    differing: references/adaptive-skill-composition-v1.md
+    differing: references/assumption-aware-prospective-reasoning-v1.md
+    differing: references/capability-and-skill-design-v1.md
+    differing: references/change-context-v1.md
+    differing: references/cli-operations-v1.md
+    differing: references/coherent-product-realization-v1.md
+    differing: references/context-ai-agent-systems-v1.md
+    differing: references/context-creative-writing-v1.md
+    differing: references/context-game-design-v1.md
+    differing: references/context-guidance-v1.md
+    differing: references/context-product-management-v1.md
+    differing: references/context-research-inquiry-v1.md
+    differing: references/context-software-products-v1.md
+    differing: references/developmental-trajectory-reasoning-v1.md
+    differing: references/domain-ontology-generation-v1.md
+    differing: references/evidence-and-closure-v1.md
+    differing: references/generative-method-design-v1.md
+    differing: references/generative-ontology-inquiry-v1.md
+    differing: references/generative-understanding-v1.md
+    differing: references/guided-entry-v1.md
+    differing: references/integrated-capability-experiences-v1.md
+    differing: references/intellectual-method-portfolio-v1.md
+    differing: references/learning-reconciliation-policy-v0.md
+    differing: references/long-horizon-strategic-development-v1.md
+    differing: references/metareasoning-policy-v0.md
+    differing: references/method-trial-v1.md
+    differing: references/ontology-first-entry-v1.md
+    differing: references/portable-construction-loop-v1.md
+    differing: references/possibility-synthesis-v1.md
+    differing: references/practical-agent-architecture-v0.md
+    differing: references/priority-framing-v1.md
+    differing: references/session-receipt-template-v1.md
+    differing: references/session-receipt-v1.md
+    differing: references/strategic-imagination-v1.md
+    differing: references/warrant-choice-policy-v0.md
+  drift: workflow-planner (content_drift repo_lines=148 installed_lines=148 hash_match=True references_match=False)
+    differing: references/skill-registry.yaml

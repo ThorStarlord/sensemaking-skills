@@ -1,0 +1,62 @@
+
+============================================================
+Installing to: claude
+Scope: user
+Directory: ~\.claude\skills
+============================================================
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\adversarial-review -> ~\.claude\skills\adversarial-review
+  [+] Current (already matches packaged version): architectural-review
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\architecture-synthesis -> ~\.claude\skills\architecture-synthesis
+  [+] Current (already matches packaged version): change-impact-analysis
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\convergent-evaluation -> ~\.claude\skills\convergent-evaluation
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\depth-exploration -> ~\.claude\skills\depth-exploration
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\divergent-exploration -> ~\.claude\skills\divergent-exploration
+  [+] Current (already matches packaged version): external-evidence-packet
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\failure-mode-review -> ~\.claude\skills\failure-mode-review
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\generative-understanding -> ~\.claude\skills\generative-understanding
+  [+] Current (already matches packaged version): handoff
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\implementation-planning -> ~\.claude\skills\implementation-planning
+  [+] Current (already matches packaged version): multi-repository-strategic-analysis
+  [+] Current (already matches packaged version): output-reconciler
+  [+] Current (already matches packaged version): owner-decision-capsule
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\possibility-consolidation -> ~\.claude\skills\possibility-consolidation
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\priority-framing -> ~\.claude\skills\priority-framing
+  [+] Current (already matches packaged version): problem-framer
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\reflective-learning -> ~\.claude\skills\reflective-learning
+  [+] Current (already matches packaged version): repair-verifier
+  [+] Current (already matches packaged version): repo-sensemaker
+  [+] [DRY-RUN] Would replace H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\repository-semantic-steward -> ~\.claude\skills\repository-semantic-steward
+  [+] Current (already matches packaged version): sensemaking-docs-reconciler
+  [+] [DRY-RUN] Would copy H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\situational-diagnosis -> ~\.claude\skills\situational-diagnosis
+  [+] [DRY-RUN] Would replace H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\strategic-repository-analysis -> ~\.claude\skills\strategic-repository-analysis
+  [+] Current (already matches packaged version): strategic-repository-reconciliation
+  [+] [DRY-RUN] Would replace H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\strategic-sensemaking-loop -> ~\.claude\skills\strategic-sensemaking-loop
+  [+] Current (already matches packaged version): thesis-review-packet
+  [+] Current (already matches packaged version): unknowns-mapper
+  [+] [DRY-RUN] Would replace H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\using-sensemaking -> ~\.claude\skills\using-sensemaking
+  [+] [DRY-RUN] Would replace H:\GithubRepositories\sensemaking-skills\.claude\worktrees\cross-session-fresh-b-0f261e\skills\workflow-planner -> ~\.claude\skills\workflow-planner
+  Workflow installation availability (planned Skill set):
+    available here: 9 of 9 active workflows (installation only; not liveness and not execution authority)
+
+============================================================
+Summary
+============================================================
+[DRY-RUN MODE] No files were actually installed.
+Profile: entrypoint
+Add-ons: none
+Skills to install: adversarial-review, architectural-review, architecture-synthesis, change-impact-analysis, convergent-evaluation, depth-exploration, divergent-exploration, external-evidence-packet, failure-mode-review, generative-understanding, handoff, implementation-planning, multi-repository-strategic-analysis, output-reconciler, owner-decision-capsule, possibility-consolidation, priority-framing, problem-framer, reflective-learning, repair-verifier, repo-sensemaker, repository-semantic-steward, sensemaking-docs-reconciler, situational-diagnosis, strategic-repository-analysis, strategic-repository-reconciliation, strategic-sensemaking-loop, thesis-review-packet, unknowns-mapper, using-sensemaking, workflow-planner
+Target locations: 1
+Requested adapter target: claude
+Requested scope: user
+
+Status: SUCCESS
+
+Reload/restart the selected harness if needed; use its normal Skill discovery/invocation surface.
+The setup command does not select or invoke any Skill.
+
+Skill helper commands (for example `semantic`) need a sensemaking-skills CLI from the same source as these Skills.
+These Skills came from sensemaking-skills 1.0.0rc5.dev0.
+Confirm a CLI before relying on it:
+  sensemaking-skills --version
+  sensemaking-skills semantic --help
+The published PyPI distribution may lag this source and lack these commands; see INSTALLATION.md for pinned installs.
