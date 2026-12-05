@@ -157,6 +157,13 @@ handoff fields the current contract requires.
   executing a workflow unless the current responsibility and authority
   independently warrant it. Automatic fog-type routing is not ratified
   product behavior.
+- **Bundled recommendations are split before action.** A recommended next
+  step can combine a repository-evidence-resolved fix with a recommendation
+  that needs an owner decision. Warrant each part against its own target, as
+  `repo-sensemaker` requires when it keeps the two separate. Do not treat
+  the bundle as one authorized action. Scope rules for unresolved premises
+  are in [practical-agent-architecture-v0.md](practical-agent-architecture-v0.md)
+  section 3, and input-representation rules are in its section 9.2.
 
 A Brief is a specialist result artifact: evidence about the revision it
 examined. Check its currentness against the code before relying on it.

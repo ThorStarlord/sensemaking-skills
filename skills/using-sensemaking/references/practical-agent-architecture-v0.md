@@ -153,6 +153,10 @@ warrant dependencies:
 
 If dependency 1 is unresolved, do not spend effort optimizing dependency 5 first.
 
+An unresolved premise blocks only the targets whose warrant depends on it.
+Responsibilities whose warrant does not depend on it may proceed, with the
+residual uncertainty stated.
+
 ### 3.1 Inquiry Policy
 
 Finding a warrant gap does not automatically justify investigation.
@@ -457,6 +461,32 @@ organizational pattern discovered
 capability growth
 != authority growth
 ~~~
+
+### 9.2 Declared inputs
+
+When a delegation names an input artifact, give its existing durable path.
+If the receiver is authorized to access that exact artifact, pass the path
+rather than pasting contents. Paste only when the receiver cannot reach the
+path, and say so.
+
+The sender states what it passes: an exact copy, an intentional summary or
+excerpt (naming what was omitted or condensed), a pointer, or nothing. A
+summary is never called verbatim, complete or "exactly as produced". Those
+words are reserved for a byte-for-byte copy of the named source. A pasted
+copy that the receiver cannot compare with its source is reported as
+unverified, whatever label the sender gives it.
+
+If a declared required input is missing or pointer-only, and the
+responsibility must consume it without re-investigation, stop that
+responsibility and report the missing prerequisite. Do not substitute another
+input, regenerate the artifact, or search for a prior answer to stand in for
+it. This does not restrict repository investigation that the responsibility's
+own scope calls for.
+
+The receiver reports what it actually had (exact, summary, pointer or absent)
+and what its conclusion can warrant from that. It claims completeness or
+verbatim status only where it could check that. Its conclusion is warranted
+only for the content it received.
 
 ## 10. Execution and orchestration return evidence upward
 
