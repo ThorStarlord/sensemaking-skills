@@ -62,6 +62,8 @@ construction profile** and does not export its merge/test policy to
 other projects. Long-horizon, multi-session work is continued by
 `strategic-sensemaking-loop`, which `using-sensemaking` composes.
 
+For substantial compound work, see the [integrated capability experiences](skills/using-sensemaking/references/integrated-capability-experiences-v1.md) and [optional domain context guidance](skills/using-sensemaking/references/context-guidance-v1.md). These are shipped with the entrypoint, not extra controllers, installation profiles or prerequisites. The examples connect real intellectual results to the next question; direct bounded work remains valid.
+
 Specialized Skills remain directly invokable when their bounded responsibility
 is explicitly the task. The full Skill catalogue, system atlas, policy
 references, journey, Organization, semantic-architecture, and historical
@@ -238,7 +240,7 @@ The installed product includes:
 - change-impact analysis over bounded contemplated/completed changes, identifying decision-relevant affected surfaces and verification/reconciliation consequences without automatic backlog generation or change authorization.
 - Decision Journey Productization v1 read-only composition: `journey inspect`, caller-selected context packs, authored strategic decision deltas, anticipated-vs-observed impact/closure comparison, static beginner guidance, and canonical end-to-end playbooks; no router, planner, causal inference, or closure inference.
 
-The Product Management domain pack (27 Skills, ADR 0028) is supported at the repository level as a set of repository-qualified capabilities. That is not a native-harness claim. Every `setup-skills` target installs all 63 Skills unless `--profile` or `--include` is given (see "Make Skills discoverable" below).
+The Product Management domain pack (27 Skills, ADR 0028) is supported at the repository level as a set of repository-qualified capabilities. That is not a native-harness claim. Every `setup-skills` target installs all 64 Skills unless `--profile` or `--include` is given (see "Make Skills discoverable" below).
 
 The Level-3/Level-4 Strategic Outer Loop foundation is currently a **repository documentation/authority architecture**, not a shipped autonomous strategic runtime. Installing the package does not create a `StrategicPlanner`, automatically rank the Strategic Frontier, revise product strategy, or generate Campaigns without agent judgment.
 
@@ -535,7 +537,7 @@ sensemaking-skills setup-skills --target opencode --scope user
 sensemaking-skills setup-skills --target claude --scope project --project-root /path/to/repo
 ```
 
-With no `--profile` flag every packaged Skill is installed (63). `--profile entrypoint` installs the 30-Skill dependency-closed profile, and `--include product-management` adds the 27 Product Management Skills. Setup reports installation availability of active workflows per location. That is not liveness and not execution authority. See `GETTING_STARTED.md`.
+With no `--profile` flag every packaged Skill is installed (64). `--profile entrypoint` installs the 31-Skill dependency-closed profile, and `--include product-management` adds the 27 Product Management Skills. Setup reports installation availability of active workflows per location. That is not liveness and not execution authority. See `GETTING_STARTED.md`.
 
 Setup preserves drift protection. Copying a Skill into a discovery root is not evidence that a harness observed or natively invoked it.
 

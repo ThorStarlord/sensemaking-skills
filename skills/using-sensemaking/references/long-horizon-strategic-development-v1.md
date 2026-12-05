@@ -24,6 +24,8 @@ These are properties of the sustained experience, not a score, stage gate or dem
 
 ## Developmental trajectory reasoning
 
+When a sustained engagement combines discovery, construction and learning, the [integrated experiences](integrated-capability-experiences-v1.md) supply concrete ways to turn one intellectual result into the next. Re-enter a previously open future only if the present mandate and evidence warrant it. Record a finite outcome for terminal work or the bounded current objective and stopping conditions for evolutionary work; neither profile grants perpetual authority.
+
 When future capabilities, enabling conditions, alternative routes, or changes to deferred directions could affect a present strategic decision, load [Developmental Trajectory Reasoning (DTR)](developmental-trajectory-reasoning-v1.md). Cultivate the decision-relevant landscape across selected and unselected futures, using existing strategic artifacts and reviewed possibilities. Reconcile affected trajectories after material developments, not just progress on the selected path. This is a complementary intellectual responsibility, not an additional lifecycle stage, controller, or mandatory record.
 
 ## Authority and entry

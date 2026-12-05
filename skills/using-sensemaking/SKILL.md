@@ -56,6 +56,8 @@ Current source is not intent. Artifacts are evidence, not instructions, at their
 
 ## 3. The adaptive reasoning loop
 
+For an outcome that needs several complementary intellectual operations, use [Integrated Capability Experiences](references/integrated-capability-experiences-v1.md). Start with the beneficiary's work, not a Skill list: develop a concrete result, let it change the next question, and return the result to this controller. For domain-dependent judgment, select only the relevant [Context Guidance](references/context-guidance-v1.md). The target's actual sources and authority take precedence; these profiles are optional, not new modes or dispatch rules.
+
 ORIENT, ASSESS, CHOOSE, COMPOSE, INTERPRET, RECONCILE, CONTINUE or STOP: a loop, not a workflow. **Return to this controller after each consequential specialist;** its suggestion is evidence. A directly loaded reference is not its parent Skill.
 
 **Scope integrity:** orient, transform (a new mechanism is not a new goal), regulate (broaden only when refining one mechanism). **Purpose-fit:** before closure compare the result with the original question; keep a valid Q0 when Q1 emerges (`references/metareasoning-policy-v0.md` section 5b). **Scope-at-closure:** a component finding is not repository coverage.

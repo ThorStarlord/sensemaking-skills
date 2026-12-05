@@ -70,13 +70,13 @@ sensemaking-skills setup-skills --target claude --scope project --project-root /
 
 Use `--dry-run` to preview. Divergent installed Skill trees are preserved unless `--force` is explicit. After upgrading the package, `--update` replaces only the copies that are unchanged since `setup-skills` recorded installing them (from a Git checkout, also unrecorded copies identical to a committed version). Each replacement is staged and verified before the existing Skill is moved; ordinary publication errors attempt to restore the prior directory. See the [recoverable installation guidance](INSTALLATION.md#updating-installed-skills) for failure and recovery boundaries.
 
-With no `--profile` flag, every packaged Skill is installed (63), as before. To install a smaller, dependency-closed set:
+With no `--profile` flag, every packaged Skill is installed (64), as before. To install a smaller, dependency-closed set:
 
 ```bash
-# the public entrypoint and the Skills its repository-understanding path needs (30)
+# the public entrypoint and the Skills its repository-understanding path needs (31)
 sensemaking-skills setup-skills --target claude --scope user --profile entrypoint
 
-# the same profile plus the Product Management domain pack (57)
+# the same profile plus the Product Management domain pack (58)
 sensemaking-skills setup-skills --target claude --scope user --profile entrypoint --include product-management
 ```
 
@@ -201,6 +201,12 @@ See `skills/using-sensemaking/references/decision-observability-v1.md` for the
 contract and `examples/decision-observability-example.md` for an illustrative
 report. Host telemetry varies and self-reported explanations are not proof of
 hidden reasoning or causation.
+
+## Integrated capability experiences
+
+Ask for the outcome, not the method inventory. For example: “Use Sensemaking to discover three materially different ways our product could create value; develop concrete alternatives and stop before selecting one,” or “Develop the most valuable remaining in-scope capability, then reconcile and continue until the defined outcome is satisfied.” The controller selects and adapts methods, with the strategic loop supporting continuity. For a practical profile and its stopping boundary see [Integrated Capability Experiences](skills/using-sensemaking/references/integrated-capability-experiences-v1.md). For domain-specific judgment use [Context Guidance](skills/using-sensemaking/references/context-guidance-v1.md). No new install option is needed; these are references in the entrypoint Skill.
+
+For an existing installation, follow [recoverable installation guidance](INSTALLATION.md#updating-installed-skills) and explicitly choose its intended source and destination. Compare intended source, installed tree, executable and actually loaded content separately; restart/reload through the host where necessary. A newer repository version does not replace or prove what an existing session loaded. Where a host cannot install, explicitly provide the intended committed Skill source and relevant sibling/reference files using the existing handoff source-delivery option below. Do not silently overwrite divergent local copies.
 
 ## Long-Horizon Adaptive Strategic Development
 
