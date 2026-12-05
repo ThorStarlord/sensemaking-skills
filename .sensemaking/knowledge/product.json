@@ -146,6 +146,339 @@
         "scope": "Value formation at Sensemaking decision points; not an automatic scoring or ranking function",
         "claim_ceiling": "Skill guidance; agent adherence and decision quality are not established."
       }
+    },
+    {
+      "id": "goal:coherent-product-realization",
+      "kind": "goal",
+      "statement": "Intended bounded realization of Sensemaking as an integrated, usable Long-Horizon Adaptive Strategic Development system for software products, with domain-general foundations and explicit unequal domain maturity. This is an intended product state, not an achieved one; construction completeness, practical realization and independent qualification are separate levels.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-model.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "attributes": {
+        "scope": "Software-product flagship under ADR 0038; domain-general foundation preserved",
+        "claim_ceiling": "Intended target only. Not achieved, not release-ready, not independently qualified."
+      }
+    },
+    {
+      "id": "decision:integrated-realization-target",
+      "kind": "decision",
+      "statement": "Delegated design (epic #1285, 2026-12-05): select integrated realization with differentiated domain maturity (conception C) over conception A (a complete strategic software-development product without domain-general foundations) and conception B (a mature general intellectual-development system across disciplines). Pursue an integration-first trajectory over component-first, delivery-first and new-planner or runtime routes, with delivery and learning complementary at consequential points.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-model.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md",
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "alternatives_considered": "conception A; conception B; component-first; delivery-first; new planner or runtime",
+        "decided_at": "2026-12-05"
+      }
+    },
+    {
+      "id": "con:realization-claims-separate-levels",
+      "kind": "constraint",
+      "statement": "Construction completeness, practical realization and independent qualification are separate claim levels. Source and mechanical evidence do not establish practical use; intended criteria are not capabilities already achieved; release readiness and independent qualification stay unestablished unless separately observed.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-model.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ],
+      "attributes": {
+        "scope": "All R1-R7 and B1-B4 assessments"
+      }
+    },
+    {
+      "id": "ng:realization-as-backlog-completion",
+      "kind": "non_goal",
+      "statement": "Coherent realization is not completion of a feature backlog, closure of tickets, or a Level-4 product-thesis revision; the roadmap is adaptive, not a fixed execution list.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-roadmap.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ]
+    },
+    {
+      "id": "goal:r1-accessible-repertoire",
+      "kind": "goal",
+      "statement": "R1 accessible repertoire: the intended beneficiary reaches intended relevant content through supported installation or explicit source fallback and uses it. Source delivery alone is not practical reach.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-model.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ],
+      "attributes": {
+        "counterexample_keeping_open": "stale package label; unseen host loading",
+        "level": "essential_criterion"
+      }
+    },
+    {
+      "id": "goal:r2-understanding-prospective-judgment",
+      "kind": "goal",
+      "statement": "R2 understanding and prospective judgment: methods support a source-grounded model, distinct possible futures and scoped selection, exercised on a real consequential target judgment.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-model.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ],
+      "attributes": {
+        "counterexample_keeping_open": "generic recommendations without a decisive relationship",
+        "level": "essential_criterion"
+      }
+    },
+    {
+      "id": "goal:r3-integrated-accomplishment",
+      "kind": "goal",
+      "statement": "R3 integrated intellectual accomplishment: domain knowledge and complementary methods develop a common software object, with a substantive result showing productive interaction.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-model.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ],
+      "attributes": {
+        "counterexample_keeping_open": "separate reports that never transform the object or next question",
+        "level": "essential_criterion"
+      }
+    },
+    {
+      "id": "goal:r4-semantic-continuity",
+      "kind": "goal",
+      "statement": "R4 semantic continuity: relevant reviewed knowledge is recalled, source-checked, used or rejected in a later consequential decision, and maintained under granted authority.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-model.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ],
+      "attributes": {
+        "counterexample_keeping_open": "knowledge exists but never reaches the decision",
+        "level": "essential_criterion"
+      }
+    },
+    {
+      "id": "goal:r5-sustained-strategic-realization",
+      "kind": "goal",
+      "statement": "R5 sustained strategic realization: a real mandate advances through successive warranted responsibilities and genuine returns, with the remaining difference and stop reconstructible.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-model.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ],
+      "attributes": {
+        "counterexample_keeping_open": "a roadmap or one PR mistaken for terminal completion",
+        "level": "essential_criterion"
+      }
+    },
+    {
+      "id": "goal:r6-learning-continuity",
+      "kind": "goal",
+      "statement": "R6 learning continuity: a conditional, consequential lesson informs later actual work or is rejected there; routine work alone does not demonstrate learning.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-model.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ],
+      "attributes": {
+        "counterexample_keeping_open": "a stored lesson called cognitive improvement",
+        "level": "essential_criterion"
+      }
+    },
+    {
+      "id": "goal:r7-operational-coherence",
+      "kind": "goal",
+      "statement": "R7 operational coherence: guidance, packaging, validation and authority support the experience, known essential defects are addressed, and remaining obligations are intelligible.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-model.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ],
+      "attributes": {
+        "counterexample_keeping_open": "CI or a release label treated as operational mastery",
+        "level": "essential_criterion"
+      }
+    },
+    {
+      "id": "goal:b1-usable-integrated-repertoire",
+      "kind": "goal",
+      "statement": "B1 usable integrated repertoire: intended methods are reached and used on a meaningful software object (R1-R3 source and practical evidence). B1-B4 are interdependent product states, not a fixed phase sequence.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-roadmap.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "level": "milestone"
+      }
+    },
+    {
+      "id": "goal:b2-realized-product-vertical",
+      "kind": "goal",
+      "statement": "B2 realized product vertical: a target difference is translated into consequential, authorized work with a useful product result (R2, R3, R5, R7 actual change). B1-B4 are interdependent product states, not a fixed phase sequence.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-roadmap.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "level": "milestone"
+      }
+    },
+    {
+      "id": "goal:b3-sustained-development-and-return",
+      "kind": "goal",
+      "statement": "B3 sustained development and intellectual return: a later context reconstructs direction, checks knowledge and re-warrants work, with conditional learning (R4-R6). B1-B4 are interdependent product states, not a fixed phase sequence.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-roadmap.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "level": "milestone"
+      }
+    },
+    {
+      "id": "goal:b4-bounded-coherent-realization",
+      "kind": "goal",
+      "statement": "B4 bounded coherent realization: essential outcomes are available and work together under declared conditions, with R1-R7 assessed at scoped construction and practical levels and no known essential blocking gap. B1-B4 are interdependent product states, not a fixed phase sequence.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-roadmap.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "level": "milestone"
+      }
+    },
+    {
+      "id": "hyp:t1-receiving-availability",
+      "kind": "hypothesis",
+      "statement": "T1 receiving availability: committed resources become an intended relevant repertoire the receiving agent can reach. Necessary: receiving identity; alternative: safe install or explicit pinned source. Delivery remains separate from loaded use. Conditional enabling hypothesis, not observed causation.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "docs/sensemaking-developmental-architecture.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ]
+    },
+    {
+      "id": "hyp:t2-intellectual-integration",
+      "kind": "hypothesis",
+      "statement": "T2 intellectual integration: useful separate methods compose into a compound accomplishment on a common object. Necessary: common object, domain evidence and judgment; guidance alone may be mistaken for use. Conditional enabling hypothesis, not observed causation.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "docs/sensemaking-developmental-architecture.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ]
+    },
+    {
+      "id": "hyp:t3-developmental-direction",
+      "kind": "hypothesis",
+      "statement": "T3 developmental direction: candidate directions become a scoped target, route and remaining difference. Necessary: authority, a coherent target and a current comparison; a path is not a roadmap. Conditional enabling hypothesis, not observed causation.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "docs/sensemaking-developmental-architecture.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ]
+    },
+    {
+      "id": "hyp:t4-realized-vertical",
+      "kind": "hypothesis",
+      "statement": "T4 realized vertical: a proposed transition becomes a usable beneficiary change. Necessary: actual target, authority and appropriate observation. Conditional enabling hypothesis, not observed causation.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "docs/sensemaking-developmental-architecture.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ]
+    },
+    {
+      "id": "hyp:t5-productive-return",
+      "kind": "hypothesis",
+      "statement": "T5 productive return: isolated work informs a later decision with relevant knowledge or experience. Necessary: previous evidence, an actual later decision and knowledge-edit authority when needed. Conditional enabling hypothesis, not observed causation.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "docs/sensemaking-developmental-architecture.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ]
+    },
+    {
+      "id": "hyp:t6-coherent-realization",
+      "kind": "hypothesis",
+      "statement": "T6 coherent realization: individual outcomes form an integrated product experience. Requires essential criteria R1-R7 at the claimed level, not ticket closure. Conditional enabling hypothesis, not observed causation.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "docs/sensemaking-developmental-architecture.md",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ]
+    },
+    {
+      "id": "observation:realization-source-delivery-witnessed-20261205",
+      "kind": "observation",
+      "statement": "Hosted receiving run 47504279301 at merged source 4cced062 delivered seven selected Skill documents byte-equal to their Git blobs (104,555 bytes) and validated the historical session receipt canonically. This establishes source delivery to an isolated runner, not native host loading or later independent use.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-05-coherent-product-realization.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-coherent-product-realization.md"
+      ],
+      "attributes": {
+        "scope": "Repository-local, one environment, one revision",
+        "claim_ceiling": "Source delivery witnessed; native host load and independent appropriation not assessed.",
+        "assessed_at_revision": "4cced062172465503bf6bc35918467140a2a7123"
+      }
+    },
+    {
+      "id": "observation:default-recall-reuse-restored-20261205",
+      "kind": "observation",
+      "statement": "Probed in the repaired worktree before PR 1288 merged (repair commit 77032667, merged as e9e558a9), default semantic workspace-query search and product-outline completed in the owner's sandboxed Windows desktop environment, where the pre-repair default path refused its own cache after the first build. The probes read committed index revision 3586ba1e. This is bounded to link detection and does not establish retrieval quality or decision influence.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "docs/normal-use/2026-12-05-decision-time-recall-reuse.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-decision-time-recall-reuse.md"
+      ],
+      "attributes": {
+        "scope": "Repository-local, one environment, one revision",
+        "claim_ceiling": "Default reuse observed in one Windows environment; no retrieval-quality, decision-influence or benefit claim.",
+        "assessed_at_revision": "7703266745b18f791b7c6ed43a6181749561eb95"
+      }
+    },
+    {
+      "id": "observation:realization-target-recall-miss-20261205",
+      "kind": "observation",
+      "statement": "Before this knowledge admission, reviewed-knowledge search for 'coherent product realization' at committed index revision 3586ba1e returned five claims, none representing the realization target, its criteria or roadmap; the target was reachable only through prose documents and STATUS.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-05-decision-time-recall-reuse.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-decision-time-recall-reuse.md"
+      ],
+      "attributes": {
+        "scope": "Repository-local, one environment, one revision",
+        "claim_ceiling": "Recall at 3586ba1e before realization knowledge was admitted; historical once the admitted claims exist.",
+        "assessed_at_revision": "3586ba1e69a9b99ee6004e502519102a5def9684"
+      }
     }
   ],
   "relations": [
@@ -292,6 +625,626 @@
       "object": "component:strategic-repository-analysis-skill",
       "evidence_refs": ["file:skills/strategic-repository-analysis/references/strategic-exploration-funnel-v1.md"],
       "attributes": {"scope": "Guidance component; agent adherence is not attributed by this relation"}
+    },
+    {
+      "id": "rel:r1-accessible-repertoire-serves-coherent-realization",
+      "subject": "goal:r1-accessible-repertoire",
+      "predicate": "serves_goal",
+      "object": "goal:coherent-product-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ]
+    },
+    {
+      "id": "rel:r2-understanding-prospective-judgment-serves-coherent-realization",
+      "subject": "goal:r2-understanding-prospective-judgment",
+      "predicate": "serves_goal",
+      "object": "goal:coherent-product-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ]
+    },
+    {
+      "id": "rel:r3-integrated-accomplishment-serves-coherent-realization",
+      "subject": "goal:r3-integrated-accomplishment",
+      "predicate": "serves_goal",
+      "object": "goal:coherent-product-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ]
+    },
+    {
+      "id": "rel:r4-semantic-continuity-serves-coherent-realization",
+      "subject": "goal:r4-semantic-continuity",
+      "predicate": "serves_goal",
+      "object": "goal:coherent-product-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ]
+    },
+    {
+      "id": "rel:r5-sustained-strategic-realization-serves-coherent-realization",
+      "subject": "goal:r5-sustained-strategic-realization",
+      "predicate": "serves_goal",
+      "object": "goal:coherent-product-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ]
+    },
+    {
+      "id": "rel:r6-learning-continuity-serves-coherent-realization",
+      "subject": "goal:r6-learning-continuity",
+      "predicate": "serves_goal",
+      "object": "goal:coherent-product-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ]
+    },
+    {
+      "id": "rel:r7-operational-coherence-serves-coherent-realization",
+      "subject": "goal:r7-operational-coherence",
+      "predicate": "serves_goal",
+      "object": "goal:coherent-product-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ]
+    },
+    {
+      "id": "rel:b1-usable-integrated-repertoire-serves-coherent-realization",
+      "subject": "goal:b1-usable-integrated-repertoire",
+      "predicate": "serves_goal",
+      "object": "goal:coherent-product-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ]
+    },
+    {
+      "id": "rel:b2-realized-product-vertical-serves-coherent-realization",
+      "subject": "goal:b2-realized-product-vertical",
+      "predicate": "serves_goal",
+      "object": "goal:coherent-product-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ]
+    },
+    {
+      "id": "rel:b3-sustained-development-and-return-serves-coherent-realization",
+      "subject": "goal:b3-sustained-development-and-return",
+      "predicate": "serves_goal",
+      "object": "goal:coherent-product-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ]
+    },
+    {
+      "id": "rel:b4-bounded-coherent-realization-serves-coherent-realization",
+      "subject": "goal:b4-bounded-coherent-realization",
+      "predicate": "serves_goal",
+      "object": "goal:coherent-product-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ]
+    },
+    {
+      "id": "rel:coherent-realization-serves-domain-general-goal",
+      "subject": "goal:coherent-product-realization",
+      "predicate": "serves_goal",
+      "object": "goal:domain-general-cognitive-development",
+      "evidence_refs": [
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ]
+    },
+    {
+      "id": "rel:coherent-realization-decided-by-integrated-target",
+      "subject": "goal:coherent-product-realization",
+      "predicate": "decided_by",
+      "object": "decision:integrated-realization-target",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ]
+    },
+    {
+      "id": "rel:coherent-realization-constrained-by-claim-levels",
+      "subject": "goal:coherent-product-realization",
+      "predicate": "constrained_by",
+      "object": "con:realization-claims-separate-levels",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ]
+    },
+    {
+      "id": "rel:b1-usable-integrated-repertoire-assessed-through-r1-accessible-repertoire",
+      "subject": "goal:b1-usable-integrated-repertoire",
+      "predicate": "references",
+      "object": "goal:r1-accessible-repertoire",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b1-usable-integrated-repertoire-assessed-through-r2-understanding-prospective-judgment",
+      "subject": "goal:b1-usable-integrated-repertoire",
+      "predicate": "references",
+      "object": "goal:r2-understanding-prospective-judgment",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b1-usable-integrated-repertoire-assessed-through-r3-integrated-accomplishment",
+      "subject": "goal:b1-usable-integrated-repertoire",
+      "predicate": "references",
+      "object": "goal:r3-integrated-accomplishment",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b2-realized-product-vertical-assessed-through-r2-understanding-prospective-judgment",
+      "subject": "goal:b2-realized-product-vertical",
+      "predicate": "references",
+      "object": "goal:r2-understanding-prospective-judgment",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b2-realized-product-vertical-assessed-through-r3-integrated-accomplishment",
+      "subject": "goal:b2-realized-product-vertical",
+      "predicate": "references",
+      "object": "goal:r3-integrated-accomplishment",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b2-realized-product-vertical-assessed-through-r5-sustained-strategic-realization",
+      "subject": "goal:b2-realized-product-vertical",
+      "predicate": "references",
+      "object": "goal:r5-sustained-strategic-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b2-realized-product-vertical-assessed-through-r7-operational-coherence",
+      "subject": "goal:b2-realized-product-vertical",
+      "predicate": "references",
+      "object": "goal:r7-operational-coherence",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b3-sustained-development-and-return-assessed-through-r4-semantic-continuity",
+      "subject": "goal:b3-sustained-development-and-return",
+      "predicate": "references",
+      "object": "goal:r4-semantic-continuity",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b3-sustained-development-and-return-assessed-through-r5-sustained-strategic-realization",
+      "subject": "goal:b3-sustained-development-and-return",
+      "predicate": "references",
+      "object": "goal:r5-sustained-strategic-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b3-sustained-development-and-return-assessed-through-r6-learning-continuity",
+      "subject": "goal:b3-sustained-development-and-return",
+      "predicate": "references",
+      "object": "goal:r6-learning-continuity",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b4-bounded-coherent-realization-assessed-through-r1-accessible-repertoire",
+      "subject": "goal:b4-bounded-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r1-accessible-repertoire",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b4-bounded-coherent-realization-assessed-through-r2-understanding-prospective-judgment",
+      "subject": "goal:b4-bounded-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r2-understanding-prospective-judgment",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b4-bounded-coherent-realization-assessed-through-r3-integrated-accomplishment",
+      "subject": "goal:b4-bounded-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r3-integrated-accomplishment",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b4-bounded-coherent-realization-assessed-through-r4-semantic-continuity",
+      "subject": "goal:b4-bounded-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r4-semantic-continuity",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b4-bounded-coherent-realization-assessed-through-r5-sustained-strategic-realization",
+      "subject": "goal:b4-bounded-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r5-sustained-strategic-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b4-bounded-coherent-realization-assessed-through-r6-learning-continuity",
+      "subject": "goal:b4-bounded-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r6-learning-continuity",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:b4-bounded-coherent-realization-assessed-through-r7-operational-coherence",
+      "subject": "goal:b4-bounded-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r7-operational-coherence",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "assessedThrough",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:t1-receiving-availability-enables-r1-accessible-repertoire",
+      "subject": "hyp:t1-receiving-availability",
+      "predicate": "references",
+      "object": "goal:r1-accessible-repertoire",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t2-intellectual-integration-enables-r2-understanding-prospective-judgment",
+      "subject": "hyp:t2-intellectual-integration",
+      "predicate": "references",
+      "object": "goal:r2-understanding-prospective-judgment",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t2-intellectual-integration-enables-r3-integrated-accomplishment",
+      "subject": "hyp:t2-intellectual-integration",
+      "predicate": "references",
+      "object": "goal:r3-integrated-accomplishment",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t3-developmental-direction-enables-r5-sustained-strategic-realization",
+      "subject": "hyp:t3-developmental-direction",
+      "predicate": "references",
+      "object": "goal:r5-sustained-strategic-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t4-realized-vertical-enables-r2-understanding-prospective-judgment",
+      "subject": "hyp:t4-realized-vertical",
+      "predicate": "references",
+      "object": "goal:r2-understanding-prospective-judgment",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t4-realized-vertical-enables-r3-integrated-accomplishment",
+      "subject": "hyp:t4-realized-vertical",
+      "predicate": "references",
+      "object": "goal:r3-integrated-accomplishment",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t4-realized-vertical-enables-r5-sustained-strategic-realization",
+      "subject": "hyp:t4-realized-vertical",
+      "predicate": "references",
+      "object": "goal:r5-sustained-strategic-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t4-realized-vertical-enables-r7-operational-coherence",
+      "subject": "hyp:t4-realized-vertical",
+      "predicate": "references",
+      "object": "goal:r7-operational-coherence",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t5-productive-return-enables-r4-semantic-continuity",
+      "subject": "hyp:t5-productive-return",
+      "predicate": "references",
+      "object": "goal:r4-semantic-continuity",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t5-productive-return-enables-r5-sustained-strategic-realization",
+      "subject": "hyp:t5-productive-return",
+      "predicate": "references",
+      "object": "goal:r5-sustained-strategic-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t5-productive-return-enables-r6-learning-continuity",
+      "subject": "hyp:t5-productive-return",
+      "predicate": "references",
+      "object": "goal:r6-learning-continuity",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t6-coherent-realization-enables-r1-accessible-repertoire",
+      "subject": "hyp:t6-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r1-accessible-repertoire",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t6-coherent-realization-enables-r2-understanding-prospective-judgment",
+      "subject": "hyp:t6-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r2-understanding-prospective-judgment",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t6-coherent-realization-enables-r3-integrated-accomplishment",
+      "subject": "hyp:t6-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r3-integrated-accomplishment",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t6-coherent-realization-enables-r4-semantic-continuity",
+      "subject": "hyp:t6-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r4-semantic-continuity",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t6-coherent-realization-enables-r5-sustained-strategic-realization",
+      "subject": "hyp:t6-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r5-sustained-strategic-realization",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t6-coherent-realization-enables-r6-learning-continuity",
+      "subject": "hyp:t6-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r6-learning-continuity",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:t6-coherent-realization-enables-r7-operational-coherence",
+      "subject": "hyp:t6-coherent-realization",
+      "predicate": "references",
+      "object": "goal:r7-operational-coherence",
+      "evidence_refs": [
+        "file:docs/sensemaking-developmental-architecture.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "enablesConditionally",
+        "establishment": "hypothesized"
+      }
+    },
+    {
+      "id": "rel:recall-miss-motivates-realization-admission",
+      "subject": "observation:realization-target-recall-miss-20261205",
+      "predicate": "references",
+      "object": "goal:r4-semantic-continuity",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-decision-time-recall-reuse.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "evidencesGapIn",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:default-reuse-partially-evidences-r4",
+      "subject": "observation:default-recall-reuse-restored-20261205",
+      "predicate": "references",
+      "object": "goal:r4-semantic-continuity",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-decision-time-recall-reuse.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:source-delivery-partially-evidences-r1",
+      "subject": "observation:realization-source-delivery-witnessed-20261205",
+      "predicate": "references",
+      "object": "goal:r1-accessible-repertoire",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-coherent-product-realization.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
     }
   ]
 }
