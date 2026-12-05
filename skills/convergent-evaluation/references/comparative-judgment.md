@@ -81,6 +81,31 @@ independent benefit proof. Conversely, never use enthusiasm,
 rank or delegated execution to ignore missing authority or a
 consequential prerequisite.
 
+### Unbundle distinct objects of judgment
+
+A recommendation can conceal several judgments in one conclusion.
+Separate the actual claim (including its evidence standing), its
+interpretation, the worthwhile effect, the merit of the proposed
+candidate, the warranted action now, and any reserved commitment.
+Only separate the parts that could receive different answers or
+need different authority; do not make routine comparison ceremonial.
+
+For example, evidence supporting a defect candidate can warrant
+considering a repair, while a recommendation to stop investing in
+a subsystem depends on product value, alternatives and owner intent.
+Putting both in one paragraph or calling both reversible does not
+make their warrant or authority equivalent. Preserve the useful
+diagnostic claim with its actual source ceiling, compare the repair
+as its own candidate, and keep the policy choice separate. Conversely,
+when the targets truly share a warrant and authorized scope, a
+combined recommendation may be adequate.
+
+Reconstruct the result using only what was known at the decision time.
+A later owner correction is authoritative context for later activity;
+it is not evidence that an earlier receiver independently derived
+that decision. Return an intelligible determination, preference,
+conditional judgment or abstention, not an artificial single winner.
+
 ## 4. Dominance, tradeoff and incomparability
 
 Compare concrete changes in value and cost. Does one alternative

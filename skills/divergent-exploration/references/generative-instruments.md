@@ -154,6 +154,31 @@ or point of view alone with a different operative possibility. Return to the ori
 mean. Do not loop for a fixed number of rounds; stop when further
 transformations do not change a useful possibility or question.
 
+### Change a meaningful relation, not merely the quantity
+
+When generating variations of an activity or design, distinguish a
+different magnitude/tolerance, a different operative relationship,
+and a different valuable accomplishment. Escalating a timing parameter
+may require a new strategy at a threshold; changing which actor or
+condition makes an outcome valid may create a different intellectual
+demand even at the same timing. Work a concrete candidate in each
+meaningful contrast, rather than treat one kind as inherently superior.
+
+Example: hold an encounter's valid placement and landing conditions
+fixed, and vary which human is assigned to answer a signal. An earlier
+correct physical action may no longer count if the responsible actor
+has changed. The proposed variation needs intelligible cues and actual
+feasible movement; a solo arrangement may not change the relevant
+relation. By contrast a shorter timing window can test a different
+difficulty of the same action. Neither prospective example proves
+player learning. Transfer the question of what determines an
+accomplishment, not the game mechanism or evidence to another domain.
+
+Creation should develop a determinate possible relation, expression
+or mechanism far enough to judge its real countercase. Preserve a
+strong simpler alternative. A meaningful variation is material for
+inquiry or development, not proof that a bearer has developed.
+
 ## 9. Separate the value of success from access to success
 
 When a promising possibility creates an advantage, imagine two

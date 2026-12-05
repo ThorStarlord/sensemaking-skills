@@ -128,6 +128,42 @@ are optional detailed source context; the operation above stands alone.
 It is not a maturity score, new evidence-transfer algorithm, requirement
 to create a Skill, or demonstration of independent improvement.
 
+### Develop the internal operation of an intellectual power
+
+When the object is a particular intellectual power rather than a package,
+work through what it actually transforms. A correct description does
+not by itself establish understanding of the decisive relation; a
+possible world is not an observed state; a favorable judgment is not
+permission; a joined account is not necessarily a coherent new whole;
+a revised answer is not demonstrated durable competence. Use these
+separations to produce an actual new explanation, expression, judgment,
+synthesis or learning account, not five mandatory activities.
+
+For example, a reported defect candidate can justify considering a
+repair without settling a proposed investment policy. Understanding
+separates the source and meaning of the two claims; imagination can
+develop distinct repair or policy alternatives; judgment assigns each
+its own standing; synthesis can preserve both as an intelligible whole
+without merging authority. A later public revision might show the
+distinction has been locally reconstructed; retention or independent
+transfer is a further question. The actual result can be a decision note
+rather than an implementation. A direct agent may perform the necessary
+operations together.
+
+When developing mastery, distinguish a change in difficulty or
+assignment from a change in the bearer/resource's practice. Holding a
+task fixed can reveal restoration or consolidation; varying a meaningful
+relation can expose transfer or a limitation. Neither alone proves
+learning. Trace actual revisions and feedback, preserve the relevant
+countercase, and name which capacity or condition has changed.
+
+The [internal nature of intellectual activity](../../../docs/semantic-architecture/skill-system-intellectual-activity-v2.md)
+and [worked inquiry](../../../docs/semantic-architecture/skill-system-intellectual-activity-worked-inquiry-v2.md)
+provide optional deeper source context. Use the corresponding existing
+methods for specific operations where useful; there is no requirement
+to invoke every one. The ontology of these powers may itself be the
+requested accomplishment.
+
 ## 2. Work with capability architecture, not a Skill list
 
 Use any of the following instruments that change the design. They are independent, composable operations, not a required sequence.

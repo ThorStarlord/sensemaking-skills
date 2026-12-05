@@ -69,6 +69,32 @@ can influence one another without falsely transferring authority.
 A conceptual model explains useful cases; it does not need a
 runtime implementation or claim of universal truth.
 
+### Preserve tension as part of a meaningful whole
+
+When synthesizing a result, identify the distinct contributions,
+what each establishes and the new relation that organizes them.
+A coherent whole may need to preserve an unresolved factual dispute,
+a meaningful tradeoff, a missing observation or a reserved decision.
+Do not confuse different scopes with a contradiction, or dissolve
+a genuine contradiction by averaging its claims.
+
+For example, combine a useful source diagnosis, a recommendation
+about future policy, and the actual owner's governing conditions.
+The meaningful whole can distinguish the diagnosis, the proposed
+intervention, the owner's decision and a still-open question. It
+does not need to settle all of them or merge their standing.
+A result that keeps a real constraint intelligible may be more
+coherent than one that declares consensus.
+
+Work out the receiving relation: what specific premise, option,
+criterion, available operation, commitment or explanation changes?
+If the whole preserves independent material without creating a new
+relation, say aggregation suffices. If a contribution is deliberately
+rewritten, reconstruct its correspondence and scope; the original
+evidence or authority does not automatically travel with its meaning.
+No extra handoff or formal interface is required merely to express
+a substantive synthesis.
+
 ## 4. Repair a failed composition at the right scale
 
 When a case fails, ask whether the intended activity is impossible,
