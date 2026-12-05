@@ -54,6 +54,8 @@ judgment to state when it is consequential, not a failure.
 
 ## 3. Feedback moves
 
+For practical receiving patterns, use [Integrated Capability Experiences](integrated-capability-experiences-v1.md). These examples make the transformation between results explicit: a new causal possibility can change the value criterion, a developed alternative can defeat an architectural assumption, and an observed outcome can change the next strategic question. The controller remains responsible for composing, interpreting and stopping; profiles are neither a pipeline nor an independent catalogue of authority.
+
 The controller may move:
 
 - from divergent exploration into ontology enrichment, when exploration

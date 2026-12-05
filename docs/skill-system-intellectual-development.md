@@ -693,3 +693,24 @@ The actual retained source construction and historical text comparison
 are not a new CLI replay or independent cognitive qualification. Further
 development should pursue valuable accomplishments using these existing
 instruments, not a new composition mode by default.
+
+
+## 13. Integrated Skill Architecture and Capability Realization (2026-12-05)
+
+The owner authorized the integrated realization program after reviewing the three
+foundational Skills, their different historical copies, and the current
+capability inventory. Preserve ADR 0034/0038 and PATH-1: the controller owns
+judgment, the strategic loop supplies continuity, and Divergent Exploration
+is an independent generative specialist with results that can transform a
+sustained mission. Robustness concerns the usable intellectual capability,
+not entrypoint length or the number of invocations.
+
+[Integrated Capability Experiences](../skills/using-sensemaking/references/integrated-capability-experiences-v1.md)
+develops seven outcome-centered profiles using existing methods and optional
+executables. [Context Guidance](../skills/using-sensemaking/references/context-guidance-v1.md)
+provides progressive domain lenses without introducing a distribution add-on,
+schema or ontology. An established recurring need can warrant proactive,
+reversible guidance construction before another incident; refine it through
+independently valuable use. Do not claim comparative benefit from availability
+or same-agent examples. [Source audit and first applications](normal-use/2026-12-05-integrated-skill-realization.md)
+record the implementation boundary, worked outputs and remaining qualification.

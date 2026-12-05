@@ -101,7 +101,7 @@ shipped
 
 This domain is shipped for explicit product-management work but is not part of the default repository-engineering cognitive surface. Contracts in
 `docs/product-management/`, manifests in `skill-manifests/pm/`. Every setup target
-installs these Skills with the rest of the 63 unless `--profile entrypoint` is given.
+installs these Skills with the rest of the 64 unless `--profile entrypoint` is given.
 `--include product-management` adds them to that profile.
 
 | Group | Skills |
@@ -125,6 +125,8 @@ and has no `skill-manifests/pm/` manifest.
 | `skill-maintainer` | Translate usage research into auditable Skill improvements. |
 
 ## 7. Developing intellectual methods
+
+For user-facing compound outcomes, see [Integrated Capability Experiences](../skills/using-sensemaking/references/integrated-capability-experiences-v1.md) and [Context Guidance](../skills/using-sensemaking/references/context-guidance-v1.md). They are progressively loaded entrypoint resources, not new Skill IDs or workflow dependencies.
 
 A Skill packages methods; it is not necessarily identical to a single cognitive
 capability. The public controller's selectively loaded references and the

@@ -85,6 +85,8 @@ specialist contracts and action authority stay intact.
 
 ## Return the intellectual result
 
+When used within an authorized compound engagement, return the concrete possibility together with its differentiating mechanism, source/assumption boundary, and the new question or condition it creates. The controller may use that result for depth, consolidation, synthesis, judgment, or renewed exploration; do not require any of these moves. When domain expertise could materially change the generated possibility, use relevant [Context Guidance](../using-sensemaking/references/context-guidance-v1.md) and actual target sources. When the request is standalone, stop at the exploration result.
+
 Give the user the new possibilities themselves, with enough development
 to make their consequences, distinctive mechanisms and unresolved
 premises intelligible. Show important transformations and nearest

@@ -22,6 +22,8 @@ For sustained strategic development, use the controller's `references/long-horiz
 
 ## Responsibility
 
+For a compound mission, recover the intellectual object and the live developmental question, not merely the last Skill or work item. Use the controller's [Integrated Capability Experiences](../using-sensemaking/references/integrated-capability-experiences-v1.md) to reconstruct what a previous result enables, defeats or leaves open. A terminal mandate ends at its defined outcome; a sustained evolutionary engagement can discover new directions only within its explicitly bounded purpose, authority and stop conditions. Return to the controller for selection; do not convert exploratory possibilities into an execution queue.
+
 From the user's current goal, repository state, authority, and existing durable
 artifacts:
 
