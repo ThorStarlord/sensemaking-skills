@@ -4,6 +4,8 @@
 
 Use the [ontology](skill-system-ontology-v1.md) for meanings. P procedural, D domain expertise resources (domain-specific methods/knowledge, not demonstrated expertise), C cognitive, M metacognitive, A developmental agency, I compound intellectual. Order is approximate central contribution then additional material facets, not scores, exclusive types or activation rules. A domain/scope column does not automatically confer D. I identifies intended integration; actual intellectual composition requires a concrete exchange. Minor supporting operations are not exhaustively tagged. A complex intellectual object (such as an architecture assembled from components) does not alone justify I: distinguish a focused synthesis operation from the intended integration of distinct intellectual powers.
 
+For deeper procedure- and method-centered reconstruction, see [Skill System reconstruction v2](skill-system-reconstruction-v2.md), with the later pinned source boundary and a focused analysis of the three foundational Skills. The v1 rows remain the original classification baseline, not a competing current registry.
+
 ## All packaged Skills
 
 | Skill source | Families | Domain/scope | Declared transformation / separating boundary |

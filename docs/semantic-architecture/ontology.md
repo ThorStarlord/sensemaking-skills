@@ -311,7 +311,7 @@ A bounded kind of work warranted by semantic judgment. Existing Campaign `Respon
 
 A Skill, tool, workflow, ordinary engineering ability, or other declared mechanism capable of performing a Responsibility.
 
-The [Skill System ontology](skill-system-ontology-v1.md) specializes the conceptual understanding of these resources: Skill identity and function, methods, situated capabilities, intellectual competencies, exercise, composition and development. It preserves this umbrella and the existing executable contracts; a declared mechanism is not evidence of an exercised power.
+The [Skill System ontology](skill-system-ontology-v2.md) specializes the conceptual understanding of these resources: Skill identity, constitution and function, methods, situated powers, intellectual objects and competencies, appropriation, exercise, composition and development. Its [v1 foundation](skill-system-ontology-v1.md) remains valid; the deeper family, composition and development chapters form one meaning model. It preserves this umbrella and the existing executable contracts; a declared mechanism is not evidence of an exercised power.
 
 ### CapabilityAvailability
 
