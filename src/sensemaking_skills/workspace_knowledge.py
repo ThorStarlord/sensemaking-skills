@@ -8,13 +8,16 @@ The cache is derived convenience, never authority.
 
 from __future__ import annotations
 
+import errno
+import filecmp
 import hashlib
 import os
 import re
+import shutil
 import sqlite3
 import tempfile
 from collections.abc import Iterator
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, suppress
 from pathlib import Path
 from typing import Any
 
@@ -230,6 +233,38 @@ def _check_refresh_destination(database: Path) -> None:
             )
 
 
+# ERROR_NOT_SAME_DEVICE (WinError 17) is reported as EXDEV, the POSIX cross-device errno.
+def _crosses_device(exc: OSError) -> bool:
+    return getattr(exc, "winerror", None) == 17 or exc.errno == errno.EXDEV
+
+
+def _publish_copy_beside(candidate: Path, database: Path, *, repository: str, target_ref: str) -> None:
+    """Publish the verified candidate through a copy created beside the destination.
+
+    A rename from the per-refresh staging directory can fail across a device boundary
+    on a package-redirected profile (WinError 17) even though the staging directory and
+    the cache file sit under one cache directory. This copies the staged bytes into a
+    file in the destination's own directory, confirms the copy is byte-identical to the
+    verified staging file and verifiable as a snapshot, and only then replaces the old
+    name. Atomicity at the final name is unchanged; the copy is removed on any failure.
+    """
+    handle, name = tempfile.mkstemp(
+        prefix=f".{database.name}.", suffix=".refresh", dir=database.parent,
+    )
+    os.close(handle)
+    sibling = Path(name)
+    try:
+        shutil.copyfile(candidate, sibling)
+        if not filecmp.cmp(candidate, sibling, shallow=False):
+            raise OSError(f"refresh copy differs from the verified staging file: {sibling}")
+        with _verified_read_scope(sibling, repository=repository, target_ref=target_ref):
+            pass
+        os.replace(sibling, database)
+    finally:
+        with suppress(OSError):
+            sibling.unlink()
+
+
 def _publish_refreshed_snapshot(
     root: Path, sha: str, label: str, clone_dir: Path, database: Path,
     snapshot: KnowledgeSnapshot, build_source: str | None,
@@ -251,10 +286,18 @@ def _publish_refreshed_snapshot(
         try:
             os.replace(candidate, database)
         except OSError as exc:
-            raise ValueError(
-                f"cannot publish refreshed cache file {database}: {exc}; "
-                "close other cache users and retry, or select a separate --index-dir"
-            ) from exc
+            if not _crosses_device(exc):
+                raise ValueError(
+                    f"cannot publish refreshed cache file {database}: {exc}; "
+                    "close other cache users and retry, or select a separate --index-dir"
+                ) from exc
+            try:
+                _publish_copy_beside(candidate, database, repository=label, target_ref=sha)
+            except (OSError, ValueError, sqlite3.Error) as copy_exc:
+                raise ValueError(
+                    f"cannot publish refreshed cache file {database}: {copy_exc}; "
+                    "close other cache users and retry, or select a separate --index-dir"
+                ) from copy_exc
 
 
 @contextmanager
