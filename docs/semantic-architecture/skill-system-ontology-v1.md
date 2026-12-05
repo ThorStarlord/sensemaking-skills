@@ -4,6 +4,8 @@
 
 **Why now:** the owner repeatedly asked for robust integrated Skills, while earlier work delivered accessible composition guidance and context lenses. Both are useful; they are different objects of improvement. Without a shared model, "add a Skill", "develop a capability", "integrate", "domain expertise" and "robust" can denote incompatible outcomes despite apparent agreement. This ontology answers those recurring competency questions and enables new designs.
 
+**Continuation:** [Skill System ontology v2](skill-system-ontology-v2.md) deepens this agreement through identity/powers, [six family models](skill-system-families-v2.md), [composition/development](skill-system-composition-development-v2.md) and [operative reconstruction](skill-system-reconstruction-v2.md). v1 remains the foundational meaning agreement and source baseline, not ontological closure.
+
 ## 1. Identity: the resource is not the power
 
 Reuse Layer 5's **SensemakingCapability** as the existing umbrella for declared ways of fulfilling responsibilities (Skills, tools, workflows, ordinary engineering ability). Do not change its executable meaning. For intellectual development, make the following distinctions explicit, drawing on [Skill System intellectual development](../skill-system-intellectual-development.md), [Situated Capability](../research/situated-capability-and-development-ontology-v1.md) and [Cognitive Ontology](../research/cognitive-ontology-and-conceptual-evolution-v1.md).

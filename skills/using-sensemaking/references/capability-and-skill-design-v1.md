@@ -2,7 +2,7 @@
 
 **Use when:** the user asks what Skills are, what a skill system is becoming, how to create a robust Skill, how to integrate capabilities, whether to create a domain specialization, or how to develop a genuinely new intellectual competency. Also use when recurring work reveals an opportunity for a substantial, reusable accomplishment. Skip for a straightforward patch or ordinary method use.
 
-**Accomplishment:** construct a defensible intellectual capability architecture and a usable resource or prototype that realizes a consequential part of it. A useful result changes what the beneficiary can do, or the precise design question, not merely a classification table. You can complete analysis, design or authorized construction independently. This is a compound intellectual design resource under the active using-sensemaking controller, not a new Skill ID, mandatory template, router, or permission to modify packages, train models or publish. It works without the framework repository. The framework's [Skill System ontology](../../../docs/semantic-architecture/skill-system-ontology-v1.md) owns the shared meaning agreement; the following is its practical portable application.
+**Accomplishment:** for an ontological inquiry, develop a consequential shared distinction, explanation or conceptual model of intellectual resources, powers and development; for a capability-design task, construct a defensible capability architecture and a substantive resource or prototype as warranted. Understanding, design and authorized construction are independently valuable outcomes. Do not substitute a flagship competency or an implementation decision for an explicitly requested deeper ontology. This is a compound intellectual inquiry/design resource under the active using-sensemaking controller, not a new Skill ID, mandatory template, router, or permission to modify packages, train models or publish. It works without the framework repository. The framework's [unified Skill System ontology v2](../../../docs/semantic-architecture/skill-system-ontology-v2.md) deepens the v1 shared meaning agreement; the following is its practical portable application.
 
 ## 1. Identify what is under development
 
@@ -13,6 +13,60 @@ Separate the package (distributed source and references), method (reusable opera
 The six families describe intended contributions: procedural (known operation), domain expertise (specific knowledge and technique), cognitive (transform objects of thought), metacognitive (regulate/adapt thinking), developmental agency (sustain purpose as conditions change), compound intellectual (organize complementary powers around an accomplishment). The four functional tendencies (procedural, cognitive, metacognitive and developmental agency), specialization and composition are independent facets: do not force a single type or confuse visibility and qualification with nature. A domain-general cognitive method may be deeply useful in a domain without being domain expertise.
 
 Ask what "robust" means here. Does an agent need stronger causal distinctions, more domain knowledge, a usable executable, continuity, a way to handle a new class of contexts, better tradeoff judgment, independent reliability, or simply accessible guidance? These lead to different interventions. Agree on the intended transformation before editing.
+
+### Develop the ontology when it is the object
+
+Distinguish the intellectual object of the inquiry from the next possible
+application. A user seeking deeper understanding of Skills, powers or
+development need not choose a new competency or implementation. Work the
+actual concept, relation or phenomenon until the result adds substantive
+understanding: an explanatory distinction, a coherent conceptual model,
+a counterexample that revises a meaning, or a new question that could not
+previously be posed. Use [Domain Ontology Generation](domain-ontology-generation-v1.md)
+for domain-model construction; it complements this Skill-system inquiry.
+A source-grounded conceptual result can be the independently valuable end.
+Do not require a concrete executable, arbitrary number of categories or
+a synthetic experiment.
+
+Three views illuminate one object: packaged intellectual resources;
+the situated powers they support; and the changes through which those
+powers, conditions and organization can develop. Preserve shared meanings
+and independent evidence of actual use. A new label earns its place by
+distinguishing meaningful cases, explaining a consequential relation,
+or generating a different inquiry or possibility.
+
+**Intellectual genealogy and capability counterfactual.** Compare actual
+earlier and later source representations, where available. Distinguish
+package lineage (same maintained ID), semantic continuity (which object,
+function and responsibility remain), and practical continuity (what the
+receiver can do under current conditions). Hold the package fixed while
+varying knowledge/tool/host/authority; hold the desired accomplishment
+fixed while varying the method or package. Construct the discriminating
+case, derive its consequence, and preserve a strong simpler alternative.
+Do not infer practical equivalence or improved ability from source parity.
+
+For example, one diagnostic Skill may contain a bounded report-producing
+responsibility and a separate conversational clarification responsibility
+that cannot run in a noninteractive runtime. The package can preserve
+both while its exercised responsibility changes with the host. Splitting
+it into two IDs may make discovery worse or misrepresent availability.
+Distinguish supported function, conditional responsibility, receiving
+means and actual exercise before proposing a split. In the framework this
+is an actual source pattern in repo-sensemaker, not a hypothetical new
+router. In another target inspect the actual package and conditions.
+
+**Generative developmental account.** Distinguish constitution (what
+organizes the power), enablement (what makes it accessible), appropriation
+(the receiver actually adapts/uses it) and consequence (what changes for
+the beneficiary). Ask how enrichment, differentiation, specialization,
+reorganization, substitution, integration, transfer or regression would
+change that account. A richer source can be less accessible; a retained
+lesson can be unused; an unchanged package can become practically more
+capable with a new source tool. If a receiving result revises the original
+concept, develop the conceptual model instead of forcing a new feature.
+For a bounded adequate answer stop; for explicit sustained ontological
+development choose further inquiry by its substantive value, not a
+package or documentation quota.
 
 ## 2. Work with capability architecture, not a Skill list
 
@@ -110,7 +164,7 @@ A robust compound narrative-development resource would connect concrete narrativ
 
 ## 6. Deliver, reconcile and continue
 
-Return the meaningful object: source-grounded identity/relationship model, capability architecture, concrete workpiece, changed source, or authorized implementation. Explain the intended end, actual mechanism, conditions, rival approach, what materially changed and the claim limit. If a package edit is selected, keep one owner for shared meaning, connect it through existing discovery and review, preserve existing contracts and distribution boundaries. Use existing Skill maintainer for observed-friction repair and Generative Method Design for a new single method; this instrument is for whole-capability/Skill-system design. Use existing ontology inquiry for unfamiliar concepts, and DTR/long-horizon guidance for future trajectory.
+Return the meaningful object: source-grounded identity/relationship model, developed explanatory or generative ontology, capability architecture, concrete workpiece, changed source, or authorized implementation. When the ontology is the end, explain its productive distinctions, actual grounding, limits and meaningful open conceptual questions without replacing them with a construction backlog. Explain the intended end, actual mechanism, conditions, rival approach, what materially changed and the claim limit. If a package edit is selected, keep one owner for shared meaning, connect it through existing discovery and review, preserve existing contracts and distribution boundaries. Use existing Skill maintainer for observed-friction repair and Generative Method Design for a new single method; this instrument is for whole-capability/Skill-system design. Use existing ontology inquiry for unfamiliar concepts, and DTR/long-horizon guidance for future trajectory.
 
 For continuing development distinguish source availability, actual use, result, successful transfer and beneficiary outcome. Compare a new exercise with prior expectations; change the method/resource only where the result warrants it. Preserve disagreement and attribution. If the source-level capability is constructed and no further warranted authorized step exists, stop with that claim ceiling. Don't manufacture an experiment or package merely to prove activity.
 

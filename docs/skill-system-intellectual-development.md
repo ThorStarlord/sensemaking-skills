@@ -746,3 +746,40 @@ improved model cognition or host qualification. Continue developing
 independently worthwhile competencies under ADR 0038, with depth justified
 by actual beneficiary activities and substantive construction. No automatic
 routing, registry, new schema, independent qualification or thesis revision.
+
+## 15. Ontological depth as an intellectual endeavor (2026-12-05)
+
+The owner explicitly redirected the next increment from premature flagship
+competency selection to developing the Skill System ontology itself. The
+[v2 unified model](semantic-architecture/skill-system-ontology-v2.md) deepens
+the v1 agreement through three inseparable perspectives: packaged resources,
+intellectual powers, and developmental transformation. Its [family
+models](semantic-architecture/skill-system-families-v2.md) develop the internal
+operations of all six families; [composition and development](semantic-architecture/skill-system-composition-development-v2.md)
+explains operative exchange, appropriation, emergence, qualitative change,
+consolidation, regression and generative succession. The [source
+reconstruction](semantic-architecture/skill-system-reconstruction-v2.md)
+goes beyond entrypoint descriptions across all 64 Skills and examines the
+three foundational Skills and selected supporting sources more deeply.
+
+The ontological object is itself a legitimate end of intellectual activity.
+A distinction that makes an obscured relation intelligible, survives a
+meaningful countercase and generates a new question can be an independently
+valuable result without an implementation. Conversely, classification
+volume alone does not establish depth. Continue through conceptual inquiry,
+case-grounded reconstruction and reciprocal construction, not a mandatory
+research sequence or a requirement to await the next implementation defect.
+A flagship Strategic Product Development competency remains a possible
+downstream application, not the automatic closure criterion.
+
+The actual conceptual results include separating package lineage, semantic
+continuity and practical continuity; distinguishing access, constitution and
+appropriation; recognizing multiple context-dependent responsibilities in
+one existing package; and distinguishing intellectual object inquiry from
+metacognitive regulation relative to a task. The existing portable
+[Capability and Skill Design](../skills/using-sensemaking/references/capability-and-skill-design-v1.md)
+resource now explicitly supports independently valuable ontological inquiry
+and conceptual genealogy. Preserve existing Skill IDs, contracts, controller,
+ADR 0034/0038, PATH-1 and knowledge-edit authority. The deeper model remains
+open to further development; no new formal runtime, registry, promotion,
+native receiving-agent or empirical cognitive improvement claim.

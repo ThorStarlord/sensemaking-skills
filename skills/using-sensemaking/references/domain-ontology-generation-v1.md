@@ -55,6 +55,8 @@ evidence](../../../docs/normal-use/2026-12-04-generative-intelligence-baseline-c
 a claim of independent cognitive improvement or a mandatory composition
 protocol.
 
+When the domain under inquiry is a Skill System itself, [Capability and Skill Design](capability-and-skill-design-v1.md#develop-the-ontology-when-it-is-the-object) adds intellectual genealogy, situated-power and developmental contrasts. Work on resource identity, competence, actual practice and their relations; do not make choosing a new package the success criterion of a conceptual inquiry. The general domain-ontology method remains applicable to other phenomena.
+
 ## Deliver real intellectual value
 
 Return the appropriate substantive product: a domain understanding, new conceptual distinction, explanatory model, conditional design, discriminating research question, or actionable source-scoped recommendation within authority. Work it out, with source references and plausible countercases. Do not require a graph, template, ontology artifact, new runtime types or all instruments. Preserve prior meanings and consequential reasons for revision if later work needs them, using existing source-linked knowledge and review authority. An authored model is not proof of cognitive capability acquisition; a source-grounded application is not independent comparative evidence.
