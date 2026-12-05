@@ -126,7 +126,7 @@ and has no `skill-manifests/pm/` manifest.
 
 ## 7. Developing intellectual methods
 
-For shared meanings of Skill identity, family, domain expertise, composition and development, see the [Skill System ontology](semantic-architecture/skill-system-ontology-v1.md) and the [source-bound reconstruction of all 64 packaged Skills](semantic-architecture/skill-system-inventory-v1.md). Visibility below is a product-role classification, not intellectual nature. Use [Capability and Skill Design](../skills/using-sensemaking/references/capability-and-skill-design-v1.md) to develop a whole competency or reconsider packaging; maintenance and method design remain distinct.
+For shared meanings of Skill identity, family, domain expertise, composition and development, see the [Skill System ontology](semantic-architecture/skill-system-ontology-v1.md) and the [source-bound reconstruction of all 64 packaged Skills](semantic-architecture/skill-system-inventory-v1.md). Catalogue visibility is a product-role classification, not intellectual nature. Use [Capability and Skill Design](../skills/using-sensemaking/references/capability-and-skill-design-v1.md) to develop a whole competency or reconsider packaging; maintenance and method design remain distinct.
 
 For user-facing compound outcomes, see [Integrated Capability Experiences](../skills/using-sensemaking/references/integrated-capability-experiences-v1.md) and [Context Guidance](../skills/using-sensemaking/references/context-guidance-v1.md). They are progressively loaded entrypoint resources, not new Skill IDs or workflow dependencies.
 

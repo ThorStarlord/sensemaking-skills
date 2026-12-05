@@ -2,7 +2,7 @@
 
 **Source boundary:** [main@252ec4ed5283173a2c9fceed6816fe999b11325b](https://github.com/ThorStarlord/sensemaking-skills/commit/252ec4ed5283173a2c9fceed6816fe999b11325b), 2026-12-05. All 64 entries under `skills/<id>/SKILL.md` enumerated from the committed tree. The declared description and opening responsibility/procedure of every entry were inspected; relevant core Skills and role documents examined in more depth. This is a baseline interpretation of declared contributions, not an exhaustive transitive reference audit, native-use result, qualification review, or an independent authority. The [Skill Catalogue](../skill-catalogue.md), individual sources and manifests govern existing roles/contracts. Preserve this baseline when later source changes; revise material interpretations with source attribution.
 
-Use the [ontology](skill-system-ontology-v1.md) for meanings. P procedural, D domain expertise resources (domain-specific methods/knowledge, not demonstrated expertise), C cognitive, M metacognitive, A developmental agency, I compound intellectual. Order is approximate central contribution then additional material facets, not scores, exclusive types or activation rules. A domain/scope column does not automatically confer D. I identifies intended integration; actual intellectual composition requires a concrete exchange. Minor supporting operations are not exhaustively tagged.
+Use the [ontology](skill-system-ontology-v1.md) for meanings. P procedural, D domain expertise resources (domain-specific methods/knowledge, not demonstrated expertise), C cognitive, M metacognitive, A developmental agency, I compound intellectual. Order is approximate central contribution then additional material facets, not scores, exclusive types or activation rules. A domain/scope column does not automatically confer D. I identifies intended integration; actual intellectual composition requires a concrete exchange. Minor supporting operations are not exhaustively tagged. A complex intellectual object (such as an architecture assembled from components) does not alone justify I: distinguish a focused synthesis operation from the intended integration of distinct intellectual powers.
 
 ## All packaged Skills
 
@@ -12,7 +12,7 @@ Use the [ontology](skill-system-ontology-v1.md) for meanings. P procedural, D do
 | [acceptance-criteria](../../skills/acceptance-criteria/SKILL.md) | P,D,C | PM | Transform a story/rule into testable criteria, not verified behavior. |
 | [adversarial-review](../../skills/adversarial-review/SKILL.md) | C | General | Strengthen or revise an intellectual object through concrete counterarguments. |
 | [architectural-review](../../skills/architectural-review/SKILL.md) | C,D | Engineering | Evaluate one proposed repository architecture against a diagnostic brief. |
-| [architecture-synthesis](../../skills/architecture-synthesis/SKILL.md) | C,I | General | Construct an operative arrangement whose relationships enable an accomplishment. |
+| [architecture-synthesis](../../skills/architecture-synthesis/SKILL.md) | C | General | Construct an operative arrangement whose relationships enable an accomplishment. |
 | [battlecard](../../skills/battlecard/SKILL.md) | D,C,P | PM | Translate grounded market comparisons into a competitive communication aid. |
 | [change-impact-analysis](../../skills/change-impact-analysis/SKILL.md) | C,D | Engineering | Distinguish consequential affected surfaces and required follow-up. |
 | [coding-agent-native-campaign](../../skills/coding-agent-native-campaign/SKILL.md) | P | Engineering execution | Execute an already approved campaign; no independent strategic selection. |
@@ -31,10 +31,10 @@ Use the [ontology](skill-system-ontology-v1.md) for meanings. P procedural, D do
 | [handoff](../../skills/handoff/SKILL.md) | P | Repository decision support | Transport bounded context to a named Skill; not autonomous continuation. |
 | [hypothesis](../../skills/hypothesis/SKILL.md) | D,C | PM | Develop a falsifiable product bet, measures and discriminators. |
 | [ideal-customer-profile](../../skills/ideal-customer-profile/SKILL.md) | D,C | PM | Synthesize evidence about fit, value and disqualifiers into a provisional or supported ICP. |
-| [implementation-planning](../../skills/implementation-planning/SKILL.md) | C,I | General | Develop a feasible construction trajectory and meaningful intermediate value. |
+| [implementation-planning](../../skills/implementation-planning/SKILL.md) | C | General | Develop a feasible construction trajectory and meaningful intermediate value. |
 | [interview-synthesis](../../skills/interview-synthesis/SKILL.md) | D,C | PM | Transform actual interview evidence into traceable behavioral patterns and questions. |
 | [launch-checklist](../../skills/launch-checklist/SKILL.md) | P,D,C | PM | Assess cross-functional launch evidence and conditions; no launch authority. |
-| [lean-canvas](../../skills/lean-canvas/SKILL.md) | D,C,I | PM | Integrate business-model hypotheses and critical relationships. |
+| [lean-canvas](../../skills/lean-canvas/SKILL.md) | D,C,P | PM | Integrate business-model hypotheses and critical relationships. |
 | [measure-pmf](../../skills/measure-pmf/SKILL.md) | D,C | PM | Interpret actual segment fit signals without inventing measurement. |
 | [multi-repository-strategic-analysis](../../skills/multi-repository-strategic-analysis/SKILL.md) | C,D,I | Engineering | Synthesize capability boundaries and alternative allocation paths across an explicit set. |
 | [north-star](../../skills/north-star/SKILL.md) | D,C | PM | Compare value-linked metrics and develop a proposed input-metric constellation. |
