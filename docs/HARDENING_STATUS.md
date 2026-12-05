@@ -14,8 +14,8 @@ This document tracks implementation of hardening steps to prevent contract/namin
 **Status**: Complete and deployed
 
 This authoritative registry defines:
-- **fog_types**: product_fog, ui_fog, architecture_fog, docs_fog, integration_fog (with aliases)
-- **routing_fields**: primary_fog_type, secondary_fog_types, recommended_workflow_id, routing_decision_method, selected_workflow, diagnosis_conflict, escalation_recommended
+- **fog_types**: product_fog, ui_fog, architecture_fog, docs_fog (with aliases; four canonical types, per issue #229)
+- **routing_fields**: primary_fog_type, user_implied_fog_type, recommended_workflow_id, routing_decision_method, selected_workflow, diagnosis_conflict, escalation_recommended (`secondary_fog_types` was retired 2026-09-01)
 - **gates**: review_problem_frame, review_unknowns, review_repository_brief, review_workflow_plan
 - **execution_modes**: plan_only, prompt_chain, guided_execution, autonomous_execution, yolo_execution
 - **artifact_ids**: user_intent, problem_frame, unknowns_map, repository_sensemaking_brief, workflow_plan, execution_summary
@@ -224,7 +224,7 @@ Once repo-sensemaker uses the fog type normalizer, its output will always be can
 ### For Skill Developers
 1. Check canonical-vocabulary.yaml for allowed values before implementing output
 2. Reference the registry in skill SKILL.md documentation
-3. Example: "fog_type MUST be one of: product_fog, ui_fog, architecture_fog, docs_fog, integration_fog"
+3. Example: "primary_fog_type MUST be one of: product_fog, ui_fog, architecture_fog, docs_fog" (`integration_fog` is not canonical; validators reject it)
 
 ### For Validator Writers
 1. Accept both aliases and canonical forms as input
