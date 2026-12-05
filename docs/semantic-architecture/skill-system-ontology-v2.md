@@ -1,6 +1,6 @@
 # Skill System ontology v2 — identity, powers and development
 
-**Standing:** owner-authorized conceptual deepening, 2026-12-05. Extend the adopted [v1 meaning agreement](skill-system-ontology-v1.md) within the existing [Layered Ontology](ontology.md). v1's definitions, six nonexclusive families, eight lenses, source-bound inventory and authority boundaries remain valid where not explicitly refined here. This is a unified conceptual model in three complementary chapters, not three competing ontologies, a psychological theory of model internals, a persistent schema or new controller. The [Semantic Constitution](constitution.md) and [ADR 0038](../adr/0038-long-horizon-adaptive-strategic-development.md) govern scope and claims.
+**Standing:** owner-authorized conceptual deepening, 2026-12-05. Extend the adopted [v1 meaning agreement](skill-system-ontology-v1.md) within the existing [Layered Ontology](ontology.md). v1's definitions, six nonexclusive families, eight lenses, source-bound inventory and authority boundaries remain valid where not explicitly refined here. This is a unified conceptual model with three complementary perspectives, not three competing ontologies, a psychological theory of model internals, a persistent schema or new controller. The [Semantic Constitution](constitution.md) and [ADR 0038](../adr/0038-long-horizon-adaptive-strategic-development.md) govern scope and claims.
 
 **Purpose:** understand the Skill System as an intellectual object in its own right: what it consists of, what kinds of powers it supports, what makes those powers effective, how they transform one another, and how the system can deliberately develop. Do not treat ontological understanding as merely a prelude to choosing an implementation. A new consequential concept or explanation is a legitimate retained intellectual result. It must do real conceptual work; a longer vocabulary alone does not.
 
@@ -15,6 +15,8 @@
 These are analytical views of a single system. A family label is not an ontology entity; a new intellectual power does not imply a package; a new developmental relation does not imply a persisted edge. The actual object includes the receiving agent, the resource ecology, domains of work, intellectual objects, situated practice, and effects on beneficiaries. The Skill System provides intellectual resources; it does not independently think, learn or act in place of the active agent.
 
 The conceptual center is not the directory hierarchy. It is the relation among **intellectual resource, situated power, meaningful exercise, actual transformation and developmental consequence**. A Skill has value through these relations, not merely through existence or adherence to its procedure.
+
+**Further depth:** [Intellectual power, expertise and generative development](skill-system-intellectual-power-v2.md) develops the nature of power, expertise, capability architecture, developmental dynamics and generative ontology as five connected inquiries. Its [worked inquiry](skill-system-power-worked-inquiry-v2.md) derives a concrete preservation-and-transformation operation from the actual source/evidence and historical learning contrasts. It extends these perspectives; no separate meaning authority or version replacement.
 
 ## 2. Foundations: different senses of skill, and why they matter
 

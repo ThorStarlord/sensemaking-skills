@@ -68,6 +68,66 @@ For a bounded adequate answer stop; for explicit sustained ontological
 development choose further inquiry by its substantive value, not a
 package or documentation quota.
 
+### Preservation-and-transformation contrast
+
+Use when a conceptual distinction, composed result or development claim
+turns on what can change while a meaningful obligation or comparison
+remains valid. Intellectual power is not simply more answers, options
+or methods: it can create a new discriminating question, a warranted
+unknown or a candidate that preserves an important obligation. A domain
+supplies the actual referents, mechanisms, admissible observations,
+criteria and authority; do not treat those as interchangeable context.
+
+Work a specific object and its nearest adequate ordinary treatment.
+Distinguish what needs to stay fixed for the intended claim or result
+to remain meaningful, what is an independently protected constraint,
+and what may legitimately vary. Compare a case with the relevant
+referent preserved and a relation changed, with a case that deliberately
+changes representation, organization, question or criterion. Determine
+which original evidence or obligation remains applicable, which must be
+re-established, and which new activity becomes possible. Use the contrast
+to produce an actual revised explanation, question, design or method.
+Challenge it with a materially different case. Do not require both cases
+when one is incoherent, or repeat an already adequate direct answer.
+
+Four different receiving exchanges can occur:
+- Exact or identity-bound comparison retains a checked referent and
+  original evidence scope; assess the changed condition separately.
+- Meaning-preserving reformulation retains an interpreted obligation
+  across changed representation; establish the correspondence afresh.
+- Generative transfer carries a productive distinction or relation,
+  not the source domain's facts, qualification, standards or authority.
+- Transformative revision retains valid prior findings and changes the
+  question, meaning or method when the purpose and evidence warrant it.
+
+For example, two contributed patches can preserve exact exclusive source
+versions while deliberately synthesizing a shared file. Exact occurrence
+comparison can remain useful for the unchanged contributors; a changed
+shared witness needs new interpretation or observation. A more capable
+construction operation can therefore make more meaningful joint objects
+possible while refusing to transport an invalid exact-source claim.
+Do not weaken the original claim simply to compare the transformed object.
+
+A second contrast: an earlier question about a literal scene-property
+reference may become a question about actual gameplay reachability.
+Recover the earlier bounded observation without upgrading it. A retained
+question ID or authored resolution reference cannot make the two questions
+equivalent; a current literal scan and a runtime observation answer
+different things. The new receiving operation is reconstructing the
+meaning and evidence obligation, not loading both tools on every return.
+
+For ontological development, use the resulting distinction to ask which
+power, domain knowledge, operative relation or enabling condition changed.
+Which new accomplishment is merely conceivable, which is attainable,
+which can be warranted, and which is authorized? Greater depth can reduce
+unjustified assertion or unnecessary process. Preserve valid direct paths
+and consider a strong simpler alternative. The framework's [intellectual
+power chapter](../../../docs/semantic-architecture/skill-system-intellectual-power-v2.md)
+and [worked inquiry](../../../docs/semantic-architecture/skill-system-power-worked-inquiry-v2.md)
+are optional detailed source context; the operation above stands alone.
+It is not a maturity score, new evidence-transfer algorithm, requirement
+to create a Skill, or demonstration of independent improvement.
+
 ## 2. Work with capability architecture, not a Skill list
 
 Use any of the following instruments that change the design. They are independent, composable operations, not a required sequence.

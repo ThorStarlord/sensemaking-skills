@@ -111,6 +111,8 @@ A new relationship can change the possibility landscape before any implementatio
 
 The [actual reconstruction and application](skill-system-reconstruction-v2.md) uses these operations to deepen the shared ontology, including a concrete revised receiving method and multiple prospective intellectual powers. These operations are already supported by generative understanding, divergence, DTR and method design; do not create another controller, registry or compulsory ontology workflow.
 
+For a deeper explanatory account of the architecture and dynamics of these transformations, see [Intellectual power, expertise and generative development](skill-system-intellectual-power-v2.md): compare identity-bound evidence, meaning-preserving reformulation, generative transfer and transformative revision. The [worked source contrasts](skill-system-power-worked-inquiry-v2.md) show why an expanded constructive reach can coexist with a deliberately narrower exact-evidence claim in a changed context. These are conceptual relationships, not additional lifecycle stages or inferred capability edges.
+
 ## 6. Evaluation and reciprocal development
 
 Use-driven work grounds what matters but can be reactive. Ontology-led work discovers structural and intellectual possibilities but can become sterile. Capability-led design focuses on accomplishments but may obscure the meanings that make the accomplishment coherent. ADR 0038's reciprocal development permits each to inform the others: inquiry as worthwhile work, substantive construction where warranted, experience that challenges meaning, and changed resources that enable further activity. No obligation to produce a runtime change or run an experiment every time a concept develops.
