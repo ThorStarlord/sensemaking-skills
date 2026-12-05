@@ -1339,7 +1339,13 @@ def product_outline(
                     })
                     entry["via"].append(via)
             indirect_candidates_by_goal[higher_goal] = by_candidate
-    served_visible = [r for r in serving if r["object"] in visible_goal_set][:limit]
+    # Goal-to-goal service is the goal hierarchy; capability service is implementation
+    # evidence. Under one shared bound the hierarchy is shown first, so an alphabetically
+    # late goal does not lose its purpose link to capability edges. Omitted counts still apply.
+    served_visible = [
+        r for r in sorted(serving, key=lambda r: claims[r["subject"]]["kind"] != "goal")
+        if r["object"] in visible_goal_set
+    ][:limit]
     constrained_visible = [r for r in constrained if r["subject"] in visible_goal_set][:limit]
 
     def record(cid: str) -> dict:
