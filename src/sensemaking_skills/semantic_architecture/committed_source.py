@@ -78,11 +78,20 @@ def _git(root: Path, *args: str, stdin: bytes | None = None) -> bytes:
 
 
 def _conversion_config(root: Path) -> dict[str, str]:
-    """Checkout-relevant ``core.autocrlf``/``core.eol`` as a fresh worktree would see them.
+    """Checkout-relevant ``core.autocrlf``/``core.eol`` that a fresh worktree also reads.
 
-    A new temporary worktree never inherits this worktree's ``config.worktree``
-    entries (``extensions.worktreeConfig``), so those are excluded. Last value wins.
-    Any failure to read configuration means the exact checkout path must decide.
+    Two sources of these keys cannot be reproduced exactly from this worktree's
+    scopes, so each one refuses and the exact checkout path decides:
+
+    * ``config.worktree`` entries (``extensions.worktreeConfig``): ``git worktree
+      add`` copies them into the new worktree's administrative directory (observed
+      on Git 2.51.0), so a reference checkout reads values this listing omits.
+    * conditional includes (``includeIf``): their conditions are evaluated against
+      the gitdir and branch of the worktree that reads them, and a temporary
+      worktree has a different gitdir.
+
+    Last value wins. Any failure to read configuration means the exact checkout
+    path must decide.
     """
     try:
         proc = subprocess.run(
@@ -100,10 +109,31 @@ def _conversion_config(root: Path) -> dict[str, str]:
     for line in proc.stdout.decode("utf-8", "replace").splitlines():
         scope, _, entry = line.partition("\t")
         if scope == "worktree":
-            continue
+            raise CommittedSourceUnsupported(
+                "worktree-scoped core.autocrlf or core.eol needs the exact checkout path")
         key, sep, value = entry.partition(" ")
         values[key.lower()] = value if sep else "true"  # a bare key means boolean true
+    if values and _has_conditional_includes(root):
+        raise CommittedSourceUnsupported(
+            "a conditional include may set core.autocrlf or core.eol; the exact checkout path decides")
     return values
+
+
+def _has_conditional_includes(root: Path) -> bool:
+    """Whether any ``includeIf`` section is visible to this worktree."""
+    try:
+        proc = subprocess.run(
+            ["git", "-c", "core.fsmonitor=false", "-C", str(root), "config", "--name-only",
+             "--get-regexp", r"^includeif\."],
+            capture_output=True, timeout=_GIT_TIMEOUT, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise CommittedSourceUnsupported(f"Git configuration unavailable: {exc}") from exc
+    if proc.returncode == 1:
+        return False  # no matching keys
+    if proc.returncode:
+        raise CommittedSourceUnsupported("Git configuration unreadable for include inspection")
+    return bool(proc.stdout.strip())
 
 
 class CommittedFile:
