@@ -479,6 +479,23 @@
         "claim_ceiling": "Recall at 3586ba1e before realization knowledge was admitted; historical once the admitted claims exist.",
         "assessed_at_revision": "3586ba1e69a9b99ee6004e502519102a5def9684"
       }
+    },
+    {
+      "id": "observation:adversarial-equivalence-challenge-20261205",
+      "kind": "observation",
+      "statement": "A fresh adversarial review of the committed-source equivalence claim found worktree-scope and conditional-include mismatches; direct probes reproduced two of them and PR #1291 repaired the reader. A baseline review with the prior skill reached the same verdict and mechanisms, so the equivalence instrument did not measurably change the outcome. The product-outline orientation view did not drive this choice; the realization model's R2 and R3 gap text did.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-04-representation-witness.md",
+      "evidence_refs": [
+        "file:skills/adversarial-review/references/adversarial-instruments.md",
+        "file:src/sensemaking_skills/semantic_architecture/committed_source.py"
+      ],
+      "attributes": {
+        "scope": "Repository-local; one claim, one before/after pair of fresh reviewers, one environment (Windows, Git 2.51.0)",
+        "claim_ceiling": "One before/after pair; the instrument's effect is not established. No independent replication, no measured decision influence beyond this choice, no cognitive benefit claim.",
+        "assessed_at_revision": "9fd1363d6e8bc4a45c2a8643d6a19e645999f569"
+      }
     }
   ],
   "relations": [
@@ -1240,6 +1257,19 @@
       "object": "goal:r1-accessible-repertoire",
       "evidence_refs": [
         "file:docs/normal-use/2026-12-05-coherent-product-realization.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:adversarial-observation-partially-evidences-r2",
+      "subject": "observation:adversarial-equivalence-challenge-20261205",
+      "predicate": "references",
+      "object": "goal:r2-understanding-prospective-judgment",
+      "evidence_refs": [
+        "file:skills/adversarial-review/references/adversarial-instruments.md"
       ],
       "attributes": {
         "conceptual_relation": "partiallyEvidences",
