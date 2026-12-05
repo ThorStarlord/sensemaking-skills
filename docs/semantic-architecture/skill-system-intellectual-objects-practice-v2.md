@@ -118,6 +118,8 @@ An authorized revision to a method changes a resource. A new source interpretati
 
 The new ontology has a practical design implication: to develop a robust competency, first identify the class of meaningful practices and the objects transformed within them. Then develop the knowledge, operations, instruments, receiving relations and conditions that constitute valuable exercise. Do not infer that a new package is warranted from the existence of an important practice. Conversely, a well-developed portable resource or compound Skill may be a useful delivery choice if substantive content and conditions warrant it. Capability and packaging are different questions.
 
+The [developed competencies chapter](skill-system-developed-competencies-v2.md) now develops the constitution and formation of effective practice, including domain specialization, adaptive mastery, organized repertoire and complementary or substitutable capacities. Its [worked practice](skill-system-competency-worked-practice-v2.md) develops concrete software-distribution and interactive-design products rather than treating a conceptual description as demonstrated mastery.
+
 ## C. One model, not eight new systems
 
 The two object/practice inquiries unify the six relational inquiries: the powers act on intellectual objects, their products become material for other acts, and a situated practice organizes those exchanges over time toward a worthwhile end. The practice can itself become an intellectual object of criticism and development. It is not a new thinking actor or another master controller.

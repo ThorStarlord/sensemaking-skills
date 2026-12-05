@@ -199,6 +199,42 @@ are optional framework context. Do not require a fixed number of
 objects, powers, artifacts, or interactions. A well-organized direct
 answer can realize the same accomplishment.
 
+### Develop a competency through an accomplishment-bearing practice
+
+When the object is a developed competency, work a meaningful class
+of accomplishments rather than begin with a package or a generic
+proficiency label. Identify the bearer and actual practice, the domain
+objects and standards, the conditions of exercise, and which result
+of one intellectual operation changes another's operand, criteria
+or feasible action. Use a concrete ordinary case and a consequential
+variation to identify a missing relation, knowledge resource, means
+or judgment. Develop the needed substance through the actual work.
+Preserve a strong simpler way to achieve the same worthwhile result.
+
+For example, a software delivery practice can compare the intended
+source with the entire receiving resource tree, discriminate a safely
+replaceable old copy from a local edit, and choose a guarded update
+or preserve the user's divergence. A game-design practice can use
+the same preservation principle but work on optional interactions,
+player affordances, character and world commitments, and independently
+meaningful experiences. The standards and actual mechanisms must
+be reconstructed in each domain. A vocabulary-filled procedure is
+not domain expertise.
+
+Compare accurate ordinary exercise, meaningful discrimination,
+adaptation, generation and reflective revision where relevant.
+Do not demand all of them in every task. A developed resource or
+one authored result is not a demonstrated stable capability. The
+intervention might improve a concrete domain operation, make an
+existing resource reachable, remove coupling, or enable a different
+class of practice. Only introduce a new package if that delivery
+decision has its own warrant.
+
+The [developed competencies chapter](../../../docs/semantic-architecture/skill-system-developed-competencies-v2.md)
+and [worked practice](../../../docs/semantic-architecture/skill-system-competency-worked-practice-v2.md)
+are optional deeper source context, not an install-time dependency
+or qualification gate.
+
 ## 2. Work with capability architecture, not a Skill list
 
 Use any of the following instruments that change the design. They are independent, composable operations, not a required sequence.

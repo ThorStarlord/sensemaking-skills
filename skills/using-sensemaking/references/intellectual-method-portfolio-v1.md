@@ -209,6 +209,14 @@ access and standalone stop boundaries. Develop composition when useful
 results transform one another, not because method names are adjacent.
 See [independently useful compound capabilities](../../../docs/skill-system-intellectual-development.md#independently-useful-compound-capabilities).
 
+The portfolio is a repertoire of available intellectual resources,
+not a demonstrated competency inventory. For a requested developed
+competency, use [Capability and Skill Design](capability-and-skill-design-v1.md#develop-a-competency-through-an-accomplishment-bearing-practice)
+to work the actual accomplishment, domain-standard variation and
+operative exchanges. Develop missing substance rather than assume
+an inventory of methods constitutes practice. Distinguish availability,
+use, a concrete result and reliable adaptation across contexts.
+
 ## 7. Maintaining this portfolio
 
 Update the relevant row when a source method, activation boundary or actual

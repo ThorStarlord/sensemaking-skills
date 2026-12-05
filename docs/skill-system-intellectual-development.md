@@ -886,3 +886,45 @@ qualification experiment or reviewed knowledge admission. The vNext
 pause and unselected game/narrative decisions remain intact. The
 subject of conceptual inquiry remains open without making further
 expansion a prerequisite for valuable work.
+
+## 19. Developed competencies through substantive practice (2026-12-05)
+
+The owner authorized six inquiries into competency constitution,
+specialization, mastery, repertoire, formation and ecology.
+[Developed intellectual competencies](semantic-architecture/skill-system-developed-competencies-v2.md)
+explains the unity of a competency through meaningful accomplishments,
+operative relationships and domain standards. The same powers may
+constitute very different practices. Mastery is not a universal rank
+or the quantity of resources; formation changes the organization and
+conditions of a class of meaningful work. A repertoire supports
+reconstruction, appropriate exercise, substitution and invention.
+An ecology can benefit from independent or simpler paths as well as
+complementarity. Twelve local questions deepen unified v2.
+
+The [worked practice](semantic-architecture/skill-system-competency-worked-practice-v2.md)
+reconstructs an actual distribution problem: twelve existing files
+changed across six Skill trees between the first ontology closeout
+and the session BASE (eleven references and one entrypoint; no new
+or removed Skill blob paths). All six are in the existing entrypoint
+profile. The actual install contract and historical recovery records
+ground a decision-ready guide that distinguishes intended source,
+per-tree equality, local ownership, update admissibility, interruption,
+native loading and use. No current receiving host was inspected.
+
+The second product develops a concrete Atlas ordinary-observation
+candidate with a complementary but independently accessible existing
+companion bond moment. Inspect the historical scene and interaction
+scripts; preserve the separate progression owner, eligibility,
+character and world commitments, and the absence of a required
+player decision or visit order. The new expression is candidate
+content, not applied design or observed player response. Comparison
+includes the original concise scene and the earlier Passing Place
+alternative as strong options.
+
+Enrich existing Capability and Skill Design, Adaptive Composition,
+Software Products and Game Design contexts, context guidance and
+method portfolio with the operative distinctions. Retain the
+conceptual and original authored results; do not infer durable
+mastery, independent benefit, host loading, new install mechanism,
+target mutation or knowledge admission. A substantive practice can
+develop the repertoire without requiring another Skill identity.
