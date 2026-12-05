@@ -53,6 +53,8 @@ for an actual historical question revision and a noncanonical creative
 contrast. Direct reasoning remains appropriate when the distinction adds
 nothing.
 
+When the difficulty is simultaneous preservation and transformation, use the [preservation-and-transformation contrast in Capability and Skill Design](capability-and-skill-design-v1.md#preservation-and-transformation-contrast). Work out what must remain invariant for the particular claim or obligation, what can vary, and whether the receiving relationship requires exact identity, fresh semantic correspondence, generative transfer or revision of the concept. Generate the actual new question or object rather than transport old evidence standing by similarity. The distinction can apply to an ontology or to ordinary domain inquiry; no separate procedure is mandatory.
+
 ## Retain only what helps the next use
 
 For a durable distinction preserve a source-qualified referent, context, meaningful relation, result it enabled, limitations/counterexample, and reconsideration condition. Existing documentation and supported knowledge types can carry this meaning. A new schema needs an actual producer/consumer problem and the existing review/authority path, not conceptual novelty. Do not overwrite historical meanings or treat a candidate interpretation as ratified intent.

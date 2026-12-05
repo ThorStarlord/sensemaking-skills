@@ -783,3 +783,35 @@ and conceptual genealogy. Preserve existing Skill IDs, contracts, controller,
 ADR 0034/0038, PATH-1 and knowledge-edit authority. The deeper model remains
 open to further development; no new formal runtime, registry, promotion,
 native receiving-agent or empirical cognitive improvement claim.
+
+## 16. Intellectual power, expertise and generative development (2026-12-05)
+
+The owner authorized five connected deeper inquiries within the unified
+ontology, not five new systems. The [new depth
+chapter](semantic-architecture/skill-system-intellectual-power-v2.md)
+develops an account of meaningful intellectual reach: the organized,
+situated capacity for appropriately bounded transformations, including
+discriminations that limit an unsupported conclusion and results that open
+further worthwhile inquiry. The nature of expertise is constitutive:
+domain referents, mechanisms, evidence relations and standards change what
+a general intellectual operation can legitimately accomplish.
+
+The [worked inquiry](semantic-architecture/skill-system-power-worked-inquiry-v2.md)
+reconstructs the actual preserved/excluded source-witness boundaries in
+component composition, the historical joint CLI reference, the earlier
+domain-ontology contrasts and the actual owner amendment in the November
+learning case. It derives a new explanatory receiving note and
+preservation-and-transformation contrast. Distinguish identity-bound
+evidence from reconstructed meaning and generative transfer. Development
+can extend the field of constructible objects while requiring a narrower
+specific evidence claim; it is not a universal monotonic progression.
+Retained knowledge, beneficial engineering, appropriation and developed
+practice remain separately evidenced.
+
+The existing portable [Capability and Skill Design](../skills/using-sensemaking/references/capability-and-skill-design-v1.md)
+and [Generative Ontology Inquiry](../skills/using-sensemaking/references/generative-ontology-inquiry-v1.md)
+receive this instrument where it changes the intellectual result. Preserve
+the unified meaning owner, direct reasoning, all 64 Skill identities,
+contract and authority boundaries, and the separate evidence ceilings.
+No automatic transfer of semantic standing, new scoring model, schema,
+controller, new flagship competency or qualification claim follows.

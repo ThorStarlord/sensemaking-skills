@@ -117,6 +117,8 @@ Example: Generative Understanding distinguishes package identity from semantic c
 
 **Development question:** what actual exchange enables the class of accomplishment? Which knowledge matters? Where can direct reasoning or a single specialist suffice? Which dimensions need integration rather than merely coexistence? The [composition and development chapter](skill-system-composition-development-v2.md) distinguishes mechanisms, counterfactual removal, emergence and developmental transformation.
 
+For deeper treatment of what makes cognitive power productive and how specialized knowledge constitutes the objects, comparisons and standards of its legitimate results, see [Intellectual power and expertise](skill-system-intellectual-power-v2.md). This develops the family distinctions without adding rank or membership rules.
+
 ## Cross-family synthesis
 
 Families are not independent boxes. A domain expertise resource may contain procedural, cognitive and evaluative operations; a compound competency may need both domain specialization and metacognitive adaptation; developmental agency can use all of them. The relation to the intended intellectual object and the actual transformation determines their contribution. A new subtype is worthwhile only if it distinguishes meaningful cases or opens a new way of understanding or acting. Develop and compare those cases rather than assign more labels.
