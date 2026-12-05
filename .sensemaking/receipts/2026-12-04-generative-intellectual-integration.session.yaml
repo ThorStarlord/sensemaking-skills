@@ -28,7 +28,7 @@ responsibilities:
     responsibility: "Recover the portfolio and select an independent constructive opportunity."
     capability: using-sensemaking
     status: completed
-    reason: "PR #1263 passed both hosted workflows. Concurrent #1264 already develops Atlas Pinnacle candidates. The actual historical #1252/#1256 source slices have complementary exclusive implementations but divergent CLI reference versions. Their joint historical document is exactly the second edited BASE plus the first appended section. Existing intervention-compose refuses divergent overlap and ordinary rehearsal loses component correspondence."
+    reason: "PR #1263 passed both hosted workflows. Historical #1252/#1256 slices have complementary exclusive implementations but divergent CLI reference versions. Existing intervention-compose refuses divergent overlap; ordinary rehearsal loses component correspondence."
     artifact_refs: [docs/normal-use/2026-12-04-atlas-pinnacle-apex-development.md, docs/normal-use/2026-12-02-complementary-intervention-construction.md, src/sensemaking_skills/knowledge_intervention.py]
     validation:
       - command: "Pinned GitHub tree identities and exact historical document text reconstruction"
@@ -37,7 +37,7 @@ responsibilities:
     responsibility: "Extend detached composition to admit an explicitly authored full joint resolution with bounded divergent overlap."
     capability: ordinary_coding
     status: completed
-    reason: "Add explicit resolved-patch and resolved-path opt-ins. Require complete divergent non-knowledge overlap, unchanged exclusive source versions, common BASE and change kinds, and independently rehearse the three operands. Retain exact joint draft and per-path version identity; do not claim semantic preservation or transformed call occurrence equivalence."
+    reason: "Add explicit resolved-patch and resolved-path opt-ins. Require full divergent non-knowledge overlap, unchanged exclusive sources, common BASE and change kinds, and independent rehearsal of each operand. Retain the joint draft and per-path versions; claim no semantic or transformed-call equivalence."
     artifact_refs: [src/sensemaking_skills/knowledge_intervention.py, src/sensemaking_skills/semantic_cli.py, docs/semantic-architecture/persistent-knowledge-cli.md, docs/cli-reference.md]
     validation:
       - command: "Exact source and scoped Git diff review of admission, captured operands, joint checks, output boundary and existing modes"
