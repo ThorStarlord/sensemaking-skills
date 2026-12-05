@@ -850,3 +850,39 @@ five-step method, machine field, vNext write-back, game implementation,
 qualification run, or knowledge-store edit. Preserve the substantive
 ontology as the meaning owner; no causal transfer of the game-design
 operation into the historical delivery failures.
+
+## 18. Productive relations, intellectual objects and practice (2026-12-05)
+
+The owner authorized six relational inquiries and two connected inquiries
+into objects and practice. [Productive relations](semantic-architecture/skill-system-intellectual-relations-v2.md)
+develops how understanding and imagination, imagination and judgment,
+understanding and synthesis, criticism and creation, experience and
+conceptual development, and intellectual powers and developmental agency
+can alter one another's substantive receiving object.
+[Intellectual objects and practice](semantic-architecture/skill-system-intellectual-objects-practice-v2.md)
+develops ten nonexclusive object families, role-relative semantic identity,
+object transformation and the conditions and development of a situated
+intellectual practice. These deepen the unified v2 rather than form new
+independent meaning systems.
+
+The [worked inquiry](semantic-architecture/skill-system-relations-worked-inquiry-v2.md)
+inspects the actual historical Auteur question revision and original
+Last Message specimen, uses prior source-bound handoff and successor
+records, constructs a logical question matrix and an object-continuity
+note, and develops an alternate revelation structure from a previously
+rejected possibility. The creative draft is noncanonical and has a real
+tradeoff against the earlier versions. It distinguishes the reader's
+access to a recording from the character's access and timing. A stable
+question anchor likewise need not preserve its answer obligation.
+Preserve the original instruction, the source standing and the strong
+direct practice; a new intellectual possibility is not an implementation
+decision.
+
+Existing Adaptive Skill Composition, Capability and Skill Design, and
+Developmental Trajectory Reasoning receive object-centered receiving,
+critique-to-candidate, practice and continuity contrasts. No new Skill,
+schema, automatic operator pairing, runtime graph, target mutation,
+qualification experiment or reviewed knowledge admission. The vNext
+pause and unselected game/narrative decisions remain intact. The
+subject of conceptual inquiry remains open without making further
+expansion a prerequisite for valuable work.

@@ -164,6 +164,41 @@ methods for specific operations where useful; there is no requirement
 to invoke every one. The ontology of these powers may itself be the
 requested accomplishment.
 
+### Intellectual objects and situated practice
+
+When designing a capability, ask which meaningful class of intellectual
+objects and practices it should transform. Distinguish the object from
+its expression and identifier. The same method can be an object of
+inquiry, an instrument of work, a constructed result, or material for
+later development. Carry its appropriate standing, not a label's
+implied authority, across these roles.
+
+For a robust practice, name the worthwhile accomplishment, what
+the actor actually works on, the operative knowledge and standards,
+the available powers and means, the relations among contributions,
+and the actual or prospective conditions of continuity. Work a
+concrete case. Does an improved explanation create a new candidate?
+Does judgment uncover the missing condition of that candidate? Does
+criticism suggest a different realization of the preserved purpose?
+Does a completed contribution remove a former dependency? Compare
+against a strong direct practice. The best intervention may develop
+a domain model or existing operation rather than add a Skill.
+
+For example, changing a question from the duration of a rule to
+which people it covers can retain the same question identifier while
+changing its answer obligation. Construct the independent possibilities
+before deciding whether the prior answer applies. A source-bound
+return can preserve the old question without reinstating it. This
+object-centered comparison can develop understanding, a new inquiry,
+or a receiving method without a new runtime or package.
+
+The [productive relations](../../../docs/semantic-architecture/skill-system-intellectual-relations-v2.md),
+[intellectual objects and practice](../../../docs/semantic-architecture/skill-system-intellectual-objects-practice-v2.md),
+and [worked inquiry](../../../docs/semantic-architecture/skill-system-relations-worked-inquiry-v2.md)
+are optional framework context. Do not require a fixed number of
+objects, powers, artifacts, or interactions. A well-organized direct
+answer can realize the same accomplishment.
+
 ## 2. Work with capability architecture, not a Skill list
 
 Use any of the following instruments that change the design. They are independent, composable operations, not a required sequence.

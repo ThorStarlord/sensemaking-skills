@@ -20,6 +20,8 @@ The conceptual center is not the directory hierarchy. It is the relation among *
 
 **Depth of particular powers:** [The internal nature of intellectual activity](skill-system-intellectual-activity-v2.md) develops the constitutive relations of understanding, imagination and creation, judgment, synthesis and learning. Its [worked inquiry](skill-system-intellectual-activity-worked-inquiry-v2.md) grounds the distinctions in a corrected historical chronology, public reader revisions, and original intellectual constructions. These powers are interdependent contributions, not stages or additional Skill families.
 
+**Productive relationships and their objects:** [Productive relations among intellectual powers](skill-system-intellectual-relations-v2.md) develops six specific interactions. [Intellectual objects and practice](skill-system-intellectual-objects-practice-v2.md) explains what the powers transform, their role-relative identity and the situated organization of their exercise. The [worked inquiry](skill-system-relations-worked-inquiry-v2.md) produces concrete intellectual work rather than a new formal ontology or workflow. These chapters deepen all three existing perspectives.
+
 ## 2. Foundations: different senses of skill, and why they matter
 
 The ordinary meaning of a skill (an acquired ability) and the product meaning of a Skill (a distribution unit) are related but not equivalent. Preserve v1's package definition. Use capability or competency for the intended or supported ability, specifying bearer and conditions. A resource can encode a method without granting its mastery. A bearer can perform an operation with no corresponding packaged Skill.

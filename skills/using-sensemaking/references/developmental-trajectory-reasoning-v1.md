@@ -63,6 +63,30 @@ conditional future opportunities, lost options, cost and nearest useful
 observation. After actual work reconcile which conditions changed and which
 future activities remain hypothetical, including unselected alternatives.
 
+### Develop the live intellectual object, not the inherited assignment
+
+When continuation is consequential, distinguish the earlier
+question's anchor, its original meaning/answer obligation, the
+prior result and standing, and the currently worthwhile inquiry.
+A changed source or stable ID is not itself evidence that a question
+has been answered or remains the same. A useful new result may change
+the problem or remove the need for a former responsibility.
+Reconstruct the actual relation and respect a deliberately narrowed
+question or terminal outcome.
+
+A developed practice can create value through independence as well
+as expansion. Compare the same beneficiary accomplishment under two
+conditions: one still depends on an earlier contributor's ongoing
+interpretation or intervention; the other is independently recoverable
+and usable with legitimate resources and authority. A retained
+artifact or a successful immediate result does not by itself
+establish the second. Removing an unnecessary dependency can be a
+worthwhile trajectory; making every new possibility a future task
+can instead undermine the end. Distinguish prospective successor
+capacity, actual use, demonstrated reliability and permission.
+Preserve the strong direct path and do not demand a new experiment
+where conceptual understanding or direct construction is sufficient.
+
 ## Retain a useful landscape with existing surfaces
 
 | Existing surface | DTR producer and later consumer |
