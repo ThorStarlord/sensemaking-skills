@@ -1,0 +1,47 @@
+# Sensemaking — coherent product realization roadmap
+
+**Standing:** owner-authorized [epic #1285](https://github.com/ThorStarlord/sensemaking-skills/issues/1285), 2026-12-05. BASE `29bf8ec00136c50ea9b1ab3abf673b05e46bd376`. [Target model](sensemaking-product-realization-model.md) R1–R7; [developmental architecture](sensemaking-developmental-architecture.md) T1–T6. Selected coordination view under existing product strategy/PATH-1, not replacement STATUS, historical root roadmap, planner or new authority. Reconcile actual observations through existing sources.
+
+## 1. Destination and meaningful milestones
+
+First realize the integrated Long-Horizon Adaptive Strategic Development experience for software products with domain-general foundations and unequal domain maturity. Keep wider evolution open.
+
+| Milestone / resulting state | Product transformation | Acceptance |
+| --- | --- | --- |
+| A — developmental synthesis | Coherent target, gap model, selected developmental architecture, roadmap and reusable method | T3 + source part T2; trace scope, alternatives, criteria, source reachability. Not product completion. |
+| B1 — usable integrated repertoire | Intended methods reached and used on meaningful software object | T1/T2; R1–R3 source and practical evidence |
+| B2 — realized product vertical | Translate target difference into consequential authorized work and useful result | T3/T4; R2/R3/R5/R7 actual change |
+| B3 — sustained development and intellectual return | Later context reconstructs direction, checks knowledge and re-warrants work; conditional learning | T5; R4–R6 source and actual return |
+| B4 — bounded coherent realization | Essential outcomes available and working together under declared conditions | T6; all R1–R7 at scoped construction and practical levels; no known essential blocking gap |
+| Horizon II — evolution | Broader competencies, mastery, collective development and independent evidence | not B4 prerequisites unless an actual dependency is established |
+
+B1–B3 interdependent; one real sustained vertical can advance several. No fixed phase machine, quota or ticket-count completion. Separate release/qualification.
+
+## 2. Programs and work packages
+
+Original directions: integrated competencies and domain depth (G2/G3), long-horizon work (G3/G4), learning (G4), delivery (G1), collective development (frontier). P1–P7 map to A; P8 to B.
+
+| Program | Transformation | Bounded candidate responsibilities / evidence |
+| --- | --- | --- |
+| G0 Developmental synthesis | T3 + source T2 | WP0 ontology, completion comparison, target/gap model, architecture, roadmap; WP1 portable method and consumer integration; source review and actual workpiece. |
+| G1 Effective delivery | T1 | WP2 compare intended tree with actual receiving source/host using setup/handoff; safe update or explicit pinned fallback when needed, preserve local edits; fix only observed defect. R1. |
+| G2 Integrated competency | T2 | WP3 select actual consequential software accomplishment from current gap. Develop substantive source-grounded understanding, rival design, judgment and usable result; deepen existing domain/method only as warranted. R2/R3. |
+| G3 Beneficiary development | T4 | WP4 construct/integrate smallest worthwhile product vertical under actual target authority and relevant verification; reconcile R2/R3/R5/R7. |
+| G4 Semantic/strategic/learning return | T5 | WP5 in genuine later work recover target, decision evidence, knowledge and lessons, check applicability and reconcile authorized consequential changes; retain only grounded learning. R4–R6. |
+| G5 Consolidation and completion | T6 | WP6 compare remaining actual-to-target gaps, repair essential deficits, align receiving guidance, verify scoped contracts; determine construction and practical completion separately. |
+
+## 3. Autonomous execution contract
+
+Goal is the bounded product state, not completing A or accumulating features. Use the target, current evidence and authority; prioritize nearest consequential gap where retained value is possible. For each material responsibility state the intended product change, necessary/enabling condition, selected alternative, evidence and contribution to the remaining difference. Use existing controller and strategic loop. On return recover intended whole and actual delta, not just last work item. Reassess route when consequential evidence changes it.
+
+Ordinary repository work, tracker and scoped integration delegated under local policy; no host installation, other repo write, release, deployment, Level-4 revision or automatic reviewed knowledge-edit authority. Do not bypass protections. Evidence: source/diff and hosted checks distinct; local unit/synthetic NOT_RUN under CLAUDE.md. No artificial experiment gate. Separate source, actual access/use, consequences, later decision influence, independent superiority and release.
+
+Stop terminally only at scoped realization, or report a genuine unavailable evidence/authority boundary and continue independent warranted work. Never stop just because one PR merged or all tickets closed. Preserve open S5/S6, #872/#874, #917 deferral, RC5 qualification and vNext pause.
+
+## 4. Initial responsibility and next handoff
+
+Select WP0/WP1: owner explicitly needs a coherent target-oriented trajectory, not another inventory. Existing DTR/strategic/terminal contracts suffice. This workpiece and [portable method](../skills/using-sensemaking/references/coherent-product-realization-v1.md) provide T2/T3 source-level capability. B1–B4 are not established.
+
+After integration choose WP2/WP3 on a genuine receiving task: recover intended current entrypoint/references, check actual installed/loaded or explicitly supplied source, apply to the highest-value unresolved in-scope software accomplishment. A useful direct workpiece can also advance WP4. No additional abstract roadmap just to demonstrate the new method. If actual host or return evidence is unavailable in a connector-only session, report NOT_ASSESSED, keep the epic open and identify the concrete receiving action. Do not invent an implementation to bypass that evidence gap.
+
+Broader domain-depth development, intellectual mastery, independent method comparison, portability and collective ecology remain a distinct future frontier.
