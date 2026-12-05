@@ -1,0 +1,49 @@
+# Sensemaking — first coherent product realization model
+
+**Standing:** owner-authorized development target, [epic #1285](https://github.com/ThorStarlord/sensemaking-skills/issues/1285), 2026-12-05. Baseline [main@29bf8ec0](https://github.com/ThorStarlord/sensemaking-skills/commit/29bf8ec00136c50ea9b1ab3abf673b05e46bd376). Scope choices are delegated design judgments under the existing [product strategy](product-strategy.md), [ADR 0038](adr/0038-long-horizon-adaptive-strategic-development.md) and [ADR 0029](adr/0029-current-product-boundary.md), not a Level-4 revision or release claim.
+
+## 1. Completion inquiry
+
+| Conception | Benefit | Risk |
+| --- | --- | --- |
+| A — complete strategic software-development product with domain-general foundations | Bounded practical target | May reduce intellectual development to an instrument |
+| B — mature general intellectual-development system across disciplines | Full intellectual ambition | Unbounded scope; conflates conceptual equality and current maturity |
+| C — integrated realization with differentiated domain maturity | Preserves reciprocal purpose and gives a practical destination | Requires separating availability, actual use and cognitive claims |
+
+**Select C:** first coherent realization for sustained software-product development, with domain-general intellectual foundations and unequal explicit domain maturity. Additional domains, collective development and general cognitive superiority are not construction-completion requirements absent a demonstrated essential dependency. Preserve a capable direct agent with ordinary memory and specialist guidance as a credible comparator.
+
+**Purpose:** sustained valuable development of endeavors and attributable development of the intellectual subject through consequential work. **Vision:** delegate a product outcome, not a task sequence; an agent understands, discovers, chooses, constructs, returns to relevant understanding and learns proportionately. **Strategy:** integrate and deepen existing intellectual resources, PATH-1 semantic stewardship, strategic continuity, AMS and SCL through real retained work. **Target:** an accessible, usable system enabling an integrated decision/construction/return experience toward a bounded software-product outcome, within authority.
+
+## 2. Essential target accomplishments and acceptance
+
+C = construction evidence (source/contract and scoped verification); U = practical use (authentic beneficiary work); Q = independent qualification beyond initial construction. No score, quota, mandatory separate subsystem or experiment.
+
+| Outcome | C and U realization criteria | Counterexample keeping it open |
+| --- | --- | --- |
+| R1 Accessible repertoire | C: intended entry and resources can be delivered, identified and safely updated. U: recipient reaches intended relevant content by supported installation or explicit source fallback and uses it. | Current package label with stale references; unseen host loading |
+| R2 Understanding and prospective judgment | C: methods support source-grounded model, distinct possible futures and scoped selection. U: real consequential target judgment grounded in actual sources and alternatives. | Generic recommendations without a decisive relationship |
+| R3 Integrated intellectual accomplishment | C: domain knowledge and complementary methods can develop a common object. U: substantive architecture/design/implementation or other worthwhile software result shows actual productive interaction. | Separate reports never transform the object or next question |
+| R4 Semantic continuity | C: recall, source/currentness/coverage and review/reconciliation available. U: relevant knowledge is reached, checked, used or rejected in a later consequential decision; maintain it under granted authority. | Knowledge exists but never reaches the decision |
+| R5 Sustained strategic realization | C: target-oriented synthesis and existing continuation/evidence tools support outcome-oriented work. U: a real mandate advances through successive warranted responsibilities and a genuine return, with remaining difference and stop reconstructible. | Roadmap or one PR mistaken for terminal completion |
+| R6 Learning continuity | C: conditional experience can be retained/recalled with applicability and counterevidence, and method adaptation is expressible. U: a consequential lesson informs or is rejected in later actual work; routine work may justify no-model-change but does not itself demonstrate learning. | Stored lesson called cognitive improvement |
+| R7 Operational coherence | C: guidance, packaging, validation and authority support experience, known essential defects addressed. U: actual accomplishment with clear limitations and intelligible remaining obligations. | CI or RC label treated as operational mastery |
+
+**Bounded construction completeness:** every essential source/contract gap is resolved or an existing alternative demonstrated sufficient, with relevant verification and known blocking defects addressed. **Practical realization:** scoped authentic use across R1–R7 as a coherent experience, including sustained/returning work. Reuse applicable prior evidence; no mandated synthetic campaign. **Independent qualification:** comparative improvement, cross-host generalization, S5/S6, longitudinal development and exact RC5 qualification remain separate Q questions. Weaken unsupported claims, not essential product obligations.
+
+## 3. Current-state reconstruction at BASE
+
+Source/evidence inspection, not CLI execution or a fresh field observation. Actual sources include the [public controller](../skills/using-sensemaking/SKILL.md), [integrated experiences](../skills/using-sensemaking/references/integrated-capability-experiences-v1.md), [install profiles](../src/sensemaking_skills/defaults/install-profiles.yaml), [installer](../src/sensemaking_skills/setup_skills.py), [handoff](../src/sensemaking_skills/first_use.py), [re-entry producer](../src/sensemaking_skills/reentry_context.py), [strategic contract](strategic-repository-sensemaking-v1.md), [continuation Skill](../skills/strategic-sensemaking-loop/SKILL.md), [Nov 27 reconciliation](../artifacts/history/2026-11-27-long-horizon-strategic-development-reconciliation.md) and [Dec 5 integration](normal-use/2026-12-05-integrated-skill-realization.md).
+
+| Outcome | Actual standing | Gap / next consequence |
+| --- | --- | --- |
+| R1 | 64 Skill trees, 31 entrypoint, 58 with PM; recoverable installer and source/companion delivery exist. Prior reports distinguish stale copies. | Actual present host tree/load NOT_ASSESSED. Check receiving identity, not another installer. |
+| R2 | Ontology-first controller, specialist discovery/comparison, DTR and prospective queries; historical worked applications. | Actual decision-time coverage under relevant variation not fully assessed. Exercise a real choice. |
+| R3 | Eight current experience headings, six domain lenses, developed-competency guidance and authored workpieces. | Current receiving request exposes the missing bridge from direction/work lists to bounded product realization. Add that substantive method; fresh use open. |
+| R4 | Steward, workspace knowledge, re-entry context and prior construction; Nov 27 reconciliation reported missing/unchanged beneficiary knowledge and withheld edit authority. | Reach relevant context at actual return; independent S5/S6 open. |
+| R5 | Four-level model, DTR, strategic analysis, terminal mission and goal fitness. Root roadmap is historical. | No current coherent scoped realization roadmap found in inspected tree/surfaces. Bridge target, transformations, programs and closure. |
+| R6 | AMS/SCL, method context/trial/record and reviewed lessons; #872/#874 open. | Functional learning in a consequential later decision and independent benefit not established generally. |
+| R7 | Local-first CLI, packaging, validation; RC4 integrated, RC5 dev-only; historical exact-scope checks. | New CI, actual use and release qualification separate. |
+
+Sufficient to select a source integration responsibility, not exhaustive code/knowledge audit or proof of absence everywhere. Source work narrows R3/R5 but does not prove U. No current host install, external target write, new master Skill, schema, deterministic planner, domain pack framework or release. Preserve vNext pause, open O4/reserved decisions and #917 deferral. Broader domain/collective competence remains legitimate evolution.
+
+The [developmental architecture](sensemaking-developmental-architecture.md) and [roadmap](sensemaking-product-realization-roadmap.md) organize actual realization. Reconsider the target if an essential accomplishment is incoherent, contradicted or outside legitimate conditions, or governing intent changes. Ordinary implementation learning changes means rather than thesis.
