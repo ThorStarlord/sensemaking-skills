@@ -1,0 +1,81 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-12-04-generative-integration-text-correction
+state: final
+created_at: "2026-12-05T00:25:38Z"
+updated_at: "2026-12-05T00:25:38Z"
+target_repository: ThorStarlord/sensemaking-skills
+source_identity:
+  start_ref: 9ce19eca2840882bf824dd0d466d1b0f691a8966
+  end_ref: 9ce19eca2840882bf824dd0d466d1b0f691a8966
+  worktree_clean_at_end: null
+skill_identity:
+  load_mode: manual_explicit_load
+  sensemaking_source_ref: null
+goal:
+  statement: "Correct the two over-length reason fields in the finalized generative intellectual integration receipt under existing receipt governance, preserving its historical meaning, findings and evidence, so the repository receipt test passes on PR 1266."
+  source: owner_message
+  source_ref: null
+delegation:
+  granted: [read, local_write, run_local_commands, commit, push, open_pr, merge]
+  withheld: [release, deploy, knowledge_edit, tracker_write, external_publication]
+continuity:
+  resumes: 2026-12-04-generative-intellectual-integration
+  campaign_ref: null
+  resolves_questions: []
+responsibilities:
+  - id: R-1
+    responsibility: Reproduce the hosted receipt-text failure with the repository validator in the test's mode
+    capability: ordinary_coding
+    status: completed
+    reason: "Hosted Full test suite failed on test_repository_receipts_validate_against_this_repository with RECEIPT_TEXT_TOO_LONG on responsibilities[0] and [1] reason (440 and 353 characters, limit 300)."
+    artifact_refs: [scripts/validate-receipt.py, tests/test_sensemaking_receipts.py, .sensemaking/receipts/2026-12-04-generative-intellectual-integration.session.yaml]
+    validation:
+      - command: "Hosted run 47444304557 failed-step log read for the failing assertion"
+        result: PASS
+      - command: "validate_receipt on origin/main blob 253303d7 with target repository root"
+        result: PASS
+  - id: R-2
+    responsibility: Shorten only the two over-length reason fields to 300 characters or fewer
+    capability: ordinary_coding
+    status: completed
+    reason: "Condensed both reasons to factual pointers, dropping narrative clauses; artifact_refs, findings, open questions, stop, claim ceiling and all other fields are byte-identical to the original. Original recoverable at commit 2ecbd8a0."
+    artifact_refs: [.sensemaking/receipts/2026-12-04-generative-intellectual-integration.session.yaml]
+    validation:
+      - command: "git diff of the corrected receipt, two reason lines changed"
+        result: PASS
+      - command: "validate-receipt.py with target repository root on the corrected receipt"
+        result: PASS
+  - id: R-3
+    responsibility: Confirm every committed receipt passes the repository test's validation mode
+    capability: ordinary_coding
+    status: completed
+    reason: "Repository test validates every committed receipt against the repository root; all receipts must pass for the test to pass."
+    artifact_refs: [tests/test_sensemaking_receipts.py]
+    validation:
+      - command: "validate_receipt on all 167 committed receipts with target repository root at the corrected tree"
+        result: PASS
+      - command: "pytest unit tests (construction policy)"
+        result: NOT_RUN
+findings:
+  - id: F-1
+    statement: "The main receipt's two reason fields exceeded the 300-character text limit, so the repository receipt test failed on the hosted run; no validator rule was relaxed."
+    epistemic_status: OBSERVED
+    evidence_refs: [file:scripts/validate-receipt.py, file:tests/test_sensemaking_receipts.py, file:skills/using-sensemaking/references/session-receipt-v1.md]
+    disposition: resolved
+  - id: F-2
+    statement: "The shortened reasons drop the PR 1264 mention and the joint-document equality clause (still stated in the original F-1) and condense one phrase. Artifact refs are unchanged."
+    epistemic_status: DERIVED
+    evidence_refs: [file:.sensemaking/receipts/2026-12-04-generative-intellectual-integration.session.yaml, file:docs/normal-use/2026-12-04-atlas-pinnacle-apex-development.md]
+    disposition: resolved
+open_questions: []
+stop:
+  disposition: GOAL_SATISFIED
+  reason: "The two over-length reason fields are shortened; the original receipt's findings, dispositions, artifact refs and claim ceiling are unchanged; the validator passes for all 167 committed receipts with the repository target."
+next:
+  warranted_responsibility: null
+  blocked_on: []
+persistence: committed
+claim_ceiling: "Reason-text length correction only; the finalized receipt's findings, chronology, dispositions and claim ceilings are unchanged. Hosted CI on the corrected merge not observed at this boundary; pytest NOT_RUN under the construction policy, the test is verified by the validator in its mode."
+action_authorized_by_receipt: false
+immutable: true
