@@ -141,22 +141,23 @@ The one essential deficiency found is on the host, not in the source: the instal
 | --- | --- |
 | Milestone A (developmental synthesis) | Integrated (#1286) and verified at the source and receiving levels. Complete as construction; practical scope is what Section 2 records. |
 | Bounded construction completeness (repository side) | **Established** at `66a92800`, with the one host-level deficiency below recorded separately. |
-| B1 usable integrated repertoire | Partially established: source delivery, mechanical receiving and the host refresh are established (section 8). Practical receipt of the refreshed entrypoint by a fresh session is not yet shown. Open. |
-| B2 realized product vertical | Partially established: the product changes #1288, #1289, #1290, #1291 and #1296 were derived from target differences in R4, R5 and R7. The R2 and R3 practical changes are not yet realized. Open. |
-| B3 sustained development and intellectual return | Open. The fresh-context run is one return, not independent. |
+| B1 usable integrated repertoire | Practically established once on this host: a fresh session received the refreshed entrypoint and used it on a bounded software responsibility (section 9). Sustained use, cross-host receipt and independent evidence are not claimed. Open for sustained evidence. |
+| B2 realized product vertical | Partially established: the product changes #1288, #1289, #1290, #1291 and #1296 were derived from target differences in R4, R5 and R7. Draft PR #1302 (the `--refresh` cross-device publish change) is not merged and is not yet verified on the redirected profile, so it does not count as realized. The R2 and R3 practical changes are not yet realized. Open. |
+| B3 sustained development and intellectual return | Open. Two fresh-context runs (sections 7 and 9) are returns, not independent and not sustained. |
 | B4 bounded coherent realization | Not reached. Blocked on the R1 host deficiency and on independent evidence for R2-R6 under the preserved qualification track. |
 | Independent learning qualification | **Not established.** #872, #873 and #874 remain open with their original requirements. |
 | Release qualification | **Not claimed.** RC5 remains open. |
 | Remaining evolutionary opportunities | Semantic (non-lexical) search and ranking; outline envelope limits; `--refresh` on redirected storage; broader domain depth and collective development (Horizon II). |
 
-**Owner decision (resolved 2026-12-05):** the non-forced refresh was authorized and executed; see section 8. Section 7's run loaded the pre-refresh copy, so its evidence is about the drifted route. The open owner question is the disposition of draft PR #1299 (section 8).
+**Owner decisions (open 2026-12-05):** (1) whether to close draft PR #1299 as superseded by the refresh (section 8); (2) whether to merge draft PR #1302 after review, or hold it until `--refresh` is run on the owner's redirected profile, since its root cause is still a hypothesis (section 9). The refresh itself was authorized and executed (section 8).
 
 ## 6. Remaining obligations, visible
 
-- R1 host route refresh: executed and verified 2026-12-05 (section 8). Remaining: practical receipt of the refreshed entrypoint by a fresh session.
+- R1 host route refresh: executed and verified 2026-12-05 (section 8). Practical receipt by a fresh session: shown once (section 9).
 - Fresh-context receiving-route run: ingested in Section 7. Its record is on branch `claude/awesome-blackwell-a1bc66` (draft PR #1299), not merged into `main`.
 - #872, #873, #874, #552, #554: independent qualification, unchanged.
 - RC5 release qualification.
+- Draft PR #1302: `--refresh` cross-device publish change; owner decision, then verification on the redirected profile (section 9).
 - Evolutionary items listed in Section 5.
 
 ## 7. Ingested result: fresh-context receiving-route run (2026-12-05)
@@ -179,7 +180,7 @@ The one essential deficiency found is on the host, not in the source: the instal
 
 **Effect on standing.**
 
-- R1 essential practical deficiency: **still open**. The route is identified; the host action is not done.
+- R1 essential practical deficiency: **still open** at ingestion; superseded by section 8, which records the host refresh.
 - B1: unchanged, partially established.
 - Section 2 (R1) and Section 5 are otherwise unchanged. The run adds practical evidence for the R1 route decision and does not raise any criterion to a higher standing.
 
@@ -202,3 +203,29 @@ The one essential deficiency found is on the host, not in the source: the instal
 **Draft PR #1299 disposition: reviewed, not integrated.** (1) Its decision was taken at `66a92800`, and its disposition ("refresh warranted, not performed") is now superseded by the refresh above. (2) Its evidence bundle is pre-refresh dry-run and probe output. (3) Its substantive observations are already ingested in section 7. (4) Privacy: its home paths are redacted to `~`, but several evidence files also record machine-local checkout paths. A wholesale merge would commit those without incremental need. Its branch stays unmerged. Closing it as superseded is the owner's decision.
 
 **Reassessment after this step.** R1: the installed host copy now matches the committed source; practical receipt by a fresh session is pending. B1: still partial until a fresh session shows the refreshed entrypoint loaded and used on real work. B2, B3 and B4: unchanged. Independent qualification (#872, #873, #874) and release qualification (RC5): unchanged and not claimed. The #860 amendment and the #872 Q-2 disposition are preserved.
+
+## 9. Ingested result: fresh session on the refreshed entrypoint (2026-12-05)
+
+**Run.** A genuinely fresh session (`fresh-entrypoint-run`) started from `origin/main` `49dd30a2` in its own worktree. Its brief named the repository, the consolidation record sections to read, and the boundaries. It named no finding. The session reports that it invoked the public `using-sensemaking` entrypoint through the Skill tool. This ingestion did not re-check that call in the transcript; it verified the file identity below.
+
+**Loaded entrypoint identity.** The session reports that the loaded `~/.claude/skills/using-sensemaking/SKILL.md` is 142 lines, 18935 bytes, SHA-256 `a9d812b4...51fd1b`, byte-identical to `skills/using-sensemaking/SKILL.md` at `origin/main` `49dd30a2`, and that its reference directory has 46 entries. This ingestion independently confirms the same hash for the installed copy after the refresh in section 8. The identity recorded in section 7 (`4fc3c63e...`) was the pre-refresh copy and is superseded.
+
+**Use.** The session selected the `--refresh` cache publication failure on redirected storage (WinError 17), which section 5 lists as the remaining bounded software defect. It delivered one change, in `src/sensemaking_skills/workspace_knowledge.py`, as draft PR [#1302](https://github.com/ThorStarlord/sensemaking-skills/pull/1302) (`claude/fresh-entrypoint-20261205`, head `f830ca1e`). On a cross-device rename failure only, the verified staged bytes are copied beside the cache file, compared byte-for-byte, verified through the existing read scope and then renamed over the old name. Every other failure keeps the original refusal. The session's receipt is `.sensemaking/receipts/2026-12-05-refresh-cross-device-publish.session.yaml`.
+
+**Verification, as checked in this ingestion.**
+- `ruff check --select E4,E7,E9,F`: one F401 (`verified_tracked_sources`) on both `origin/main` and the PR head. The change adds no finding.
+- The session reports compile and import smoke PASS. Unit and synthetic tests: NOT_RUN per the construction policy in CLAUDE.md. At check time, hosted CI showed 8 checks SUCCESS and one not yet reported.
+- The root cause on the owner's redirected profile is a hypothesis (the receipt's F-3). Nothing here shows that `--refresh` now succeeds there. Running `--refresh` on that storage is the next evidence step. PR #1302 is a draft and is not merged.
+
+**Classification.** Practical evidence, **not independent qualification**. The run inherited the harness configuration (CLAUDE.md, the user's memory index, SessionStart context and the installed Skill set). One session on one host does not establish cross-host receipt or independence.
+
+**Reassessment after this ingestion.**
+- R1 (accessible repertoire): the host copy matches the committed source (section 8), and a fresh session received and used it once. Established for this host for one run. Cross-host and sustained receipt are not shown.
+- R2 and R3: one bounded software responsibility with a decision note was selected and delivered. Its practical effect is not yet verified, so the evidence is partial.
+- B1 (usable integrated repertoire): practically established once on this host. Sustained use and independent evidence are not claimed.
+- B2 (realized product vertical): not advanced by a draft change. It stays open until a change is merged and verified in use.
+- B3 (sustained development and intellectual return): open. Two practical returns (sections 7 and 9), neither independent nor sustained.
+- B4: not reached.
+- Independent qualification (#872, #873, #874) and release qualification (RC5): unchanged and not claimed. The #860 amendment and the #872 Q-2 disposition are preserved.
+
+**Reviewed knowledge.** No reviewed-knowledge edit is made here. A single hypothesis-driven change does not yet warrant a retained lesson.
