@@ -1,5 +1,7 @@
 # Atlas Midgard: the Pinnacle as embodied mastery (prospective, revision 2, 2026-12-05)
 
+> **Superseded by revision 3** (`docs/normal-use/2026-12-05-atlas-pinnacle-embodied-mastery-r3.md`). Revision 2 assumed a companion could be placed by Hold and that the farthest party member would be the Guardian. The pinned code freezes every AI companion in place, and no per-companion command exists. Keep this file as the record of how the design changed; do not implement it.
+
 **For:** the Atlas Midgard product-development agent and owner. **Prospective design, not accepted product intent.** It replaces the revision-1 lead (holds and interrupts under a one-hold rule) with a realization the revision-1 analysis had not tested, and it records what remains unresolved.
 
 **Claim ceiling.** Read-only analysis of Atlas Midgard at pinned revision `6aa20c8e` (`H:/GithubRepositories/atlas-midgard`). Atlas was not modified. Labels:
