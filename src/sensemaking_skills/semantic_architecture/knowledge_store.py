@@ -463,7 +463,12 @@ def _outline_selection(
         "selected_relation_total": len(found_relations),
         "returned_relation_total": min(len(found_relations), limit),
         "omitted_relation_total": relation_omitted,
-        "note": "Outline references may not appear in the bounded top-level records; consult original sources.",
+        "note": (
+            "Outline references omitted from the bounded top-level records are NOT ASSESSED, not absent; "
+            "rerun with a larger --limit (the CLI maximum is 250) to include them, or consult original sources."
+            if claim_omitted or relation_omitted else
+            "Outline references may not appear in the bounded top-level records; consult original sources."
+        ),
     }
     extra_truncated = outline["truncated"] or bool(claim_omitted or relation_omitted)
 
