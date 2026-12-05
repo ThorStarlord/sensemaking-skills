@@ -1464,6 +1464,29 @@ def product_outline(
         })
         return item
 
+    # Assessed standing: observation claims that reference a goal. These are attributed
+    # observations of a standing, not verdicts that the goal is achieved; a goal with none
+    # is NOT ASSESSED, never unsupported.
+    standing_edges = sorted(
+        (r for r in edges if r["predicate"] == "references"
+         and r["object"] in goal_set and r["subject"] in claims
+         and claims[r["subject"]]["kind"] == "observation"),
+        key=lambda r: (r["object"], r["subject"], r["id"]),
+    )
+
+    def standing_link(r: dict) -> dict:
+        observation = claims[r["subject"]]
+        observation_attributes = observation.get("attributes") or {}
+        relation_attributes = r.get("attributes") or {}
+        return {
+            "claim_id": observation["id"], "statement": observation["statement"],
+            "epistemic_status": observation["epistemic_status"],
+            "claim_ceiling": observation_attributes.get("claim_ceiling"),
+            "assessed_at_revision": observation_attributes.get("assessed_at_revision"),
+            "relation_id": r["id"], "relation_epistemic_status": r["epistemic_status"],
+            "conceptual_relation": relation_attributes.get("conceptual_relation"),
+        }
+
     goals = []
     for cid in visible_goals:
         linked = [link(r, r["subject"]) for r in served_visible if r["object"] == cid]
@@ -1500,6 +1523,12 @@ def product_outline(
             "indirect_implementation_route_omitted": indirect_route_total - len(shown_indirect_routes),
             "indirect_implementation_link_not_assessed": indirect_route_total == 0,
         }
+        shown_standing = [standing_link(r) for r in standing_edges if r["object"] == cid][:limit]
+        standing_total = sum(r["object"] == cid for r in standing_edges)
+        goal["assessed_standing"] = shown_standing
+        goal["assessed_standing_total"] = standing_total
+        goal["assessed_standing_omitted"] = standing_total - len(shown_standing)
+        goal["assessed_standing_not_assessed"] = standing_total == 0
         if include_candidates:
             future = [r for r in candidate_visible if r["object"] == cid]
             goal["candidate_opportunities"] = [candidate_link(r) for r in future]
@@ -1530,6 +1559,9 @@ def product_outline(
         "goal_constraint_edges": len(constrained) - len(constrained_visible),
         "implementation_routes": len(implementation_routes) - len(visible_routes),
         "indirect_implementation_routes": len(indirect_routes) - len(visible_indirect_routes),
+        "assessed_standing_edges": len(standing_edges) - sum(
+            len(goal["assessed_standing"]) for goal in goals
+        ),
     }
     if include_candidates:
         omitted["candidate_opportunity_edges"] = len(candidates) - len(candidate_visible)
@@ -1543,6 +1575,7 @@ def product_outline(
         *(r["subject"] for r in served_visible),
         *(r["object"] for r in constrained_visible),
         *(r["subject"] for r in candidate_visible),
+        *(item["claim_id"] for goal in goals for item in goal["assessed_standing"]),
         *(item["claim_id"] for goal in goals
           for item in goal.get("indirect_candidate_opportunities", [])),
         *(via for goal in goals
@@ -1558,6 +1591,7 @@ def product_outline(
         *(r["id"] for r in served_visible),
         *(r["id"] for r in constrained_visible),
         *(r["id"] for r in candidate_visible),
+        *(item["relation_id"] for goal in goals for item in goal["assessed_standing"]),
         *(item["relation_id"] for goal in goals
           for item in goal.get("indirect_candidate_opportunities", [])),
         *(relation["relation_id"] for goal in goals
@@ -1582,7 +1616,11 @@ def product_outline(
         "coverage_complete": False,
         "explicit_limits": [
             "Default coverage includes reviewed goals/non-goals, direct serves_goal "
-            "and goal constrained_by edges; optional candidates are separate.",
+            "and goal constrained_by edges, and observation claims that reference a goal "
+            "as assessed_standing; optional candidates are separate.",
+            "An assessed_standing record is an attributed observation of a goal's standing "
+            "at a recorded revision, not a verdict that the goal is achieved; a goal with none "
+            "is NOT ASSESSED.",
             "A serving record can be a capability or opportunity, but a declared edge "
             "does not prove implementation, value, applicability or priority.",
             "Unlinked goals, absent goals and unrecorded relationships are NOT ASSESSED, "
