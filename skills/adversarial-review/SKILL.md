@@ -24,6 +24,11 @@ construct substantive objections. Use [Generative Challenge and Response](refere
 to develop a stronger design or understanding when an objection changes
 the original question.
 
+For a claim that two procedures, representations or configurations give
+the same result, build the separating matrix in
+[section 9 of the instruments](references/adversarial-instruments.md)
+before accepting or rejecting the equivalence.
+
 - Construct a separating case where the same evidence would support a
   different conclusion or where a credible condition breaks the mechanism.
 - Challenge what is necessary and sufficient, including unexamined

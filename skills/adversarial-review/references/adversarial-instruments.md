@@ -102,3 +102,32 @@ a defect? Can a known countercase be excluded legitimately
 without redefining the desired end? If the objection survives,
 state the exact consequence. If it does not, withdraw it.
 Do not rank findings by rhetorical force or number.
+
+## 9. Equivalence and configuration-scope challenge
+
+Use when a claim says that two procedures, representations or
+configurations produce the same result: a checkout writes the same
+bytes, a conversion round-trips, a cache key matches its source, a
+snapshot identity equals a fresh build. Such claims can hold for the
+settings the author exercised and fail for others. Reading the code
+does not settle them.
+
+Name the variables the equivalence depends on: attribute or flag
+spellings, configuration scopes, environment, platform and tool
+version. Take them from the gate the code itself uses (the cases it
+accepts, refuses or hands to a fallback) and from the reference
+procedure's documented behaviour. Include a spelling that looks
+equivalent to another but is not.
+
+Build the separating matrix over those variables, with each scope in
+its own cell. A value can change the outcome at one scope and not at
+another, so one scope is not evidence for the rest. Run the reference
+procedure and the claimed procedure in each cell. Reconfigure only a
+scratch copy, never the reviewed repository or its configuration.
+
+Report the matrix, or its cells, in the review. An equivalence stated
+for a family of settings without the cells is unverified. A cell that
+was not run is reported as not probed, not as equivalent. When a
+mismatch appears, trace it to the mechanism that reads the variable.
+A mismatch confined to a cell the claim excludes narrows the claim;
+it does not defeat it.
