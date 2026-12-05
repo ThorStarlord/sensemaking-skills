@@ -117,6 +117,29 @@ description if it exposes the actual relation. Retain an unresolved
 contrast when the evidence cannot discriminate. Do not force
 causal certainty.
 
+### Distinguish a correct description from grasp of the relation
+
+Where understanding rather than fact retrieval is the object, recover
+the shortest useful account of what the result depends on. Compare
+two cases with the same surface success or failure and a changed
+underlying condition. Explain what would follow, what would not follow,
+and which source or countercase constrains the inference.
+
+For example, a receiver lacking an artifact cannot use it; a receiver
+with the artifact can still inherit an invalid inference from it. A
+correct later verdict may also reproduce a supplied conclusion. Delivery,
+interpretation, original evidence and independent discovery are different
+relations. Restoring the missing artifact explains access, not every
+meaning failure. This distinction creates a different inquiry or
+explanation rather than demanding a new handoff protocol.
+
+Choose the appropriate kind of explanation: constitutive, relational,
+interpretive or causal. Do not turn the first three into an unobserved
+causal mechanism. A public countercase or reasoned reconstruction can
+manifest situated understanding, but does not prove stable mastery or
+access to an actor's inner states. An adequate direct description remains
+a valid completion of a narrow question.
+
 ## 7. Derive a new intellectual object
 
 Work the resulting understanding forward into a concrete receiving

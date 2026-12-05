@@ -18,6 +18,8 @@ The conceptual center is not the directory hierarchy. It is the relation among *
 
 **Further depth:** [Intellectual power, expertise and generative development](skill-system-intellectual-power-v2.md) develops the nature of power, expertise, capability architecture, developmental dynamics and generative ontology as five connected inquiries. Its [worked inquiry](skill-system-power-worked-inquiry-v2.md) derives a concrete preservation-and-transformation operation from the actual source/evidence and historical learning contrasts. It extends these perspectives; no separate meaning authority or version replacement.
 
+**Depth of particular powers:** [The internal nature of intellectual activity](skill-system-intellectual-activity-v2.md) develops the constitutive relations of understanding, imagination and creation, judgment, synthesis and learning. Its [worked inquiry](skill-system-intellectual-activity-worked-inquiry-v2.md) grounds the distinctions in a corrected historical chronology, public reader revisions, and original intellectual constructions. These powers are interdependent contributions, not stages or additional Skill families.
+
 ## 2. Foundations: different senses of skill, and why they matter
 
 The ordinary meaning of a skill (an acquired ability) and the product meaning of a Skill (a distribution unit) are related but not equivalent. Preserve v1's package definition. Use capability or competency for the intended or supported ability, specifying bearer and conditions. A resource can encode a method without granting its mastery. A bearer can perform an operation with no corresponding packaged Skill.

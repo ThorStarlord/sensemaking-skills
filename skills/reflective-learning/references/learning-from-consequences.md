@@ -62,6 +62,31 @@ actual overlay application and questions about normalized
 source may require them. This makes a later independent
 decision possible.
 
+### Trace the actual revision rather than infer developed competence
+
+When there is an earlier and later public intellectual result, compare
+the decisive relation in each and the material that came between them.
+Identify the actual correction, refinement, preserved valid conclusion
+or newly generated question. Separate a supplied correction from an
+independent discovery and state the unobserved next use.
+
+For example, an actor may revise an overbroad explanation after
+receiving an erratum and a critic's countercase. That is an observable
+local revision of an intellectual product, not proof of stable ability.
+A subsequent approved edit to a shared method would develop the
+available resource; a later actor's appropriate adaptation and
+independent improvement are still distinct claims.
+
+Variation of a task can make a dependency discriminable; feedback
+can provide material for a changed interpretation; repetition after
+restoring an input may verify ordinary delivery. None alone
+establishes learning. Repetition with corrective feedback can also
+support consolidation of an unchanged kind of activity. Don't make
+variation or durable write-back a universal prerequisite. Name the
+actual bearer/resource, changed relation and claim ceiling.
+Return a meaningful conditional account without demanding a new
+trial or private reasoning trace.
+
 ## 5. Reconsider the earlier judgment
 
 Identify what changed: source facts, applicability, value,

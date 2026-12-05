@@ -815,3 +815,38 @@ the unified meaning owner, direct reasoning, all 64 Skill identities,
 contract and authority boundaries, and the separate evidence ceilings.
 No automatic transfer of semantic standing, new scoring model, schema,
 controller, new flagship competency or qualification claim follows.
+
+## 17. Internal nature of intellectual activity (2026-12-05)
+
+The owner authorized five connected inquiries into the particular powers
+within the existing unified ontology. The [new chapter](semantic-architecture/skill-system-intellectual-activity-v2.md)
+develops understanding as intelligibility of relevant relations,
+imagination and creation as transformation and expression of meaningful
+possibility, judgment as determinations about distinct warrant targets,
+synthesis as construction of a whole that retains independently valid
+contributions and tensions, and learning as meaningful revision or
+development of understanding, practice or resources.
+
+The [worked inquiry](semantic-architecture/skill-system-intellectual-activity-worked-inquiry-v2.md)
+recovers the actual #1277 handoff and reader revision record, preserves
+the vNext pause and no-product-construction decision, and develops three
+original objects: a retrospective decision-facing note with separate
+evidence and authority standing; a paper recitation contrast that varies
+assignment rather than timing alone; and a local intellectual revision
+account grounded in the actual earlier and later public outputs.
+Variation may reveal the relation determining success, while learning
+requires separate evidence of a meaningful change. The critique's
+proposed write-back is not an observed future improvement; local revision,
+resource development and later appropriation differ.
+
+The existing method resources receive bounded instruments for grasping
+a relation and its rival, varying a meaningful relation rather than
+just a magnitude, separating bundled warrant targets, retaining unresolved
+tensions within a coherent whole, and tracing the specific public
+revision rather than assuming development from repeated success.
+Capability and Skill Design connects these to the existing
+preservation-and-transformation contrast. No new Skill, required
+five-step method, machine field, vNext write-back, game implementation,
+qualification run, or knowledge-store edit. Preserve the substantive
+ontology as the meaning owner; no causal transfer of the game-design
+operation into the historical delivery failures.
