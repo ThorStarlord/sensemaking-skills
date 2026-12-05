@@ -218,6 +218,28 @@ State code-write, commit, push and merge permission separately when intended. Th
 
 The [integrated lifecycle](skills/using-sensemaking/references/long-horizon-strategic-development-v1.md) explains exactly which existing knowledge, strategic and receipt artifacts are created, consumed and revised, plus fallback when a CLI is unavailable. First sustained engagement establishes/reuses adequate semantic knowledge; subsequent engagements recover relevant knowledge before consequential decisions, re-warrant direction and reconcile material changes. Keep the work lightweight on narrow tasks, but do not repeatedly omit stewardship across sustained development. Do not require a new strategic analysis, new ontology record or learning artifact per task. Actual agent-method improvement and product outcomes are separate evidence claims.
 
+### Realize an evolving product rather than complete its backlog
+
+When a product has useful capacities but no coherent realization trajectory,
+ask the controller to synthesize a bounded target and then pursue it within
+granted authority. Example:
+
+> Use using-sensemaking to develop this product toward its first coherent
+> realization. Recover governing purpose and strategy, compare credible
+> completion conceptions, define essential beneficiary accomplishments and
+> their evidence, reconstruct the current product, synthesize developmental
+> transitions and a roadmap, then (within separately granted implementation
+> and integration permissions) execute and reconcile the highest-value
+> remaining work. Preserve possibilities beyond the bounded target and
+> distinguish construction, practical use and stronger qualification. Do not
+> stop merely because the roadmap or one package is complete.
+
+See [Coherent Product Realization](skills/using-sensemaking/references/coherent-product-realization-v1.md)
+and the framework's [actual realization roadmap](docs/sensemaking-product-realization-roadmap.md).
+No extra installation profile or workflow is required. Use the actual
+intended source and confirm availability as described above. For a
+roadmap-only request, stop after the requested intellectual result.
+
 ## Choose how much Sensemaking you need
 
 You do not need to create a Campaign for every task. The coding agent should use the lightest process that preserves the required engineering invariants.
