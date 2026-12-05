@@ -46,8 +46,23 @@ After integration choose WP2/WP3 on a genuine receiving task: recover intended c
 
 Broader domain-depth development, intellectual mastery, independent method comparison, portability and collective ecology remain a distinct future frontier.
 
-## 6. Returned evidence and next responsibility (2026-12-05)
+## 6. Returned evidence (2026-12-05; superseded by section 7)
 
 Milestone A integrated via [PR #1286](https://github.com/ThorStarlord/sensemaking-skills/pull/1286), exact merged source `4cced062172465503bf6bc35918467140a2a7123`. The [actual receiving run](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/47504279301) produced seven byte-exact selected documents (104,555 bytes) plus a canonically valid historical receipt and its continuation projection. See [reconciled evidence against R1–R7](normal-use/2026-12-05-coherent-product-realization.md#reconcile-realization-criteria-against-actual-work). Thus T1 and part of T5 have actual scoped mechanical support, in addition to T2/T3 source integration. The [receiving artifact](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/47504279301/artifacts/15925214017) is usable with an explicitly supplied current target and authority; hosted retention is limited.
 
 B1–B4 remain active. Do not repeat delivery construction solely to demonstrate it. Re-enter a genuine authorized software-product responsibility using the intended repertoire, reconstruct the actual remaining difference and relevant evidence, select and realize a consequential contribution, then reassess R1–R7. Previous same-agent source/learning observations are relevant but not proof of a fresh later agent, general benefit or product-wide closure. Keep the next practical condition distinct from independent qualification and exact release status.
+
+## 7. Consolidation and standing (2026-12-05, G5)
+
+Current record: [realization consolidation](normal-use/2026-12-05-realization-consolidation.md) at `66a92800`. It reconstructs PRs #1287–#1297 and assesses R1–R7 by construction (C), implemented capability, practical accomplishment (U), remaining essential deficiency, independent qualification (Q) and evolutionary opportunity separately.
+
+- **Construction completeness (repository side):** established. No essential source-level gap blocks the integrated experience at `66a92800`.
+- **Milestone A:** integrated (#1286).
+- **B1:** partially established. Source delivery and mechanical receiving are established. The installed host copy is content-drifted, so the repertoire is not reliably reachable on this host.
+- **B2:** partially established. Product changes #1288–#1291 and #1296 were derived from target differences in R4, R5 and R7. The R2 and R3 practical changes are not yet realized.
+- **B3:** open. A fresh-context run is practical evidence, not independent return.
+- **B4:** not reached.
+- **Independent qualification (#872, #873, #874):** not established. Original requirements preserved.
+- **Release qualification (RC5):** not claimed.
+
+The one essential practical deficiency is on the host: refreshing the installed user-level `using-sensemaking` copy requires owner authorization for host installation. Evolutionary opportunities are listed in the consolidation record, section 5.
