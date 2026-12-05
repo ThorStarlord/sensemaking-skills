@@ -274,3 +274,47 @@ The one essential deficiency found is on the host, not in the source: the instal
 3. R6: retain the verification lesson only when a later consequential decision uses it.
 
 **Claim ceiling.** One host and one fresh session. The rename diagnosis describes this host. It is not a general claim about Windows or about redirected storage elsewhere. Nothing here establishes independent qualification.
+
+## 11. Continuation: refusal correction, R2/R3 vertical and reassessment (2026-12-05)
+
+**Owner authorization (epic #1285).** Draft PR #1302 is closed without merging; its branch `claude/fresh-entrypoint-20261205` and receipt are preserved. The closure comment states that the observed same-directory rename failure invalidates the proposed repair on the intended host. A wording error in that comment was corrected in place. The stale proposed session card `task_8da67f3d` is withdrawn, since its vertical was run here.
+
+**Refusal correction ([PR #1305](https://github.com/ThorStarlord/sensemaking-skills/pull/1305), merged `46728afb`).** The publish step no longer gives "close other cache users" for every rename failure. Sharing or lock violations (WinError 32/33, `EBUSY`) keep that advice. A rename refused by the operating system is named as a filesystem rename failure, with three facts: repeating `--refresh` on the default location is expected to fail the same way, the previous cache file was not replaced, and a separate `--index-dir` outside the checkout on a filesystem where rename succeeds is the working alternative. Atomic publication, staged verification, filesystem security and the single `os.replace` are unchanged.
+- End-to-end on `origin/main` plus the change: default-cache `--refresh` exits 1 with the new text; `--index-dir` under `%TEMP%` (outside the checkout) exits 0 with a verified result.
+
+**Default-cache refresh limitation (unresolved, non-blocking).** On this host `--refresh` on the default cache location still fails. The same-directory rename probe fails in `%LOCALAPPDATA%`, in its `sensemaking-skills` subdirectories and in the index directory, and succeeds in `%TEMP%`. The cause is not determined here. No host security setting, default cache location or publication fallback was changed. The `--index-dir` alternative is sufficient, so the limitation is recorded and does not block.
+
+**Methodological lesson (no new guidance added).** The principle "obtain a cheap observation of a causal mechanism before a dependent build" is already expressed in the reviewed reference `skills/using-sensemaking/references/experiment-economy-v1.md`, whose avoid-list names "treating reversible build as a universal default even when READ/VERIFY is cheaper or a causal claim requires isolation". The failure in PR #1302 was application at the decision point, not missing guidance. The concrete instance is retained here and in the closure record of #1302; a duplicate guidance entry is not warranted. Learning is not claimed as improved: the principle was applied once in this session, which is same-agent use, not a later-context return.
+
+**R2/R3 product vertical ([PR #1306](https://github.com/ThorStarlord/sensemaking-skills/pull/1306), merged `a9575ba2`).**
+- *Selection.* The open GitHub issues are owner-reserved qualification or spec items, not product defects, so the candidates came from the record. The consolidation named the `product-outline` envelope caps. A lexical-search probe (`realization`, `refresh`) showed that the top hits were the intended claims, so no ranking change was warranted.
+- *Hypothesis tested before implementation.* The default outline (limit 50) hides the goal-to-route bridge. Observed against limit 250 on this repository: the flat envelope omits 49 claims and 78 relations at the default, and this is disclosed (`truncated: true`, omission counts, explicit limits saying missing records are NOT ASSESSED). Per-goal `implementation_routes` are complete at the default, with 0 omitted. **The hypothesis is refuted.** The narrower gap is that the coverage note named no remedy.
+- *Change.* When records are omitted, the note now says they are NOT ASSESSED, not absent, and that a larger `--limit` (the CLI maximum is 250) includes them. The untruncated note is unchanged.
+- *Alternatives.* Raising the default was rejected: full output is 664 KB at 250 against 415 KB at 50. Paging was rejected as a new output surface for a case a larger limit resolves.
+- *Verification.* End-to-end: the default note names the remedy; `--limit 250` shows 0 omitted and the original note. No test in the tree asserts the note text. Unit tests NOT_RUN, per the construction-phase rule in `CLAUDE.md`.
+- *Observed but not examined.* At limit 250 the outline still reports `coverage_complete: false` although nothing is omitted. This is an existing semantic and is not changed here.
+
+**Subagents.** None were spawned. Both changes are small, and the cheap observations were decisive, so an adversarial review would add little beyond the source and diff inspection recorded in each PR.
+
+**Reassessment against the realization model (accumulated evidence, 2026-12-05).**
+- **R1 (accessible repertoire).** C established. U established for this host once (section 9). No new cross-host or sustained receipt.
+- **R2 (understanding and prospective judgment).** C established. U partial, improved. This window chose among alternatives with a cheap observation that refuted a hypothesis, and chose the smallest change. Decision-time coverage under relevant variation is still not assessed: one repository, one host, one agent. Q not established.
+- **R3 (integrated intellectual accomplishment).** C established. U partial. Two merged software results each came from an actual observation and were verified end-to-end. Both are small, and the work is same-agent. Fresh use on a beneficiary product change is open. Not established.
+- **R4 (semantic continuity).** Unchanged: partial.
+- **R5 (sustained strategic realization).** U partial. The mandate advanced through the refusal correction, the observation, the vertical and this reassessment.
+- **R6 (learning continuity).** U not established. The principle was applied once in-session, to a decision in this session. No later-context decision has used a retained lesson.
+- **R7 (operational coherence).** U partial. The misleading refusal text is corrected, and the default-cache limitation is recorded. The default cache still cannot be refreshed on this host.
+- **B1 (usable integrated repertoire).** Partially established, unchanged.
+- **B2 (realized product vertical).** Partially established. Two derived product changes are merged (#1305 for R7 and #1306 for R2 decision-time output). The repair in #1302 is closed as failed and does not count.
+- **B3 (sustained development and intellectual return).** Open.
+- **B4 (bounded coherent realization).** Not reached.
+- **Independent qualification (#872, #873, #874) and RC5.** Unchanged and not claimed. No comparative study is required for bounded practical realization.
+
+**Epic closeout.** Not warranted. R2 (decision-time coverage), R3 (fresh use), R6 (later-context use) are not established, and B2 through B4 are not reached. The epic stays open.
+
+**Remaining warranted responsibilities.**
+1. R3 and R6 need a later, fresh-context consequential use: the next genuine beneficiary product change, where a retained lesson or product result must inform a decision. This is not achievable in this session.
+2. The default-cache refresh limitation stays open and non-blocking. Revisit it only if new evidence changes the `--index-dir` route.
+3. The `coverage_complete: false` semantic at limit 250 is unexamined. Examine it only if a consequential decision depends on it.
+
+**Claim ceiling.** One host, one repository, one agent. Two small changes, both merged after source and diff review, with unit tests NOT_RUN and end-to-end runs only. Nothing here establishes independent qualification, learning improvement or release status.
