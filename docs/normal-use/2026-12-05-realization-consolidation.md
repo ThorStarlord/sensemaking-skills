@@ -141,7 +141,7 @@ The one essential deficiency found is on the host, not in the source: the instal
 | --- | --- |
 | Milestone A (developmental synthesis) | Integrated (#1286) and verified at the source and receiving levels. Complete as construction; practical scope is what Section 2 records. |
 | Bounded construction completeness (repository side) | **Established** at `66a92800`, with the one host-level deficiency below recorded separately. |
-| B1 usable integrated repertoire | Partially established: source delivery and mechanical receiving are established; the installed host route is stale, so the repertoire is not yet reliably reachable on this host. Open. |
+| B1 usable integrated repertoire | Partially established: source delivery, mechanical receiving and the host refresh are established (section 8). Practical receipt of the refreshed entrypoint by a fresh session is not yet shown. Open. |
 | B2 realized product vertical | Partially established: the product changes #1288, #1289, #1290, #1291 and #1296 were derived from target differences in R4, R5 and R7. The R2 and R3 practical changes are not yet realized. Open. |
 | B3 sustained development and intellectual return | Open. The fresh-context run is one return, not independent. |
 | B4 bounded coherent realization | Not reached. Blocked on the R1 host deficiency and on independent evidence for R2-R6 under the preserved qualification track. |
@@ -149,11 +149,11 @@ The one essential deficiency found is on the host, not in the source: the instal
 | Release qualification | **Not claimed.** RC5 remains open. |
 | Remaining evolutionary opportunities | Semantic (non-lexical) search and ranking; outline envelope limits; `--refresh` on redirected storage; broader domain depth and collective development (Horizon II). |
 
-**Owner decision needed:** whether to authorize refreshing the installed user-level `using-sensemaking` copy on this host (for example through the installer's non-forced update). Without it, an agent on this host reads a content-drifted copy. Section 7 shows that the fresh-context run did load that copy, so its evidence is about the drifted route, not about origin/main's repertoire.
+**Owner decision (resolved 2026-12-05):** the non-forced refresh was authorized and executed; see section 8. Section 7's run loaded the pre-refresh copy, so its evidence is about the drifted route. The open owner question is the disposition of draft PR #1299 (section 8).
 
 ## 6. Remaining obligations, visible
 
-- R1 host route refresh (owner authorization required).
+- R1 host route refresh: executed and verified 2026-12-05 (section 8). Remaining: practical receipt of the refreshed entrypoint by a fresh session.
 - Fresh-context receiving-route run: ingested in Section 7. Its record is on branch `claude/awesome-blackwell-a1bc66` (draft PR #1299), not merged into `main`.
 - #872, #873, #874, #552, #554: independent qualification, unchanged.
 - RC5 release qualification.
@@ -184,3 +184,21 @@ The one essential deficiency found is on the host, not in the source: the instal
 - Section 2 (R1) and Section 5 are otherwise unchanged. The run adds practical evidence for the R1 route decision and does not raise any criterion to a higher standing.
 
 **Claim ceiling.** One session, one host, one episode. The stale references' behavioural effect was not tested: the run cites `lesson:installed-skill-currency-includes-references` as a source claim, not as a re-tested result. Other sessions, hosts and surfaces were not observed.
+
+## 8. Host refresh and post-refresh verification (2026-12-05)
+
+**Authorization and route.** The owner authorized a non-forced refresh of the installed user-level Sensemaking Skills from the verified committed source `origin/main` `49dd30a2` (merge of PR #1300). It ran `setup-skills --target claude --scope user --update` with the full profile from a clean detached worktree. No `--force` and no `--sync` was used, and no other Skill, host configuration or repository was written. The dry-run at the same revision reported zero refusals, changed copies and unrecorded copies. The update reported none.
+
+**Before (read-only probe, `--no-write`).** 64 skills checked; 45 synchronized; 7 with content drift; 12 missing. The install record held 52 entries: 33 recorded at `45cae4d8` and 19 at `3a6d54bf`.
+
+**Update.** 45 copies that already matched were re-stamped (`verified`) at `49dd30a2`. 12 missing copies were installed: adversarial-review, architecture-synthesis, convergent-evaluation, depth-exploration, divergent-exploration, failure-mode-review, generative-understanding, implementation-planning, possibility-consolidation, priority-framing, reflective-learning and situational-diagnosis. 7 drifted copies were replaced: using-sensemaking, repository-semantic-steward, strategic-repository-analysis, strategic-sensemaking-loop, workflow-planner, discovery and opportunity-tree.
+
+**After (read-only probe, `--no-write`).** 64 checked; 64 synchronized; 0 content drift; 0 missing. The install record holds 64 entries, all at `source_commit` `49dd30a2`. Remaining refusals: none.
+
+**Entrypoint and references.** The installed `using-sensemaking/SKILL.md` has SHA-256 `a9d812b49b8309aef0a44a1db1739445ef70a549512928bc3872e68ee451fd1b`, the same as `skills/using-sensemaking/SKILL.md` at `49dd30a2`. The installed tree of 48 files is identical to the committed tree (`diff -rq`). This replaces the `4fc3c63e...` copy that section 7 recorded as loaded.
+
+**What this shows and does not show.** It establishes that the host's installed files and install record match the committed source at `49dd30a2`. It does not show that a running session loads the refreshed copy, and it does not show productive use. The installer notes that the harness may need a reload before discovery picks up the new files. Native loading and use are the next evidence, from a fresh session (section 6).
+
+**Draft PR #1299 disposition: reviewed, not integrated.** (1) Its decision was taken at `66a92800`, and its disposition ("refresh warranted, not performed") is now superseded by the refresh above. (2) Its evidence bundle is pre-refresh dry-run and probe output. (3) Its substantive observations are already ingested in section 7. (4) Privacy: its home paths are redacted to `~`, but several evidence files also record machine-local checkout paths. A wholesale merge would commit those without incremental need. Its branch stays unmerged. Closing it as superseded is the owner's decision.
+
+**Reassessment after this step.** R1: the installed host copy now matches the committed source; practical receipt by a fresh session is pending. B1: still partial until a fresh session shows the refreshed entrypoint loaded and used on real work. B2, B3 and B4: unchanged. Independent qualification (#872, #873, #874) and release qualification (RC5): unchanged and not claimed. The #860 amendment and the #872 Q-2 disposition are preserved.
