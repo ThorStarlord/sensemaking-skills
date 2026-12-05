@@ -1,0 +1,84 @@
+name: Actual realization receiving handoff (#1285)
+on:
+  push:
+    branches:
+      - 'claude/coherent-realization-receiving-witness'
+permissions:
+  contents: read
+jobs:
+  actual-handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4cced062172465503bf6bc35918467140a2a7123
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the actual merged framework source
+        run: |
+          test "$(git rev-parse HEAD)" = "4cced062172465503bf6bc35918467140a2a7123"
+          python -m pip install -e .
+      - name: Produce the actual bounded realization handoff and receipt re-entry
+        shell: bash
+        run: |
+          set -euo pipefail
+          sensemaking-skills handoff --repo . --package-skill \
+            --expected-source-ref 4cced062172465503bf6bc35918467140a2a7123 \
+            --companion-skill strategic-repository-analysis \
+            --companion-skill strategic-sensemaking-loop \
+            --include-skill-source using-sensemaking/SKILL.md \
+            --include-skill-source using-sensemaking/references/coherent-product-realization-v1.md \
+            --include-skill-source using-sensemaking/references/developmental-trajectory-reasoning-v1.md \
+            --include-skill-source using-sensemaking/references/long-horizon-strategic-development-v1.md \
+            --include-skill-source strategic-repository-analysis/references/goal-fitness-and-completion-v1.md \
+            --include-skill-source strategic-sensemaking-loop/SKILL.md \
+            --include-skill-source strategic-sensemaking-loop/references/autonomous-terminal-mission-v1.md \
+            --resume-from .sensemaking/receipts/2026-12-05-coherent-product-realization.session.yaml \
+            --compare-resume \
+            --question "Which remaining difference in the bounded Sensemaking product-realization roadmap should be developed next, based on current source and prior work?" \
+            --output "$RUNNER_TEMP/realization-handoff" --json > "$RUNNER_TEMP/realization.json"
+      - name: Inspect the generated receiving artifact against its actual committed sources
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          payload = json.loads((root / "realization.json").read_text())
+          captured = payload["portable_skill_source"]
+          assert captured["status"] == "CAPTURED_SELECTED_PACKAGE_SOURCE"
+          assert captured["loaded_skill_identity"] == "NOT_OBSERVED"
+          assert captured["dependency_closure_established"] is False
+          assert captured["action_authorized"] is False
+          nominees = ["using-sensemaking/SKILL.md","using-sensemaking/references/coherent-product-realization-v1.md","using-sensemaking/references/developmental-trajectory-reasoning-v1.md","using-sensemaking/references/long-horizon-strategic-development-v1.md","strategic-repository-analysis/references/goal-fitness-and-completion-v1.md","strategic-sensemaking-loop/SKILL.md","strategic-sensemaking-loop/references/autonomous-terminal-mission-v1.md"]
+          assert [d["path"] for d in captured["documents"]] == nominees
+          assert captured["total_bytes"] == sum(d["bytes"] for d in captured["documents"]) == 104555
+          for d in captured["documents"]:
+              expected = subprocess.check_output(["git", "show", "4cced062172465503bf6bc35918467140a2a7123:skills/" + d["path"]])
+              assert d["text"].encode("utf-8") == expected, d["path"]
+              assert d["sha256"] == hashlib.sha256(expected).hexdigest()
+              assert d["bytes"] == len(expected)
+              assert d["source_expectation"]["status"] == "MATCHES_COMMITTED_TREE", d["source_expectation"]
+              print(d["path"], d["bytes"], d["sha256"], d["source_expectation"]["status"])
+          receipt = payload["continuity"]["selected_receipts"][0]
+          assert receipt["path"] == ".sensemaking/receipts/2026-12-05-coherent-product-realization.session.yaml"
+          print("Receipt status:", receipt["validation"], receipt["projection_status"], receipt["errors"])
+          assert receipt["validation"] == "VALID", receipt
+          assert receipt["projection_status"] == "AVAILABLE"
+          assert receipt["historical_projection"]["stop"]["disposition"] == "EXTERNAL_BLOCKER"
+          assert receipt["action_authorized"] is False
+          saved = json.loads((root / "realization-handoff/handoff.json").read_text())
+          assert saved == payload
+          assert (root / "realization-handoff/handoff.md").is_file()
+          print("RECEIVING_HANDOFF_OBSERVED: seven byte-exact committed documents and valid historical receipt; no native load, use, learning or release claim.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: realization-receiving-handoff
+          path: |
+            ${{ runner.temp }}/realization-handoff/handoff.md
+            ${{ runner.temp }}/realization-handoff/handoff.json
+          retention-days: 14
