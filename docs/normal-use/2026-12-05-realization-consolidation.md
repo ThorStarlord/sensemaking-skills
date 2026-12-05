@@ -131,7 +131,7 @@ The one essential deficiency found is on the host, not in the source: the instal
 | Authentic responsibility | Real: which delivery route an agent on this host should use for the current repertoire. Selected because it is the open R1 deficiency; no artificial task. |
 | Not an experiment | No matched comparison is launched. |
 
-**Result:** the fresh-context run is recorded as **practical evidence, not independent qualification**, because the harness-configuration requirement is not met. Its result is ingested in Section 5 when it returns.
+**Result:** the fresh-context run is recorded as **practical evidence, not independent qualification**, because the harness-configuration requirement is not met. Its result is ingested in Section 7.
 
 **Brief hygiene:** an earlier proposed brief (task `task_291618e2`) named target lesson identities and the desired framing. It was withdrawn before any run and replaced with a brief that names only the responsibility, the boundaries and the deliverable.
 
@@ -149,12 +149,38 @@ The one essential deficiency found is on the host, not in the source: the instal
 | Release qualification | **Not claimed.** RC5 remains open. |
 | Remaining evolutionary opportunities | Semantic (non-lexical) search and ranking; outline envelope limits; `--refresh` on redirected storage; broader domain depth and collective development (Horizon II). |
 
-**Owner decision needed:** whether to authorize refreshing the installed user-level `using-sensemaking` copy on this host (for example through the installer's non-forced update). Without it, an agent on this host reads a content-drifted copy. The fresh-context run uses the repository source, so its evidence does not depend on this decision.
+**Owner decision needed:** whether to authorize refreshing the installed user-level `using-sensemaking` copy on this host (for example through the installer's non-forced update). Without it, an agent on this host reads a content-drifted copy. Section 7 shows that the fresh-context run did load that copy, so its evidence is about the drifted route, not about origin/main's repertoire.
 
 ## 6. Remaining obligations, visible
 
 - R1 host route refresh (owner authorization required).
-- Fresh-context receiving-route run: result to be ingested into this record.
+- Fresh-context receiving-route run: ingested in Section 7. Its record is on branch `claude/awesome-blackwell-a1bc66` (draft PR #1299), not merged into `main`.
 - #872, #873, #874, #552, #554: independent qualification, unchanged.
 - RC5 release qualification.
 - Evolutionary items listed in Section 5.
+
+## 7. Ingested result: fresh-context receiving-route run (2026-12-05)
+
+**Run.** A fresh session started from `origin/main` `66a92800` to decide which Sensemaking repertoire an agent on this host receives and which delivery route to use. Its record is on branch `claude/awesome-blackwell-a1bc66` as draft PR [#1299](https://github.com/ThorStarlord/sensemaking-skills/pull/1299). That branch is **not merged** into `main`, and this ingestion does not merge it. Its evidence bundle is `docs/normal-use/2026-12-05-receiving-route-decision-evidence/` on that branch.
+
+**Classification.** Practical evidence, **not independent qualification**. The run had no history from the originating episode, but it inherited the harness configuration (CLAUDE.md, the user's memory index, SessionStart context and the installed Skill set). Its record says so.
+
+**Loaded entrypoint identity (checked in this ingestion).**
+
+- The public `using-sensemaking` entrypoint loaded the installed copy `~/.claude/skills/using-sensemaking/SKILL.md`: 813 lines, SHA-256 `4fc3c63e40c32ab63d5bd7a0ae2b5cf32cae095a8c471e6eb4744c2e3ce897ce`.
+- That digest equals the copy at commit `3a6d54bf`, which is an ancestor of `origin/main`.
+- `origin/main`'s core is 142 lines, SHA-256 `a9d812b49b8309aef0a44a1db1739445ef70a549512928bc3872e68ee451fd1b`.
+- A read-only probe re-run in this ingestion reports 64 skills checked, 45 synchronized, 7 with content drift and 12 missing.
+- The run did not hash the text the host injected into its session. Identity rests on the file hash, the ancestry and landmark comparison.
+
+**Route.** The run recommends a non-forced `setup-skills --target claude --scope user --update` refresh, full profile. Its dry-runs report zero refusals. It rejects `--force` (no changed or unrecorded copy exists), `--sync` (writes copies without updating the install record), plain runs without `--update` (they keep the stale copies), and leaving things as they are. An explicit source fallback is an interim only: the Skill tool keeps loading the stale copy, and the documented fallback is triggered by absence, not by staleness.
+
+**Not performed.** No refresh was written by the run, and none was written in this ingestion. Host installation needs owner authorization. The run did not establish the refreshed state; a post-refresh fresh-session check is required before a host identity can be claimed.
+
+**Effect on standing.**
+
+- R1 essential practical deficiency: **still open**. The route is identified; the host action is not done.
+- B1: unchanged, partially established.
+- Section 2 (R1) and Section 5 are otherwise unchanged. The run adds practical evidence for the R1 route decision and does not raise any criterion to a higher standing.
+
+**Claim ceiling.** One session, one host, one episode. The stale references' behavioural effect was not tested: the run cites `lesson:installed-skill-currency-includes-references` as a source claim, not as a re-tested result. Other sessions, hosts and surfaces were not observed.
