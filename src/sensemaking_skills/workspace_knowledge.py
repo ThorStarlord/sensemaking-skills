@@ -144,11 +144,11 @@ def _snapshot_for(
     context = worktree_context if worktree_context is not None else inspect_worktree_context(root, sha)
     # A clean status normalises line endings, so it cannot show that the active bytes are the
     # representation this configuration would check out. The same witness the build path applies
-    # decides here: a mismatch falls through to the committed representation, and a Git failure
-    # raises (fail closed).
+    # decides here: a mismatch, or a configuration the witness cannot judge ("unsupported"), falls
+    # through to the committed representation and then the checkout; a Git failure raises (fail closed).
     if (
         context["head_matches_indexed_ref"] and context["worktree_clean"]
-        and representation_witness(root)["status"] != "mismatch"
+        and representation_witness(root)["status"] not in ("mismatch", "unsupported")
     ):
         # The observation above already proved HEAD == sha and a clean worktree; only the
         # tracked inventory is still needed, so do not repeat the status read.

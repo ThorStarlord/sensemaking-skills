@@ -15,6 +15,12 @@ through Git object access instead:
   reproduced exactly for the plain configuration (no explicit conversion
   attributes, ``core.autocrlf`` true, false, input or unset, no ``core.eol``).
 
+That is checkout-byte equivalence for the paths served. It is not physical
+checkout representability: whether a checkout of the commit can be materialized
+on this machine (for example, Windows path length with ``core.longpaths`` off) is
+not checked here. No consumer of this view requires that a checkout succeeded;
+a consumer that does must take the checkout path itself.
+
 Anything this view cannot establish exactly, including any file that needs
 Git's checkout conversion, raises ``CommittedSourceUnsupported`` so the caller
 keeps the original checkout path. Serving those files per file would cost one
@@ -62,6 +68,15 @@ class CommittedSourceUnsupported(Exception):
     """The commit or configuration needs the exact temporary-checkout path."""
 
 
+class CommittedConfigurationUnsupported(CommittedSourceUnsupported):
+    """This worktree's configuration is outside the exact claim; the reader itself worked.
+
+    Distinct from a plain ``CommittedSourceUnsupported``, which means an unavailable or
+    unreadable reader. A caller must not answer such a configuration with a less informative
+    reading of the same keys (for example, an unscoped read that ignores its conditional includes).
+    """
+
+
 def _git(root: Path, *args: str, stdin: bytes | None = None) -> bytes:
     """Run one read-only Git command; raise ValueError on any failure."""
     try:
@@ -77,21 +92,23 @@ def _git(root: Path, *args: str, stdin: bytes | None = None) -> bytes:
     return proc.stdout
 
 
+_CONVERSION_KEYS_OR_INCLUDES = r"^(core\.(autocrlf|eol)|include\.path|includeif\.)"
+
+
 def _conversion_config(root: Path) -> dict[str, str]:
     """Checkout-relevant ``core.autocrlf``/``core.eol`` that a fresh worktree also reads.
 
-    Two sources of these keys cannot be reproduced exactly from this worktree's
-    scopes, so each one refuses and the exact checkout path decides:
+    Two configurations cannot be reproduced exactly from this worktree's scopes and are
+    refused as ``CommittedConfigurationUnsupported``, so the exact checkout path decides:
 
     * ``config.worktree`` entries (``extensions.worktreeConfig``): ``git worktree
       add`` copies them into the new worktree's administrative directory (observed
       on Git 2.51.0), so a reference checkout reads values this listing omits.
-    * conditional includes (``includeIf``): their conditions are evaluated against
-      the gitdir and branch of the worktree that reads them, and a temporary
-      worktree has a different gitdir.
+    * conditional includes that may set these keys in the reference checkout, whether
+      or not they set them here (see ``check_conditional_includes``).
 
-    Last value wins. Any failure to read configuration means the exact checkout
-    path must decide.
+    Last value wins. Any failure to read configuration means the exact checkout path
+    must decide.
     """
     try:
         proc = subprocess.run(
@@ -101,39 +118,86 @@ def _conversion_config(root: Path) -> dict[str, str]:
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise CommittedSourceUnsupported(f"Git configuration unavailable: {exc}") from exc
-    if proc.returncode == 1:
-        return {}  # no matching keys
-    if proc.returncode:
+    if proc.returncode not in (0, 1):  # 1 means no matching keys
         raise CommittedSourceUnsupported("Git configuration unreadable or too old for scope inspection")
     values: dict[str, str] = {}
     for line in proc.stdout.decode("utf-8", "replace").splitlines():
         scope, _, entry = line.partition("\t")
         if scope == "worktree":
-            raise CommittedSourceUnsupported(
+            raise CommittedConfigurationUnsupported(
                 "worktree-scoped core.autocrlf or core.eol needs the exact checkout path")
         key, sep, value = entry.partition(" ")
         values[key.lower()] = value if sep else "true"  # a bare key means boolean true
-    if values and _has_conditional_includes(root):
-        raise CommittedSourceUnsupported(
-            "a conditional include may set core.autocrlf or core.eol; the exact checkout path decides")
+    # Checked even when this worktree shows no conversion key: a conditional include can be
+    # active only in the temporary checkout, whose gitdir differs.
+    check_conditional_includes(root)
     return values
 
 
-def _has_conditional_includes(root: Path) -> bool:
-    """Whether any ``includeIf`` section is visible to this worktree."""
+def _includeif_targets(root: Path) -> list[Path]:
+    """Files named by ``includeIf`` sections visible to this worktree, as Git resolves them.
+
+    Git lists an ``includeIf`` section whatever its condition, so this sees conditions that are
+    inactive here. Entries are NUL-separated ``origin`` and ``key<LF>value`` records.
+    """
     try:
         proc = subprocess.run(
-            ["git", "-c", "core.fsmonitor=false", "-C", str(root), "config", "--name-only",
-             "--get-regexp", r"^includeif\."],
+            ["git", "-c", "core.fsmonitor=false", "-C", str(root), "config", "-z", "--show-origin",
+             "--get-regexp", r"^includeif\..*\.path$"],
             capture_output=True, timeout=_GIT_TIMEOUT, check=False,
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise CommittedSourceUnsupported(f"Git configuration unavailable: {exc}") from exc
     if proc.returncode == 1:
-        return False  # no matching keys
+        return []  # no conditional include
     if proc.returncode:
         raise CommittedSourceUnsupported("Git configuration unreadable for include inspection")
-    return bool(proc.stdout.strip())
+    fields = proc.stdout.decode("utf-8", "surrogateescape").split("\0")
+    targets: list[Path] = []
+    for origin, entry in zip(fields[0::2], fields[1::2]):
+        if not origin.startswith("file:"):
+            raise CommittedConfigurationUnsupported(
+                "a conditional include is not defined in a file; the exact checkout path decides")
+        _, sep, value = entry.partition("\n")
+        if not sep:
+            raise CommittedSourceUnsupported("unparseable include entry")
+        # Git prints a repository file relative to the directory it ran in (here, ``root``).
+        location = Path(origin[len("file:"):])
+        if not location.is_absolute():
+            location = root / location
+        target = Path(os.path.expanduser(value))
+        if not target.is_absolute():
+            target = location.parent / target
+        targets.append(target)
+    return targets
+
+
+def check_conditional_includes(root: Path) -> None:
+    """Refuse when a conditional include might give the reference checkout different conversion keys.
+
+    A temporary checkout has its own gitdir and a detached HEAD, so an ``includeIf`` condition can
+    be true there and false here, or the reverse, and the root's listing cannot show which. Each
+    visible ``includeIf`` target is therefore inspected: one that sets ``core.autocrlf`` or
+    ``core.eol``, or that includes further files or conditions, is refused. A missing target is
+    ignored, as Git ignores it. Raises ``CommittedSourceUnsupported`` when the files cannot be read.
+    """
+    for target in _includeif_targets(root):
+        if not target.is_file():
+            continue
+        try:
+            proc = subprocess.run(
+                ["git", "config", "--file", str(target), "--get-regexp", _CONVERSION_KEYS_OR_INCLUDES],
+                capture_output=True, timeout=_GIT_TIMEOUT, check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise CommittedSourceUnsupported(f"Git configuration unavailable: {exc}") from exc
+        if proc.returncode == 1:
+            continue
+        if proc.returncode:
+            raise CommittedSourceUnsupported("included configuration unreadable")
+        raise CommittedConfigurationUnsupported(
+            "a conditional include sets core.autocrlf or core.eol, includes further files, or has "
+            "nested conditions; the exact checkout path decides")
 
 
 class CommittedFile:

@@ -21,7 +21,10 @@ from contextvars import ContextVar
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from .committed_source import CommittedSourceUnsupported, CommittedSourceView, _conversion_config
+from .committed_source import (
+    CommittedConfigurationUnsupported, CommittedSourceUnsupported, CommittedSourceView,
+    _conversion_config, check_conditional_includes,
+)
 
 from .worktree_context import (
     GitReadError, _configured_external_filters, guarded_git_text, inspect_worktree_context,
@@ -307,6 +310,29 @@ def _unscoped_conversion_config(root: Path) -> dict[str, str]:
     return {key: value for key, value in values.items() if key != "extensions.worktreeconfig"}
 
 
+def _witness_conversion_values(root: Path) -> dict[str, str]:
+    """Checkout settings for the witness: the exact scoped read, or the unscoped fallback.
+
+    The fallback is used only when scope reporting is unavailable (Git before 2.26). It reads
+    this worktree's context, so it is exact only without conditional includes that could differ
+    in the reference checkout. A configuration the scoped read refuses as unsupported is never
+    answered by that less informative fallback; it raises ``CommittedConfigurationUnsupported``.
+    """
+    try:
+        return _conversion_config(root)
+    except CommittedConfigurationUnsupported:
+        raise
+    except CommittedSourceUnsupported:
+        pass  # scope reporting unavailable or unreadable: the fallback decides below
+    try:
+        check_conditional_includes(root)
+    except CommittedConfigurationUnsupported:
+        raise
+    except CommittedSourceUnsupported as exc:
+        raise ValueError(f"representation check unavailable: {ascii(str(exc))}") from exc
+    return _unscoped_conversion_config(root)
+
+
 def representation_witness(root: Path) -> dict[str, object]:
     """Whether each tracked file's working bytes are the representation this configuration checks out.
 
@@ -320,14 +346,16 @@ def representation_witness(root: Path) -> dict[str, object]:
     from this rule, because status normalises line endings; this is the check that can.
 
     Returns ``status`` ``canonical`` or ``mismatch`` with counts and sample paths, or
-    ``not_applicable`` with a reason (no claim is made, and the caller keeps its behaviour).
+    ``not_applicable`` with a reason (no claim is made, and the caller keeps its behaviour), or
+    ``unsupported`` with a reason when the configuration itself is outside the exact claim
+    (worktree-scoped or conditionally included conversion settings): no canonical verdict is
+    given, and the caller must not publish from the working bytes.
     Raises ``ValueError`` when Git cannot answer; the caller must refuse then.
     """
     try:
-        values = _conversion_config(root)
-    except CommittedSourceUnsupported:
-        # Scope reporting is unavailable (Git before 2.26) or unreadable; see the fallback's rule.
-        values = _unscoped_conversion_config(root)
+        values = _witness_conversion_values(root)
+    except CommittedConfigurationUnsupported as exc:
+        return {"status": "unsupported", "reason": str(exc)}
     if "core.eol" in values:
         return {"status": "not_applicable", "reason": "core.eol is set"}
     autocrlf = values.get("core.autocrlf")
@@ -401,14 +429,20 @@ def representation_witness(root: Path) -> dict[str, object]:
 def refuse_representation_mismatch(root: Path, *, after_snapshot_read: bool = False) -> None:
     """Apply the existing plain-configuration witness without changing its scope.
 
-    A positive mismatch is a refusal; not_applicable remains no claim. The
+    A positive mismatch is a refusal; an unsupported configuration is refused too, because no
+    claim can be made from the working bytes; not_applicable remains no claim. The
     post-read use detects a mismatch still present at that boundary, not a
     transient edit restored during the read or an atomic byte guarantee.
     """
     witness = representation_witness(root)
+    suffix = "; snapshot was not published; retry the operation" if after_snapshot_read else ""
+    if witness["status"] == "unsupported":
+        raise ValueError(
+            f"working bytes cannot be witnessed under this configuration ({witness['reason']}); "
+            "use a temporary committed checkout" + suffix
+        )
     if witness["status"] != "mismatch":
         return
-    suffix = "; snapshot was not published; retry the operation" if after_snapshot_read else ""
     raise ValueError(
         "working bytes are not in the representation this configuration would check out "
         f"({witness['mismatch_count']} tracked files, first {ascii(witness['mismatched_paths'][:3])}); "
