@@ -366,3 +366,5 @@ versus-owner change, lesson applicability, strategic reconciliation and
 nonselection. This *extends* but does not claim independent qualification of
 global longitudinal learning CQ-115..130; source-read documentary fit does
 not establish better strategic choices, agent use or cross-repository learning.
+
+Skill System identity and developmental reasoning refinements (without new global CQ numbers): [SK-CQ-01..12](skill-system-ontology-v1.md#7-competency-questions-and-separating-cases). These distinguish package identity, intended function, situated capability, domain specialization, compound composition, evidence and development; the [source-pinned inventory](skill-system-inventory-v1.md) and [applied construction](../normal-use/2026-12-05-skill-system-ontology.md) provide separating cases. Documentary fit is not proof of agent performance or consensus on empirical claims.

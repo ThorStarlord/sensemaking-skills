@@ -13,6 +13,8 @@ reveals a material limitation in how methods are selected or combined. Skip when
 a known procedure or ordinary direct work is sufficient. A new product feature,
 new tool or more extensive evidence is not necessarily a new intellectual method.
 
+For whole-competency or Skill-system design, rather than a new single method or a method adaptation, use [Capability and Skill Design](capability-and-skill-design-v1.md). It distinguishes which intellectual powers, domain resources, practical conditions and composition should change. The two instruments can complement each other; neither replaces observed-friction maintenance.
+
 ## 1. Recover the object of development
 
 Keep these roles distinct:

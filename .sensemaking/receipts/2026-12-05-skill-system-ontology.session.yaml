@@ -1,0 +1,45 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-12-05-skill-system-ontology
+state: in_progress
+created_at: "2026-12-05T04:21:03Z"
+updated_at: "2026-12-05T04:21:03Z"
+target_repository: ThorStarlord/sensemaking-skills
+source_identity:
+  start_ref: 252ec4ed5283173a2c9fceed6816fe999b11325b
+  end_ref: null
+  worktree_clean_at_end: null
+skill_identity:
+  load_mode: manual_explicit_load
+  sensemaking_source_ref: "252ec4ed5283173a2c9fceed6816fe999b11325b"
+goal:
+  statement: "Develop a shared Skill System ontology, classify existing Skills, discover capabilities and deliver a substantive ontologically grounded competency."
+  source: owner_message
+  source_ref: null
+delegation:
+  granted: [read, local_write, commit, push, open_pr, merge]
+  withheld: [release, deploy, external_publication, knowledge_edit]
+continuity:
+  resumes: null
+  campaign_ref: null
+  resolves_questions: []
+responsibilities:
+  - id: R-1
+    responsibility: Reconstruct Skill System ontology and packaged Skill identities.
+    capability: using-sensemaking
+    status: in_progress
+    reason: "Owner authorized ontology construction and delegated bounded design choices."
+    artifact_refs: []
+    validation: []
+findings: []
+open_questions: []
+stop:
+  disposition: IN_PROGRESS
+  reason: "Ontology and competency construction underway."
+next:
+  warranted_responsibility: "Build a source-grounded conceptual extension and exercise it in substantive design."
+  blocked_on: []
+persistence: pending
+claim_ceiling: "In progress; no qualification or runtime change claimed."
+action_authorized_by_receipt: false
+immutable: false
