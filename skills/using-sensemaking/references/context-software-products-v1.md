@@ -35,3 +35,33 @@ boundary, rather than introducing a generalized transport service. If the
 consumer only needs the ID, do not widen it. Verify the actual receiving
 behavior under target policy; source reading alone establishes a narrower
 claim. The output can be a useful patch, design, or justified no-change.
+
+## Deliver a developed intellectual or software resource safely
+
+Distinguish the intended source, actual distribution, destination
+content, local ownership, runtime selection and use. A package name,
+version or unchanged entrypoint can conceal changed supporting files.
+Compare the whole relevant tree under its actual identity contract;
+a Git blob match and a byte fingerprint can differ with representation.
+A recorded old digest can establish replaceability under the
+installer's contract, while a locally changed or unknown copy needs
+its own decision. Do not overwrite local work merely because a
+newer source exists. Treat an unreadable or linked destination
+according to its actual safety contract, not as an ordinary mismatch.
+
+Use the actual source-defined preview/update/recovery behavior.
+Confirm the installer resolves the intended distribution before
+interpreting "current." For a failed replacement, preserve recovery
+material and establish per-resource outcomes rather than assume
+profile-wide atomicity. Verify load selection separately when
+the user's goal requires it. An independently usable correct
+installation is a valuable result without proving learned practice.
+
+Example: six Skill trees receive a later source revision; five
+have unchanged entrypoint files but changed references. An
+entrypoint-only audit would miss those resources. Compare actual
+tree identities, inspect local changes, use a permitted safe update
+and recheck the selected destination. No new update mechanism is
+needed if the existing one provides those operations. Never infer
+the state of another host or perform a local replacement without
+authority and the actual required means.

@@ -22,6 +22,8 @@ The conceptual center is not the directory hierarchy. It is the relation among *
 
 **Productive relationships and their objects:** [Productive relations among intellectual powers](skill-system-intellectual-relations-v2.md) develops six specific interactions. [Intellectual objects and practice](skill-system-intellectual-objects-practice-v2.md) explains what the powers transform, their role-relative identity and the situated organization of their exercise. The [worked inquiry](skill-system-relations-worked-inquiry-v2.md) produces concrete intellectual work rather than a new formal ontology or workflow. These chapters deepen all three existing perspectives.
 
+**Developed competencies:** [Developed intellectual competencies](skill-system-developed-competencies-v2.md) deepens the constitution, domain specialization, mastery, repertoire, formation and ecology of a meaningful class of practice. [Worked practice](skill-system-competency-worked-practice-v2.md) develops two different domain-constituted intellectual products through actual sources. Resource development, effective exercise and durable competency remain distinct.
+
 ## 2. Foundations: different senses of skill, and why they matter
 
 The ordinary meaning of a skill (an acquired ability) and the product meaning of a Skill (a distribution unit) are related but not equivalent. Preserve v1's package definition. Use capability or competency for the intended or supported ability, specifying bearer and conditions. A resource can encode a method without granting its mastery. A bearer can perform an operation with no corresponding packaged Skill.

@@ -1,0 +1,45 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-12-05-developed-competencies
+state: in_progress
+created_at: "2026-12-05T06:51:13Z"
+updated_at: "2026-12-05T06:51:13Z"
+target_repository: ThorStarlord/sensemaking-skills
+source_identity:
+  start_ref: 017826b42832ad457f3f96927f25632a934405d5
+  end_ref: null
+  worktree_clean_at_end: null
+skill_identity:
+  load_mode: manual_explicit_load
+  sensemaking_source_ref: "017826b42832ad457f3f96927f25632a934405d5"
+goal:
+  statement: "Develop the ontology of intellectual competency constitution, specialization, mastery, repertoire, formation and ecology through substantive domain-specific intellectual practices."
+  source: owner_message
+  source_ref: null
+delegation:
+  granted: [read, local_write, commit, push, open_pr, merge]
+  withheld: [release, deploy, external_publication, knowledge_edit]
+continuity:
+  resumes: 2026-12-05-intellectual-relations-practice
+  campaign_ref: null
+  resolves_questions: []
+responsibilities:
+  - id: R-1
+    responsibility: Develop six connected competency inquiries through concrete work.
+    capability: using-sensemaking
+    status: in_progress
+    reason: "Ground competency constitution and development in actual distribution and interactive game-design source; develop meaningful receiving products."
+    artifact_refs: []
+    validation: []
+findings: []
+open_questions: []
+stop:
+  disposition: IN_PROGRESS
+  reason: "Developing the authorized conceptual and practice increment."
+next:
+  warranted_responsibility: "Construct the integrated conceptual model, source-bound distribution decision guide and domain-specific encounter design; enrich existing practice resources."
+  blocked_on: []
+persistence: pending
+claim_ceiling: "In progress; no independent qualification, native host use or target mutation."
+action_authorized_by_receipt: false
+immutable: false

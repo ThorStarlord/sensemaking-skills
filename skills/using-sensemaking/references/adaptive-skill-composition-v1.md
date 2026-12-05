@@ -234,6 +234,20 @@ a recipient learned, or that a previously rejected course is now
 authorized. Reconcile actual changes, preserve unresolved tensions,
 and stop when the intended intellectual result is adequate.
 
+### Competency constitution and repertoire
+
+For a richer practice, ask what unifies the relevant operations
+in the actual accomplishment. A delivery operation may make
+resources available to a receiving practice without supplying the
+domain judgment that makes use appropriate. A domain practice can
+return meaningful distinctions and countercases that develop the
+shared repertoire; source retention does not establish later
+appropriation. Shared foundations can make independent approaches
+economical without proving independent evidence. Preserve legitimate
+substitutes and direct paths. Compare what a different condition
+changes in the concrete activity before treating a composition as
+a developed competency. No need to invoke all available methods.
+
 When results seem incompatible, first distinguish factual contradictions
 from different premises, objectives, time horizons, contemplated
 commitments or tradeoffs. Resolve genuine contradictions using source

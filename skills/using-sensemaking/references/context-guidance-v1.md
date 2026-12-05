@@ -26,6 +26,14 @@ that way. Adapt or reject a lens if the governing context differs.
 | Product management | [Product Management](context-product-management-v1.md) | Which outcome, population, adoption condition and rival direction matters? |
 | Research and inquiry | [Research and Inquiry](context-research-inquiry-v1.md) | What evidence could discriminate explanations or change an action? |
 
+A developed domain competency needs more than familiarity with this
+lens: work a class of meaningful domain accomplishments, including
+how the domain's mechanisms, evidence and standards change the
+operation under consequential variation. Construct or compare an
+actual product where useful; a richer reference is repertoire
+development, not proof of mastery. Preserve direct competent practice
+and deepen the context only where it adds real substance.
+
 Use a lens with a concrete target and an output from an
 [integrated experience](integrated-capability-experiences-v1.md), or in a
 standalone specialist inquiry. Develop further context only when an
