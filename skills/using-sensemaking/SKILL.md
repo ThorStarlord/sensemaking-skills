@@ -27,6 +27,8 @@ You own the control loop. This Skill is the single entrypoint ([ADR 0034](../../
 
 For explicit reasoning about Skill identity, ontology, robust integrated competencies, domain specialization or whether to develop a new Skill, load [Capability and Skill Design](references/capability-and-skill-design-v1.md). When the ontology itself is the requested object, deepen its concepts and explanations through the reference's conceptual-inquiry guidance; a consequential revised understanding can complete that inquiry without a design or build. For a requested competency design, construct its architecture and substantive resource as warranted. The framework's Skill System ontology is optional source context; do not load it for ordinary work.
 
+When the requested outcome is coherent completion/realization of an evolving product, or its developmental roadmap, load [Coherent Product Realization](references/coherent-product-realization-v1.md). Connect scoped target accomplishments and current gaps to qualitative transformations and adaptive work; do not equate a roadmap, completed packages or qualification with the realized product.
+
 Scale the process to the task: a repair needs no ontology. There is no scoring and no automatic routing. **Named methods** are responsibilities, not Skill IDs: keep target, question, result and stop; do not expand a bounded inquiry. Explanation: observation is not cause. Selection: candidate warrant is not preference is not a scoped decision; `NO_SELECTION` is valid.
 
 ## 1. Goal, scope and authority

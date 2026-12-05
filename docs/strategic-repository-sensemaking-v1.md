@@ -187,6 +187,14 @@ Use
 `skills/strategic-repository-analysis/references/goal-fitness-and-completion-v1.md`
 for the detailed contract.
 
+When the owner delegates the realization of an evolving product rather than a
+preselected milestone, develop a sufficiently scoped target and remaining
+difference. [Coherent Product Realization](../skills/using-sensemaking/references/coherent-product-realization-v1.md) connects goal fitness, existing construction paths and coordinated work to
+meaningful product-state transformations. A roadmap may express selected
+commitments without becoming a new artifact contract. Preserve Level-4
+authority; distinguish construction, practical and qualification completion.
+The completed plan is not the terminal outcome.
+
 ### 4B. Strategic Exploration Funnel
 
 At a genuine Level-3 `ANALYZE` or `REOPEN_ANALYSIS` boundary, run a

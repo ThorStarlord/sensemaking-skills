@@ -409,6 +409,14 @@ A retained representation of a potential future product state, capability, produ
 
 Proposed, not observed, structures and effects that connect possibilities to architecture, strategy and consequences: **ArchitectureOption** (a proposed coherent structural realization), **TargetArchitectureState** and **ArchitecturalTransition** (embedded in an option), **FutureCapabilityState** (a construction path's `future_state`), **ConsequenceHypothesis** (a conditional predicted effect; a Layer-4 Hypothesis), **ComparativeJudgment** and **ProvisionalPreference** (attributed, never a Decision). A proposed component or contract is never an observed one. Defined in [`prospective-reasoning-ontology.md`](prospective-reasoning-ontology.md).
 
+### Product realization and developmental synthesis specialization
+
+The [Product Realization and Developmental Ontology](product-realization-ontology-v1.md)
+relates purpose, vision, strategy, actual and target product states, realization
+gaps, developmental architecture, selected roadmap, programs and bounded work.
+It reuses existing Intent, Product, DTR, Work and Evidence roles. Its documentary
+types and relations introduce no graph kinds, executable rules or authority.
+
 ### Developmental trajectory reasoning specialization
 
 The [Developmental Trajectory Reasoning Ontology v1](developmental-trajectory-reasoning-ontology.md)

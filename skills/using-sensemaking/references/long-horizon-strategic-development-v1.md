@@ -28,6 +28,13 @@ When a sustained engagement combines discovery, construction and learning, the [
 
 When future capabilities, enabling conditions, alternative routes, or changes to deferred directions could affect a present strategic decision, load [Developmental Trajectory Reasoning (DTR)](developmental-trajectory-reasoning-v1.md). Cultivate the decision-relevant landscape across selected and unselected futures, using existing strategic artifacts and reviewed possibilities. Reconcile affected trajectories after material developments, not just progress on the selected path. This is a complementary intellectual responsibility, not an additional lifecycle stage, controller, or mandatory record.
 
+When the mandate is bounded product realization but its target or route is
+underdeveloped, [Coherent Product Realization](coherent-product-realization-v1.md)
+composes current-state understanding, DTR, target synthesis and realization
+criteria. It gives continuation a concrete remaining difference to pursue.
+Preserve the evolutionary frontier separately; do not turn every new
+possibility into a completion blocker or a new work item.
+
 ## Authority and entry
 
 Determine the repository, exact source revision, actual loaded Skill path/version where the host exposes it, available CLI identity and permissions. Compare intended source, installed files, available executable and loaded content separately. An installed hash is not proof of loaded bytes. If the pinned tooling is unavailable, use the authoritative Skill source explicitly and record the limitation; do not replace a shared installation in another actor's active session. Continue from original sources when possible.

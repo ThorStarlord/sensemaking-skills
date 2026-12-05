@@ -22,6 +22,14 @@ For sustained strategic development, use the controller's `references/long-horiz
 
 ## Responsibility
 
+For a delegated product-realization mission, recover the scoped target,
+essential accomplishments and remaining gaps, not merely the roadmap's
+last completed package. Use the controller's [Coherent Product Realization](../using-sensemaking/references/coherent-product-realization-v1.md)
+method if the target or developmental trajectory is materially incomplete.
+Continue from actual product-state differences; distinguish completed
+developmental synthesis from realized product, and preserve qualified claims
+and the separately open evolutionary frontier.
+
 For a compound mission, recover the intellectual object and the live developmental question, not merely the last Skill or work item. Use the controller's [Integrated Capability Experiences](../using-sensemaking/references/integrated-capability-experiences-v1.md) to reconstruct what a previous result enables, defeats or leaves open. A terminal mandate ends at its defined outcome; a sustained evolutionary engagement can discover new directions only within its explicitly bounded purpose, authority and stop conditions. Return to the controller for selection; do not convert exploratory possibilities into an execution queue.
 
 For a consequential developmental return, distinguish **unfinished obligations** from **changed powers and conditions**. Recover a concrete before/after contrast: which earlier activity was unavailable or inadequate, what actual source or work changed its enabling condition, and which new activity is now plausibly reachable? Preserve unresolved conditions and the original objective; if the contrast changes a strategic choice, use the controller's [Developmental Trajectory Reasoning](../using-sensemaking/references/developmental-trajectory-reasoning-v1.md). If an owner correction shows an earlier increment improved package access rather than the intended competency, reorient to that competency; do not just resume the queue or equate prior closure with the larger outcome. For a clear terminal mission, ordinary continuation remains sufficient. This is an intellectual return, not another required resume state.

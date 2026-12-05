@@ -110,3 +110,7 @@ The [self-development episode](../../artifacts/history/2026-11-27-dtr-ontology-s
 contains a real source-grounded application and bounded construction, including
 a historical local-ID collision and a shared-reference example. It is not
 independent cognitive qualification.
+
+## 6. Product realization relationship
+
+The [Product Realization and Developmental Ontology](product-realization-ontology-v1.md) develops the relation between governing intent, scoped target state, possible trajectories and selected coordination. A developmental architecture explains how transformations constitute the whole; a roadmap coordinates selected milestones/programs, not all possible trajectories. A milestone is an intended/observed capability state, not a completed package. Existing DTR roles and identities remain unchanged.
