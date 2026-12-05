@@ -496,6 +496,41 @@
         "claim_ceiling": "One before/after pair; the instrument's effect is not established. No independent replication, no measured decision influence beyond this choice, no cognitive benefit claim.",
         "assessed_at_revision": "9fd1363d6e8bc4a45c2a8643d6a19e645999f569"
       }
+    },
+    {
+      "id": "observation:conditional-configuration-refusal-20261205",
+      "kind": "observation",
+      "statement": "On Windows with Git 2.51.0 and system and global configuration isolated, a worktree-scoped core.autocrlf, or a conditional include that sets, nests or conditions a conversion key, now makes the committed-source view refuse and the representation witness return unsupported rather than canonical; a plain configuration stays canonical. The repair merged as PRs 1291 and 1296 (merge 258fec52) and was verified by scratch probes, not by local unit tests.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "docs/normal-use/2026-12-05-source-integrity-conditional-configuration.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-source-integrity-conditional-configuration.md",
+        "file:src/sensemaking_skills/semantic_architecture/committed_source.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py"
+      ],
+      "attributes": {
+        "scope": "Repository-local; one Windows host; Git 2.51.0; scratch repositories with configuration isolated",
+        "claim_ceiling": "One host and one Git version. Other Git versions, Linux and macOS were not probed, and the older-Git fallback was forced rather than run on an old binary. Local unit and synthetic tests NOT_RUN; hosted CI is the test authority.",
+        "assessed_at_revision": "258fec5283edb4d7eb99ae53c3833b417f62822a"
+      }
+    },
+    {
+      "id": "observation:selection-time-lesson-application-p8-20261205",
+      "kind": "observation",
+      "statement": "At the P8 selection pass (PR 1297, record docs/normal-use/2026-12-05-p8-evidence-boundary.md), the retained lesson lesson:separate-construction-from-learning-qualification-gates was source-checked and applied: it led to recording the construction of issue 860 as largely present and to stopping construction rather than adding another mechanism. The same agent recorded and used it, so this is a selection-time application, not independent reuse.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-05-p8-evidence-boundary.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-p8-evidence-boundary.md",
+        "file:.sensemaking/knowledge/stewardship.json"
+      ],
+      "attributes": {
+        "scope": "One same-agent selection record; the lesson predates the selection",
+        "claim_ceiling": "No independent reuse, decision benefit, comparative effect or cognitive-improvement claim. A recorded application by the agent that used the lesson.",
+        "assessed_at_revision": "66a928009bf562db7ab358502d021b0351024dba"
+      }
     }
   ],
   "relations": [
@@ -1270,6 +1305,32 @@
       "object": "goal:r2-understanding-prospective-judgment",
       "evidence_refs": [
         "file:skills/adversarial-review/references/adversarial-instruments.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:conditional-config-refusal-partially-evidences-r7",
+      "subject": "observation:conditional-configuration-refusal-20261205",
+      "predicate": "references",
+      "object": "goal:r7-operational-coherence",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-source-integrity-conditional-configuration.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:selection-lesson-partially-evidences-r6",
+      "subject": "observation:selection-time-lesson-application-p8-20261205",
+      "predicate": "references",
+      "object": "goal:r6-learning-continuity",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-p8-evidence-boundary.md"
       ],
       "attributes": {
         "conceptual_relation": "partiallyEvidences",

@@ -1,0 +1,160 @@
+# Realization consolidation (G5) - 2026-12-05
+
+**Scope:** epic [#1285](https://github.com/ThorStarlord/sensemaking-skills/issues/1285), G5 consolidation and completion ([roadmap](../sensemaking-product-realization-roadmap.md) section 2). Base `origin/main` `66a92800`. Construction completeness (C), practical realization (U) and independent qualification (Q) are kept separate throughout. Local unit and synthetic tests NOT_RUN per [CLAUDE.md](../../CLAUDE.md#local-verification-scope); hosted CI is the test authority.
+
+**Preserved obligations.** The November 15 implementation-first amendment on [#860](https://github.com/ThorStarlord/sensemaking-skills/issues/860) (construction track closed; qualification track open in #872, #873 and #874) and the November 16 Q-2 disposition of [#872](https://github.com/ThorStarlord/sensemaking-skills/issues/872) stand unchanged. Their original qualification requirements are not weakened, and none of them is treated as satisfied here. None of them is a construction blocker either.
+
+## 1. Reconstruction since PR #1286
+
+| PR | Merge | What changed | Evidence class |
+| --- | --- | --- | --- |
+| [#1287](https://github.com/ThorStarlord/sensemaking-skills/pull/1287) | `3586ba1e` | Reconciled the receiving handoff and remaining outcomes. Hosted receiving run [47504279301](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/47504279301) passed on the #1286 source: seven byte-exact selected documents (104,555 bytes), SHA-256 matches, canonical receipt VALID / AVAILABLE. | Mechanical delivery and re-entry (U for R1 source delivery). Not native host load. |
+| [#1288](https://github.com/ThorStarlord/sensemaking-skills/pull/1288) | `e9e558a9` | Narrowed the linked-path check on the per-user index cache so an ordinary file under package-redirected storage is no longer refused. Symlinks and junctions still are. Default `search` and `product-outline` run again in the owner's environment. | Engineering outcome (R4, R7), observed in one environment. |
+| [#1289](https://github.com/ThorStarlord/sensemaking-skills/pull/1289) | `db24c6cf` | Admitted the realization target as reviewed knowledge: 24 claims and 52 relations added to `product.json`, insertion-only. Before admission, search for the target returned five unrelated claims; afterwards the top eight included the target goal, the target decision and the non-goal. Clean-commit build `SEMANTIC_KNOWLEDGE_INDEXED`, 556 claims. | Decision-time recall reach (R4, U, same agent). |
+| [#1290](https://github.com/ThorStarlord/sensemaking-skills/pull/1290) | `de89ed91` | Product-outline shows goal-to-goal edges first and a bounded `assessed_standing` list per goal, with totals and an explicit NOT ASSESSED state. | Engineering outcome (R5, R4). |
+| [#1291](https://github.com/ThorStarlord/sensemaking-skills/pull/1291) | `61f9724d` | Committed-source view refuses worktree-scoped and included conversion configuration rather than excluding it. | Engineering outcome (R7). |
+| [#1292](https://github.com/ThorStarlord/sensemaking-skills/pull/1292) | `6de5cf19` | Adds the equivalence matrix to the adversarial-review instruments. | Method instrument; benefit not established. |
+| [#1293](https://github.com/ThorStarlord/sensemaking-skills/pull/1293) | `9fd1363d` | Retains `lesson:worktree-config-copied-on-add`. | Learning retention (R6). |
+| [#1294](https://github.com/ThorStarlord/sensemaking-skills/pull/1294) | `9bb8368f` | Records one before/after pair of fresh adversarial reviews: the instrument did not measurably change the outcome. | Observation (R2), claim ceiling one pair. |
+| [#1295](https://github.com/ThorStarlord/sensemaking-skills/pull/1295) | `5d5d22ea` | STATUS records the conversion-scope repair and open residuals. | Projection. |
+| [#1296](https://github.com/ThorStarlord/sensemaking-skills/pull/1296) | `258fec52` | Representation witness returns `unsupported` for conditional and worktree-scoped conversion configuration rather than falling back to a canonical verdict; the fast path falls through to the checkout. Probes S1-S6 and F1-F3 in scratch repositories. | Engineering outcome (R7), probe-verified on Git 2.51.0 only. |
+| [#1297](https://github.com/ThorStarlord/sensemaking-skills/pull/1297) | `66a92800` | Corrects `docs/HARDENING_STATUS.md` fog-registry claims; adds the P8 evidence-boundary record. | Documentation correction (R7); selection-time lesson application (R6, same agent). |
+
+**Recall and lesson application in #1288-#1297, classified.**
+
+- *Semantic recall.* Before admission, decision-time recall did not reach the realization target (#1288 and #1289 records). After admission and projection, the same query reaches it at the pinned commit (observed). That is recall, not a consequential decision made from it. The ACT section of the #1289 record is the nearest case: the orientation view changed how the remaining difference was reconstructed. It is a same-agent practical use.
+- *Consequential lesson application.* `lesson:worktree-config-copied-on-add` informed the #1296 repair: the repair does not rely on the version-specific copy and targets the structural evaluation context. `lesson:separate-construction-from-learning-qualification-gates` informed the #1297 selection. Both are same-agent. Neither was an independent reuse.
+- *Recall corrected by source.* A recalled memory on fog-type drift was overturned by source checking (#1297). That is verification, not lesson application.
+- *Not counted.* Successful hosted CI on merge commits is operational evidence only. It is not evidence of cognitive accomplishment.
+
+## 2. Per-criterion assessment
+
+For each criterion: essential construction obligations (C), implemented and operational capabilities (C-impl), actual practical accomplishments (U), remaining essential deficiencies (D), independent qualification obligations (Q), and future evolutionary opportunities (E). Same-agent accomplishments are counted as practical evidence, labelled as such.
+
+### R1 Accessible repertoire
+
+- **C:** the intended entry and its resources can be delivered, identified and safely updated, with explicit source fallback.
+- **C-impl:** distribution and install tooling exists (`setup-skills`, `scripts/probe_skill_distribution.py`, install records). Explicit source delivery was exercised in the hosted receiving run.
+- **U:** #1287 receiving run (source delivery and receipt, Section 1). Native host load not assessed.
+- **D (essential, practical, host-level):** the user-level installed copy at `~/.claude/skills/using-sensemaking` is content-drifted from `origin/main`. A read-only probe run against this host reports `content_drift`: the installed `SKILL.md` is 813 lines against 142 on `origin/main`, the installed copy has 25 references against 46 on `origin/main`, and the reference `coherent-product-realization-v1.md` is absent from it. On this host, the portable realization method added in #1286 is therefore not reachable through the installed route. Correcting it requires host installation, which this epic's delegated authority excludes. See Section 4.
+- **Q:** native host load and appropriation by a receiving agent. Not assessed.
+- **E:** deciding between install-record digests and simpler mechanisms (previously declined as Q-1, to be reopened only on operator-friction evidence).
+
+### R2 Understanding and prospective judgment
+
+- **C:** source-grounded model, distinct possible futures and scoped selection. Present in the guidance and in the comparison, possibility and prospective operations.
+- **C-impl:** present (historical construction).
+- **U:** this consolidation chose among candidate responsibilities against source and reviewed evidence, with alternatives recorded (P8 record, Section 1). The #1294 before/after pair of adversarial reviews is one observed judgment comparison, with no measured effect.
+- **D:** decision-time coverage under relevant variation is not assessed. On the installed host, the prospective references are missing (R1).
+- **Q:** judgment quality is not established. No comparison exists.
+- **E:** broader domain-depth judgment (Horizon II).
+
+### R3 Integrated intellectual accomplishment
+
+- **C:** domain knowledge and complementary methods develop one common object. Present: the ontology-to-target-to-method-to-roadmap construction in #1286, the admitted target (#1289), and the standing projection (#1290).
+- **C-impl:** present.
+- **U:** a substantive software result with actual productive interaction: #1296 changed code after adversarial review found two mismatch classes (M1, M2), and the retained lesson shaped the repair. Same-agent, with reviewers whose independence was not isolated from ambient configuration (`lesson:subagent-inherits-ambient-context`). The result counts as practical evidence, and its independence is limited accordingly.
+- **D:** fresh use on the next beneficiary product change is open. This is not a deficiency of the construction, and it is not claimed.
+- **Q:** independent integrated use. Not established.
+- **E:** further method integration.
+
+### R4 Semantic continuity
+
+- **C:** recall, source and currentness checks, coverage and review are available. Present.
+- **C-impl:** present. Default recall works again after #1288. The realization target is admitted (#1289). Product-outline shows the standing per goal (#1290).
+- **U:** observed at committed revision `66a92800` for the outline (`observation:default-recall-reuse-restored-20261205`, `observation:realization-target-recall-miss-20261205`). Same-agent.
+- **D:** decision-time reach in a later consequential choice by a fresh context is not established. The fresh-context run in Section 4 is the next evidence for it. Refresh of the redirected default cache (WinError 17) is a limitation, not on the critical path: the default path builds a new per-commit cache for a new commit (observed in the #1289 consumer run at `3ff4db5d` without `--refresh`), and `--index-dir` remains the workaround.
+- **Q:** independent encounter before decision, under #872 and #874 (unchanged).
+- **E:** lexical ranking limits ("realization" matches possibility dimensions), outline envelope caps (46 claims omitted in the #1289 run), and semantic rather than lexical search.
+
+### R5 Sustained strategic realization
+
+- **C:** target-oriented synthesis and existing continuation tools. Present: roadmap, epic, STATUS, product-outline standing, and the reviewed target.
+- **C-impl:** present.
+- **U:** a real successive sequence of warranted responsibilities advanced the mandate: #1288 (recall), then #1289 (admission), then #1290 (standing), then the source-integrity repair (#1291, #1296), then this consolidation. The #1289 record states that the standing view changed the reconstruction of the remaining difference. Same-agent.
+- **D:** the roadmap's section 6 and STATUS's first paragraph were stale before this pass (they said B1-B4 were active without the #1288-#1297 results). Corrected in this PR. No terminal completion is claimed.
+- **Q:** a genuinely returning engagement. The fresh-context run is the first attempt.
+- **E:** a broader scoped roadmap beyond the bounded target.
+
+### R6 Learning continuity
+
+- **C:** conditional experience can be retained and recalled with applicability and counterevidence; method adaptation is expressible. Present: scoped lessons with `claim_ceiling` and `revisit_when`, and the method-adaptation check lesson.
+- **C-impl:** present.
+- **U:** same-agent application in #1296 and #1297 (Section 1). Recorded as `observation:selection-time-lesson-application-p8-20261205` (partially evidences R6).
+- **D:** a consequential lesson informing or being rejected in later work by a different agent. Not established. Under the fresh-context run, a lesson encountered before choice would be practical evidence; under #872 it would not be independent qualification.
+- **Q:** #872 and #874 unchanged. The harness-admissibility prerequisite (#863, calibration C1 `NOT_ADMISSIBLE`) is unresolved, and ambient-configuration inheritance is recorded in `lesson:subagent-inherits-ambient-context`.
+- **E:** method adaptation across domains.
+
+### R7 Operational coherence
+
+- **C:** guidance, packaging, validation and authority support the experience. Present: validators, the vocabulary mirror test, distribution tooling, and the authority boundaries.
+- **C-impl:** present. On the merge commits `258fec52` (#1296) and `66a92800` (#1297), the hosted workflows Product Validation and Release Candidate Distribution both concluded success (`gh run list`, checked in this pass). Hosted success is operational evidence, not cognitive accomplishment.
+- **U:** known defects addressed: #1288 (default recall refusal), #1291 and #1296 (conditional and worktree conversion), #1297 (false fog-registry claim). Corrected in this PR: `docs/semantic-control-map.md` SA10 (resolved), and the stale STATUS and roadmap entries.
+- **D:** host copy drift (R1), which means distribution coherence on this host is not established. Other open items are not essential: `--refresh` on redirected storage (WinError 17, off the critical path), and the long-path divergence, which is a narrowed claim rather than a defect because the committed view makes no physical-representability claim.
+- **Q:** release qualification. RC5 remains open. No release is claimed.
+- **E:** further packaging and distribution hardening.
+
+## 3. Construction completeness
+
+**Question:** does any essential source-level or functional product gap still prevent the intended integrated experience?
+
+**Finding.** No essential source-level gap was found in the repository-side chain, which runs: single entrypoint, recall of decision-relevant knowledge, orientation on the realization state, consequential choice, action and reconciliation, retained learning. Each link has source, tests in CI, or an observed run:
+
+- recall: default path repaired (#1288) and target admitted (#1289);
+- orientation: product-outline with standing (#1290);
+- source identity and representation: refusal rather than fallback for conditional and worktree configuration (#1291, #1296);
+- delivery: explicit source fallback and the hosted receiving run (#1287);
+- authority and vocabulary: validators, the packaged-mirror test, and the HARDENING correction (#1297).
+
+The one essential deficiency found is on the host, not in the source: the installed copy is content-drifted (R1). It needs host installation, which is outside the delegated authority of this epic (roadmap section 3: "no host installation"), so it is recorded as a practical responsibility requiring owner authorization rather than constructed here.
+
+**Disposition.** Bounded construction completeness is established for the repository-side integrated experience at `66a92800`. It is recorded separately from practical realization and independent qualification. The #860 construction track was already recorded as closed by its 2026-11-15 amendment; this consolidation does not reopen it.
+
+## 4. Independent qualification and later use
+
+**Preserved, not satisfied:**
+
+- #872 (original requirements of #861 and #862): a genuinely independent later host agent encounters a methodological lesson before a consequential method choice; source-checks it; considers counterevidence; uses, adapts or rejects it; returned evidence bears on applicability; a separate later agent reuses a retained lesson. Current disposition: OPEN, partially evidenced by limited non-comparative episodes (D1/D2).
+- #873 (#863): admissible harness for independence and isolation. Calibration C1 recorded `NOT_ADMISSIBLE`.
+- #874 (#864): comparison, blocked on the instrument gate.
+- #552 (S5 independent-session pilot) and #554 (RSB-6): not modified.
+
+**Later-use preparation and admissibility** (verified before any result is treated as evidence):
+
+| Requirement | Status |
+| --- | --- |
+| Independence from the originating episode's history | Met by design: the run is a fresh session that receives no lesson identity, no prior verdict and no finding. |
+| Independence from harness configuration | **Not met.** The fresh session inherits CLAUDE.md, the user's memory index and installed skills (`lesson:subagent-inherits-ambient-context`). Its record must say so. |
+| Source identity | Pinned: a fresh worktree from `origin/main` at `66a92800` or later, with the exact SHA recorded by the run. |
+| Tool access | Full tools, including shell and the repository CLI. The calibrated read-only configuration is not used. |
+| Observability | The run's session transcript, its commands and its record in `docs/normal-use/2026-12-05-receiving-route-decision.md`. |
+| Authentic responsibility | Real: which delivery route an agent on this host should use for the current repertoire. Selected because it is the open R1 deficiency; no artificial task. |
+| Not an experiment | No matched comparison is launched. |
+
+**Result:** the fresh-context run is recorded as **practical evidence, not independent qualification**, because the harness-configuration requirement is not met. Its result is ingested in Section 5 when it returns.
+
+**Brief hygiene:** an earlier proposed brief (task `task_291618e2`) named target lesson identities and the desired framing. It was withdrawn before any run and replaced with a brief that names only the responsibility, the boundaries and the deliverable.
+
+## 5. Final disposition
+
+| Standing | Disposition |
+| --- | --- |
+| Milestone A (developmental synthesis) | Integrated (#1286) and verified at the source and receiving levels. Complete as construction; practical scope is what Section 2 records. |
+| Bounded construction completeness (repository side) | **Established** at `66a92800`, with the one host-level deficiency below recorded separately. |
+| B1 usable integrated repertoire | Partially established: source delivery and mechanical receiving are established; the installed host route is stale, so the repertoire is not yet reliably reachable on this host. Open. |
+| B2 realized product vertical | Partially established: the product changes #1288, #1289, #1290, #1291 and #1296 were derived from target differences in R4, R5 and R7. The R2 and R3 practical changes are not yet realized. Open. |
+| B3 sustained development and intellectual return | Open. The fresh-context run is one return, not independent. |
+| B4 bounded coherent realization | Not reached. Blocked on the R1 host deficiency and on independent evidence for R2-R6 under the preserved qualification track. |
+| Independent learning qualification | **Not established.** #872, #873 and #874 remain open with their original requirements. |
+| Release qualification | **Not claimed.** RC5 remains open. |
+| Remaining evolutionary opportunities | Semantic (non-lexical) search and ranking; outline envelope limits; `--refresh` on redirected storage; broader domain depth and collective development (Horizon II). |
+
+**Owner decision needed:** whether to authorize refreshing the installed user-level `using-sensemaking` copy on this host (for example through the installer's non-forced update). Without it, an agent on this host reads a content-drifted copy. The fresh-context run uses the repository source, so its evidence does not depend on this decision.
+
+## 6. Remaining obligations, visible
+
+- R1 host route refresh (owner authorization required).
+- Fresh-context receiving-route run: result to be ingested into this record.
+- #872, #873, #874, #552, #554: independent qualification, unchanged.
+- RC5 release qualification.
+- Evolutionary items listed in Section 5.
