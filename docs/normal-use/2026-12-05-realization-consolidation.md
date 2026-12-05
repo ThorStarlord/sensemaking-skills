@@ -141,15 +141,15 @@ The one essential deficiency found is on the host, not in the source: the instal
 | --- | --- |
 | Milestone A (developmental synthesis) | Integrated (#1286) and verified at the source and receiving levels. Complete as construction; practical scope is what Section 2 records. |
 | Bounded construction completeness (repository side) | **Established** at `66a92800`, with the one host-level deficiency below recorded separately. |
-| B1 usable integrated repertoire | Practically established once on this host: a fresh session received the refreshed entrypoint and used it on a bounded software responsibility (section 9). Sustained use, cross-host receipt and independent evidence are not claimed. Open for sustained evidence. |
-| B2 realized product vertical | Partially established: the product changes #1288, #1289, #1290, #1291 and #1296 were derived from target differences in R4, R5 and R7. Draft PR #1302 (the `--refresh` cross-device publish change) is not merged and is not yet verified on the redirected profile, so it does not count as realized. The R2 and R3 practical changes are not yet realized. Open. |
+| B1 usable integrated repertoire | Partially established. The refreshed entrypoint was received and used once on this host (R1 practical), but R2 and R3 practical evidence is incomplete (section 10). Sustained use, cross-host receipt and independent evidence are not claimed. Open. |
+| B2 realized product vertical | Partially established: the product changes #1288, #1289, #1290, #1291 and #1296 were derived from target differences in R4, R5 and R7. Draft PR #1302 (the `--refresh` publish change) is not merged, and a test on this host shows that it does not fix the observed failure (section 10), so it does not count as realized. The R2 and R3 practical changes are not yet realized. Open. |
 | B3 sustained development and intellectual return | Open. Two fresh-context runs (sections 7 and 9) are returns, not independent and not sustained. |
 | B4 bounded coherent realization | Not reached. Blocked on the R1 host deficiency and on independent evidence for R2-R6 under the preserved qualification track. |
 | Independent learning qualification | **Not established.** #872, #873 and #874 remain open with their original requirements. |
 | Release qualification | **Not claimed.** RC5 remains open. |
 | Remaining evolutionary opportunities | Semantic (non-lexical) search and ranking; outline envelope limits; `--refresh` on redirected storage; broader domain depth and collective development (Horizon II). |
 
-**Owner decisions (open 2026-12-05):** (1) whether to close draft PR #1299 as superseded by the refresh (section 8); (2) whether to merge draft PR #1302 after review, or hold it until `--refresh` is run on the owner's redirected profile, since its root cause is still a hypothesis (section 9). The refresh itself was authorized and executed (section 8).
+**Owner decisions (2026-12-05):** (1) draft PR #1299 is closed as superseded, on the owner's authority (section 10). (2) Draft PR #1302 does not fix the observed failure on this host (section 10); the open question is whether to close it or replace it.
 
 ## 6. Remaining obligations, visible
 
@@ -157,7 +157,7 @@ The one essential deficiency found is on the host, not in the source: the instal
 - Fresh-context receiving-route run: ingested in Section 7. Its record is on branch `claude/awesome-blackwell-a1bc66` (draft PR #1299), not merged into `main`.
 - #872, #873, #874, #552, #554: independent qualification, unchanged.
 - RC5 release qualification.
-- Draft PR #1302: `--refresh` cross-device publish change; owner decision, then verification on the redirected profile (section 9).
+- Draft PR #1302: `--refresh` publish change; does not fix the observed failure on this host (section 10). Owner decision: close or replace.
 - Evolutionary items listed in Section 5.
 
 ## 7. Ingested result: fresh-context receiving-route run (2026-12-05)
@@ -219,7 +219,7 @@ The one essential deficiency found is on the host, not in the source: the instal
 
 **Classification.** Practical evidence, **not independent qualification**. The run inherited the harness configuration (CLAUDE.md, the user's memory index, SessionStart context and the installed Skill set). One session on one host does not establish cross-host receipt or independence.
 
-**Reassessment after this ingestion.**
+**Reassessment after this ingestion (superseded by section 10).**
 - R1 (accessible repertoire): the host copy matches the committed source (section 8), and a fresh session received and used it once. Established for this host for one run. Cross-host and sustained receipt are not shown.
 - R2 and R3: one bounded software responsibility with a decision note was selected and delivered. Its practical effect is not yet verified, so the evidence is partial.
 - B1 (usable integrated repertoire): practically established once on this host. Sustained use and independent evidence are not claimed.
@@ -229,3 +229,48 @@ The one essential deficiency found is on the host, not in the source: the instal
 - Independent qualification (#872, #873, #874) and release qualification (RC5): unchanged and not claimed. The #860 amendment and the #872 Q-2 disposition are preserved.
 
 **Reviewed knowledge.** No reviewed-knowledge edit is made here. A single hypothesis-driven change does not yet warrant a retained lesson.
+
+## 10. Reconciliation: fresh run, PR #1302 test and reassessment (2026-12-05)
+
+**Correction.** Section 9 and the STATUS paragraph called B1 "practically established once on this host". That overstated R2 and R3, which section 9 itself listed as partial. This section supersedes that standing.
+
+**Closed PR #1299.** Closed as superseded on the owner's authority, with a comment that preserves its findings and evidence. Its branch `claude/awesome-blackwell-a1bc66` is preserved.
+
+**Hosted verification of PR #1301.** The merge commit `e4f9b5ef` shows SUCCESS for Product Validation (repository and Skill contracts, full test suite, installed core wheel, filesystem security on Linux and Windows, and campaign product on Python 3.11 and 3.12) and for Release Candidate Distribution. The merge was made before these checks reported; they now report success.
+
+**Loaded identity of the fresh run.** The fresh session's transcript contains the harness line `Launching skill: using-sensemaking`, so the public entrypoint was launched through the Skill tool. The session reports the loaded copy as 142 lines, 18935 bytes, SHA-256 `a9d812b4...51fd1b`, identical to `skills/using-sensemaking/SKILL.md` at `origin/main` `49dd30a2`. The installed copy has the same hash after the refresh (section 8).
+
+**Intellectual activity of the fresh run.** The session chose the `--refresh` publish defect from the record, compared it with the other open items, and stated four findings. Two were observed: the loaded identity and a pre-existing lint finding. One was labelled a hypothesis: that the WinError 17 failure comes from a rename across a device boundary between the staging directory and the cache. Its change rested on that hypothesis, and its receipt left verification open.
+
+**Retained product outcome.** Draft PR #1302 changes `src/sensemaking_skills/workspace_knowledge.py`. On a cross-device rename failure, it copies the verified staged file beside the cache file and renames it into place. It is not merged.
+
+**Test of PR #1302 on this host.** This reconciliation ran `semantic workspace-query --operation search --query-text "setup-skills" --refresh --json` against the default cache, once on `origin/main` `3b905f33` and once on the PR head `f830ca1e`.
+- `origin/main`: exit 1, `[WinError 17]` on the final rename into the cache directory.
+- PR #1302: exit 1, `[WinError 17]` on the same final rename. The sibling file the change creates was produced, and its rename into the final name failed. The fallback ran and did not succeed.
+- A probe then renamed a freshly created, unrelated file within one directory. The rename failed with `[WinError 17]` in `%LOCALAPPDATA%`, in `%LOCALAPPDATA%\sensemaking-skills`, and in the repository's index directory. The same probe succeeded under `%TEMP%`. The probe left no file behind.
+- Neither failing run left a partial cache file: the cache listing afterwards has no entry for either commit.
+
+**Conclusion.** The failure is not a cross-device problem between staging and cache. Renames fail inside the cache's directory tree on this host, so copying beside the cache cannot succeed here. PR #1302 does not fix the observed failure and should not be merged as a fix on this evidence. Its decision note's "verified" claim is not supported by the failing command. The refusal text "close other cache users and retry" is also misleading for this case. Section 5 keeps `--refresh` on redirected storage as a limitation; that classification stands.
+
+**Reassessment against the realization model (2026-12-05).**
+- **R1 (accessible repertoire).** C: established (installer refresh with zero refusals; read-only probe at 64 synchronized, 0 drift, 0 missing; installed tree identical to the committed tree). U: established for this host, once. The public entrypoint was launched through the Skill tool, its loaded identity matches origin/main, and the run used it on a software object. Cross-host and sustained receipt are not claimed.
+- **R2 (understanding and prospective judgment).** C: established (controller and specialist guidance). U: partial. The selection was grounded in the record and compared with the other open items. The causal judgment was not tested before a change was written, and the test refuted it.
+- **R3 (integrated intellectual accomplishment).** C: established. U: not yet. The one software result does not work where it was meant to.
+- **R4 (semantic continuity).** C: established (recall, currentness and review exist). U: partial. The run reached and used the realization record. No retained knowledge has yet reached a later decision beyond that.
+- **R5 (sustained strategic realization).** C: established. U: partial. One mandate advanced through several responsibilities and returns (refresh, verification, fresh run, ingestion, reconciliation). The remaining difference to B2 through B4 is unchanged.
+- **R6 (learning continuity).** C: established in principle (claim ceilings and reviewed lessons). U: not established. No lesson from this episode has yet informed a later consequential decision. "Test a causal hypothesis cheaply before writing a fix" is a candidate lesson. It is not retained, and no reviewed-knowledge edit was made.
+- **R7 (operational coherence).** C: established for the installed repertoire (refresh, validators, packaging). U: partial. The host copy drift is resolved. The `--refresh` limitation on this host is now diagnosed, and its refusal text is misleading.
+- **B1 (usable integrated repertoire).** Partially established. The method was reached and used once, but R2 and R3 practical evidence is incomplete.
+- **B2 (realized product vertical).** Open. No product change is realized: PR #1302 does not work here, and no other change is merged for this vertical.
+- **B3 (sustained development and intellectual return).** Open. The returns (sections 7, 9 and 10) are practical, not independent, and do not yet show sustained development or retained learning.
+- **B4 (bounded coherent realization).** Not reached.
+- **Independent qualification (#872, #873, #874) and RC5.** Unchanged and not claimed. The #860 amendment and the #872 Q-2 disposition are preserved. No comparative study is required for bounded practical realization.
+
+**Epic closeout.** Not warranted. R2, R3 and R6 are not established, and B2 through B4 are open. Closing the epic now would claim more than the evidence supports, so the epic stays open.
+
+**Remaining warranted responsibilities.**
+1. Owner decision on draft PR #1302: close it, or replace it with a change that starts from the rename probe above. Such a change would either fail early with accurate guidance, or document `--index-dir` as the route on hosts where the default cache directory cannot rename.
+2. The next essential practical responsibility for R2, R3 and B2: a consequential, verified software result in a real product vertical, selected from the remaining gaps, with causal claims tested before implementation. It is larger than a record update and belongs in its own session.
+3. R6: retain the verification lesson only when a later consequential decision uses it.
+
+**Claim ceiling.** One host and one fresh session. The rename diagnosis describes this host. It is not a general claim about Windows or about redirected storage elsewhere. Nothing here establishes independent qualification.
