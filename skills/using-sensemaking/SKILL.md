@@ -25,6 +25,8 @@ You own the control loop. This Skill is the single entrypoint ([ADR 0034](../../
 4. **Direct bounded work or authorized implementation:** build with the target's own verification.
 5. **Long-horizon:** `strategic-sensemaking-loop` (resume, FULL DELEGATION), composed by this controller; sustained development: `references/long-horizon-strategic-development-v1.md`.
 
+For explicit reasoning about Skill identity, ontology, robust integrated competencies, domain specialization or whether to develop a new Skill, load [Capability and Skill Design](references/capability-and-skill-design-v1.md). It constructs a capability architecture and concrete resource, rather than treating package size or inventory as capability. The framework's Skill System ontology is optional source context; do not load it for ordinary work.
+
 Scale the process to the task: a repair needs no ontology. There is no scoring and no automatic routing. **Named methods** are responsibilities, not Skill IDs: keep target, question, result and stop; do not expand a bounded inquiry. Explanation: observation is not cause. Selection: candidate warrant is not preference is not a scoped decision; `NO_SELECTION` is valid.
 
 ## 1. Goal, scope and authority

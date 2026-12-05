@@ -714,3 +714,35 @@ reversible guidance construction before another incident; refine it through
 independently valuable use. Do not claim comparative benefit from availability
 or same-agent examples. [Source audit and first applications](normal-use/2026-12-05-integrated-skill-realization.md)
 record the implementation boundary, worked outputs and remaining qualification.
+
+## 14. Skill System ontological development (2026-12-05)
+
+The owner authorized development of a shared Skill System ontology and its
+generative use after the integrated-realization increment. The [Skill System
+ontology](semantic-architecture/skill-system-ontology-v1.md) is an adopted
+conceptual extension of the layered model. Its six families retain the
+owner's proposed meanings, with specialization and composition treated as
+orthogonal facets; [all 64 baseline Skills](semantic-architecture/skill-system-inventory-v1.md)
+are source-classified without asserting measured ability. Shared semantic
+agreement and source interpretations do not establish empirical truth.
+
+**The architectural choice is capability-first, not package-first.** The
+existing single controller, distinct specialist responsibilities, strategic
+continuation, knowledge/CLI resources and distribution profiles remain. A
+new packaged Skill is justified by a meaningful independent activity or
+receiving need, not by every newly named capability. Domain context guidance
+is not a substitute for deep domain expertise. A robust compound competency
+must produce a concrete accomplishment through complementary transformations.
+
+The portable [Capability and Skill Design](../skills/using-sensemaking/references/capability-and-skill-design-v1.md)
+resource constructs integrated competencies from intended accomplishments,
+separating cases, conditions, functional gaps and concrete composition. It
+complements Generative Method Design and evidence-based Skill maintenance,
+rather than expanding either contract. The [actual source-based application](normal-use/2026-12-05-skill-system-ontology.md)
+reconciles the earlier integration outcome, selects this intervention and
+improves strategic re-entry by distinguishing remaining work from newly
+available powers. The changed source is a realized resource, not proof of
+improved model cognition or host qualification. Continue developing
+independently worthwhile competencies under ADR 0038, with depth justified
+by actual beneficiary activities and substantive construction. No automatic
+routing, registry, new schema, independent qualification or thesis revision.

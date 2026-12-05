@@ -23,7 +23,7 @@ Reuse Layer 5's **SensemakingCapability** as the existing umbrella for declared 
 | Intellectual object | What reasoning works on (a question, explanation, design, value frame, possibility, prior experience, strategy or method). Distinguish its semantic meaning from the file expressing it. |
 | Exercise | Actual activity by a bearer in a situation, using some means. Loading a Skill does not prove exercise; exercise can fail. |
 | Manifestation | Particular result of an exercise, e.g. a newly distinguished cause, alternative architecture or grounded decision. An output is not proof of an enduring capacity. |
-| Outcome | Downstream effects for the beneficiary, which can diverge from output quality or intent. |
+| Outcome | Layer 5's result of work, distinct from successful satisfaction. Distinguish its immediate manifestation from downstream beneficiary effects (which can diverge from output quality or intent). |
 | Developmental trajectory | Changes in powers, resources, conditions and meaningful possibilities through work over time. A sequence of invocations is not by itself development. |
 | Development intervention | An actual change to methods, resources, accessibility, integration, practice or capability-supporting conditions. Label the object changed, not merely the package edited. |
 

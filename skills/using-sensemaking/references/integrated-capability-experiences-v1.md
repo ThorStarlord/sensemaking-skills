@@ -183,6 +183,29 @@ current-warrant inference. Transfer the receiving-path distinction to
 another case only after inspecting the actual path. Stop when no reusable
 change is warranted; independent benefit remains unestablished.
 
+## 8. Develop a robust intellectual competency
+
+**Request:** make a Skill System more capable, develop deep domain expertise,
+or construct a robust compound Skill. **Receiving object:** a capability
+architecture and concrete resource or workpiece that realizes a consequential
+part of the intended accomplishment.
+
+Use [Capability and Skill Design](capability-and-skill-design-v1.md) to
+compare the actual package, method, domain resource, situated capability and
+beneficiary result. Use a separating case to identify the intended property
+of robustness; generate alternative designs and construct an operative
+exchange. Choose between deeper methods, domain specialization, compound
+resources, new packages, delivery repair and ordinary direct work. Build
+substance when authorized rather than stop at a catalogue or new template.
+
+*Example:* a user requests robust strategic agency, but the prior integration
+only improved source access. Separate continuity of unfinished tasks from
+new effective powers. Develop a return that discovers newly available
+activities when evidence changes, compare it with ordinary continuation and
+preserve terminal scope. Improve the existing guidance, rather than create
+a second controller. Source realization is not demonstrated longitudinal
+performance.
+
 ## Use existing infrastructure only when it helps
 
 | Need | Existing route | Interpretation |

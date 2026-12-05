@@ -300,6 +300,9 @@ command, installation profile, router or fixed sequence is required.
 | Implement this authorized change | Make the selected outcome real with normal target tools and verification. |
 | Strategic Evolution Analysis of this repository | Where should it evolve and why? Bounded reasoning or the full strategic contract when warranted. |
 | Reflective Learning / Reassessment of this returned work | What did experience change, and what can we now understand or do? Conditional lessons, transfer or justified no-change. |
+| Capability and Skill Design for this Skill System or intended competency | What is the intended intellectual power, what constitutes it, and what resource or construction realizes it? Read [Capability and Skill Design](skills/using-sensemaking/references/capability-and-skill-design-v1.md); it is not a new slash command. |
+
+For reasoning about this repository's Skill System, the [Skill System ontology](docs/semantic-architecture/skill-system-ontology-v1.md) provides shared meanings and the [source-bound inventory](docs/semantic-architecture/skill-system-inventory-v1.md) classifies its current 64 baseline Skills. Classification describes intended functions, not demonstrated effectiveness, host availability or automatic selection.
 
 A Ranked Opportunity Portfolio is an optional result of an explicitly scoped
 comparison, not a method or a construction queue. Exploration priority,
