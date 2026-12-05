@@ -197,6 +197,43 @@ preserve private reasoning traces or build a second knowledge store.
 When using several projections, pin their source revisions; a shared
 snapshot is not proof of current applicability or semantic compatibility.
 
+### Object-centered intellectual exchange
+
+A result becomes material for another activity through its particular
+meaning, not merely because an artifact or Skill is compatible. Where
+a receiving difference matters, distinguish the source object, its
+expression and standing, the receiving object's actual obligation,
+the relation taken up, and the concrete change in what the receiver
+can meaningfully understand, create, compare or do. Preserve the
+relevant invariant and strongest direct alternative. Do not make this
+a new return schema or mandatory trace.
+
+An earlier design rejected for a missing function can become useful
+material if judgment identifies that function independently of its
+former realization. For example, a narrative can preserve a
+recipient's private control of a recording but lose the reader's
+access to its crucial words. Moving those words to an earlier
+viewpoint can create a different possible whole, with a different
+suspense/climax tradeoff. The prior verdict does not carry unchanged
+to the new object. A simpler retained design can still be best.
+This is a substantive exchange among understanding, imagination,
+criticism, synthesis and judgment, not an instruction to invoke
+each specialist.
+
+A stable question anchor can similarly survive a change from asking
+about duration to asking about coverage. Preserve the old evidence
+and exact authored scope; reconstruct the current answer obligation
+rather than treating the identifier or an authored resolution link
+as semantic closure. If the earlier answer and current question
+really match, direct reuse is adequate.
+
+Distinguish a meaningful receiving transformation from established
+development of the practice across contexts. One useful new object
+does not prove that composition outperformed a direct agent, that
+a recipient learned, or that a previously rejected course is now
+authorized. Reconcile actual changes, preserve unresolved tensions,
+and stop when the intended intellectual result is adequate.
+
 When results seem incompatible, first distinguish factual contradictions
 from different premises, objectives, time horizons, contemplated
 commitments or tradeoffs. Resolve genuine contradictions using source
