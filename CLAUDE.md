@@ -63,7 +63,7 @@ adapt or reject it as warranted. Routine work does not require a lesson lookup.
 Inspect decisive original sources; a knowledge claim
 is not permission or semantic truth. Do not bootstrap a complete index or
 restart strategic analysis before an otherwise warranted local build.
-For sustained development, selectively maintain consequential knowledge and consider reusable method experience under explicit knowledge-edit authority; do not repeatedly bypass stewardship merely because each local task is clear. This is a pointer for **this repository**, not proof of native discovery by
+For sustained development, follow the reciprocal intellectual-development responsibility in AGENTS.md and the integrated lifecycle, including prospective opportunities as well as reusable method experience. Selectively maintain consequential knowledge under explicit knowledge-edit authority; do not repeatedly bypass stewardship merely because each local task is clear. This is a pointer for **this repository**, not proof of native discovery by
 other coding-agent harnesses or target repositories.
 
 ## Current operating discipline
@@ -92,7 +92,7 @@ The active coding agent owns the top-level control loop (ADR 0013). Use
 - **Completed-output review (owner decision, 2026-12-06).** Apply the
   [local review obligation in AGENTS.md](AGENTS.md#local-completed-output-review-owner-decision-2026-12-06)
   to every completed work-bearing coding-agent output, including routine
-  work. Load [Development Strategy Review v2](docs/candidate/development-strategy-review/SKILL.md)
+  work. Load [Development Strategy Review](docs/candidate/development-strategy-review/SKILL.md)
   directly. Give every covered output a compact broad pass, then deepen
   with broad or focused review when warranted; prefer separate context,
   disclose same-context fallback, reconcile and verify adopted corrections.
