@@ -1635,6 +1635,9 @@ def product_outline(
             "or inferred implementation occurs; longer paths remain NOT ASSESSED.",
             "Independent per-category and global record limits can omit references; "
             "inspect original source evidence before choosing engineering work.",
+            "coverage_complete is always false: even an untruncated projection "
+            "with zero omitted records cannot establish semantic coverage of the "
+            "actual product. Inspect truncation and omission counts separately.",
         ],
     }
     if include_candidates:

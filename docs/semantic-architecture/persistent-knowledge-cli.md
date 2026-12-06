@@ -1325,6 +1325,12 @@ projection. The operation does not accept `--subject` or query-text/term
 search options. Empty results are not evidence that the actual product has
 no goals or capabilities.
 
+The nested `product_outline.coverage_complete` is always `false`: the
+operation cannot establish semantic coverage of the actual product, even when
+all selected records fit. This is distinct from `product_outline.truncated`,
+its omission counts and the separately bounded outer envelope. Increasing
+`--limit` can resolve record omissions, not establish semantic completeness.
+
 No new reviewed knowledge schema, cache format or authority grant is needed.
 
 ## Change granularity and shared authored-pack limitation
