@@ -351,6 +351,38 @@ conditional application-developed move, not a required extra inquiry,
 new procedure, proof of independent improvement, or reason to alter the
 prior claim ceiling. Skip when the original obligation is sufficient.
 
+
+### Make the stable obligation productive of adaptive variation
+
+When a consequential accomplishment depends on several properties, do not balance
+or independently validate them by default. A stable obligation can identify
+what must stay invariant in one comparison and what must deliberately vary to
+answer another. Let a substantive finding reveal the different question,
+change the owning intervention or generate an alternative arrangement that
+preserves both desirable properties. Retain the earlier supported result in its
+scope; do not require every evidence lane, force consensus, or infer independence
+from a shared object. Where the real constraint cannot be transformed, retain the
+tradeoff. Compare the competent direct route and existing conditional methods.
+
+For example, a fixed-target old/new runtime comparison can establish scoped
+compatibility while leaving the transformed source evidence or actual import-time
+load behavior unanswered. Source inspection may show that sharing a bound by
+import preserves its number but removes the upper-bound hints from a
+literal-only extractor. This new obligation changes the design question:
+preserve local evidence-bearing literals, or, when shared policy truly warrants
+it, design a source-identity-preserving static representation rather than
+accept the loss of understanding. Where the source-evidence question is absent,
+the direct comparison can suffice. This connects specialized understanding,
+systematic accountability, adaptive judgment and purposeful constructive work
+without imposing a universal dual comparison.
+
+The [actual source-based synthesis and filled engineering workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/research/developmental-tensions-and-intellectual-instruments.md#6-develop-instruments-a-and-b-together-an-architecture-workpiece-that-generates-the-next-discriminator)
+uses the historical fixed-target/current-source and import-acquisition
+countercases and a current direct source derivation. It preserves the two
+conditional existing lessons, not another general method or runtime. Its
+exercise establishes the specific judgment and new design possibility, not
+comparative cognitive effectiveness or independent appropriation.
+
 ## 5b. Develop the composition itself when actual experience warrants it
 
 The active agent can adapt how it combines existing methods rather than
