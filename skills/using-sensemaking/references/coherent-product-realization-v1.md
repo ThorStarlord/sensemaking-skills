@@ -8,6 +8,8 @@ Develop a conception of the intended whole and an adaptive route to realize it. 
 
 Use [goal fitness](../../strategic-repository-analysis/references/goal-fitness-and-completion-v1.md), [DTR](developmental-trajectory-reasoning-v1.md), [integrated experiences](integrated-capability-experiences-v1.md) and [long-horizon development](long-horizon-strategic-development-v1.md) as warranted. The framework [ontology](../../../docs/semantic-architecture/product-realization-ontology-v1.md) is optional provenance.
 
+When a bounded software-product route is contested, use [Adaptive Developmental Strategy Reasoning](adaptive-development-strategy-v1.md) to compare and compose approaches before committing to developmental architecture. A stable target does not imply a predictive lifecycle; revise means as evidence changes.
+
 ## Productive operations, not phases
 
 - **Clarify completion:** recover authoritative purpose, vision, strategy and constraints. Compare materially different completion conceptions; select within delegation. Separate bounded construction, practical use and stronger qualification. Preserve open evolution.

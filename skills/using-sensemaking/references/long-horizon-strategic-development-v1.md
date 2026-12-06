@@ -35,6 +35,8 @@ criteria. It gives continuation a concrete remaining difference to pursue.
 Preserve the evolutionary frontier separately; do not turn every new
 possibility into a completion blocker or a new work item.
 
+When changing software-project conditions make the developmental approach consequential, use [Adaptive Developmental Strategy Reasoning](adaptive-development-strategy-v1.md) with DTR and actual results. Reconsider the conditions at later return and retain only useful attributable experience.
+
 ## Authority and entry
 
 Determine the repository, exact source revision, actual loaded Skill path/version where the host exposes it, available CLI identity and permissions. Compare intended source, installed files, available executable and loaded content separately. An installed hash is not proof of loaded bytes. If the pinned tooling is unavailable, use the authoritative Skill source explicitly and record the limitation; do not replace a shared installation in another actor's active session. Continue from original sources when possible.

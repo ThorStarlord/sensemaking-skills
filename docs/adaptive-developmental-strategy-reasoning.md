@@ -1,0 +1,28 @@
+# Adaptive Developmental Strategy Reasoning — software-product specialization
+
+**Standing (2026-12-05):** owner-approved competency development and delegated ordinary design choices under [product strategy](product-strategy.md), [persona and adaptive guidance](persona-adaptive-guidance-design-preflight.md), [Skill System intellectual development](skill-system-intellectual-development.md) and [realization roadmap](sensemaking-product-realization-roadmap.md). ADSR is a descriptive label, not a new Skill ID, Level-4 revision, runtime, ontology schema or mandatory methodology. Software is the flagship; preserve other domains' conceptual standing.
+
+## Intended accomplishment
+
+A high-delegation builder can delegate an outcome without needing to choose an SDLC. The agent understands the actual project, compares and composes fitting development strategies, creates a useful result and revises its approach through evidence. Teach engineering when desired; otherwise compensate for missing expertise. Goal-directed adaptive development is an accessible descriptive default for sufficiently intelligible outcomes; uncertainty and consequences can warrant other approaches. Project-specific strategy generation complements selection from the repertoire.
+
+## Conceptual relationships
+
+Purpose warrants goals; strategy selects a trajectory under constraints; philosophy informs priorities; decision logic connects ends and means; methodology combines methods and practices; lifecycle organizes activities; practices realize responsibilities; results revise premises and strategy. Tradeoffs compare feasible alternatives. Necessary conditions and causal mechanisms require evidence. The [portable repertoire and method](../skills/using-sensemaking/references/adaptive-development-strategy-v1.md) makes these distinctions operative.
+
+Competency questions: Is the end settled or emerging at this scope? Which causal premise could defeat the approach? Which methods compete and which compose across scales? What must be protected, what can a cheap observation discriminate, and what can useful reversible construction teach? Which conditions would warrant a changed approach? How can explanation remain accessible without sacrificing rigor? When should experience develop reusable guidance rather than local adaptation alone?
+
+DTR develops temporal routes and consequences; AMS regulates current method fitness; SCL supports selective learning/return; Coherent Product Realization relates the actual and intended whole. ADSR enriches software-specific strategic judgment without duplicating these responsibilities.
+
+## Development program within G2/G3/G4
+
+| Responsibility | Result and evidence |
+| --- | --- |
+| Conceptual formation | Operative distinctions and relations; no schema. |
+| Repertoire | Conditional mechanisms, strengths, failure conditions and credible alternatives; distinguish established sources from proposed taxonomy. |
+| Comparative/generative practice | Actual project choice, coherent composition and worthwhile workpiece. |
+| Integration | Conditional guidance reachable from existing entrypoint, domain lens, DTR, composition, AMS, adaptive guidance and sustained realization. |
+| Genuine construction | Authorized product responsibility and useful result; [initial workpiece](normal-use/2026-12-05-adaptive-development-strategy.md). |
+| Method development | Later source-checked consequential decision applies, adapts or rejects earlier experience; no automatic promotion. |
+
+Interacting responsibilities, not mandatory phases or an unconditional backlog. Reuse [worked cases](../skills/using-sensemaking/references/development-strategy-worked-cases-v1.md). Source accessibility/construction, practical use, later learning and independent qualification remain separate. This contributes to R2/R3 and potential R6 of #1285, not an additional B4 requirement. Next meaningful use is a genuine receiving product decision/construction and later return, not another abstract taxonomy or synthetic experiment. Preserve existing release, independent qualification, authority and vNext boundaries.

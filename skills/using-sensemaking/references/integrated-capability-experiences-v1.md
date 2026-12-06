@@ -120,6 +120,8 @@ use, not number of methods.
 an explicit mandate. **Receiving object:** meaningful implemented increments,
 their observed consequences, and a justified next responsibility or stop.
 
+If the development approach is consequentially uncertain, use [Adaptive Developmental Strategy Reasoning](adaptive-development-strategy-v1.md) to produce a concrete strategy-to-action result. See [worked contrasts](development-strategy-worked-cases-v1.md). Direct well-grounded work needs no method selection ritual.
+
 Use the Strategic Sensemaking Loop for cross-responsibility continuity and
 the portable construction reference for authorized realization. Begin from
 governing intent, actual source and current decision; do not force a

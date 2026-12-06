@@ -257,6 +257,8 @@ work, not claimed private reasoning):
   source detail does not establish repository-wide completion, and more
   alternatives do not establish better reasoning.
 
+When method fitness concerns how a software product is being developed rather than a single reasoning operation, [Adaptive Developmental Strategy Reasoning](adaptive-development-strategy-v1.md) supplies contextual rival approaches and break conditions. AMS remains responsible for deciding whether reconsideration is warranted.
+
 Distinguish three different responses rather than calling every new question
 a correction:
 

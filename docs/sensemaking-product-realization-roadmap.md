@@ -52,7 +52,7 @@ Milestone A integrated via [PR #1286](https://github.com/ThorStarlord/sensemakin
 
 B1–B4 remain active. Do not repeat delivery construction solely to demonstrate it. Re-enter a genuine authorized software-product responsibility using the intended repertoire, reconstruct the actual remaining difference and relevant evidence, select and realize a consequential contribution, then reassess R1–R7. Previous same-agent source/learning observations are relevant but not proof of a fresh later agent, general benefit or product-wide closure. Keep the next practical condition distinct from independent qualification and exact release status.
 
-## 7. Consolidation and standing (2026-12-05, G5)
+## 7. Consolidation and standing (2026-12-05, G5; historical standing superseded by section 8)
 
 Current record: [realization consolidation](normal-use/2026-12-05-realization-consolidation.md) at `66a92800`. It reconstructs PRs #1287–#1297 and assesses R1–R7 by construction (C), implemented capability, practical accomplishment (U), remaining essential deficiency, independent qualification (Q) and evolutionary opportunity separately.
 
@@ -66,3 +66,10 @@ Current record: [realization consolidation](normal-use/2026-12-05-realization-co
 - **Release qualification (RC5):** not claimed.
 
 The one essential practical deficiency is on the host: refreshing the installed user-level `using-sensemaking` copy requires owner authorization for host installation. Evolutionary opportunities are listed in the consolidation record, section 5.
+
+
+## 8. Reconciled standing and software-strategy competency (2026-12-05)
+
+Section 7 preserves historical standing at `66a92800`; do not act on its superseded installation blocker. [Consolidation sections 8–11](normal-use/2026-12-05-realization-consolidation.md) and [STATUS](../STATUS.md#current-next-step) record the authorized refresh at `49dd30a2` (64 synchronized, zero drift/missing), one fresh load/use, #1302 closed as failed, #1305 refusal correction and #1306 outline remedy merged. Native use established once for that host, not broadly; newly changed source still needs delivery to receivers. Default-cache refresh remains a diagnosed limitation with working `--index-dir` alternative, not an essential blocker. B1/B2 partial, B3 open, B4 not reached; R2/R3 practical partial, R6 not established; no independent or RC5 qualification.
+
+Within G2/G3/G4, [Adaptive Developmental Strategy Reasoning](adaptive-developmental-strategy-reasoning.md) adds conditional software-strategy repertoire, composition and [actual workpiece](normal-use/2026-12-05-adaptive-development-strategy.md). This contributes to R2/R3 and potential R6, not another essential B4 prerequisite or practical completion claim. Next use in consequential authorized receiving product work and later return. Preserve original target, PATH-1, vNext pause and all independent/release obligations.

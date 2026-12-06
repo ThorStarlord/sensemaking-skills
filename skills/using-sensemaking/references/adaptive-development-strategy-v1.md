@@ -1,0 +1,100 @@
+# Adaptive Developmental Strategy Reasoning (v1)
+
+**Load when:** choosing or reconsidering how to develop a software product could change a consequential construction trajectory: a broad delegated mission, uncertain product, architecture commitment, costly risk or contested approach. Skip when a clear bounded responsibility already has a fitting method. Portable software-domain competency under the single using-sensemaking controller, not a Skill ID, authority, lifecycle or router.
+
+**Return:** a justified, revisable approach to a concrete product responsibility, credible alternatives and tradeoffs, next useful retained outcome, acceptance evidence and conditions for reconsideration. Act within target authority when authorized; strategy-only requests stop at the intellectual result. Do not require a report for routine work.
+
+Contents: [distinctions](#1-distinguish-the-objects), [repertoire](#2-develop-a-repertoire), [project conditions](#3-understand-the-project), [composition](#4-construct-a-contextual-approach), [beginner guidance](#5-beginner-first-expert-capable), [learning](#6-reassess-through-real-work), [worked cases](development-strategy-worked-cases-v1.md).
+
+## 1. Distinguish the objects
+
+| Object | Meaning |
+| --- | --- |
+| Purpose / goal | Why development matters / intended product state. |
+| Strategy | Coherent choice about how to transform a product under actual constraints, including priorities, commitments and tradeoffs. |
+| Philosophy | Value orientation, such as favoring retained construction and learning; informs strategy but does not determine it. |
+| Decision logic | How ends and means relate: reasoning backward from an accepted end, forward from available means or interactively. |
+| Methodology | Arrangement of principles, methods and practices. |
+| Lifecycle / process | Organization of activities and transitions over time. A process can realize different strategies. |
+| Practice | Local technique (TDD, vertical slicing, domain modeling, review). |
+| Developmental trajectory | Actual and possible changes in product states, enabling conditions and consequences, not a sequence of tickets. |
+| Constraint / assumption | Binding condition / defeasible premise. Do not relabel a preference as a constraint. |
+| Tradeoff | A benefit sacrificed or risk accepted to obtain another benefit; compare feasible alternatives. |
+
+Goal-directed reasoning decomposes an intended accomplishment into necessary, supporting or substitutable conditions and compares mechanisms. Causal reasoning explains how an intervention changes conditions; decomposition does not establish causality. Backcasting reasons from the desired future to the present. Forward, means-driven reasoning asks what worthwhile futures actual resources and capabilities enable. Goals can be settled at one scope and open at another. Neither direction implies Waterfall.
+
+Effectuation is an entrepreneurship decision logic, not an SDLC. Analogically, begin with means, affordable downside and emergent opportunities when the goal is open. This does not authorize goal drift, skipped evidence or unlimited expenditure. See [Effectuation overview](https://effectuation.org/effectuation-101) and [DTR](developmental-trajectory-reasoning-v1.md), which already reasons from both ends.
+
+## 2. Develop a repertoire
+
+### Strategic orientations (nonexclusive analytical lenses)
+
+Working distinctions, not a standardized exhaustive classification or ranking.
+
+| Orientation | Value mechanism / useful conditions | Failure mode or change trigger |
+| --- | --- | --- |
+| Goal-directed | Construct missing conditions of an intelligible target. | Goal invalidated or assumed dependency unnecessary. |
+| Capability-driven | Build an enabler opening several valuable later activities; credible consumers. | Speculative platform, maintenance burden or cheaper direct route. |
+| Value-driven | Early beneficiary-valued behavior with meaningful feedback. | Proxy optimization or local gains that foreclose larger benefits. |
+| Risk-driven | Reduce uncertainty threatening the mission; a discriminating observation or protection is available. | Risk theater, delay or nondiscriminating probes. |
+| Discovery-driven | Refine problem and target through source inquiry, interviews or prototypes. | Endless exploration or unavailable feedback. |
+| Architecture-driven | Resolve boundaries, invariants, data ownership and costly commitments. | Speculative abstractions; cheaper boundary-local route. |
+| Constraint-driven | Relieve a grounded binding bottleneck and inspect where it moves. | Treat symptom as constraint or move bottleneck elsewhere. |
+| Experience-driven | Work backward from an actual user journey; exercise receiving interaction. | Attractive isolated screens without usable semantics or security. |
+| Opportunity / means-driven | Recombine actual means into worthwhile emerging possibilities within open scope. | Displacement of accepted commitments, unbounded novelty. |
+| Learning-driven | Useful construction also resolves uncertainty, or inquiry is cheaper. | Output mistaken for learning; experiments without value. |
+| Evolutionary | Transform an operating product while preserving needed continuity. | Accidental architecture, compatibility debt or strategic drift. |
+| Resource-driven | Match scope to available time, budget, expertise, tools and authority. | Cheapness replaces value or necessary obligation is removed. |
+
+### Lifecycle forms
+
+| Form | Mechanism / useful conditions | Characteristic tradeoff |
+| --- | --- | --- |
+| Predictive / plan-driven | Planned requirements/design and transitions when requirements or external contracts are stable. | Upfront cost, adaptation latency under uncertain premises. |
+| Iterative | Repeatedly refine solution via feedback. | Rework or indefinite iteration without discriminating feedback. |
+| Incremental | Deliver functional subsets; viable integration boundaries. | Integration cost, cross-cutting needs resist slicing. |
+| Evolutionary | Change requirements and solution through use and releases. | Requires continuity and commitment boundaries. |
+| Spiral / risk-driven cycles | Reduce major risks while progressively refining definition and construction. | Risk-management overhead; not repeated Waterfall by definition. |
+| Agile | Frequent valuable delivery, collaboration, change response, technical excellence and sustainable pace. | Local short-termism when direction and architecture are neglected. |
+| Hybrid | Combine forms across scopes with explicit contracts, evidence and integration. | Conflicting cadences, hidden assumptions, weak handoffs. |
+
+Established descriptive sources: [NASA Software Engineering Handbook SWE-019](https://swehb.nasa.gov/spaces/7150/pages/16449735/SWE-019%2B-%2BSoftware%2BLife%2BCycle), [Principles behind the Agile Manifesto](https://agilemanifesto.org/principles.html). Neither is target policy. Iteration and increment are distinct and can coexist.
+
+### Engineering practices are means
+
+TDD provides behavior/design feedback where tests discriminate; BDD helps clarify shared behavior; specifications express obligations but can be stale; DDD develops domain models/boundaries; prototyping exposes feasibility or experience; vertical slicing exercises delivery; CI detects scoped integration failures; refactoring changes structure while preserving behavior; strangler-style migration permits coexistence if the boundary supports it. None establishes user value or selects the whole development strategy by itself.
+
+## 3. Understand the project
+
+Inspect relevant source/consumer, beneficiary, target maturity, existing decisions and governing policy. Choose only decision-changing dimensions:
+- goal stability, requirements/domain/technical uncertainty, availability and quality of feedback;
+- maturity, dependency structure, change pressure, deployability, migration, reversibility, path dependence;
+- consequentiality (including omission), safety, security, regulation, evidence availability;
+- deadlines, resources, maintenance and operations, competing opportunities and continuity;
+- contextual supervision capability and delegation; actual authority is separate.
+
+Distinguish observed conditions from assumptions and preferences. No scores, automatic selection modes or universal rankings. [Adaptive Guidance](adaptive-guidance-v0.md) regulates scaffolding, rigor and durability; this reference develops the project-specific approach.
+
+## 4. Construct a contextual approach
+
+When a choice matters, develop materially different routes around the same purpose (including direct work or no change). Compare concrete product-state transition, mechanism, necessary/supportive/substitutable conditions, cost/downside, nearest discriminating observation and future options opened/foreclosed. Prefer substantive differences, not methodology brands. Use [DTR](developmental-trajectory-reasoning-v1.md), [Coherent Product Realization](coherent-product-realization-v1.md), divergence/convergence and architecture synthesis only when they change the result.
+
+Compose by scale: product trajectory, subsystem, delivery cadence, responsibility and practice. A stable product outcome may coexist with evolutionary interaction design, predictive migration invariants and risk-driven feasibility inquiry. Name the shared boundary, integration evidence and permitted variation. Conflicting irreversible and disposable commitments require a revised design, not a hybrid label.
+
+Generate a project-specific strategy if familiar approaches cannot meet an actual constraint. Identify the limitation, adapt/recombine mechanisms, articulate why this could help, apply within authority. Keep invented names descriptive and benefits conditional; use [Capability and Skill Design](capability-and-skill-design-v1.md) for a warranted reusable method. A competent direct agent remains a credible alternative.
+
+Translate choice into next useful product state, bounded responsibility, relevant acceptance and stop/revisit condition. Build via [portable construction](portable-construction-loop-v1.md) when authorized; no extra methodology gate.
+
+## 5. Beginner-first, expert-capable
+
+When the intended product is intelligible, offer a comprehensible default: clarify user outcome, establish necessary conditions, build a usable slice, verify the actual interaction and adapt. **Goal-directed adaptive development** is a descriptive default, not a compulsory or universally superior lifecycle. If the goal is unclear, discover it; if consequences are high, preserve rigorous safeguards. Explain choices through user effects, risks and next outcomes, not method labels or internal machinery.
+
+For experts compress the same rationale. Teach engineering when the user wants to learn; otherwise compensate for missing expertise while preserving legitimate product intent and authority. Adapt guidance to the user and development approach to the project. High delegation is not protected-transition authority.
+
+## 6. Reassess through real work
+
+At consequential return compare actual state/beneficiary result to purpose; update premises, affected paths and approach. A failed assumption may warrant a cheaper observation, narrower task, changed method or revised architecture. A successful increment may open a more valuable route. Do not switch for novelty. AMS owns method fitness; [Experiment Economy](experiment-economy-v1.md) compares inquiry, observation and useful build.
+
+Retain a candidate lesson only when the actual decision, conditions, sources, consequence, plausible rival explanation, claim ceiling and revisit condition could matter later. At return check original evidence and applicability; adopt, adapt or reject under [long-horizon/SCL guidance](long-horizon-strategic-development-v1.md). No automatic promotion, model training or universal inference. Actual construction and scoped use differ from independent comparative benefit. A qualification blocker need not stop independent warranted work but must not disappear.
+
+See [worked contrasts](development-strategy-worked-cases-v1.md).

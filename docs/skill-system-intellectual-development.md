@@ -147,6 +147,8 @@ loop. AMS regulates present intellectual activity; SCL supports selective
 retention, recall and feedback. The underlying model, receiving context,
 knowledge, tools, method exposure and application all matter.
 
+See [Adaptive Developmental Strategy Reasoning](adaptive-developmental-strategy-reasoning.md) for the software specialization of repertoire, comparative/compositional judgment and contextual strategy generation. It is integrated into the existing controller, not a new Skill or universal method.
+
 ## 6. Five complementary development trajectories
 
 | Trajectory | Contribution | Principal risk |

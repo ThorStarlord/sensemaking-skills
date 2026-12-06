@@ -52,6 +52,8 @@ Skills stay directly invokable by maintainers; ordinary users need only
 Skip an activity whose result could not change the decision. Skipping is a
 judgment to state when it is consequential, not a failure.
 
+For software development-strategy composition, see [Adaptive Developmental Strategy Reasoning](adaptive-development-strategy-v1.md): alternative developmental mechanisms, lifecycle and practice choices can change the receiving responsibility. Optional reference, not another specialist owner or stage.
+
 ## 3. Feedback moves
 
 For practical receiving patterns, use [Integrated Capability Experiences](integrated-capability-experiences-v1.md). These examples make the transformation between results explicit: a new causal possibility can change the value criterion, a developed alternative can defeat an architectural assumption, and an observed outcome can change the next strategic question. The controller remains responsible for composing, interpreting and stopping; profiles are neither a pipeline nor an independent catalogue of authority.
