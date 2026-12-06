@@ -1,63 +1,49 @@
 ---
 name: development-strategy-review
-description: Review a consequential software-development decision, strategy, plan, or closure claim against a stable set of reasoning obligations. Use when a reviewer must assess objective fidelity, evidence, method selection and execution, alternatives, trajectory, authority, verification, or continuation; especially when adaptive reasoning may omit checks or confuse construction with qualification. Return source-linked material findings and a bounded disposition. Do not infer private reasoning, require disagreement, authorize changes, or perform ordinary code review.
+description: Review completed or proposed coding-agent work, strategies, roadmaps, architecture decisions, implementation reports and closure claims. Use directly for a broad review or a named focused review; under an owner-adopted routine-review policy invoke on every completed work-bearing output, without waiting for suspected error. Assess against original intent and evidence, preserve sound work, and develop a better feasible strategy or correction when warranted. Return source-linked findings and a constructive disposition, not approval or implementation authority.
 ---
 
-# Development Strategy Review (candidate v1)
+# Development Strategy Review (candidate v2)
 
-Assess the warrant of an authored developmental judgment and its proposed or reported consequences. Keep review responsibility separate from the producer's reasoning, implementation and acceptance. Specialize the responsibility and stabilize review obligations; adapt evidence gathering to the concrete task. This candidate is not an approval gate or a qualified reliability improvement.
+Act as an independently usable adaptive specialist in evaluating and improving software-development judgments and outputs. Hold the responsibility and evidence standards stable; adapt depth, evidence and focused methods to the object. No dependency on the Sensemaking controller or a registered Skill.
 
-## 1. Bind the reviewed object
+## 1. Establish a bounded review object
 
-- Identify the exact artifact or decision, original request, intended beneficiary, source revision/configuration, relevant governing requirements and commitment level (proposal, authorized action, implementation, verified outcome, qualification).
-- Identify the decision or next action that a material finding could change. Read the original evidence and the current authority, not merely the producer's summary. For a historical review, separate decision-time evidence from later feedback; never penalize the producer for failing to know later facts.
-- Record reviewer/context identity and accessible evidence. A separate role, session or model does not establish independence; disclose shared context, prior exposure and unavailable evidence. If a decisive source cannot be read, mark the affected conclusion unassessed. Do not demand inaccessible private chain of thought.
+Read the original request, exact output or proposal, source revision, relevant contracts/authority, and enough direct evidence to check its claims. Do not trust the producer's summary as proof. Separate proposed, authorized, constructed, observed and accepted results. For historical review distinguish decision-time evidence from later observations. Record source/context limits; prefer an independent receiving context when available, otherwise label same-context review. Never infer private reasoning.
 
-## 2. Apply stable review obligations
+Treat concise inputs as a starting view, not complete reality. Follow original source locators or expand inquiry when omissions could affect judgment. If a decisive source is unavailable, mark the affected claim unassessed and identify the smallest useful observation.
 
-Check each dimension for the material decision; mark irrelevant dimensions not applicable with a brief reason, and distinguish unassessed from supported. Report findings, not ten elaborate mini-reviews. Scale depth with consequence and uncertainty.
+## 2. Perform routine broad review, or a focused review
 
-| Dimension | Required check |
-| --- | --- |
-| Objective fidelity | Preserve the actual requested accomplishment, beneficiary and constraints. Is the claimed end being replaced by an easier proxy? |
-| Problem framing | Distinguish observed deficiency, causal hypothesis, environment limitation and unresolved condition. Trace the owning mechanism before proposing a dependent fix. |
-| Evidence and currentness | Link consequential claims to exact sources; check supersession, scope, omitted/truncated evidence, and counterevidence. An absence in a partial view is not absence in reality. |
-| Method selection | Check fitness of the method to the uncertainty and commitment. Compare the nearest adequate direct procedure, including a cheaper discriminating observation when available. |
-| Method execution | Inspect observable use, omissions and departures from the selected method; do not infer an unrecorded mental process. Distinguish inadequate method from inadequate application, access or evidence. |
-| Alternatives | Check materially credible alternatives, including preservation or no change; distinguish a flawed argument for selection from proof that the selection was wrong. |
-| Developmental coherence | Trace the chosen increment to a concrete target-state difference and meaningful user outcome. Separate enabling work from realization, and product development from development of a reasoning procedure. |
-| Authority | Check the exact action and transition authorized. Finding, recommendation, delegation, review and merge/release/acceptance are distinct. |
-| Verification and calibration | Compare the actual claim and its acceptance conditions to like-for-like evidence. Source, delivery, use, outcome, learned method, independent benefit and release are distinct. Mark untested hypotheses rather than treating them as failed or verified. |
-| Continuation | Recheck current blockers, resolved decisions and remaining target differences; separate construction from qualification and independently warranted work from blocked transitions. |
+For every completed work-bearing output under an adopted routine-review policy (including routine fixes, plans, analyses, handoffs and no-change conclusions), perform a compact pass even when no error is suspected. Progress messages, raw tool results and pure review findings are not recursively reviewed outputs. Re-check adopted corrections and new substantive claims, then finish; do not start an endless reviewer-of-reviewer chain.
 
-## 3. Perform discriminating review operations
+For an ordinary output answer these six questions from evidence:
 
-For consequential strategic work, load [Strategic Review Operations](references/strategic-review-operations.md). Use its objective-displacement trace, developmental-trajectory/continuation review, method-application diagnosis, reasoning-coverage/rival-route reconstruction, accomplishment verification and recurrence-oriented return as relevant to the decision. The ten obligations remain stable; these procedures specify how to investigate them. Select only operations that can affect the decision. Preserve the strongest supported alternative and do not manufacture an objection.
+1. **Intent:** What was requested? Does the result actually satisfy it, or substitute a proxy?
+2. **Correctness and evidence:** Do the key claims match the source, scope and current revision? What consequential omission or counterexample is plausible?
+3. **Method and alternatives:** Was the approach fit for the task? Is there a credible materially better route?
+4. **Trajectory:** What changed for the beneficiary? What necessary condition remains, and is the proposed next action appropriate?
+5. **Authority:** Does the action stay within the granted scope and protected transitions?
+6. **Verification:** What is supported, unassessed or contradicted? Do not confuse implementation, checks, use, acceptance or qualification.
 
-Prefer review of consequential strategies, roadmaps, architecture commitments and closure/continuation decisions over routine contract or wording repair. A narrow correction can be valuable but is not by itself evidence of distinctive strategic capability.
+Return the supported judgment and relevant findings, even when there is no correction. Do not inflate a small review into a strategic analysis.
 
-## 4. Adjudicate material findings
+For a broad consequential review, cover these ten stable obligations: objective fidelity, problem framing, evidence/currentness, method selection, method execution, alternatives, developmental coherence, authority, verification/calibration and continuation. Mark material unassessed or inapplicable checks rather than inventing findings. For a specifically requested narrow review, apply the named method and state the limits of its coverage; a narrow pass is not a broad clearance.
 
-For each finding, cite the exact artifact passage and supporting or conflicting source (revision, location, and relevant excerpt or observed result). State the failed obligation, its concrete consequence, and the smallest warranted correction or decisive next observation. Preserve the strongest credible reading and explicitly identify when the original conclusion survives.
+Use [focused review methods](references/focused-review-methods.md) for an object-specific strategy, roadmap, architecture, execution/closure or reasoning-method review. Each section can be invoked directly or combined with the broad pass; no requirement to execute all methods. For demanding analysis use [strategic review operations](references/strategic-review-operations.md) selectively. Never load the entire repository or all reference materials by default.
 
-Classify findings in prose:
-- **Supported:** evidence warrants the checked claim at its stated scope; retain it.
-- **Defect:** a concrete contradiction, omitted material requirement, or unsupported inference affecting a decision. Distinguish a factual error from insufficient warrant.
-- **Risk/hypothesis:** credible mechanism or missing discriminator, not an observed defect.
-- **Unassessed:** missing evidence, unavailable context or genuinely reserved judgment prevents adjudication.
-- **Not applicable:** no material bearing on this object.
+## 3. Judge and improve
 
-Prioritize consequences, not counts. A critical protected transition or false completion claim can outweigh several minor issues. Do not invent numerical confidence, defects, mandatory alternatives, or a rewrite merely to fill a dimension. A qualified draft can correctly remain a hypothesis. A scoped successful review can return no correction. When a different specialist is necessary, request that bounded review rather than redoing every domain analysis.
+For each material finding cite the exact output passage and supporting or conflicting source, explain its consequence, preserve the strongest sound interpretation, and propose a correction or decisive observation. Distinguish supported judgments, defects, risks/hypotheses, unassessed claims and inapplicable checks. Minor errors can be corrected concisely; material strategic errors deserve substantive reconstruction.
 
-## 5. Return a review that can change action
+When the strategy or design is inadequate and evidence permits, **produce a usable better strategy**, not just advice to improve it. Preserve the legitimate outcome and protected constraints; reconstruct the missing transition, propose a concrete alternative or revised sequence, explain its mechanism and tradeoffs against the original, name the next bounded responsibility and acceptance/reconsideration conditions. Challenge the proposed improvement with the strongest relevant counterexample. If evidence is insufficient, offer a conditional improvement and name the discriminator instead of inventing certainty. If the original remains strongest, retain it. A review proposal is not a selected implementation or owner approval.
 
-Return:
-1. Object, baseline, governing intent, review context and evidence limits.
-2. Compact coverage of the ten dimensions; explain consequential non-applicable or unassessed checks.
-3. Material findings with evidence, consequence, correction/discriminator and any viable response; retained judgments and counterevidence.
-4. Recommended disposition: retain, revise, investigate, reopen, or defer within the explicit scope. The reviewer does not authorize the change or act as final adjudicator.
-5. State whether the next action changes. Separate any candidate recurring error mechanism from task-local facts; propose a conditional lesson only when the actual procedure, context, outcome and counterconditions can be attributed. Do not automatically update shared knowledge. Where the intended accomplishment is intellectual development, distinguish current artifact correction, reviewer-method development and producer-method development; state the specific operation, proposed reusable change if warranted, and next actual prospective application. Do not equate a successful correction or candidate registration with improved expertise.
+Use the appropriate existing domain/architectural, claim-reconciliation or repair-verification capability if its distinct responsibility is needed and available. Otherwise perform a bounded direct analysis and disclose limits; do not claim expert or execution evidence you lack. Own the usefulness of the review result rather than just handing back generic questions.
 
-## 6. Use and compare responsibly
+## 4. Return and close the review
 
-Invoke for material developmental judgments, not every patch. Use the same review object and evidence boundary when comparing with adaptive review. Freeze instructions before evidence-bearing comparison, preserve raw outputs, comparable resource budgets and tool/model settings, record actual context exposure, and adjudicate findings against original sources without relying on either reviewer. A retrospective or same-context comparison is useful for design, not an independent test of reliability. Record missed findings and unsupported objections as well as useful discoveries. Do not turn this resource into a mandatory router, approval policy, or claim of superior intelligence.
+Return the review object and checked scope, context identity (separate or same), retained judgments, findings with source and consequence, constructive revision if warranted, and a disposition: retain, revise, investigate, reopen or defer. Name the next action and any unassessed condition. Compact ordinary reviews can be one short paragraph. For consequential work explain coverage and the rationale for the better alternative.
+
+The receiving agent adjudicates findings, applies authorized corrections, and verifies the affected claims. Do not require agreement, invent disagreement, block unrelated work or authorize mutation, merge, release, or acceptance. Never convert unavailable review into a PASS. If an independent actor is unavailable, a disclosed same-context pass is a useful fallback, not an independent result.
+
+Develop the review or producer method only when actual recurrence or a decision-changing deficiency warrants it. Keep method changes distinct from task corrections and shared-knowledge admission. Compare methods in real work with matched source boundaries and frozen instructions only when the comparison changes a decision; preserve negative/null results and context/effort limits. A review obligation is a reliability mitigation, not a guarantee, an empirical error-rate claim, a universal product gate or a new router.
