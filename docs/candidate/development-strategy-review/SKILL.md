@@ -1,6 +1,6 @@
 ---
 name: development-strategy-review
-description: Review completed or proposed coding-agent work, strategies, roadmaps, architecture decisions, implementation reports and closure claims. Use directly for a broad review or a named focused review; under an owner-adopted routine-review policy invoke on every completed work-bearing output, without waiting for suspected error. Assess against original intent and evidence, preserve sound work, and develop a better feasible strategy or correction when warranted. Return source-linked findings and a constructive disposition, not approval or implementation authority.
+description: Review completed or proposed coding-agent work, strategies, roadmaps, architecture decisions, implementation reports and closure claims. Use directly for a broad or focused review, including reflexive review of intellectual resources and their developmental strategy; under an owner-adopted routine-review policy invoke on every completed work-bearing output, without waiting for suspected error. Assess against original intent and evidence, preserve sound work, and develop a better feasible strategy or correction when warranted. Return source-linked findings and a constructive disposition, not approval or implementation authority.
 ---
 
 # Development Strategy Review (candidate v3)
