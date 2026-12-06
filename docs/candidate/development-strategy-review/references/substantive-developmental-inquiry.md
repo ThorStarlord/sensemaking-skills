@@ -72,3 +72,27 @@ Where a local success might be mistaken for a larger accomplishment, or several 
 For a bounded API or evidence surface, independently derive the meaning from its producer and consumer contract. Distinguish authored/selected content, nested projection and transport limits, and the real-world conclusion sought. Example: each independently limited category can fit while its union exceeds the flat response bound; an untruncated response need not establish completeness of the real domain. Trace the actual omission and identity semantics, construct a countermodel to the contested inference, then select a scoped recovery or no change. Do not infer an architecture defect merely from a conservative coverage flag. Where actual demand for a broader interface is observed, derive its compatibility, continuation and state-identity obligations before committing. A direct source read may be sufficient for a local question.
 
 The [source-grounded developmental inquiry and two filled workpieces](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/research/developmental-tensions-and-intellectual-instruments.md) exercise these relations on the actual realization trajectory and product-outline source. Their results can be appropriated under changed conditions without repeating the old conclusion. Same-context source exercise, not independent comparative benefit. Stable review obligations preserve consequential questions; they do not make several shared-source judgments independent. Prefer materially distinct evidence or derivations when a common premise may be wrong, and retain agreement when supported.
+
+
+## 6. Develop a productive relation, not only a compensating control
+
+Where an explicit inquiry seeks the joint realization of desirable powers, ask
+which material conflict is intrinsic under the relevant conditions and which
+arises from the chosen representation, coupling, knowledge gap or constraint.
+Construct a changed arrangement that preserves the valuable accomplishment of
+each contribution and makes one contribution generate a better question,
+possibility or activity for the other. A stable compatibility obligation can
+identify which operand to hold fixed; a newly exposed source-sensitive
+obligation identifies a different operand worth varying. The first result
+remains useful. Specialized source understanding can then generate an
+evidence-preserving alternative rather than merely object to a proposed change.
+Do not turn the contrast into mandatory lanes, universal consensus, a new
+control or a claim of eliminated tradeoffs.
+
+The [productive synthesis workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/research/developmental-tensions-and-intellectual-instruments.md#5-productive-synthesis-change-the-relation-not-merely-the-allocation)
+exercises this on actual historical shared-identity/import-acquisition
+architecture and current source-literal/guard-hint contracts. Compare the
+direct, existing-method, compromise and regulatory alternatives on the
+specific decision. A joint construction can be intellectually worthwhile
+even when it retains an adequate product architecture. Later appropriation
+and independent improvement require their own observations.

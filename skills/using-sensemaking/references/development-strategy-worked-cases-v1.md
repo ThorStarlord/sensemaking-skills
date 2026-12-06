@@ -42,3 +42,39 @@ The [source-grounded inquiry and filled instruments](https://github.com/ThorStar
 **Contract workpiece:** when a decision depends on a bounded query or API, read selection/projection, delivery bounds and the receiving meaning from original source. Derive a counterexample separating these scopes. In the actual product-outline, independently bounded categories can yield more selected IDs than the flat envelope permits; all selected IDs can fit while semantic coverage is still unassessed. At limit 50 the reported historical candidate-enabled run selected 131 claims/171 relations, omitting 81/121; at 250 it selected 142/183, omitting zero. The flag coverage_complete is intentionally always false. Current source and docs agree. Retain the #1313 recovery note and do not introduce paging or alter coverage meaning without actual demand and a coherent consumer/identity contract. If a real consumer needs more records at the maximum, examine source retrieval versus a snapshot-bound continuation design. A different domain may require a different semantic ceiling.
 
 The present exercise is source-grounded, same-context intellectual construction with a real retained no-runtime-change decision; past executions were not rerun. Later use must reconstruct the new contract, not reproduce a recommendation. A direct source-reading route remains a serious alternative.
+
+
+## 7. Productive synthesis: reuse, selective independence and evidence-preserving evolution
+
+The [developed shared workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/research/developmental-tensions-and-intellectual-instruments.md#6-develop-instruments-a-and-b-together-an-architecture-workpiece-that-generates-the-next-discriminator)
+extends sections 3 and 6. In historical #1140/#1141, extraction of six shared
+workspace identity helpers preserved compatibility of selected actual payloads,
+but the initial runtime-load prediction failed. Trace the actual independent
+consumer: an eager Campaign import caused unrelated source-route acquisition.
+Deferring only that consumer's import preserved real use and enabled scoped
+source-route separation (historical run 46571725694; not rerun). Do not impose a
+global lazy-import rule, merge distinct Git contracts or claim timing.
+
+**Changed source case, actually inspected:** at 9c2f9219, committed and prospective
+source review keep local _MAX_LIMIT=250 literals; the guard-scenario extractor
+reads only local simple integer assignments and literal comparisons. For a
+simple guard comparing limit with 1 and that local bound, source-derived hints
+include 0, 1, 2, 249, 250, 251; importing only the bound loses the latter three
+under the stated rule. Historical source-sensitive comparison previously
+observed this kind of loss despite scoped fixed-target compatibility. The
+extractor also has its own 50 display cap and 250 request bound: equal names or
+values do not prove shared policy. Retain the current evidence-bearing
+representation. If a genuine shared-policy requirement emerges, compare local
+representation and exact-source static binding resolution under the preserved
+runtime and source-evidence contracts; no unverified runtime inference or
+mandatory extra lane. A change intentionally varying target context requires a
+different comparison. These are current source-derived contrasts and a
+prospective alternative, not fresh runtime executions.
+
+For the next actual architectural choice, preserve the intended relation,
+derive which question a previously adequate observation leaves open, and use
+that difference to construct the smallest viable changed arrangement. The
+existing fixed-target and source-context comparison lessons are the specific
+repertoire; direct reasoning is a serious alternative. This is a developed use
+of the existing dependency and contract workpieces, not a compulsory sequence,
+new approval gate or evidence of comparative effectiveness.
