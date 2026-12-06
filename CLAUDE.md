@@ -87,8 +87,18 @@ The active coding agent owns the top-level control loop (ADR 0013). Use
 - **Cognitive safeguards at consequential choices.** Apply the existing
   [AMS cognitive failure recognition and correction](skills/using-sensemaking/references/metareasoning-policy-v0.md#5b-cognitive-failure-recognition-and-correction-conditional)
   when goal fit, alternative coverage, omission cost, or a proposed terminal
-  stop is materially uncertain. Do not review every routine output or treat
-  the completion of a self-selected increment as exhaustion of owner scope.
+  stop is materially uncertain. Do not treat the completion of a
+  self-selected increment as exhaustion of owner scope.
+- **Completed-output review (owner decision, 2026-12-06).** Apply the
+  [local review obligation in AGENTS.md](AGENTS.md#local-completed-output-review-owner-decision-2026-12-06)
+  to every completed work-bearing coding-agent output, including routine
+  work. Load [Development Strategy Review v2](docs/candidate/development-strategy-review/SKILL.md)
+  directly. Use a compact review for ordinary outputs and deeper broad or
+  focused review for consequential judgments; prefer separate context,
+  disclose same-context fallback, reconcile and verify adopted corrections.
+  Record a short receipt (object, checked evidence, findings/retained result,
+  context and limits). This is not recursive review, a human approval gate,
+  automatic routing, or permission to bypass CI/authority.
 - **Validation is not closure.** Mechanical PASS makes an artifact eligible
   for semantic use; it does not prove the conclusion, work claim, or original
   finding is resolved.
