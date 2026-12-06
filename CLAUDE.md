@@ -93,8 +93,8 @@ The active coding agent owns the top-level control loop (ADR 0013). Use
   [local review obligation in AGENTS.md](AGENTS.md#local-completed-output-review-owner-decision-2026-12-06)
   to every completed work-bearing coding-agent output, including routine
   work. Load [Development Strategy Review v2](docs/candidate/development-strategy-review/SKILL.md)
-  directly. Use a compact review for ordinary outputs and deeper broad or
-  focused review for consequential judgments; prefer separate context,
+  directly. Give every covered output a compact broad pass, then deepen
+  with broad or focused review when warranted; prefer separate context,
   disclose same-context fallback, reconcile and verify adopted corrections.
   Record a short receipt (object, checked evidence, findings/retained result,
   context and limits). This is not recursive review, a human approval gate,
