@@ -465,7 +465,8 @@ def _outline_selection(
         "omitted_relation_total": relation_omitted,
         "note": (
             "Outline references omitted from the bounded top-level records are NOT ASSESSED, not absent; "
-            "rerun with a larger --limit (the CLI maximum is 250) to include them, or consult original sources."
+            "If --limit is below the CLI maximum of 250, increasing it may recover more records; "
+            "omissions can remain at the maximum. Consult original sources for remaining omissions."
             if claim_omitted or relation_omitted else
             "Outline references may not appear in the bounded top-level records; consult original sources."
         ),

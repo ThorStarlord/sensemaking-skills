@@ -1330,6 +1330,9 @@ operation cannot establish semantic coverage of the actual product, even when
 all selected records fit. This is distinct from `product_outline.truncated`,
 its omission counts and the separately bounded outer envelope. Increasing
 `--limit` can resolve record omissions, not establish semantic completeness.
+The 250-record maximum is a bound, not a guarantee of complete delivery.
+If the current limit is below 250, increasing it may recover more records;
+if omissions remain, including at the maximum, consult the original sources.
 
 No new reviewed knowledge schema, cache format or authority grant is needed.
 
