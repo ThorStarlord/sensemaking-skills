@@ -200,7 +200,11 @@ portable defaults:
    appropriate and report `NOT_RUN` accurately. This phase-specific
    exception does **not** apply to other repositories or release
    qualification.
-4. Under the owner's explicit local policy, **merge authorized PRs
+4. Apply the [local completed-output review obligation](../../AGENTS.md#local-completed-output-review-owner-decision-2026-12-06)
+   to the construction output before integration. Directly use the candidate;
+   record scope, context, source-linked findings or retained judgment and
+   unassessed conditions in the PR note. Reconcile adopted corrections.
+   Under the owner's explicit local policy, **merge authorized PRs
    promptly after a clean source/diff review without waiting for hosted
    CI**. Preserve actual GitHub protections, hosted CI and release gates;
    do not knowingly merge consequential dangerous failures or invent
