@@ -1,0 +1,111 @@
+name: Actual ADSR receiving delivery (#1285)
+on:
+  push:
+    branches:
+      - 'claude/adsr-receiving-delivery-20261206'
+permissions:
+  contents: read
+jobs:
+  actual-delivery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6a0a5c688d8fca34c8fcbc94d85e3308e09d3bea
+          path: framework
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ThorStarlord/auteur
+          ref: 52a90e6ccb6a72b77f4338d49a82d148241f2212
+          path: targets/auteur
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ThorStarlord/deepseek-harness
+          ref: db0821af0b50a4cfa41b85b64ef0ef9e03f78d9a
+          path: targets/deepseek-harness
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned framework source only
+        working-directory: framework
+        run: |
+          test "$(git rev-parse HEAD)" = "6a0a5c688d8fca34c8fcbc94d85e3308e09d3bea"
+          python -m pip install -e .
+      - name: Produce actual receiving packets for existing public targets
+        working-directory: framework
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C ../targets/auteur rev-parse HEAD)" = "52a90e6ccb6a72b77f4338d49a82d148241f2212"
+          test "$(git -C ../targets/deepseek-harness rev-parse HEAD)" = "db0821af0b50a4cfa41b85b64ef0ef9e03f78d9a"
+          sources=(
+            --include-skill-source using-sensemaking/SKILL.md
+            --include-skill-source using-sensemaking/references/adaptive-development-strategy-v1.md
+            --include-skill-source using-sensemaking/references/development-strategy-worked-cases-v1.md
+            --include-skill-source using-sensemaking/references/adaptive-guidance-v0.md
+            --include-skill-source using-sensemaking/references/context-software-products-v1.md
+          )
+          sensemaking-skills handoff --repo ../targets/auteur --package-skill \
+            --expected-source-ref 6a0a5c688d8fca34c8fcbc94d85e3308e09d3bea "${sources[@]}" \
+            --question "Receiving target: https://github.com/ThorStarlord/auteur at 52a90e6ccb6a72b77f4338d49a82d148241f2212. Re-warrant the actual Story Realization review/apply journey from STATUS.md and the prior source-grounded design. Separate a Windows JSON transport repair from journey completion and explicit author acceptance. Verify on disposable state only with separately granted execution authority. Framework workpiece: https://github.com/ThorStarlord/sensemaking-skills/blob/6a0a5c688d8fca34c8fcbc94d85e3308e09d3bea/docs/normal-use/2026-12-05-situated-development-strategy-reentry.md. Recheck current target before acting; this packet grants no write authority." \
+            --output "$RUNNER_TEMP/adsr-delivery/auteur" --json > "$RUNNER_TEMP/auteur.json"
+          sensemaking-skills handoff --repo ../targets/deepseek-harness --package-skill \
+            --expected-source-ref 6a0a5c688d8fca34c8fcbc94d85e3308e09d3bea "${sources[@]}" \
+            --question "Receiving target: https://github.com/ThorStarlord/deepseek-harness at db0821af0b50a4cfa41b85b64ef0ef9e03f78d9a. Re-warrant the existing Web client owner-session mobile journey under its actual UI review and access contracts. Inspect current assembled app where authorized; do not change network access or execution permissions merely to improve presentation. Framework workpiece: https://github.com/ThorStarlord/sensemaking-skills/blob/6a0a5c688d8fca34c8fcbc94d85e3308e09d3bea/docs/normal-use/2026-12-05-situated-development-strategy-reentry.md. Recheck current target before acting; this packet grants no write authority." \
+            --output "$RUNNER_TEMP/adsr-delivery/deepseek-harness" --json > "$RUNNER_TEMP/dsh.json"
+      - name: Inspect real packet bytes and receiving target bindings
+        working-directory: framework
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          source = "6a0a5c688d8fca34c8fcbc94d85e3308e09d3bea"
+          nominees = [
+              "using-sensemaking/SKILL.md",
+              "using-sensemaking/references/adaptive-development-strategy-v1.md",
+              "using-sensemaking/references/development-strategy-worked-cases-v1.md",
+              "using-sensemaking/references/adaptive-guidance-v0.md",
+              "using-sensemaking/references/context-software-products-v1.md",
+          ]
+          targets = [
+              ("auteur", "auteur.json", "52a90e6ccb6a72b77f4338d49a82d148241f2212"),
+              ("deepseek-harness", "dsh.json", "db0821af0b50a4cfa41b85b64ef0ef9e03f78d9a"),
+          ]
+          for name, stdout, ref in targets:
+              payload = json.loads((root / stdout).read_text(encoding="utf-8"))
+              packet = root / "adsr-delivery" / name
+              saved = json.loads((packet / "handoff.json").read_text(encoding="utf-8"))
+              assert saved == payload
+              assert (packet / "handoff.md").is_file()
+              assert payload["target"]["git"]["head"] == ref
+              assert f"https://github.com/ThorStarlord/{name}" in payload["question"]
+              assert payload["analysis_performed"] is False
+              assert payload["action_authorized"] is False
+              captured = payload["portable_skill_source"]
+              assert captured["status"] == "CAPTURED_SELECTED_PACKAGE_SOURCE"
+              assert captured["loaded_skill_identity"] == "NOT_OBSERVED"
+              assert captured["dependency_closure_established"] is False
+              assert captured["action_authorized"] is False
+              assert [d["path"] for d in captured["documents"]] == nominees
+              assert captured["total_bytes"] == sum(d["bytes"] for d in captured["documents"])
+              assert captured["total_bytes"] <= 128 * 1024
+              print(name, ref, captured["total_bytes"], "bytes")
+              for d in captured["documents"]:
+                  original = subprocess.check_output(["git", "show", source + ":skills/" + d["path"]])
+                  assert d["text"].encode("utf-8") == original, d["path"]
+                  assert d["sha256"] == hashlib.sha256(original).hexdigest()
+                  assert d["bytes"] == len(original)
+                  assert d["source_expectation"]["status"] == "MATCHES_COMMITTED_TREE", d["source_expectation"]
+                  print(d["path"], d["sha256"])
+              print("DELIVERY_OBSERVED", name, "no native load or target execution")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adsr-receiving-packets
+          path: ${{ runner.temp }}/adsr-delivery
+          retention-days: 14
