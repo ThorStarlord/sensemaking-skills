@@ -64,9 +64,7 @@ change that account. A richer source can be less accessible; a retained
 lesson can be unused; an unchanged package can become practically more
 capable with a new source tool. If a receiving result revises the original
 concept, develop the conceptual model instead of forcing a new feature.
-For a bounded adequate answer stop; for explicit sustained ontological
-development choose further inquiry by its substantive value, not a
-package or documentation quota.
+For a bounded adequate answer stop; for explicit or independently warranted sustained intellectual inquiry choose further work by the substantive value of its explanatory object, not a package or documentation quota. A review judgment, a developed explanation, a reusable operation and a situated accomplishment have different completion conditions. Derive a method when the explanation changes a useful operation; let practical work revise understanding; retain a worthwhile conceptual result without requiring implementation. Do not infer broad cognitive improvement or durable transfer from the authored explanation.
 
 ### Preservation-and-transformation contrast
 
