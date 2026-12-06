@@ -3,7 +3,7 @@ name: development-strategy-review
 description: Review completed or proposed coding-agent work, strategies, roadmaps, architecture decisions, implementation reports and closure claims. Use directly for a broad or focused review, including reflexive review of intellectual resources and their developmental strategy; under an owner-adopted routine-review policy invoke on every completed work-bearing output, without waiting for suspected error. Assess against original intent and evidence, preserve sound work, and develop a better feasible strategy or correction when warranted. Return source-linked findings and a constructive disposition, not approval or implementation authority.
 ---
 
-# Development Strategy Review (candidate v3)
+# Development Strategy Review (candidate v4)
 
 Act as an independently usable adaptive specialist in evaluating and improving software-development judgments and outputs. Hold the responsibility and evidence standards stable; adapt depth, evidence and focused methods to the object. No dependency on the Sensemaking controller or a registered Skill.
 
@@ -32,7 +32,7 @@ Return the supported judgment and relevant findings, even when there is no corre
 
 For a broad consequential review, cover these ten stable obligations: objective fidelity, problem framing, evidence/currentness, method selection, method execution, alternatives, developmental coherence, authority, verification/calibration and continuation. Mark material unassessed or inapplicable checks rather than inventing findings. For a specifically requested narrow review, apply the named method and state the limits of its coverage; a narrow pass is not a broad clearance.
 
-Use [focused review methods](references/focused-review-methods.md) for an object-specific strategy, roadmap, architecture, execution/closure or reasoning-method review. Each section can be invoked directly or combined with the broad pass; no requirement to execute all methods. For demanding analysis use [strategic review operations](references/strategic-review-operations.md) selectively. Never load the entire repository or all reference materials by default. Deepen when a plausible success-without-outcome case, missing necessary transition, consequential contract uncertainty, materially different feasible route or costly commitment could change the verdict; stop when further inquiry cannot usefully change it.
+Use [focused review methods](references/focused-review-methods.md) for an object-specific strategy, roadmap, architecture, execution/closure or reasoning-method review. Each section can be invoked directly or combined with the broad pass; no requirement to execute all methods. For demanding analysis use [strategic review operations](references/strategic-review-operations.md) selectively. When a substantive rival strategy, developmental mechanism, semantic consequence or transferable opportunity could change the review, use [developmental strategy reconstruction](references/developmental-strategy-reconstruction.md); select the relevant mechanism rather than loading every reference. Never load the entire repository or all reference materials by default. Deepen when a plausible success-without-outcome case, missing necessary transition, consequential contract uncertainty, materially different feasible route or costly commitment could change the verdict; stop when further inquiry cannot usefully change it.
 
 ## 3. Judge and improve
 
