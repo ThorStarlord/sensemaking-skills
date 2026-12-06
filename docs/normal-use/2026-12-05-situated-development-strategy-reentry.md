@@ -79,7 +79,7 @@ At framework [6a0a5c68](https://github.com/ThorStarlord/sensemaking-skills/commi
 | Auteur | `52a90e6ccb6a72b77f4338d49a82d148241f2212` | 50,958 |
 | DeepSeek Harness | `db0821af0b50a4cfa41b85b64ef0ef9e03f78d9a` | 50,958 |
 
-For **each** packet, the actual JSON identified the intended target HEAD, all five exact nominated documents, byte-for-byte comparison with Git blobs, SHA-256, file sizes and `MATCHES_COMMITTED_TREE` source comparison. The saved JSON equaled the JSON returned by the command, and the Markdown existed. The captured source explicitly reported `loaded_skill_identity: NOT_OBSERVED`, no dependency closure, no authorization and no analysis performed. Selected document hashes, observed in the job log:
+For **each** packet, the actual JSON identified the intended target HEAD, all five exact nominated documents, byte-for-byte comparison with Git blobs, SHA-256, file sizes and `MATCHES_COMMITTED_TREE` source comparison. The saved JSON equaled the JSON returned by the command, and the Markdown existed. The captured source explicitly reported `loaded_skill_identity: NOT_OBSERVED`, no dependency closure and no authorization; the overall payload separately reported `analysis_performed: false`. Selected document hashes, observed in the job log:
 
 | Document (under using-sensemaking/) | SHA-256 |
 | --- | --- |
