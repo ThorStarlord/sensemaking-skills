@@ -1,10 +1,10 @@
-# Focused review methods (candidate v2)
+# Focused review methods
 
 Each method is an independently usable intellectual procedure. Use it directly by name or within the broad review. Start with the original intent, exact object, source/authority and evidence limits; end with a source-linked judgment, concrete improvement where warranted and scope limits. The examples are illustrative, not proof of reliability. Do not run all methods on every output.
 
 ## Strategy and alternatives review
 
-Object: a proposed development direction or consequential choice. Reconstruct the target, actual state, limiting condition and selected causal mechanism. Compare at least the strongest credible competing route where one exists, including doing less or preserving the original. Vary the mechanism or binding constraint, not merely the magnitude of the same intervention. Ask what result could make the choice wrong; check costs, downstream effects, feasibility and authority. If the proposal is inadequate, construct a replacement or narrower route with a defensible rationale, next action and reconsideration conditions. If the original is adequate, retain it.
+Object: a proposed development direction or consequential choice. Reconstruct the target, actual state, limiting condition and selected causal mechanism. Compare at least the strongest credible competing route where one exists, including doing less or preserving the original. Vary the mechanism or binding constraint, not merely the magnitude of the same intervention. Ask what result could make the choice wrong; check costs, downstream effects, feasibility and authority. If the proposal is inadequate, construct a replacement or narrower route with a defensible rationale, next action and reconsideration conditions. If the original is adequate, retain it; a separate worthwhile prospective development may still be constructed. When substantive rivals or their conditions are unclear, use the mechanism contrasts and reconstructions in [developmental strategy reconstruction](developmental-strategy-reconstruction.md).
 
 Example: a plan to add orchestration because a product journey is incomplete may be weaker than exercising and repairing that existing journey. Establish whether orchestration is actually the limiting condition before recommending either.
 

@@ -40,7 +40,7 @@ When an ontology concept changes a consequential judgment, identify the exact qu
 | Product state, alternatives, commitments and future options | `docs/semantic-architecture/developmental-trajectory-reasoning-ontology.md` |
 | Sustained reciprocal development and authority | `docs/adr/0038-long-horizon-adaptive-strategic-development.md`; `docs/adr/0035-sensemaking-continuous-learning.md` |
 
-Provenance: aligned to the shared ontology and ADRs at [644562d1](https://github.com/ThorStarlord/sensemaking-skills/tree/644562d128adf598314a5771b28c5b185e556782/docs/semantic-architecture). This specialization adds no canonical ontology predicates, registry, runtime, permission or empirical claim. A disagreement that changes a decision warrants explicit reconciliation, not silently replacing the user's intended meaning.
+Provenance: aligned to the shared ontology and ADRs at [644562d1](https://github.com/ThorStarlord/sensemaking-skills/tree/644562d128adf598314a5771b28c5b185e556782/docs/semantic-architecture). This specialization adds no canonical ontology predicates, registry, runtime, permission or empirical claim. A disagreement that changes a decision warrants explicit reconciliation, not silently replacing the user's intended meaning. When rival meanings would select different work or claims, apply [semantic consequence reasoning](developmental-strategy-reconstruction.md#4-semantic-consequence-reasoning) to derive their practical consequences and find a separating case.
 
 ## 4. From shared meaning to usable methodology
 
