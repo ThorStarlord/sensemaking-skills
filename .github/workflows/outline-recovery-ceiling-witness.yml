@@ -1,0 +1,73 @@
+name: Actual outline recovery ceiling witness
+on:
+  push:
+    branches:
+      - 'claude/outline-recovery-ceiling-witness-20261206'
+permissions:
+  contents: read
+jobs:
+  actual-outline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ad9f91d6dcef36c712f2204ef4d66d9630056adc
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compare actual repository outline before and after
+        shell: bash
+        run: |
+          set -euo pipefail
+          for label in before after; do
+            if [ "$label" = before ]; then
+              expected="4d25de12f63e14cfb1e6976d1947b29c7438b064"
+            else
+              expected="ad9f91d6dcef36c712f2204ef4d66d9630056adc"
+            fi
+            git checkout --detach "$expected"
+            test "$(git rev-parse HEAD)" = "$expected"
+            python -m pip install -e .
+            for bound in 50 250; do
+              sensemaking-skills semantic workspace-query --repo . --ref "$expected" \
+                --operation product-outline --include-candidates --limit "$bound" \
+                --index-dir "$RUNNER_TEMP/outline-index-$label" --json \
+                > "$RUNNER_TEMP/outline-$label-$bound.json"
+            done
+          done
+      - name: Inspect like-for-like counts and returned guidance
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          for bound in (50, 250):
+              before, after = [json.loads((root / f"outline-{label}-{bound}.json").read_text(encoding="utf-8"))
+                               for label in ("before", "after")]
+              assert before["target_ref"] == "4d25de12f63e14cfb1e6976d1947b29c7438b064"
+              assert after["target_ref"] == "ad9f91d6dcef36c712f2204ef4d66d9630056adc"
+              left, right = before["product_outline"], after["product_outline"]
+              lc, rc = left["envelope_reference_coverage"], right["envelope_reference_coverage"]
+              assert {k:v for k,v in lc.items() if k!="note"} == {k:v for k,v in rc.items() if k!="note"}
+              for field in ("coverage_complete", "truncated", "omitted_counts", "total_counts"):
+                  assert left[field] == right[field], field
+              assert left["coverage_complete"] is False
+              assert right["coverage_complete"] is False
+              assert before["truncated"] == after["truncated"]
+              for field in ("claims", "relations"):
+                  assert [r["id"] for r in before[field]] == [r["id"] for r in after[field]]
+              omitted = rc["omitted_claim_total"] or rc["omitted_relation_total"]
+              if omitted:
+                  assert "rerun with a larger --limit" in lc["note"]
+                  assert "If --limit is below the CLI maximum of 250" in rc["note"]
+                  assert "omissions can remain at the maximum" in rc["note"]
+              else:
+                  assert lc["note"] == rc["note"]
+              print(f"LIMIT={bound} CLAIMS={rc['selected_claim_total']} RELATIONS={rc['selected_relation_total']} OMITTED_CLAIMS={rc['omitted_claim_total']} OMITTED_RELATIONS={rc['omitted_relation_total']} TRUNCATED={after['truncated']}")
+              print("BEFORE:", lc["note"])
+              print("AFTER:", rc["note"])
+          print("ACTUAL_OUTLINE_COMPARISON_PASS: same actual record identities, counts and flags; guidance only")
+          PY
