@@ -1,6 +1,6 @@
 # Strategic review operations
 
-Use these operations to turn a review obligation into a discriminating inquiry. Select the smallest combination that can change the actual decision. Do not prescribe these as sequential stages, fill a template mechanically, or replace domain specialists. A supported decision with no revision is a useful result.
+Use these operations to turn a review obligation into a discriminating inquiry. Select the smallest combination that can change the actual decision or develop the independently warranted intellectual object. An adequate verdict may close evaluation without closing a separately authorized [substantive inquiry](substantive-developmental-inquiry.md). Do not prescribe these as sequential stages, fill a template mechanically, or replace domain specialists. A supported decision with no revision is a useful result.
 
 ## 1. Objective-displacement trace
 

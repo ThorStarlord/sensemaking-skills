@@ -1,6 +1,6 @@
 # Capability and Skill Design v1
 
-**Use when:** the user asks what Skills are, what a skill system is becoming, how to create a robust Skill, how to integrate capabilities, whether to create a domain specialization, or how to develop a genuinely new intellectual competency. Also use when sustained work or prospective inquiry reveals a concrete opportunity for a substantial, reusable accomplishment, including beyond an adequate existing competency. Skip for a straightforward patch or ordinary method use.
+**Use when:** the user asks what Skills are, what a skill system is becoming, how intellectual or developmental phenomena are constituted or transformed, how to create a robust Skill, how to integrate capabilities, whether to create a domain specialization, or how to develop a genuinely new intellectual competency. Also use when sustained work or prospective inquiry reveals a concrete opportunity for a substantial, reusable accomplishment, including beyond an adequate existing competency. Skip for a straightforward patch or ordinary method use.
 
 **Accomplishment:** for an ontological inquiry, develop a consequential shared distinction, explanation or conceptual model of intellectual resources, powers and development; for a capability-design task, construct a defensible capability architecture and a substantive resource or prototype as warranted. Understanding, design and authorized construction are independently valuable outcomes. Do not substitute a flagship competency or an implementation decision for an explicitly requested deeper ontology. This is a compound intellectual inquiry/design resource under the active using-sensemaking controller, not a new Skill ID, mandatory template, router, or permission to modify packages, train models or publish. It works without the framework repository. The framework's [unified Skill System ontology v2](../../../docs/semantic-architecture/skill-system-ontology-v2.md) deepens the v1 shared meaning agreement; the following is its practical portable application.
 
@@ -64,9 +64,7 @@ change that account. A richer source can be less accessible; a retained
 lesson can be unused; an unchanged package can become practically more
 capable with a new source tool. If a receiving result revises the original
 concept, develop the conceptual model instead of forcing a new feature.
-For a bounded adequate answer stop; for explicit sustained ontological
-development choose further inquiry by its substantive value, not a
-package or documentation quota.
+For a bounded adequate answer stop; for explicit or independently warranted sustained intellectual inquiry choose further work by the substantive value of its explanatory object, not a package or documentation quota. A review judgment, a developed explanation, a reusable operation and a situated accomplishment have different completion conditions. Derive a method when the explanation changes a useful operation; let practical work revise understanding; retain a worthwhile conceptual result without requiring implementation. Do not infer broad cognitive improvement or durable transfer from the authored explanation.
 
 ### Preservation-and-transformation contrast
 
