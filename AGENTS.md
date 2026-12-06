@@ -52,14 +52,16 @@ or returning it to the owner, including routine patches, analysis, plans,
 handoffs, no-change and closure claims. Do not wait for suspected error.
 Load the [Development Strategy Review candidate v2](docs/candidate/development-strategy-review/SKILL.md)
 directly from this repository (no installation or registered ID required).
-Use its compact pass for routine work, deeper broad or focused methods when
-consequences demand them. Prefer a separate review context when available;
+Give every covered output the compact broad pass; deepen with broad or
+focused methods when consequences demand them. A focused-only review does
+not substitute for this baseline. Prefer a separate review context when available;
 otherwise perform and disclose a same-context pass. Return supported work,
 source-linked defects and a concrete improved proposal when warranted;
 reconcile findings and verify adopted corrections. Review before merging
 when a construction result is the object, without replacing existing
 source/diff verification or protections. If review is unavailable, explicitly
-record NOT_REVIEWED, never a PASS. No recursive review of pure review findings,
+record NOT_REVIEWED and treat the affected result as provisional, never a
+PASS or verified closure. Continue independently warranted work. No recursive review of pure review findings,
 raw tool results or progress messages. Record a compact review receipt in
 the existing PR, handoff or response; no new artifact required.
 
