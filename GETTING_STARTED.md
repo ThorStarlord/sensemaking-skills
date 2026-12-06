@@ -299,14 +299,16 @@ sensemaking-skills handoff --repo /path/to/target --package-skill \
   --include-skill-source using-sensemaking/references/development-strategy-worked-cases-v1.md \
   --include-skill-source using-sensemaking/references/adaptive-guidance-v0.md \
   --include-skill-source using-sensemaking/references/context-software-products-v1.md \
-  --question "What development approach and next useful outcome fit the actual project?" \
+  --question "Receiving target: REPOSITORY_LOCATOR at TARGET_COMMIT. What development approach and next useful outcome fit the actual project? Recheck source and authority." \
   --output /path/to/handoff
 ```
 
 This is a selected initial repertoire, not automatic method selection or
 complete dependency closure. Substitute actual paths and full source commit;
 check the source comparison, selected bytes and limitations in the delivered
-handoff, and provide the actual target locator and authority. Read additional
+handoff. Supply the receiving repository locator and full target commit in the
+question or separately, together with the actual receiving authority; this
+text does not authorize execution. Read additional
 warranted references and original target evidence separately. Direct reading
 of the pinned framework source is also valid. No installation, native load,
 execution authority or practical benefit follows merely from the command.
