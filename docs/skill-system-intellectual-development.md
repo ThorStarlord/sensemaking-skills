@@ -930,3 +930,7 @@ conceptual and original authored results; do not infer durable
 mastery, independent benefit, host loading, new install mechanism,
 target mutation or knowledge admission. A substantive practice can
 develop the repertoire without requiring another Skill identity.
+
+### Specialization and reliable adaptive expertise (2026-12-06)
+
+Develop the dependable exercise of bounded intellectual responsibilities as a complement to generative, adaptive and developmental powers. A specialized package can use constrained adaptive reasoning; a stable procedure is not in itself correct, and a varied procedure is not necessarily erroneous. Differentiate an observed consequential error mechanism, stabilize the review obligations, exercise a candidate in real work, compare against a strong adaptive treatment, correct and integrate only what earns a distinct role. See [ADSR reliability development](adaptive-developmental-strategy-reasoning.md#reliability-and-specialization-first-development-2026-12-06) and the [actual review](normal-use/2026-12-06-development-strategy-review.md). This is a developmental direction within the existing thesis, not four new subsystems or a mandatory review phase.
