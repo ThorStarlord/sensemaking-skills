@@ -292,16 +292,16 @@ For a receiving agent without access to the framework's local Skill paths,
 use the existing package-source handoff from the intended framework checkout:
 
 ```bash
-sensemaking-skills handoff --repo /path/to/target --package-skill \\
-  --expected-source-ref FULL_FRAMEWORK_COMMIT \\
-  --include-skill-source using-sensemaking/SKILL.md \\
-  --include-skill-source using-sensemaking/references/adaptive-development-strategy-v1.md \\
-  --include-skill-source using-sensemaking/references/development-strategy-worked-cases-v1.md \\
-  --include-skill-source using-sensemaking/references/adaptive-guidance-v0.md \\
-  --include-skill-source using-sensemaking/references/context-software-products-v1.md \\
-  --question "What development approach and next useful outcome fit the actual project?" \\
+sensemaking-skills handoff --repo /path/to/target --package-skill \
+  --expected-source-ref FULL_FRAMEWORK_COMMIT \
+  --include-skill-source using-sensemaking/SKILL.md \
+  --include-skill-source using-sensemaking/references/adaptive-development-strategy-v1.md \
+  --include-skill-source using-sensemaking/references/development-strategy-worked-cases-v1.md \
+  --include-skill-source using-sensemaking/references/adaptive-guidance-v0.md \
+  --include-skill-source using-sensemaking/references/context-software-products-v1.md \
+  --question "What development approach and next useful outcome fit the actual project?" \
   --output /path/to/handoff
-````
+```
 
 This is a selected initial repertoire, not automatic method selection or
 complete dependency closure. Substitute actual paths and full source commit;
