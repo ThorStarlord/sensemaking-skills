@@ -1,4 +1,4 @@
-# Focused review methods (candidate v2)
+# Focused review methods
 
 Each method is an independently usable intellectual procedure. Use it directly by name or within the broad review. Start with the original intent, exact object, source/authority and evidence limits; end with a source-linked judgment, concrete improvement where warranted and scope limits. The examples are illustrative, not proof of reliability. Do not run all methods on every output.
 
