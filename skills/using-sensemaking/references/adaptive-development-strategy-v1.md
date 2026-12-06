@@ -85,6 +85,8 @@ Partition a contested approach by its **commitment boundaries and discriminating
 
 Generate a project-specific strategy if familiar approaches cannot meet an actual constraint. Identify the limitation, adapt/recombine mechanisms, articulate why this could help, apply within authority. Keep invented names descriptive and benefits conditional; use [Capability and Skill Design](capability-and-skill-design-v1.md) for a warranted reusable method. A competent direct agent remains a credible alternative.
 
+When a consequential strategy is vulnerable to proxy success, scope omission or stale commitments, apply a **prospective outcome-and-boundary trace** before choosing the next transition. Name the actual beneficiary accomplishment, the necessary change, the selected intervention and the observation that would establish the accomplishment. Construct one credible counterexample in which the intervention succeeds but the intended accomplishment does not; distinguish a legitimate enabling increment from displacement of the end. Derive any decision-changing boundary conditions from the actual contracts or affected actors; vary the relevant mechanism, user, scope or time instead of inventing additional alternatives. Revise the choice or acceptance evidence only if the trace changes a material judgment. Where the original choice survives, retain it. This is a selectable producer operation, not a separate review gate or evidence of improved reliability.
+
 Translate choice into next useful product state, bounded responsibility, relevant acceptance and stop/revisit condition. Build via [portable construction](portable-construction-loop-v1.md) when authorized; no extra methodology gate.
 
 ## 5. Beginner-first, expert-capable
