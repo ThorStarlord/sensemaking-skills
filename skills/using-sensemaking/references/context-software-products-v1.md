@@ -18,6 +18,10 @@ asserting behavior. Do not import this repository's build/test policy.
 - **Reversible slice vs irreversible commitment:** cheap useful construction
   can yield evidence; protect migration, deployment and release separately.
 
+## Choose a fitting development approach
+
+When project conditions change the route, use [Adaptive Developmental Strategy Reasoning](adaptive-development-strategy-v1.md). Distinguish product goal, strategy, lifecycle and practice. Compare mechanisms, not methodology labels; do not import this repo's local process or infer strategy from the user's expertise alone.
+
 ## Develop a real change
 
 Name the beneficiary's current obstacle, concrete desired behavior and

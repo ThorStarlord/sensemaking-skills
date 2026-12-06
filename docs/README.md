@@ -27,6 +27,7 @@ A fresh maintainer or agent should normally need only this spine:
 | Product/authority model | [`product-strategy.md`](product-strategy.md), [`adr/0029-current-product-boundary.md`](adr/0029-current-product-boundary.md), [`adr/0031-persistent-semantic-stewardship.md`](adr/0031-persistent-semantic-stewardship.md), [`adr/0038-long-horizon-adaptive-strategic-development.md`](adr/0038-long-horizon-adaptive-strategic-development.md) |
 | Long-term semantic knowledge architecture and plan | [`persistent-semantic-stewardship-plan.md`](persistent-semantic-stewardship-plan.md) (implementation roadmap, not shipped functionality) |
 | Bounded product realization (current self-development program) | [Realization roadmap](sensemaking-product-realization-roadmap.md), [target model](sensemaking-product-realization-model.md), [developmental architecture](sensemaking-developmental-architecture.md) |
+| Software development strategy | [Competency](adaptive-developmental-strategy-reasoning.md), [portable method](../skills/using-sensemaking/references/adaptive-development-strategy-v1.md) |
 | Operations / qualification | [`operations-runbook.md`](operations-runbook.md) |
 | Commands | [`cli-reference.md`](cli-reference.md) |
 

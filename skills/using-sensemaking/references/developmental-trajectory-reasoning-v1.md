@@ -8,6 +8,8 @@ Use DTR when future capability states, the route toward them, a shared enabler, 
 
 A developmental landscape is the decision-relevant view of possible and actual states, paths, enabling conditions and their changing relationships. It is not a separate persistent entity. The selected trajectory is only one part of it. Prior possibilities remain defeasible, not instructions.
 
+When routes imply materially different software development approaches, use [Adaptive Developmental Strategy Reasoning](adaptive-development-strategy-v1.md) for domain-specific strategy, goal/means logic, lifecycle and practice comparison. DTR owns temporal consequences and conditions; the reference does not introduce a second route selector.
+
 ## Reason from both ends and across paths
 
 Use the smallest useful combination of the following intellectual moves (not phases):

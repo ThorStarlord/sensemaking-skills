@@ -36,7 +36,7 @@ and deepen the context only where it adds real substance.
 
 Use a lens with a concrete target and an output from an
 [integrated experience](integrated-capability-experiences-v1.md), or in a
-standalone specialist inquiry. Develop further context only when an
+standalone specialist inquiry. For consequential software development-strategy decisions, use [Adaptive Developmental Strategy Reasoning](adaptive-development-strategy-v1.md). Develop further context only when an
 established class of worthwhile work or actual domain limitation warrants it.
 Use authentic source examples; distinguish general expertise, local facts,
 observed behavior, speculation and authority. Transfer a mechanism across

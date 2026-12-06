@@ -51,7 +51,7 @@ change the decision. For clear bounded work, zero explicit policy layers is vali
 
 ## 2. Use the lightest process that preserves the invariants
 
-The doctrine does not change with task size. The ceremony can.
+The doctrine does not change with task size. The ceremony can. User expertise shapes scaffolding; project conditions shape the actual development approach. When the latter is consequentially open, use [Adaptive Developmental Strategy Reasoning](adaptive-development-strategy-v1.md). A beginner facing irreversible change needs accessible explanations, not weaker safeguards.
 
 ```text
 clear + local + low consequence + one context
