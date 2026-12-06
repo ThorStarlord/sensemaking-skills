@@ -3,14 +3,18 @@
 **Role:** conditional intellectual method within the existing `using-sensemaking`
 controller and Adaptive Metareasoning System (AMS). Design or adapt a reusable
 way of reasoning when available methods do not adequately address a consequential
-question or when a genuinely new combination could improve the decision.
+question, or when a substantive new opportunity or combination could enable a
+worthwhile accomplishment.
 This is not a new public Skill, automatic method selector, learning engine,
 mandatory reflective stage, qualification gate, or permission to rewrite Skills.
 
 **Load when:** the owner explicitly requests intellectual method development,
-a consequential unfamiliar inquiry needs a better procedure, or actual experience
-reveals a material limitation in how methods are selected or combined. Skip when
-a known procedure or ordinary direct work is sufficient. A new product feature,
+a consequential unfamiliar inquiry needs a better procedure, actual experience
+reveals a material limitation in how methods are selected or combined, or a
+concrete prospective opportunity could enable a worthwhile new intellectual
+accomplishment even when an existing method is adequate. Skip when
+a known procedure or ordinary direct work is sufficient for the intended work
+and no distinct worthwhile developmental opportunity warrants pursuit. A new product feature,
 new tool or more extensive evidence is not necessarily a new intellectual method.
 
 For whole-competency or Skill-system design, rather than a new single method or a method adaptation, use [Capability and Skill Design](capability-and-skill-design-v1.md). It distinguishes which intellectual powers, domain resources, practical conditions and composition should change. The two instruments can complement each other; neither replaces observed-friction maintenance.
