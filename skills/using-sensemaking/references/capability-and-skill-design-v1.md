@@ -283,6 +283,7 @@ This is different from requiring four invocations. A single agent may carry all 
 
 A serious intellectual resource should help the agent perform work it otherwise finds difficult. Develop:
 - substantive distinctions and causal/constitutive mechanisms;
+- an intelligible conceptual foundation where shared meaning changes actual work: specialize existing authoritative ontology, provide portable operative distinctions when standalone use matters, and point to current governing sources for consequential reconciliation; do not require a separate ontology file or duplicate definitions for a simple procedure;
 - transferable intellectual instruments that produce concrete results;
 - a domain's important non-equivalent cases and expertise when the capability depends on them;
 - worked examples with real inputs, decisions and limitations, including a strong counterexample;
