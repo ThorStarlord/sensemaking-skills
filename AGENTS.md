@@ -28,7 +28,7 @@
 
 ## Current product authority
 
-[ADR 0038](docs/adr/0038-long-horizon-adaptive-strategic-development.md) ratifies Long-Horizon Adaptive Strategic Development and reciprocal domain/cognitive development, with software products the flagship practical priority and ADR 0037's domain-general foundation retained. ADRs 0029 and 0034 still govern engineering implementation and external permissions. Read the [integrated lifecycle](skills/using-sensemaking/references/long-horizon-strategic-development-v1.md) for sustained work. Maintain adequate semantic understanding and consider attributable method learning proportionately, with explicit knowledge-edit authority; do not force a full procedure on local tasks or claim empirical benefit from artifact volume.
+[ADR 0038](docs/adr/0038-long-horizon-adaptive-strategic-development.md) ratifies Long-Horizon Adaptive Strategic Development and reciprocal domain/cognitive development, with software products the flagship practical priority and ADR 0037's domain-general foundation retained. ADRs 0029 and 0034 still govern engineering implementation and external permissions. Read the [integrated lifecycle](skills/using-sensemaking/references/long-horizon-strategic-development-v1.md) for sustained work. Maintain adequate semantic understanding and consider attributable method learning proportionately, with explicit knowledge-edit authority. In sustained development, also recognize and pursue substantive prospective intellectual-development opportunities within delegated scope using the existing integrated lifecycle and method/competency design resources, not only responses to observed errors; do not force a full procedure on local tasks or claim empirical benefit from artifact volume.
 
 ## Current construction orientation
 
@@ -50,7 +50,7 @@ this repo's no-local-unit-tests or prompt-merge policy to other targets.
 Review every completed coding-agent work-bearing output before relying on it
 or returning it to the owner, including routine patches, analysis, plans,
 handoffs, no-change and closure claims. Do not wait for suspected error.
-Load the [Development Strategy Review candidate v2](docs/candidate/development-strategy-review/SKILL.md)
+Load the [Development Strategy Review candidate](docs/candidate/development-strategy-review/SKILL.md)
 directly from this repository (no installation or registered ID required).
 Give every covered output the compact broad pass; deepen with broad or
 focused methods when consequences demand them. A focused-only review does
