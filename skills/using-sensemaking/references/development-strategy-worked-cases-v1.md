@@ -24,6 +24,10 @@ If isolation is impossible, reconsider. If the desired outcome is uncertain, inq
 
 The lesson is conditional: cheap decisive observation of a causal premise can outrank a dependent build. For a straightforward reversible source correction that observation is unnecessary; an intrinsically useful reversible build can dominate when cheaper inquiry cannot resolve the uncertainty. This is not a statistical method comparison.
 
-## 4. Receiving practice
+## 4. Situated strategy in two real receiving projects
+
+[Source-grounded receiving designs at pinned revisions](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-05-situated-development-strategy-reentry.md) apply the existing repertoire to Auteur's working Realization review/apply journey and DeepSeek Harness's owner-facing mobile experience. Both favor useful receiving slices over speculative new architecture; they differ in the protected boundary (authorial acceptance versus caller/access/execution) and actual evidence required. The designs include source traces, rival routes, bounded implementation proposals, acceptance and reconsideration. They are real source-based intellectual results, not executed external implementations or independent cognitive qualification. Read only when the analogy changes the current decision; target-specific policies remain local.
+
+## 5. Receiving practice
 
 Use the method on a real authorized product task, not necessarily another campaign. Recover current source/target/authority. Compare two materially different routes when a choice matters. Name the evidence that favors the route, produce a worthwhile design, build, correction or justified no-change, and verify as appropriate. On later return check whether prior conditions and lesson still apply; accept, adapt or reject. Countercases: feature list mistaken for product outcome; supposedly reversible action changes persisted data; feedback measures a proxy; project-specific workaround treated as a universal law. The framework's [initial workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-05-adaptive-development-strategy.md) is provenance, not required input.

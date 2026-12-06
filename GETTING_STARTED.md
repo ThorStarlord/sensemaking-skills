@@ -268,6 +268,49 @@ prior receipt where applicable. Inspect the handoff's source comparison and
 limitations before use; acquire other warranted references separately. No
 host installation, native load or useful result follows merely from delivery.
 
+### Choose a development approach that fits the project
+
+You need not choose a methodology in advance. When the way to develop the
+product itself could materially affect the outcome, ask for an adaptive
+strategy (not a fixed workflow):
+
+> Use using-sensemaking on this repository. Help me realize the intended
+> product outcome under its actual constraints. Compare meaningfully different
+> development approaches, choose and compose them where useful, preserve the
+> necessary contracts and authority boundaries, and identify the next useful
+> result and its acceptance evidence. If authorized to implement, continue
+> through real construction and adapt the approach when evidence changes it.
+> Explain important choices in ordinary language; do not ask me to select an
+> SDLC or methodology label unnecessarily.
+
+See [Adaptive Developmental Strategy Reasoning](skills/using-sensemaking/references/adaptive-development-strategy-v1.md)
+and [worked cases](skills/using-sensemaking/references/development-strategy-worked-cases-v1.md).
+Skip the comparison for clear bounded work. Project conditions shape the
+engineering approach; user expertise shapes explanation and scaffolding.
+
+For a receiving agent without access to the framework's local Skill paths,
+use the existing package-source handoff from the intended framework checkout:
+
+```bash
+sensemaking-skills handoff --repo /path/to/target --package-skill \
+  --expected-source-ref FULL_FRAMEWORK_COMMIT \
+  --include-skill-source using-sensemaking/SKILL.md \
+  --include-skill-source using-sensemaking/references/adaptive-development-strategy-v1.md \
+  --include-skill-source using-sensemaking/references/development-strategy-worked-cases-v1.md \
+  --include-skill-source using-sensemaking/references/adaptive-guidance-v0.md \
+  --include-skill-source using-sensemaking/references/context-software-products-v1.md \
+  --question "What development approach and next useful outcome fit the actual project?" \
+  --output /path/to/handoff
+```
+
+This is a selected initial repertoire, not automatic method selection or
+complete dependency closure. Substitute actual paths and full source commit;
+check the source comparison, selected bytes and limitations in the delivered
+handoff, and provide the actual target locator and authority. Read additional
+warranted references and original target evidence separately. Direct reading
+of the pinned framework source is also valid. No installation, native load,
+execution authority or practical benefit follows merely from the command.
+
 ## Choose how much Sensemaking you need
 
 You do not need to create a Campaign for every task. The coding agent should use the lightest process that preserves the required engineering invariants.
