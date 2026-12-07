@@ -374,7 +374,7 @@ def selected_committed_sources(target: Path, addresses: tuple[str, ...]) -> dict
         revision, sep, path = address.partition(":")
         if (not sep or not re.fullmatch(r"[0-9a-f]{40}", revision)
                 or not path.endswith(".md") or len(path) > 240
-                or any(not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", part)
+                or any(part in (".", "..") or not re.fullmatch(r"[A-Za-z0-9_.-]+", part)
                        for part in path.split("/"))):
             raise ValueError("resume-source must name a full lowercase commit ID and literal relative Markdown path")
         nominations.append((revision, path))
