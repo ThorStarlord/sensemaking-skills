@@ -95,6 +95,7 @@
     </div>
     <div class="identity" aria-label="Source identity">
       <strong id="repoLabel">Repository identity</strong>
+      <div>View source revision: <span id="viewSourceLabel"></span></div>
       <div>Indexed revision: <span id="indexedLabel"></span></div>
       <div>Historical assessed revision: <span id="assessedLabel"></span></div>
       <div id="provenanceLabel"></div>
@@ -210,7 +211,8 @@
 
   text("questionTitle", view.question || "Source-qualified graph inspection");
   text("repoLabel", view.repository);
-  text("indexedLabel", view.indexed_ref || view.target_ref);
+  text("viewSourceLabel", view.target_ref);
+  text("indexedLabel", view.indexed_ref || "NOT_ASSESSED (not supplied)");
   text("assessedLabel", view.assessed_ref || "NOT_ASSESSED (not supplied)");
   text("provenanceLabel", "Projection: " + (view.provenance || "SOURCE_INTERPRETED"));
   text("countLabel", nodes.length + " nodes / " + edges.length + " edges");
@@ -536,7 +538,9 @@
       "Please continue this source-grounded inquiry in the primary coding-agent conversation.",
       "Question: "+(follow || view.question),
       "Repository: "+view.repository,
-      "Indexed target revision: "+view.target_ref,
+      "View source revision: "+view.target_ref,
+      "Indexed revision: "+(view.indexed_ref || "NOT_ASSESSED (not supplied)"),
+      "View provenance: "+(view.provenance || "SOURCE_INTERPRETED"),
       "Historical assessed revision: "+(view.assessed_ref || "NOT_ASSESSED"),
       "Selected node: "+(node ? node.id+" ("+node.kind+")" : "NOT_ASSESSED"),
       "Selected original evidence: "+(node ? ids(node.evidence_refs).join("; ") : "NOT_ASSESSED"),
