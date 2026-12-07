@@ -1,0 +1,114 @@
+name: Actual evidence-bearing developmental strategy (execution branch only)
+on:
+  push:
+    branches: [claude/actual-evidence-bearing-developmental-strategy-20261207]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-evidence-bearing-developmental-strategy-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SOURCE: "241307820cd700f8fe0232967afbf808e7a9c3a5"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Construct and assess the actual unadmitted candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          source=os.environ["SOURCE"]
+          out=Path(os.environ["RUNNER_TEMP"])/"developmental-strategy"
+          out.mkdir()
+          def git(*args):
+              return subprocess.check_output(["git",*args])
+          def clean():
+              assert git("rev-parse","HEAD").decode().strip()==source
+              assert not git("status","--porcelain","--untracked-files=all")
+          def call(name,*args):
+              raw=subprocess.check_output(["sensemaking-skills","semantic",*args,"--json"])
+              (out/(name+".json")).write_bytes(raw)
+              return json.loads(raw)
+          def sha(raw):
+              return hashlib.sha256(raw).hexdigest()
+          def report(name,value):
+              print(name+"="+json.dumps(value,sort_keys=True,separators=(",",":")),flush=True)
+          clean()
+          ap="artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json"
+          bp="artifacts/history/2026-12-07-condition-origin-product-design-outcome-DRAFT.json"
+          a=".sensemaking/knowledge/condition-origin-product-design-inquiry.json"
+          b=".sensemaking/knowledge/condition-origin-product-design-inquiry-outcome.json"
+          prediction="conseq:condition-origin-product-design-inquiry-value"
+          condition="hyp:later-sessions-consult-knowledge"
+          candidate="poss:condition-origin-product-design-inquiry"
+          expected={a:sha(Path(ap).read_bytes()),b:sha(Path(bp).read_bytes())}
+          assert expected[a]=="ddcd291b3bddfd1d42c18813da0f14d98af32b1404fadbeac06088754c7c2cab"
+          assert git("hash-object",ap).decode().strip()=="c6e721804bb9a9f2d7d7b4608507e94851bbc91f"
+          assert git("show",source+":"+ap)==Path(ap).read_bytes()
+          assert git("show",source+":"+bp)==Path(bp).read_bytes()
+          assert not Path(a).exists() and not Path(b).exists()
+          # Reconstruct the actual joint proposal. Both source files are tracked but
+          # outside the active reviewed knowledge namespace.
+          r=call("joint","knowledge-intervention-draft","--repo",".","--ref",source,"--file",ap+"#"+a,"--file",bp+"#"+b,"--knowledge-composition-path",a,"--output",str(out/"joint.patch"))
+          assert r["status"]=="DRAFT_WRITTEN" and r["preflight_status"]=="MECHANICALLY_VALID"
+          assert r["base_ref"]==source and not r["active_checkout_changed"] and not r["candidate_bytes_indexed"] and not r["action_authorized"]
+          assert r["patch_sha256"]==sha((out/"joint.patch").read_bytes())
+          observed={x["destination"]:x["candidate_sha256"] for x in r["inputs"]}
+          assert observed==expected
+          comp=r["rehearsal"]["candidate_knowledge_composition"]
+          assert comp["a"]["status"]=="MECHANICALLY_VALID"
+          assert comp["b"]["status"]=="NOT_VALIDATED" and prediction in comp["b"]["reason"]
+          assert comp["joint_status"]=="MECHANICALLY_VALID" and comp["all_source_versions_verified"]
+          assert comp["a"]["selected_paths"]==[a] and comp["b"]["selected_paths"]==[b]
+          w=comp["authored_witnesses"]
+          assert w["complete_within_scope"] and w["counts"]["NEW_AUTHORED_ENDPOINT"]==1
+          assert any(x.get("target_claim_id")==prediction and x.get("source_side")=="B" and x.get("target_side")=="A" for x in w["witnesses"])
+          report("ACTUAL_DEVELOPMENTAL_COMPOSITION",{"base":source,"status":r["status"],"joint":comp["joint_status"],"a":comp["a"]["status"],"b":comp["b"]["status"],"b_reason":comp["b"]["reason"],"source_sha256":expected,"patch_sha256":r["patch_sha256"],"witnesses":w["witnesses"],"all_source_versions_verified":comp["all_source_versions_verified"]})
+          clean()
+          # Exercise successor-local publication on the real candidate: the
+          # original independent of its later assessment; not the reverse.
+          for name,retained,want in (("a",a,"DRAFT_WRITTEN"),("b",b,"NOT_WRITTEN")):
+              path=out/(name+".patch")
+              x=call("extract-"+name,"intervention-extract","--repo",".","--ref",source,"--patch-file",str(out/"joint.patch"),"--retain-path",retained,"--knowledge-pack",a,"--knowledge-pack",b,"--output",str(path))
+              assert x["status"]==want and x["retained_source_versions_verified"]
+              assert x["retained_paths"]==[retained] and x["candidate_knowledge_packs"]==[retained]
+              assert x["parent_patch_sha256"]==r["patch_sha256"]
+              assert not x["active_checkout_changed"] and not x["candidate_bytes_indexed"] and not x["action_authorized"]
+              assert x["candidate_rehearsal"]["files"][0]["after_sha256"]==expected[retained]
+              assert path.exists()==(want=="DRAFT_WRITTEN")
+              if path.exists():
+                  assert sha(path.read_bytes())==x["patch_sha256"]
+              else:
+                  assert x["preflight_status"]=="NOT_VALIDATED" and prediction in x["candidate_rehearsal"]["candidate_knowledge"]["reason"]
+              report("ACTUAL_SUCCESSOR_"+name.upper(),{"status":x["status"],"retained":retained,"preflight":x["preflight_status"],"reason":x["candidate_rehearsal"]["candidate_knowledge"]["reason"],"patch_sha256":x["patch_sha256"],"published":path.exists(),"syntax_failed":x["python_syntax_failed_paths"]})
+              clean()
+          # Verify the actual committed consumer still excludes the candidate.
+          q=call("committed-condition","workspace-query","--repo",".","--ref",source,"--operation","possibility-ecology","--subject",condition,"--limit","100","--index-dir",str(out/"index"))
+          eco=q["possibility_ecology"]
+          context=eco["condition_origin_context"]
+          assert context["assumption_candidate_total"]==7 and context["origin_candidate_total"]==0
+          assert candidate not in {c["claim_id"] for c in eco["candidates"]}
+          assert not Path(a).exists() and not Path(b).exists()
+          clean()
+          report("ACTUAL_FINAL",{"source":source,"committed_condition":context,"candidate_absent":True,"active_checkout_clean":True,"reviewed_admission":False,"independent_benefit_established":False})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-evidence-bearing-developmental-strategy
+          path: |
+            ${{ runner.temp }}/developmental-strategy/*.json
+            ${{ runner.temp }}/developmental-strategy/*.patch
+          retention-days: 14
