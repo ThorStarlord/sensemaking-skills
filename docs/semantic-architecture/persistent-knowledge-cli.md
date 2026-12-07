@@ -3386,9 +3386,14 @@ one or more retained packs must independently pass the existing mechanical
 preflight before output is written. The parent's preflight outcome is not
 inherited, and a structurally rehearsed parent with an incomplete
 knowledge preflight can still yield a source-only successor. A hard
-parent admission or rehearsal refusal is not bypassed. `NOT_WRITTEN` returns the independent evidence
-without publishing a candidate. Review and explicit admission remain
-separate. The active target is never patched or indexed; disposable Git
+parent admission or rehearsal refusal is not bypassed. Publication also
+requires no reported changed Python syntax failure in the extracted
+subset, matching the existing composition publication condition.
+`python_syntax_failed_paths` identifies retained failures. An omitted
+parent file with a syntax failure does not itself prevent a sound child;
+do not inherit a parent result as the child's result. `NOT_WRITTEN`
+returns the independent evidence without publishing a candidate. Review
+and explicit admission remain separate. The active target is never patched or indexed; disposable Git
 objects may remain in the shared object store.
 
 Use the result's `parent_patch_sha256`, `patch_sha256`, `retained_paths`,

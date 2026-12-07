@@ -114,6 +114,35 @@ a credible rival. Recover actual source, check the recipient's activity,
 and return a revised judgment rather than making every possible branch
 a future responsibility.
 
+### Successor-local adequacy and generative evolution
+
+A parent arrangement is material for new constructions, not a verdict
+that its descendants inherit. Distinguish invariant source or design
+obligations from conditions changed by the new arrangement. A parent can
+contain a failed contribution that a valuable child omits; a valid
+parent can have an inadequate child when the child omits a prerequisite.
+Reconstruct the successor's own operative conditions and compare what
+it actually accomplishes with the full parent and a direct alternative.
+Evaluate source identity, mechanical admissibility, functional fit,
+beneficiary use and developmental opportunity separately. An observed
+local admissibility failure may warrant withholding that particular
+successor, not eliminating the entire possibility family. Retain
+inspectable contrary evidence instead of treating a failed gate as a
+semantic verdict.
+
+When an earlier condition has served both as an origin of new design
+and as an assumption of existing possibilities, ask which *accomplishment*
+depends on it. For example, mechanically preparing or delivering a
+source-grounded proposal can succeed without future spontaneous recall;
+beneficial later appropriation still requires the recipient to recover,
+read and judge relevant material. A known source can be explicitly
+nominated, but unknown knowledge still calls for discovery. Preserve
+the standing of committed evidence and unadmitted candidates even when
+they are used together in a decision. Do not admit a draft merely to
+make a query show it. Develop an architecture only when the new
+organization of activities serves a real remaining need, not merely
+when a representational distinction can be named.
+
 ## Retain a useful landscape with existing surfaces
 
 | Existing surface | DTR producer and later consumer |

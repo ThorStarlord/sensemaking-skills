@@ -108,3 +108,157 @@ The five specialist candidates inform the same-context work: owner intent requir
 Same-context Development Strategy Review: actual #1330 source comparison and historical foundation/corridor source and observed historical route work; review the proposed public extraction against existing parent admission, identity and output rules. Require strict rather than arbitrary or total path selection; independently recheck retained packs rather than inherit parent acceptance; retain explicitly omitted paths and preflight status. The parent/child reports are mechanical, not evidence of functional independence or actual recipient judgment. The six-file historical comparison includes actual connector-side reconstruction of all 21 hunks and exact source-identity selections; the A/B successor architecture and CLI operation remain prospective/unexecuted. No Git patch execution is claimed here. Direct Git DNS failed in this environment, CLI absent; full real command, local unit/synthetic NOT_RUN per CLAUDE.md, independent reviewer/receiver and comparative effectiveness open. Source/diff review before merge; preserve hosted checks. No reviewed knowledge changed.
 
 **Disposition:** first integrated seven-responsibility contribution, not completion of a universal intelligence capability or P8. PATH-1/#1285 retained; B1/B2 partial, B3/B4 open. Next execute the actual parent-to-successor-to-joint route and the previous condition-origin producer/consumer in a suitable checkout; use the result for a consequential development decision. Do not add another representational surface solely to accumulate evidence.
+
+## 6. Actual receiving execution and developmental reconciliation (2026-12-07)
+
+The previously blocked actual journeys ran successfully in a full Git
+checkout on the exact integrated source
+[3569fd7](https://github.com/ThorStarlord/sensemaking-skills/commit/3569fd7dd1e7ea41508c76a9697307c7d69bb1cb).
+The original #1330 [Product Validation](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/47800863529)
+and [Distribution](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/47800863503)
+and #1331 [Product Validation](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/47806877355)
+and [Distribution](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/47806877274)
+all passed on their exact merged revisions. The exact #1331 distribution
+was downloaded (archive SHA-256
+04a4ea226407842727e0c383933e023e76cce3d622300681210e861ba6c9d2a7),
+both published distribution checksums verified, and the wheel's real
+intervention-extract help loaded in an isolated temporary environment.
+Direct Git DNS remained unavailable locally; the sdist does not contain
+all tracked knowledge/evidence or historical Git objects. Do not claim
+a local full-checkout replay from the wheel.
+
+One bounded real-product-use [execution 47831870017](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/47831870017),
+job 146672571106, used full history and installed the exact source.
+Its [execution-only commit](https://github.com/ThorStarlord/sensemaking-skills/commit/9b869e9cd7b8f7c2147bcd7694111e041b130aba)
+is deliberately not merged; existing canonical CI was not modified.
+The [actual artifact](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/47831870017/artifacts/16065137081)
+(expires 2026-12-21) was downloaded and its archive digest matched
+65e1e6526dec25e2ccef612999df7cc0e74529c205e9f3b0c7286d88925a89bb.
+The original patch, two extracted patches, recomposed patch, complete
+rehearsal JSON reports and condition-origin record/draft/preflight/query
+were read from the downloaded artifact, not inferred from job success.
+
+| Observed candidate | Paths | Exact patch SHA-256 | Result |
+| --- | ---: | --- | --- |
+| Parent, six historical #1330 Python files | 6 | e482557e41d75928ce1bd3bc21b47a2911c520bf658d8e793c0c763c256a1587 | Actual independent parent witnesses |
+| A, authoring corridor | 2 | 47bbf1d8d65430dca0c2c7b75497ba3417ba42597eeacb69c1fc86c06facf48f | DRAFT_WRITTEN; four paths omitted |
+| B, receiving corridor | 5 | c6b2ff665da6aad42fdca509b965f68d2bafe7779b2b3e5f912ffc25d266a7af | DRAFT_WRITTEN; one path omitted |
+| J, shared-foundation composition | 6 | 61dc0c8273135040296d23b886ab81a816f6a65b141e5102f6b0bfc559174907 | DRAFT_WRITTEN; all exact before/after versions equal parent |
+
+The actual extraction and composition reports independently verified the
+same BASE, exact retained/omitted scopes, patch digests and every before/
+after digest and change kind against original Git blobs. All retained
+Python syntax assessments passed; no knowledge preflight was requested for
+these source-only candidates. The common file was
+src/sensemaking_skills/semantic_architecture/knowledge.py. The joint patch
+is not byte-identical to the parent patch (nor required to be); the six
+resulting source versions are identical. Active checkout remained at the
+exact source and clean before and after; no candidate target code executed,
+no reviewed admission, no active application. This establishes a reusable
+mechanical generative operation for the actual historical case, not
+functional independence of A/B or independent agent judgment.
+
+The concurrent [condition-origin workpiece's actual return](2026-12-07-transformative-product-design-intelligence.md#5-actual-detached-authoring-and-receiving-2026-12-07)
+is especially productive: seven distinct committed candidates explicitly
+assume the focal later-consultation hypothesis, not just the three in the
+first inspected pack; a separate preflight-valid unadmitted draft has one
+origin relation to the same hypothesis. This changes the development
+question from whether an origin can be written to how a beneficiary can
+make productive use of known claims and new proposals while preserving
+the two authority states.
+
+### A real architectural evolution decision
+
+The original architecture is adequate for the observed exact-source
+construction and direct condition-centered inquiry. Do not equate the
+absence of the unadmitted draft in a committed query with an implementation
+failure. Compare concrete alternatives:
+
+- Automatically admit the preflighted origin into the reviewed graph to
+  expose it next to seven existing candidates. Reject: this changes the
+  epistemic boundary and is unnecessary for the current judgment.
+- Add a second prospective condition index or a generic unreviewed-draft
+  navigator. Defer: direct reading of the exact draft plus the existing
+  committed query already supplies the material for this decision; no
+  receiving gap has been demonstrated.
+- Keep the committed view and detached proposal separate, use their actual
+  source pointers to reason about the changed condition, and deliberately
+  transfer only the consequential known claims when a recipient needs
+  them. Select. Use existing explicit claim continuity for committed
+  sources, an explicit pointer to the draft/episode and this evidence for
+  unadmitted material; do not present either as proven dependency removal
+  or accepted knowledge.
+
+The seven assumptions connect different accomplishments. Cross-episode
+synthesis, possibility memory and discovery memory concern later reuse;
+detached stewardship can mechanically materialize and preflight a draft
+without later spontaneous consultation; prospective value commitment can
+preserve a hypothesis before any later evaluation; the verification plan
+can mechanically construct its candidate plan before later use; first-use
+handoff can deliver named evidence before the receiver actually reasons.
+The immediate mechanical accomplishments and the later beneficiary use
+conditions must be analyzed separately. The [historical explicit claim
+continuity](../../artifacts/history/2026-11-29-explicit-claim-continuity.md)
+offers a substitution only for a *known* claim's spontaneous discovery:
+a knowledgeable sender nominates the exact committed pack#claim. It does
+not substitute for judgment, access to unadmitted material or unknown
+claim discovery.
+
+For the next consequential receiving choice, use the focal hypothesis,
+detached stewardship and verified-first-use-handoff source records plus
+the actual candidate episode/draft provenance. Consult cross-episode
+synthesis when assessing continued learning. No need to force all seven
+into one limited handoff or infer dependency from their shared assumption.
+The present agent actually compared the seven source-backed records and
+the detached draft using downloaded full reports; no fresh receiving
+actor has yet been observed. The selected arrangement avoids a new
+mechanism while making the next relevant inquiry reconstructible.
+
+### Correct successor-local publication
+
+Review of the source after actual use found an asymmetry: in
+[knowledge_intervention.py](../../src/sensemaking_skills/knowledge_intervention.py),
+composition withholds output for reported joint changed Python syntax
+FAIL, whereas extraction originally checked only retained knowledge
+preflight for publication. Both produce reusable detached successor
+material. The actual A/B/J run did not trigger the defect (all syntax
+PASS); it is a source-established conditional mismatch. A parent can
+contain an omitted invalid file, yet a separately rehearsed child can
+still be valid. Conversely, keeping the failed Python file cannot yield a
+successfully published reusable successor under the composition contract.
+Use the child's reported changed Python syntax failures, not the parent's
+global disposition, to determine whether to withhold the extracted patch.
+Return the exact failure paths, both full reports and independent
+retained-knowledge preflight. Parent structural refusal remains binding;
+no inference of semantic independence or complete behavior from a valid
+child. Direct manual patch authoring remains available for intentionally
+incomplete research material. Leave existing ordinary rehearsal,
+composition and knowledge-draft behavior unchanged. This corrects the
+new extraction boundary without changing the product thesis or creating
+a new global publication policy.
+
+Develop the existing DTR resource's successor-local adequacy move:
+the inherited object is material, not an inherited verdict. Preserve
+shared conditions that genuinely still apply, reconstruct the conditions
+of the selected successor and independently observe its own mechanical,
+semantic and beneficiary standing. Compare viable partial succession
+against a full parent and a wholly different direct construction. A
+valid parent need not produce a valid child; a useful child need not
+repair all parent defects. This is a transferable developmental design
+operation, not an empirical claim of general intellectual improvement.
+
+**Review and disposition:** same-context Development Strategy Review
+and product/architecture alignment review. Exact artifact and logs,
+actual source, original historical decision, seven actual condition-role
+witnesses and source/patch identity checked. Correct the source-established
+successor publication asymmetry; retain observed positive-path results at
+their original exact revision. This additional correction has only
+source/diff review, not an executed negative case or post-correction
+historical replay. No local unit/synthetic tests run; no new Skill,
+persistent schema, authority, reviewed pack or release. The actual
+ordinary use closes the previously unexecuted mechanical journeys at
+3569fd7; it does not establish runtime correctness of the A/B
+architectures, prospective origin query of an admitted candidate, later
+independent appropriation or comparative effectiveness. PATH-1 and
+Epic #1285 remain; B1/B2 partial, B3/B4 open. Next genuine receiving
+developmental decision, not a repeat replay solely for assurance.
