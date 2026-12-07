@@ -31,6 +31,30 @@ source-backed query and handoff support. Never invent an unavailable command
 result. A domain lens or previous lesson supplies a candidate distinction,
 not current product fact.
 
+## Design-bearing return
+
+For a sustained mandate, the receiving object may be an evolving
+product design or consequential decision, rather than a series of
+specialist reports. Preserve the actual beneficiary experience and
+operative distinction (the mechanism, condition and alternative that
+made the judgment discriminate), not simply the selected option.
+On return, recover the source-bearing workpiece or original evidence,
+check whether its conditions still hold, and let a new observation
+change the design or remaining obligations. A validated receipt or
+compact review view can locate evidence and disclose omissions; it
+does not itself establish semantic sufficiency. Recover what is
+needed, not every prior report. Use a distinct review perspective
+when it can improve the object; direct capable-agent work remains
+a complete mode for sufficiently bounded tasks.
+
+For example, a resource assignment localizes a visual change only
+if the actual receiving algorithm accepts the replacement's asset
+contract. A later agent who recovers only "change local assignment"
+must inspect that condition before repeating the recommendation.
+If the new request changes gameplay geometry, the old distinction
+redirects inquiry rather than determining the same answer. This is
+a design-bearing return, not proof of learning or a required record.
+
 ## 1. Understand a complex endeavor
 
 **Request:** understand a repository, institution or creative system; explain

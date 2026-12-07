@@ -1,0 +1,32 @@
+---
+name: product-architecture-alignment-review
+description: Evaluate and constructively improve the correspondence between intended product design, product architecture, technical mechanisms and actual realization. Use for whole-product or consequential cross-layer alignment, including technical success without beneficiary accomplishment, or when existing architecture reveals new product possibilities. Distinguish design inadequacy, misalignment, missing realization and unassessed behavior. Not a component inventory or merge authority.
+---
+
+# Product–Architecture Alignment Review (candidate v1)
+
+Determine whether the existing or proposed organization realizes the intended product experience under meaningful conditions. Work bidirectionally; architecture can reveal previously unrecognized product possibilities but does not silently redefine intent.
+
+## Establish a decision-bearing trace
+
+Recover the governing design and authority, actual architecture, source revision, representative use/return evidence and protected constraints. If the design is not discriminating enough for the decision, develop or request the missing design judgment; do not pick an architecture by convention. Trace a consequential ordinary use and changed case through:
+- intended accomplishment and the productive relation that must occur;
+- roles, responsibilities, knowledge/evidence and authority that must survive the exchange;
+- concrete source mechanisms, interfaces and receiving paths (including what they omit or cannot establish);
+- actual observed use, outcome and remaining unassessed conditions.
+
+Separate selected design, implemented mechanism, reachability, exercise, actual consequence and independent effectiveness. A graph edge, successful schema validation or generic green CI does not establish a beneficiary experience. Inspect original producer and receiver evidence; a compact representation can be adequate for one decision and insufficient for another.
+
+## Diagnose and reconstruct
+
+Discriminate: an underdeveloped design, an architectural arrangement that cannot realize a necessary relation, a realizable arrangement with a missing/defective implementation, an available capability that has not been exercised, and an actual experience whose evidence is insufficient. These demand different actions. Explore bottom-up opportunities from existing mechanisms as well as top-down gaps. Do not equate omission from an index with absence from a product.
+
+Preserve the strongest existing arrangement. Compare a credible direct/simpler realization, local integration, and a materially different organization when relevant. Walk an interaction with one contribution absent, wrong, changed or costly. If a mismatch matters, construct a revised allocation or exchange with actual source anchors, implementation implications, protected contracts, acceptance evidence and a counterexample. A recommendation remains conditional when the premise is unassessed. No new subsystem merely because an architectural relation could be named.
+
+## Worked contrast
+
+A compact review-scope projection can show an omitted changed file and preserve source identity. A product whose intended practice requires adaptive scrutiny with systematic accountability can use this projection to direct follow-up original-source inquiry. If it marks semantic coverage false, a caller claiming complete product review from zero affected records is misaligned with the design, not necessarily a broken projection. If selecting the omitted path is available, inspect it rather than require a new graph. If a later case cannot recover a consequential design-bearing source at all, investigate the existing continuity mechanism before selecting a new persistence architecture. A collective reviewer can supply a distinct perspective, not automatically independent truth.
+
+## Return
+
+Provide source-linked cross-layer trace and findings, the retained architecture, materially improved arrangement where warranted, and next realization/observation with claim ceiling. State the disposition and what the review does not establish. Architectural Review can critique a concrete proposal and Architecture Synthesis can construct it; Product Design Adequacy challenges the design premise; Development Strategy Review evaluates broader judgment and trajectory. This candidate concerns their cross-layer correspondence and may use them or direct reasoning without a mandated sequence or approval power.
