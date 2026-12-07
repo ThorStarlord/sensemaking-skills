@@ -534,6 +534,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--repository", "repository_label", default=None,
                   help="Explicit repository label; otherwise derived from origin or the checkout directory")
     @click.option("--index-dir", "index_dir", type=click.Path(path_type=Path), default=None,
+                  envvar="SENSEMAKING_INDEX_DIR", show_envvar=True,
                   help="Derived cache directory outside the checkout (default: per-user cache)")
     @click.option("--refresh", is_flag=True, help="Build and verify a replacement for this commit's cached snapshot before publishing it")
     @click.option("--json", "output_json", is_flag=True)
@@ -605,6 +606,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--repository", "repository_label", default=None,
                   help="Explicit repository label; otherwise derived from origin or the checkout directory")
     @click.option("--index-dir", "index_dir", type=click.Path(path_type=Path), default=None,
+                  envvar="SENSEMAKING_INDEX_DIR", show_envvar=True,
                   help="Derived cache directory outside the checkout (default: per-user cache)")
     @click.option("--refresh", is_flag=True,
                   help="Build and verify a replacement for this commit's cached snapshot before publishing it")
@@ -649,6 +651,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--repository", "repository_label", default=None,
                   help="Optional label; otherwise derived from origin or checkout directory")
     @click.option("--index-dir", "index_dir", type=click.Path(path_type=Path), default=None,
+                  envvar="SENSEMAKING_INDEX_DIR", show_envvar=True,
                   help="Derived cache directory outside checkout (default: per-user cache)")
     @click.option("--refresh", is_flag=True, help="Rebuild both committed revision caches")
     @click.option("--limit", type=click.IntRange(1, 250), default=50)
@@ -723,7 +726,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--repository", "repository_label", default=None,
                   help="Optional identity label; otherwise derived from origin or checkout")
     @click.option("--index-dir", type=click.Path(path_type=Path), default=None,
-                  help="Derived index cache outside checkout")
+                  envvar="SENSEMAKING_INDEX_DIR", show_envvar=True,
+                  help="Derived index cache outside checkout (default: per-user cache)")
     @click.option("--refresh", is_flag=True, help="Rebuild committed BASE index")
     @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True,
                   help="Maximum retrieved records per file and product outline")
