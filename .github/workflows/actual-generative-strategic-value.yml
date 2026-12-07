@@ -1,0 +1,114 @@
+name: Actual generative strategic value (execution branch only)
+on:
+  push:
+    branches: [claude/actual-generative-strategic-value-20261207]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-generative-strategic-value-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SOURCE: "1c921479eb4810c021e58f0f04996af685af5b10"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Actual value-frame development and historical producer replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          source=os.environ["SOURCE"]
+          out=Path(os.environ["RUNNER_TEMP"])/"strategic-value"
+          out.mkdir()
+          def git(*args):
+              return subprocess.check_output(["git",*args])
+          def clean():
+              assert git("rev-parse","HEAD").decode().strip()==source
+              assert not git("status","--porcelain","--untracked-files=all")
+          def call(name,*args):
+              raw=subprocess.check_output(["sensemaking-skills","semantic",*args,"--json"])
+              (out/(name+".json")).write_bytes(raw)
+              return json.loads(raw)
+          def digest(raw): return hashlib.sha256(raw).hexdigest()
+          def report(name,result):
+              print(name+"="+json.dumps(result,sort_keys=True,separators=(",",":")),flush=True)
+          clean()
+          pack=".sensemaking/knowledge/prospective-value-commitment.json"
+          poss="poss:prospective-value-commitment"
+          prior="conseq:prospective-value-commitment-value"
+          new="conseq:prospective-value-commitment-critical-revisability"
+          episode="artifacts/history/2026-12-07-generative-strategic-value-formation.json"
+          d=Path(".sensemaking/proposals/critical-revisability.json")
+          destination=".sensemaking/knowledge/critical-revisability.json"
+          old=Path(".sensemaking/proposals/condition-origin-replay.json")
+          original=Path(pack).read_bytes()
+          original_claims=json.loads(original)["claims"]
+          old_frame=next(c["attributes"]["value_frame"] for c in original_claims if c["id"]==prior)
+          authored=json.loads(Path(episode).read_bytes())
+          assert authored["value_prediction"]["criterion"]!=old_frame["criterion"]
+          assert git("show",source+":"+pack)==original
+          assert not d.exists() and not old.exists() and not Path(destination).exists()
+          def query(name):
+              result=call(name,"workspace-query","--repo",".","--ref",source,"--operation","possibility-ecology","--subject",poss,"--limit","100","--index-dir",str(out/"index"))
+              v=result["possibility_ecology"]["value_feedback"]
+              row=next(x for x in v["entries"] if x["possibility_id"]==poss)
+              assert not row["prediction_omitted"]
+              predictions={x["prediction"]["id"]:x for x in row["predictions"]}
+              assert prior in predictions and new not in predictions
+              assert predictions[prior]["prediction"]["attributes"]["value_frame"]==old_frame
+              return row
+          before=query("committed-before")
+          try:
+              r=call("record","possibility","record-value","--repo",".","--episode",episode,"--draft-only","--output",str(d))
+              raw=d.read_bytes()
+              (out/"new-value-DRAFT.json").write_bytes(raw)
+              proposed=json.loads(raw)
+              assert r["code"]=="SEMANTIC_POSSIBILITY_VALUE_CREATED" and r["created"] and r["source_revision"]==authored["source_revision"]
+              assert r["value_prediction_id"]==new and r["source_possibility"]==poss and r["prior_prediction_ref"]==prior
+              assert r["detached_draft"] and not r["inside_active_knowledge"] and not r["semantic_truth_established"] and not r["action_authorized"]
+              assert r["review_state"]=="UNREVIEWED_DRAFT" and r["proposed_claim_ids"]==[new]
+              assert len(proposed["claims"])==1 and len(proposed["relations"])==2
+              c=proposed["claims"][0]
+              assert c["id"]==new and c["kind"]=="hypothesis" and c["epistemic_status"]=="hypothetical"
+              assert c["attributes"]["value_frame"]==authored["value_prediction"] and c["attributes"]["frame_basis"]==authored["frame_basis"]
+              assert c["attributes"]["prior_prediction_ref"]==prior
+              assert {(x["subject"],x["predicate"],x["object"]) for x in proposed["relations"]}=={(new,"references",poss),(new,"derived_from",prior)}
+              chk=call("preflight","knowledge-proposal-check","--repo",".","--proposal",str(d),"--destination",destination)
+              assert chk["code"]=="SEMANTIC_KNOWLEDGE_PROPOSAL_VALID" and chk["proposal_sha256"]==digest(raw)
+              assert not Path(destination).exists()
+              report("ACTUAL_VALUE",{"code":r["code"],"preflight":chk["code"],"draft_sha256":digest(raw),"bytes":len(raw),"source_possibility":poss,"prior":prior,"new":new,"claims":1,"relations":2,"original_sha256":digest(original),"criterion":c["attributes"]["value_frame"]["criterion"],"original_criterion":old_frame["criterion"],"destination_absent":True})
+              # Actual earlier tracked episode, not a synthetic fixture: preserve its
+              # exact previous generated bytes after sharing producer input helpers.
+              replay=call("old-record","possibility","record","--repo",".","--episode","artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json","--draft-only","--output",str(old))
+              previous=Path("artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json").read_bytes()
+              assert old.read_bytes()==previous
+              assert digest(previous)=="ddcd291b3bddfd1d42c18813da0f14d98af32b1404fadbeac06088754c7c2cab"
+              report("ACTUAL_ORIGINAL_REPLAY",{"code":replay["code"],"sha256":digest(previous),"exact_bytes_equal":True})
+              after=query("committed-after")
+              assert before==after
+              assert Path(pack).read_bytes()==original
+              assert not Path(destination).exists()
+          finally:
+              d.unlink(missing_ok=True)
+              old.unlink(missing_ok=True)
+          clean()
+          report("ACTUAL_FINAL",{"source":source,"committed_feedback_unchanged":True,"original_pack_unchanged":True,"active_checkout_clean":True,"reviewed_admission":False,"independent_benefit_established":False})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-generative-strategic-value
+          path: ${{ runner.temp }}/strategic-value/*.json
+          retention-days: 14
