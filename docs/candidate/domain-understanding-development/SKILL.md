@@ -44,6 +44,23 @@ locator is useful only if the receiver can inspect and appropriate it.
 Use this instrument selectively for knowledge-bearing domain problems;
 it is not an additional mandatory output.
 
+## Explanatory instrument: navigation versus argumentative dependence
+
+A semantic relationship network can support finding evidence without
+establishing why a conclusion follows. Distinguish an explicit directed
+relation, a navigational connection (possibly traversed against its
+direction), a proposed argumentative dependence, and an actual supported
+inference. Shared endpoints, a short route or a changed hypothesis do not
+compose into a necessary premise. In a historical strategy review an
+observation may revise an assumption, an earlier path may list that
+assumption, and a later decision may reaffirm the path; that connection
+directs source inquiry but does not entail that the revision caused or
+invalidated the decision. Recover the actual argument, alternative grounds,
+conditions and counterevidence. This distinction permits a useful
+interface to expose the connection without inventing a reasoning engine.
+The same distinction also prevents an explanatory model from confusing
+mechanical reachability with semantic derivation.
+
 ## Return
 
 Return substantive understanding itself, its supported mechanisms and source locators, contrastive cases, meaningful unresolved questions, what it permits a recipient to infer or design, and a counterexample or future observation that could revise it. Keep facts, proposed conceptual constructions, conditional explanations and empirical uncertainty separate. Preserve a useful explanation for later appropriation where authorized. Direct Generative Understanding is sufficient for a single opaque concept; Domain Ontology Generation addresses inadequate domain concepts; this candidate sustains the explanatory whole across several related phenomena. None is a compulsory predecessor or evidence of mastery.

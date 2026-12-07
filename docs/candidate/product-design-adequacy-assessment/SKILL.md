@@ -28,6 +28,15 @@ Where the original is inadequate, develop the changed conception itself: walk th
 
 "An autonomous agent should reason, learn and execute" does not discriminate a skill library from a compulsory multi-agent pipeline. Both advertise those abilities. A product design in which a delegated mandate remains governing across a changed case, criticism can transform the actual design and later work recovers the operative source-backed distinction instead of an inherited conclusion implies different conditions. Direct use can satisfy much of this experience; a shared/independent actor arrangement earns its additional cost only when it enables a necessary contribution. A receipt-only architecture may pass mechanical validation while failing this design. The assessment changes what architecture must realize; it does not establish that the current implementation already does so.
 
+A further success-without-outcome countercase is an apparently
+explanatory visualization that accurately finds a short recorded
+connection but labels it as causal dependence. Assess the intended
+intellectual operation and the meaning of the intermediate result before
+assessing visualization correctness. The appropriate design can retain
+navigation, make provenance and direction inspectable, and leave semantic
+inference with the reasoning agent. A bounded miss is not evidence of
+unrelatedness; a successful navigation is not proof of improved judgment.
+
 ## Return
 
 Return scope and source-linked retained judgments, material design defects versus open premises, a concrete improved design where warranted, rival implications, and a disposition: adequate for the stated decision, revise, investigate or defer. Name the unresolved condition and exact next responsibility. Adequacy is relative to the decision and changing evidence, not an assertion of complete knowledge. Use Product–Architecture Alignment for actual correspondence and Development Strategy Review for broader trajectory or implementation judgment; no new mandatory review gate.

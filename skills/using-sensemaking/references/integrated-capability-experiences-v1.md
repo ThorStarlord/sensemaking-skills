@@ -84,6 +84,21 @@ needed. A useful recovered distinction may reject a prior means while
 preserving the goal, or justify continuing unchanged. This is decision-
 bearing use, not evidence of independent cognitive improvement.
 
+### Productive composition through a shared intellectual object
+
+When intent, domain understanding, design, adequacy and architecture
+interact, preserve the changed object and the relation that made the next
+contribution useful. For a historical premise/decision inquiry, the domain
+distinction between navigation and argumentative dependence generates a
+third experience (inspectable relationship evidence, rather than manual
+rediscovery or automatic inference). Design assessment challenges its
+success condition; architectural review checks the actual receiving
+interaction and may expose a new design opportunity. Return the resulting
+implemented or retained arrangement and the source-backed reason that
+survived variation. Do not mistake five sequential reports for such
+composition, or force every capability to participate. Direct reasoning
+that produces the same useful object remains valid.
+
 ## 1. Understand a complex endeavor
 
 **Request:** understand a repository, institution or creative system; explain

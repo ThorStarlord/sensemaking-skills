@@ -67,6 +67,14 @@
     .minor { color:var(--soft); font-size:11px; }
     .inlineStack { display:flex; gap:8px; flex-wrap:wrap; }
     .scenarioActive { border-color:#94754e; }
+    .traceSummary { overflow-wrap:anywhere; font-size:12px; }
+    .traceSteps { padding-left:22px; }
+    .traceSteps li { margin-bottom:9px; }
+    .traceSteps button { display:block; text-align:left; width:100%; }
+    .traceSteps small { display:block; margin:4px 0; overflow-wrap:anywhere; }
+    svg .edge.isTrace { stroke:var(--accent); stroke-width:3; opacity:1; }
+    svg .vertex.isTrace rect { stroke:var(--accent); }
+    svg .vertex.isSelected rect { stroke-width:2.5; }
     .stack { display:flex; flex-direction:column; gap:16px; }
     .smallSection { margin-top:15px; }
     .sourceLimit { border-top:1px solid var(--line); margin-top:13px; padding-top:12px; }
@@ -87,6 +95,7 @@
     </div>
     <div class="identity" aria-label="Source identity">
       <strong id="repoLabel">Repository identity</strong>
+      <div>View source revision: <span id="viewSourceLabel"></span></div>
       <div>Indexed revision: <span id="indexedLabel"></span></div>
       <div>Historical assessed revision: <span id="assessedLabel"></span></div>
       <div id="provenanceLabel"></div>
@@ -141,6 +150,19 @@
           </details>
         </div>
       </div>
+      <div class="panel" aria-label="Explore a recorded connection">
+        <h2>Explore a recorded connection</h2>
+        <p>Pin a starting record, then select another record in the list or diagram and trace to it. This is navigation through the export, not a causal or logical argument.</p>
+        <p id="traceStart" class="traceSummary"></p>
+        <div class="inlineStack">
+          <button type="button" id="pinTraceStart">Pin selected as start</button>
+          <button type="button" id="traceToSelected">Trace to selected</button>
+          <button type="button" id="clearTrace">Clear connection</button>
+        </div>
+        <p class="caption smallSection" id="traceStatus" role="status">Choose a destination record.</p>
+        <ol class="links traceSteps" id="traceSteps" aria-label="Recorded relationship steps"></ol>
+        <p class="minor">Searches the exported graph, not the diagram or its filters, up to six relationships in either direction. Recorded direction stays explicit. Scenario-only relationships are excluded.</p>
+      </div>
       <div class="panel" id="scenarioPanel">
         <h2>Temporary counterfactual</h2>
         <p>Change what the agent should investigate—not what the repository asserts. This overlay never edits baseline nodes, historical decisions or the indexed graph.</p>
@@ -180,7 +202,8 @@
   const nodes = Array.isArray(view.nodes) ? view.nodes.slice() : [];
   const edges = Array.isArray(view.edges) ? view.edges.slice() : [];
   const nodeById = new Map(nodes.map(n => [n.id, n]));
-  const ui = { selected: view.focus_ref, selectedEdge: null, scenario: null };
+  const ui = { selected: view.focus_ref, selectedEdge: null, scenario: null,
+    traceStart: view.focus_ref, trace: null };
   const svgNS = "http://www.w3.org/2000/svg";
   const text = (id, value) => { $(id).textContent = String(value ?? "NOT_ASSESSED"); };
   const clip = (value, max) => String(value ?? "").length > max ? String(value).slice(0, max - 1) + "..." : String(value ?? "");
@@ -188,7 +211,8 @@
 
   text("questionTitle", view.question || "Source-qualified graph inspection");
   text("repoLabel", view.repository);
-  text("indexedLabel", view.indexed_ref || view.target_ref);
+  text("viewSourceLabel", view.target_ref);
+  text("indexedLabel", view.indexed_ref || "NOT_ASSESSED (not supplied)");
   text("assessedLabel", view.assessed_ref || "NOT_ASSESSED (not supplied)");
   text("provenanceLabel", "Projection: " + (view.provenance || "SOURCE_INTERPRETED"));
   text("countLabel", nodes.length + " nodes / " + edges.length + " edges");
@@ -254,6 +278,95 @@
     render();
   }
 
+  // Return one shortest navigational connection, with the original direction
+  // of each relationship intact. The graph is bounded by the existing export
+  // contract. A missing connection is not a semantic absence judgment.
+  function findConnection(start, end) {
+    const maxHops = 6;
+    if (!nodeById.has(start) || !nodeById.has(end) || start === end) return null;
+    const adjacency = new Map(nodes.map(n => [n.id, []]));
+    const ordered = edges.slice().sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+    for (const edge of ordered) {
+      if (edge.scenario_only || edge.establishment === "SCENARIO" ||
+          !adjacency.has(edge.subject) || !adjacency.has(edge.object)) continue;
+      adjacency.get(edge.subject).push({from:edge.subject,to:edge.object,edge});
+      adjacency.get(edge.object).push({from:edge.object,to:edge.subject,edge});
+    }
+    const seen = new Set([start]);
+    const queue = [{at:start, steps:[]}];
+    for (let i=0; i<queue.length; i++) {
+      const item = queue[i];
+      if (item.steps.length >= maxHops) continue;
+      for (const step of adjacency.get(item.at)) {
+        if (seen.has(step.to)) continue;
+        const steps = item.steps.concat(step);
+        if (step.to === end) return steps;
+        seen.add(step.to);
+        queue.push({at:step.to, steps});
+      }
+    }
+    return null;
+  }
+
+  function traceRecordName(id) {
+    const node = nodeById.get(id);
+    return node ? clip(node.label,130)+" ["+id+"]" : id;
+  }
+
+  function renderTrace() {
+    text("traceStart","Start: "+traceRecordName(ui.traceStart));
+    const destination = selectedNode();
+    $("pinTraceStart").disabled = !destination;
+    $("traceToSelected").disabled = !destination || destination.id === ui.traceStart;
+    $("clearTrace").disabled = !ui.trace;
+    const list = $("traceSteps"); list.replaceChildren();
+    const trace = ui.trace;
+    if (!trace) {
+      text("traceStatus","Choose a different record, then trace to it.");
+      return;
+    }
+    const targetLabel = traceRecordName(trace.end);
+    if (!trace.steps) {
+      text("traceStatus","Destination: "+targetLabel+
+        ". No connection found within six relationships in this export; NOT_ASSESSED beyond the search boundary.");
+      return;
+    }
+    text("traceStatus","Destination: "+targetLabel+". One shortest recorded connection ("+
+      trace.steps.length+" steps), not a unique, necessary or causal path. Inspect each source.");
+    for (const step of trace.steps) {
+      const e = step.edge;
+      const li = document.createElement("li");
+      const button = document.createElement("button"); button.type="button";
+      button.textContent = traceRecordName(step.from)+" to "+traceRecordName(step.to);
+      button.addEventListener("click",()=>{inspectEdge(e.id);prepare();});
+      const direction = document.createElement("small");
+      direction.textContent = "Recorded: "+e.subject+" -> "+e.object+
+        " / "+e.predicate+" / "+e.role+" / "+e.establishment+
+        (e.view_only ? " / view-only" : "")+" ["+e.id+"]";
+      const source = document.createElement("small");
+      source.textContent = "Source: "+e.source_ref;
+      li.append(button,direction,source);list.appendChild(li);
+    }
+  }
+
+  function connectionCopy() {
+    const trace = ui.trace;
+    if (!trace) return ["Recorded connection inquiry: None"];
+    const lines = [
+      "Recorded connection inquiry: "+trace.start+" to "+trace.end,
+      "Search boundary: one shortest connection, at most six exported non-scenario relationships, traversed in either direction. Not unique or proof of causal/logical dependence. Filters do not constrain this search.",
+      "Endpoint source pointers: "+nodeById.get(trace.start).source_ref+"; "+nodeById.get(trace.end).source_ref
+    ];
+    if (!trace.steps) return lines.concat("Connection: NOT_ASSESSED beyond the bounded search; no match does not establish absence.");
+    for (const step of trace.steps) {
+      const e = step.edge;
+      lines.push("Navigation "+step.from+" to "+step.to+"; recorded "+e.subject+" -> "+e.object+
+        " ["+e.id+" / "+e.predicate+" / "+e.role+" / "+e.establishment+
+        (e.view_only ? " / view-only" : "")+"]; source: "+e.source_ref);
+    }
+    return lines;
+  }
+
   function drawSVG(visible) {
     const svg = $("graph");
     svg.replaceChildren();
@@ -276,6 +389,9 @@
     for (let i = 0; i < left.length; i++) positioned.set(left[i].id, {x:32, y:Math.round((i+1)*h/(left.length+1))-26});
     for (let i = 0; i < right.length; i++) positioned.set(right[i].id, {x:700, y:Math.round((i+1)*h/(right.length+1))-26});
     const vis = new Set(positioned.keys());
+    const traceSteps = ui.trace && ui.trace.steps || [];
+    const traceEdges = new Set(traceSteps.map(s=>s.edge.id));
+    const traceNodes = new Set(traceSteps.flatMap(s=>[s.from,s.to]));
 
     for (const edge of edges) {
       if (!vis.has(edge.subject) || !vis.has(edge.object)) continue;
@@ -283,7 +399,7 @@
       const line=document.createElementNS(svgNS,"line");
       line.setAttribute("x1", String(a.x+101)); line.setAttribute("y1", String(a.y+26));
       line.setAttribute("x2", String(b.x+101)); line.setAttribute("y2", String(b.y+26));
-      line.setAttribute("class","edge"); line.setAttribute("aria-label",clip(edge.predicate+" "+edge.role,150));
+      line.setAttribute("class","edge"+(traceEdges.has(edge.id)?" isTrace":"")); line.setAttribute("aria-label",clip(edge.predicate+" "+edge.role,150));
       const tooltip=document.createElementNS(svgNS,"title");
       tooltip.textContent=edge.id + ": " + edge.subject+" -> "+edge.object+" ("+edge.predicate+"; "+edge.role+")";
       line.appendChild(tooltip);
@@ -296,6 +412,7 @@
       const p = positioned.get(node.id);
       const g=document.createElementNS(svgNS,"g");
       let classes = "vertex";
+      if (traceNodes.has(node.id)) classes+=" isTrace";
       if (ui.selected === node.id) classes+=" isSelected";
       if (ui.scenario && ui.scenario.premise_id === node.id) classes+=" isScenario";
       g.setAttribute("class",classes); g.setAttribute("transform","translate("+p.x+" "+p.y+")");
@@ -312,7 +429,9 @@
       g.addEventListener("click",()=>mark(node.id));
       svg.appendChild(g);
     }
-    text("diagramNote", keep.length + " of " + visible.length + " filtered nodes drawn; all exported nodes remain selectable below. Diagram edges are literal recorded links only.");
+    text("diagramNote", keep.length + " of " + visible.length + " filtered nodes drawn; all exported nodes remain selectable below. Diagram edges are literal recorded links only."+
+      (traceSteps.length ? " Connection highlights "+traceSteps.filter(s=>vis.has(s.from)&&vis.has(s.to)).length+
+        " of "+traceSteps.length+" traced steps in the diagram; the full bounded connection is listed in its panel." : ""));
   }
 
   function infoRow(table, title, value) {
@@ -396,6 +515,7 @@
     drawSVG(visible);
     const node=selectedNode();
     renderInspector(node);
+    renderTrace();
     $("invertPremise").disabled=!isPremise(node);
     text("scenarioHelp",isPremise(node)?
       "Explore this record as absent. Eligibility comes from its kind, not from a recorded dependency; the agent must still evaluate consequences.":
@@ -418,13 +538,16 @@
       "Please continue this source-grounded inquiry in the primary coding-agent conversation.",
       "Question: "+(follow || view.question),
       "Repository: "+view.repository,
-      "Indexed target revision: "+view.target_ref,
+      "View source revision: "+view.target_ref,
+      "Indexed revision: "+(view.indexed_ref || "NOT_ASSESSED (not supplied)"),
+      "View provenance: "+(view.provenance || "SOURCE_INTERPRETED"),
       "Historical assessed revision: "+(view.assessed_ref || "NOT_ASSESSED"),
       "Selected node: "+(node ? node.id+" ("+node.kind+")" : "NOT_ASSESSED"),
       "Selected original evidence: "+(node ? ids(node.evidence_refs).join("; ") : "NOT_ASSESSED"),
       "Selected relationship: "+(selectedEdge ? selectedEdge.id+" / "+selectedEdge.predicate+" / "+selectedEdge.role+" / "+selectedEdge.source_ref : "None"),
       "Scenario (UNCOMMITTED / HYPOTHETICAL): "+(ui.scenario ?
          "Investigate if "+ui.scenario.premise_id+" does not hold. This does not establish that it is a premise of any linked judgment." : "None"),
+      ...connectionCopy(),
       "Coverage: "+JSON.stringify(view.coverage || {}),
       "Inspect original source evidence and the governing authority. Separate recorded links from inferred causal/premise relationships. A graph miss is NOT_ASSESSED.",
       "Do not treat this scenario, the graph picture or this message as owner ratification, decision selection or permission to execute."
@@ -438,6 +561,16 @@
   $("clearFilters").addEventListener("click",()=>{
     $("kindFilter").value="ALL";$("statusFilter").value="ALL";render();
   });
+  $("pinTraceStart").addEventListener("click",()=>{
+    const node=selectedNode();if(!node)return;
+    ui.traceStart=node.id;ui.trace=null;render();prepare();
+  });
+  $("traceToSelected").addEventListener("click",()=>{
+    const node=selectedNode();if(!node || node.id===ui.traceStart)return;
+    ui.trace={start:ui.traceStart,end:node.id,steps:findConnection(ui.traceStart,node.id)};
+    render();prepare();
+  });
+  $("clearTrace").addEventListener("click",()=>{ui.trace=null;render();prepare();});
   $("invertPremise").addEventListener("click",()=>{
     const node=selectedNode();
     if(!isPremise(node))return;
