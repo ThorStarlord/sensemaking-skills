@@ -51,3 +51,94 @@ Inspect exact path versions and partition outcomes; do not apply historical cand
 ADSR now develops generative trajectories through changing when accomplishments depend on one another, which results survive, and who owns commitments. DTR supplies temporal alternatives and successor-local adequacy. Decision Review guidance distinguishes the committed-possibility producer from pre-admission authored assessment. No new Skill, planner or duplicate prospective index.
 
 Same-context Development Strategy Review: original criterion and actual prior result, reviewed precedent, credible direct rival, protected admission boundary and changed-case counterexample. The structured pair is justified by the enduring actual candidate, not a record-everything rule. This is later source-grounded same-assistant use of earlier work, contributing to R2/R3/R4/R5 and scoped R6 practice; not independent learning, comparative improvement or product closure. B1/B2 partial, B3 open, B4 not reached. Local unit/synthetic NOT_RUN per CLAUDE.md. Review returned new execution separately.
+
+## 6. Actual execution and changed developmental judgment
+
+[Run 47834399673](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/47834399673),
+job 146681330787, completed successfully on exact construction source
+[24130782](https://github.com/ThorStarlord/sensemaking-skills/commit/241307820cd700f8fe0232967afbf808e7a9c3a5). The
+[execution-only commit](https://github.com/ThorStarlord/sensemaking-skills/commit/f5562d4973af1fdd47c18a8a4389a1536bcb8223)
+remains unmerged. The full downloaded
+[artifact 16066805497](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/47834399673/artifacts/16066805497)
+(341,182 bytes, expires 2026-12-21) matched SHA-256
+a5d44cffa2215f20bd2657f3827054b3a9d4594be7a8b42db3e6d2c4d142e23f.
+Read the actual JSON, patch bytes and log witnesses, not just job status.
+
+| Actual arrangement | Independent preflight | Publication |
+| --- | --- | --- |
+| A: original prediction + possibility | MECHANICALLY_VALID | DRAFT_WRITTEN |
+| B: later assessment alone | NOT_VALIDATED: unresolved relationship endpoint conseq:condition-origin-product-design-inquiry-value | NOT_WRITTEN |
+| A+B: joint | MECHANICALLY_VALID | DRAFT_WRITTEN |
+
+A retains the original 12,982 bytes, original artifact digest and exact
+historical Git blob. B has SHA-256
+d3766cfc73c49d69c5e8e3b9f5681de64891da7e0f62ad155f3ac7a90bc64120.
+The joint candidate patch SHA-256 is
+bd091cc6b59df54c4b37daf81a05dcc0e34dd6972512ace7840b4704edad0cc1
+(17,891 bytes). Joint preflight checked 3 claims, 5 relations and 3 existing
+endpoints using exact candidate bytes, index-tracked evidence and other
+committed HEAD packs. Both independent partition source versions matched.
+The single NEW_AUTHORED_ENDPOINT witness identifies
+rel:condition-origin-product-design-inquiry-20261207-assessment, object
+conseq:condition-origin-product-design-inquiry-value, source side B and
+target side A; exact source/target pack digests preserved, no witness omitted.
+No semantic truth, build equivalence or authority established.
+
+Actual successor extraction at the #1332-capable source produced A's patch
+(13,526 bytes; SHA-256
+335a07248142f5da9dfb54d43a1a4f684dae84f07a349453018e333d17d20764).
+B's independently rehearsed exact candidate bytes returned NOT_WRITTEN with
+the same missing prediction; the reported candidate patch digest was
+714f2c62d0c7920179c6a315470d4e932e4ec1f73597fc15d84d52db77f11e3e,
+but no B patch was published. Both reported empty Python syntax-failure
+lists (JSON-only candidates); this exercises the retained-knowledge
+publication/refusal path and new response field, not the Python syntax
+negative case. No invented fixture. Active checkout stayed exact and
+clean, no target code executed, neither logical pack created or indexed.
+The committed condition query still reports seven explicit assumption
+candidates, zero origin candidates and zero condition-role/candidate
+omissions; no new possibility in its committed result.
+
+### Consequential decision
+
+The actual structural asymmetry discriminates a more precise strategy.
+A need not wait for B to be intellectually usable or mechanically ready;
+B's structured assessment depends on the prediction's exact identity.
+Do not confuse that relationship with a need to *admit* A before reviewing
+B. Preserve both source objects separately, keep the jointly checked
+candidate available as a possible later review input, and permit A to be
+considered on its own. Reject publication of B as an independently
+self-sufficient knowledge proposal at this BASE. A future authorized
+review may accept, revise or reject either proposed object; if retaining
+B alone, it needs a legitimate existing prediction or a different
+explicitly justified representation, not a fabricated endpoint.
+
+This is a genuine generative change to the development strategy: separate
+**maturation of a judgment** from **commitment of that judgment**. Useful
+real evidence can be retained and considered before the authority
+transition. Mechanical co-design is an instrument, not the criterion of
+developmental success. The original hypothesis remains NOT TESTED as
+regards spontaneous later consultation, and the new prediction is only
+PARTIALLY_OBSERVED. Do not force a new mechanism or reviewed admission
+because the committed query properly excludes unreviewed drafts. The
+direct-source rival is sufficient for a local decision; the preserved
+pair is useful because the original criterion and actual later evidence
+are intended for further legitimate review.
+
+Next, use the developed strategy and this actual result in a genuinely
+consequential receiving decision; consider admission only under distinct
+knowledge-edit authority and substantive source/criterion review. For
+other product development choose useful work rather than repeatedly
+replaying the same successful preflight. Scope of R6: actual same-assistant
+later use of source-checked prior understanding, not independent agent
+adaptation or superiority. No B4, S5/S6, RC5 or general cognitive claim.
+
+**Review:** same-context broad Development Strategy Review against
+original owner intent, exact artifacts, source contract and alternatives.
+Retain the independently successful new result, preserve prior standing,
+and correct the portable review field to the actual `value_feedback` key.
+No runtime modification warranted; existing composition and extraction
+support the new arrangement. No local unit/synthetic tests per construction
+policy. No new Skill, reviewed pack, schema, workflow on main, release or
+external host mutation. PATH-1 and #1285 reaffirmed; B1/B2 partial, B3
+open, B4 not reached.

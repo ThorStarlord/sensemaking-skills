@@ -46,7 +46,7 @@ conditions, counterevidence, applicability and authority.
 
 For a reviewed product possibility, use the existing committed
 `workspace-query --operation possibility-ecology --subject poss:...`
-view and its `possibility_value_feedback`, then inspect the original
+view and its `value_feedback`, then inspect the original
 records. Recover the original value frame, active assessments, review
 citation basis and source pointers. Uncited active evidence does not
 prove earlier ignorance or error. A later observation can strengthen a
