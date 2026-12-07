@@ -512,6 +512,47 @@ assuming historical information is complete. See the
 This discovery guidance does not install Skills or enable other harnesses
 automatically.
 
+#### Keep workspace commands usable across a sustained session
+
+The source-installed workspace commands normally use the per-user derived
+index cache. If the default location is unsuitable (for example, the OS
+refuses the atomic rename required by an explicit refresh), select a
+**private, writable directory outside every target checkout** on a
+filesystem that supports the required rename. You can choose it once for
+the current shell and its child processes rather than repeat
+`--index-dir` on every command.
+
+PowerShell (replace the example with your own absolute private cache path):
+
+```powershell
+$env:SENSEMAKING_INDEX_DIR = 'D:\private-cache\sensemaking'
+sensemaking-skills semantic workspace-query --operation search --query-text "product purpose" --refresh --json
+sensemaking-skills semantic workspace-query --operation product-outline --json
+# Restore the ordinary per-user default when finished:
+Remove-Item Env:SENSEMAKING_INDEX_DIR
+```
+
+Bash or a compatible shell:
+
+```bash
+export SENSEMAKING_INDEX_DIR="$HOME/private-cache/sensemaking"
+sensemaking-skills semantic workspace-query --operation search --query-text "product purpose" --refresh --json
+sensemaking-skills semantic workspace-query --operation product-outline --json
+unset SENSEMAKING_INDEX_DIR
+```
+
+The same setting is used by `semantic workspace-changes`,
+`semantic workspace-review-context`, `semantic verification-plan` and
+the optional method precedents requested by `workspace-query`.
+An explicit `--index-dir` overrides it for that command. With neither
+setting, the ordinary platform-specific default is unchanged. Set the
+variable in the shell or process that actually launches the coding agent;
+an already running agent or another host does not acquire it automatically.
+Inspect the returned index path and source revision before relying on
+results. This setting does not move existing caches, repair the underlying
+filesystem, change the trusted source or bypass security and publication
+checks. Use direct source reading if no safe index route is available.
+
 ### Regulate reasoning with AMS
 
 **Adaptive Metareasoning System (AMS)** names the existing using-sensemaking

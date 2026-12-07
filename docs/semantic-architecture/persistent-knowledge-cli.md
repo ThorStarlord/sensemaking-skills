@@ -434,6 +434,22 @@ Facts that bound its use:
   elsewhere. The clone key hashes the Git common directory, so all worktrees of one
   clone share one cache. The index is rebuildable, is never authority, and at most
   8 snapshot files are kept per clone (older ones are pruned after a build).
+- Workspace CLI cache selection precedence is explicit `--index-dir DIR`,
+  then the nonempty `SENSEMAKING_INDEX_DIR` environment value, then the
+  existing platform-specific per-user default. This is a command-line
+  option default shared by `workspace-query`, `workspace-changes`,
+  `workspace-review-context` and `verification-plan`; optional method
+  precedents in a workspace query receive the same resolved option.
+  Use a private absolute directory outside every target checkout for a
+  sustained shell/session, and unset the variable to restore the ordinary
+  default. An explicit option still overrides the environment per call.
+  Relative paths retain the existing option's working-directory semantics;
+  the Python APIs do not read this CLI-specific environment setting.
+  The existing cache path checks, clone key, commit pinning, separate
+  opt-in profiles, pruning and atomic publication remain unchanged;
+  no implicit relocation, fallback, existing-cache migration or host
+  configuration is performed. A bad configured directory is not silently
+  replaced by the platform default. Explicit `--db` commands are unaffected.
 - `workspace_index` fields: `indexed_ref`, `ref_requested`, `repository`,
   `repository_identity_source` (`explicit`, `origin_remote` or `local_path`),
   `repository_label_verified` (always `false`), `index_path`, `index_state`
@@ -458,7 +474,8 @@ Facts that bound its use:
   `knowledge-build` and `knowledge-query` with an explicit `--db` for it.
 - Options: `--ref REV` (rejected when it starts with `-` or contains whitespace or
   control characters), `--repository LABEL`, `--index-dir DIR` (must lie outside
-  the checkout), `--refresh` (stage, verify and publish a rebuilt cache for this commit) and
+  the checkout; can also be set with `SENSEMAKING_INDEX_DIR`), `--refresh`
+  (stage, verify and publish a rebuilt cache for this commit) and
   `--repo DIR` (any directory inside the working tree).
 - Cost: the first call for a commit builds the index; a dirty tree uses the
   temporary-worktree path, which takes on the order of 15 seconds on the development
