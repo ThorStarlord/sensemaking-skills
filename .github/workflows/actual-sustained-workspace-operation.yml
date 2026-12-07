@@ -1,0 +1,82 @@
+name: Actual sustained workspace operation (execution branch only)
+on:
+  push:
+    branches: [claude/actual-sustained-workspace-operation-20261207]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-sustained-workspace-operation-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SOURCE: "f8da2b6b271bf372f73dd9c9b1addcfb9aed6b69"
+      BASE: "23612e1c33e18cd6538b456aaee37287fddc7862"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Use actual workspace operations on canonical source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          root=Path.cwd().resolve()
+          source=os.environ["SOURCE"]
+          base=os.environ["BASE"]
+          out=Path(os.environ["RUNNER_TEMP"])/"sustained-workspace"
+          out.mkdir(mode=0o700)
+          envdir=out/"session-index"
+          override=out/"override-index"
+          envdir.mkdir(mode=0o700)
+          override.mkdir(mode=0o700)
+          env={**os.environ,"SENSEMAKING_INDEX_DIR":str(envdir)}
+          def call(name,*args,custom_env=env):
+              raw=subprocess.check_output(["sensemaking-skills","semantic",*args,"--repo",".","--json"],env=custom_env)
+              (out/(name+".json")).write_bytes(raw)
+              return json.loads(raw)
+          def index(row,ref,location):
+              p=Path(row["index_path"])
+              assert row["indexed_ref"]==ref
+              assert p.is_relative_to(location) and p.is_file()
+              return {"ref":ref,"path":str(p.relative_to(out)),"state":row["index_state"]}
+          def report(name,obj):
+              print(name+"="+json.dumps(obj,sort_keys=True),flush=True)
+          # Verification plan is first, so a real committed cache file is direct
+          # evidence of its selected location even though the plan omits that path.
+          plan=call("verification","verification-plan","--ref",source,"--path","src/sensemaking_skills/semantic_cli.py","--symbol","register_semantic_commands")
+          files=list(envdir.glob("*/*.sqlite"))
+          assert plan["code"]=="SEMANTIC_VERIFICATION_PLAN" and plan["target_ref"]==source
+          assert len(files)==1 and files[0].name==source+".sqlite"
+          report("VERIFICATION",{"code":plan["code"],"cache":str(files[0].relative_to(out))})
+          q=call("query","workspace-query","--ref",source,"--operation","product-outline","--method-question","Which operating conditions preserve safe workspace use across commands?")
+          r=index(q["workspace_index"],source,envdir)
+          assert r["state"]=="reused" and "method_precedents" in q
+          report("QUERY",r)
+          refreshed=call("refresh","workspace-query","--ref",source,"--operation","search","--query-text","workspace cache","--refresh")
+          report("REFRESH",index(refreshed["workspace_index"],source,envdir))
+          changes=call("changes","workspace-changes","--base-ref",base,"--ref",source)
+          report("CHANGES",{"base":index(changes["workspace_base_index"],base,envdir),"target":index(changes["workspace_index"],source,envdir)})
+          review=call("review","workspace-review-context","--base-ref",base,"--ref",source,"--path","src/sensemaking_skills/semantic_cli.py")
+          report("REVIEW",index(review["workspace_index"],base,envdir))
+          direct=call("override","workspace-query","--ref",source,"--operation","search","--query-text","workspace cache","--index-dir",str(override))
+          report("OVERRIDE",index(direct["workspace_index"],source,override))
+          assert subprocess.check_output(["git","rev-parse","HEAD"]).decode().strip()==source
+          assert not subprocess.check_output(["git","status","--porcelain","--untracked-files=all"])
+          report("FINAL",{"source":source,"base":base,"checkout_clean":True,"host_windows_repair_claimed":False,"knowledge_admission":False})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-sustained-workspace-operation
+          path: ${{ runner.temp }}/sustained-workspace/*.json
+          retention-days: 14
