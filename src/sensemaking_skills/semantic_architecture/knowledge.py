@@ -70,6 +70,10 @@ CONSEQUENCE_ASSESSMENT_KEYS = (
     "scope",
 )
 _MAX_ASSESSMENT_TEXT = 4000
+# A condition can inspire a design without being a premise of that design.
+POSSIBILITY_SOURCE_CONDITION_KINDS = frozenset({
+    "constraint", "hypothesis", "observation", "decision", "invariant",
+})
 PREDICATES = frozenset({
     "serves_goal", "requires_capability", "constrained_by", "depends_on",
     "implemented_by", "tested_by", "decided_by", "supersedes",
