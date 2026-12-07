@@ -18,7 +18,7 @@ Compare three real routes:
 - Expose the existing exact partition mechanism as an explicit candidate-producing operation with an independent child rehearsal. Can preserve and compare independently selected whole-file contributions, including alternatives sharing a foundation. Select bounded BUILD.
 - Automatic dependency-closed slicing or generative architecture planner: could promise convenience but would confuse import/knowledge relations with necessary behavior and suppress alternative choices. Reject. A full file may carry distinct concerns; for those the agent must author a changed version. No new inference or schema.
 
-A success-without-outcome case: mechanically extract a file that imports a newly added symbol from an omitted file. Exact identity can pass yet the recipient cannot use the result. The design must preserve this as a potentially incomplete candidate, not claim independent deployment or safe migration. If extraction preserves knowledge but omits required evidence, its independent mechanical preflight may fail; do not publish that child through this operation. A source-only child can be useful even when the parent's knowledge preflight is incomplete, without promoting the parent's knowledge. Keep this distinction from reviewed admission.
+A success-without-outcome case: mechanically extract a file that imports a newly added symbol from an omitted file. Exact identity can pass yet the recipient cannot use the result. The design must preserve this as a potentially incomplete candidate, not claim independent deployment or safe migration. If extraction preserves knowledge but omits required evidence, its independent mechanical preflight may fail; do not publish that child through this operation. A source-only child can be useful when a structurally rehearsed parent returns an incomplete knowledge preflight, without promoting the parent's knowledge. A hard parent admission or rehearsal refusal is not bypassed. Keep this distinction from reviewed admission.
 
 ## 3. Source-grounded generative succession (WP4, WP5)
 
@@ -34,6 +34,34 @@ Use actual source changes from [#1330](https://github.com/ThorStarlord/sensemaki
 This is derived from the actual #1330 diff: the producer and ecology import the same POSSIBILITY_SOURCE_CONDITION_KINDS vocabulary; the producer emits derived_from, while ecology accepts authored derived_from and references/assumes independently. F is a common enabler, not an accomplished product feature or an unconditional first task. B's existing pack can expose assumptions without A, but an origin from A still needs legitimate authored admission before indexed receiving. The two activities do not automatically depend on simultaneous integration. They can become mutually productive when the producer's authored records are legitimately reviewed and the receiver actually judges the design. If the source condition is merely an origin, lack of an assumption remains NOT ASSESSED. Existing #1330 remains integrated and is the stronger ordinary coherent experience; do not restore partial versions to main.
 
 Conditional developmental trajectory: develop F only if independently warranted or as part of a valuable corridor; construct A/B alternatives from the exact parent; compare the real independent source obligations and strongest direct route; compose only when both activities are independently useful and the joint arrangement serves the same intended accomplishment; retain the original candidate and any rejected alternative only when useful. Later product possibility authoring and consuming can inform further design. New possibilities are conditional; no automatic execution or roadmap expansion.
+
+### Actual source reconstruction (connector-side, not CLI)
+
+Read the two untruncated exact Git trees, the actual #1330 per-file
+patches and both original file contents. Apply each returned diff hunk
+to the corresponding BASE text, checking every context/removal line
+and each old/new hunk length; compare the resulting text to the exact
+TARGET text returned by the repository connector. All 21 hunks across
+six source files reconstruct their TARGET text exactly. The Git trees
+independently identify the six before/after blobs (all regular 100644):
+
+| File under src/sensemaking_skills/ | BASE blob | TARGET blob | Hunks |
+| --- | --- | --- | ---: |
+| possibility_synthesis.py | d10fda392c9e0970a10ec7882cf2b8caf04d2118 | 0d257e13cad914d00c93e8a486a5e92bec955b1b | 7 |
+| semantic_architecture/knowledge.py | 1f91ebdf3cda65187669c006d13a9e6a25bcef3a | 5af9eeb6024088af70d8eb87efc15696f2ba497b | 1 |
+| semantic_architecture/knowledge_architecture.py | fa22d0633fe40b513ed5d0cdda4b78fad43c8f35 | bbe48b242f1401e6dd7bb8e7680016ae7bd492f3 | 8 |
+| semantic_architecture/knowledge_store.py | f1b06a1680107fe767f16a3163612b2fcea97791 | cf9019a1833a6dff73118142894023c318aaf55f | 1 |
+| semantic_cli.py | 343c6b37425e66654a3a16186e341c85e79b3784 | 39445e50373e0afb829d62ae568319a334156203 | 3 |
+| workspace_knowledge.py | f7a1a787477ad4f189f4330f2f097f1452ee75f0 | a43bca86cbdf555c37dd79ddfdcf7b9628444400 | 1 |
+
+A's selected two and B's selected five records share exactly the one
+knowledge.py TARGET blob. The source-identity union of the two selections
+equals all six parent TARGET blob identities. This actually checks the
+historical source material and selection arithmetic. It is not a Git
+extraction, new command execution, verification of partial architecture
+behavior, creation of three detached patches or an independent
+comparative judgment. The following replay still has to produce and
+independently rehearse the actual candidate patches.
 
 ### Reproduction of the real historical source scope (not executed here)
 
@@ -77,6 +105,6 @@ Add `semantic intervention-extract` through the existing Click registration and 
 
 The five specialist candidates inform the same-context work: owner intent requires useful creative construction, not new Skills; domain understanding distinguishes ownership, access, preservation and independence; design constructs a successor-producing experience; adequacy rejects source success without beneficiary accomplishment; alignment traces the exact existing producer/receiver, Git and independent preflight. Deepen existing DTR option-creating construction with the reusable candidate-as-foundation method. Retain strong direct paths. No new canonical orchestration surface or skill ID.
 
-Same-context Development Strategy Review: actual #1330 source comparison and historical foundation/corridor source and observed historical route work; review the proposed public extraction against existing parent admission, identity and output rules. Require strict rather than arbitrary or total path selection; independently recheck retained packs rather than inherit parent acceptance; retain explicitly omitted paths and preflight status. The parent/child reports are mechanical, not evidence of functional independence or actual recipient judgment. The six-file historical comparison is an actual source comparison and the A/B successor design is prospective; no historical patch execution is claimed here. Direct Git DNS failed in this environment, CLI absent; full real command, local unit/synthetic NOT_RUN per CLAUDE.md, independent reviewer/receiver and comparative effectiveness open. Source/diff review before merge; preserve hosted checks. No reviewed knowledge changed.
+Same-context Development Strategy Review: actual #1330 source comparison and historical foundation/corridor source and observed historical route work; review the proposed public extraction against existing parent admission, identity and output rules. Require strict rather than arbitrary or total path selection; independently recheck retained packs rather than inherit parent acceptance; retain explicitly omitted paths and preflight status. The parent/child reports are mechanical, not evidence of functional independence or actual recipient judgment. The six-file historical comparison includes actual connector-side reconstruction of all 21 hunks and exact source-identity selections; the A/B successor architecture and CLI operation remain prospective/unexecuted. No Git patch execution is claimed here. Direct Git DNS failed in this environment, CLI absent; full real command, local unit/synthetic NOT_RUN per CLAUDE.md, independent reviewer/receiver and comparative effectiveness open. Source/diff review before merge; preserve hosted checks. No reviewed knowledge changed.
 
 **Disposition:** first integrated seven-responsibility contribution, not completion of a universal intelligence capability or P8. PATH-1/#1285 retained; B1/B2 partial, B3/B4 open. Next execute the actual parent-to-successor-to-joint route and the previous condition-origin producer/consumer in a suitable checkout; use the result for a consequential development decision. Do not add another representational surface solely to accumulate evidence.

@@ -3384,8 +3384,9 @@ to omit. The retained packs are determined from the exact selected paths.
 A source-only successor requests no knowledge preflight; a successor with
 one or more retained packs must independently pass the existing mechanical
 preflight before output is written. The parent's preflight outcome is not
-inherited, and a parent with incomplete knowledge can still yield a
-source-only successor. `NOT_WRITTEN` returns the independent evidence
+inherited, and a structurally rehearsed parent with an incomplete
+knowledge preflight can still yield a source-only successor. A hard
+parent admission or rehearsal refusal is not bypassed. `NOT_WRITTEN` returns the independent evidence
 without publishing a candidate. Review and explicit admission remain
 separate. The active target is never patched or indexed; disposable Git
 objects may remain in the shared object store.

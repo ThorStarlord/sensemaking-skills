@@ -267,8 +267,8 @@ def _exclusive_component_patch(
 
 
 def _intervention_mode(root: Path, sha: str, selected: tuple[str, ...]) -> dict[str, Any]:
-    # Even source-only components use structural admission so that an
-    # undeclared knowledge modification cannot enter the union.
+    # Even source-only candidates use structural admission so that an
+    # undeclared knowledge modification cannot enter the result.
     if not selected:
         return {"allow_source_additions": True}
     if len(selected) > 1:
@@ -280,7 +280,10 @@ def _intervention_mode(root: Path, sha: str, selected: tuple[str, ...]) -> dict[
         return {"knowledge_update": selected[0]}
     raise ValueError("nominated knowledge pack is not an absent or regular BASE file")
 
-def _verified_intervention_files(report: dict, raw: bytes, sha: str, *, operation: str = "composition") -> dict:
+
+def _verified_intervention_files(
+    report: dict, raw: bytes, sha: str, *, operation: str = "composition",
+) -> dict:
     if (report["base_ref"] != sha
             or report["patch_sha256"] != hashlib.sha256(raw).hexdigest()
             or report["patch_bytes"] != len(raw)
@@ -295,6 +298,7 @@ def _verified_intervention_files(report: dict, raw: bytes, sha: str, *, operatio
     if len(rows) != len(report["files"]):
         raise ValueError("ambiguous rehearsal path identity")
     return rows
+
 
 def extract_intervention(
     *, repo: str | Path, ref: str, patch_file: str | Path,
@@ -336,22 +340,24 @@ def extract_intervention(
         parent = rehearse_patch(
             repo=root, ref=sha, patch_file=parent_file, limit=limit, **parent_mode,
         )
-        original = _verified_intervention_files(parent, parent_raw, sha, operation="extraction parent")
+        original = _verified_intervention_files(
+            parent, parent_raw, sha, operation="extraction parent",
+        )
         if (len({path.casefold() for path in original}) != len(original)
                 or not selected < set(original)):
             raise ValueError("retained paths must be a nonempty strict exact subset of parent changed paths")
         candidate_raw = _exclusive_component_patch(
             root, sha, parent_raw, parent_mode, original, sorted(selected),
         )
-        if not candidate_raw or len(candidate_raw) > _MAX_PATCH_BYTES:
-            raise ValueError("extracted patch exceeds the existing nonempty 256 KiB bound")
         candidate_file = _external_output(root, scratch / "candidate.patch")
         candidate_file.write_bytes(candidate_raw)
         candidate = rehearse_patch(
             repo=root, ref=sha, patch_file=candidate_file, limit=limit,
             **_intervention_mode(root, sha, candidate_packs),
         )
-        actual = _verified_intervention_files(candidate, candidate_raw, sha, operation="extraction candidate")
+        actual = _verified_intervention_files(
+            candidate, candidate_raw, sha, operation="extraction candidate",
+        )
         if (candidate["repository"] != parent["repository"] or set(actual) != selected
                 or any(actual[path][key] != original[path][key]
                        for path in selected
