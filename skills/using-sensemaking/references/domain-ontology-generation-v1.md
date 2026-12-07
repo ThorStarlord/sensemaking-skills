@@ -62,3 +62,31 @@ When the domain under inquiry is a Skill System itself, [Capability and Skill De
 Return the appropriate substantive product: a domain understanding, new conceptual distinction, explanatory model, conditional design, discriminating research question, or actionable source-scoped recommendation within authority. Work it out, with source references and plausible countercases. Do not require a graph, template, ontology artifact, new runtime types or all instruments. Preserve prior meanings and consequential reasons for revision if later work needs them, using existing source-linked knowledge and review authority. An authored model is not proof of cognitive capability acquisition; a source-grounded application is not independent comparative evidence.
 
 Neighboring references: [Generative Ontology Inquiry](generative-ontology-inquiry-v1.md), [Ontology-first entry](ontology-first-entry-v1.md), [Generative Understanding](generative-understanding-v1.md), [Generative Method Design](generative-method-design-v1.md). Optional repository worked resource: [Elwha restoration](../../../docs/research/ontological-generation-elwha-restoration-v1.md) and [Cognitive ontology and conceptual evolution](../../../docs/research/cognitive-ontology-and-conceptual-evolution-v1.md). These optional research links are not installation prerequisites.
+
+## Descriptive and prospective models in product development
+
+Recover the actual product's constitution from original sources,
+observed behavior and accepted commitments. Separately develop the
+intended product's objects, relations, activities and possibilities
+from governing intent and substantive domain understanding. The
+prospective account is a candidate conception, not an observation or
+authority to replace existing facts. A current source absence does not
+disprove a legitimate intended concept; an intended concept does not
+establish current implementation. Preserve explicit owner commitments,
+delegated design judgments, inferred purpose and unresolved preferences
+as different standing.
+
+Work between these accounts. A source-grounded actual model may reveal
+a useful affordance or constraint that revises a proposed design. A
+prospective experience may expose a necessary distinction missing in
+the current account. Develop a contrastive mapping (actual realization,
+partial/substitute relation, candidate transformation or unassessed)
+only for relationships that affect the receiving judgment. For example,
+a repository with a validated historical receipt and source locators
+does not necessarily let an agent reconstruct a design-bearing
+distinction; the prospective experience concerns that reconstruction,
+not an additional receipt field. Inspect the actual consuming path
+before selecting a technical change. Where durable repository knowledge
+is needed use Semantic Steward under its existing evidence and edit
+authority; do not admit speculative future objects as current facts.
+No new ontology system or mandatory two-model artifact is needed.

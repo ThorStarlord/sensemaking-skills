@@ -1,0 +1,28 @@
+---
+name: product-design-construction
+description: Construct a discriminating conception of a product as an intended beneficiary experience and organization of activity. Use when purpose, capabilities or requirements are known but do not yet govern architectural choices; construct rival product experiences, productive relations, conditions and concrete design consequences. Not UI mockups alone, a feature catalogue, architecture synthesis by another name or approval to build.
+---
+
+# Product Design Construction (candidate v1)
+
+A product design expresses what valuable activity the product makes possible, how its constituent experiences and relationships create that value, and the obligations a realization must preserve. It should discriminate between materially different architectures without prematurely fixing interchangeable technical means.
+
+## Construct the intended experience
+
+Recover the owner-authorized purpose, beneficiaries, commitments, actual domain mechanisms and present constraints. Compare at least the strong ordinary existing or simpler conception with a materially different possibility where a choice matters. Start from a concrete episode, not a list of desired capabilities: what can the beneficiary actually do or understand, what changes in the world or the object, what information and choices are needed at that moment, and what responsibility remains with whom?
+
+Develop an ordinary valuable case and a meaningful variation (return, refusal, changed purpose, error, competing beneficiary, independently revised work). A design must account for the product's enduring activity, not merely a happy first use. Identify necessary relations and independent variability. Let domain explanations generate alternatives: where one constituent produces material for another, name the transformed object and actual receiving operation. Distinguish support becoming accessible, actual operative contribution, and hypothesized developmental improvement.
+
+Design with substantive alternatives:
+- Change how value is produced (direct practice, assisted practice, shared work, different distribution of responsibility), not just feature counts.
+- Specify what each experience cannot accomplish without a distinct condition, and what can be left interchangeable.
+- Walk the interaction far enough to expose actual conflicts, knowledge and authority boundaries, latency, implementation burden or missing beneficiary needs.
+- Use those conflicts to revise the conception or construct a genuinely different design; preserve sound existing experiences.
+
+## Worked contrast: intellectual-development product
+
+A library of excellent specialist instructions makes individual capabilities available. It may suffice for a source-local repair. For a sustained product mandate, the agent must be able to recover intent and consequential rationale, develop a shared evolving design object, inspect omitted obligations without making all inquiry exhaustive, and revise that object through criticism. An object-centered direct-agent experience preserves the ordinary mode; multiple independent actors are optional when a separate viewpoint materially matters. It does not require a universal workpiece schema. A changed case: a later agent receives a validated summary but the decisive asset contract was omitted. It must follow the original source, reconstruct the design condition and reconsider rather than treat validation as semantic adequacy. This discriminates architecture: optional bounded projections plus original-source access are plausible; mandatory report chains or a summary-only memory are inadequate for that case.
+
+## Deliver
+
+Produce a developed intended product experience, meaningfully different alternatives, operative relationships and conditions, acceptance counterexamples and consequences for architecture and realization. Select a design within authority only if evidence and delegated choices warrant it. State what remains a candidate and what would change it. An excellent design may preserve existing architecture. Architecture Synthesis constructs the selected arrangement of responsibilities and mechanisms; design construction develops the experience and discriminating grounds that make such synthesis meaningful. Use both flexibly or directly; do not demand two artifacts or a fixed pipeline.

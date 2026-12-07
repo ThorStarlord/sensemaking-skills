@@ -92,3 +92,33 @@ A replay that preserves a source result is not independent
 agent learning. Report the kind of intellectual result and
 its limits, then stop when further abstraction would only
 restate it.
+
+## 7. Develop a system's relationships into discriminating design
+
+When the object is a coherent whole, go beyond identifying connections.
+Pick a consequential receiving activity and trace the actual material
+another activity produces, the condition that makes it accessible, the
+operation that interprets or transforms it, the preserved obligation
+and the resulting difference. Vary one of these while holding the
+purpose or another meaningful invariant fixed. Distinguish enabling
+contribution, operative contribution and an unestablished developmental
+or comparative effect. One actor may perform both acts.
+
+For a system of intellectual practice, a compact review view that
+discloses omitted changed paths can guide attention; original-source
+inquiry can recover the missing path and discover a previously unknown
+obligation. A view without source access or with misleading coverage
+can instead cause under-review. Full inspection or direct inquiry can
+be the better alternative for a different question. The productive
+relationship is not "more evidence improves reasoning"; it is that
+inspectable unresolved obligations can direct adaptive inquiry, and
+inquiry can revise the obligations. It does not prove general
+effectiveness or complete coverage.
+
+Construct a concrete ordinary and changed arrangement, including the
+absence or substitution of one contribution. Explain when a relation
+is necessary, supportive, substitutable or interfering, and how it
+could be realized by distinct architectures. Return a design-bearing
+explanation or a revised design, not new ontology predicates. If actual
+behavior is decisive, establish it separately. A direct account that
+already discriminates the alternatives is a legitimate result.
