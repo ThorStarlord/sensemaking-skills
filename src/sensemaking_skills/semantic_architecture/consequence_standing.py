@@ -534,11 +534,16 @@ def possibility_value_feedback(
     visible_set = set(visible_ids)
     prediction_edges: dict[str, dict[str, list[Mapping[str, Any]]]] = {}
     references: dict[str, list[Mapping[str, Any]]] = {}
+    origins: dict[tuple[str, str], list[Mapping[str, Any]]] = {}
     for edge in edges:
-        if edge.get("predicate") != "references":
-            continue
         subject, target = edge.get("subject"), edge.get("object")
         if not isinstance(subject, str) or not isinstance(target, str):
+            continue
+        if edge.get("predicate") == "derived_from":
+            if subject.startswith("conseq:") and target.startswith("conseq:"):
+                origins.setdefault((subject, target), []).append(edge)
+            continue
+        if edge.get("predicate") != "references":
             continue
         references.setdefault(target, []).append(edge)
         if target not in visible_set:
@@ -601,7 +606,7 @@ def possibility_value_feedback(
                 })
             omitted = len(history) - len(assessments)
             truncated = truncated or bool(omitted)
-            predictions.append({
+            prediction_entry = {
                 "prediction": record(identifier),
                 "possibility_reference_relation_ids": sorted(edge["id"] for edge in links),
                 "standing": row["standing"],
@@ -611,7 +616,45 @@ def possibility_value_feedback(
                 "assessment_total": len(history),
                 "assessment_omitted": omitted,
                 "source_currency": "NOT_ASSESSED",
-            })
+            }
+
+            # A later value frame may explicitly nominate a prior frame.
+            # Check the declared identity against current indexed edges, not
+            # the display subset or a presumed chronology. This is an origin
+            # witness only: assessment standing stays prediction-local.
+            attrs = claims[identifier].get("attributes") or {}
+            if "prior_prediction_ref" in attrs:
+                prior = attrs["prior_prediction_ref"]
+                prior_id = prior if isinstance(prior, str) else None
+                prior_eligible = (
+                    prior_id is not None and prior_id != identifier
+                    and prior_id in linked
+                )
+                origin_edges = origins.get((identifier, prior_id), []) if prior_id else []
+                qualified = prior_eligible and bool(origin_edges)
+                origin = {
+                    "declared_prior_prediction_ref": prior_id,
+                    "prior_eligible_in_indexed_possibility": prior_eligible,
+                    "matching_origin_relation_total": len(origin_edges),
+                    "status": "EXPLICIT_LINK_MATCH" if qualified else "UNQUALIFIED",
+                    "prior_prediction": None,
+                    "prior_in_displayed_predictions": None,
+                    "origin_relation_ids": [],
+                    "prior_possibility_reference_relation_ids": [],
+                    "source_currency": "NOT_ASSESSED",
+                }
+                if qualified:
+                    origin["prior_prediction"] = record(prior_id)
+                    origin["prior_in_displayed_predictions"] = prior_id in returned
+                    origin["origin_relation_ids"] = sorted(edge["id"] for edge in origin_edges)
+                    origin["prior_possibility_reference_relation_ids"] = sorted(
+                        edge["id"] for edge in linked[prior_id]
+                    )
+                    selected_claims.add(prior_id)
+                    selected_relations.update(origin["origin_relation_ids"])
+                    selected_relations.update(origin["prior_possibility_reference_relation_ids"])
+                prediction_entry["value_frame_origin"] = origin
+            predictions.append(prediction_entry)
 
         reviews_by_id: dict[str, list[Mapping[str, Any]]] = {}
         for edge in references.get(possibility_id, ()):
@@ -660,6 +703,7 @@ def possibility_value_feedback(
             "Only conseq: hypotheses with source_possibility and an explicit references link are included.",
             "No prediction is NOT_ASSESSED, not evidence of no value. Standing reports authored observations, not proven benefit.",
             "Prediction, assessment and review order is deterministic, not ranking or chronology.",
+            "Optional value_frame_origin checks the declared prior prediction against an exact derived_from edge and eligible same-possibility membership in the indexed records, independently of the prior prediction display bound. A matched origin includes the prior record and cited relation IDs, not its assessment history or a source audit. It establishes neither supersession, chronology, criterion adequacy nor adoption; an unqualified origin does not refute a value hypothesis.",
             "Review evidence basis compares authored citation attributes and actual references edges with indexed assessment membership for up to 20 cited eligible predictions, independently of displayed prediction/assessment records; each ID list is limited to 20. Uncited active or cited inactive evidence does not establish chronology, author ignorance, semantic adequacy, decision currentness or a reason to reverse the decision.",
             "No current source audit, causal inference, realization change, disposition, selection or authorization is performed.",
         ],

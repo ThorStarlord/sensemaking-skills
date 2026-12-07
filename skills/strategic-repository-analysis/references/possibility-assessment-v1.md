@@ -166,6 +166,24 @@ treat derivation as replacement, a mechanically valid hypothesis as
 benefit, or a new representation as learning. Judge the new criterion in
 actual subsequent work and retain only consequential value developments.
 
+A returning agent should distinguish the new frame's declared intellectual
+origin from the evidence that the origin belongs to the same enduring
+possibility. Compare the actual original criterion and its scoped
+observations with the newly proposed activity, not merely the two
+prediction labels. Where the indexed feedback view exposes a qualified
+origin, use the cited relation and prior record as navigation to the
+original sources; even a linked origin does not establish chronology or
+transfer standing. If the earlier frame lies outside the ordinary
+display bound, recover its applicable observations separately rather
+than treating omitted history as NO_ASSESSMENT. For an unadmitted frame,
+read the exact detached bytes and the reviewed source directly; do not
+admit it to obtain a convenient comparison. A useful receiving
+accomplishment changes the selected product design, action or judgment,
+or gives a substantive reason to retain the previous choice. The
+November 27 actual receipt-discovery case and December 7 critical-
+revisability case illustrate the distinct original and emerging
+criteria; the original partial observation remains scoped.
+
 ## 6. Portfolio and revision
 
 A **PortfolioSnapshot** states its date, sources and assessed purpose, contains typed member identities, draws on cited judgments and displays only the ordering actually warranted. It may include ties, partial order, conditional relationships, unassessed items and parallel/outside-frame members.
