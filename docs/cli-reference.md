@@ -455,15 +455,27 @@ property references, internal resources and runtime behavior are not assessed.
 A referenced regular file establishes literal path membership, not
 resource validity or load success. No target checkout is materialized.
 
-For an actual configured destination, optionally nominate up to five
-distinct literal property names, for example
-`--resource-property target_scene` on a portal scene. The separate
-`resource_properties` rows preserve the owning node, line, authored
-quoted `res://` path and target entry. Unsupported values are disclosed;
+For an actual configured destination or resource-valued assignment,
+optionally nominate up to five distinct literal property names. For
+example, `--resource-property target_scene` on a portal scene, or
+`--resource-property piece --resource-property variant_piece
+--resource-property edge_piece` on an authored dressing component.
+The separate `resource_properties` rows preserve the owning node,
+property line, candidate path and target entry. Single-line quoted
+`res://` values retain `LITERAL_RESOURCE_PATH`. A direct
+`ExtResource("id")` assignment retains its scene-local resource ID,
+declaration status/line, and the URI/path of the unique declaration,
+if available; `EXTERNAL_RESOURCE_PATH` means that declaration supplies
+a supported literal path. It does not establish a successful load.
+Missing or duplicate IDs have MISSING/AMBIGUOUS declaration status,
+null declaration line and target path, and NOT_ASSESSED property
+status; an unsupported declared path remains NOT_ASSESSED even
+when the declaration is FOUND. These are not new node script or
+instance bindings. Other unsupported property forms remain disclosed;
 an empty result does not establish absence outside recognized syntax.
 There is a 200-property-row bound and 250 distinct target-path bound.
-The property observation is not a claim about its script type, runtime
-eligibility or actual transition behavior.
+The property observation is not a claim about its script type, actual
+property consumption, runtime eligibility or transition behavior.
 
 
 ### Focused Godot scene resource uses
@@ -488,10 +500,16 @@ It returns `SEMANTIC_GODOT_SCENE_RESOURCE_USES`, grouped by focus target
 with literal tree-entry status and per-scene declaration, node binding
 and nominated property witnesses. `NO_RECOGNIZED_MATCH` does not establish
 absence. Same-node contexts pair recognized script/instance bindings and
-nominated literal property rows on the same physical node header where
-at least one matches a focus resource; they do not infer property
-consumption or behavior. No recursive expansion, global incoming-use
+nominated property rows (literal path or direct external-resource
+reference) on the same physical node header where at least one matches
+a focus resource; they do not infer property consumption or behavior.
+A focus resource can have both an instance-binding and a property role;
+the roles remain separate, even for the same declaration. Do not join
+external IDs across different scenes. No recursive expansion, global incoming-use
 coverage, UID resolution, engine execution or runtime reachability.
 Unavailable selected scenes fail the inquiry instead of silently dropping
-them; scanner issues and omissions stay visible. Ordinary one-scene
-composition is unchanged. Existing per-scene bounds apply.
+them; scanner issues and omissions stay visible. Existing per-scene
+bounds apply; the optional property interpretation is shared with
+ordinary one-scene composition. See the [authored resource role
+workpiece](normal-use/2026-12-06-integrated-intellectual-practice-authored-resource-roles.md)
+for a real architectural use and its evidence boundaries.
