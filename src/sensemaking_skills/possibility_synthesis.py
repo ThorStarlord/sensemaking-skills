@@ -1,4 +1,4 @@
-"""Optional agent-authored synthesis of a new product possibility.
+"""Optional agent-authored product-possibility synthesis and value hypotheses.
 
 The active agent owns the synthesis: it names a new candidate, states what it
 combines, identifies the goals and existing possibilities, capabilities or conditions it derives from, and

@@ -1808,7 +1808,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
 
     @semantic_group.group(name="possibility")
     def semantic_possibility() -> None:
-        """Optional agent-authored prospective synthesis over reviewed possibilities."""
+        """Optional agent-authored prospective synthesis and value hypotheses."""
 
     @semantic_possibility.command(name="record")
     @click.option("--repo", "repo_dir", default=Path("."),
