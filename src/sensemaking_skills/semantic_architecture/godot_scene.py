@@ -179,13 +179,20 @@ def scan_scene_composition(
                     raise ValueError("scene exceeds the 200-property inspection bound")
                 uri = None if continues else _quoted(prop[2])
                 target = _resource_path(uri, project_root)
-                if target is None:
-                    issue(number, "UNSUPPORTED_NOMINATED_RESOURCE_PROPERTY")
-                properties.append({
+                external = None if continues else _EXT_ID.fullmatch(prop[2])
+                identifier = _quoted(external[1]) if external else None
+                row = {
                     **node, "property": prop[1], "property_line": number,
                     "uri": uri, "target_path": target,
                     "status": "LITERAL_RESOURCE_PATH" if target else "NOT_ASSESSED",
-                })
+                }
+                if identifier:
+                    # Resolve scene-local declaration identity only after the
+                    # entire bounded declaration list is known.
+                    row["resource_id"] = identifier
+                elif target is None:
+                    issue(number, "UNSUPPORTED_NOMINATED_RESOURCE_PROPERTY")
+                properties.append(row)
         if node is not None and re.match(r"script\s*=", line):
             match = None if continues else _SCRIPT.fullmatch(line)
             if match is not None:
@@ -212,6 +219,22 @@ def scan_scene_composition(
             row["declaration_status"] = "FOUND"
             row["declaration_line"] = declaration["line"]
             row["target_path"] = declaration["target_path"]
+    for row in properties:
+        if "resource_id" not in row:
+            continue
+        matches = by_id.get(row["resource_id"], [])
+        if len(matches) != 1:
+            row["declaration_status"] = "MISSING" if not matches else "AMBIGUOUS"
+            row["declaration_line"] = None
+            issue(row["property_line"], "UNRESOLVED_NOMINATED_EXTERNAL_PROPERTY")
+        else:
+            declaration = matches[0]
+            row["declaration_status"] = "FOUND"
+            row["declaration_line"] = declaration["line"]
+            row["uri"] = declaration["uri"]
+            row["target_path"] = declaration["target_path"]
+            if row["target_path"] is not None:
+                row["status"] = "EXTERNAL_RESOURCE_PATH"
     return {
         "declarations": declarations, "bindings": bindings,
         **({"requested_resource_properties": list(resource_properties), "resource_properties": properties}
@@ -266,7 +289,7 @@ def build_scene_composition(
             "Recognizes single-line external declarations, node headers and literal external script/instance bindings; unsupported recognized forms are disclosed.",
             "Only authored res:// paths under the nominated project are checked for literal tree membership. UID resolution, inherited scene expansion, internal resources, dynamic loads, class_name, non-nominated property references and runtime behavior are not assessed.",
             "No target resource contents are read; no project code, engine, import or tests are executed. Absence is not proof of no dependency.",
-            "Optional explicitly nominated properties recognize only single-line quoted res:// values on recognized nodes; their authored path is not an engine-resolved transition or actual property type.",
+            "Optional explicitly nominated properties recognize single-line quoted res:// values and direct ExtResource identifiers on recognized nodes. External property references retain their identifier and unique recognized declaration witness; unresolved or unsupported paths remain NOT_ASSESSED. A reported path does not establish the property type, engine binding, consumption or behavior.",
             "512 KiB scene; at most 200 declarations, 200 bindings, 200 nominated property rows, 250 distinct literal target paths and 20 issue details.",
         ],
     }
@@ -378,7 +401,7 @@ def build_scene_resource_uses(
         "action_authorized": False,
         "limits": [
             "Only the explicitly selected scenes and resource paths are compared; no reverse dependency inventory or automatic recursive expansion.",
-            "Declarations, node script assignments, scene-instance bindings and explicitly nominated literal property references remain separate source observations.",
+            "Declarations, node script assignments, scene-instance bindings and explicitly nominated property references (literal res:// or direct ExtResource) remain separate source observations. External identifiers are resolved within their own scene only.",
             "Node contexts pair recognized bindings and nominated properties on the same physical node header in one scene; this does not establish property consumption, runtime behavior or a valid transition.",
             "NO_RECOGNIZED_MATCH means no match in the recognized rows of that selected scene, not absence of a resource use. Unsupported forms and scanner issues remain visible.",
             "Target tree-entry membership is checked literally, not Godot UID resolution or loadability. The engine, target resource contents, inherited scenes and dynamic loads are not inspected.",

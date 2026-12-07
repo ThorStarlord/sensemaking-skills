@@ -819,7 +819,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--scene-path", required=True, help="Repository-relative Godot .tscn file")
     @click.option("--project-root", default=".", show_default=True, help="Literal project.godot parent")
     @click.option("--resource-property", "resource_properties", multiple=True,
-                  help="Inspect a named literal res:// node property (up to five)")
+                  help="Inspect a named res:// or direct ExtResource node property (up to five)")
     @click.option("--json", "output_json", is_flag=True)
     def semantic_scene_composition(
         repo_dir: Path, ref: str, scene_path: str, project_root: str, output_json: bool,
@@ -853,7 +853,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Select 1..8 literal target resource paths")
     @click.option("--project-root", default=".", show_default=True, help="Literal project.godot parent")
     @click.option("--resource-property", "resource_properties", multiple=True,
-                  help="Inspect a named literal res:// node property (up to five)")
+                  help="Inspect a named res:// or direct ExtResource node property (up to five)")
     @click.option("--json", "output_json", is_flag=True)
     def semantic_scene_resource_uses(
         repo_dir: Path, ref: str, scene_paths: tuple[str, ...],
