@@ -1579,8 +1579,21 @@ sensemaking-skills semantic knowledge-proposal-check --repo . \
 
 After separate authorized review and admission, the existing feedback
 view can return both predictions with their original independent frames
-and standing within existing display bounds. Detached output is not
-indexed merely to demonstrate retrieval. Direct manual authored records
+and standing within existing display bounds. A returned prediction that
+declares `prior_prediction_ref` has an additional `value_frame_origin`:
+it checks the exact authored `derived_from` edge and current indexed
+eligibility of the distinct prior prediction for the same possibility,
+without depending on whether that prior is among the eight displayed
+predictions. `EXPLICIT_LINK_MATCH` includes the prior prediction record,
+the exact origin and prior possibility-reference relation IDs, and
+whether the prior also appears in the ordinary prediction display.
+`UNQUALIFIED` exposes whether prior membership and matching origin edges
+were found, without attributing a frame to an unqualified endpoint.
+Neither result audits source currency, establishes chronological order,
+validates criterion adequacy, transfers assessment standing, or implies
+supersession. A prior record shown only as origin context is not an
+extra standing assessment and does not change prediction omission counts.
+Detached output is not indexed merely to demonstrate retrieval. Direct manual authored records
 and source comparison remain valid alternatives. For a historical frame,
 disclose chronology rather than infer precommitment from a producer.
 
