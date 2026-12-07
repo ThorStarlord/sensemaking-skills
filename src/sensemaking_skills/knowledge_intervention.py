@@ -371,7 +371,8 @@ def extract_intervention(
         else candidate["candidate_knowledge"]["status"] if candidate_packs
         else "NOT_REQUESTED"
     )
-    written = not candidate_packs or preflight == "MECHANICALLY_VALID"
+    syntax_failed = sorted(path for path, row in actual.items() if row["python_syntax"] == "FAIL")
+    written = not syntax_failed and (not candidate_packs or preflight == "MECHANICALLY_VALID")
     if written:
         output = _write_exclusive_patch(root, output, candidate_raw)
     return {
@@ -386,7 +387,8 @@ def extract_intervention(
         "parent_knowledge_packs": list(knowledge_packs),
         "candidate_knowledge_packs": list(candidate_packs),
         "retained_source_versions_verified": True,
-        "preflight_status": preflight, "output": str(output) if written else None,
+        "preflight_status": preflight, "python_syntax_failed_paths": syntax_failed,
+        "output": str(output) if written else None,
         "parent_rehearsal": parent, "candidate_rehearsal": candidate,
         "active_checkout_changed": False, "target_code_executed": False,
         "candidate_bytes_indexed": False, "semantic_truth_established": False,
@@ -395,6 +397,7 @@ def extract_intervention(
             "Retain complete explicitly nominated files only, never arbitrary hunks, inferred dependencies or a generated design.",
             "Exact retained versions do not establish omitted-file independence, behavior, completeness or compatibility.",
             "The parent and extracted subset are independently rehearsed against the same BASE. Any retained knowledge is checked independently; no reviewed admission.",
+            "Publication requires no reported changed Python syntax failure in the extracted subset and mechanically valid retained knowledge when requested. A syntax failure in an omitted parent file alone does not prevent a useful successor; a hard parent rehearsal refusal still does.",
             "Candidate Git objects may remain in the shared object store. No active target application, staging, commit, merge or release is authorized.",
         ],
     }

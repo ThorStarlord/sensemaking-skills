@@ -46,4 +46,60 @@ The five candidate resources were applied in this same context: reconstruct the 
 
 Same-context Development Strategy Review: retain the historical claim-delivery result and distinguish its observed mechanical success from an unobserved decision effect. Reject automatic generation, an added necessity predicate, and claiming that role absence proves a bypass. Direct source reading is a credible counterexample to additional infrastructure. Restrict the change to a new authoring input and an optional existing ecology focus, exact source role counts and bounds, keeping contrast scope and admission unchanged. The candidate episode is a future actual-use input, not a materialized, preflighted or reviewed pack. Source/diff inspection only; local unit/synthetic tests NOT_RUN per CLAUDE.md. Direct Git DNS failed in this session, no full CLI run, independent receiving session, workspace installation, comparative benefit or hosted CI result claimed. Verify the actual producer and condition-focused consumer using the tracked input in a suitable checkout (detached draft, no reviewed admission without separate authority). Do not repeat this design as another projection merely to accumulate evidence.
 
-PATH-1 and Epic #1285 remain open; B1/B2 partial, B3/B4 open. No new Level-3 direction. 
+PATH-1 and Epic #1285 remain open; B1/B2 partial, B3/B4 open. No new Level-3 direction.
+
+## 5. Actual detached authoring and receiving (2026-12-07)
+
+[Actual execution 47831870017](https://github.com/ThorStarlord/sensemaking-skills/actions/runs/47831870017),
+job 146672571106, at exact integrated
+[3569fd7](https://github.com/ThorStarlord/sensemaking-skills/commit/3569fd7dd1e7ea41508c76a9697307c7d69bb1cb),
+ran both the original tracked episode and the committed condition query.
+Read the original downloaded artifact and logs. The historical #1330
+source_revision remains 356df496; the later installed producer supplied
+the new implementation.
+
+- Record: SEMANTIC_POSSIBILITY_SYNTHESIS_CREATED, detached, UNREVIEWED_DRAFT;
+  2 claims and 4 relations; sole nominated origin
+  hyp:later-sessions-consult-knowledge. Exactly one outgoing relation to
+  that condition,
+  rel:possibility-condition-origin-product-design-inquiry-derived-from-condition-1,
+  hypothetical derived_from, and no assumption relation to it.
+- Actual 12,982-byte draft SHA-256
+  ddcd291b3bddfd1d42c18813da0f14d98af32b1404fadbeac06088754c7c2cab.
+  Detached knowledge-proposal-check returned
+  SEMANTIC_KNOWLEDGE_PROPOSAL_VALID on those exact bytes: 2 claims,
+  4 relations, 3 existing endpoints, 7 local evidence paths, destination
+  ABSENT_AT_INSPECTION, committed HEAD other packs. No final destination
+  created or indexed; temporary draft removed after copying the original
+  bytes to the execution artifact; exact checkout clean at the end.
+- The existing committed condition-focused query returned seven distinct
+  candidate IDs, seven explicit assumption relations, zero origin or
+  both-role candidates, zero omitted condition candidates or role
+  relations. The overall ecology was still truncated (7 other
+  relationship omissions) and coverage_complete=false. Do not claim
+  completeness of the surrounding dependency graph.
+
+| Actual assumption-linked candidate | Source |
+| --- | --- |
+| poss:cross-episode-possibility-synthesis | [.sensemaking/knowledge/possibilities.json](../../.sensemaking/knowledge/possibilities.json) |
+| poss:possibility-memory | [possibilities.json](../../.sensemaking/knowledge/possibilities.json) |
+| poss:target-repository-discovery-memory | [possibilities.json](../../.sensemaking/knowledge/possibilities.json) |
+| poss:detached-possibility-stewardship | [detached-possibility-stewardship.json](../../.sensemaking/knowledge/detached-possibility-stewardship.json) |
+| poss:prospective-value-commitment | [prospective-value-commitment.json](../../.sensemaking/knowledge/prospective-value-commitment.json) |
+| poss:verification-plan-from-direct-references | [verification-plan.json](../../.sensemaking/knowledge/verification-plan.json) |
+| poss:verified-first-use-handoff | [first-use-handoff.json](../../.sensemaking/knowledge/first-use-handoff.json) |
+
+The four additional records refine the bounded one-pack observation in
+section 1; no claim that the earlier source inspection established a
+complete count was warranted. The downloaded full result preserves
+actual relation IDs, source references and authored establishment.
+The zero committed origin count is expected because this new candidate
+was not admitted. The new draft is a distinct, unreviewed evidence
+state, not an eighth committed candidate; absence of an assumption is
+not proof of independence. No indexed receiving origin witness or
+independent beneficiary benefit is established.
+
+See [the architecture evolution return](2026-12-07-generative-product-architecture-developmental-intelligence.md#6-actual-receiving-execution-and-developmental-reconciliation-2026-12-07)
+for the resulting decision to retain direct source-grounded distinction
+between committed query and unreviewed candidate, and for the actual
+artifact digest and expiry. No separate knowledge admission. 
