@@ -1326,11 +1326,21 @@ def build_review_scope_view(packet: dict[str, Any]) -> dict[str, Any]:
         return {key: record[key] for key in keys}
 
     def envelope(record: dict) -> dict:
-        return pick(
+        counts = pick(
             record, "selected_claim_total", "returned_claim_total",
             "omitted_claim_total", "selected_relation_total",
             "returned_relation_total", "omitted_relation_total",
         )
+        # Product outline does not supply these IDs. Never invent missing ones.
+        for kind in ("claim", "relation"):
+            key = f"omitted_{kind}_ids"
+            if key in record:
+                counts[f"omitted_{kind}_id_sample"] = record[key][:8]
+        return counts
+
+    def affected_sample(record: dict) -> list[dict]:
+        return [pick(item, "record_type", "id")
+                for item in record["affected_records"][:8]]
 
     def impact(record: dict) -> dict:
         return {
@@ -1342,6 +1352,8 @@ def build_review_scope_view(packet: dict[str, Any]) -> dict[str, Any]:
             "uncited_paths_omitted": (
                 record["uncited_changed_path_total"] - len(record["uncited_changed_paths"])
             ),
+            "affected_record_sample": affected_sample(record),
+            "uncited_path_sample": record["uncited_changed_paths"][:8],
         }
 
     outline = packet["product_outline"]
@@ -1359,17 +1371,19 @@ def build_review_scope_view(packet: dict[str, Any]) -> dict[str, Any]:
                                for gap in ctx["knowledge_gaps"]],
             "envelope_reference_coverage": envelope(ctx["envelope_reference_coverage"]),
             "relevance_candidates": pick(
-                ctx["relevance_candidates"], "total", "omitted",
-                "implemented_capabilities_omitted",
+                ctx["relevance_candidates"], "status", "total", "omitted",
+                "by_category", "returned_by_category", "implemented_capabilities_omitted",
             ),
             "source_reinspection": {
                 **pick(relevance, "affected_record_total", "affected_records_omitted",
                        "records_without_fingerprints", "mechanical_records_not_assessed"),
-                "relevance_candidates": pick(
-                    relevance["relevance_candidates"], "affected_record_total",
-                    "affected_records_omitted", "records_without_fingerprints",
-                    "mechanical_records_not_assessed",
-                ),
+                "affected_record_sample": affected_sample(relevance),
+                "relevance_candidates": {
+                    **pick(relevance["relevance_candidates"], "affected_record_total",
+                           "affected_records_omitted", "records_without_fingerprints",
+                           "mechanical_records_not_assessed"),
+                    "affected_record_sample": affected_sample(relevance["relevance_candidates"]),
+                },
             },
         })
     result = {
@@ -1411,6 +1425,9 @@ def build_review_scope_view(packet: dict[str, Any]) -> dict[str, Any]:
             "producer packet, not the intentional omissions of this view.",
             "A null optional projection means it was not requested. Zero omissions "
             "or zero matching records do not establish semantic coverage.",
+            "Locator samples contain at most eight entries from the full producer's "
+            "returned lists or its own bounded omitted-ID samples. They are not "
+            "complete even when producer omission counts are zero.",
             "Remove --scope-only for the full evidence; preserve exact BASE/TARGET, "
             "scope options and snapshot identity when comparing. Working-path "
             "observations can change even at the same commit.",
@@ -1434,10 +1451,11 @@ def build_review_scope_view(packet: dict[str, Any]) -> dict[str, Any]:
         }
         for key in ("committed_source_overlap", "working_source_overlap"):
             overlap = focus[key]
-            focused[key] = None if overlap is None else pick(
-                overlap, "record_count", "affected_record_count",
-                "affected_records_omitted", "without_fingerprints", "mechanical_records",
-            )
+            focused[key] = None if overlap is None else {
+                **pick(overlap, "record_count", "affected_record_count",
+                       "affected_records_omitted", "without_fingerprints", "mechanical_records"),
+                "affected_record_sample": affected_sample(overlap),
+            }
         result["decision_focus"] = focused
     if "candidate_reconsiderations" in packet:
         result["candidate_reconsiderations"] = pick(

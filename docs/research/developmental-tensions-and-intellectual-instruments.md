@@ -302,7 +302,7 @@ current consumer performance is inferred.
 | Live obligation and evidence-bearing question | Current warrant | How the discovery transforms the design |
 | --- | --- | --- |
 | Preserve the actual product and review identity: what were the BASE and TARGET and the source operand? | The producer resolves exact commits and a checked snapshot digest; repository label is not verified identity | Preserve both refs, repository-label provenance and snapshot identity in the compact view, not merely a summary verdict. |
-| Preserve known systematic scope without prescribing the reasoning method: what was excluded? | Automatic path selection counts omitted contexts; explicit-path inspection excludes other changes even when omitted_path_count is zero | Return the producer's review_scope intact, per-path gaps and independent omission counts. Never label a scope-only result complete. |
+| Preserve known systematic scope without prescribing the reasoning method: what was excluded? | Automatic path selection counts omitted contexts; explicit-path inspection excludes other changes even when omitted_path_count is zero | Return the producer's review_scope intact, per-path gaps and independent omission counts. Include bounded available uncited-path, affected-record and omitted-ID locators so a question can lead to an original source without retrieving all detail. Never label a scope-only result complete. |
 | Distinguish evidence availability from semantic adequacy | The original product-outline false coverage flag, nested/outer bounds and uncited-path semantics are distinct | Keep each existing category and envelope count; return the original false semantic/authority flags. The next inquiry remains an agent judgment. |
 | Preserve specialized inquiry when needed | A prior decision can be nominated; optional source-symbol and candidate comparisons have distinct contracts | Disclose their requested/not-requested status and relevant counts, and retain the full existing review for actual reasoning. Do not collapse optional scopes into one pass. |
 | Allow genuine criticism and re-entry | Claim/route bodies contain substantive meaning absent from a summary; a worktree can change at the same commit | Explicitly label intentional detail omission and retain full-source recovery, exact revision and mutable-worktree warning. A different receiver can challenge the selection and interpretation. |
@@ -329,8 +329,17 @@ per-file BASE context (STATUS.md and candidate substantive inquiry);
 the other three would be omitted from contextualization, while all five
 representable changed paths still participate in source-overlap inspection.
 This follows from actual diff identity and the source selector, not a
-fabricated query payload. If the receiving question concerns the actual
-composition operation, the material adaptive choice is to inspect
+fabricated query payload. The concrete receiving command on a checkout
+containing both revisions is:
+
+```bash
+sensemaking-skills semantic workspace-review-context --repo . \
+  --base-ref 9c2f9219ea5ce6881baad77ff6c0246215301be7 \
+  --ref a608794439ae554f6550b0df0a84bd3cd37adac4 \
+  --max-paths 2 --scope-only --json
+```
+
+If the receiving question concerns the actual composition operation, the material adaptive choice is to inspect
 adaptive-skill-composition and this chapter directly or explicitly nominate
 their paths. Under explicit scope, the other files become outside the
 question, not reviewed. The common workpiece records this changed scope

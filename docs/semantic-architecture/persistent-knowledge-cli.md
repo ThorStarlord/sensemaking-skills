@@ -2467,7 +2467,11 @@ snapshot identity, original path selection and scope, product-outline
 category/per-goal omissions and selected-record envelope counts, per-path
 ownership/gap categories and omission counts, source-overlap counts and
 unfingerprinted/mechanical record counts where the producer reports them.
-Requested decision focus, candidate reconsideration, worktree and focal
+Bounded affected-record ID, uncited-path and available omitted-ID samples
+(at most eight per list) let a receiver identify possible original-source
+inquiries without loading claim bodies. These samples are not complete
+even if the full producer has no omissions; category and envelope counts
+retain the producer's meaning. Requested decision focus, candidate reconsideration, worktree and focal
 source-comparison surfaces retain their relevant scope/limitation summaries;
 null means not requested. The focal source-comparison entry is only its
 path, symbol and truncation flag, not a comparison result.
@@ -2484,7 +2488,8 @@ the full review.
 
 Remove `--scope-only` to obtain the full evidence. Reuse the exact returned
 BASE/TARGET and the same scope options for like-for-like committed inquiry;
-check the returned snapshot digest and distinguish any changed operand.
+for PR mode retain the recorded base-tip ref and merge-base mode as well.
+Check the returned snapshot digest and distinguish any changed operand.
 Use a higher supported limit (at most 100), more automatic paths (at most
 32), explicit paths or original source inspection when a specific gap
 matters. Narrowing the path scope is a different inquiry, not a way to
