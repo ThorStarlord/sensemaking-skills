@@ -430,6 +430,40 @@ See [an actual retained Auteur inquiry assessment](docs/normal-use/2026-12-01-in
 for how different methods change a later question without changing product
 authority.
 
+### Request focused product-design judgment
+
+The existing `using-sensemaking` entrypoint supports a named intellectual
+activity even when you are not asking for a whole-product roadmap. For
+example:
+
+> Use `using-sensemaking` to assess whether our intended first-use design
+> is adequate for a returning agent. Compare direct source use with a
+> compulsory handoff, preserve the actual owner intent and source
+> constraints, and stop at the design judgment. Do not implement.
+
+The result should be the intended design and its discriminating rationale
+(or a justified retain judgment), not merely an architecture proposal or
+a feature list. For a construction request, ask for the intended experience
+and meaningful alternatives; for alignment review, ask how the actual
+architecture realizes it. These can be done directly, in one useful
+workpiece, using the [existing portable design guidance](skills/using-sensemaking/references/coherent-product-realization-v1.md#develop-design-that-can-govern-architecture)
+and [focused activities in the Method Portfolio](skills/using-sensemaking/references/intellectual-method-portfolio-v1.md#focused-product-design-activities).
+The existing `journey guide --intent intellectual-development` points to
+the portfolio; it does not route or execute a method.
+
+Maintainers with repository source can explicitly try the five experimental
+specialist instructions:
+[Owner Intent Reconstruction](docs/candidate/owner-intent-reconstruction/SKILL.md),
+[Domain Understanding Development](docs/candidate/domain-understanding-development/SKILL.md),
+[Product Design Construction](docs/candidate/product-design-construction/SKILL.md),
+[Product Design Adequacy Assessment](docs/candidate/product-design-adequacy-assessment/SKILL.md)
+and [Product–Architecture Alignment Review](docs/candidate/product-architecture-alignment-review/SKILL.md).
+They are **source candidates**, not registered or installed Skills. Ordinary
+use does not depend on them. If a candidate is unavailable, state which
+existing source or direct method was used; do not claim native loading or
+comparative benefit. Neither a named request nor a design recommendation
+grants implementation authority.
+
 ### Ground an unfamiliar target repository for autonomous work
 
 Start with the target's product intent and current code, not a procedural
