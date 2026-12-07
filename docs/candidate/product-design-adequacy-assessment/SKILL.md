@@ -18,7 +18,7 @@ Investigate, proportionately:
 - Architectural discrimination: can the design rule out an important rival, or is the choice legitimately interchangeable? Identify underdetermination that would change value or cost.
 - Feasibility and developmental guidance: what is necessary versus optional, how could useful partial realization work, and how would we recognize an essential gap despite green checks?
 
-These are questions for judgment, not scored headings. Expose a success-without-outcome case and trace it back to the absent condition. Distinguish an inadequately developed design from missing evidence about a sound design, real architecture misalignment and legitimate open implementation freedom.
+These are questions for judgment, not scored headings. Expose a success-without-outcome case and trace it back to the absent condition. Distinguish an inadequately developed design from missing evidence about a sound design, real architecture misalignment and legitimate open implementation freedom. If an intended design already excludes a concrete success-without-outcome case, do not attribute that failure to a design defect. A well-specified experience may be hard for the actual recipient to discover. For example, a focused design request answered with architecture alone may be a mismatch to the requested intellectual object rather than a defect in the intended design; the observation does not yet establish its cause. Check whether the missing condition is in the design itself, the source/navigation path, method selection or application. Repair the owning boundary rather than expanding the product conception; a retain judgment can be the complete design assessment.
 
 ## Construct a better design
 

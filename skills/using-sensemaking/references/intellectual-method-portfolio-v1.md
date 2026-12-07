@@ -112,6 +112,35 @@ or implementation priority. Do not convert partial ordering to a forced rank.
 | Architecture Synthesis | How can interacting parts create a coherent whole and meaningful activity? Integrated proposed design, not approval. | [Architecture Synthesis Skill](../../architecture-synthesis/SKILL.md) for substantive construction; [Connected Prospective Inquiry](../../strategic-repository-analysis/references/connected-prospective-inquiry-v1.md) §5; [Steward](../../repository-semantic-steward/SKILL.md) when producing its architectural synthesis contract |
 | Construction Path Synthesis | What coherent trajectory could realize a strategic future? | [Construction Path Synthesis](../../strategic-repository-analysis/references/construction-path-synthesis-v1.md) within Level-3 analysis |
 
+### Focused product-design activities
+
+A beneficiary may want a particular product-design accomplishment without
+requesting a whole-product roadmap. Start with the actual intended
+experience, source and decision; use the existing
+[design section of Coherent Product Realization](coherent-product-realization-v1.md#develop-design-that-can-govern-architecture).
+These are distinct intellectual objects, not new Skill IDs or phases.
+
+| Named request | Result and discriminating question | Existing supporting method when useful |
+| --- | --- | --- |
+| Reconstruct owner intent | An intelligible intended outcome and authority; which plausible interpretation changes the design? | Priority Framing, Problem Framing, source-grounded governing intent |
+| Develop domain understanding | An explanation of actual mechanisms and conditions that changes the possible designs; not an inventory or ontology alone | Generative Understanding, causal/mechanism reasoning and the relevant domain sources |
+| Construct product design | An intended beneficiary experience, its meaningful alternatives and necessary relations; not a component list | Coherent Product Realization's design section, Divergent Exploration when consequential alternatives remain open |
+| Assess product design adequacy | Retain or improve the intended design; can it discriminate consequential alternatives and exclude successful implementation of the wrong experience? | The same design section, Adversarial Review when a countercase matters |
+| Review product–architecture alignment | Correspondence of intended experience to actual responsibility/technical mechanisms and observed or unassessed realization | The design section, Architecture Synthesis and architectural review within their own scope |
+
+For example, "Assess the adequacy of the intended first-use design for a
+returning agent; compare direct source use and compulsory handoff; stop at
+the design judgment" should yield that judgment, not a full strategic
+analysis or a patch. If the existing design already discriminates the
+choice, retain it. If it is adequate but hard for the receiver to find,
+improve reachability rather than re-conceive the product. If a necessary
+relationship cannot be realized, investigate the actual architecture.
+Use one workpiece when it suffices; separate specialized contributions
+only when they can develop the object. An explicitly requested candidate
+method can be read from available original source; if unavailable, disclose
+the ordinary/portable fallback rather than claiming candidate invocation.
+A source-local repair need not load this repertoire.
+
 Counterfactual reasoning is a reusable operation across assumption-aware,
 causal and creative inquiry, not automatically a standalone Skill. The
 following selectively developed profiles deepen existing methods rather than
