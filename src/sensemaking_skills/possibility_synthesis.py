@@ -1,4 +1,4 @@
-"""Optional agent-authored synthesis of a new product possibility.
+"""Optional agent-authored product-possibility synthesis and value hypotheses.
 
 The active agent owns the synthesis: it names a new candidate, states what it
 combines, identifies the goals and existing possibilities, capabilities or conditions it derives from, and
@@ -61,7 +61,9 @@ def _string(
     return value.strip()
 
 
-def _claims_at_revision(root: Path, revision: str) -> dict[str, dict]:
+def _claims_at_revision(
+    root: Path, revision: str, *, relations: list[dict] | None = None,
+) -> dict[str, dict]:
     claims: dict[str, dict] = {}
     for data in iter_committed_authored_packs(root, revision):
         for record in data.get("claims", []):
@@ -71,6 +73,11 @@ def _claims_at_revision(root: Path, revision: str) -> dict[str, dict]:
             if identifier in claims:
                 raise ValueError(f"duplicate authored claim id: {identifier}")
             claims[identifier] = record
+        if relations is not None:
+            for relation in data.get("relations", []):
+                if not isinstance(relation, dict):
+                    raise ValueError("authored knowledge has an invalid relation")
+                relations.append(relation)
     return claims
 
 
@@ -133,10 +140,10 @@ def _dimensions(data: Mapping[str, Any]) -> dict[str, dict]:
     return result
 
 
-def record_possibility_synthesis(
-    repo: Path, episode_path: str, output_path: str, *, draft_only: bool = False,
-) -> dict[str, Any]:
-    """Create a new unreviewed possibility proposal; never mutate existing records."""
+def _proposal_episode(
+    repo: Path, episode_path: str, output_path: str, *, draft_only: bool,
+) -> tuple[Path, str, Path, str, dict]:
+    """Resolve the existing exclusive proposal and contained episode boundary."""
     repo = Path(repo).expanduser().resolve()
     root = Path(_git(repo, "rev-parse", "--show-toplevel")).resolve()
     episode_file, episode_relative = _relative(root, episode_path, existing=True)
@@ -159,6 +166,73 @@ def record_possibility_synthesis(
     data = json.loads(episode_file.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError("episode input must be a JSON object")
+    return root, episode_relative, output_file, output_relative, data
+
+
+def _episode_origin(root: Path, data: Mapping[str, Any]) -> tuple[str, str, str]:
+    actor = _string(data, "actor", maximum=160)
+    source_revision = _string(data, "source_revision", maximum=40)
+    if not _COMMIT.fullmatch(source_revision):
+        raise ValueError("source_revision must be the exact 40-character source commit SHA")
+    if (
+        _git(root, "rev-parse", "--verify", "--quiet", f"{source_revision}^{{commit}}")
+        != source_revision
+    ):
+        raise ValueError("the source_revision is not available as an exact local Git commit")
+    origin_date = _string(data, "origin_date", maximum=10)
+    if not _DATE.fullmatch(origin_date):
+        raise ValueError("origin_date must be YYYY-MM-DD")
+    try:
+        if date.fromisoformat(origin_date).isoformat() != origin_date:
+            raise ValueError
+    except ValueError as exc:
+        raise ValueError("origin_date must be a valid calendar date") from exc
+    return actor, source_revision, origin_date
+
+
+def _value_frame(data: Mapping[str, Any]) -> dict[str, str]:
+    prediction = data.get("value_prediction")
+    if not isinstance(prediction, dict) or set(prediction) != set(_VALUE_PREDICTION_FIELDS):
+        raise ValueError(
+            "episode.value_prediction must contain exactly "
+            + ", ".join(_VALUE_PREDICTION_FIELDS)
+        )
+    return {key: _string(prediction, key) for key in _VALUE_PREDICTION_FIELDS}
+
+
+def _episode_evidence(
+    root: Path, episode_relative: str, data: Mapping[str, Any], *, label: str,
+) -> tuple[set[str], list[str]]:
+    tracked = _tracked_paths(root)
+    if episode_relative not in tracked:
+        raise ValueError(
+            f"stage or commit the {label} episode file before preparing a proposal"
+        )
+    raw_evidence = data.get("evidence_refs")
+    if (
+        not isinstance(raw_evidence, list)
+        or not 1 <= len(raw_evidence) <= 20
+        or any(
+            not isinstance(ref, str) or not ref.startswith("file:")
+            for ref in raw_evidence
+        )
+    ):
+        raise ValueError("evidence_refs must be a nonempty list of tracked file: paths")
+    for reference in raw_evidence:
+        _, path = _relative(root, reference[5:], existing=True)
+        if path not in tracked:
+            raise ValueError(f"evidence file is not staged or committed: {path}")
+    references = list(dict.fromkeys(["file:" + episode_relative, *raw_evidence]))
+    return tracked, references
+
+
+def record_possibility_synthesis(
+    repo: Path, episode_path: str, output_path: str, *, draft_only: bool = False,
+) -> dict[str, Any]:
+    """Create a new unreviewed possibility proposal; never mutate existing records."""
+    root, episode_relative, output_file, output_relative, data = _proposal_episode(
+        repo, episode_path, output_path, draft_only=draft_only,
+    )
     accepted = {
         "possibility_id",
         "actor",
@@ -189,61 +263,20 @@ def record_possibility_synthesis(
     slug = _string(data, "possibility_id", maximum=72)
     if not _SLUG.fullmatch(slug):
         raise ValueError("possibility_id must be a lowercase slug (3..71 characters)")
-    actor = _string(data, "actor", maximum=160)
-    source_revision = _string(data, "source_revision", maximum=40)
-    if not _COMMIT.fullmatch(source_revision):
-        raise ValueError("source_revision must be the exact 40-character source commit SHA")
-    if (
-        _git(root, "rev-parse", "--verify", "--quiet", f"{source_revision}^{{commit}}")
-        != source_revision
-    ):
-        raise ValueError("the source_revision is not available as an exact local Git commit")
-    origin_date = _string(data, "origin_date", maximum=10)
-    if not _DATE.fullmatch(origin_date):
-        raise ValueError("origin_date must be YYYY-MM-DD")
-    try:
-        if date.fromisoformat(origin_date).isoformat() != origin_date:
-            raise ValueError
-    except ValueError as exc:
-        raise ValueError("origin_date must be a valid calendar date") from exc
+    actor, source_revision, origin_date = _episode_origin(root, data)
     title = _string(data, "title", maximum=200)
     statement = _string(data, "statement")
     synthesis_basis = _string(data, "synthesis_basis")
     value_hypothesis = _string(data, "value_hypothesis")
     value_frame: dict[str, str] | None = None
     if "value_prediction" in data:
-        prediction = data["value_prediction"]
-        if not isinstance(prediction, dict) or set(prediction) != set(_VALUE_PREDICTION_FIELDS):
-            raise ValueError(
-                "episode.value_prediction must contain exactly "
-                + ", ".join(_VALUE_PREDICTION_FIELDS)
-            )
-        value_frame = {key: _string(prediction, key) for key in _VALUE_PREDICTION_FIELDS}
+        value_frame = _value_frame(data)
     revisit_when = _string(data, "revisit_when")
     counterevidence = _string(data, "counterevidence")
     ceiling = _string(data, "claim_ceiling")
     dimensions = _dimensions(data)
 
-    tracked = _tracked_paths(root)
-    if episode_relative not in tracked:
-        raise ValueError(
-            "stage or commit the synthesis episode file before preparing a proposal"
-        )
-    raw_evidence = data.get("evidence_refs")
-    if (
-        not isinstance(raw_evidence, list)
-        or not 1 <= len(raw_evidence) <= 20
-        or any(
-            not isinstance(ref, str) or not ref.startswith("file:")
-            for ref in raw_evidence
-        )
-    ):
-        raise ValueError("evidence_refs must be a nonempty list of tracked file: paths")
-    for reference in raw_evidence:
-        _, path = _relative(root, reference[5:], existing=True)
-        if path not in tracked:
-            raise ValueError(f"evidence file is not staged or committed: {path}")
-    references = list(dict.fromkeys(["file:" + episode_relative, *raw_evidence]))
+    tracked, references = _episode_evidence(root, episode_relative, data, label="synthesis")
 
     claims = _claims_at_revision(root, source_revision)
     goal_refs = _refs(data, "goal_refs", minimum=1, maximum=_MAX_REFS, prefix="goal:")
@@ -550,5 +583,144 @@ def record_possibility_synthesis(
             + "inspect the cited goals/candidates/capabilities/assumptions and evidence, "
             "then use normal Git review; the new possibility remains hypothetical "
             "and does not select or authorize construction."
+        ),
+    }
+
+def record_possibility_value(
+    repo: Path, episode_path: str, output_path: str, *, draft_only: bool = False,
+) -> dict[str, Any]:
+    """Materialize a new hypothetical value frame for one existing possibility.
+
+    An explicitly nominated prior prediction is an intellectual origin,
+    not an assessment, supersession or proof that the criterion improved.
+    """
+    root, episode_relative, output_file, output_relative, data = _proposal_episode(
+        repo, episode_path, output_path, draft_only=draft_only,
+    )
+    accepted = {
+        "prediction_id", "actor", "source_revision", "origin_date",
+        "source_possibility", "prior_prediction_ref", "value_hypothesis",
+        "value_prediction", "frame_basis", "assumption_refs", "mechanism",
+        "counterevidence", "claim_ceiling", "evidence_refs",
+    }
+    unknown = set(data) - accepted
+    if unknown:
+        raise ValueError(f"unknown episode fields: {sorted(unknown)}")
+    slug = _string(data, "prediction_id", maximum=72)
+    if not _SLUG.fullmatch(slug):
+        raise ValueError("prediction_id must be a lowercase slug (3..71 characters)")
+    identifier = "conseq:" + slug
+    actor, source_revision, origin_date = _episode_origin(root, data)
+    possibility = _string(data, "source_possibility", maximum=128)
+    if not possibility.startswith("poss:"):
+        raise ValueError("source_possibility must name an authored poss: opportunity")
+    prior = _string(data, "prior_prediction_ref", maximum=128) if "prior_prediction_ref" in data else ""
+    if prior and not prior.startswith("conseq:"):
+        raise ValueError("prior_prediction_ref must name an authored conseq: hypothesis")
+    hypothesis = _string(data, "value_hypothesis")
+    frame = _value_frame(data)
+    basis = _string(data, "frame_basis")
+    mechanism = _string(data, "mechanism")
+    counterevidence = _string(data, "counterevidence")
+    ceiling = _string(data, "claim_ceiling")
+    assumptions = _refs(data, "assumption_refs", minimum=0, maximum=_MAX_REFS)
+    tracked, references = _episode_evidence(root, episode_relative, data, label="value")
+    source_relations: list[dict] = []
+    claims = _claims_at_revision(root, source_revision, relations=source_relations)
+    if (claims.get(possibility) or {}).get("kind") != "opportunity":
+        raise ValueError("source_possibility must be an authored opportunity at source_revision")
+    if prior:
+        record = claims.get(prior) or {}
+        attrs = record.get("attributes") or {}
+        if (record.get("kind") != "hypothesis"
+                or attrs.get("source_possibility") != possibility
+                or "source_option" in attrs
+                or not any(edge.get("subject") == prior and edge.get("predicate") == "references"
+                           and edge.get("object") == possibility for edge in source_relations)):
+            raise ValueError("prior_prediction_ref must explicitly belong to the same source_possibility at source_revision")
+    for assumption in assumptions:
+        if (claims.get(assumption) or {}).get("kind") not in _ASSUMPTION_KINDS:
+            raise ValueError(f"assumption_ref is not an authored assumption-like claim at source_revision: {assumption}")
+    head = _git(root, "rev-parse", "HEAD")
+    current_claims = claims if head == source_revision else _claims_at_revision(root, head)
+    if identifier in claims or identifier in current_claims or identifier in _known_claim_ids(root, tracked):
+        raise ValueError("value prediction identifier already exists in reviewed knowledge")
+    source_paths = set(filter(None, _git(
+        root, "ls-tree", "-r", "-z", "--name-only", source_revision, "--",
+    ).split(chr(0))))
+    claim = {
+        "id": identifier,
+        "kind": "hypothesis",
+        "statement": hypothesis,
+        "authority_kind": "hypothesis",
+        "authority_ref": episode_relative,
+        "evidence_refs": references,
+        "epistemic_status": "hypothetical",
+        "attributes": {
+            "concept": "ConsequenceHypothesis",
+            "source_possibility": possibility,
+            "category": "benefit",
+            "analysis_ref": episode_relative,
+            "source_revision": source_revision,
+            "origin": {"ref": episode_relative, "date": origin_date, "author": actor},
+            "value_frame": frame,
+            "frame_basis": basis,
+            **({"prior_prediction_ref": prior} if prior else {}),
+            "assumptions": assumptions,
+            "mechanism": mechanism,
+            "counterevidence": counterevidence,
+            "would_change_decision_if": frame["would_change_decision_if"],
+            "claim_ceiling": ceiling,
+        },
+    }
+    relations = [{
+        "id": f"rel:value-{slug}-references-possibility",
+        "subject": identifier,
+        "predicate": "references",
+        "object": possibility,
+        "evidence_refs": references,
+        "epistemic_status": "hypothetical",
+    }]
+    if prior:
+        relations.append({
+            "id": f"rel:value-{slug}-derived-from-prediction",
+            "subject": identifier,
+            "predicate": "derived_from",
+            "object": prior,
+            "evidence_refs": references,
+            "epistemic_status": "hypothetical",
+            "attributes": {"establishment": "authored"},
+        })
+    read_authored_claim(claim, source_ref="file:" + output_relative, schema_version=2)
+    for relation in relations:
+        read_authored_relation(relation, source_ref="file:" + output_relative, schema_version=2)
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    with output_file.open("x", encoding="utf-8", newline="\n") as stream:
+        json.dump({"schema_version": 2, "claims": [claim], "relations": relations},
+                  stream, indent=2, ensure_ascii=False)
+        stream.write("\n")
+    return {
+        "code": "SEMANTIC_POSSIBILITY_VALUE_CREATED",
+        "created": True,
+        "path": output_relative,
+        "source_revision": source_revision,
+        "source_possibility": possibility,
+        "value_prediction_id": identifier,
+        **({"prior_prediction_ref": prior} if prior else {}),
+        "assumption_refs": assumptions,
+        "proposed_claim_ids": [identifier],
+        "proposed_relation_ids": [item["id"] for item in relations],
+        "evidence_paths_not_in_source_revision": sorted(
+            {ref[5:] for ref in references if ref[5:] not in source_paths}
+        ),
+        "review_state": "UNREVIEWED_DRAFT",
+        **({"detached_draft": True, "inside_active_knowledge": False} if draft_only else {}),
+        "semantic_truth_established": False,
+        "action_authorized": False,
+        "next": (
+            ("Run knowledge-proposal-check with an explicit new --destination, "
+             if draft_only else "Run knowledge-proposal-check, ")
+            + "review the original possibility, any prior prediction and the new value frame. "
+            "The new hypothesis neither replaces the prior frame nor establishes benefit."
         ),
     }

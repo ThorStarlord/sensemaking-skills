@@ -115,6 +115,15 @@ representation. Use existing instruments, not a mandatory lifecycle or
 automatic commitment generator. Learning is actual use, correction or
 rejection of understanding in consequential work, not record creation.
 
+When actual development exposes a newly worthwhile beneficiary activity,
+consider whether it changes the evaluative frame rather than only the
+route. Preserve the original criterion and independently assessable
+evidence; develop the new criterion, concrete alternatives and reversal
+conditions without rewriting the product's governing purpose. Use the
+[possibility-assessment resource](../../strategic-repository-analysis/references/possibility-assessment-v1.md)
+when that distinction materially changes a choice. A change in value
+hypothesis is not an assessment or a new owner commitment.
+
 Translate choice into next useful product state, bounded responsibility, relevant acceptance and stop/revisit condition. Build via [portable construction](portable-construction-loop-v1.md) when authorized; no extra methodology gate.
 
 ## 5. Beginner-first, expert-capable

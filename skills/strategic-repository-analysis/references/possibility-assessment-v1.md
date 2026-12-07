@@ -137,6 +137,35 @@ A product direction can be strategically central while its particular next *conc
 
 The user may delegate repository-answerable qualitative ranking and bounded decisions; no implicit escalation of action authority follows. A comparison does not rewrite accepted ADRs, history or owner intent.
 
+### Develop the evaluative frame without moving the goalposts
+
+A new experience may change not only the estimate of a known value but
+what a beneficiary can meaningfully value. Distinguish better realization
+of the same effect, a newly recognized means to the same end, a genuinely
+additional valuable activity, and a conflict with governing intent.
+Reconstruct the original criterion and what the earlier evidence can
+actually establish. Construct a concrete changed frame from the new
+activity or relationship: for whom, under which conditions, why the
+difference matters, which decision would change, and what would count
+against it. Compare the old and new criteria against real alternatives,
+including the possibility that both are useful or the new one is
+redundant. Keep old observations attached to their original prediction.
+Do not apply a newly discovered criterion retroactively to claim earlier
+success or failure, infer authority to change governing ends, or assume
+that every new criterion deserves retention.
+
+For example, preserving an original prediction can enable accountability;
+preserving a separate newly reasoned criterion may enable critical
+revisability. The second value is not automatically achieved by delivering
+the first. If the enduring possibility still has the same identity, a
+separate hypothetical value prediction can preserve the new criterion
+and an explicitly nominated earlier frame as origin. Source notes or
+ordinary authored records can suffice; where available the existing
+possibility value producer can materialize the separate proposal. Do not
+treat derivation as replacement, a mechanically valid hypothesis as
+benefit, or a new representation as learning. Judge the new criterion in
+actual subsequent work and retain only consequential value developments.
+
 ## 6. Portfolio and revision
 
 A **PortfolioSnapshot** states its date, sources and assessed purpose, contains typed member identities, draws on cited judgments and displays only the ordering actually warranted. It may include ties, partial order, conditional relationships, unassessed items and parallel/outside-frame members.

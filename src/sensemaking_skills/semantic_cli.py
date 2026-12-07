@@ -1808,7 +1808,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
 
     @semantic_group.group(name="possibility")
     def semantic_possibility() -> None:
-        """Optional agent-authored prospective synthesis over reviewed possibilities."""
+        """Optional agent-authored prospective synthesis and value hypotheses."""
 
     @semantic_possibility.command(name="record")
     @click.option("--repo", "repo_dir", default=Path("."),
@@ -1832,6 +1832,30 @@ def register_semantic_commands(root_cli: click.Group) -> None:
 
         try:
             payload = record_possibility_synthesis(
+                repo_dir, episode_path, output_path, draft_only=draft_only,
+            )
+        except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+    @semantic_possibility.command(name="record-value")
+    @click.option("--repo", "repo_dir", default=Path("."),
+                  type=click.Path(exists=True, file_okay=False, path_type=Path))
+    @click.option("--episode", "episode_path", required=True,
+                  help="Tracked agent-authored value hypothesis episode JSON")
+    @click.option("--output", "output_path", required=True,
+                  help="New exclusive knowledge proposal or detached draft with --draft-only")
+    @click.option("--draft-only", is_flag=True,
+                  help="Keep unreviewed output outside active knowledge")
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_possibility_record_value(
+        repo_dir: Path, episode_path: str, output_path: str, draft_only: bool, output_json: bool,
+    ) -> None:
+        """Author a separate value hypothesis for an existing product possibility."""
+        from .possibility_synthesis import record_possibility_value
+
+        try:
+            payload = record_possibility_value(
                 repo_dir, episode_path, output_path, draft_only=draft_only,
             )
         except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
