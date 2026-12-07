@@ -21,6 +21,32 @@ When a bounded software-product route is contested, use [Adaptive Developmental 
 
 These operations interact. Construction can reveal a target condition; evidence can revise presumed gaps. Use existing strategic, work and evidence surfaces. No additional master artifact, formal kind or ledger needed. Return a coherent target, current state, gaps, selected versus alternative trajectory, transition/dependencies, current executable responsibility, acceptance and reassessment. Planning-only requests stop at the requested intellectual result.
 
+## Develop design that can govern architecture
+
+A target-state model names necessary accomplishments; it may still
+leave the intended organization of beneficiary activity unresolved.
+When a choice of architecture depends on that organization, construct
+an ordinary experience and a changed case. Trace who acts, what
+meaningful object changes, what material another operation needs,
+which conditions make the exchange productive, and which constraints
+survive. Compare a strong existing or direct realization with a
+materially different arrangement. Identify a success-without-outcome
+case: could the architecture implement all nominated features while
+the intended activity remains impossible? If so, develop the product
+design, not just the backlog or architecture.
+
+Distinguish product design inadequacy (the intended conception cannot
+discriminate a consequential choice or permits a purpose violation),
+architectural misalignment (the selected arrangement cannot realize
+a necessary relation), missing or defective realization, and merely
+unassessed practice. Work both ways: actual mechanisms can reveal a
+better possible experience, but cannot silently alter governing
+intent. A design may leave interchangeable technical means open.
+An adequate design and aligned architecture do not establish actual
+use, benefit or independent effectiveness. Use direct inquiry,
+Architecture Synthesis or a specialist review where useful; no
+mandatory stages or new artifacts.
+
 ## Concrete application
 
 A user asks to finish an agent-assisted development product. Source shows specialist Skills, recoverable installation, semantic memory and strategic continuation. A feature roadmap ("add Skills, improve memory, extend orchestration") does not specify accomplishment. A delivery-first route might deliver perfect packages but leave the intended work unrealized. An integration-first route defines a bounded software accomplishment: the recipient reaches relevant source, makes a source-grounded decision, builds a useful vertical and later recovers relevant knowledge to re-warrant remaining work. Delivery and method depth advance where real work needs them. Distinguish a guidance fix, actual delivery, productive use and improved later judgment.
