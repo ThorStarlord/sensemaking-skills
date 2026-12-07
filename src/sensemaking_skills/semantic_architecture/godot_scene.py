@@ -289,7 +289,7 @@ def build_scene_composition(
             "Recognizes single-line external declarations, node headers and literal external script/instance bindings; unsupported recognized forms are disclosed.",
             "Only authored res:// paths under the nominated project are checked for literal tree membership. UID resolution, inherited scene expansion, internal resources, dynamic loads, class_name, non-nominated property references and runtime behavior are not assessed.",
             "No target resource contents are read; no project code, engine, import or tests are executed. Absence is not proof of no dependency.",
-            "Optional explicitly nominated properties recognize single-line quoted res:// values and direct ExtResource identifiers on recognized nodes. External property references retain their identifier and unique declaration witness; unresolved or unsupported paths remain NOT_ASSESSED. A reported path does not establish the property type, engine binding, consumption or behavior.",
+            "Optional explicitly nominated properties recognize single-line quoted res:// values and direct ExtResource identifiers on recognized nodes. External property references retain their identifier and unique recognized declaration witness; unresolved or unsupported paths remain NOT_ASSESSED. A reported path does not establish the property type, engine binding, consumption or behavior.",
             "512 KiB scene; at most 200 declarations, 200 bindings, 200 nominated property rows, 250 distinct literal target paths and 20 issue details.",
         ],
     }

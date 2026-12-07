@@ -464,14 +464,17 @@ The separate `resource_properties` rows preserve the owning node,
 property line, candidate path and target entry. Single-line quoted
 `res://` values retain `LITERAL_RESOURCE_PATH`. A direct
 `ExtResource("id")` assignment retains its scene-local resource ID,
-declaration status/line, and the URI/path of the unique declaration,
-if available; `EXTERNAL_RESOURCE_PATH` means that declaration supplies
-a supported literal path. It does not establish a successful load.
-Missing or duplicate IDs have MISSING/AMBIGUOUS declaration status,
-null declaration line and target path, and NOT_ASSESSED property
-status; an unsupported declared path remains NOT_ASSESSED even
-when the declaration is FOUND. These are not new node script or
-instance bindings. Other unsupported property forms remain disclosed;
+declaration status/line, and the URI/path of the unique recognized
+declaration, if available; `EXTERNAL_RESOURCE_PATH` means that recognized
+declaration supplies a supported literal path. It does not establish
+a successful load or uniqueness outside the recognized declarations.
+No recognized match or multiple recognized matches have MISSING or
+AMBIGUOUS declaration status, null declaration line and target path,
+and NOT_ASSESSED property status; an unsupported declared path remains
+NOT_ASSESSED even when the declaration is FOUND. These rows do not add
+node script or instance bindings. Explicitly nominating `script` can
+report the same assignment in both roles; this is not independent evidence.
+Other unsupported property forms remain disclosed;
 an empty result does not establish absence outside recognized syntax.
 There is a 200-property-row bound and 250 distinct target-path bound.
 The property observation is not a claim about its script type, actual

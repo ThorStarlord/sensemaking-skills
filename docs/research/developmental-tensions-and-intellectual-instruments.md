@@ -387,3 +387,20 @@ reported separately. Stop this increment when the concrete source
 arrangement and contract are integrated; do not start another
 documentation-only reflexive cycle or claim that remaining intellectual
 organization problems have disappeared.
+
+### 9.4. Subsequent realization on a different software-development object
+
+The [actual authored resource role workpiece](../normal-use/2026-12-06-integrated-intellectual-practice-authored-resource-roles.md)
+reuses the December 2/4 Godot inquiries and the scope-only instrument
+in a later receiving responsibility. A source-proven unsupported
+assignment prevents distinguishing several genuinely different
+architectural interventions. The actual consumer script, authored
+assignments and structural review change the selected design;
+implemented resource-valued property recognition makes the relevant
+relationship available to future inquiries. The actual scanner
+comparison and local scope view exercise are reported separately from
+a native target checkout, runtime game evidence and independent
+cognitive benefit. The substantive account of configuration-mediated
+reuse is part of the workpiece, not a new obligatory method or six
+parallel reports. This advances the integrated practice rather than
+claiming its universal realization.

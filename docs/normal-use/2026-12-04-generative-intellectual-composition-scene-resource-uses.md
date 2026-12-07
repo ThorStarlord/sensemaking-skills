@@ -59,3 +59,14 @@ The strongest direct competitor is careful manual reading of the same selected s
 Retain the transferable distinction in [Generative Method Design](../../skills/using-sensemaking/references/generative-method-design-v1.md): identify the new receiving question, preserve domain-specific roles, and retain a counterpart only when it enables a materially different question or judgment. Challenge an apparent relation with a case where both rows co-occur but the mechanism is absent; same-node configuration does not establish script consumption. Do not broaden a local source projection into an automatic graph, universal method, evidence rule or persistent schema. Later actual use can refine or retire the operation when direct reading suffices or source coverage proves misleading.
 
 Source/diff review for the construction. Unit and synthetic evidence tests NOT_RUN under CLAUDE.md. No new CLI replay, raw-data or engine execution, cross-repository write, independent cognitive comparison, new performance evidence or later-agent use. The earlier source workpiece's pure-scanner execution remains its own evidence, not a new result. All six directions receive initial substantive integrated development; deeper capability growth requires consequential future work, not six more mandatory packages. PATH-1 reaffirmed; no Level-3 reopening.
+
+**Subsequent substantive use (2026-12-06):** the [authored resource role
+workpiece](2026-12-06-integrated-intellectual-practice-authored-resource-roles.md)
+takes this actual prior operation into a materially different question:
+shared presentation assets versus node-local configuration and gameplay
+geometry. The original exact Causeway scene exposes a previously
+unsupported nominated ExtResource-valued property. The resulting
+implementation recognizes that role separately from direct instances
+and quoted destination paths. The pure scanner and focused composition
+were executed on the original scene bytes; the original December 4
+observations and their claim ceilings remain unchanged.
