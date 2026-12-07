@@ -2446,6 +2446,61 @@ its first listed group wins the slot. This ordering is a context-budget
 policy, not a claim that untracked files are unimportant, and
 `omitted_path_sample` reports what the budget excluded.
 
+
+### Compact review scope view
+
+For a consequential change whose full review may exceed the useful receiving
+context, use the existing review command's optional scope-only presentation:
+
+```bash
+sensemaking-skills semantic workspace-review-context --repo . \
+  --base-ref BASE --ref TARGET --scope-only --json
+```
+
+This runs the same full producer and projects its actual boundaries into a
+compact view. It is an alternative presentation, not a new decision or review
+artifact. The default full response is unchanged. No source is reinterpreted,
+and no acquisition or processing economy is claimed.
+
+The view returns exact BASE and TARGET, repository-label and verified-index
+snapshot identity, original path selection and scope, product-outline
+category/per-goal omissions and selected-record envelope counts, per-path
+ownership/gap categories and omission counts, source-overlap counts and
+unfingerprinted/mechanical record counts where the producer reports them.
+Bounded affected-record ID, uncited-path and available omitted-ID samples
+(at most eight per list) let a receiver identify possible original-source
+inquiries without loading claim bodies. These samples are not complete
+even if the full producer has no omissions; category and envelope counts
+retain the producer's meaning. Requested decision focus, candidate reconsideration, worktree and focal
+source-comparison surfaces retain their relevant scope/limitation summaries;
+null means not requested. The focal source-comparison entry is only its
+path, symbol and truncation flag, not a comparison result.
+
+`code: SEMANTIC_REVIEW_SCOPE_VIEW` and `detail_payload_omitted_by_view: true`
+identify this intentionally reduced presentation. `truncated` retains the
+full producer's value. A false flag cannot establish semantic coverage or
+review completion. The view does not certify the adequacy of selected
+questions, invent obligations or mark unseen evidence absent. In particular,
+explicit paths exclude other changes without treating them as unchanged,
+and a working-tree path observation is mutable even at a pinned commit.
+Gap notes and the detailed claim/route/source bodies remain available in
+the full review.
+
+Remove `--scope-only` to obtain the full evidence. Reuse the exact returned
+BASE/TARGET and the same scope options for like-for-like committed inquiry;
+for PR mode retain the recorded base-tip ref and merge-base mode as well.
+Check the returned snapshot digest and distinguish any changed operand.
+Use a higher supported limit (at most 100), more automatic paths (at most
+32), explicit paths or original source inspection when a specific gap
+matters. Narrowing the path scope is a different inquiry, not a way to
+declare the full review complete. Direct original-source reading remains a
+legitimate substitute. The active agent chooses questions, adjudicates
+evidence and authorizes no action through this view.
+
+The [filled intellectual-practice workpiece](../research/developmental-tensions-and-intellectual-instruments.md#9-constitutive-design-of-intellectual-practice)
+explains why exposing bounded scope at the instrument can help adaptive
+inquiry without imposing a fixed reasoning sequence.
+
 ### Focused prior decision evidence in review
 
 When a committed or worktree review turns on a retained Git-authored BASE

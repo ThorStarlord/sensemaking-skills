@@ -241,3 +241,149 @@ In a *different* real case, e.g. intentionally varying the target workspace to u
 The workpiece can be appropriated by a later agent that encounters a change to the intended software relation: reconstruct the original and changed beneficiary conditions from direct sources, choose the smallest discriminating comparison, construct a feasible preservation or transformation, and produce a changed or justified retained decision. Return a countercase that refines the shared relation if one arises. Later appropriation needs actual subsequent activity, not reading or reproducing this table. Independent effectiveness requires genuinely appropriate comparisons; current same-context source exercise does not establish it. These conditions are not a new gate.
 
 **Integration and boundary:** extend existing [Adaptive Skill Composition](../../skills/using-sensemaking/references/adaptive-skill-composition-v1.md), [ADSR worked cases](../../skills/using-sensemaking/references/development-strategy-worked-cases-v1.md) and [candidate substantive inquiry](../candidate/development-strategy-review/references/substantive-developmental-inquiry.md) with the conditional productive relation. No new Skill, controller, schema, test harness, knowledge admission or runtime change. Do not modify unrelated ontology terms. External research in this extension consulted institutional/publisher abstracts, not full texts; it supplies useful contrasts and does not prove cognitive efficacy. The source-level derivation and current record comparison were actually performed here; historical product executions are attributed and not rerun; prospective changed cases and resolver design are explicitly unexecuted. No isolated subagent executor available, no measured comparative performance, no external target/host mutation. Local unit/synthetic NOT_RUN under CLAUDE.md. Preserve the 64 Skill IDs, PATH-1, #1285, B4, RC5 and protected authority. Further worthwhile inquiry can develop a different substantive object rather than repeat the same demonstrations.
+
+
+## 9. Constitutive design of intellectual practice
+
+**Owner decision (2026-12-06):** pursue the actual joint properties of
+intellectual activity, not another cycle of explaining the tensions. The
+design object is the organization of resources, meaningful workpieces,
+agents, and existing evidence mechanisms. Source baseline
+[a6087944](https://github.com/ThorStarlord/sensemaking-skills/commit/a608794439ae554f6550b0df0a84bd3cd37adac4).
+The existing [practice ontology](../semantic-architecture/skill-system-intellectual-objects-practice-v2.md)
+and [Capability and Skill Design](../../skills/using-sensemaking/references/capability-and-skill-design-v1.md)
+supply the vocabulary; do not invent another controller or equate an
+arrangement with its description.
+
+### 9.1. Alternative actual organizations
+
+| Arrangement | How it could constitute the desired activity | Separation case and cost |
+| --- | --- | --- |
+| Fixed complementary specialist passes | Assign coverage, domain analysis and critical examination independently; an explicit final adjudicator retains the purpose | Stable scope and high stakes may justify distinct reviews; a fixed sequence can repeat the same mistaken framing, consume context, and suppress newly recognized questions. Independent context is unavailable in this session. |
+| Agent-directed evolving decision workpiece | Keep one real question, its governing commitments, rival interpretations, evidence and changes together. A contribution changes the actual question/design rather than depositing a separate report | Useful even in one context and without new tooling; agents can still omit an obligation they never recognized, or produce a bloated document. |
+| Instrumented progressive disclosure plus the evolving workpiece | Let the existing source-evidence producer expose exact scope, omission counts and unassessed categories mechanically; let the agent use those boundaries to choose consequential original-source inquiries and revise the common object | Can reduce the burden of reading a broad packet and make known omissions visible independently of a checklist. Does not discover all unknown obligations; a presentation over a full producer does not save acquisition time. Full source evidence remains indispensable for judgment. |
+| Multiple independently reconstructible viewpoints | Share exact sources and purpose, not a predetermined conceptual interpretation. Have a fresh receiver investigate from original sources before seeing the other interpretation; reconcile only actual decision-changing differences | Valuable against shared-frame mistakes, but costs real independent context and coordination. A new role label or same-agent pass is not independence. Do not make this compulsory or claim it occurred here. |
+
+Select the third arrangement for a consequential bounded software review,
+including the second as its actual intellectual workpiece. This is a
+reversible construction of a different relationship between systematic
+scope and adaptive selection, rather than simply adding a review checklist.
+Retain competent direct inquiry for a small or already understood question.
+The fourth remains a legitimate alternative/complement when a truly fresh
+receiver is available. A scope-view CLI flag is not a new mandatory gate,
+automatic router, artifact schema, or authority surface. No claim that this
+one arrangement solves every kind of intellectual problem.
+
+### 9.2. Filled decision workpiece — make coverage inspectable at the evidence boundary
+
+**Purpose and current question.** A returning engineering agent reviewing a
+real committed change should be able to see what the evidence instrument
+examined and what remains outside its bounds, without loading every
+statement and relation merely to find the limits. Could the existing
+workspace review furnish this receiving object while preserving the
+original full review and flexible inquiry?
+
+**Direct source observations at BASE.** The existing
+[review assembler](https://github.com/ThorStarlord/sensemaking-skills/blob/a608794439ae554f6550b0df0a84bd3cd37adac4/src/sensemaking_skills/workspace_knowledge.py#L901-L1316)
+resolves exact commits, selects paths, and composes independently bounded
+BASE projections. Its final `truncated` is a disjunction of several
+different boundaries. A false value is not complete review coverage,
+particularly for explicit paths. The
+[store](https://github.com/ThorStarlord/sensemaking-skills/blob/a608794439ae554f6550b0df0a84bd3cd37adac4/src/sensemaking_skills/semantic_architecture/knowledge_store.py#L331-L422)
+has independent category, flat envelope and source-overlap bounds.
+The [outline selector](https://github.com/ThorStarlord/sensemaking-skills/blob/a608794439ae554f6550b0df0a84bd3cd37adac4/src/sensemaking_skills/semantic_architecture/knowledge_store.py#L445-L490)
+likewise separates nested omissions from envelope omissions. The
+[optional decision focus](https://github.com/ThorStarlord/sensemaking-skills/blob/a608794439ae554f6550b0df0a84bd3cd37adac4/src/sensemaking_skills/semantic_architecture/knowledge_retrieval.py#L407-L520)
+counts direct relations, observation routes and overlaps independently.
+A common snapshot is useful shared identity, not independent corroboration.
+These are actual source-derived facts. No observed failure rate or
+current consumer performance is inferred.
+
+| Live obligation and evidence-bearing question | Current warrant | How the discovery transforms the design |
+| --- | --- | --- |
+| Preserve the actual product and review identity: what were the BASE and TARGET and the source operand? | The producer resolves exact commits and a checked snapshot digest; repository label is not verified identity | Preserve both refs, repository-label provenance and snapshot identity in the compact view, not merely a summary verdict. |
+| Preserve known systematic scope without prescribing the reasoning method: what was excluded? | Automatic path selection counts omitted contexts; explicit-path inspection excludes other changes even when omitted_path_count is zero | Return the producer's review_scope intact, per-path gaps and independent omission counts. Include bounded available uncited-path, affected-record and omitted-ID locators so a question can lead to an original source without retrieving all detail. Never label a scope-only result complete. |
+| Distinguish evidence availability from semantic adequacy | The original product-outline false coverage flag, nested/outer bounds and uncited-path semantics are distinct | Keep each existing category and envelope count; return the original false semantic/authority flags. The next inquiry remains an agent judgment. |
+| Preserve specialized inquiry when needed | A prior decision can be nominated; optional source-symbol and candidate comparisons have distinct contracts | Disclose their requested/not-requested status and relevant counts, and retain the full existing review for actual reasoning. Do not collapse optional scopes into one pass. |
+| Allow genuine criticism and re-entry | Claim/route bodies contain substantive meaning absent from a summary; a worktree can change at the same commit | Explicitly label intentional detail omission and retain full-source recovery, exact revision and mutable-worktree warning. A different receiver can challenge the selection and interpretation. |
+| Avoid imposing a new practice overhead | Full packet already exists; adding a separate producer would duplicate acquisition and possibly diverge | Implement a pure opt-in presentation of the existing packet, not a second index, controller or proof obligation. Default payload and underlying producer remain unchanged. |
+
+The constructive result is the implemented `--scope-only` view in
+[workspace review CLI](../../src/sensemaking_skills/semantic_cli.py) and
+[the workspace review owner](../../src/sensemaking_skills/workspace_knowledge.py).
+It exposes boundaries at the evidence producer rather than asking the
+reviewer to remember a list. Its interface and exact claim ceiling are in
+[the CLI contract](../semantic-architecture/persistent-knowledge-cli.md#compact-review-scope-view).
+It is deliberately not a semantic checklist or independently verified
+adequacy. A view-only projection does not reduce the cost of producing
+the full packet. If the remaining problem is acquisition latency, this
+design is the wrong intervention.
+
+**Actual changed case (source-derived, not a new native execution).**
+PR [#1320](https://github.com/ThorStarlord/sensemaking-skills/pull/1320)
+changed five existing files from 9c2f9219 to a6087944:
+STATUS.md; the candidate substantive inquiry; this research chapter;
+adaptive-skill-composition; and ADSR worked cases. The producer sorts
+committed paths. At max-paths=2 the first two paths would receive
+per-file BASE context (STATUS.md and candidate substantive inquiry);
+the other three would be omitted from contextualization, while all five
+representable changed paths still participate in source-overlap inspection.
+This follows from actual diff identity and the source selector, not a
+fabricated query payload. The concrete receiving command on a checkout
+containing both revisions is:
+
+```bash
+sensemaking-skills semantic workspace-review-context --repo . \
+  --base-ref 9c2f9219ea5ce6881baad77ff6c0246215301be7 \
+  --ref a608794439ae554f6550b0df0a84bd3cd37adac4 \
+  --max-paths 2 --scope-only --json
+```
+
+If the receiving question concerns the actual composition operation, the material adaptive choice is to inspect
+adaptive-skill-composition and this chapter directly or explicitly nominate
+their paths. Under explicit scope, the other files become outside the
+question, not reviewed. The common workpiece records this changed scope
+rather than forcing a complete reread or silently claiming clearance.
+The actual review of #1320 also exposed the following independent
+prospective design condition.
+
+**Developed contract contrast — diagnostics are another consumer.** In
+[committed source](https://github.com/ThorStarlord/sensemaking-skills/blob/a608794439ae554f6550b0df0a84bd3cd37adac4/src/sensemaking_skills/semantic_architecture/source_relationships.py#L1282-L1297)
+and [prospective source](https://github.com/ThorStarlord/sensemaking-skills/blob/a608794439ae554f6550b0df0a84bd3cd37adac4/src/sensemaking_skills/semantic_architecture/prospective_source.py#L84-L95)
+the literal _MAX_LIMIT=250 agrees with the hard-coded refusal message.
+If a genuinely shared policy were later changed, extracting the runtime
+value would not automatically update the diagnostics. Preserve/reconstruct
+the relationship among runtime bounds, evidence-producing static source,
+diagnostic wording, and the actual CLI/consumer policy. A source-aware
+static resolver could still miss a stale message; a dynamic diagnostic
+could still break a consumer relying on stable refusal semantics. Inspect
+all actual bound owners before proposing centralization; preserve existing
+fixed bounds and current messages now. The stronger alternative is to
+derive or deliberately reconcile the diagnostic representation with the
+authoritative policy while preserving source evidence and compatible
+consumer contracts, not implement a new resolver merely to demonstrate it.
+This is a substantive prospective condition, not a present defect.
+
+### 9.3. Constituent relationships, not six extra activities
+
+| Desired property | What in this arrangement actually supports it | Residual limit |
+| --- | --- | --- |
+| Adaptive reasoning with systematic accountability | Existing producer-derived scope and counts make a missed known boundary inspectable; the receiving agent chooses source/depth and can add newly recognized obligations to the workpiece | Cannot guarantee semantic completeness or recognize every unknown obligation. |
+| Specialized expertise with flexibility | Specialized source, decision and domain evidence remain available under explicit questions, rather than loading all methods or requiring a single specialist to interpret them all | A genuinely different domain may need another resource or actor. |
+| Critical shared understanding | Exact refs/snapshot and the same decision workpiece preserve a disputable object; source contracts and interpretations have different standing | Common sources can contain common mistakes; no independent actor was available here. |
+| Purpose-directed autonomy | The actual beneficiary question determines selection, not a fixed task queue; a changed scope remains visible, and an independently useful local increment does not become target realization | Protected transitions and a changed purpose still require appropriate authority. |
+| Cumulative generativity | The newly found diagnostic dependency and separation of scope from judgment extend the existing contract/dependency workpieces; the current source feature is an additional usable means, not a renamed concept | Future appropriation is unassessed. |
+| Productive composition | Mechanical producer exposes bounded facts; the receiving agent's specialist inquiry and critique transform the same source-grounded decision; the changed decision is the meaningful exchange | Neither a compact view nor multiple readers proves joint cognitive benefit. |
+
+**Disposition and evidence.** Construct the source-level mechanism and
+retain this filled workpiece as a common, revisable decision object. It
+makes particular desirable properties jointly realizable in a bounded
+design, not universally guaranteed. No new shipped Skill or persistent
+schema, no independent reviewer, no external mutation, no protected
+qualification or automatic review closure. The same-context source
+exercise and actual prior-diff comparison justify the design; native
+execution of the new view and independent later appropriation must be
+reported separately. Stop this increment when the concrete source
+arrangement and contract are integrated; do not start another
+documentation-only reflexive cycle or claim that remaining intellectual
+organization problems have disappeared.

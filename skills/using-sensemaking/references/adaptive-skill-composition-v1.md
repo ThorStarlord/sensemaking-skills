@@ -383,6 +383,17 @@ conditional existing lessons, not another general method or runtime. Its
 exercise establishes the specific judgment and new design possibility, not
 comparative cognitive effectiveness or independent appropriation.
 
+When a broad committed review risks obscuring its own scope, the optional
+`workspace-review-context --scope-only` presentation preserves the actual
+producer's exact operands, known omission counts and unassessed categories
+without requiring all detail in the receiving context. Use it to choose a
+specific source inquiry or recover the full packet; it does not check
+semantic coverage, select an obligation, or reduce acquisition work.
+Explicit paths narrow the assessed object, not the meaning of completion.
+The [constitutive design and filled workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/research/developmental-tensions-and-intellectual-instruments.md#9-constitutive-design-of-intellectual-practice)
+show the alternative organizations and their actual limits. Direct source
+reading remains valid, including when the CLI is unavailable.
+
 ## 5b. Develop the composition itself when actual experience warrants it
 
 The active agent can adapt how it combines existing methods rather than
