@@ -798,6 +798,26 @@ Both entrypoints use the existing exact-commit knowledge index. The
 reached by explicitly authored `serves_goal` edges and
 `governing_constraints` reached by direct `constrained_by` edges to
 invariant/constraint claims. It separately lists reviewed `non_goal` claims.
+
+Each visible goal's bounded `assessed_standing` group carries observation
+claims linked by authored `references` edges. Retain the distinction between
+an observation and the authored interpretation that connects it to a goal.
+Alongside the observation statement, claim ceiling and assessed revision,
+each row carries its `authority_kind`, `authority_ref`, `source_ref`,
+`claim_evidence_refs`, `recorded_conditions` (the existing conditional
+attribute vocabulary), and the relation's separate `relation_source_ref`,
+`relation_evidence_refs` and `relation_establishment`. These locators remain
+available in the grouped row even if the bounded top-level claim/relation
+envelope omits its full records. Missing optional attributes remain null
+or absent from the condition map; no inference of applicability follows.
+The assessed revision is the observation's authored temporal anchor, not
+the indexed revision or a guarantee of applicability. An old gap, partial
+achievement and counterevidence may coexist; inspect their original
+evidence and current governing intent before selecting work. No automatic
+supersession, goal verdict, freshness judgment, ranking, admission or
+authority. Existing counts, selection, limits and NOT ASSESSED semantics
+are unchanged.
+
 For prospective planning, opt in to explicitly linked **possible futures**:
 
 ```bash

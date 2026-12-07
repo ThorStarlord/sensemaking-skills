@@ -1483,7 +1483,18 @@ def product_outline(
             "epistemic_status": observation["epistemic_status"],
             "claim_ceiling": observation_attributes.get("claim_ceiling"),
             "assessed_at_revision": observation_attributes.get("assessed_at_revision"),
+            "authority_kind": observation.get("authority_kind"),
+            "authority_ref": observation.get("authority_ref"),
+            "source_ref": observation.get("source_ref"),
+            "claim_evidence_refs": list(observation.get("evidence_refs", [])),
+            "recorded_conditions": {
+                key: observation_attributes[key] for key in RECORDED_CONDITION_KEYS
+                if key in observation_attributes
+            },
             "relation_id": r["id"], "relation_epistemic_status": r["epistemic_status"],
+            "relation_source_ref": r.get("source_ref"),
+            "relation_evidence_refs": list(r.get("evidence_refs", [])),
+            "relation_establishment": relation_attributes.get("establishment"),
             "conceptual_relation": relation_attributes.get("conceptual_relation"),
         }
 
@@ -1621,6 +1632,10 @@ def product_outline(
             "An assessed_standing record is an attributed observation of a goal's standing "
             "at a recorded revision, not a verdict that the goal is achieved; a goal with none "
             "is NOT ASSESSED.",
+            "Standing rows retain authored source and evidence locators and recorded "
+            "conditions even when their full records are omitted from the flat envelope. "
+            "The claim's evidence and the relation's evidence are distinct; neither "
+            "establishes present applicability, supersession or goal completion.",
             "A serving record can be a capability or opportunity, but a declared edge "
             "does not prove implementation, value, applicability or priority.",
             "Unlinked goals, absent goals and unrecorded relationships are NOT ASSESSED, "

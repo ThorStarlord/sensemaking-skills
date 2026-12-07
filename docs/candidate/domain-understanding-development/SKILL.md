@@ -25,6 +25,25 @@ Suppose a game scene uses a shared asset through both a node-local resource assi
 
 Develop a second changed case (for example, direct instancing rather than fitted reuse) and test which parts of the explanation survive. Derive a useful decision rule and its limits; do not universalize the particular game's script.
 
+## Explanatory instrument: evidence that changes a decision
+
+When accumulated knowledge is the domain mechanism, distinguish the
+recorded proposition, its conditions, the observation that supports it,
+the inference linking it to a purpose, and the present decision. A
+historical observation of a recall failure can remain true after the
+missing knowledge is admitted; a later source-delivery success can leave
+actual judgment unassessed. A link from an observation to a goal is an
+interpretation, not achievement. Vary the operative condition rather
+than the document's age: the previous proposition may be retained while
+its present applicability is rejected, or a recovered explanation may
+generate an alternative means of achieving the same end. Compare the
+decision with and without the decisive distinction (not simply with and
+without more context). Identify which next action it rules out, enables
+or changes; a justified unchanged decision is informative too. A source
+locator is useful only if the receiver can inspect and appropriate it.
+Use this instrument selectively for knowledge-bearing domain problems;
+it is not an additional mandatory output.
+
 ## Return
 
 Return substantive understanding itself, its supported mechanisms and source locators, contrastive cases, meaningful unresolved questions, what it permits a recipient to infer or design, and a counterexample or future observation that could revise it. Keep facts, proposed conceptual constructions, conditional explanations and empirical uncertainty separate. Preserve a useful explanation for later appropriation where authorized. Direct Generative Understanding is sufficient for a single opaque concept; Domain Ontology Generation addresses inadequate domain concepts; this candidate sustains the explanatory whole across several related phenomena. None is a compulsory predecessor or evidence of mastery.
