@@ -528,6 +528,9 @@ def _prompt(
     lines = [
         ("Read the explicitly captured using-sensemaking/SKILL.md source in this handoff; use original source paths when available."
          if portable_skill_source is not None else
+         (f"Producer entrypoint Skill path (observation, not a receiving locator): {skill['skill_md']}. "
+          "Use the intended entrypoint from an authorized receiving source and check its identity separately.")
+         if carries_source else
          f"Explicitly load the Sensemaking entrypoint Skill from the executing package source at {skill['skill_md']}."
          if package_selected else
          f"Use the installed Sensemaking entrypoint Skill at {skill['skill_md']}."),
@@ -559,6 +562,8 @@ def _prompt(
             "This source is not a harness-installed or automatically loaded Skill.",
             ("Use the captured source documents and obtain additional references separately when necessary."
              if portable_skill_source is not None else
+             "Use the intended receiving source and its available sibling Skill references explicitly."
+             if carries_source else
              "Use the named source and its available sibling Skill references explicitly."),
             ("If required source is unavailable, disclose the limitation; do not claim native invocation."
              if portable_skill_source is not None else
@@ -574,6 +579,13 @@ def _prompt(
             "Bind the intended target to an explicitly supplied receiving repository or source locator and check the sampled HEAD when available.",
             "A matching commit alone does not establish repository identity, receiving worktree contents or authority; distinguish any different revision or overlay.",
             "If the intended target cannot be established, do not treat another checkout as equivalent; disclose the gap and limit work to the supplied evidence.",
+            "",
+        ])
+    if carries_source and portable_skill_source is None:
+        lines.extend([
+            "Selected original documents are target evidence; they do not establish package Skill delivery or loaded identity.",
+            "All producer-local filesystem paths (including Skill and companion paths) describe the generating context, not required receiving paths.",
+            "Bind the intended target and verify the sampled revision where available. If the required receiving Skill or target evidence is unavailable, disclose the limitation and narrow the claim.",
             "",
         ])
     if companion_skills:
@@ -755,6 +767,7 @@ def _render_markdown(payload: dict[str, Any]) -> str:
     inventory = target["inventory"]
     portable = payload.get("portable_skill_source")
     selected_sources = payload["continuity"].get("selected_sources")
+    carries_source = portable is not None or bool(selected_sources)
     lines = [
         "# Sensemaking first-use handoff",
         "",
@@ -762,11 +775,11 @@ def _render_markdown(payload: dict[str, Any]) -> str:
         "",
         "## Target",
         "",
-        (f"- Producer target path: `{target['path']}`" if portable is not None
+        (f"- Producer target path: `{target['path']}`" if carries_source
          else f"- Path: `{target['path']}`"),
         f"- Git: {'yes' if target['git']['is_git'] else 'no'}",
     ]
-    if portable is not None:
+    if carries_source:
         lines.append("- Producer filesystem paths are observations only. Bind the receiving target explicitly and check the sampled revision; use only a separately authorized receiving write destination.")
     if target["git"]["head"]:
         lines.append(f"- HEAD: `{target['git']['head']}`")
@@ -791,7 +804,7 @@ def _render_markdown(payload: dict[str, Any]) -> str:
         ("## Explicit package Skill source" if skill.get("selection_basis") == "EXECUTING_PACKAGE_SOURCE"
          else "## Installed Skill"),
         "",
-        (f"- Producer Skill path: `{skill['skill_md']}`" if portable is not None
+        (f"- Producer Skill path: `{skill['skill_md']}`" if carries_source
          else f"- Path: `{skill['skill_md']}`"),
         (f"- Source kind: `{skill['source_kind']}`; no harness installation selected"
          if skill.get("selection_basis") == "EXECUTING_PACKAGE_SOURCE"
@@ -987,7 +1000,7 @@ def _render_markdown(payload: dict[str, Any]) -> str:
             "3. Read the captured entrypoint and relevant explicitly selected references above.",
             "4. Use the prompt below; obtain material omitted source separately and write only where receiving authority permits.",
         ] if portable is not None else [
-            "1. Bind the intended receiving repository; producer paths are observations, not receiving destinations.",
+            "1. Bind the intended receiving repository and check the sampled HEAD when available; producer paths are observations, not receiving destinations.",
             "2. Load the intended entry Skill through your available authorized source; obtain omitted evidence separately.",
             "3. Read the selected original documents and use the prompt below; write only to an authorized destination.",
         ] if selected_sources else [

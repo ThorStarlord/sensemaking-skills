@@ -96,6 +96,18 @@ only where they can change the choice. If an exact validation or evidence
 gate remains indispensable, stop that responsibility, not unrelated authorized
 construction. Do not claim mechanical validation when it did not run.
 
+A failed means need not invalidate the governing accomplishment. Distinguish
+a substitute that supplies the same necessary condition from independent
+valuable work that advances a different part of the outcome. The latter
+cannot discharge the blocked condition. For example, a compatible explicit
+index location can enable recall while the original default cache refresh
+remains broken; a separate source repair does not establish host-native
+learning or repair the cache. Recover the actual conditions and returned
+evidence rather than count completed tasks. A retained lesson can justify
+rejecting an old means, retaining a legitimate blocker, and continuing
+elsewhere. Reopen only when a material premise changes. No additional
+progress schema or mandatory report is needed.
+
 ### During and after construction
 
 Choose the intellectual approach through AMS in proportion to the decision. Consider future enablers and opportunity cost, compare material alternatives, and retain the decisive rationale where useful. Build, observe and evaluate a real product outcome when authorized. Consequential new facts, corrected assumptions, invalidated possibilities, new opportunities and method experience feed stewardship/SCL and strategic reconciliation as relevant. A minor change can leave the model unchanged; sustained absence or material staleness across substantial work merits attention even if no local task strictly required an ontology edit. Distinguish a real NO_MODEL_CHANGE from an unassessed or unauthorized knowledge responsibility.
