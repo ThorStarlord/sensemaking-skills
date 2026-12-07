@@ -958,6 +958,37 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         _emit(payload, output_json=output_json)
 
 
+    @semantic_group.command(name="intervention-extract")
+    @click.option("--repo", "repo_dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
+                  default=Path("."), show_default=True)
+    @click.option("--ref", required=True, help="Exact committed BASE SHA of the parent patch")
+    @click.option("--patch-file", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--retain-path", "retained_paths", multiple=True, required=True,
+                  help="Explicit strict subset of changed complete file paths; repeat 1..7 times")
+    @click.option("--knowledge-pack", "knowledge_packs", multiple=True,
+                  help="Nominate every changed direct knowledge pack in the parent patch")
+    @click.option("--output", "output_path", required=True, type=click.Path(dir_okay=False, path_type=Path),
+                  help="New exclusive .patch outside the target checkout")
+    @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_intervention_extract(
+        repo_dir: Path, ref: str, patch_file: Path, retained_paths: tuple[str, ...],
+        knowledge_packs: tuple[str, ...], output_path: Path, limit: int, output_json: bool,
+    ) -> None:
+        """Construct a separately rehearsed exact file subset of a detached patch."""
+        from .knowledge_intervention import extract_intervention
+
+        try:
+            payload = extract_intervention(
+                repo=repo_dir, ref=ref, patch_file=patch_file,
+                retained_paths=retained_paths, knowledge_packs=knowledge_packs,
+                output_path=output_path, limit=limit,
+            )
+        except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+
     @semantic_group.command(name="intervention-compose")
     @click.option("--repo", "repo_dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
                   default=Path("."), show_default=True)

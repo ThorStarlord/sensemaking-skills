@@ -266,6 +266,140 @@ def _exclusive_component_patch(
         return _staged_text_patch(checkout, sha, retained_paths)
 
 
+def _intervention_mode(root: Path, sha: str, selected: tuple[str, ...]) -> dict[str, Any]:
+    # Even source-only candidates use structural admission so that an
+    # undeclared knowledge modification cannot enter the result.
+    if not selected:
+        return {"allow_source_additions": True}
+    if len(selected) > 1:
+        return {"knowledge_pack_set": selected}
+    status = committed_regular_file_status(root, sha, selected[0])
+    if status == "ABSENT_FROM_TREE":
+        return {"knowledge_proposal": selected[0]}
+    if status == "REGULAR_FILE":
+        return {"knowledge_update": selected[0]}
+    raise ValueError("nominated knowledge pack is not an absent or regular BASE file")
+
+
+def _verified_intervention_files(
+    report: dict, raw: bytes, sha: str, *, operation: str = "composition",
+) -> dict:
+    if (report["base_ref"] != sha
+            or report["patch_sha256"] != hashlib.sha256(raw).hexdigest()
+            or report["patch_bytes"] != len(raw)
+            or report["application"] != {
+                "git_apply_check": "PASS", "git_apply": "PASS",
+                "changed_paths_verified": True,
+            }
+            or report["active_checkout_patch_applied"] or report["target_code_executed"]
+            or report["patched_bytes_indexed"] or report["action_authorized"]):
+        raise ValueError(f"rehearsal did not preserve {operation} operand identity")
+    rows = {row["path"]: row for row in report["files"]}
+    if len(rows) != len(report["files"]):
+        raise ValueError("ambiguous rehearsal path identity")
+    return rows
+
+
+def extract_intervention(
+    *, repo: str | Path, ref: str, patch_file: str | Path,
+    retained_paths: tuple[str, ...], output_path: str | Path,
+    knowledge_packs: tuple[str, ...] = (), limit: int = 25,
+) -> dict[str, Any]:
+    """Construct one independently rehearsed strict file subset of a detached patch.
+
+    The agent selects the prospective arrangement. Exact retained versions
+    are not evidence of semantic independence, completeness or runtime fit.
+    """
+    _require_unredirected_git_environment()
+    if not re.fullmatch(r"[0-9a-f]{40}", ref):
+        raise ValueError("intervention extraction requires an exact committed BASE SHA")
+    if not 1 <= limit <= 100:
+        raise ValueError("intervention extraction requires limit 1..100")
+    if (not 1 <= len(retained_paths) < _MAX_FILES
+            or len({path.casefold() for path in retained_paths}) != len(retained_paths)
+            or any(not _literal_path(path) for path in retained_paths)):
+        raise ValueError("extraction requires 1..7 distinct literal retained file paths")
+    if (len(knowledge_packs) > _MAX_FILES
+            or len({path.casefold() for path in knowledge_packs}) != len(knowledge_packs)
+            or any(not _literal_path(path) or not _is_pack(path) for path in knowledge_packs)):
+        raise ValueError("extraction requires distinct explicit direct parent knowledge packs")
+    root = _checkout_root(Path(repo).expanduser().resolve())
+    sha = _resolve_commit(root, ref)
+    if sha != ref:
+        raise ValueError("intervention extraction BASE identity disagrees")
+    output = _external_output(root, Path(output_path))
+    parent_raw = _read_patch(Path(patch_file).expanduser())
+    parent_mode = _intervention_mode(root, sha, knowledge_packs)
+    selected = set(retained_paths)
+    candidate_packs = tuple(path for path in knowledge_packs if path in selected)
+
+    with tempfile.TemporaryDirectory(prefix="sensemaking-extract-") as directory:
+        scratch = Path(directory).resolve()
+        parent_file = _external_output(root, scratch / "parent.patch")
+        parent_file.write_bytes(parent_raw)
+        parent = rehearse_patch(
+            repo=root, ref=sha, patch_file=parent_file, limit=limit, **parent_mode,
+        )
+        original = _verified_intervention_files(
+            parent, parent_raw, sha, operation="extraction parent",
+        )
+        if (len({path.casefold() for path in original}) != len(original)
+                or not selected < set(original)):
+            raise ValueError("retained paths must be a nonempty strict exact subset of parent changed paths")
+        candidate_raw = _exclusive_component_patch(
+            root, sha, parent_raw, parent_mode, original, sorted(selected),
+        )
+        candidate_file = _external_output(root, scratch / "candidate.patch")
+        candidate_file.write_bytes(candidate_raw)
+        candidate = rehearse_patch(
+            repo=root, ref=sha, patch_file=candidate_file, limit=limit,
+            **_intervention_mode(root, sha, candidate_packs),
+        )
+        actual = _verified_intervention_files(
+            candidate, candidate_raw, sha, operation="extraction candidate",
+        )
+        if (candidate["repository"] != parent["repository"] or set(actual) != selected
+                or any(actual[path][key] != original[path][key]
+                       for path in selected
+                       for key in ("before_sha256", "after_sha256", "change_kind"))):
+            raise ValueError("extracted patch does not preserve the exact retained source versions")
+
+    # Independently validate retained knowledge; do not inherit the parent's
+    # outcome. Source-only subsets have no knowledge preflight to pass.
+    preflight = (
+        candidate["candidate_knowledge_set"]["status"] if len(candidate_packs) > 1
+        else candidate["candidate_knowledge"]["status"] if candidate_packs
+        else "NOT_REQUESTED"
+    )
+    written = not candidate_packs or preflight == "MECHANICALLY_VALID"
+    if written:
+        output = _write_exclusive_patch(root, output, candidate_raw)
+    return {
+        "code": "SEMANTIC_INTERVENTION_EXTRACTION_DRAFT",
+        "status": "DRAFT_WRITTEN" if written else "NOT_WRITTEN",
+        "base_ref": sha, "repository": parent["repository"],
+        "parent_patch_sha256": hashlib.sha256(parent_raw).hexdigest(),
+        "patch_sha256": hashlib.sha256(candidate_raw).hexdigest(),
+        "patch_bytes": len(candidate_raw),
+        "retained_paths": sorted(selected),
+        "omitted_paths": sorted(set(original) - selected),
+        "parent_knowledge_packs": list(knowledge_packs),
+        "candidate_knowledge_packs": list(candidate_packs),
+        "retained_source_versions_verified": True,
+        "preflight_status": preflight, "output": str(output) if written else None,
+        "parent_rehearsal": parent, "candidate_rehearsal": candidate,
+        "active_checkout_changed": False, "target_code_executed": False,
+        "candidate_bytes_indexed": False, "semantic_truth_established": False,
+        "action_authorized": False,
+        "limits": [
+            "Retain complete explicitly nominated files only, never arbitrary hunks, inferred dependencies or a generated design.",
+            "Exact retained versions do not establish omitted-file independence, behavior, completeness or compatibility.",
+            "The parent and extracted subset are independently rehearsed against the same BASE. Any retained knowledge is checked independently; no reviewed admission.",
+            "Candidate Git objects may remain in the shared object store. No active target application, staging, commit, merge or release is authorized.",
+        ],
+    }
+
+
 def compose_interventions(
     *, repo: str | Path, ref: str, patch_a: str | Path, patch_b: str | Path,
     output_path: str | Path, knowledge_packs_a: tuple[str, ...] = (),
@@ -325,18 +459,7 @@ def compose_interventions(
         raise ValueError("composition requires distinct explicit direct knowledge packs")
 
     def mode(selected: tuple[str, ...]) -> dict[str, Any]:
-        # Even source-only components use structural admission so that an
-        # undeclared knowledge modification cannot enter the union.
-        if not selected:
-            return {"allow_source_additions": True}
-        if len(selected) > 1:
-            return {"knowledge_pack_set": selected}
-        status = committed_regular_file_status(root, sha, selected[0])
-        if status == "ABSENT_FROM_TREE":
-            return {"knowledge_proposal": selected[0]}
-        if status == "REGULAR_FILE":
-            return {"knowledge_update": selected[0]}
-        raise ValueError("nominated knowledge pack is not an absent or regular BASE file")
+        return _intervention_mode(root, sha, selected)
 
     left, right = (_read_patch(Path(path).expanduser()) for path in (patch_a, patch_b))
     if left == right:
@@ -352,20 +475,7 @@ def compose_interventions(
         raise ValueError("combined patch exceeds the 256 KiB bound")
 
     def verified_files(report: dict, raw: bytes) -> dict:
-        if (report["base_ref"] != sha
-                or report["patch_sha256"] != hashlib.sha256(raw).hexdigest()
-                or report["patch_bytes"] != len(raw)
-                or report["application"] != {
-                    "git_apply_check": "PASS", "git_apply": "PASS",
-                    "changed_paths_verified": True,
-                }
-                or report["active_checkout_patch_applied"] or report["target_code_executed"]
-                or report["patched_bytes_indexed"] or report["action_authorized"]):
-            raise ValueError("rehearsal did not preserve composition operand identity")
-        rows = {row["path"]: row for row in report["files"]}
-        if len(rows) != len(report["files"]):
-            raise ValueError("ambiguous rehearsal path identity")
-        return rows
+        return _verified_intervention_files(report, raw, sha)
 
     with tempfile.TemporaryDirectory(prefix="sensemaking-compose-") as directory:
         scratch = Path(directory).resolve()
