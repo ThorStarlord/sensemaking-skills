@@ -55,6 +55,20 @@ If the new request changes gameplay geometry, the old distinction
 redirects inquiry rather than determining the same answer. This is
 a design-bearing return, not proof of learning or a required record.
 
+### Original source and the receiving condition
+
+Distinguish the authored object, its delivered representation, the
+receiving operation and the correctness of the original. An exact
+historical design can preserve a decisive distinction that a summary
+loses, but can itself contain an error or cite missing evidence.
+A matching source hash is therefore neither semantic adequacy nor
+authorization. When a receiving decision turns on wording, inspect
+the original and its current governing constraints; if ordinary
+source access is unavailable, explicitly carry the bounded original
+with provenance using an existing transport where possible. Do not
+force an entire repository into every handoff or substitute transport
+for judgment. A direct read can be the best route.
+
 ## 1. Understand a complex endeavor
 
 **Request:** understand a repository, institution or creative system; explain
