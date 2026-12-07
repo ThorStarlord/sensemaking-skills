@@ -89,6 +89,31 @@ capacity, actual use, demonstrated reliability and permission.
 Preserve the strong direct path and do not demand a new experiment
 where conceptual understanding or direct construction is sufficient.
 
+### A constructed candidate can become a generative foundation
+
+When a substantial architectural candidate has already been prepared, its
+constituent changes can be material for a different valuable arrangement,
+not merely a fixed alternative or a mandatory implementation sequence.
+Distinguish the whole proposal, a common enabling source contribution, a
+beneficiary-specific corridor, and the independently meaningful activities
+opened by each. Vary the allocation of producer, receiver and supporting
+responsibilities; derive which existing contracts survive and which are
+missing. Two corridors sharing a foundation are not automatically
+complementary: examine shared, exclusive and divergent source obligations.
+
+A committed history can supply exact source selections through Git.
+For a detached candidate, use the existing intervention machinery's
+explicit file-subset extraction and independent rehearsal when it is
+available and useful; compose only when both arrangements actually
+contribute to the intended joint accomplishment. Retained file identity
+does not establish independence, runtime compatibility, usable partial
+realization or a necessary order. A definition/import witness can expose
+a missing condition; it cannot by itself certify the resulting product
+experience. Keep a direct construction or a wholly different design as
+a credible rival. Recover actual source, check the recipient's activity,
+and return a revised judgment rather than making every possible branch
+a future responsibility.
+
 ## Retain a useful landscape with existing surfaces
 
 | Existing surface | DTR producer and later consumer |

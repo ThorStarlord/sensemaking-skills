@@ -3355,6 +3355,57 @@ any Git operation; unset the named overrides and invoke with an explicit
 repository and revision. This protects the intended checkout/index routing,
 not a general sandbox guarantee.
 
+### Construct a successor from a detached intervention
+
+A complete prepared intervention can become material for further design, not
+only a candidate to accept or reject. Extract an explicit strict file subset:
+
+```bash
+sensemaking-skills semantic intervention-extract --repo . --ref BASE_SHA \
+  --patch-file parent.patch --retain-path src/foundation.py \
+  --retain-path src/first_consumer.py \
+  --output /outside/checkout/corridor.patch --json
+```
+
+Use the exact 40-character committed BASE SHA and a new exclusive external
+output. Nominate 1..7 distinct literal retained paths from the parent's
+actual 2..8 changed files. The parent is captured once and independently
+rehearsed; the existing disposable-index extraction mechanism uses Git to
+retain complete file changes. The extracted patch is then independently
+rehearsed against the same BASE. Its complete path set, change kind and
+before/after SHA-256 of each retained file must match its parent witness.
+The same eight-path, 256 KiB, structural-addition and path/filter/mode
+restrictions apply. No deletion, rename, copy, binary, mode change, partial
+hunk selection, automatic prerequisite closure or invented dependencies.
+
+If the parent includes knowledge changes, repeat `--knowledge-pack PATH`
+for **every** changed direct knowledge pack, including those you intend
+to omit. The retained packs are determined from the exact selected paths.
+A source-only successor requests no knowledge preflight; a successor with
+one or more retained packs must independently pass the existing mechanical
+preflight before output is written. The parent's preflight outcome is not
+inherited, and a parent with incomplete knowledge can still yield a
+source-only successor. `NOT_WRITTEN` returns the independent evidence
+without publishing a candidate. Review and explicit admission remain
+separate. The active target is never patched or indexed; disposable Git
+objects may remain in the shared object store.
+
+Use the result's `parent_patch_sha256`, `patch_sha256`, `retained_paths`,
+`omitted_paths`, both rehearsal reports and
+`retained_source_versions_verified` to inspect what was actually retained.
+This is mechanical source correspondence, **not** proof of independent
+behavior, executable migration, semantic completeness or value. Rehearse
+the successor with the existing claim, source-route or contract questions;
+compare it with the full parent or with another successor. Multiple
+successors may share exact non-knowledge foundation files; the existing
+`intervention-compose --shared-path` route can combine them if its own
+admission and exclusive-contribution conditions hold. A direct Git diff
+of already committed historical file versions remains an excellent
+alternative. No requirement to branch every design or use this command.
+
+See the [actual design workpiece](../normal-use/2026-12-07-generative-product-architecture-developmental-intelligence.md)
+for the condition-origin producer/receiver case and changed conditions.
+
 ### Construct a complementary intervention from two detached patches
 
 When two prepared interventions are deliberately complementary rather than
