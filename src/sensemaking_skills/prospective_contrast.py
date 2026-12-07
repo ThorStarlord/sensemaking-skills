@@ -90,6 +90,145 @@ def _path_contrast(a: dict, b: dict) -> list[dict]:
     return rows
 
 
+def _claim_evidence_contrast(
+    a: dict, b: dict, nominations: tuple[str, ...],
+) -> dict[str, Any]:
+    """Align returned source witnesses, not the semantic standing of claims.
+
+    Both inputs are the reports produced by this invocation's independent
+    rehearsals. Do not compare unbound evidence or fill missing operands from
+    the other candidate. The original per-candidate reports retain their limits.
+    """
+    def operands(report: dict) -> tuple[dict, dict]:
+        evidence = report.get("candidate_claim_set_evidence")
+        if (evidence is None or evidence["base_ref"] != report["base_ref"]
+                or evidence["patch_sha256"] != report["patch_sha256"]
+                or evidence["claim_ids"] != list(nominations)
+                or [row["claim_id"] for row in evidence["claims"]] != list(nominations)):
+            raise ValueError("paired rehearsal claim evidence operands disagree")
+        return (
+            {row["claim_id"]: row for row in evidence["claims"]},
+            {row["path"]: row for row in report["files"]},
+        )
+
+    left, files_a = operands(a)
+    right, files_b = operands(b)
+
+    def digest(value: Any) -> bool:
+        return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+    def observation(row: dict | None) -> dict:
+        if row is None:
+            return {"status": "NOT_RETURNED", "role": None,
+                    "base_sha256": None, "overlay_sha256": None}
+        return {key: row[key] for key in (
+            "status", "role", "base_sha256", "overlay_sha256", "basis", "reason",
+        )}
+
+    # Retain definition evidence from the *same* verified candidate files
+    # rather than performing another rehearsal or guessing from change status.
+    definition_context: dict[str, dict] = {}
+
+    def retain_definition(
+        path: str, claim_id: str, side: str, row: dict | None, files: dict,
+    ) -> None:
+        changed = files.get(path)
+        if (row is None or row["status"] != "CHANGED" or changed is None
+                or not digest(row["base_sha256"]) or not digest(row["overlay_sha256"])
+                or row["base_sha256"] != changed["before_sha256"]
+                or row["overlay_sha256"] != changed["after_sha256"]
+                or "definition_changes" not in changed):
+            return
+        entry = definition_context.setdefault(path, {
+            "path": path, "a": None, "b": None,
+        })
+        if entry[side] is None:
+            entry[side] = {
+                "claim_ids": [],
+                "before_sha256": changed["before_sha256"],
+                "after_sha256": changed["after_sha256"],
+                "definition_changes": changed["definition_changes"],
+            }
+        if claim_id not in entry[side]["claim_ids"]:
+            entry[side]["claim_ids"].append(claim_id)
+
+    claims = []
+    for claim_id in nominations:
+        x, y = left[claim_id], right[claim_id]
+        base_comparison = "NOT_ASSESSED"
+        if (x["base_claim"] is not None and y["base_claim"] is not None
+                and x["authored_pack"] is not None and y["authored_pack"] is not None):
+            base_comparison = (
+                "SAME_RETURNED_BASE_CLAIM_PROJECTION"
+                if x["base_claim"] == y["base_claim"] and x["authored_pack"] == y["authored_pack"]
+                else "DIFFERENT_RETURNED_BASE_CLAIM_PROJECTION"
+            )
+        sx = {row["path"]: row for row in x["sources"]}
+        sy = {row["path"]: row for row in y["sources"]}
+        rows = []
+        for path in sorted(sx.keys() | sy.keys()):
+            u, v = sx.get(path), sy.get(path)
+            before = after = "NOT_ASSESSED"
+            if (base_comparison == "SAME_RETURNED_BASE_CLAIM_PROJECTION"
+                    and u is not None and v is not None and u["role"] == v["role"]
+                    and digest(u["base_sha256"]) and digest(v["base_sha256"])):
+                before = (
+                    "SAME_BASE_FINGERPRINT" if u["base_sha256"] == v["base_sha256"]
+                    else "DIFFERENT_BASE_FINGERPRINT"
+                )
+                if (before == "SAME_BASE_FINGERPRINT"
+                        and u["status"] in {"CHANGED", "BYTE_IDENTICAL"}
+                        and v["status"] in {"CHANGED", "BYTE_IDENTICAL"}
+                        and digest(u["overlay_sha256"]) and digest(v["overlay_sha256"])):
+                    after = (
+                        "SAME_OBSERVED_CANDIDATE_BYTES"
+                        if u["overlay_sha256"] == v["overlay_sha256"]
+                        else "DIFFERENT_OBSERVED_CANDIDATE_BYTES"
+                    )
+            rows.append({
+                "path": path, "base_fingerprint_comparison": before,
+                "candidate_byte_comparison": after,
+                "a": observation(u), "b": observation(v),
+            })
+            retain_definition(path, claim_id, "a", u, files_a)
+            retain_definition(path, claim_id, "b", v, files_b)
+        claims.append({
+            "claim_id": claim_id, "base_claim_projection_comparison": base_comparison,
+            "a": {
+                "status": x["status"], "authored_pack": x["authored_pack"],
+                "authored_record_assessment": x["authored_record_assessment"],
+                "source_path_total": x["source_path_total"],
+                "source_paths_omitted": x["source_paths_omitted"],
+                "complete_for_indexed_local_sources": x["complete_for_indexed_local_sources"],
+            },
+            "b": {
+                "status": y["status"], "authored_pack": y["authored_pack"],
+                "authored_record_assessment": y["authored_record_assessment"],
+                "source_path_total": y["source_path_total"],
+                "source_paths_omitted": y["source_paths_omitted"],
+                "complete_for_indexed_local_sources": y["complete_for_indexed_local_sources"],
+            },
+            "returned_source_comparisons": rows,
+        })
+    return {
+        "scope": "PAIRED_NOMINATED_BASE_CLAIM_RETURNED_SOURCE_WITNESSES",
+        "base_ref": a["base_ref"],
+        "patch_sha256_a": a["patch_sha256"], "patch_sha256_b": b["patch_sha256"],
+        "claim_ids": list(nominations), "claims": claims,
+        "changed_support_definition_context": [
+            definition_context[path] for path in sorted(definition_context)
+        ],
+        "semantic_truth_established": False, "selection_performed": False,
+        "action_authorized": False,
+        "limits": [
+            "Aligns only the nominated claims' returned local source paths. A missing row is NOT_RETURNED, not an invariant or absent source. Inspect each candidate's original claim context and omissions.",
+            "Candidate bytes compare only for equal returned BASE claim projections, source roles and BASE fingerprints with two verified byte observations. Equal projection fields are not equality of full authored records or BASE snapshots.",
+            "Authored-record assessments remain separate; equal change flags do not compare candidate authored-entry contents. A changed supporting source is not changed claim meaning, value or truth.",
+            "Definition context is reused only from matching changed-file evidence in the same candidate. It retains bounded per-side top-level observations, not an exhaustive or paired definition comparison. Null is not absence of a definition or proof of invariance.",
+        ],
+    }
+
+
 def _reference_contrast(a: dict, b: dict) -> list[dict]:
     left, right = a["structured_refs"], b["structured_refs"]
     def identity(row: dict) -> tuple[str, str, str]:
@@ -422,6 +561,8 @@ def rehearse_intervention_contrast(
         "base_snapshot_comparison": _base_snapshot_comparison(a, b),
         "path_contrast": _path_contrast(a, b),
         "reference_contrast": reference_contrast,
+        **({"claim_evidence_contrast": _claim_evidence_contrast(a, b, claim_evidence_set)}
+           if claim_evidence_set else {}),
         **({"source_route_contrast": _source_route_contrast(a, b, source_route_pairs)}
            if source_route_pairs else {}),
         **({"contract_focus_contrast": _contract_focus_contrast(
@@ -442,6 +583,8 @@ def rehearse_intervention_contrast(
             "Shared nominated BASE operands must compare equal; candidate-specific path and working overlap evidence remains separate. The base_snapshot_comparison separately reports equality or difference of the verified bounded BASE snapshot digests and each acquisition statement; it is not checkout-wide byte equivalence or independent corroboration. Generic review records and ordinary definition inventories are not reproduced; run each ordinary rehearsal for those details.",
             "Both sides' patch-path digests and syntax observations are reported; an absent patch path is not a verified invariant source read. Reference contrast aligns only the original parsed structured condition references; unassessed or absent definition operands are not equality evidence.",
             "Claim sets, when nominated, retain each candidate's independent source observations, authored-entry assessments, omissions and read budget. Shared paths or equal reference statuses do not establish semantic equivalence or independent corroboration.",
+            *(["The claim_evidence_contrast additionally aligns returned claim-source witnesses under matched BASE projections and fingerprints, and preserves matching changed-source definition observations as a bounded exception to the ordinary definition-inventory omission. No semantic equivalence follows."]
+              if claim_evidence_set else []),
             *(["Structural sides retain their own source-addition or knowledge preflight result, including failed/unavailable validation and disposable-index disclosures. Missing preflight is not a failed preflight. Different scopes or equal statuses do not establish equivalence; no candidate pack is accepted or indexed. Git candidate objects may remain in the shared store."]
               if mode_a or mode_b else []),
             *(["Each nominated contract set retains its own verified patch identity, declarations, direct call witnesses and omissions. Only identical path#symbol nominations align; NOT_NOMINATED is not absence of a declaration or failure. Equal BASE operands or reported candidate parameter shapes do not establish equivalent behavior. No call occurrence pairing, cross-symbol equivalence, complete consumer coverage or migration order is inferred."]

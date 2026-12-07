@@ -2739,7 +2739,21 @@ remain; explicitly invalid nominations still refuse. The invocation with both
 contexts retains its prior payload. Shared nominated BASE
 decision/possibility/condition operands are compared for equality;
 working overlaps, path matches, completeness disclosures and claim-set
-assessments stay separate. Review-context (including each ordinary rehearsal's
+assessments stay separate. With the existing 2..8 claim nominations, the
+additional `claim_evidence_contrast` aligns returned source paths by exact
+claim ID. It preserves each side's authored-entry assessment, source role,
+coverage and byte observation; missing rows are NOT_RETURNED. Compare
+candidate bytes only when the returned BASE claim projections, source
+roles and BASE fingerprints agree and both sides witnessed the bytes.
+Different BASE fingerprints and unassessed comparisons remain explicit.
+The `changed_support_definition_context` lists available top-level
+definition observations for matching changed claim-source paths, once per
+path, with the supporting claim IDs and candidate-specific file digests.
+An unavailable side remains null, not unchanged. The original independent
+claim-set reports remain intact. No equality of full authored records,
+claim meaning, actual behavior, product value or candidate preference
+follows. The option requires no new invocation or nomination; without a
+claim set the added field is absent. Review-context (including each ordinary rehearsal's
 BASE review) exposes `workspace_index.snapshot_digest` from the same verified
 snapshot read transaction. The paired result's `base_snapshot_comparison`
 reports the two repository/ref-bound digests, source scopes and original
