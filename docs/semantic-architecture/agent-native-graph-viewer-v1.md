@@ -12,6 +12,7 @@ The HTML inspector supports:
 - Selection of a source node **or explicit edge** with kind, claim/relationship role, epistemic class, source and evidence text;
 - Bounded SVG relationship overview and a keyboard-operable full exported-node list; kind/establishment filters and omissions;
 - Historical original-versus-current reference labels and attributed pairwise comparison text **only when supplied**;
+- Optional **Explore a recorded connection**: pin a starting record (initially the export focus), select a different destination, and trace one shortest connection through at most six exported non-scenario edges. The ordered list retains each original directed relationship, role, establishment, source and ID; selecting a step opens the existing evidence inspector. Diagram highlights are only the visible subset; the list uses the entire export regardless of display filters. Equal-length alternatives are not enumerated or ranked; a deterministic ID order breaks ties. The connection remains pinned when inspecting a step or other record; clear or re-pin to change it. A bounded miss is not absence, and a connection does not establish causal or argumentative necessity. The copy-ready question carries the two IDs and original relationship locators for further source inspection; scenarios remain separate;
 - A temporary `HYPOTHETICAL / NOT COMMITTED` scenario for a selected record of kind `hypothesis` or `constraint`, or `assumption` or `premise` in a curated view (see section 5);
 - User-triggered **copy-ready agent question** with source identities, selected evidence and scenario limits. If clipboard permission fails (common for `file://` URLs), select and copy manually.
 
@@ -82,6 +83,23 @@ The intended workflow remains conversational:
 5. The coding agent may source-check the selection, compare options or explain a no-change result. Durable knowledge updates require the normal reviewed process and applicable authority.
 
 This intentionally omits a host-specific Codex/Archon browser API, direct workspace writes, a graph database migration and any requirement that the agent launch a browser for ordinary repository edits.
+
+### Follow a connection without inferring a dependency
+
+For the historical example, pin the ASSUMPTION-1 revision observation and
+trace to the later strategic-result decision. The expected exported
+navigation goes through the earlier assumption and PATH-1, using
+`historicalrel:04`, `historicalrel:01` (traversed backward) and
+`historicalrel:06` (traversed backward). Read the original relation
+directions: the observation revises the interpretation of the assumption,
+PATH-1 lists it, and the result reaffirms the prior path. Neither that
+connection nor the scenario overlay establishes that a changed assumption
+requires a strategy reversal. The actual design question is whether the
+underlying condition changes the warrant for the current decision. Return
+to the original analysis and reconciliation before deciding. This is an
+optional secondary inspection experience; the primary agent can read those
+same sources directly. See the later [integrated product design workpiece](../normal-use/2026-12-07-integrated-product-design-intelligence.md)
+for the exact source and evidence boundary of this development.
 
 ## 5. Original source and epistemic safety rules
 
