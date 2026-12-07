@@ -1,7 +1,7 @@
 """Optional agent-authored synthesis of a new product possibility.
 
 The active agent owns the synthesis: it names a new candidate, states what it
-combines, identifies the goals and existing possibilities or capabilities it derives from, and
+combines, identifies the goals and existing possibilities, capabilities or conditions it derives from, and
 records its dimensions, assumptions, contradictions, evidence and claim
 ceiling. This module only validates source/revision provenance and materializes
 an unreviewed knowledge proposal. It does not generate candidates, rank them,
@@ -19,7 +19,9 @@ from typing import Any, Mapping
 from .semantic_architecture.authored_identity import (
     iter_committed_authored_packs, tracked_authored_claim_ids,
 )
-from .semantic_architecture.knowledge import read_authored_claim, read_authored_relation
+from .semantic_architecture.knowledge import (
+    POSSIBILITY_SOURCE_CONDITION_KINDS, read_authored_claim, read_authored_relation,
+)
 from .semantic_architecture.source_access import (
     contained_producer_path as _relative,
     producer_git_text as _git,
@@ -167,6 +169,7 @@ def record_possibility_synthesis(
         "goal_refs",
         "source_candidate_refs",
         "source_capability_refs",
+        "source_condition_refs",
         "capability_refs",
         "assumption_refs",
         "contradicts_refs",
@@ -247,8 +250,12 @@ def record_possibility_synthesis(
     source_capability_refs = _refs(
         data, "source_capability_refs", minimum=0, maximum=_MAX_REFS, prefix="cap:"
     )
+    source_condition_refs = _refs(
+        data, "source_condition_refs", minimum=0, maximum=_MAX_REFS
+    )
     source_refs = _refs(
-        data, "source_candidate_refs", minimum=0 if source_capability_refs else 1,
+        data, "source_candidate_refs",
+        minimum=0 if source_capability_refs or source_condition_refs else 1,
         maximum=_MAX_REFS, prefix="poss:"
     )
     capability_refs = _refs(
@@ -276,6 +283,12 @@ def record_possibility_synthesis(
         if not record or record.get("kind") != "capability":
             raise ValueError(
                 f"source_capability_ref is not an authored capability at source_revision: {capability_id}"
+            )
+    for condition_id in source_condition_refs:
+        record = claims.get(condition_id)
+        if not record or record.get("kind") not in POSSIBILITY_SOURCE_CONDITION_KINDS:
+            raise ValueError(
+                f"source_condition_ref is not an authored source condition at source_revision: {condition_id}"
             )
     for capability_id in capability_refs:
         record = claims.get(capability_id)
@@ -405,6 +418,18 @@ def record_possibility_synthesis(
                 "establishment": "authored",
             },
         })
+    # A problematic or uncertain condition may inspire a design that avoids
+    # relying on it. Keep this role separate from assumptions.
+    for index, condition_id in enumerate(source_condition_refs, start=1):
+        relations.append({
+            "id": f"rel:possibility-{slug}-derived-from-condition-{index}",
+            "subject": possibility_id,
+            "predicate": "derived_from",
+            "object": condition_id,
+            "evidence_refs": references,
+            "epistemic_status": "hypothetical",
+            "attributes": {"establishment": "authored"},
+        })
     for index, capability_id in enumerate(capability_refs, start=1):
         relations.append(
             {
@@ -506,6 +531,7 @@ def record_possibility_synthesis(
         "goal_refs": goal_refs,
         "source_candidate_refs": source_refs,
         **({"source_capability_refs": source_capability_refs} if source_capability_refs else {}),
+        **({"source_condition_refs": source_condition_refs} if source_condition_refs else {}),
         "capability_refs": capability_refs,
         "assumption_refs": assumption_refs,
         "contradicts_refs": contradiction_refs,

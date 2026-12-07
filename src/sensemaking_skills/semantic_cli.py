@@ -360,7 +360,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--subject", default=None,
                   help="Exact claim id; literal search text (search); one repository-relative "
                        "file path (rules-for, context-for); literal term (term); goal, "
-                       "opportunity or capability claim id (possibility-ecology)")
+                       "opportunity, capability or source-condition claim id (possibility-ecology)")
     @click.option("--path", "path_subjects", multiple=True,
                   help="Repeat 2..8 distinct paths for a bounded multi-file context-for query; "
                        "mutually exclusive with --subject")
@@ -500,7 +500,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   type=click.Choice(["context-for", "rules-for", "search", "explain", "why", "impact", "term",
                                      "orientation-summary", "product-outline", "possibility-ecology", "contradictions", "snapshot", "workspace-impact",
                                      "changes", "history"]))
-    @click.option("--subject", default=None, help="One repository-relative file path or the operation's subject; possibility-ecology takes a goal, opportunity or capability claim id")
+    @click.option("--subject", default=None, help="One repository-relative file path or the operation's subject; possibility-ecology takes a goal, opportunity, capability or source-condition claim id")
     @click.option("--term", "search_terms", multiple=True, help="Repeat explicit literal OR phrase (search operation only)")
     @click.option("--query-text", default=None,
                   help="Opt-in ranked lexical word overlap (search only; no semantic inference)")
@@ -1836,7 +1836,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 repo=repo_dir, ref=ref, operation="possibility-ecology",
                 subject=subject, limit=limit,
             )
-            if query["possibility_ecology"]["focus_kind"] == "capability":
+            if query["possibility_ecology"]["focus_kind"] not in {"goal", "opportunity"}:
                 raise ValueError("possibility contrast requires a goal or opportunity claim")
             document = json.loads(scenarios_path.read_text(encoding="utf-8-sig"))
             contrast = build_possibility_contrast(

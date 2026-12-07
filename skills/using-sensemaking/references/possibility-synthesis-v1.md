@@ -1,7 +1,8 @@
 # Possibility Synthesis v1
 
 Use this optional producer when a goal-family inspection yields a genuinely new
-recombination or a newly identified gap that the active agent decides is worth
+recombination, newly identified gap, or transformed response to an actual source
+condition that the active agent decides is worth
 retaining as a candidate possibility. It does not activate for a routine
 retrieval or for restating an existing record under a new name.
 
@@ -23,8 +24,16 @@ sensemaking-skills semantic workspace-query \
 
 Inspect the candidate statements, dimensions, realization states, goal links,
 relationships and shared links. Identify specifically what the new candidate
-combines or what gap it addresses. A new candidate that merely restates an
-existing one should not be recorded.
+combines, what gap it addresses, or which condition it transforms. A new
+candidate that merely restates an existing one should not be recorded.
+
+For an uncertain or problematic condition, distinguish improving the current
+means from changing what the accomplishment depends on. Trace the original
+mechanism, then construct a different arrangement that preserves the intended
+accomplishment while changing the dependency, allocation of activity or
+sequence that made the condition important. Compare the strongest ordinary
+route. A transformed means is not automatically feasible or valuable. The
+actual recipient, residual conditions and failure case determine adequacy.
 
 ## 2. Author the synthesis episode
 
@@ -61,6 +70,14 @@ Create a tracked UTF-8 JSON episode and stage or commit it first:
 `source_candidate_refs` must name existing `poss:` opportunities at
 `source_revision`; `goal_refs` must name existing goals. Capability,
 assumption and contradiction refs are optional but validated when present.
+A synthesis may instead or additionally name up to eight
+`source_condition_refs` (existing authored constraint, hypothesis, observation,
+decision or invariant claim IDs). At least one origin across candidate,
+capability and condition refs is required. A condition origin is a
+hypothetical `derived_from` link, not an assumption or prerequisite. Explain
+how the condition generated the proposed design in `synthesis_basis`. If
+that design also relies on the condition, nominate it separately in
+`assumption_refs`. A missing assumption link is not evidence of independence.
 `realization` must be `HYPOTHETICAL` or `NOT_ASSESSED`; the producer refuses an
 implementation claim. Evidence paths must be tracked source files.
 
@@ -78,7 +95,7 @@ sensemaking-skills semantic knowledge-proposal-check \
 The producer creates a hypothetical `opportunity` claim with:
 
 - `candidate_opportunity_for` links to the cited goals;
-- `derived_from` links to the source candidates;
+- `derived_from` links to source candidates, capabilities and source conditions;
 - optional `requires_capability`, `assumes` and `contradicts` links.
 
 It never edits existing possibilities, ranks candidates, selects a direction,
@@ -117,7 +134,10 @@ an opportunity focus, `possibility-ecology` also shows its explicit
 `required_capability_routes` to reviewed components, so a later agent can
 reconstruct the construction bridge without a separate outline lookup. It
 remains a possible future, not a selected strategy, shipped capability or proof
-of value.
+of value. A source-condition focus on the existing ecology distinguishes
+explicit origin and assumption witnesses. Read the original synthesis and
+mechanism to determine whether the condition is still needed; role labels or
+missing links do not establish a transformation.
 
 ```text
 synthesis support != automatic generation

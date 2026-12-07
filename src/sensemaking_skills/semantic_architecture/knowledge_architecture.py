@@ -11,7 +11,10 @@ import re
 from typing import Any, Iterable, Mapping
 
 from .consequence_standing import assessment_supersession, possibility_value_feedback
-from .knowledge import CONSEQUENCE_ASSESSMENT_KEYS, _valid_repo_path, is_path_scope
+from .knowledge import (
+    CONSEQUENCE_ASSESSMENT_KEYS, POSSIBILITY_SOURCE_CONDITION_KINDS,
+    _valid_repo_path, is_path_scope,
+)
 from .source_access import _local_evidence_path
 
 OPERATIONS = frozenset({"rules-for", "term", "orientation-summary", "product-outline",
@@ -782,7 +785,7 @@ def required_capability_route_operands(
 def possibility_ecology(
     claims: Mapping[str, dict], relations: Iterable[dict], *, subject: str, limit: int = 25,
 ) -> tuple[dict, list[str], list[str]]:
-    """Project one goal, possibility or capability's authored candidate ecology.
+    """Project one goal, possibility, capability or source condition's authored candidate ecology.
 
     For a goal, direct candidates remain flat and one explicit specialized-goal
     ``serves_goal`` hop is surfaced separately as descendant candidates. This is
@@ -796,8 +799,9 @@ def possibility_ecology(
         raise ValueError(f"possibility-ecology subject is not an indexed claim: {subject}")
     focus = claims[subject]
     focus_kind = focus.get("kind")
-    if focus_kind not in {"goal", "opportunity", "capability"}:
-        raise ValueError("possibility-ecology subject must be a goal, opportunity or capability claim")
+    condition_focus = focus_kind in POSSIBILITY_SOURCE_CONDITION_KINDS
+    if focus_kind not in {"goal", "opportunity", "capability"} and not condition_focus:
+        raise ValueError("possibility-ecology subject must be a goal, opportunity or capability claim, or a source condition")
     edges = tuple(relations)
 
     def candidate_record(claim: dict) -> dict:
@@ -887,6 +891,7 @@ def possibility_ecology(
 
     candidate_edges = []
     capability_links: dict[str, dict[str, list[dict]]] = {}
+    condition_links: dict[str, dict[str, list[dict]]] = {}
     if focus_kind == "goal":
         candidate_edges = sorted(
             (r for r in edges
@@ -910,10 +915,31 @@ def possibility_ecology(
                 })
                 links[relation["predicate"]].append(relation)
         candidate_ids = sorted(capability_links)[:limit]
+    elif condition_focus:
+        # Preserve explicit opportunity-to-condition origin and assumption roles.
+        for relation in sorted(edges, key=lambda row: row["id"]):
+            if (relation["object"] != subject
+                    or relation["subject"] not in claims
+                    or claims[relation["subject"]]["kind"] != "opportunity"):
+                continue
+            attributes = relation.get("attributes", {})
+            conceptual = attributes.get("conceptual_relation") if isinstance(attributes, dict) else None
+            if relation["predicate"] == "derived_from":
+                role = "origin"
+            elif relation["predicate"] == "references" and conceptual == "assumes":
+                role = "assumption"
+            else:
+                continue
+            links = condition_links.setdefault(relation["subject"], {
+                "origin": [], "assumption": [],
+            })
+            links[role].append(relation)
+        candidate_ids = sorted(condition_links)[:limit]
     else:
         candidate_ids = [subject]
     candidate_total = (len(candidate_edges) if focus_kind == "goal" else
-                       len(capability_links) if focus_kind == "capability" else 1)
+                       len(capability_links) if focus_kind == "capability" else
+                       len(condition_links) if condition_focus else 1)
     candidate_omitted = candidate_total - len(candidate_ids)
 
     candidates = []
@@ -922,6 +948,7 @@ def possibility_ecology(
     selected_claims: list[str] = [subject]
     selected_relations: list[str] = []
     capability_relation_omitted = 0
+    condition_relation_omitted = 0
     for cid in candidate_ids:
         item = candidate_record(claims[cid])
         links = [
@@ -953,6 +980,19 @@ def possibility_ecology(
                 selected_relations.extend(row["id"] for row in visible)
             item["capability_links"] = role_context
             item["candidate_scope"] = "capability_linked"
+        elif condition_focus:
+            role_context = {}
+            for role, role_edges in condition_links[cid].items():
+                visible = role_edges[:8]
+                omitted = len(role_edges) - len(visible)
+                condition_relation_omitted += omitted
+                role_context[role + "_relations"] = visible
+                role_context[role + "_relation_total"] = len(role_edges)
+                role_context[role + "_relation_omitted"] = omitted
+                selected_relations.extend(row["id"] for row in visible)
+            item["condition_links"] = role_context
+            item["candidate_scope"] = "condition_linked"
+            item["synthesis_basis"] = claims[cid].get("attributes", {}).get("synthesis_basis")
         candidates.append(item)
         selected_claims.append(cid)
         selected_claims.extend(link["goal_claim_id"] for link in links)
@@ -1229,6 +1269,31 @@ def possibility_ecology(
             "bounded to eight. An origin is not a prerequisite, neither establishes necessity "
             "or implementation, and the two authored roles may coexist. No inferred emergence, "
             "goal membership, other relation traversal or absent-candidate inference."
+        )
+    if condition_focus:
+        origin_count = sum(bool(links["origin"]) for links in condition_links.values())
+        assumption_count = sum(bool(links["assumption"]) for links in condition_links.values())
+        payload["condition_origin_context"] = {
+            "origin_candidate_total": origin_count,
+            "assumption_candidate_total": assumption_count,
+            "both_roles_candidate_total": origin_count + assumption_count - candidate_total,
+            "distinct_candidate_total": candidate_total,
+            "visible_candidate_total": len(candidates),
+            "candidate_omitted": candidate_omitted,
+            "origin_relation_total": sum(len(links["origin"]) for links in condition_links.values()),
+            "assumption_relation_total": sum(len(links["assumption"]) for links in condition_links.values()),
+            "visible_candidate_relations_omitted": condition_relation_omitted,
+            "implementation_verified": False,
+            "action_authorized": False,
+        }
+        payload["truncated"] = bool(payload["truncated"] or condition_relation_omitted)
+        payload["explicit_limits"].append(
+            "Source-condition focus includes only explicit incoming opportunity derived_from "
+            "and references with conceptual_relation assumes. Counts cover matching indexed "
+            "edges before candidate bounds; role witnesses are independently bounded to eight. "
+            "Origin is neither an assumption nor evidence that the candidate avoids dependence; "
+            "the two authored roles may coexist. A missing assumption link is NOT ASSESSED, "
+            "not proof of independence. Read the original synthesis and its conditions."
         )
     if focus_kind == "opportunity":
         payload.update({
