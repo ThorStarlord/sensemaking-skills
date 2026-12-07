@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "observation:condition-origin-product-design-inquiry-20261207",
+      "kind": "observation",
+      "statement": "Scoped retrospective assessment (PARTIALLY_OBSERVED): At exact 3569fd7, actual execution 47831870017 created the original detached draft and validated its SHA-256 ddcd291b3bddfd1d42c18813da0f14d98af32b1404fadbeac06088754c7c2cab with its logical knowledge destination absent. The draft has one hypothetical derived_from relation to hyp:later-sessions-consult-knowledge and no assumption relation to that condition. A committed condition query returned seven explicit assumption-linked possibilities, no committed origin candidate, and zero omitted condition candidates or role witnesses; the broader ecology was truncated.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-07-generative-developmental-strategy-intelligence.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-07-transformative-product-design-intelligence.md",
+        "file:docs/normal-use/2026-12-07-generative-product-architecture-developmental-intelligence.md",
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json",
+        "file:docs/normal-use/2026-12-07-generative-developmental-strategy-intelligence.md"
+      ],
+      "attributes": {
+        "consequence_ref": "conseq:condition-origin-product-design-inquiry-value",
+        "assessment_status": "PARTIALLY_OBSERVED",
+        "observed_effect": "At exact 3569fd7, actual execution 47831870017 created the original detached draft and validated its SHA-256 ddcd291b3bddfd1d42c18813da0f14d98af32b1404fadbeac06088754c7c2cab with its logical knowledge destination absent. The draft has one hypothetical derived_from relation to hyp:later-sessions-consult-knowledge and no assumption relation to that condition. A committed condition query returned seven explicit assumption-linked possibilities, no committed origin candidate, and zero omitted condition candidates or role witnesses; the broader ecology was truncated.",
+        "assessed_at_revision": "0a61db3bd7b01eef6ff641ca3197118de6836f7c",
+        "counterevidence": "The expected indexed origin witness remains unobserved because the proposal was never admitted. Direct original-source reading already supports the design; a missing assumption relation does not establish independence. No independent later receiver, measured comparison, or changed beneficiary outcome was observed.",
+        "scope": "Same-assistant actual condition-origin producer and committed condition query; source at 3569fd7, original prediction at 356df496; assessed after the result at 0a61db3. New observation proposed outside reviewed knowledge.",
+        "claim_ceiling": "Partial observation against the original authored criterion, not semantic validation, proof of value, reviewed admission, independent cognition or authority."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:condition-origin-product-design-inquiry-20261207-assessment",
+      "subject": "observation:condition-origin-product-design-inquiry-20261207",
+      "predicate": "references",
+      "object": "conseq:condition-origin-product-design-inquiry-value",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-07-transformative-product-design-intelligence.md",
+        "file:docs/normal-use/2026-12-07-generative-product-architecture-developmental-intelligence.md",
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json",
+        "file:docs/normal-use/2026-12-07-generative-developmental-strategy-intelligence.md"
+      ]
+    }
+  ]
+}

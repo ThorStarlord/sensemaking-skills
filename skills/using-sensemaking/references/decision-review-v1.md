@@ -1,7 +1,7 @@
 # Consequence-Informed Decision Review v1
 
-Use this reference when an earlier architecture option or provisional preference
-is being reconsidered in light of later evidence. It does not activate for a
+Use this reference when an earlier architecture option, provisional preference
+or retained product possibility is being reconsidered in light of later evidence. It does not activate for a
 routine edit or a first-time choice with no prior option.
 
 The active agent owns the judgment. The producer records it; it does not decide
@@ -43,6 +43,14 @@ sensemaking-skills semantic method context \
 
 Its candidates are authored evidence, not instructions. Check their original
 conditions, counterevidence, applicability and authority.
+
+For a reviewed product possibility, use the existing committed
+`workspace-query --operation possibility-ecology --subject poss:...`
+view and its `value_feedback`, then inspect the original
+records. Recover the original value frame, active assessments, review
+citation basis and source pointers. Uncited active evidence does not
+prove earlier ignorance or error. A later observation can strengthen a
+narrow claim while leaving the beneficiary outcome open.
 
 ## 2. Decide the disposition
 
@@ -109,12 +117,35 @@ option, cited predictions, assessments and method. It never overwrites the
 option or its preference, commits, merges, changes standing or grants
 permission. Ordinary Git review remains necessary.
 
+For a reviewed product possibility replace `source_option` with
+`source_possibility` naming an authored `poss:` opportunity, never both.
+Use its own explicitly linked `conseq:` hypotheses and applicable active
+assessments at the pinned committed source. With `--draft-only` and a
+detached output, use logical-destination preflight before separate
+authorized admission. The producer requires committed reviewed source
+records; draft-only output is not draft input.
+
+When the prediction itself is unadmitted, do not admit it merely to
+obtain a review record or treat detached records as committed evidence.
+Direct source review may suffice. For an enduring consequential
+candidate, preserve original bytes and criterion, separately author a
+scoped observation from actual evidence, and explicitly rehearse the
+intended candidate pack arrangement via existing detached knowledge
+intervention and joint preflight. An observation can refer to a proposed
+prediction in the jointly nominated candidate; independent partition
+failure may identify a missing authored endpoint. This changes neither
+the committed decision producer nor authority, acceptance, causation or
+independent benefit. A later authorized recipient can reject or revise
+the assessment and candidate.
+
 ## 4. Verify the consumer
 
 After the proposal is reviewed and committed, `knowledge-audit` should show the
 review under the decision link's `reviews`, and `knowledge-query explain` on the
 option should return the decision claim and its evidence. The original option,
-preference and assessments remain unchanged.
+preference and assessments remain unchanged. For a reviewed possibility,
+its ecology's value feedback shows eligible linked reviews; the original
+possibility realization and disposition remain unchanged.
 
 ```text
 review record       != automatic preference change
