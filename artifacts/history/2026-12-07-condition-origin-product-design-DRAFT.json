@@ -1,0 +1,177 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "poss:condition-origin-product-design-inquiry",
+      "kind": "opportunity",
+      "statement": "A development agent can begin from an exact authored condition that limits an intended product accomplishment, develop a materially different design relationship, and retain the condition as an intellectual origin separately from conditions the proposed design still assumes. A returning agent can recover those explicit roles and the original design basis from the same condition.",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+        "file:.sensemaking/knowledge/possibilities.json",
+        "file:.sensemaking/knowledge/product.json",
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "concept": "ProductPossibility",
+        "title": "Condition-origin product design inquiry",
+        "origin": {
+          "ref": "artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+          "date": "2026-12-07",
+          "author": "active ChatGPT coding agent"
+        },
+        "dimensions": {
+          "alignment": {
+            "value": "ALIGNED",
+            "basis": "ADR 0038 prioritizes sustained valuable development and reciprocal domain/cognitive development."
+          },
+          "ambition": {
+            "value": "SUBSTANTIAL",
+            "basis": "A different starting object for generative product design: an actual condition instead of a known previous opportunity; no automatic generation."
+          },
+          "horizon": {
+            "value": "FORESEEABLE",
+            "basis": "The existing possibility producer and ecology use explicit authored roles, with bounded source-provenance mechanisms."
+          },
+          "realization": {
+            "value": "HYPOTHETICAL",
+            "basis": "At the pinned source revision the producer requires an earlier opportunity or capability as origin; condition-origin authoring is proposed here.",
+            "establishment": "inferred"
+          }
+        },
+        "disposition_history": [
+          {
+            "value": "EXPLORATORY",
+            "date": "2026-12-07",
+            "authority": "agent-authored synthesis under current delegated mission",
+            "source": "artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+            "rationale": "The actual explicit claim continuity workpiece used uncertainty about spontaneous later consultation to change the allocation of discovery from receiver to knowledgeable sender. This motivates a distinct design experience: treat an uncertain or problematic condition as a creative origin without falsely implying that the new design relies on it. Preserve the original condition separately from actual assumed premises. A later agent may start at that condition and retrieve explicitly authored origins and assumptions without inferring a logical dependency."
+          }
+        ],
+        "assessed_ref": "356df496b244c99a45cd2fc65c0275f5cce3d323",
+        "synthesis_basis": "The actual explicit claim continuity workpiece used uncertainty about spontaneous later consultation to change the allocation of discovery from receiver to knowledgeable sender. This motivates a distinct design experience: treat an uncertain or problematic condition as a creative origin without falsely implying that the new design relies on it. Preserve the original condition separately from actual assumed premises. A later agent may start at that condition and retrieve explicitly authored origins and assumptions without inferring a logical dependency.",
+        "value_hypothesis": "Agents can retain and revisit transformed product possibilities from the actual conditions that inspired them, without inventing an earlier candidate or falsely asserting an assumption.",
+        "revisit_when": "A consequential development agent authors a real transformed candidate and later returns from the source condition; or file:src/sensemaking_skills/possibility_synthesis.py or file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py changes.",
+        "counterevidence": "Direct source reading already recovered the earlier design. A source condition can be both origin and assumption; the absence of an authored assumption link proves nothing. Neither role establishes causal necessity, feasibility, innovation or benefit. No independent later use.",
+        "claim_ceiling": "Agent-authored candidate at BASE, not a reviewed pack, materialized draft, implemented-at-BASE capability, observed value or independent effectiveness.",
+        "agent_owned": true
+      }
+    },
+    {
+      "id": "conseq:condition-origin-product-design-inquiry-value",
+      "kind": "hypothesis",
+      "statement": "Agents can retain and revisit transformed product possibilities from the actual conditions that inspired them, without inventing an earlier candidate or falsely asserting an assumption.",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+        "file:.sensemaking/knowledge/possibilities.json",
+        "file:.sensemaking/knowledge/product.json",
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "concept": "ConsequenceHypothesis",
+        "source_possibility": "poss:condition-origin-product-design-inquiry",
+        "category": "benefit",
+        "analysis_ref": "artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+        "source_revision": "356df496b244c99a45cd2fc65c0275f5cce3d323",
+        "origin": {
+          "ref": "artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+          "date": "2026-12-07",
+          "author": "active ChatGPT coding agent"
+        },
+        "value_frame": {
+          "beneficiary": "A development agent exploring an actual product limitation and later returning to that same condition.",
+          "criterion": "The authored condition-origin input is accepted without a fabricated origin opportunity; the source-condition view distinguishes explicit origins and assumptions and preserves their evidence and limits.",
+          "comparison_baseline": "Direct source and original workpiece reading, with the existing possibility producer requiring opportunity or capability origin.",
+          "expected_observation": "The actual tracked episode yields a detached hypothetical proposal linked to the exact consultation premise by derived_from, with no assumption relation to that premise. A later separately authorized reviewed fixture or genuine candidate admission can supply an origin witness; a current query independently recovers the existing explicit assumes links. No active pack is needed for detached authoring.",
+          "would_change_decision_if": "Direct source reading already satisfies all live inquiries with lower total effort, the proposed role distinction is misleading, or actual later use does not support a meaningful new design inquiry.",
+          "cost_and_downside": "A bounded producer/consumer contract change and risk of mistaking absent assumptions or documentary origin for proof of independence."
+        },
+        "assumptions": [],
+        "mechanism": "The actual explicit claim continuity workpiece used uncertainty about spontaneous later consultation to change the allocation of discovery from receiver to knowledgeable sender. This motivates a distinct design experience: treat an uncertain or problematic condition as a creative origin without falsely implying that the new design relies on it. Preserve the original condition separately from actual assumed premises. A later agent may start at that condition and retrieve explicitly authored origins and assumptions without inferring a logical dependency.",
+        "counterevidence": "Direct source reading already recovered the earlier design. A source condition can be both origin and assumption; the absence of an authored assumption link proves nothing. Neither role establishes causal necessity, feasibility, innovation or benefit. No independent later use.",
+        "would_change_decision_if": "Direct source reading already satisfies all live inquiries with lower total effort, the proposed role distinction is misleading, or actual later use does not support a meaningful new design inquiry.",
+        "claim_ceiling": "Agent-authored candidate at BASE, not a reviewed pack, materialized draft, implemented-at-BASE capability, observed value or independent effectiveness."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:possibility-condition-origin-product-design-inquiry-candidate-for-1",
+      "subject": "poss:condition-origin-product-design-inquiry",
+      "predicate": "candidate_opportunity_for",
+      "object": "goal:compounding-product-knowledge",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+        "file:.sensemaking/knowledge/possibilities.json",
+        "file:.sensemaking/knowledge/product.json",
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "epistemic_status": "hypothetical"
+    },
+    {
+      "id": "rel:possibility-condition-origin-product-design-inquiry-candidate-for-2",
+      "subject": "poss:condition-origin-product-design-inquiry",
+      "predicate": "candidate_opportunity_for",
+      "object": "goal:domain-general-cognitive-development",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+        "file:.sensemaking/knowledge/possibilities.json",
+        "file:.sensemaking/knowledge/product.json",
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "epistemic_status": "hypothetical"
+    },
+    {
+      "id": "rel:possibility-condition-origin-product-design-inquiry-derived-from-condition-1",
+      "subject": "poss:condition-origin-product-design-inquiry",
+      "predicate": "derived_from",
+      "object": "hyp:later-sessions-consult-knowledge",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+        "file:.sensemaking/knowledge/possibilities.json",
+        "file:.sensemaking/knowledge/product.json",
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "epistemic_status": "hypothetical",
+      "attributes": {
+        "establishment": "authored"
+      }
+    },
+    {
+      "id": "rel:possibility-condition-origin-product-design-inquiry-value-prediction",
+      "subject": "conseq:condition-origin-product-design-inquiry-value",
+      "predicate": "references",
+      "object": "poss:condition-origin-product-design-inquiry",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+        "file:.sensemaking/knowledge/possibilities.json",
+        "file:.sensemaking/knowledge/product.json",
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "epistemic_status": "hypothetical"
+    }
+  ]
+}

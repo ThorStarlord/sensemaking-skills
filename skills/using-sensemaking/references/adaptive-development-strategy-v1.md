@@ -89,6 +89,32 @@ When a consequential strategy is vulnerable to proxy success, scope omission or 
 
 When an apparently necessary repair or limitation governs a consequential route, use a **condition-substitution contrast**: recover the actual beneficiary function and protected invariants; distinguish the chosen provider, location, mechanism or sequence from a non-substitutable condition. Compare removal of the limitation with a permitted equivalent, or isolate the blocked part. Obtain the cheapest observation that discriminates viability and preservation; select a substitute only if it actually satisfies the intended outcome and authority. If the carrier also constitutes a material shared accomplishment (e.g., consumers require common identity, freshness or ownership), trace those dependent relations and preserve or legitimately reconstruct them. Independent reuse does not require consumer interaction. Local equivalence is not evidence of whole-system equivalence; retain a valid local increment with the larger outcome open if necessary. Skip this wider inquiry when no consequential dependency is indicated. If the condition is constitutive or the substitute sacrifices a required invariant, retain or repair the original route. The historical index-directory case in [worked contrasts](development-strategy-worked-cases-v1.md#3-real-observed-counterexample-sensemaking-2026-12-05) grounds the distinction, not a universal workaround rule. This specializes [function-preserving substitution](generative-method-design-v1.md#3d-function-preserving-substitution--develop-value-not-just-efficiency) for a software strategy decision; consult the general operation only when useful. It is a prospective producer operation, not a new review stage or evidence of later uptake.
 
+### Generate developmental strategies from productive relations
+
+When the current repertoire already provides useful accomplishments,
+develop their arrangement rather than assuming strategy generation means
+more features or a different lifecycle label. Compare immediate value,
+reusable results, protected or unavailable commitments, and genuine
+later-use conditions. Change sequence, coupling, allocation of
+responsibility or commitment boundaries when they create a materially
+different feasible trajectory. Derive the retained result, changed
+condition, specific next valuable activity and counterexample. Do not
+count downstream hypothetical value as realized or every opened option
+as an obligation.
+
+For example, an authored design with a prospective criterion may receive
+real partial evidence before its knowledge record is admitted. A direct
+review may suffice; admission-first can prematurely commit a judgment.
+A third route preserves the original candidate, separately authors a
+scoped assessment and rehearses the jointly proposed records outside
+active knowledge. A later authorized reviewer can judge both without
+rewriting the original prediction. A misleading observation can pass
+mechanical checks; the receiver still judges criterion, evidence and
+benefit. A proposal without enduring reuse need does not warrant extra
+representation. Use existing instruments, not a mandatory lifecycle or
+automatic commitment generator. Learning is actual use, correction or
+rejection of understanding in consequential work, not record creation.
+
 Translate choice into next useful product state, bounded responsibility, relevant acceptance and stop/revisit condition. Build via [portable construction](portable-construction-loop-v1.md) when authorized; no extra methodology gate.
 
 ## 5. Beginner-first, expert-capable
