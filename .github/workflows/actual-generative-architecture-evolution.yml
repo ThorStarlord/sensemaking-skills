@@ -1,0 +1,122 @@
+name: Actual generative architecture evolution (execution branch only)
+on:
+  push:
+    branches: [claude/actual-generative-architecture-evolution-20261207]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-generative-architecture-evolution-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SOURCE: "3569fd7dd1e7ea41508c76a9697307c7d69bb1cb"
+      BASE: "356df496b244c99a45cd2fc65c0275f5cce3d323"
+      TARGET: "2265a5d449eff3e7451099b1d6ac5c079d0b98a8"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Actual detached architectural succession and condition-origin use
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          source, base, target = (os.environ[k] for k in ("SOURCE", "BASE", "TARGET"))
+          out = Path(os.environ["RUNNER_TEMP"]) / "architecture-evolution"
+          out.mkdir()
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+          def command(name, *args):
+              raw = subprocess.check_output(["sensemaking-skills", "semantic", *args, "--json"])
+              (out / (name + ".json")).write_bytes(raw)
+              return json.loads(raw)
+          def digest(raw):
+              return hashlib.sha256(raw).hexdigest()
+          def summarize(name, result):
+              print(name + "=" + json.dumps(result, sort_keys=True, separators=(",", ":")), flush=True)
+          def assert_source():
+              assert git("rev-parse","HEAD").decode().strip() == source
+              assert not git("status","--porcelain","--untracked-files=all")
+          assert_source()
+          p="src/sensemaking_skills/"
+          foundation=p+"semantic_architecture/knowledge.py"
+          producer=p+"possibility_synthesis.py"
+          a=[foundation,producer]
+          b=[foundation,p+"semantic_architecture/knowledge_architecture.py",p+"semantic_architecture/knowledge_store.py",p+"workspace_knowledge.py",p+"semantic_cli.py"]
+          paths=sorted(set(a+b))
+          parent=git("diff","--no-ext-diff","--no-textconv","--no-renames",base,target,"--",*paths)
+          (out/"parent.patch").write_bytes(parent)
+          expected={path:(digest(git("show",base+":"+path)),digest(git("show",target+":"+path)),"MODIFIED") for path in paths}
+          def versions(report):
+              return {x["path"]:(x["before_sha256"],x["after_sha256"],x["change_kind"]) for x in report["files"]}
+          reports={}
+          for name, selected in (("a",a),("b",b)):
+              args=["intervention-extract","--repo",".","--ref",base,"--patch-file",str(out/"parent.patch"),"--output",str(out/(name+".patch"))]
+              for path in selected: args.extend(("--retain-path",path))
+              r=command(name,*args)
+              reports[name]=r
+              assert r["status"]=="DRAFT_WRITTEN" and r["retained_source_versions_verified"] and r["preflight_status"]=="NOT_REQUESTED"
+              assert r["base_ref"]==base and r["parent_patch_sha256"]==digest(parent)
+              assert r["patch_sha256"]==digest((out/(name+".patch")).read_bytes())
+              assert set(r["retained_paths"])==set(selected) and set(r["omitted_paths"])==set(paths)-set(selected)
+              assert versions(r["parent_rehearsal"])==expected
+              assert versions(r["candidate_rehearsal"])=={k:expected[k] for k in selected}
+              assert not r["active_checkout_changed"] and not r["target_code_executed"] and not r["candidate_bytes_indexed"] and not r["action_authorized"]
+              summarize("ACTUAL_EXTRACT_"+name.upper(),{"status":r["status"],"base":base,"retained":r["retained_paths"],"omitted":r["omitted_paths"],"parent_sha256":r["parent_patch_sha256"],"sha256":r["patch_sha256"],"versions_equal":True,"syntax":{x["path"]:x["python_syntax"] for x in r["candidate_rehearsal"]["files"]}})
+              assert_source()
+          joint=command("joint","intervention-compose","--repo",".","--ref",base,"--patch-a",str(out/"a.patch"),"--patch-b",str(out/"b.patch"),"--shared-path",foundation,"--output",str(out/"joint.patch"))
+          assert joint["status"]=="DRAFT_WRITTEN" and joint["source_versions_verified"]
+          assert joint["shared_paths"]==[foundation] and joint["base_ref"]==base
+          assert versions(joint["joint_rehearsal"])==expected
+          assert joint["patch_sha256"]==digest((out/"joint.patch").read_bytes())
+          assert not joint["active_checkout_changed"] and not joint["candidate_bytes_indexed"] and not joint["action_authorized"]
+          summarize("ACTUAL_JOINT",{"status":joint["status"],"shared":joint["shared_paths"],"versions_equal":True,"files":len(expected),"sha256":joint["patch_sha256"],"parent_sha256":digest(parent),"syntax_failed":joint["python_syntax_failed_paths"]})
+          assert_source()
+          condition="hyp:later-sessions-consult-knowledge"
+          focus="poss:condition-origin-product-design-inquiry"
+          draft=".sensemaking/proposals/possibility-condition-origin-product-design-inquiry.json"
+          destination=".sensemaking/knowledge/possibility-condition-origin-product-design-inquiry.json"
+          q=command("condition-existing","workspace-query","--repo",".","--ref",source,"--operation","possibility-ecology","--subject",condition,"--limit","100","--index-dir",str(out/"index"))
+          eco=q["possibility_ecology"]
+          assert eco["focus_kind"]=="hypothesis" and eco["focus"]["claim_id"]==condition
+          ids={r["id"] for c in eco["candidates"] for r in c["condition_links"]["assumption_relations"]}
+          assert {"rel:synthesis-assumes-consultation","rel:memory-assumes-consultation","rel:discovery-memory-assumes-consultation"}<=ids
+          summarize("ACTUAL_CONDITION_EXISTING",{"context":eco["condition_origin_context"],"assumption_ids":sorted(ids),"target_ref":q["target_ref"],"focus_kind":eco["focus_kind"]})
+          assert_source()
+          assert not Path(draft).exists() and not Path(destination).exists()
+          try:
+              record=command("condition-record","possibility","record","--repo",".","--episode","artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json","--draft-only","--output",draft)
+              assert record["source_revision"]==base and record["created"] and record["detached_draft"] and not record["inside_active_knowledge"]
+              assert record["source_condition_refs"]==[condition] and record["source_candidate_refs"]==[] and record["assumption_refs"]==[]
+              raw=Path(draft).read_bytes()
+              (out/"condition-draft.json").write_bytes(raw)
+              pack=json.loads(raw)
+              links=[r for r in pack["relations"] if r["subject"]==focus and r["object"]==condition]
+              assert len(links)==1 and links[0]["predicate"]=="derived_from" and links[0]["epistemic_status"]=="hypothetical"
+              check=command("condition-preflight","knowledge-proposal-check","--repo",".","--proposal",draft,"--destination",destination)
+              assert check["code"]=="SEMANTIC_KNOWLEDGE_PROPOSAL_VALID" and check["proposal_sha256"]==digest(raw)
+              assert not Path(destination).exists()
+              summarize("ACTUAL_CONDITION_DRAFT",{"record":record["code"],"preflight":check["code"],"sha256":digest(raw),"condition_relation":links[0]["id"],"claims":len(pack["claims"]),"relations":len(pack["relations"]),"source_revision":base,"destination_absent":True})
+          finally:
+              Path(draft).unlink(missing_ok=True)
+          assert_source()
+          summarize("ACTUAL_FINAL",{"source":source,"checkout_clean":True,"reviewed_pack_not_created":True,"independent_benefit_established":False})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-generative-architecture-evolution
+          path: |
+            ${{ runner.temp }}/architecture-evolution/*.json
+            ${{ runner.temp }}/architecture-evolution/*.patch
+          retention-days: 14
