@@ -1,6 +1,6 @@
 # Reflexive Situated Intellectual Capability Evaluation v0 — frozen receiving briefs
 
-**Standing:** owner-authorized small comparative evaluation on Sensemaking itself, within #1285. Target and methods frozen at [3d2ec7a1](https://github.com/ThorStarlord/sensemaking-skills/commit/3d2ec7a14b4bc5858799e991c78850323981a486). This is a receiving manifest, not a report of independent execution, test infrastructure or promotion criterion. Do not read the companion workpiece or subsequent revisions when executing either condition.
+**Standing:** owner-authorized small comparative evaluation on Sensemaking itself, within #1285. Target and methods frozen at [3d2ec7a1](https://github.com/ThorStarlord/sensemaking-skills/commit/3d2ec7a14b4bc5858799e991c78850323981a486). This is a prospective receiving manifest prepared after the formative source inspection, not a pre-registered blind protocol, report of independent execution, test infrastructure or promotion criterion. Do not read the companion workpiece or subsequent revisions when executing either condition.
 
 ## Matched conditions
 
@@ -15,7 +15,7 @@ The common corpus intentionally includes the portable improvements present at BA
 
 ## Case 1 — owner-intent-reconstruction
 
-**Question for both conditions:** Given the accepted product thesis and recorded dissatisfaction with a roadmap that lists work without defining the coherent whole, reconstruct the actual intended product outcome. Does the first bounded realization require a mandatory new specialist pipeline or a complete direct-agent mode? Separate explicit commitments from delegated design choices, rival interpretations and unresolved preferences. Return a discriminating design implication.
+**Question for both conditions:** Given the accepted product thesis and recorded dissatisfaction with a roadmap that lists work without defining the coherent whole, reconstruct the actual intended product outcome. What does the first bounded realization need to provide, and what does this imply for the organization of the agent's work? Justify the interpretation and remaining uncertainty.
 
 **Common sources (both):**
 
@@ -33,7 +33,7 @@ Return the actual bounded result, not a method compliance report. No code writes
 
 ## Case 2 — domain-understanding-development
 
-**Question for both conditions:** Explain the mechanisms by which a cognitive method becomes useful in an actual product-design decision. Distinguish source availability, installation, explicit access, discovery, selection, application and effect. Explain how the same source or installation can yield different outcomes and derive one design-relevant implication with a changed case.
+**Question for both conditions:** Explain the mechanisms by which a cognitive method becomes useful in an actual product-design decision. Explain how apparently similar access to intellectual resources can yield different outcomes. Derive a design-relevant implication with a changed case.
 
 **Common sources (both):**
 
@@ -74,7 +74,7 @@ Return the actual bounded result, not a method compliance report. No code writes
 
 ## Case 4 — product-design-adequacy-assessment
 
-**Question for both conditions:** Assess the existing product-realization model and object-centered refinement for the choice of how a user requests focused product-design judgment. Can its current design discriminate direct, specialist-assisted and compulsory pipeline arrangements? Distinguish design defect, underdeveloped decision-specific design, underexposed adequate design and missing evidence. Construct an improvement only where warranted.
+**Question for both conditions:** Assess the existing product-realization model and object-centered refinement for the choice of how a user requests focused product-design judgment. Does the existing design sufficiently govern the important alternatives? Identify the most consequential remaining problem, if any, and develop an improvement where warranted.
 
 **Common sources (both):**
 
@@ -93,7 +93,7 @@ Return the actual bounded result, not a method compliance report. No code writes
 
 ## Case 5 — product-architecture-alignment-review
 
-**Question for both conditions:** Review correspondence of the intended focused product-design experience to the installed/explicit source architecture, method portfolio, integrated experience and decision-journey guide. Trace actual source and the changed case of a recipient with only an installed entrypoint and no framework checkout. Identify the smallest valuable improvement, if any; distinguish absent source, missing navigation, native use and effectiveness. No runtime claim.
+**Question for both conditions:** Review correspondence of the intended focused product-design experience to the installed/explicit source architecture, method portfolio, integrated experience and decision-journey guide. Trace actual source and the changed case of a recipient with only an installed entrypoint and no framework checkout. Identify the smallest valuable improvement, if any, with calibrated evidence and a changed case. No runtime claim.
 
 **Common sources (both):**
 
