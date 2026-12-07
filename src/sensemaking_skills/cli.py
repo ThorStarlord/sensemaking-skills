@@ -257,12 +257,13 @@ def _history_payload(snapshot: CampaignSnapshot) -> dict[str, Any]:
 @click.option("--include-skill-source", "portable_skill_source_paths", multiple=True, help="Capture 1..8 explicit Skill Markdown paths in package-mode handoff (128 KiB total)")
 @click.option("--resume-from", multiple=True, help="Select a target-relative session receipt (repeat up to five times)")
 @click.option("--resume-claim", "resume_claims", multiple=True, help="Select an exact committed .sensemaking/knowledge/PACK.json#CLAIM_ID (up to five)")
+@click.option("--resume-source", "resume_sources", multiple=True, help="Capture explicit original committed Markdown as COMMIT:PATH (up to five, 128 KiB total)")
 @click.option("--compare-resume", is_flag=True, help="Compare selected receipt end revisions with sampled target HEAD")
 @click.option("--compare-resume-knowledge", is_flag=True, help="Also compare indexed direct neighborhoods of nominated claims")
 @click.option("--resume-goal-opportunity-focus", default=None, help="Compare opportunity membership and retained capability routes for one explicitly nominated goal (requires --compare-resume-knowledge)")
 @click.option("--resume-capability-opportunity-focus", default=None, help="Compare opportunity origin and prerequisite roles for one explicitly nominated capability (requires --compare-resume-knowledge)")
 @click.option("--json", "output_json", is_flag=True)
-def handoff(repo, output, question, harness, scope, skill_path, expected_source_ref, companion_skills, resume_from, resume_claims, output_json, package_skill, compare_resume, compare_resume_knowledge, resume_goal_opportunity_focus, resume_capability_opportunity_focus, portable_skill_source_paths):
+def handoff(repo, output, question, harness, scope, skill_path, expected_source_ref, companion_skills, resume_from, resume_claims, output_json, package_skill, compare_resume, compare_resume_knowledge, resume_goal_opportunity_focus, resume_capability_opportunity_focus, portable_skill_source_paths, resume_sources):
     """Prepare a first-use or returning handoff to the installed using-sensemaking Skill.
 
     The command verifies the installed entrypoint Skill, inventories the target
@@ -287,6 +288,7 @@ def handoff(repo, output, question, harness, scope, skill_path, expected_source_
             resume_goal_opportunity_focus=resume_goal_opportunity_focus,
             resume_capability_opportunity_focus=resume_capability_opportunity_focus,
             portable_skill_source_paths=portable_skill_source_paths,
+            resume_sources=resume_sources,
         )
     except (ValueError, OSError) as exc:
         raise click.ClickException(str(exc)) from exc
@@ -343,12 +345,13 @@ def handoff(repo, output, question, harness, scope, skill_path, expected_source_
 @click.option("--include-skill-source", "portable_skill_source_paths", multiple=True, help="Capture 1..8 explicit Skill Markdown paths in package-mode handoff (128 KiB total)")
 @click.option("--resume-from", multiple=True, help="Select a target-relative session receipt (repeat up to five times)")
 @click.option("--resume-claim", "resume_claims", multiple=True, help="Select an exact committed .sensemaking/knowledge/PACK.json#CLAIM_ID (up to five)")
+@click.option("--resume-source", "resume_sources", multiple=True, help="Capture explicit original committed Markdown as COMMIT:PATH (up to five, 128 KiB total)")
 @click.option("--compare-resume", is_flag=True, help="Compare selected receipt end revisions with sampled target HEAD")
 @click.option("--compare-resume-knowledge", is_flag=True, help="Also compare indexed direct neighborhoods of nominated claims")
 @click.option("--resume-goal-opportunity-focus", default=None, help="Compare opportunity membership and retained capability routes for one explicitly nominated goal (requires --compare-resume-knowledge)")
 @click.option("--resume-capability-opportunity-focus", default=None, help="Compare opportunity origin and prerequisite roles for one explicitly nominated capability (requires --compare-resume-knowledge)")
 @click.option("--json", "output_json", is_flag=True)
-def analyze(repo, output, question, harness, scope, skill_path, expected_source_ref, companion_skills, resume_from, resume_claims, output_json, package_skill, compare_resume, compare_resume_knowledge, resume_goal_opportunity_focus, resume_capability_opportunity_focus, portable_skill_source_paths):
+def analyze(repo, output, question, harness, scope, skill_path, expected_source_ref, companion_skills, resume_from, resume_claims, output_json, package_skill, compare_resume, compare_resume_knowledge, resume_goal_opportunity_focus, resume_capability_opportunity_focus, portable_skill_source_paths, resume_sources):
     """Compatibility alias for handoff; the CLI does not analyze semantics.
 
     The stable command name is retained for the Version 1.0 surface. Use
@@ -379,6 +382,7 @@ def analyze(repo, output, question, harness, scope, skill_path, expected_source_
             resume_goal_opportunity_focus=resume_goal_opportunity_focus,
             resume_capability_opportunity_focus=resume_capability_opportunity_focus,
             portable_skill_source_paths=portable_skill_source_paths,
+            resume_sources=resume_sources,
         )
     except (ValueError, OSError) as exc:
         raise click.ClickException(str(exc)) from exc

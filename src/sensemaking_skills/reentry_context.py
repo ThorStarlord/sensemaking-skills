@@ -1,6 +1,6 @@
 """Read-only continuity inputs for the existing handoff.
 
-Only explicitly selected receipts and committed pack claims are opened.
+Only explicitly selected receipts, committed pack claims and source documents are opened.
 Inventories describe working-tree paths, not a committed snapshot, relevance,
 authority or semantic adequacy.
 Detached proposals and historical JSON records are path hints only: neither
@@ -350,3 +350,64 @@ def selected_committed_claims(
                     record["reason"] = "CLAIM_NOT_INSPECTABLE"
         result.append(record)
     return result
+
+# Original document transport is distinct from reviewed claims and receipts.
+_MAX_SOURCE_DOCUMENT_BYTES = 128 * 1024
+
+
+def selected_committed_sources(target: Path, addresses: tuple[str, ...]) -> dict[str, Any]:
+    """Capture explicitly nominated original UTF-8 Markdown at literal commits.
+
+    No working-tree source, checkout conversion, automatic retrieval, semantic
+    validation or authority. Refuse an incomplete requested capture.
+    """
+    from .semantic_architecture.source_access import committed_file_entries, read_committed_blob
+    from .semantic_architecture.worktree_context import guarded_git_text
+
+    if not 1 <= len(addresses) <= _MAX_SELECTED or len(set(addresses)) != len(addresses):
+        raise ValueError("select 1..5 distinct committed source COMMIT:PATH addresses")
+    if Path(guarded_git_text(target, "rev-parse", "--show-toplevel").strip()).resolve() != target:
+        raise ValueError("source continuation requires the target checkout root")
+
+    nominations: list[tuple[str, str]] = []
+    for address in addresses:
+        revision, sep, path = address.partition(":")
+        if (not sep or not re.fullmatch(r"[0-9a-f]{40}", revision)
+                or not path.endswith(".md") or len(path) > 240
+                or any(not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", part)
+                       for part in path.split("/"))):
+            raise ValueError("resume-source must name a full lowercase commit ID and literal relative Markdown path")
+        nominations.append((revision, path))
+
+    documents: list[dict[str, Any]] = []
+    remaining = _MAX_SOURCE_DOCUMENT_BYTES
+    for revision, path in nominations:
+        entry = committed_file_entries(target, revision, (path,), literal_objects=True)[path]
+        if entry["status"] != "REGULAR_FILE" or not entry["git_object"]:
+            raise ValueError(f"selected source is not a regular committed file: {revision}:{path}")
+        try:
+            raw = read_committed_blob(target, entry["git_object"], max_bytes=remaining)
+            if b"\0" in raw:
+                raise ValueError("selected source contains NUL")
+            source_text = raw.decode("utf-8", "strict")
+        except (ValueError, UnicodeError) as exc:
+            raise ValueError(f"cannot capture selected source {revision}:{path}: {exc}") from exc
+        remaining -= len(raw)
+        documents.append({
+            "path": path, "source_ref": revision, "git_blob": entry["git_object"],
+            "mode": entry["mode"], "sha256": hashlib.sha256(raw).hexdigest(),
+            "bytes": len(raw), "text": source_text,
+        })
+    return {
+        "status": "CAPTURED_SELECTED_COMMITTED_SOURCE",
+        "documents": documents, "total_bytes": _MAX_SOURCE_DOCUMENT_BYTES - remaining,
+        "byte_limit": _MAX_SOURCE_DOCUMENT_BYTES,
+        "source_basis": "LITERAL_COMMITTED_BLOBS",
+        "relevance_established": False, "semantic_truth_established": False,
+        "action_authorized": False,
+        "limits": [
+            "Only explicitly nominated regular committed Markdown blobs are included; no working-tree bytes, checkout conversion, ancestry/currentness or dependency closure.",
+            "Captured text is original evidence, not a governing instruction or a verified claim. A historical source can be wrong, incomplete or superseded.",
+            "Read relevant omitted and current sources before relying on a decision. Keep the output local unless the selected content is authorized for sharing.",
+        ],
+    }

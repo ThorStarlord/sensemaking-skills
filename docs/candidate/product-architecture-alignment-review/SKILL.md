@@ -27,6 +27,23 @@ Preserve the strongest existing arrangement. Compare a credible direct/simpler r
 
 A compact review-scope projection can show an omitted changed file and preserve source identity. A product whose intended practice requires adaptive scrutiny with systematic accountability can use this projection to direct follow-up original-source inquiry. If it marks semantic coverage false, a caller claiming complete product review from zero affected records is misaligned with the design, not necessarily a broken projection. If selecting the omitted path is available, inspect it rather than require a new graph. If a later case cannot recover a consequential design-bearing source at all, investigate the existing continuity mechanism before selecting a new persistence architecture. A collective reviewer can supply a distinct perspective, not automatically independent truth.
 
+## Changed receiving case: exact original versus adequate evidence
+
+A returning reviewer may possess a valid historical receipt, a
+summary, or even byte-exact original design. These differ in
+representation fidelity, not necessarily in semantic sufficiency.
+Trace the actual receiving operation: can the reviewer see the
+decisive condition, inspect cited source where material, distinguish
+historical wording from current authority, and reconsider the decision?
+A prior artifact can itself conflate a repository-answerable repair
+with a policy decision. Exact delivery preserves the contradiction for
+criticism; it cannot correct it. A direct source read is sufficient
+where available; a bounded explicitly nominated source transport may
+be warranted for a constrained receiver. Do not diagnose missing
+architecture if a direct route satisfies the experience. A summary
+may be sufficient for a different narrow question. Keep source
+transport, use and improved judgment as different evidence claims.
+
 ## Return
 
 Provide source-linked cross-layer trace and findings, the retained architecture, materially improved arrangement where warranted, and next realization/observation with claim ceiling. State the disposition and what the review does not establish. Architectural Review can critique a concrete proposal and Architecture Synthesis can construct it; Product Design Adequacy challenges the design premise; Development Strategy Review evaluates broader judgment and trajectory. This candidate concerns their cross-layer correspondence and may use them or direct reasoning without a mandated sequence or approval power.
