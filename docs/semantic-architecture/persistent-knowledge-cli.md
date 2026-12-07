@@ -1551,6 +1551,39 @@ lesson and proposal preflight. The review is a separate decision record:
 it never rewrites the possibility, its realization or disposition history.
 Architecture-option episodes and their existing result fields are unchanged.
 
+#### Additional value hypotheses for existing possibilities
+
+When experience or new understanding suggests a materially different value
+criterion for an existing authored possibility, do not create a duplicate
+opportunity or rewrite its original prediction. A source-attributed
+`semantic possibility record-value` episode creates one new hypothetical
+`conseq:` claim with the existing six-field `value_prediction` frame,
+`prediction_id` (lowercase slug), actor, source revision, origin date,
+source_possibility, value_hypothesis, frame_basis, mechanism, counterevidence,
+claim_ceiling, optional assumption_refs and tracked evidence_refs. Optional
+prior_prediction_ref must name a consequence hypothesis with its own explicit
+references link and matching source_possibility at the historical revision;
+the producer records a hypothetical derived_from origin, not supersession.
+It neither creates nor alters an opportunity, assesses either prediction,
+chooses a value criterion, changes goals or establishes chronology.
+The existing exclusive output, source and identity guards apply.
+
+```bash
+sensemaking-skills semantic possibility record-value \
+  --repo . --episode artifacts/history/2026-12-07-generative-strategic-value-formation.json \
+  --draft-only --output .sensemaking/proposals/critical-revisability.json --json
+sensemaking-skills semantic knowledge-proposal-check --repo . \
+  --proposal .sensemaking/proposals/critical-revisability.json \
+  --destination .sensemaking/knowledge/critical-revisability.json --json
+```
+
+After separate authorized review and admission, the existing feedback
+view can return both predictions with their original independent frames
+and standing within existing display bounds. Detached output is not
+indexed merely to demonstrate retrieval. Direct manual authored records
+and source comparison remain valid alternatives. For a historical frame,
+disclose chronology rather than infer precommitment from a producer.
+
 #### Shared producer source boundary
 
 Possibility synthesis, method-episode and decision-review producers use the
