@@ -25,6 +25,26 @@ predicted delta  != observed benefit
 NO_DELTA         != failed rehearsal
 ```
 
+## Mechanism-bearing comparison of realizations
+
+Two candidate architectures may preserve the same authored purpose while
+changing the evidence through different mechanisms. Conversely the same
+changed-file set and the same claim-source status can hide different
+candidate bytes. Start from the beneficiary's consequential choice and
+recover the relevant capability, value hypothesis and actual precedent.
+Identify which source carries the mechanism that differentiates the
+experiences. Use paired intervention rehearsal with the same explicitly
+nominated BASE claim set where that evidence would matter. Read each
+candidate's independent claim/source and authored-entry assessments,
+their aligned returned source witnesses, and matching changed-source
+definition observations. Compare only matched BASE operands; unreturned
+paths and unavailable definition observations are not invariants. A
+changed source is not automatically a changed claim; a retained value
+hypothesis may still need new realization evidence. Where a design
+introduces a new discriminating distinction, revise the explanatory model
+and use it to construct a better alternative, not simply to assign a score.
+Direct source comparison remains sufficient for many small decisions.
+
 ## Procedure
 
 ### 1. Recover the candidate as authored
