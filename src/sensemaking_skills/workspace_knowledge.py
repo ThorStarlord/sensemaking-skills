@@ -1314,3 +1314,138 @@ def run_workspace_review_context(
             "feasibility, selection and authorization are not inferred."
         )
     return packet
+
+
+def build_review_scope_view(packet: dict[str, Any]) -> dict[str, Any]:
+    """Project coverage boundaries from an already-produced review packet.
+
+    This is progressive disclosure, not another review or a completeness
+    judgment. The full producer, acquisition, limits and selection are unchanged.
+    """
+    def pick(record: dict, *keys: str) -> dict:
+        return {key: record[key] for key in keys}
+
+    def envelope(record: dict) -> dict:
+        return pick(
+            record, "selected_claim_total", "returned_claim_total",
+            "omitted_claim_total", "selected_relation_total",
+            "returned_relation_total", "omitted_relation_total",
+        )
+
+    def impact(record: dict) -> dict:
+        return {
+            **pick(record, "changed_path_total", "affected_record_total",
+                   "uncited_changed_path_total", "mechanical_overlap_counts"),
+            "affected_records_omitted": (
+                record["affected_record_total"] - len(record["affected_records"])
+            ),
+            "uncited_paths_omitted": (
+                record["uncited_changed_path_total"] - len(record["uncited_changed_paths"])
+            ),
+        }
+
+    outline = packet["product_outline"]
+    contexts = []
+    for entry in packet["contexts"]:
+        ctx = entry["context"]
+        relevance = ctx["change_relevance" if "change_relevance" in ctx
+                        else "committed_change_relevance"]
+        contexts.append({
+            "path": entry["path"],
+            "truncated": entry["truncated"],
+            "ownership_coverage_status": ctx["ownership"]["coverage_status"],
+            "omitted": ctx["omitted"],
+            "knowledge_gaps": [pick(gap, "category", "status")
+                               for gap in ctx["knowledge_gaps"]],
+            "envelope_reference_coverage": envelope(ctx["envelope_reference_coverage"]),
+            "relevance_candidates": pick(
+                ctx["relevance_candidates"], "total", "omitted",
+                "implemented_capabilities_omitted",
+            ),
+            "source_reinspection": {
+                **pick(relevance, "affected_record_total", "affected_records_omitted",
+                       "records_without_fingerprints", "mechanical_records_not_assessed"),
+                "relevance_candidates": pick(
+                    relevance["relevance_candidates"], "affected_record_total",
+                    "affected_records_omitted", "records_without_fingerprints",
+                    "mechanical_records_not_assessed",
+                ),
+            },
+        })
+    result = {
+        **pick(packet, "operation", "repository", "base_ref", "target_ref",
+               "review_scope", "source_scope", "semantic_truth_established",
+               "action_authorized"),
+        "code": "SEMANTIC_REVIEW_SCOPE_VIEW",
+        "view": "scope-only",
+        "truncated": packet["truncated"],
+        "detail_payload_omitted_by_view": True,
+        "workspace_index": pick(
+            packet["workspace_index"], "indexed_ref", "repository_identity_source",
+            "repository_label_verified", "snapshot_digest",
+        ),
+        "product_outline": {
+            **pick(outline, "total_counts", "omitted_counts", "truncated", "coverage_complete"),
+            "envelope_reference_coverage": envelope(outline["envelope_reference_coverage"]),
+            "visible_goals": [
+                {
+                    "claim_id": goal["claim_id"],
+                    "omitted": {key: value for key, value in goal.items()
+                                if key.endswith("_omitted") and value},
+                    "unassessed": [key for key, value in goal.items()
+                                   if key.endswith("_not_assessed") and value is True],
+                }
+                for goal in outline["goals"]
+            ],
+        },
+        "contexts": contexts,
+        "committed_evidence_reinspection": impact(packet["committed_evidence_reinspection"]),
+        "working_evidence_reinspection": None,
+        "decision_focus": None,
+        "candidate_reconsiderations": None,
+        "source_relationship_comparison": None,
+        "explicit_limits": [
+            *packet["explicit_limits"],
+            "Scope-only view omits detailed claims, relations, observation routes, "
+            "source comparisons and notes by design; truncated describes the full "
+            "producer packet, not the intentional omissions of this view.",
+            "A null optional projection means it was not requested. Zero omissions "
+            "or zero matching records do not establish semantic coverage.",
+            "Remove --scope-only for the full evidence; preserve exact BASE/TARGET, "
+            "scope options and snapshot identity when comparing. Working-path "
+            "observations can change even at the same commit.",
+            "Within supported bounds, increasing --limit (maximum 100) or "
+            "--max-paths (maximum 32 for automatic scope) may recover records or "
+            "path contexts. Explicit --path changes the inspected scope. "
+            "Inspect original sources for remaining or unassessed evidence.",
+            "This view reduces returned detail, not acquisition work. It does "
+            "not select the next inquiry or establish review completion.",
+        ],
+    }
+    if "working_evidence_reinspection" in packet:
+        result["working_evidence_reinspection"] = impact(packet["working_evidence_reinspection"])
+    if "decision_focus" in packet:
+        focus = packet["decision_focus"]
+        focused = {
+            "decision_id": focus["decision"]["id"],
+            **pick(focus, "direct_relation_count", "direct_relations_omitted",
+                   "observation_route_count", "observation_routes_omitted",
+                   "distinct_routed_observation_count", "truncated"),
+        }
+        for key in ("committed_source_overlap", "working_source_overlap"):
+            overlap = focus[key]
+            focused[key] = None if overlap is None else pick(
+                overlap, "record_count", "affected_record_count",
+                "affected_records_omitted", "without_fingerprints", "mechanical_records",
+            )
+        result["decision_focus"] = focused
+    if "candidate_reconsiderations" in packet:
+        result["candidate_reconsiderations"] = pick(
+            packet["candidate_reconsiderations"], "scope", "reference_scope", "counts",
+            "coverage_status", "condition_coverage", "semantic_satisfaction", "truncated",
+        )
+    if "source_relationship_comparison" in packet:
+        result["source_relationship_comparison"] = pick(
+            packet["source_relationship_comparison"], "path", "symbol", "truncated",
+        )
+    return result

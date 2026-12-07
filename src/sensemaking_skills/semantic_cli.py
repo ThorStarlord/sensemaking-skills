@@ -747,16 +747,19 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Compare direct symbol reference and test identities (requires --source-path)")
     @click.option("--decision-focus", default=None, metavar="ID",
                   help="Recover a Git-authored BASE decision and bounded linked observation routes")
+    @click.option("--scope-only", is_flag=True,
+                  help="Return review scope, omission counts and unassessed categories without detail records")
     @click.option("--json", "output_json", is_flag=True)
     def semantic_workspace_review_context(
         base_ref: str, ref: str, repo_dir: Path, repository_label: str | None,
         index_dir: Path | None, refresh: bool, limit: int, depth: int,
         max_paths: int, explicit_paths: tuple[str, ...], pr_merge_base: bool,
         include_candidates: bool, include_worktree: bool, source_path: str | None,
-        source_symbol: str | None, decision_focus: str | None, output_json: bool,
+        source_symbol: str | None, decision_focus: str | None, scope_only: bool,
+        output_json: bool,
     ) -> None:
         """Prepare BASE context for committed diffs and optional working changes."""
-        from .workspace_knowledge import run_workspace_review_context
+        from .workspace_knowledge import build_review_scope_view, run_workspace_review_context
 
         try:
             payload = run_workspace_review_context(
@@ -768,6 +771,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 source_path=source_path, source_symbol=source_symbol,
                 decision_focus=decision_focus,
             )
+            if scope_only:
+                payload = build_review_scope_view(payload)
         except (ValueError, OSError, UnicodeError) as exc:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)
