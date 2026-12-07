@@ -69,6 +69,21 @@ with provenance using an existing transport where possible. Do not
 force an entire repository into every handoff or substitute transport
 for judgment. A direct read can be the best route.
 
+### Knowledge-bearing decisions
+
+For a consequential return, distinguish a historical observation,
+the authored relationship connecting it to the purpose, and the present
+applicability of that relationship. A prior retrieval miss can remain
+true as history while its premise has been repaired; a successful
+delivery can support one criterion and leave actual judgment unassessed.
+Recover the original evidence and conditional distinction that could
+change the current action; do not flatten competing observations into
+one achievement label. Reuse a bounded orientation or method view when
+sufficient, and inspect its separate omissions and original sources when
+needed. A useful recovered distinction may reject a prior means while
+preserving the goal, or justify continuing unchanged. This is decision-
+bearing use, not evidence of independent cognitive improvement.
+
 ## 1. Understand a complex endeavor
 
 **Request:** understand a repository, institution or creative system; explain
