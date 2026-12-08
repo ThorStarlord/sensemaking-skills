@@ -69,6 +69,24 @@
         "scope": "Conditional design lesson for mixed committed/live validation and producer-consumer handoffs, not proof of independent learning.",
         "counterevidence": "An immutable single-source operation or a full committed build may already provide the needed identity; avoid adding unnecessary live-overlay machinery."
       }
+    },
+    {
+      "id": "observation:source-identity-lesson-return-20261208",
+      "kind": "observation",
+      "statement": "The retained source-identity lesson informed a later design decision at Sensemaking basis 90e5dd0: the returning handoff reported an original commit but projected a substituted claim. The actual prior pack blob 512459c4bf4e2c0d7feccc21d5fc4b9ba06f7440 was reproduced in a disposable target; the corrected handoff returned its original lesson and blob identity despite the deliberate replacement. Literal receipt and evidence comparison share the committed-source boundary; optional indexed comparison is withheld when replacement or graft configuration is detected.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-08-cumulative-semantic-knowledge-return.md",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:src/sensemaking_skills/first_use.py",
+        "file:tests/test_literal_knowledge_reentry.py"
+      ],
+      "attributes": {
+        "scope": "Later conversation turn, same active model context; actual prior pack bytes in reconstructed scratch Git target, plus synthetic receipt-consumer tests. Not independent receiving-agent or comparative learning evidence.",
+        "counterevidence": "Direct original source inspection would also reveal the defect; no marginal cognitive benefit over a capable direct agent measured."
+      }
     }
   ],
   "relations": [
@@ -123,6 +141,18 @@
       "evidence_refs": [
         "file:tests/test_pinned_knowledge_preflight.py",
         "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:source-identity-lesson-return",
+      "subject": "observation:source-identity-lesson-return-20261208",
+      "predicate": "references",
+      "object": "lesson:source-identity-must-govern-validation",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/reentry_context.py",
+        "file:src/sensemaking_skills/continuity_revision.py",
+        "file:tests/test_literal_knowledge_reentry.py"
       ]
     }
   ]

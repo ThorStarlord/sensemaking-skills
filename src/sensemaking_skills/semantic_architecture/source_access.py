@@ -195,22 +195,42 @@ def producer_git_text(root: Path, *args: str) -> str:
         raise ValueError(f"safe Git source check failed: {exc}") from exc
 
 
-def commit_ancestry_status(root: Path, ancestor: str, descendant: str) -> str:
+def history_has_graft_override(root: Path) -> bool:
+    """Conservatively identify Git's legacy alternate ancestry mechanism."""
+    if "GIT_GRAFT_FILE" in os.environ:
+        return True
+    graft = Path(producer_git_text(root, "rev-parse", "--git-path", "info/grafts"))
+    if not graft.is_absolute():
+        graft = root / graft
+    return graft.exists() or graft.is_symlink()
+
+
+def commit_ancestry_status(
+    root: Path, ancestor: str, descendant: str, *, literal_objects: bool = False,
+) -> str:
     """Distinguish a witnessed ancestry path, a qualified negative, and uncertainty.
 
     Both endpoint objects can exist in a shallow checkout while the path
     connecting them is unavailable. A positive path still suffices, but
     a negative in shallow history is not evidence of non-ancestry.
     """
+    options = ("--no-replace-objects",) if literal_objects else ()
+    if literal_objects:
+        try:
+            require_unredirected_git_environment("literal ancestry inspection")
+            if history_has_graft_override(root):
+                return "UNAVAILABLE"
+        except (ValueError, OSError):
+            return "UNAVAILABLE"
     for revision in (ancestor, descendant):
         if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
             return "UNAVAILABLE"
         try:
-            producer_git_text(root, "cat-file", "-e", f"{revision}^{{commit}}")
+            producer_git_text(root, *options, "cat-file", "-e", f"{revision}^{{commit}}")
         except ValueError:
             return "UNAVAILABLE"
     try:
-        guarded_git_text(root, "merge-base", "--is-ancestor", ancestor, descendant)
+        guarded_git_text(root, *options, "merge-base", "--is-ancestor", ancestor, descendant)
     except GitReadError as exc:
         if exc.returncode != 1:
             return "UNAVAILABLE"
