@@ -26,6 +26,68 @@ Object: completed work, progress/closure claim, handoff or no-change result. Ext
 
 Example: a successful CI check establishes the check result, not that a user journey was exercised. Preserve the successful check while narrowing any unsupported completion claim.
 
+## Capability realization assessment
+
+Object: a new or materially changed software or intellectual capability,
+not merely the patch, implementation report or qualification claim.
+Recover the intended beneficiary accomplishment and its ordinary and
+demanding variations. Distinguish the enabling software/resource,
+the operation performed, the receiving actor's situated ability, the
+outcome and its evidential standing. A correct producer can still leave a
+decision awkward or impossible.
+
+1. **Reconstruct the decision journey.** Read original purpose, design,
+   exact current source, owning interfaces, actual consumers, prior
+   mechanism and important constraints. Compare the closest existing
+   alternative, including direct work. Identify what the result must
+   enable the beneficiary to understand, choose or do differently.
+2. **Exercise a discriminating case.** For executable behavior, use the
+   smallest safe ordinary functional exercise of the actual entrypoint,
+   plus a relevant failure/boundary variation where it could change the
+   judgment. Record exact source/build/input identity, expected outcome,
+   actual result and scope. Reuse adequate existing evidence. Prefer
+   original source/normal use; synthetic fixtures are appropriate for
+   mechanical contracts, not proof of practical usefulness or cognition.
+   For intellectual methods, work an authentic problem and inspect the
+   transformed intellectual object instead of requiring code. Honor
+   verification policy and protected authority; if execution is impossible,
+   preserve NOT_RUN/NOT_ASSESSED and distinguish any substituted input or
+   host from the intended condition.
+3. **Read the result as the beneficiary.** Check correctness, usefulness,
+   discoverability, cognitive burden, scope, failure transparency,
+   composability and protected invariants as applicable. Ask whether the
+   operation can pass while its intended decision still fails. Vary a
+   consequential condition (e.g., unavailable source, an absent authored
+   operand, a changed constraint or ambiguous meaning); do not add
+   redundant cases solely for coverage volume.
+4. **Develop the capability, not the report.** Locate the actual limiting
+   relation: design, integration, source acquisition, knowledge, method,
+   output form or receiving practice. Compare an improvement at the
+   owning seam against direct use or an alternative design; retain the
+   valid result and construct a worthwhile authorized correction or
+   enhancement when warranted. Re-exercise the affected behavior,
+   especially a countercase that previously failed. A working capability
+   may still disclose a useful new possibility; do not manufacture one.
+5. **Reconcile the realization.** Distinguish constructed, bounded
+   mechanical behavior observed, situated practical accomplishment,
+   dependable capability under variation and independent comparative
+   qualification. Report the highest supported claims, exact limitations
+   and next warranted responsibility in the existing PR, report or
+   handoff. Do not transform a small functional smoke check into an
+   independent learning claim or a compulsory full-suite/qualification
+   gate. For ordinary covered outputs the broad review remains in force.
+
+Example: a committed-scene query retrieves exact resource binding and
+authored property rows. If the nominated property is not authored on a
+recognized bound node, a correct row-filtering operation can hide the
+node needed to reason about a local override versus shared behavior.
+Exercise a real source case with that property omitted; preserve the
+binding and explicitly distinguish no recognized authored expression from
+an unsupported expression or unassessed scene. Recheck a legacy explicit
+query and never infer an effective default from the absent row. See the
+repository's [December 8 workpiece](../../../normal-use/2026-12-08-capability-realization-assessment.md)
+when available. The portable operation does not require this repository.
+
 ## Reasoning-method review
 
 Object: an observable intellectual procedure and its result. Read the original method at the relevant revision and the work it produced. Distinguish missing knowledge/method, wrong selection, an observable missing step, context availability, evidence utilization, integration and inadequate evaluation; these are candidate mechanisms, not diagnoses of hidden reasoning. Test the most consequential interpretation against another credible explanation. Propose a focused change to task framing, context, procedure or organization when warranted; if a causal explanation is unavailable, a reversible useful mitigation may still be justified. Do not repeat experiments without a decision-changing question.

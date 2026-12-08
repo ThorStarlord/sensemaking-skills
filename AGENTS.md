@@ -42,8 +42,17 @@ For **this repository's** architect-and-builder phase, read
 and the [local build-loop profile](docs/agents/build-loop.md) when selecting
 repository-level responsibilities. They supply current product context and
 local owner conventions rather than portable requirements. Apply the
-explicit verification/merge exception in `CLAUDE.md` here; never export
-this repo's no-local-unit-tests or prompt-merge policy to other targets.
+current verification/merge policy in `CLAUDE.md` here; never export
+this repository's local prompt-merge policy to other targets.
+
+For consequential capability design/construction, material architecture
+changes or sustained product development, invoke the repository-local
+[`developing-sensemaking`](.claude/skills/developing-sensemaking/SKILL.md)
+specialist or read its source directly. Recover task-relevant product,
+architecture and implementation context at the actual revision; compose
+the existing portable repertoire and preserve the review obligation below.
+This is not a requirement to read the whole repository or to invoke a
+second controller on routine local fixes.
 
 ## Local completed-output review (owner decision, 2026-12-06)
 
@@ -71,7 +80,14 @@ or review authority to mutate/approve/merge. See CLAUDE.md for local rules.
 
 ## Local verification
 
-Choose local test scope by the change's risk. The full policy is in `CLAUDE.md`, section "Local verification scope"; follow it.
+Choose local test scope by the change's risk. The full policy is in
+`CLAUDE.md`, section "Local verification scope"; follow it. For new or
+materially changed executable capabilities, perform proportionate bounded
+functional verification by default, and use the Development Strategy Review
+[capability-realization assessment](docs/candidate/development-strategy-review/references/focused-review-methods.md#capability-realization-assessment)
+where it can change the construction or acceptance judgment. This combines
+analysis and practical exercise without requiring independent qualification
+or a full local suite on every increment.
 
 ## Evaluation & benchmark work
 
