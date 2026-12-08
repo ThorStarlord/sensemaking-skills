@@ -164,3 +164,5 @@ not independent learning. B1/B2 partial, B3 open, B4 not reached. Keep #1285,
 normal use of the bounded capability on actual authorized work; continue
 other genuinely warranted product opportunities without waiting for independent
 qualification.
+
+**Subsequent capability-realization assessment (2026-12-08):** [Actual bounded exercise and corrective development](2026-12-08-capability-realization-assessment.md) supersedes the new-operation NOT_RUN standing only for its explicitly reconstructed partial Atlas input and focused synthetic mechanical cases. The actual #1339 distribution ran against all 21 inventoried original scene names with three acquired exact source blobs; 18 were explicitly unassessed. Two actual camera binding/property witnesses recovered, and the missing-only configuration inquiry exposed a lost focus context. The correction retains the recognized bound node and distinguishes per-name authored-expression observations. Exact original full-tree execution, runtime gameplay, independent appropriation and comparative benefit remain unassessed. The original historical construction policy/receipt is preserved.
