@@ -91,6 +91,12 @@ B is a suggested focus for further investigation, not a selected direction or ar
 
 Within the current purpose, Sensemaking can be understood as a prospective contributor to the intellectual activity of GRD rather than the necessary owner, runtime or distributor of executable resources. ADR 0037's package boundary, active host-agent semantic authority and separately established authority over publication and shared learning remain intact.
 
+### Generative Resource Intelligence — the intellectual counterpart
+
+The owner subsequently authorized developing **Generative Resource Intelligence (GRI)**, the capacity to recognize, conceive, judge, compose, adapt and develop resources that expand the possibilities of future worthwhile productive activity. GRD describes the development of resources; GRI describes the integrated intellectual accomplishment involved; GSE is one possible domain-specific ecology of those resources and activities.
+
+The [portable Generative Resource Intelligence instrument](../skills/using-sensemaking/references/generative-resource-intelligence-v1.md) develops its constitutive powers and a source-grounded workpiece. It distinguishes reusable mechanical acquisition from situated semantic interpretation and constructs a receiver-oriented evidence contrast from package architecture and Skill provenance. Existing intellectual powers are composed around a concrete resource/receiver relation, not repackaged as a mandatory Skill chain. The same-context conceptual exercise establishes an authored resource and discriminating design contribution, not proven cognitive mastery or ecosystem benefit. No new Skill identity or runtime is selected.
+
 ## 7. Evidence and developmental implications
 
 Distinguish conceptual coherence, availability of a resource, actual receiving use, realized beneficiary outcome, net transfer benefit and attributable later cognitive improvement. Reuse in one target does not establish cross-product generality; repeated use does not establish net benefit against appropriate alternatives. A good resource can be valuable locally even if transfer is unwarranted. A lesson can be informative without an executable package.
