@@ -480,8 +480,13 @@ def register_campaign_observability_commands(
         except (OSError, ValueError) as exc:
             raise click.ClickException(str(exc)) from exc
         verification = CampaignBundleService.verify(path)
+        if not verification.valid:
+            raise click.ClickException(
+                "campaign bundle verification failed: "
+                + ", ".join(item.code for item in verification.diagnostics)
+            )
         payload = {
-            "ok": verification.valid,
+            "ok": True,
             "code": "CAMPAIGN_BUNDLE_EXPORTED",
             "bundle": str(path),
             "file_count": verification.file_count,

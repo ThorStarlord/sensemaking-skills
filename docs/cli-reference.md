@@ -55,6 +55,11 @@ decision):
 - **Uncertainty history:** `uncertainty-record|relate|show|history|graph`.
 - **Semantic companion:** `semantic-state`, `semantic-state-append`.
 - **Bundles:** `bundle-export|verify|inspect|import|graph|resume-context`.
+  Export stages and verifies the complete ZIP before replacing the destination;
+  failed preparation preserves a prior archive. Bundle format v1 and successful
+  command payloads are unchanged. Verification rejects literal path aliases,
+  case-folded file aliases and file/directory conflicts. These are transport
+  integrity checks, not semantic truth or authorization to continue a Campaign.
 - **Provenance:** `provenance`, `provenance-publish` (preview by default;
   publishing is explicit).
 - **Static guidance:** `workflow list|show` - golden paths only; never routes
