@@ -12,7 +12,6 @@ import hashlib
 import json
 import locale
 import re
-import subprocess
 from pathlib import Path
 
 from .knowledge import (
@@ -20,7 +19,10 @@ from .knowledge import (
     read_authored_relation, stable_id, validate_snapshot,
 )
 from .authored_contract_validation import _validate_authored_contract_flows
-from .source_access import _local_evidence_path, _source
+from .source_access import (
+    _local_evidence_path, _source, committed_tree_paths,
+    require_unredirected_git_environment, resolve_workspace_commit,
+)
 from .worktree_context import GitReadError, guarded_git_text, hidden_index_flag_paths
 
 _LOCALE = locale.getpreferredencoding(False)  # the codec text=True used before
@@ -33,21 +35,24 @@ def _git(repo_root: Path, *arguments: str) -> str:
     # Guarded: fsmonitor and repository hooks are disabled. Configured filters keep running, as before.
     # Messages, codec and wording are the original ones.
     try:
-        return guarded_git_text(repo_root, *arguments, disable_filters=False,
+        return guarded_git_text(repo_root, "--no-replace-objects", *arguments, disable_filters=False,
                                 encoding=_LOCALE, errors="strict").strip()
     except GitReadError as exc:
         raise ValueError(f"Git source inspection failed: {exc.detail}") from exc
 
 
-def _head_pack(root: Path, relative: str) -> dict:
-    """Read a reviewed pack at HEAD, never its possibly dirty worktree bytes."""
-    result = subprocess.run(
-        ["git", "show", f"HEAD:{relative}"], cwd=root,
-        capture_output=True, check=False, timeout=30,
-    )
-    if result.returncode:
-        raise ValueError(f"cannot read committed knowledge pack at HEAD: {relative}")
-    data = json.loads(result.stdout.decode("utf-8"))
+def _head_pack(root: Path, target_ref: str, relative: str) -> dict:
+    """Read the sampled literal commit, not a moving HEAD or a replacement object."""
+    try:
+        # Preserve literal UTF-8 bytes and the established committed-pack size
+        # contract. Unlike a proposal, this is an already reviewed pack.
+        text = guarded_git_text(
+            root, "--no-replace-objects", "cat-file", "blob", f"{target_ref}:{relative}",
+            disable_filters=False, errors="strict",
+        )
+    except GitReadError as exc:
+        raise ValueError(f"cannot read committed knowledge pack at {target_ref}: {relative}") from exc
+    data = json.loads(text)
     if (
         not isinstance(data, dict)
         or data.get("schema_version") not in AUTHORED_SCHEMA_VERSIONS
@@ -120,6 +125,7 @@ def _inspect_knowledge_proposals(
     joint = bool(additional_proposals)
     if joint and destination is not None:
         raise ValueError("joint proposal preflight does not support detached destinations")
+    require_unredirected_git_environment("knowledge proposal checks")
     root = repo_root.resolve()
     if not (root / ".git").exists():
         raise ValueError("target must be a Git checkout")
@@ -135,8 +141,8 @@ def _inspect_knowledge_proposals(
     selected_names = {name for _, name in selected}
     if len(selected_names) != len(selected):
         raise ValueError("joint proposal preflight requires distinct direct knowledge packs")
-    target_ref = _git(root, "rev-parse", "HEAD")
-    committed = set(filter(None, _git(root, "ls-tree", "-r", "-z", "--name-only", "HEAD").split(chr(0))))
+    target_ref = resolve_workspace_commit(root, "HEAD", literal_objects=True)
+    committed = committed_tree_paths(root, target_ref)
     tracked = set(filter(None, _git(root, "ls-files", "-z").split("\0")))
     if destination is not None:
         # Reject both existing pack paths and committed/indexed file-directory
@@ -160,13 +166,12 @@ def _inspect_knowledge_proposals(
     claims = []
     relations = []
     pack_records = []
-    proposal_bytes = b""
+    proposal_digests: dict[str, str] = {}
     for selected_path, selected_relative in selected:
         raw = selected_path.read_bytes()
         if len(raw) > _MAX_PROPOSAL_BYTES:
             raise ValueError("proposal exceeds 512 KiB")
-        if selected_relative == relative:
-            proposal_bytes = raw
+        proposal_digests[selected_relative] = hashlib.sha256(raw).hexdigest()
         data = json.loads(raw.decode("utf-8"))
         if not isinstance(data, dict) or set(data) != {"schema_version", "claims", "relations"}:
             raise ValueError("proposal must contain exactly schema_version, claims and relations")
@@ -184,7 +189,7 @@ def _inspect_knowledge_proposals(
         if joint:
             pack_records.append({
                 "proposal": selected_relative,
-                "proposal_sha256": hashlib.sha256(raw).hexdigest(),
+                "proposal_sha256": proposal_digests[selected_relative],
                 "operation": "UPDATE_EXISTING" if selected_relative in committed else "ADD_NEW",
                 "claims_checked": len(data["claims"]),
                 "relations_checked": len(data["relations"]),
@@ -240,7 +245,7 @@ def _inspect_knowledge_proposals(
     for name in sorted(committed):
         if not name.startswith(".sensemaking/knowledge/") or not name.endswith(".json"):
             continue
-        other = _head_pack(root, name)
+        other = _head_pack(root, target_ref, name)
         if name in selected_names:
             previous_ids.update(
                 record["id"] for record in other["claims"]
@@ -351,23 +356,36 @@ def _inspect_knowledge_proposals(
     _validate_authored_contract_flows(root, tracked, [*claims, *flow_claims], checked_relations)
 
     dirty_packs = set(filter(None, _git(
-        root, "diff", "--name-only", "-z", "HEAD", "--", ".sensemaking/knowledge",
+        root, "diff", "--name-only", "-z", target_ref, "--", ".sensemaking/knowledge",
     ).split(chr(0))))
     dirty_packs.update(filter(None, _git(
         root, "ls-files", "--others", "--exclude-standard", "-z", "--", ".sensemaking/knowledge",
     ).split(chr(0))))
     staged_packs = set(filter(None, _git(
-        root, "diff", "--cached", "--name-only", "-z", "--", ".sensemaking/knowledge",
+        root, "diff", "--cached", "--name-only", "-z", target_ref, "--", ".sensemaking/knowledge",
     ).split(chr(0))))
+    # The live overlay is not a transaction. Detect a changed selected draft,
+    # tracked-path inventory or baseline before offering a positive receipt.
+    for selected_path, selected_relative in selected:
+        current, _ = _safe_proposal(root, selected_path, detached=destination is not None)
+        raw = current.read_bytes()
+        if (len(raw) > _MAX_PROPOSAL_BYTES
+                or hashlib.sha256(raw).hexdigest() != proposal_digests[selected_relative]):
+            raise ValueError(f"knowledge proposal changed during inspection: {selected_relative}; retry")
+    if set(filter(None, _git(root, "ls-files", "-z").split("\0"))) != tracked:
+        raise ValueError("Git tracked-path inventory changed during proposal inspection; retry")
+    if resolve_workspace_commit(root, "HEAD", literal_objects=True) != target_ref:
+        raise ValueError("Git HEAD changed during proposal inspection; retry")
     return {
         "code": ("SEMANTIC_KNOWLEDGE_PROPOSAL_SET_VALID" if joint
                  else "SEMANTIC_KNOWLEDGE_PROPOSAL_VALID"),
         "valid": True,
-        **({"proposals": pack_records} if joint else {"proposal": source_relative}),
+        **({"proposals": pack_records} if joint else {
+            "proposal": source_relative, "proposal_sha256": proposal_digests[relative],
+        }),
         **({
             "proposed_destination": relative,
             "destination_state": "ABSENT_AT_INSPECTION",
-            "proposal_sha256": hashlib.sha256(proposal_bytes).hexdigest(),
             "detached_draft": True,
         } if destination is not None else {}),
         "head_sha": target_ref,
@@ -398,7 +416,8 @@ def _inspect_knowledge_proposals(
             ] if destination is not None else []),
             ("Explicit selected proposals and index-tracked cited evidence use CURRENT WORKTREE bytes, not staged content."
              if joint else "Selected proposal and index-tracked cited evidence use CURRENT WORKTREE bytes, not staged content."),
-            "Other authored knowledge packs use committed HEAD bytes; dirty, deleted or untracked other packs are ignored.",
+            "Other authored knowledge packs use the sampled literal HEAD commit; Git replacement objects and dirty, deleted or untracked other packs are ignored.",
+            "Selected proposal digests, tracked-path inventory and HEAD are rechecked before success; this is not an atomic worktree snapshot or a check of all evidence bytes.",
             ("Only relationships referencing the selected pack set are checked across pack boundaries; unrelated pack defects are not assessed."
              if joint else "Only relationships referencing this pack are checked across pack boundaries; unrelated pack defects are not assessed."),
             "File/directory endpoint existence does not show that a chosen structural build indexes those records.",

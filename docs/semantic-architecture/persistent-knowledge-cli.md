@@ -2351,10 +2351,23 @@ sensemaking-skills semantic knowledge-proposal-check --repo . \
 This is a **single-pack draft preflight**, not a prospective commit validator
 and not a prediction of `knowledge-build` success. The selected proposal is
 read from its current **working-file bytes**, even if differently staged.
-Other reviewed knowledge packs are read from **committed HEAD**, so dirty,
-untracked or deleted *other* packs do not enter this check. Referenced ordinary
-evidence files use current worktree bytes only if Git-index-tracked (including
-staged new paths), and must exist safely. The check validates the proposed
+Other reviewed knowledge packs are read from the **sampled literal committed
+HEAD SHA**, not repeatedly through the moving ref or Git replacement objects;
+dirty, untracked or deleted *other* packs do not enter this check. Referenced
+ordinary evidence files use current worktree bytes only if Git-index-tracked
+(including staged new paths), and must exist safely. Git path overrides that
+redirect the explicitly selected target or index are refused.
+
+Single-pack results include `proposal_sha256` for the exact checked working
+bytes (including ordinary non-detached proposals); joint preflight retains
+one digest per selected pack. Before returning success the inspector rechecks
+the selected proposal digests, tracked-path inventory and HEAD; observed
+changes refuse the check and require retry. The single-pack and partition
+patch-rehearsal consumers also compare the returned proposal identities with
+their verified candidate operands. A successful check is not an atomic
+worktree snapshot: unselected evidence bytes, transient changes that revert,
+and changes after inspection remain outside this guarantee. Preserve the
+separation between checked draft identity and subsequent reviewed commit. The check validates the proposed
 records and their outgoing references, checks cross-pack claim/relation ID
 collisions, and checks incoming committed relationships affected by changed
 or removed claims. It reuses the build-side artifact-contract flow checker

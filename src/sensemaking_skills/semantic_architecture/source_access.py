@@ -51,6 +51,18 @@ _WORKSPACE_GIT_TIMEOUT = 60
 _WORKSPACE_SHA = re.compile(r"[0-9a-f]{40}")
 
 
+def require_unredirected_git_environment(operation: str) -> None:
+    """Refuse inherited path routing for an explicitly selected checkout/index."""
+    overrides = (
+        "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR",
+        "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+        "GIT_NAMESPACE", "GIT_SHALLOW_FILE",
+    )
+    present = [name for name in overrides if name in os.environ]
+    if present:
+        raise ValueError(f"{operation} require unset Git path overrides: " + ", ".join(present))
+
+
 def workspace_git(cwd: Path, *args: str) -> subprocess.CompletedProcess[str]:
     """Read Git with the existing workspace return-code and diagnostic contract."""
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0"}

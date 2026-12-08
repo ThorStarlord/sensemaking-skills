@@ -27,7 +27,7 @@ from .semantic_architecture.prospective_knowledge import (
 )
 from .semantic_architecture.source_access import (
     _local_evidence_path, _source, committed_file_entries,
-    temporary_commit_checkout, verified_tracked_sources,
+    temporary_commit_checkout, verified_tracked_sources, require_unredirected_git_environment,
 )
 from .semantic_architecture.prospective_source import (
     build_changed_file_guard_consumer_context, build_changed_file_reference_context,
@@ -75,15 +75,7 @@ _LIMITS = (
 
 def _require_unredirected_git_environment() -> None:
     """Do not let inherited Git routing override the disposable checkout/index."""
-    overrides = (
-        "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR",
-        "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES",
-        "GIT_NAMESPACE", "GIT_SHALLOW_FILE",
-    )
-    present = [name for name in overrides if name in os.environ]
-    if present:
-        raise ValueError("disposable patch operations require unset Git path overrides: "
-                         + ", ".join(present))
+    require_unredirected_git_environment("disposable patch operations")
 
 
 def _apply_git(root: Path, patch: bytes, *args: str) -> bytes:
@@ -800,6 +792,13 @@ def _rehearse_knowledge_partition(
                         or validation["other_packs_source"] != "committed_HEAD_only"
                         or validation["action_authorized"]):
                     raise ValueError("partition preflight scope differs from verified operand")
+                if len(packs) == 1:
+                    checked = {packs[0]: validation["proposal_sha256"]}
+                else:
+                    checked = {row["proposal"]: row["proposal_sha256"]
+                               for row in validation["proposals"]}
+                if checked != {name: files[name]["after_sha256"] for name in packs}:
+                    raise ValueError("partition preflight checked different proposal bytes")
                 result["status"] = "MECHANICALLY_VALID"
                 result["validation"] = validation
             if (changed_paths_since_indexed_ref(checkout, sha) != changes
@@ -1379,6 +1378,7 @@ def rehearse_patch(
                 candidate_knowledge["reason"] = str(exc)[:500]
             else:
                 if (validation["head_sha"] != sha or not validation["valid"]
+                        or validation["proposal_sha256"] != proposal_hash
                         or validation["other_packs_source"] != "committed_HEAD_only"
                         or validation["dirty_other_packs_ignored"]
                         or validation["staged_other_packs_ignored"]
