@@ -101,6 +101,12 @@ A further generative use becomes available: when designing a new evidence-bearin
 - [Actual companion build provenance](../../../docs/normal-use/2026-12-01-companion-build-provenance.md) records the contrasting original verified wheel-only work.
 - [Generative Resource Development](../../../docs/generative-resource-development.md) gives the governing candidate concept and distinguishes the ecosystem alternatives.
 
+### 4.4 Situated executable resource development: preserve the receiver's governance
+
+The [portable archive construction workpiece](../../../docs/normal-use/2026-12-08-situated-generative-resource-development.md) moves beyond the earlier intellectual contrast: two actual product adapters consume an identical, independently useful ZIP writer while preserving different source selection, archive layout, compression and metadata contracts. Astrofinancial integrated it after observed full-target packaging and matrix checks; Auteur's bounded exercise reproduced and corrected a source-boundary failure, with complete original target integration still open.
+
+A newly exposed receiving condition is **governance compatibility**. Even an exact, licensed, locally exercised resource can conflict with an incoming provenance/content contract. Trace the actual owning surface and pending change that constrains it, rather than flattening compatibility to an API check. Preserve the useful candidate independently; explicitly reconcile the receiving contract before adoption; keep other product work moving when it does not depend on that integration. A current local success is not permission to invalidate a future approved digest or bypass a protection. Do not impose universal registry, vendoring or version-management machinery.
+
 ## 5. Development and evaluation boundaries
 
 The capability should be developed through actual valuable work where resources and receiving contexts matter, including ordinary use, refusal of transfer, useful new means and unexpected variations. A resource designer may compare actual outcomes and total costs, but must distinguish a successful local artifact from broader applicability, repeated effective exercise, comparative usefulness, and attributable later cognitive improvement. The source-based exercise above establishes an authored discriminator and a situated conceptual contribution, not independent efficacy or executable qualification.
