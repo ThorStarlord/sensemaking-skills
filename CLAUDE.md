@@ -73,7 +73,7 @@ approach, see `docs/value-directed-continuous-construction.md`. Use the current
 product definition and Level-3 compass, combine Architect + Builder judgment,
 explore alternatives proportionately, and use source-linked
 RECALL -> BUILD -> RECONCILE where it changes a consequential decision.
-This guide does not alter ADR authority or the local verification exception below.
+This guide does not alter ADR authority or the local verification policy below.
 
 The active coding agent owns the top-level control loop (ADR 0013). Use
 `docs/agent-native-operating-workflow.md` as the current operating map.
@@ -112,6 +112,16 @@ and `docs/research/control-model-research-agenda.md` for explicitly non-ratified
 research paths.
 
 ## Choosing and building an increment
+
+For a consequential new capability, material architectural/design change or
+sustained development of **this repository**, invoke
+[`developing-sensemaking`](.claude/skills/developing-sensemaking/SKILL.md)
+as a repository-situated product-development specialist, or read its current
+source directly if the host does not discover it. It composes the existing
+portable repertoire with actual product/implementation context; it is not a
+second controller, a distributed registered Skill or a whole-repository
+reading requirement. Use the existing local review obligation and the
+capability-realization focused operation for materially changed capabilities.
 
 The intended product purpose is Long-Horizon Adaptive Strategic Development ([ADR 0038](docs/adr/0038-long-horizon-adaptive-strategic-development.md)); use the [integrated sustained-development lifecycle](skills/using-sensemaking/references/long-horizon-strategic-development-v1.md) to connect strategic selection, semantic stewardship and methodological learning; its current engineering specialization remains ontology-grounded repository understanding and prospective reasoning ([ADR 0034](docs/adr/0034-ontology-first-adaptive-sensemaking.md));
 the [portable `using-sensemaking` Skill](skills/using-sensemaking/SKILL.md) is
@@ -210,32 +220,44 @@ are part of that API. These rules exist because each was violated and caused a r
 
 ## Local verification scope
 
-**Current owner construction direction (2026-10-25):** In the architect/builder
-phase, Continuous Construction IS the Probe. Use the accepted roadmap and
-Strategic Analysis as a compass, not as a gate that delays retained work. For
-the current `sensemaking-skills` construction PRs, **do not add or manually run
-unit tests or synthetic evidence tests locally**; complete source/diff
-inspection and state `NOT_RUN` plainly.
+**Current owner construction direction (2026-12-08, superseding the
+2026-10-25 blanket local unit/synthetic-test exclusion):** Continuous
+Construction IS the Probe. Use the roadmap and Strategic Analysis as a
+compass, not a gate that delays useful retained work. For new or materially
+changed executable behavior, **perform proportionate bounded functional
+verification by default**, preferably before integration. Exercise the real
+affected entrypoint on the smallest meaningful ordinary case and a
+decision-relevant failure or boundary case. Reuse an existing focused check
+where it covers the changed behavior. Add and run a small targeted
+unit/regression test when a recurring contract or a separating failure
+warrants it. Authentic source/normal use is preferred where feasible; a
+clearly labeled synthetic fixture is valid for mechanical boundary checks,
+not for practical or independent cognitive qualification. Documentation and
+conceptual work need appropriate source/contract checks, not artificial
+executable tests. If the required host or inputs are unavailable, state
+NOT_RUN/NOT_ASSESSED, risk-assess the actual missing evidence, and preserve
+that responsibility; do not fabricate a substitute success.
 
-**PR rules (owner reconciliation 2026-10-26, superseding the
-earlier green-CI-before-merge rule):** push each PR on its own
-`claude/<topic>` branch and open it without asking. After a clean
-source/diff review and applicable authorization, **merge promptly without
-waiting for hosted CI or local unit/synthetic evidence tests**. Preserve
-existing hosted CI, branch protections and release gates; do not bypass
-required checks or knowingly merge a consequential dangerous failure.
-Report pending or unrun checks accurately. If post-merge CI identifies a
+**PR rules (2026-10-26 prompt-merge decision retained, 2026-12-08 scoped
+verification refinement):** push each PR on its own `claude/<topic>` branch
+and open it without asking. After a clean source/diff review, required
+proportionate local checks where feasible, and applicable authorization,
+merge promptly without waiting for the full hosted CI suite or independent
+qualification. Do not make full-suite execution or synthetic evidence
+campaigns routine. Preserve hosted CI, branch protections and release gates;
+do not bypass required checks, knowingly merge a consequential dangerous
+failure, or call an unexecuted check PASS. If post-merge CI identifies a
 material failure, assess and repair it as the next warranted responsibility.
 
 Keep all existing GitHub CI, branch protection and release qualification
 contracts unchanged. Merged construction is not proof of tested correctness,
 semantic truth or distribution/release readiness.
 
-**Outside that explicitly owner-directed construction phase**, match local
-checks to the change's risk. The hosted full-suite CI job remains the
-comprehensive safety net.
+For ordinary construction, use the following risk levels proportionately;
+the current phase favors the smallest useful affected-behavior checks.
+The hosted full-suite CI job remains the comprehensive safety net.
 
-- **Level A (always):** run the tests you added or changed, the existing tests for the behavior you changed, and the relevant validators, lint and static checks. "Test only the changes" means the changed behavior and its plausible regressions, not just the new test files. For a documentation-only change, run the validators and the tests that read the edited file.
+- **Level A (default):** run the small tests you added or changed and the focused existing checks for the changed behavior and plausible regressions, with relevant validators/static checks. For documentation-only changes, inspect links and run relevant available validators; do not invent functional behavior to exercise. If a check is unavailable, report the exact limit rather than broadening the evidence claim.
 - **Level B (real boundaries):** also run the tests for a shared interface or API, an artifact producer/consumer contract, a serialization or schema, a permission boundary, external command execution, or runtime integration. Choose these from actual callers and contracts, not file names.
 - **Level C (stated reason only):** run the whole suite locally, once, only when the blast radius cannot be bounded by Levels A and B, for example a packaging change or an unfamiliar shared path. If hosted CI already passed the full-suite job on the exact commit, reuse that result. Never disable unrelated tests to shorten a run.
 - **Explain the scope:** in the final report, say which checks ran, why they cover the change's risk, and what CI still checks.

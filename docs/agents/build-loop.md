@@ -16,6 +16,12 @@ creates no new Skill, runtime, artifact, strategy or authority.
 
 ## Local product and strategic grounding
 
+For substantial capability development, use the repository-local
+[`developing-sensemaking`](../../.claude/skills/developing-sensemaking/SKILL.md)
+specialist and its current context map, composing rather than duplicating
+the portable controller. A local repair still needs only the relevant
+contracts and callers.
+
 For an actual `sensemaking-skills` increment, read **selectively**:
 
 - `CONTEXT.md` ("Current product definition") and
@@ -208,19 +214,21 @@ portable defaults:
    generate fixed candidate counts, numeric priorities or a separate
    handoff artifact for an obvious change.
 2. Use a separate `claude/<topic>` branch for each PR, per `CLAUDE.md`.
-3. In the current owner-declared CONSTRUCTION phase, **do not add or
-   manually run local unit/synthetic evidence tests**. Inspect the source
-   and diff, perform proportionate non-test mechanical checks where
-   appropriate and report `NOT_RUN` accurately. This phase-specific
-   exception does **not** apply to other repositories or release
-   qualification.
+3. In the current owner-declared CONSTRUCTION phase, perform the small
+   decision-relevant functional check for new or materially changed
+   executable behavior by default (owner refinement 2026-12-08). Add/run
+   targeted regression tests when warranted; prefer actual entrypoint use
+   with authentic input where available and label synthetic boundary cases.
+   Inspect source/diff, keep full-suite and independent qualification
+   separate, report unavailable checks accurately, and preserve the
+   repository-specific authority and release boundaries in CLAUDE.md.
 4. Apply the [local completed-output review obligation](../../AGENTS.md#local-completed-output-review-owner-decision-2026-12-06)
    to the construction output before integration. Directly use the candidate;
    record scope, context, source-linked findings or retained judgment and
    unassessed conditions in the PR note. Reconcile adopted corrections.
    Under the owner's explicit local policy, **merge authorized PRs
-   promptly after a clean source/diff review without waiting for hosted
-   CI**. Preserve actual GitHub protections, hosted CI and release gates;
+   promptly after a clean source/diff review and proportionate available
+   affected-behavior checks without waiting for the full hosted CI suite**. Preserve actual GitHub protections, hosted CI and release gates;
    do not knowingly merge consequential dangerous failures or invent
    check results. A material post-merge failure becomes a warranted
    repair responsibility.

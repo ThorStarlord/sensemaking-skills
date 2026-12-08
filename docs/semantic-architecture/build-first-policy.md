@@ -4,16 +4,16 @@
 **Scope:** Semantic Architecture construction after the qualified Phase 10 Outcome A  
 **Further empirical validation:** Intentionally deferred until the Construction Diminishing-Returns Gate is reached or a consequential architecture choice becomes evidence-dependent
 
-**Current construction-phase application (2026-10-26):** The owner-endorsed
+**Current construction-phase application (2026-12-08):** The owner-endorsed
 [Value-Directed Continuous Construction](../value-directed-continuous-construction.md)
 guide applies the existing product direction across Architect + Builder work.
-The explicit current `sensemaking-skills` construction exception in
-[CLAUDE.md](../../CLAUDE.md) defers manually authored, run or awaited local
-unit/synthetic evidence tests. The continuous-verification section below
-describes the general assurance/qualification model; this local exception
-does not cancel hosted CI, release qualification, source/diff inspection,
-mechanical safeguards or accurate `NOT_RUN` disclosures. It does not turn
-implementation into empirical proof.
+[CLAUDE.md](../../CLAUDE.md) supersedes the October 25 blanket local-test
+exclusion: use proportionate bounded functional checks for materially
+changed executable behavior by default, with targeted regression and
+synthetic boundary checks when warranted. The general assurance/qualification
+model below is unchanged: preserve hosted CI, release qualification,
+source/diff inspection, mechanical safeguards and accurate disclosures.
+A scoped check is not evidence of broad practical or cognitive benefit.
 
 ## Decision
 

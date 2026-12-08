@@ -358,12 +358,34 @@ def _focused_node_contexts(view: dict[str, Any], focuses: set[str]) -> list[dict
             node.setdefault("bindings", [])
             node.setdefault("resource_properties", [])
             node.setdefault(kind, []).append(row)
-    return [
-        node for _, node in sorted(by_node.items())
-        if ((node["bindings"] and node["resource_properties"]) or node.get("node_properties"))
-        and any(row["target_path"] in focuses
-                for row in node["bindings"] + node["resource_properties"])
-    ]
+    requested = view.get("requested_node_properties", [])
+    result = []
+    for _, node in sorted(by_node.items()):
+        if not any(row["target_path"] in focuses
+                   for row in node["bindings"] + node["resource_properties"]):
+            continue
+        if not requested and not (node["bindings"] and node["resource_properties"]):
+            continue
+        if requested:
+            rows = node.setdefault("node_properties", [])
+            observations = []
+            for name in requested:
+                witnesses = [row for row in rows if row["property"] == name]
+                if not witnesses:
+                    assessment = "NO_RECOGNIZED_AUTHORED_EXPRESSION"
+                elif any(row["status"] != "AUTHORED_EXPRESSION" for row in witnesses):
+                    assessment = "NOT_ASSESSED"
+                elif len(witnesses) > 1:
+                    assessment = "MULTIPLE_RECOGNIZED_AUTHORED_EXPRESSIONS"
+                else:
+                    assessment = "RECOGNIZED_AUTHORED_EXPRESSION"
+                observations.append({
+                    "property": name, "assessment": assessment,
+                    "property_lines": [row["property_line"] for row in witnesses],
+                })
+            node["node_property_observations"] = observations
+        result.append(node)
+    return result
 
 
 def build_scene_resource_uses(
@@ -507,7 +529,8 @@ def build_scene_resource_uses(
              if scene_scope is None else
              "1..8 distinct focus resources; each scene inherits the ordinary 512-KiB, 200-per-row-family, 250-target-path and issue-detail bounds; at most five nominated resource property names."),
             *([
-                "Node properties are bounded single-line authored expressions on the same recognized node as a focused resource role, not evaluated values, inherited/default settings or proof of script consumption. At most five names, 200 rows per scene and 1024 characters per expression. An omitted property is not evidence of its effective value.",
+                "Node properties are bounded single-line authored expressions on the same recognized node as a focused resource role, not evaluated values, inherited/default settings or proof of script consumption. At most five names, 200 rows per scene and 1024 characters per expression.",
+                "Named-property observations retain recognized focus nodes even when no expression is recognized. NO_RECOGNIZED_AUTHORED_EXPRESSION is scoped to the scanner's recognized rows, not proof of absence, inheritance or an effective default. Multiple expressions are not resolved; unsupported expressions remain NOT_ASSESSED.",
             ] if node_properties else []),
         ],
     }

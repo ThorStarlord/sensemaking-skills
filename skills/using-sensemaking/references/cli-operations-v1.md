@@ -33,10 +33,14 @@ compares explicit `--scene-path` nominations (1..8). On versions supporting
 `.tscn` leaf paths, all represented or refuse an oversized scope), e.g.
 `semantic scene-resource-uses --repo <checkout> --ref <sha> --scene-scope game --resource-path game/scripts/fixed_isometric_camera.gd --node-property offset --node-property target_path --json`.
 `--node-property` retains named single-line authored expressions on the
-focused node, not effective values. Inspect actual consuming code to distinguish
-local configuration, shared implementation and runtime behavior. Scanner
-issues and unassessed scenes are not negative matches. A missing expression is
-not an established default. Check `--help` for installed-version support; use
+focused node, not effective values. The named-property observations keep
+recognized focus nodes even when none of the nominated expressions are
+recognized; use the assessment and witness lines to distinguish one or
+multiple recognized expressions, no recognized expression and unsupported
+expression. Inspect actual consuming code to distinguish local configuration,
+shared implementation and runtime behavior. Scanner issues and unassessed
+scenes are not negative matches. No recognized authored expression is not
+proof of absence or an established default. Check `--help` for installed-version support; use
 direct source inquiry for unsupported versions or formats. No requirement to
 use this command for unrelated decisions.
 
