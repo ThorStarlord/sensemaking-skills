@@ -1082,6 +1082,12 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Nominate 2..8 changed or unchanged Python path#symbol contracts")
     @click.option("--include-unchanged-contract-consumers", is_flag=True,
                   help="Include bounded byte-verified unchanged BASE caller evidence for each contract focus")
+    @click.option("--scene-focus", "scene_focuses", multiple=True,
+                  help="Inspect 1..8 explicit committed Godot scene paths in BASE and candidate")
+    @click.option("--scene-resource", help="One literal resource path for scene rehearsal")
+    @click.option("--scene-node-property", "scene_node_properties", multiple=True,
+                  help="Nominate 1..5 authored node properties for scene rehearsal")
+    @click.option("--scene-project-root", default=".", help="Literal Godot project root for scene rehearsal")
     @click.option("--source-route", "source_route_pairs", nargs=2, multiple=True,
                   metavar="FROM_PATH TO_PATH",
                   help="Compare 1..4 explicit directed Python route questions against literal BASE and verified patch bytes")
@@ -1115,6 +1121,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         knowledge_composition_paths: tuple[str, ...], decision_focus: str | None,
         include_possibility_revisit: bool, include_revisit_sweep: bool,
         source_route_pairs: tuple[tuple[str, str], ...],
+        scene_focuses: tuple[str, ...], scene_resource: str | None,
+        scene_node_properties: tuple[str, ...], scene_project_root: str,
     ) -> None:
         """Rehearse an explicit text patch and inspect BASE-only review context."""
         from .patch_rehearsal import rehearse_patch
@@ -1140,6 +1148,9 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 include_possibility_revisit=include_possibility_revisit,
                 include_revisit_sweep=include_revisit_sweep,
                 source_route_pairs=source_route_pairs,
+                **({"scene_focuses": scene_focuses, "scene_resource": scene_resource,
+                    "scene_node_properties": scene_node_properties, "scene_project_root": scene_project_root}
+                   if scene_focuses or scene_resource is not None or scene_node_properties or scene_project_root != "." else {}),
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc
@@ -1172,6 +1183,12 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Candidate A: byte-verified unchanged BASE direct-call witnesses")
     @click.option("--include-unchanged-contract-consumers-b", is_flag=True,
                   help="Candidate B: byte-verified unchanged BASE direct-call witnesses")
+    @click.option("--scene-focus", "scene_focuses", multiple=True,
+                  help="Inspect 1..8 explicit committed Godot scene paths in BASE and candidate")
+    @click.option("--scene-resource", help="One literal resource path for scene rehearsal")
+    @click.option("--scene-node-property", "scene_node_properties", multiple=True,
+                  help="Nominate 1..5 authored node properties for scene rehearsal")
+    @click.option("--scene-project-root", default=".", help="Literal Godot project root for scene rehearsal")
     @click.option("--source-route", "source_route_pairs", nargs=2, multiple=True,
                   help="Compare 1..4 identical directed Python path pairs in both candidate overlays")
     @click.option("--limit", type=click.IntRange(1, 100), default=25, show_default=True)
@@ -1188,6 +1205,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         include_unchanged_contract_consumers_a: bool,
         include_unchanged_contract_consumers_b: bool,
         source_route_pairs: tuple[tuple[str, str], ...],
+        scene_focuses: tuple[str, ...], scene_resource: str | None,
+        scene_node_properties: tuple[str, ...], scene_project_root: str,
     ) -> None:
         """Contrast two actual patch candidates on one BASE; retained premises optional."""
         from .prospective_contrast import rehearse_intervention_contrast
@@ -1207,6 +1226,9 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 include_unchanged_contract_consumers_a=include_unchanged_contract_consumers_a,
                 include_unchanged_contract_consumers_b=include_unchanged_contract_consumers_b,
                 source_route_pairs=source_route_pairs,
+                **({"scene_focuses": scene_focuses, "scene_resource": scene_resource,
+                    "scene_node_properties": scene_node_properties, "scene_project_root": scene_project_root}
+                   if scene_focuses or scene_resource is not None or scene_node_properties or scene_project_root != "." else {}),
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc
