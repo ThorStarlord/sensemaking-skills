@@ -85,6 +85,10 @@ qualification of the proposed developmental relationship.
 `philosophy/`, `research/` (hypotheses; **not** ratified architecture unless an
 ADR says so - see `research/control-model-research-agenda.md`).
 
+## Exploratory possibilities (not adopted strategy)
+
+[Software package ecosystem opportunity landscape](explorations/software-package-ecosystem-opportunity-landscape.md) — owner-authorized retention of seven alternative conceptions, including an expanded generative software ecosystem. No package architecture, implementation or strategy revision is adopted.
+
 ## Historical or compatibility (read for context only)
 
 | Location | What it is |
