@@ -487,6 +487,9 @@ The legacy CLI path may still expose planning/execution modes and registered wor
 - **Collective cognitive learning**: selectively qualified and reviewed promotion of agent-local improvements to shared methods.
 - **Cognitive domain package**: a possible domain-specific extension of cognitive knowledge/methods; not identical to the present descriptive Domain Pack manifest.
 - **Executable package**: an independent interoperable software component, including possible future game-genre libraries, outside the cognitive core.
+- **Generative resource development (prospective)**: discovery, construction, adaptation, composition, transfer and continuing improvement of means of future productive activity; a candidate analytical dimension alongside domain and intellectual development, not a ratified third product purpose. See [conceptual foundations](docs/generative-resource-development.md).
+- **Generative resource (prospective)**: a resource that enables construction or adaptation of capabilities or further resources; cognitive and executable resources may serve this role independently or together.
+- **Generative software ecosystem (prospective)**: a possible software-specific realization of generative resource development through productive interactions among independent products, resources, agents and experience; not an adopted runtime, package platform or completion requirement.
 
 ## Current product boundaries and open edges
 
