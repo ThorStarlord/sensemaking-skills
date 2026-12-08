@@ -62,6 +62,34 @@ selection. A shared script change can preserve every authored scene value.
 Read the actual consuming code and actual changed paths to reason about
 intervention scope. For a small decision, direct comparison remains valid.
 
+**Prospective product conceptions (when material).** The optional
+`--design-claim <exact-id>` (repeat 1..8) on `semantic patch-rehearsal`
+and `semantic patch-rehearsal-contrast` exposes the actual candidate-local
+authored records and incident relations inside one explicitly nominated,
+mechanically preflighted co-design pack per candidate. It supports new
+or updated single packs; joint pack sets and code-only candidates are
+outside this initial focused mode. Existing `knowledge-intervention-draft`
+can construct a knowledge-only patch. For example:
+
+```bash
+sensemaking-skills semantic patch-rehearsal-contrast --ref <sha> \
+  --patch-a a.patch --knowledge-proposal-a .sensemaking/knowledge/design.json \
+  --patch-b b.patch --knowledge-proposal-b .sensemaking/knowledge/design.json \
+  --design-claim alt:development-experience \
+  --design-claim goal:provisional-development-judgment --json
+```
+
+Use actual agent-authored candidate packs and exact BASE. The two sides
+retain their own patch/pack identity, preflight, requested record status,
+normalized content and direct incident relation counts/omissions.
+NOT_IN_SELECTED_PACK may still have incident relations; it is not
+global absence. Invalid/unavailable preflight leaves records and
+counts NOT_ASSESSED. Same ID does not establish equivalent conception.
+No candidate is indexed or accepted. Read the actual intended experience,
+conditions and alternatives to make the semantic judgment. Use direct
+source comparison where adequate; do not create a pack merely to compare
+two simple ideas.
+
 **Committed review of retained possibilities (when material).** During a
 committed review, `semantic workspace-review-context --include-candidates`
 evaluates explicit `file:`, `claim:` and `symbol:` references inside authored

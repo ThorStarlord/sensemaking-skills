@@ -427,3 +427,68 @@ def build_candidate_composition_witnesses(
         "omitted_by_kind": omitted_by_kind, "complete_within_scope": not omitted,
     })
     return result
+
+def validate_design_claims(claim_ids: tuple[str, ...]) -> None:
+    if (not 1 <= len(claim_ids) <= 8 or len(set(claim_ids)) != len(claim_ids)
+            or any(not ID_PATTERN.fullmatch(item) for item in claim_ids)):
+        raise ValueError("--design-claim requires 1..8 distinct exact claim IDs")
+
+
+def build_candidate_design_context(
+    path: str, raw: bytes, claim_ids: tuple[str, ...], *,
+    preflight_status: str, limit: int,
+) -> dict[str, Any]:
+    """Inspect one verified proposed pack, never an admitted candidate graph."""
+    validate_design_claims(claim_ids)
+    if not 1 <= limit <= 100:
+        raise ValueError("candidate design context requires limit 1..100")
+    rows = [{"claim_id": claim_id, "record_status": "NOT_ASSESSED", "record": None,
+             "direct_relation_total": None} for claim_id in claim_ids]
+    result: dict[str, Any] = {
+        "selected_pack": path, "proposal_sha256": hashlib.sha256(raw).hexdigest(),
+        "candidate_preflight_status": preflight_status, "nominations": rows,
+        "status": "NOT_ASSESSED", "reason": None, "direct_relations": [],
+        "direct_relation_total": None, "direct_relations_omitted": None,
+        "complete_for_selected_pack_focus": False,
+        "candidate_bytes_indexed": False, "semantic_truth_established": False,
+        "action_authorized": False,
+        "limits": [
+            "Only explicitly nominated records and incident direct relations in one mechanically preflighted proposed pack are projected. No BASE or whole-candidate neighborhood is constructed.",
+            "NOT_IN_SELECTED_PACK is not global absence. A claim can be an endpoint without being authored in this pack. All records and relations are candidate proposals regardless of their declared status.",
+            "Relation rows are ordered by ID and bounded by limit, with exact omission counts. No causal necessity, concept identity across candidates, semantic equivalence, feasibility, ranking or acceptance is established.",
+        ],
+    }
+    if preflight_status != "MECHANICALLY_VALID":
+        result["reason"] = "CANDIDATE_PACK_PREFLIGHT_NOT_VALIDATED"
+        return result
+    try:
+        relations = _normalized_pack_relations(path, raw)
+        data = json.loads(raw.decode("utf-8"))
+        records = {}
+        for item in data["claims"]:
+            claim = read_authored_claim(item, source_ref=f"file:{path}",
+                                        schema_version=data["schema_version"])
+            if claim.id in records:
+                raise ValueError("duplicate candidate claim")
+            records[claim.id] = record_dict(claim)
+    except (ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        result["reason"] = "AUTHORED_DESIGN_PACK_UNAVAILABLE_OR_INVALID"
+        return result
+    counts = dict.fromkeys(claim_ids, 0)
+    selected = []
+    for relation_id, relation in sorted(relations.items()):
+        incident = [item for item in claim_ids if item in (relation["subject"], relation["object"])]
+        if not incident:
+            continue
+        for item in incident:
+            counts[item] += 1
+        selected.append({"relation_id": relation_id, "incident_claim_ids": incident, "record": relation})
+    for row in rows:
+        claim_id = row["claim_id"]
+        row.update({"record_status": "PRESENT_IN_SELECTED_PACK" if claim_id in records else "NOT_IN_SELECTED_PACK",
+                    "record": records.get(claim_id), "direct_relation_total": counts[claim_id]})
+    omitted = max(0, len(selected) - limit)
+    result.update({"status": "PARTIAL" if omitted else "OBSERVED_PROPOSED_DESIGN",
+                   "direct_relations": selected[:limit], "direct_relation_total": len(selected),
+                   "direct_relations_omitted": omitted, "complete_for_selected_pack_focus": not omitted})
+    return result
