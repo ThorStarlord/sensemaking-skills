@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 from contextlib import ExitStack
 import json
+import os
 from pathlib import Path
 import re
 from typing import Any
@@ -17,6 +18,7 @@ from typing import Any
 from .reentry_context import selected_committed_claims
 from .semantic_architecture.source_access import (
     _local_evidence_path, commit_ancestry_status, committed_file_entries,
+    history_has_graft_override, read_committed_blob, require_unredirected_git_environment,
 )
 from .semantic_architecture.worktree_context import guarded_git_text
 
@@ -29,7 +31,8 @@ _LIMITS = (
     "The receipt's declared end_ref identifies the BASE operand, not proof that its assertions describe that revision.",
     "Ancestry and two-tree entry comparison are independent. Missing or shallow history is not a negative ancestry witness.",
     "Only selected receipt references and explicitly nominated claim evidence/authority paths are compared.",
-    "Entry identity compares committed Git object IDs and file modes, not file contents, diff meaning or runtime behavior.",
+    "Entry identity compares literal committed Git object IDs and file modes with replacement objects disabled, not file contents, diff meaning or runtime behavior.",
+    "Ancestry ignores replacement objects and is unavailable under a detected legacy graft override (except identical commit IDs).",
     "Claim comparison uses the same literal pack#ID address. Absence there is not repository-wide removal or relocation evidence.",
     "Unreturned receipt fields, paths beyond the bound, unsupported references, nonregular entries and unavailable source are not assessed.",
     "No automatic selection, re-warrant, current applicability, historical verification, semantic truth or action authorization.",
@@ -40,16 +43,17 @@ def _receipt_anchor(root: Path, target_ref: str, receipt: dict[str, Any]) -> str
     if receipt["validation"] != "VALID" or receipt["projection_status"] != "AVAILABLE":
         return "RECEIPT_NOT_VALIDATED"
     try:
-        entry = committed_file_entries(root, target_ref, (receipt["path"],))[receipt["path"]]
+        entry = committed_file_entries(root, target_ref, (receipt["path"],), literal_objects=True)[receipt["path"]]
         if entry["status"] != "REGULAR_FILE":
             return str(entry["status"])
         oid = entry["git_object"]
-        size = int(guarded_git_text(root, "cat-file", "-s", oid).strip())
+        if oid is None:
+            return "COMMITTED_RECEIPT_NOT_INSPECTABLE"
+        size = int(guarded_git_text(root, "--no-replace-objects", "cat-file", "-s", oid).strip())
         if size > _MAX_RECEIPT_BYTES:
             return "COMMITTED_RECEIPT_EXCEEDS_BOUND"
-        raw = guarded_git_text(root, "cat-file", "blob", oid, errors="strict").encode("utf-8")
-        if len(raw) != size:
-            return "COMMITTED_RECEIPT_NOT_INSPECTABLE"
+        raw = read_committed_blob(root, oid, max_bytes=_MAX_RECEIPT_BYTES)
+        raw.decode("utf-8", "strict")
         return "MATCH" if hashlib.sha256(raw).hexdigest() == receipt["sha256"] else "MISMATCH"
     except (OSError, ValueError, UnicodeError):
         return "NOT_ASSESSED"
@@ -274,6 +278,7 @@ def compare_selected_receipts(
     claims: list[dict[str, Any]],
 ) -> dict[str, Any]:
     """Compose selected receipt, claim and source-entry evidence without an index."""
+    require_unredirected_git_environment("receipt continuation comparison")
     if not isinstance(target_ref, str) or not _COMMIT.fullmatch(target_ref):
         raise ValueError("resume comparison requires an exact target Git HEAD")
     if Path(guarded_git_text(root, "rev-parse", "--show-toplevel").strip()).resolve() != root:
@@ -298,13 +303,13 @@ def compare_selected_receipts(
             result["reason"] = "FINAL_RECEIPT_END_REF_REQUIRED"
             continue
         try:
-            if guarded_git_text(root, "cat-file", "-t", base).strip() != "commit":
+            if guarded_git_text(root, "--no-replace-objects", "cat-file", "-t", base).strip() != "commit":
                 raise ValueError("historical ref is not a commit")
         except (ValueError, OSError):
             result["reason"] = "HISTORICAL_COMMIT_UNAVAILABLE"
             continue
         result["ancestry_status"] = (
-            "SAME_COMMIT" if base == target_ref else commit_ancestry_status(root, base, target_ref)
+            "SAME_COMMIT" if base == target_ref else commit_ancestry_status(root, base, target_ref, literal_objects=True)
         )
         prior_claims: list[dict[str, Any]] = []
         claim_status = "NOT_REQUESTED"
@@ -335,8 +340,8 @@ def compare_selected_receipts(
             "selection_order": "NOMINATED_CLAIM_REFERENCES_THEN_RECEIPT_REFERENCES",
         }
         try:
-            before = committed_file_entries(root, base, selected)
-            after = before if base == target_ref else committed_file_entries(root, target_ref, selected)
+            before = committed_file_entries(root, base, selected, literal_objects=True)
+            after = before if base == target_ref else committed_file_entries(root, target_ref, selected, literal_objects=True)
         except (ValueError, OSError, UnicodeError):
             result["reason"] = "COMMITTED_ENTRY_COMPARISON_UNAVAILABLE"
             continue
@@ -363,6 +368,15 @@ def compare_selected_receipts(
         "action_authorized": False,
         "limits": list(_LIMITS),
     }
+
+
+def _require_indexed_history_compatible(root: Path) -> None:
+    """The existing derived-index builder has a different acquisition contract."""
+    require_unredirected_git_environment("indexed continuation comparison")
+    if ("GIT_REPLACE_REF_BASE" in os.environ
+            or guarded_git_text(root, "replace", "-l").strip()
+            or history_has_graft_override(root)):
+        raise ValueError("indexed continuation comparison unavailable with Git replacements or grafts; use literal receipt and claim evidence")
 
 
 def compare_selected_knowledge(
@@ -410,6 +424,7 @@ def compare_selected_knowledge(
             }
             pairs.append(item)
             try:
+                _require_indexed_history_compatible(root)
                 payload = run_workspace_changes(
                     repo=root, base_ref=base, ref=target,
                     claim_set_focus=identifiers, limit=25,
@@ -420,6 +435,7 @@ def compare_selected_knowledge(
                         "include_goal_capability_evolution": True}
                        if goal_opportunity_focus is not None else {}),
                 )
+                _require_indexed_history_compatible(root)
                 if (payload["workspace_comparison"]["base_ref"] != base
                         or payload["workspace_comparison"]["target_ref"] != target):
                     raise ValueError("indexed comparison operand identity mismatch")
@@ -448,7 +464,7 @@ def compare_selected_knowledge(
         "per_delta_limit": 25, "comparisons": pairs, "skipped_receipts": skipped,
         "semantic_truth_established": False, "action_authorized": False,
         "limits": [
-            "Optional full committed semantic index build/reuse; independent of the no-index literal source comparison.",
+            "Optional full committed semantic index build/reuse; independent of the no-index literal source comparison. Detected Git replacement or graft configurations leave indexed enrichment unassessed; existing cache/source contracts otherwise remain unchanged.",
             "Same nominated ID is compared across the indexed repository, not restricted to its original pack address.",
             "Selected receipt anchors supply operand identities, not proof of chronological continuity or historical correctness.",
             "Union of direct authored neighborhoods only. Changed links and supporting sources invite re-inspection, not automatic invalidation.",

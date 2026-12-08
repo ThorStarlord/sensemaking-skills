@@ -262,9 +262,12 @@ def selected_committed_claims(
         AUTHORITY_KINDS, CLAIM_KINDS, EPISTEMIC_STATES, ID_PATTERN,
         V2_CLAIM_KINDS, read_authored_claim,
     )
-    from .semantic_architecture.source_access import committed_regular_file_status
+    from .semantic_architecture.source_access import (
+        committed_file_entries, read_committed_blob, require_unredirected_git_environment,
+    )
     from .semantic_architecture.worktree_context import guarded_git_text
 
+    require_unredirected_git_environment("committed claim continuation")
     if not 1 <= len(addresses) <= _MAX_SELECTED or len(set(addresses)) != len(addresses):
         raise ValueError("select 1..5 distinct committed pack#claim addresses")
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
@@ -279,28 +282,29 @@ def selected_committed_claims(
             raise ValueError("resume-claim must name .sensemaking/knowledge/PACK.json#CLAIM_ID")
         parsed.append((path, identifier))
 
+    entries = committed_file_entries(
+        target, revision, tuple(dict.fromkeys(path for path, _ in parsed)), literal_objects=True,
+    )
     packs: dict[str, tuple[str, str | None, str | None, dict | None]] = {}
     result = []
     for path, identifier in parsed:
         if path not in packs:
-            status = committed_regular_file_status(target, revision, path)
+            entry = entries[path]
+            status = entry["status"]
             oid = digest = None
             data = None
             if status == "REGULAR_FILE":
-                oid = guarded_git_text(target, "rev-parse", f"{revision}:{path}").strip()
-                if not re.fullmatch(r"[0-9a-f]{40}", oid):
+                oid = entry["git_object"]
+                if oid is None:
                     raise ValueError("cannot establish committed pack blob identity")
-                size = int(guarded_git_text(target, "cat-file", "-s", oid).strip())
+                size = int(guarded_git_text(target, "--no-replace-objects", "cat-file", "-s", oid).strip())
                 if size > _MAX_CLAIM_PACK_BYTES:
                     status = "PACK_EXCEEDS_BOUND"
                 else:
                     try:
-                        raw = guarded_git_text(target, "cat-file", "blob", oid, errors="strict")
-                        encoded = raw.encode("utf-8")
-                        if len(encoded) != size:
-                            raise ValueError("committed pack byte length mismatch")
-                        digest = hashlib.sha256(encoded).hexdigest()
-                        data = json.loads(raw)
+                        raw = read_committed_blob(target, oid, max_bytes=_MAX_CLAIM_PACK_BYTES)
+                        digest = hashlib.sha256(raw).hexdigest()
+                        data = json.loads(raw.decode("utf-8", "strict"))
                         if (not isinstance(data, dict)
                                 or set(data) != {"schema_version", "claims", "relations"}
                                 or type(data["schema_version"]) is not int
@@ -361,9 +365,12 @@ def selected_committed_sources(target: Path, addresses: tuple[str, ...]) -> dict
     No working-tree source, checkout conversion, automatic retrieval, semantic
     validation or authority. Refuse an incomplete requested capture.
     """
-    from .semantic_architecture.source_access import committed_file_entries, read_committed_blob
+    from .semantic_architecture.source_access import (
+        committed_file_entries, read_committed_blob, require_unredirected_git_environment,
+    )
     from .semantic_architecture.worktree_context import guarded_git_text
 
+    require_unredirected_git_environment("committed source continuation")
     if not 1 <= len(addresses) <= _MAX_SELECTED or len(set(addresses)) != len(addresses):
         raise ValueError("select 1..5 distinct committed source COMMIT:PATH addresses")
     if Path(guarded_git_text(target, "rev-parse", "--show-toplevel").strip()).resolve() != target:

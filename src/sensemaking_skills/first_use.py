@@ -1066,6 +1066,9 @@ def prepare_handoff(
     output_dir = Path(output).expanduser().resolve()
     if output_dir.exists() and not output_dir.is_dir():
         raise ValueError(f"output path is not a directory: {output_dir}")
+    if resume_from or resume_claims or resume_sources:
+        from .semantic_architecture.source_access import require_unredirected_git_environment
+        require_unredirected_git_environment("returning handoff")
     skill = _select_skill(
         target,
         harness=harness,
@@ -1132,7 +1135,7 @@ def prepare_handoff(
         "semantic_truth_established": False,
         "action_authorized": False,
         "limits": list(_LIMITS) + ([
-            "Selected claims are bounded authored records from explicit regular pack paths at sampled target HEAD; no working-tree bytes or derived index. Pack-wide and cross-pack admission, cited evidence, relevance, semantic currentness and authority are not verified.",
+            "Selected claims are bounded authored records from verified literal regular pack blobs at sampled target HEAD; replacement objects, working-tree bytes and derived indexes are not used. Pack-wide and cross-pack admission, cited evidence, relevance, semantic currentness and authority are not verified.",
         ] if resume_claims else []) + ([
             "Explicit package-source selection is not harness installation or native loading. The legacy installed_skill field identifies the selected source in this mode; its digest describes the available entry tree, not a verified commit or loaded bytes.",
         ] if package_skill else []) + (continuity["revision_comparison"]["limits"] if compare_resume else [])
