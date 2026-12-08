@@ -896,19 +896,21 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   default=Path("."), show_default=True)
     @click.option("--ref", default="HEAD", show_default=True, help="Exact committed source revision")
     @click.option("--base-ref", default=None, help="Optional committed revision for paired route evidence")
-    @click.option("--from-path", required=True, help="Repository-relative starting Python file")
-    @click.option("--to-path", required=True, help="Repository-relative destination Python file")
+    @click.option("--from-path", required=True, help="Repository-relative starting Python file or package.json")
+    @click.option("--to-path", required=True, help="Repository-relative destination Python file or package.json")
+    @click.option("--manifest-path", "manifest_paths", multiple=True,
+                  help="Package route only: nominate additional committed package.json files (endpoints included)")
     @click.option("--avoid-edge", nargs=2, default=None,
-                  help="Single-ref only: exclude one directed Python path pair from traversal")
+                  help="Single-ref only: exclude one directed source path pair from traversal")
     @click.option("--max-hops", type=click.IntRange(1, 6), default=6, show_default=True)
     @click.option("--max-files", type=click.IntRange(1, 250), default=80, show_default=True)
     @click.option("--json", "output_json", is_flag=True)
     def semantic_source_route(
         repo_dir: Path, ref: str, base_ref: str | None, from_path: str, to_path: str,
         max_hops: int, max_files: int, output_json: bool,
-        avoid_edge: tuple[str, str] | None,
+        avoid_edge: tuple[str, str] | None, manifest_paths: tuple[str, ...],
     ) -> None:
-        """Find or compare bounded source-qualified Python import-candidate routes."""
+        """Find bounded Python import or explicit package declaration routes."""
         from .semantic_architecture.source_relationships import (
             build_source_route, build_source_route_comparison,
         )
@@ -919,6 +921,22 @@ def register_semantic_commands(root_cli: click.Group) -> None:
 
         try:
             _validate_ref_text(ref)
+            package_route = from_path.split("/")[-1] == "package.json" and to_path.split("/")[-1] == "package.json"
+            if manifest_paths and not package_route:
+                raise ValueError("--manifest-path requires two package.json endpoints")
+            if package_route:
+                from .semantic_architecture.package_routes import build_package_route
+
+                if base_ref is not None:
+                    raise ValueError("package routes support single-ref inspection only")
+                root = _checkout_root(repo_dir.resolve())
+                sha = _resolve_commit(root, ref, literal_objects=True)
+                payload = build_package_route(
+                    root, sha, from_path, to_path, manifest_paths=manifest_paths,
+                    max_hops=max_hops, max_files=max_files, avoid_edge=avoid_edge,
+                )
+                _emit(payload, output_json=output_json)
+                return
             if base_ref is not None:
                 if avoid_edge is not None:
                     raise ValueError("--avoid-edge is supported only for single-ref source-route")

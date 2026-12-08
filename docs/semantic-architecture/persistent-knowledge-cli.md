@@ -3702,6 +3702,49 @@ Git adapter contract. The Campaign capability bridge imports its query dependenc
 when consuming reviewed routes. This separation does not establish complete
 runtime dependency closure or change cache, source or authorization contracts.
 
+### Package declaration routes
+
+Use the same existing single-ref command when both endpoints are literal
+repository-relative `package.json` files. For example:
+
+```bash
+sensemaking-skills semantic source-route --repo . --ref HEAD \
+  --from-path packages/client/ui/package.json \
+  --to-path packages/api/gateway/package.json \
+  --manifest-path packages/home/activity/package.json \
+  --manifest-path packages/api/session-controller/package.json --json
+```
+
+The two endpoints are automatically included; repeat `--manifest-path` for
+other explicitly selected manifests. `--max-files` bounds the entire distinct
+scope including the endpoints (default 80, maximum 250); `--max-hops` bounds
+search (default 6, range 1..6). Every nominated file must be a regular committed
+blob within 128 KiB and parse as a supported JSON manifest with a literal name.
+The reader verifies each blob identity; dirty bytes and Git replacement objects
+are not used. Identical duplicate JSON values are counted; conflicting duplicates,
+invalid manifests, missing paths and nonregular entries refuse the inquiry.
+
+A bare `workspace:*`, `workspace:^` or `workspace:~` declaration in dependencies,
+devDependencies, peerDependencies or optionalDependencies can link to exactly one
+matching declared package name **within the selected scope**. Other workspace
+specifiers are counted but not interpreted. Duplicate names withhold those
+candidate links; missing names remain outside scope. The output retains all
+observed field roles of each witnessed pair, each selected manifest's Git object
+and SHA-256, counts of matched/out-of-scope/ambiguous/unsupported declarations,
+and ambiguous names. One shortest in-scope witness is returned as
+`DECLARED_CANDIDATE_ROUTE_FOUND`; a missing witness is `NOT_ASSESSED`. To
+look for another witness, pass `--avoid-edge FROM_MANIFEST TO_MANIFEST` for
+one matched directed pair. This changes traversal only, not the source.
+`--base-ref` and candidate-rehearsal routes remain Python-only.
+
+Neither a dependency declaration nor its field role establishes an actual
+import, runtime dependency or installation. Workspace membership, version
+compatibility, alias/relative workspace resolution, lockfiles, optional peer
+metadata, conditional exports, package-manager overrides and runtime service
+composition remain unassessed. Follow the original implementation and receiving
+contract before choosing a change. This mode never builds, installs, runs or
+mutates the target. See the [actual Superagent package case](../normal-use/2026-12-08-substantive-package-architectural-reasoning.md).
+
 ### Compare architectural source routes across commits
 
 ```bash
