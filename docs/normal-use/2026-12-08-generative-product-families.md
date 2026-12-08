@@ -2,6 +2,8 @@
 
 **Standing:** owner-delegated continuation, 2026-12-08, from [generative domain architecture](2026-12-08-generative-domain-architecture.md) and [Generative Resource Development](../generative-resource-development.md). A bounded developmental construction outside the cognitive core, not an adopted product-family strategy, shared engine, release, or Level-4 change.
 
+**Subsequent evolution:** the first two prototypes and evidence below are historical at Atlas #106's initial candidate. The [four-product evolution workpiece](2026-12-08-generative-product-family-evolution.md) records the subsequent realization of Oathforged and The Far Lantern, common-resource evolution, 19 focused tests and four browser journeys. The standing of the original results is preserved.
+
 ## 1. The intellectual object
 
 A **Generative Product Family** is a collection of independently valuable product conceptions whose development may be enabled by a common, evolving repertoire of intellectual and executable domain resources, without collapsing their distinctive governing experiences into one product. A family is constituted by a productive developmental relationship, not merely shared branding, source dependencies, configurable modes or a common feature list.
