@@ -79,7 +79,12 @@ existing optional `semantic method context --question "<current decision>"
 --repo . --ref HEAD --json` returns authored method candidates with their
 scope, conditions, claim ceiling, counterevidence and original outcome. The
 same method section can be requested alongside `product-outline` with
-`--method-question "<current decision>"` when comparing proposed futures. Its
+`--method-question "<current decision>"` when comparing proposed futures.
+On a source version supporting `--index-dir` for direct method context,
+select the same private out-of-checkout cache with that option or a
+session-level `SENSEMAKING_INDEX_DIR` value; confirm the actual path and
+revision in `workspace_index`. On older versions check command help and
+use an available indexed or direct-source route instead. Its
 `applicability_to_present_task` is `NOT_ESTABLISHED`; inspect the original
 sources, current authority and contrary evidence before applying, adapting or
 rejecting a candidate. Where the method choice has an observable expected

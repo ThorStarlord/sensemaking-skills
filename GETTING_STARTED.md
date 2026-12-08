@@ -542,8 +542,17 @@ unset SENSEMAKING_INDEX_DIR
 ```
 
 The same setting is used by `semantic workspace-changes`,
-`semantic workspace-review-context`, `semantic verification-plan` and
-the optional method precedents requested by `workspace-query`.
+`semantic workspace-review-context`, `semantic verification-plan`,
+`semantic method context` and the optional method precedents requested
+by `workspace-query`. A returning agent can consult relevant lessons
+directly without leaving the chosen operating environment:
+
+```bash
+sensemaking-skills semantic method context --question "Which prior lesson applies to this decision?" --json
+```
+
+Set the environment value first as shown above (or pass an explicit
+`--index-dir`).
 An explicit `--index-dir` overrides it for that command. With neither
 setting, the ordinary platform-specific default is unchanged. Set the
 variable in the shell or process that actually launches the coding agent;

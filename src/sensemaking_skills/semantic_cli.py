@@ -1623,6 +1623,9 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Current Git worktree; source-pinned knowledge is indexed outside it")
     @click.option("--ref", default="HEAD", show_default=True,
                   help="Exact committed source revision (default: HEAD)")
+    @click.option("--index-dir", "index_dir", type=click.Path(path_type=Path), default=None,
+                  envvar="SENSEMAKING_INDEX_DIR", show_envvar=True,
+                  help="Derived cache directory outside the checkout (default: per-user cache)")
     @click.option("--limit", type=click.IntRange(1, 25), default=8,
                   help="Maximum explicit candidates per precedent family to inspect")
     @click.option("--include-trials", is_flag=True,
@@ -1631,7 +1634,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     def semantic_method_context(
         question: str, source_paths: tuple[str, ...], repo_dir: Path,
         ref: str, limit: int, include_trials: bool, output_json: bool,
-        nominated_lesson_ids: tuple[str, ...],
+        nominated_lesson_ids: tuple[str, ...], index_dir: Path | None,
     ) -> None:
         """Read candidate procedures and later cited episodes before an agent decision.
 
@@ -1644,7 +1647,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             payload = run_method_context(
                 repo=repo_dir, ref=ref, question=question, limit=limit,
                 source_paths=source_paths, include_trials=include_trials,
-                nominated_lesson_ids=nominated_lesson_ids,
+                nominated_lesson_ids=nominated_lesson_ids, index_dir=index_dir,
             )
         except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
             raise click.ClickException(str(exc)) from exc
