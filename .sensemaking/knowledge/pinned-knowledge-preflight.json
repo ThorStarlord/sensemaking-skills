@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "cap:pinned-knowledge-proposal-validation",
+      "kind": "capability",
+      "statement": "Knowledge proposal preflight uses the sampled literal committed HEAD for other packs, compares against selected working-file drafts, identifies checked proposal bytes by SHA-256, and refuses observed changes to HEAD, selected draft digests or tracked-path membership before success. Detached patch rehearsal checks that preflight identifies its candidate bytes.",
+      "epistemic_status": "observed",
+      "authority_kind": "code",
+      "authority_ref": "src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:tests/test_pinned_knowledge_preflight.py"
+      ],
+      "attributes": {
+        "scope": "Single and joint scoped preflight, detached destination and candidate-rehearsal consumer; no atomic live-worktree snapshot or whole-build equivalence.",
+        "claim_ceiling": "Bounded source-overlay CLI tests; replacement and movement cases injected in disposable repositories. No independent agent or complete original checkout exercise."
+      }
+    },
+    {
+      "id": "decision:pinned-proposal-authority-and-operand",
+      "kind": "decision",
+      "statement": "Retain the existing reviewed-BASE and working-proposal separation; pin immutable literal Git source for the BASE, recheck selected live operands before success, and compare the returned proposal identity at the receiving rehearsal boundary. Do not replace scoped preflight with a mandatory whole-commit build or pretend the live overlay is transactional.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/adr/0031-persistent-semantic-stewardship.md",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/semantic_architecture/source_access.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:tests/test_pinned_knowledge_preflight.py"
+      ],
+      "attributes": {
+        "scope": "Delegated in-scope design choice, not a new product thesis or acceptance authority.",
+        "staleness_condition": "Reinspect if other pack reads, Git routing, candidate operand identities or the validation/build boundary change."
+      }
+    },
+    {
+      "id": "observation:proposal-mixed-identity-20261208",
+      "kind": "observation",
+      "statement": "At source basis 896c5c8, controlled Git replacement and mid-inspection HEAD movement each let the original proposal-check return exit 0 while reporting the original commit and accepting a relationship to a substitute pack. Corrected CLI checks refused the substitute endpoint and detected HEAD, selected proposal and tracked-path changes; the rehearsal consumer refused an injected wrong digest.",
+      "epistemic_status": "observed",
+      "authority_kind": "test",
+      "authority_ref": "tests/test_pinned_knowledge_preflight.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:tests/test_pinned_knowledge_preflight.py"
+      ],
+      "attributes": {
+        "scope": "Disposable repository reproductions and bounded regression suite; not spontaneous field failures."
+      }
+    },
+    {
+      "id": "lesson:source-identity-must-govern-validation",
+      "kind": "lesson",
+      "statement": "When validation joins a committed authority with live draft operands, record identity is insufficient unless it controls acquisition and the receiver checks the same operand. Pin committed reads to the sampled literal revision; recheck the live scope and bind checked draft identity at the consuming boundary. Still treat live evidence as non-atomic and mechanical validity as distinct from semantic acceptance.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-08-trusted-semantic-knowledge-evolution.md",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py",
+        "file:tests/test_pinned_knowledge_preflight.py"
+      ],
+      "attributes": {
+        "scope": "Conditional design lesson for mixed committed/live validation and producer-consumer handoffs, not proof of independent learning.",
+        "counterevidence": "An immutable single-source operation or a full committed build may already provide the needed identity; avoid adding unnecessary live-overlay machinery."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:pinned-proposal-serves-continuity",
+      "subject": "cap:pinned-knowledge-proposal-validation",
+      "predicate": "serves_goal",
+      "object": "goal:r4-semantic-continuity",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:pinned-proposal-selected-design",
+      "subject": "cap:pinned-knowledge-proposal-validation",
+      "predicate": "decided_by",
+      "object": "decision:pinned-proposal-authority-and-operand",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    },
+    {
+      "id": "rel:pinned-proposal-prior-contract",
+      "subject": "decision:pinned-proposal-authority-and-operand",
+      "predicate": "references",
+      "object": "decision:proposal-check-file-scoped-source-contract",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/semantic_architecture/stewardship_validation.py"
+      ]
+    },
+    {
+      "id": "rel:pinned-proposal-observation",
+      "subject": "observation:proposal-mixed-identity-20261208",
+      "predicate": "references",
+      "object": "cap:pinned-knowledge-proposal-validation",
+      "epistemic_status": "observed",
+      "evidence_refs": [
+        "file:tests/test_pinned_knowledge_preflight.py"
+      ]
+    },
+    {
+      "id": "rel:pinned-proposal-retained-lesson",
+      "subject": "lesson:source-identity-must-govern-validation",
+      "predicate": "learned_from",
+      "object": "observation:proposal-mixed-identity-20261208",
+      "epistemic_status": "declared",
+      "evidence_refs": [
+        "file:tests/test_pinned_knowledge_preflight.py",
+        "file:src/sensemaking_skills/patch_rehearsal.py"
+      ]
+    }
+  ]
+}
