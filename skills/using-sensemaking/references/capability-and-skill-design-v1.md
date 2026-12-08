@@ -267,6 +267,10 @@ Map actual transformations supported by present resources. Distinguish a genuine
 
 Use current sources and actual recurring intent. An important new capability may warrant construction before a new failure, provided the mechanism and value are concrete. Mark speculative routes as such; do not convert the possibility landscape to a backlog.
 
+### Develop and transfer generative resources
+
+When a consequential opportunity concerns the means of future accomplishment, use [Generative Resource Intelligence](generative-resource-intelligence-v1.md). Reconstruct an actual productive relation, vary its receiving conditions, and discriminate what should transfer: a mechanism, an explanatory distinction, an exemplar, a generative construction means, or nothing. Develop the missing means only where it improves worthwhile work. This is a complementary intellectual instrument with a source-grounded worked contrast, not a new mandatory stage or Skill.
+
 ### Construct an operative composition
 
 Make a small but rich model of a complete accomplishment. Specify at least one consequential exchange in its actual meaning. For example:
