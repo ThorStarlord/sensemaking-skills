@@ -87,6 +87,8 @@ ADR says so - see `research/control-model-research-agenda.md`).
 
 ## Exploratory possibilities (not adopted strategy)
 
+[Generative Resource Development](generative-resource-development.md) — prospective domain-general conceptual foundations and candidate strategic extension; includes resource relations, six forms of generativity and rival roles for Sensemaking. Owner-authorized documentation, not a Level-4 revision or mandatory realization requirement.
+
 [Software package ecosystem opportunity landscape](explorations/software-package-ecosystem-opportunity-landscape.md) — owner-authorized retention of seven alternative conceptions, including an expanded generative software ecosystem. No package architecture, implementation or strategy revision is adopted.
 
 ## Historical or compatibility (read for context only)

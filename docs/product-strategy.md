@@ -181,6 +181,16 @@ A minimal shared cognitive ontology admits domain-specific extensions. Cognitive
 
 **Evidence ceiling:** no independent proof currently establishes a domain-general improvement, longitudinal transfer, causal benefit of integration, cross-host identity continuity, automatic self-improvement or superiority to capable direct agents using ordinary memory and specialist Skills.
 
+### Generative Resource Development — prospective strategic extension (2026-12-08)
+
+Beyond reciprocal domain and cognitive development, sustained productive activity may generate reusable intellectual, technical and generative resources that expand the possibilities of future development.
+
+**Generative Resource Development** concerns the discovery, construction, adaptation, composition, transfer and continuing improvement of such resources through consequential activity. In software development, this may take the form of a **Generative Software Ecosystem**, in which independently valuable products, cognitive resources, executable capabilities, generative mechanisms and developmental experience interact to expand future productive capacity.
+
+Sensemaking may contribute through understanding, discovery, evaluation, strategic judgment, generative construction and learning. The objective is not accumulating packages or creating a universal execution platform, but developing productive relationships between resources, intelligent agents and worthwhile endeavors. Ordinary existing libraries, direct construction and selective non-reuse remain credible alternatives. Independent executable packages remain outside the cognitive core.
+
+**Standing:** the owner authorized documentation of this prospective extension, not a new Level-4 thesis, selected ecosystem architecture, empirical capability, mandatory implementation or package-platform build. The ratified purpose and reciprocal value-creation model in ADRs 0037/0038, current boundary in ADR 0029, and first coherent realization target remain unchanged. See [Generative Resource Development](generative-resource-development.md) and the [software package ecosystem exploration](explorations/software-package-ecosystem-opportunity-landscape.md) for the conceptual model, alternatives and unassessed hypotheses.
+
 ## 6. Positioning and boundary
 
 **Long-term identity:** cognitive-development substrate for Long-Horizon Adaptive Strategic Development, not a separate agent, foundation model, universal runtime or execution platform. **Present implemented scope:** source-grounded repository knowledge, prospective reasoning, specialized Skills and bounded engineering/Campaign support. ADR 0029 remains the controlling **current external product boundary**, while ADR 0038 governs intended purpose and preserves the domain-general foundations of ADR 0037.
