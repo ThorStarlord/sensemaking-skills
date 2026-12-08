@@ -59,7 +59,7 @@ import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import List, Mapping, Sequence, Tuple
+from typing import Callable, List, Mapping, Sequence, Tuple
 
 import yaml
 
@@ -545,11 +545,13 @@ def _classify_install(
 
 def _publish_skill_tree(
     src_skill: Path, dest_skill: Path, *, replace_allowed: bool,
+    on_published: Callable[[], None] | None = None,
 ) -> str:
     """Stage verified replacement bytes before moving the old installed tree.
 
-    Renames stay in the destination filesystem. This protects ordinary copy
-    and publication errors, not concurrent installers or process/power loss.
+    An optional install-record checkpoint runs before discarding the previous
+    tree. Renames stay in the destination filesystem. This protects ordinary
+    copy and publication errors, not concurrent installers or process/power loss.
     If rollback cannot restore the old name, retain the recovery directory.
     Return a warning only when publication succeeded but cleanup failed.
     """
@@ -571,6 +573,7 @@ def _publish_skill_tree(
     staging = Path(tempfile.mkdtemp(prefix=".sensemaking-skill-stage-", dir=dest_skill.parent))
     candidate = staging / "replacement"
     previous = staging / "previous"
+    published = False
     try:
         # Preserve any links introduced after the source observation so the
         # staged regular-tree check can reject them rather than copying through.
@@ -587,16 +590,30 @@ def _publish_skill_tree(
         if had_previous:
             dest_skill.rename(previous)
         candidate.rename(dest_skill)
+        published = True
+        if on_published is not None:
+            on_published()
     except BaseException as exc:
-        if previous.exists():
+        if published or previous.exists():
             try:
-                if dest_skill.exists() or _is_link_like(dest_skill):
-                    raise OSError("destination name is occupied")
-                previous.rename(dest_skill)
+                if published:
+                    # Withdraw only the unchanged tree just published. Never
+                    # discard edits or an unexpected replacement at its name.
+                    if (_is_link_like(dest_skill)
+                            or _skill_tree_fingerprint(dest_skill) != source_fingerprint):
+                        raise OSError("published Skill changed before rollback; inspect it")
+                    dest_skill.rename(candidate)
+                if previous.exists():
+                    if dest_skill.exists() or _is_link_like(dest_skill):
+                        raise OSError("destination name is occupied")
+                    previous.rename(dest_skill)
             except BaseException as rollback:
+                action = ("restore the previous Skill" if had_previous
+                          else "withdraw the newly published Skill")
+                recovery = previous if previous.exists() else staging
                 message = (
-                    f"could not restore the previous Skill ({rollback}); "
-                    f"preserved recovery directory: {previous}; original error: {exc}"
+                    f"could not {action} ({rollback}); "
+                    f"preserved recovery directory: {recovery}; original error: {exc}"
                 )
                 # In particular, never delete a backup after a failed restore.
                 if not isinstance(rollback, Exception):
@@ -613,6 +630,9 @@ def _publish_skill_tree(
             if isinstance(exc, Exception):
                 raise OSError(f"{exc}; {message}") from exc
             exc.add_note(message)
+        if published and isinstance(exc, Exception):
+            restored = "previous Skill restored" if had_previous else "new Skill withdrawn"
+            raise OSError(f"{exc}; {restored}") from exc
         raise
 
     try:
@@ -633,6 +653,7 @@ def _copy_skill_tree(
     recorded: Mapping | None = None,
     classified: Tuple[str, Mapping | None] | None = None,
     history_checked: bool = False,
+    on_published: Callable[[], None] | None = None,
 ) -> Tuple[bool, str]:
     """Copy one Skill tree, classifying a divergent copy against its record.
 
@@ -643,6 +664,8 @@ def _copy_skill_tree(
     changes the wording for an ``unrecorded`` copy. ``update`` replaces only an
     ``outdated`` or ``historical`` copy; ``force`` replaces any divergent copy.
     Without a record or classification this is :func:`copy_skill`.
+    An optional checkpoint records verified current or newly published bytes;
+    a publication failure rolls back the newly published tree.
     """
     src_skill = src_skill_dir / skill_name
     dest_skill = dest_skills_dir / skill_name
@@ -659,6 +682,11 @@ def _copy_skill_tree(
     else:
         state, match = classified
     if state == "current":
+        if not dry_run and on_published is not None:
+            try:
+                on_published()
+            except OSError as exc:
+                return False, f"Could not record current Skill {skill_name}: {exc}"
         return True, f"Current (already matches packaged version): {skill_name}"
 
     version = _recorded_version(recorded)
@@ -709,7 +737,9 @@ def _copy_skill_tree(
         return True, f"[DRY-RUN] {action} {src_skill} -> {dest_skill}"
 
     try:
-        warning = _publish_skill_tree(src_skill, dest_skill, replace_allowed=replace_allowed)
+        warning = _publish_skill_tree(
+            src_skill, dest_skill, replace_allowed=replace_allowed, on_published=on_published,
+        )
         if state == "outdated":
             return True, (
                 f"Updated {skill_name} -> {dest_skill} "
@@ -737,8 +767,9 @@ def _refresh_record_entry(
 ) -> bool:
     """Record a destination tree that now equals its packaged source.
 
-    Returns True when the entry changed. Nothing is recorded unless the copy is
-    byte-identical to the source tree, so a record never vouches for bytes that
+    Returns True when the entry changed; raises OSError if the tree cannot be
+    verified. Nothing is recorded unless the copy is byte-identical to the
+    source tree, so a record never vouches for bytes that
     setup-skills did not ship. ``action`` says how the recorded digest was
     established (``installed``, ``replaced`` or ``verified`` for a copy that
     already matched); an entry whose digest, version, source and source commit
@@ -748,10 +779,10 @@ def _refresh_record_entry(
     inferred; otherwise the entry has no such key.
     """
     if _is_link_like(dest_skill):
-        return False
+        raise OSError("cannot record a linked Skill tree")
     dest_fingerprint = _skill_tree_fingerprint(dest_skill)
     if not dest_fingerprint or dest_fingerprint != _skill_tree_fingerprint(src_skill):
-        return False
+        raise OSError("cannot record Skill bytes that do not match the source")
     digest = _tree_digest(dest_fingerprint)
     previous = entries.get(skill_name)
     if (
@@ -970,8 +1001,9 @@ def setup_skill_profile(
     them in the destination's install record and, from a Git checkout, copies
     without a record that equal a committed version of their Skill; changed or
     other unrecorded copies still need ``force``. Outside dry-run, each root's
-    install record is refreshed for every selected Skill that ends identical
-    to its source.
+    install record is checkpointed for every selected Skill that ends identical
+    to its source. For a usable or absent record, publication is not complete
+    until the checkpoint succeeds; ordinary failure attempts per-Skill rollback.
     """
     try:
         package_skills_dir = get_package_skills_dir()
@@ -1038,8 +1070,6 @@ def setup_skill_profile(
                     "is ignored and left unchanged; divergent copies count as "
                     "unrecorded. Remove it to start a new record."
                 )
-            record_changed = False
-
             for skill_name in selected:
                 src_skill = package_skills_dir / skill_name
                 dest_skill = dest_dir / skill_name
@@ -1047,6 +1077,27 @@ def setup_skill_profile(
                 before, match = _classify_install(
                     src_skill, dest_skill, recorded, history
                 )
+                action = {"missing": "installed", "current": "verified"}.get(
+                    before, "replaced"
+                )
+
+                def checkpoint() -> None:
+                    # Work on a copy; a failed atomic record write must not
+                    # leak an entry into a later Skill's successful checkpoint.
+                    updated = dict(records)
+                    if _refresh_record_entry(
+                        updated, skill_name, src_skill, dest_skill,
+                        action=action, source_kind=source_kind, source_commit=source_commit,
+                    ):
+                        try:
+                            _write_install_record(dest_dir, updated)
+                        except OSError as exc:
+                            raise OSError(
+                                f"install record not updated ({exc}); retry with the same source "
+                                "after resolving the record-write error"
+                            ) from exc
+                        records.update(updated)
+
                 success, message = _copy_skill_tree(
                     package_skills_dir,
                     dest_dir,
@@ -1057,6 +1108,7 @@ def setup_skill_profile(
                     recorded=recorded,
                     classified=(before, match),
                     history_checked=history is not None,
+                    on_published=checkpoint if record_problem is None else None,
                 )
                 symbol = "+" if success else "x"
                 print(f"  [{symbol}] {message}")
@@ -1067,33 +1119,9 @@ def setup_skill_profile(
                     allowed = force or (update and before in _REPLACEABLE_BY_UPDATE)
                     if before in refused and not allowed:
                         refused[before] += 1
-                elif not dry_run and record_problem is None:
-                    action = {"missing": "installed", "current": "verified"}.get(
-                        before, "replaced"
-                    )
-                    if _refresh_record_entry(
-                        records,
-                        skill_name,
-                        src_skill,
-                        dest_skill,
-                        action=action,
-                        source_kind=source_kind,
-                        source_commit=source_commit,
-                    ):
-                        record_changed = True
 
-            if record_changed:
-                try:
-                    _write_install_record(dest_dir, records)
-                except OSError as exc:
-                    print(
-                        f"  [!] Install record not updated ({type(exc).__name__}: {exc}); "
-                        "any earlier record is unchanged, and this run's copies are "
-                        "not recorded."
-                    )
-                else:
-                    if verbose:
-                        print(f"  Install record: {dest_dir / INSTALL_RECORD_NAME}")
+            if verbose and not dry_run and record_problem is None and records:
+                print(f"  Install record: {dest_dir / INSTALL_RECORD_NAME}")
 
             _report_workflow_availability(
                 dest_dir,

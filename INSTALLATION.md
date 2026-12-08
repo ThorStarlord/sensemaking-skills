@@ -171,15 +171,28 @@ start a new one.
 stages and verifies the packaged bytes in a unique hidden
 `.sensemaking-skill-stage-*` directory under the destination root. The
 previous directory is not moved until the replacement is complete and the
-destination is rechecked. If publication fails after moving the previous
-directory, setup attempts to restore its original name. If restoration
-fails, it reports the preserved `previous` directory; never delete that
-directory until you have recovered any required files. Close the harness
-and other installers, inspect both the named Skill directory and recovery
-directory, and restore the previous directory to its original name only
-when that name is unoccupied. Then rerun `setup-skills --dry-run` to inspect
-the result. If publication succeeds but cleanup fails, setup reports the
-leftover staging directory separately.
+destination is rechecked. For a usable or absent install record, the
+installer checkpoints the verified Skill's entry atomically before
+discarding the backup. If the checkpoint fails, setup reports failure
+(exit 1), withdraws the newly installed tree or attempts to restore the
+previous tree, and preserves the old record. Other Skills may still
+succeed and be checkpointed individually. A current, already identical
+tree is not removed if recording it fails. After resolving the record
+write error, retry with the same intended source and `--update`; no
+`--force` is needed merely because the checkpoint failed and rollback
+succeeded. The existing unreadable/unknown-format record fallback above
+is unchanged and does not establish managed upgrade provenance.
+
+If publication or rollback cannot restore the original name, setup reports
+the preserved recovery directory. Never delete that directory until you
+have recovered any required files. Close the harness and other installers,
+inspect both the named Skill directory and the recovery directory (including
+any `previous` and `replacement` trees), and restore the previous directory
+to its original name only when that name is unoccupied. Rollback refuses to
+withdraw a published tree whose bytes have changed. Then rerun
+`setup-skills --dry-run` to inspect the result. If publication and the
+checkpoint succeed but cleanup fails, setup reports the leftover staging
+directory separately.
 
 This is per-Skill recovery for ordinary filesystem errors, not atomic
 replacement of an entire profile, a crash-proof transaction, locking or a
