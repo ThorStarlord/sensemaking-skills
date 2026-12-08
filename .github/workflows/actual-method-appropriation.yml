@@ -1,0 +1,92 @@
+name: Actual direct method appropriation (execution branch only)
+on:
+  push:
+    branches: [claude/actual-method-appropriation-20261207]
+permissions:
+  contents: read
+jobs:
+  actual-use:
+    if: github.ref == 'refs/heads/claude/actual-method-appropriation-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SOURCE: "bd80b0df0f7ba4b1c1c5ef0a74051711e812f15d"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Consult the actual prior method with the selected operating condition
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python -m pip install -e .
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          source=os.environ["SOURCE"]
+          root=Path.cwd().resolve()
+          out=Path(os.environ["RUNNER_TEMP"])/"direct-method"
+          out.mkdir(mode=0o700)
+          index=out/"session-index"
+          override=out/"explicit-index"
+          default=out/"default-cache"
+          for p in (index,override,default): p.mkdir(mode=0o700)
+          env={**os.environ,"SENSEMAKING_INDEX_DIR":str(index),"XDG_CACHE_HOME":str(default)}
+          question="When can relocated or reused evidence establish exact committed source identity for a consequential method choice?"
+          lesson="lesson:conditional-method-2026-12-04-evidence-identity-adaptation"
+          observation="observation:method-episode-2026-12-04-evidence-identity-adaptation"
+          pack=json.loads(Path(".sensemaking/knowledge/method-evidence-identity-adaptation.json").read_bytes())
+          claim=next(c for c in pack["claims"] if c["id"]==lesson)
+          def call(name,*args,custom_env=env):
+              raw=subprocess.check_output(["sensemaking-skills","semantic",*args,"--repo",".","--ref",source,"--json"],env=custom_env)
+              (out/(name+".json")).write_bytes(raw)
+              return json.loads(raw)
+          def check(data,location,state):
+              assert data["code"]=="SEMANTIC_METHOD_CONTEXT"
+              assert data["target_ref"]==source
+              row=data["workspace_index"]
+              assert row["indexed_ref"]==source and row["index_state"]==state
+              path=Path(row["index_path"])
+              assert path.is_relative_to(location) and path.is_file()
+              entry=next(x for x in data["nominated_methods"]["results"] if x["id"]==lesson)
+              assert entry["status"]=="PROJECTED"
+              c=entry["candidate"]
+              assert c["procedure"]==claim["attributes"]["method"]
+              assert c["applicability_to_present_task"]=="NOT_ESTABLISHED"
+              assert c["present_method_decision"]=="AGENT_OWNED"
+              assert any(x["id"]==observation and x["source_read_status"]=="INDEXED_RECORD" for x in c["source_records"])
+              assert not data["action_authorized"] and not data["semantic_truth_established"]
+              return {"path":str(path.relative_to(out)),"state":state,"build_source":row["build_source"],"build_provenance":row["build_provenance"],"lesson":entry["id"],"nomination":entry["status"],"applicability":c["applicability_to_present_task"],"related_records_complete":c["related_records_complete"]}
+          def report(name,data):
+              print(name+"="+json.dumps(data,sort_keys=True),flush=True)
+          args=("method","context","--question",question,"--lesson",lesson)
+          first=call("direct-first",*args,"--path","src/sensemaking_skills/semantic_cli.py")
+          result=check(first,index,"built")
+          assert result["build_source"] is not None
+          report("DIRECT_FIRST",result)
+          outer=call("integrated","workspace-query","--operation","product-outline","--method-question",question,"--method-lesson",lesson)
+          report("INTEGRATED",check(outer["method_precedents"],index,"reused"))
+          second=call("direct-reuse",*args)
+          report("DIRECT_REUSE",check(second,index,"reused"))
+          explicit=call("explicit",*args,"--index-dir",str(override))
+          report("EXPLICIT_OVERRIDE",check(explicit,override,"built"))
+          absent={k:v for k,v in env.items() if k!="SENSEMAKING_INDEX_DIR"}
+          ordinary=call("unset",*args,custom_env=absent)
+          report("UNSET",check(ordinary,default,"built"))
+          empty=call("empty",*args,custom_env={**env,"SENSEMAKING_INDEX_DIR":""})
+          report("EMPTY",check(empty,default,"reused"))
+          assert not subprocess.check_output(["git","status","--porcelain","--untracked-files=all"])
+          report("FINAL",{"source":source,"checkout_clean":True,"method_selected_by_tool":False,"independent_learning":False})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-direct-method-appropriation
+          path: ${{ runner.temp }}/direct-method/*.json
+          retention-days: 14
