@@ -26,6 +26,20 @@ inspection if the CLI is unavailable. This is not a mandatory query, a strategic
 ranking mechanism or a step for narrow repairs. See
 `references/ontology-first-entry-v1.md` section 2.
 
+**Local versus shared Godot intervention (when material).** For a change to a
+shared script, scene or resource, the existing `semantic scene-resource-uses`
+compares explicit `--scene-path` nominations (1..8). On versions supporting
+`--scene-scope`, nominate a literal committed directory instead (up to 64
+`.tscn` leaf paths, all represented or refuse an oversized scope), e.g.
+`semantic scene-resource-uses --repo <checkout> --ref <sha> --scene-scope game --resource-path game/scripts/fixed_isometric_camera.gd --node-property offset --node-property target_path --json`.
+`--node-property` retains named single-line authored expressions on the
+focused node, not effective values. Inspect actual consuming code to distinguish
+local configuration, shared implementation and runtime behavior. Scanner
+issues and unassessed scenes are not negative matches. A missing expression is
+not an established default. Check `--help` for installed-version support; use
+direct source inquiry for unsupported versions or formats. No requirement to
+use this command for unrelated decisions.
+
 **Committed review of retained possibilities (when material).** During a
 committed review, `semantic workspace-review-context --include-candidates`
 evaluates explicit `file:`, `claim:` and `symbol:` references inside authored

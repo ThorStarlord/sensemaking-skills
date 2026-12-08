@@ -91,8 +91,16 @@ def _source_lines(text: str):
         raise ValueError("unterminated quoted or compound value in scene source")
 
 
+def _validate_property_names(names: tuple[str, ...], kind: str) -> None:
+    if (len(names) > 5 or len(set(names)) != len(names)
+            or any(not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", name) or len(name) > 128
+                   for name in names)):
+        raise ValueError(f"select up to five distinct literal node {kind}property names")
+
+
 def scan_scene_composition(
     raw: bytes, project_root: str = ".", *, resource_properties: tuple[str, ...] = (),
+    node_properties: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Recognize literal format-3 external declarations and node bindings.
 
@@ -103,14 +111,13 @@ def scan_scene_composition(
         raise ValueError("scene exceeds the 512-KiB inspection bound")
     if project_root != ".":
         _literal_path(project_root)
-    if (len(resource_properties) > 5 or len(set(resource_properties)) != len(resource_properties)
-            or any(not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", name) or len(name) > 128
-                   for name in resource_properties)):
-        raise ValueError("select up to five distinct literal node resource property names")
+    _validate_property_names(resource_properties, "resource ")
+    _validate_property_names(node_properties, "")
     text = raw.decode("utf-8-sig")
     declarations: list[dict[str, Any]] = []
     bindings: list[dict[str, Any]] = []
     properties: list[dict[str, Any]] = []
+    configurations: list[dict[str, Any]] = []
     issues: list[dict[str, Any]] = []
     issue_total = 0
     node = None
@@ -172,6 +179,20 @@ def scan_scene_composition(
                 if "instance" in attrs:
                     binding(number, "NODE_INSTANCE", attrs["instance"])
             continue
+        if node is not None and node_properties:
+            prop = _PROPERTY.fullmatch(line)
+            if prop is not None and prop[1] in node_properties:
+                if len(configurations) >= _MAX_ROWS:
+                    raise ValueError("scene exceeds the 200-node-property inspection bound")
+                value = prop[2]
+                supported = not continues and bool(value) and len(value) <= 1024
+                configurations.append({
+                    **node, "property": prop[1], "property_line": number,
+                    "authored_value": value if supported else None,
+                    "status": "AUTHORED_EXPRESSION" if supported else "NOT_ASSESSED",
+                })
+                if not supported:
+                    issue(number, "UNSUPPORTED_NOMINATED_NODE_PROPERTY")
         if node is not None and resource_properties:
             prop = _PROPERTY.fullmatch(line)
             if prop is not None and prop[1] in resource_properties:
@@ -239,6 +260,8 @@ def scan_scene_composition(
         "declarations": declarations, "bindings": bindings,
         **({"requested_resource_properties": list(resource_properties), "resource_properties": properties}
            if resource_properties else {}),
+        **({"requested_node_properties": list(node_properties), "node_properties": configurations}
+           if node_properties else {}),
         "issue_total": issue_total, "issues": issues,
         "issues_omitted": issue_total - len(issues),
         "source_sha256": hashlib.sha256(raw).hexdigest(),
@@ -247,7 +270,7 @@ def scan_scene_composition(
 
 def build_scene_composition(
     root: str | Path, ref: str, scene_path: str, *, project_root: str = ".",
-    resource_properties: tuple[str, ...] = (),
+    resource_properties: tuple[str, ...] = (), node_properties: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Inspect one exact committed scene, then classify its literal targets."""
     from .source_access import committed_file_entries, read_committed_blob, workspace_checkout_root
@@ -270,7 +293,10 @@ def build_scene_composition(
     if not isinstance(oid, str):
         raise ValueError("scene blob identity unavailable")
     raw = read_committed_blob(root, oid, max_bytes=_MAX_BYTES)
-    result = scan_scene_composition(raw, project_root, resource_properties=resource_properties)
+    result = scan_scene_composition(
+        raw, project_root, resource_properties=resource_properties,
+        **({"node_properties": node_properties} if node_properties else {}),
+    )
     path_rows = result["declarations"] + result.get("resource_properties", [])
     targets = tuple(dict.fromkeys(row["target_path"] for row in path_rows
                                   if row["target_path"] is not None))
@@ -291,6 +317,9 @@ def build_scene_composition(
             "No target resource contents are read; no project code, engine, import or tests are executed. Absence is not proof of no dependency.",
             "Optional explicitly nominated properties recognize single-line quoted res:// values and direct ExtResource identifiers on recognized nodes. External property references retain their identifier and unique recognized declaration witness; unresolved or unsupported paths remain NOT_ASSESSED. A reported path does not establish the property type, engine binding, consumption or behavior.",
             "512 KiB scene; at most 200 declarations, 200 bindings, 200 nominated property rows, 250 distinct literal target paths and 20 issue details.",
+            *([
+                "Optional nominated node properties retain bounded single-line authored expressions (up to 1024 characters and 200 rows); no expression evaluation, default, inherited or effective value is inferred.",
+            ] if node_properties else []),
         ],
     }
 
@@ -320,6 +349,7 @@ def _focused_node_contexts(view: dict[str, Any], focuses: set[str]) -> list[dict
     for kind, rows in (
         ("bindings", view["bindings"]),
         ("resource_properties", view.get("resource_properties", [])),
+        ("node_properties", view.get("node_properties", [])),
     ):
         for row in rows:
             node = by_node.setdefault(row["node_line"], {
@@ -330,7 +360,7 @@ def _focused_node_contexts(view: dict[str, Any], focuses: set[str]) -> list[dict
             node[kind].append(row)
     return [
         node for _, node in sorted(by_node.items())
-        if node["bindings"] and node["resource_properties"]
+        if ((node["bindings"] and node["resource_properties"]) or node.get("node_properties"))
         and any(row["target_path"] in focuses
                 for row in node["bindings"] + node["resource_properties"])
     ]
@@ -339,60 +369,126 @@ def _focused_node_contexts(view: dict[str, Any], focuses: set[str]) -> list[dict
 def build_scene_resource_uses(
     root: str | Path, ref: str, scene_paths: tuple[str, ...],
     resource_paths: tuple[str, ...], *, project_root: str = ".",
-    resource_properties: tuple[str, ...] = (),
+    resource_properties: tuple[str, ...] = (), scene_scope: str | None = None,
+    node_properties: tuple[str, ...] = (),
 ) -> dict[str, Any]:
-    """Compare explicitly selected resource roles across exact committed scenes.
+    """Compare resource roles and optional authored configuration across scenes.
 
-    Every scene is independently read through the ordinary literal scene
-    composition producer. Do not expand the scene set or follow its references.
+    Explicit selection stays strict. An optional literal directory scope
+    discovers all committed .tscn leaf names within a finite bound; individual
+    uninspectable scenes stay explicit, never become negative matches.
     """
-    from .source_access import committed_file_entries, workspace_checkout_root
+    from .source_access import committed_file_entries, committed_tree_paths, workspace_checkout_root
 
     root = Path(root).resolve()
     if workspace_checkout_root(root) != root:
         raise ValueError("scene resource uses requires the exact Git checkout root")
     if project_root != ".":
         _literal_path(project_root)
-    for name, paths in (("scene", scene_paths), ("resource", resource_paths)):
-        if not 1 <= len(paths) <= 8 or len(set(paths)) != len(paths):
-            raise ValueError(f"select 1..8 distinct {name} paths")
-        for path in paths:
+    _validate_property_names(resource_properties, "resource ")
+    _validate_property_names(node_properties, "")
+    if not 1 <= len(resource_paths) <= 8 or len(set(resource_paths)) != len(resource_paths):
+        raise ValueError("select 1..8 distinct resource paths")
+    for path in resource_paths:
+        _literal_path(path)
+        if project_root != "." and not path.startswith(project_root + "/"):
+            raise ValueError("resource must be inside the nominated Godot project root")
+
+    marker = "project.godot" if project_root == "." else project_root + "/project.godot"
+    if scene_scope is None:
+        if not 1 <= len(scene_paths) <= 8 or len(set(scene_paths)) != len(scene_paths):
+            raise ValueError("select 1..8 distinct scene paths or one scene scope")
+        for path in scene_paths:
             _literal_path(path)
             if project_root != "." and not path.startswith(project_root + "/"):
-                raise ValueError(f"{name} must be inside the nominated Godot project root")
-    if any(not path.endswith(".tscn") for path in scene_paths):
-        raise ValueError("scene resource uses requires .tscn scene sources")
-    # Fail closed if a selected source cannot be inspected; no silently
-    # incomplete selected-scene list. Ordinary scanner issues stay visible.
-    views = [
-        build_scene_composition(
-            root, ref, path, project_root=project_root, resource_properties=resource_properties,
-        )
-        for path in scene_paths
-    ]
+                raise ValueError("scene must be inside the nominated Godot project root")
+            if not path.endswith(".tscn"):
+                raise ValueError("scene resource uses requires .tscn scene sources")
+        selected = scene_paths
+    else:
+        if scene_paths:
+            raise ValueError("scene scope and explicit scene paths are mutually exclusive")
+        if scene_scope != ".":
+            _literal_path(scene_scope)
+        if (project_root != "." and scene_scope != project_root
+                and not scene_scope.startswith(project_root + "/")):
+            raise ValueError("scene scope must be inside the nominated Godot project root")
+        if scene_scope != ".":
+            scope_entry = committed_file_entries(
+                root, ref, (scene_scope,), literal_objects=True,
+            )[scene_scope]
+            if scope_entry["mode"] != "040000":
+                raise ValueError("scene scope requires a committed directory")
+        marker_entry = committed_file_entries(
+            root, ref, (marker,), literal_objects=True,
+        )[marker]
+        if marker_entry["status"] != "REGULAR_FILE":
+            raise ValueError("nominated project.godot must be a committed regular file")
+        prefix = "" if scene_scope == "." else scene_scope + "/"
+        selected = tuple(sorted(path for path in committed_tree_paths(root, ref)
+                                if path.startswith(prefix) and path.endswith(".tscn")))
+        if not selected:
+            raise ValueError("scene scope contains no committed .tscn leaf paths")
+        if len(selected) > 64:
+            raise ValueError(
+                f"scene scope contains {len(selected)} .tscn paths (bound 64); "
+                "choose narrower literal directory scopes or explicit scene paths"
+            )
+
+    views: dict[str, dict[str, Any]] = {}
+    unassessed: dict[str, str] = {}
+    for path in selected:
+        try:
+            views[path] = build_scene_composition(
+                root, ref, path, project_root=project_root, resource_properties=resource_properties,
+                **({"node_properties": node_properties} if node_properties else {}),
+            )
+        except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
+            if scene_scope is None:
+                raise
+            unassessed[path] = str(exc)
+
     entries = committed_file_entries(root, ref, resource_paths, literal_objects=True)
     focuses = set(resource_paths)
+
+    def scene_row(path: str) -> dict[str, Any]:
+        if path in unassessed:
+            return {"scene_path": path, "assessment": "NOT_ASSESSED", "reason": unassessed[path]}
+        view = views[path]
+        return {
+            **{key: view[key] for key in (
+                "scene_path", "scene_git_blob", "source_sha256",
+                "issue_total", "issues", "issues_omitted",
+            )},
+            "node_contexts": _focused_node_contexts(view, focuses),
+            **({"assessment": "SCANNED"} if scene_scope is not None else {}),
+        }
+
+    def observation(path: str, resource: str) -> dict[str, Any]:
+        if path in unassessed:
+            return {"scene_path": path, "assessment": "NOT_ASSESSED", "reason": unassessed[path]}
+        return _focused_scene_observation(views[path], resource)
+
     return {
         "code": "SEMANTIC_GODOT_SCENE_RESOURCE_USES",
         "target_ref": ref, "source_basis": "LITERAL_COMMITTED_GIT_BLOB",
-        "project_root": project_root, "project_marker": views[0]["project_marker"],
+        "project_root": project_root,
+        "project_marker": (marker_entry if scene_scope is not None
+                           else views[selected[0]]["project_marker"]),
         "requested_scene_paths": list(scene_paths),
         "requested_resource_paths": list(resource_paths),
         "requested_resource_properties": list(resource_properties),
-        "scenes": [
-            {
-                **{key: view[key] for key in (
-                    "scene_path", "scene_git_blob", "source_sha256",
-                    "issue_total", "issues", "issues_omitted",
-                )},
-                "node_contexts": _focused_node_contexts(view, focuses),
-            }
-            for view in views
-        ],
+        **({"requested_node_properties": list(node_properties)} if node_properties else {}),
+        **({"scene_scope": {
+            "directory": scene_scope, "inventory_paths": list(selected),
+            "inventory_count": len(selected), "scanned_count": len(views),
+            "unassessed_count": len(unassessed),
+        }} if scene_scope is not None else {}),
+        "scenes": [scene_row(path) for path in selected],
         "resources": [
             {
                 "target_path": path, "target_entry": entries[path],
-                "scene_observations": [_focused_scene_observation(view, path) for view in views],
+                "scene_observations": [observation(scene, path) for scene in selected],
             }
             for path in resource_paths
         ],
@@ -400,11 +496,18 @@ def build_scene_resource_uses(
         "runtime_reachability_established": False,
         "action_authorized": False,
         "limits": [
-            "Only the explicitly selected scenes and resource paths are compared; no reverse dependency inventory or automatic recursive expansion.",
+            ("Only the explicitly selected scenes and resource paths are compared; no reverse dependency inventory or automatic recursive expansion."
+             if scene_scope is None else
+             "Scope discovery inventories committed .tscn leaf paths under one literal directory, at most 64. All selected paths are represented; uninspectable scenes are NOT_ASSESSED. No submodule traversal, referenced-resource expansion or runtime dependency inventory."),
             "Declarations, node script assignments, scene-instance bindings and explicitly nominated property references (literal res:// or direct ExtResource) remain separate source observations. External identifiers are resolved within their own scene only.",
             "Node contexts pair recognized bindings and nominated properties on the same physical node header in one scene; this does not establish property consumption, runtime behavior or a valid transition.",
             "NO_RECOGNIZED_MATCH means no match in the recognized rows of that selected scene, not absence of a resource use. Unsupported forms and scanner issues remain visible.",
             "Target tree-entry membership is checked literally, not Godot UID resolution or loadability. The engine, target resource contents, inherited scenes and dynamic loads are not inspected.",
-            "1..8 distinct scenes and 1..8 distinct focus resources; each scene inherits the ordinary 512-KiB, 200-per-row-family, 250-target-path and issue-detail bounds; at most five nominated property names.",
+            ("1..8 distinct scenes and 1..8 distinct focus resources; each scene inherits the ordinary 512-KiB, 200-per-row-family, 250-target-path and issue-detail bounds; at most five nominated property names."
+             if scene_scope is None else
+             "1..8 distinct focus resources; each scene inherits the ordinary 512-KiB, 200-per-row-family, 250-target-path and issue-detail bounds; at most five nominated resource property names."),
+            *([
+                "Node properties are bounded single-line authored expressions on the same recognized node as a focused resource role, not evaluated values, inherited/default settings or proof of script consumption. At most five names, 200 rows per scene and 1024 characters per expression. An omitted property is not evidence of its effective value.",
+            ] if node_properties else []),
         ],
     }
