@@ -115,6 +115,25 @@ These are viable different organizational forms of G, not prescribed modules. A 
 - Prefer actual product work as the probe. A package can be independently worthwhile without a second user if it has other justified value, but multi-product reuse claims need a meaningfully different receiving context.
 - Ecosystem participation confers no authority to mutate or publish another repository, install untrusted code, modify shared methods or bypass ADR 0029. No execution platform or new automatic controller is selected.
 
+### 3.7 Expanded definition and forms of generativity
+
+**Generative Software Ecosystem:** an evolving system of independently valuable software products, intellectual resources, executable capabilities, generative mechanisms and developmental experience whose productive interactions may expand the capacity to conceive, construct, adapt and develop future software products.
+
+The following forms of generativity distinguish potential productive operations; they are not a required sequence, numerical maturity scale or hierarchy of value:
+
+| Form | Capability |
+| --- | --- |
+| Combinatorial | Compose existing resources in new arrangements |
+| Variational | Produce materially different realizations of a capability |
+| Adaptive | Modify a resource for particular product requirements |
+| Architectural | Construct new organizations of capabilities and responsibilities |
+| Transformative | Change underlying mechanisms and relationships |
+| Developmental | Develop new resources that enable further generativity |
+
+Component reuse, compositional construction, generative construction and ecosystem development have different objects of accomplishment. They are not compulsory stages: a small direct reuse can be superior to a novel generator. Generativity can be cognitive, executable or a productive composition; it is a role rather than a mutually exclusive package class.
+
+The broader domain-general conception is developed separately in [Generative Resource Development](../generative-resource-development.md), including the conceptual distinctions, changed-context transfer counterexamples and three possible relationships between Sensemaking and the ecosystem (participant, enabler, ecosystem product). The owner authorized documenting that candidate strategic extension; no architecture, package portfolio or Level-4 revision is selected here.
+
 ## 4. Productive combinations and decision-changing uncertainties
 
 | Combination or question | Why it matters / what could discriminate |
