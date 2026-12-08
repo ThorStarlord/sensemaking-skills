@@ -56,3 +56,45 @@ See the framework's actual self-development [target model](../../../docs/sensema
 ## Reassessment and closure
 
 At consequential return ask which accomplishment and condition actually changed, what remains and whether the route fits. Preserve original intent, unselected futures and claim limits. Weaken unsupported claims, not essential obligations. Report unassessed use or authority limits and continue independent worthwhile in-scope work. A completed bounded realization leaves future evolution, not a perpetual mission.
+
+
+## Compare provisional product conceptions without committing to them
+
+A selected goal and an implementation-ready design are different kinds of
+intellectual result. An ordinary vertical-first development experience is
+valuable when the beneficiary design already discriminates consequential
+architecture choices: a reversible useful construction then yields genuine
+feedback. Where two rival intended experiences imply materially different
+architectures, start with the evolving design object instead. Construct
+the alternative experiences, decisive conditions, proposed relations and
+a success-without-outcome case; let criticism change the design, not just
+the implementation ranking. The goal can remain fixed while the intended
+experience, causal mechanism and criterion are revised. Do not make every
+development mandate pass through conceptual exploration.
+
+The existing detached knowledge intervention and paired patch-rehearsal
+mechanisms can carry a consequential *authored* alternative before there
+is code to change. Use them only when the ability to inspect the exact
+proposed content against common nominated claims would improve the
+receiving decision. The optional design-claim projection in CLI Operations
+retains the independently preflighted records and incident relations from
+each proposed pack, including different statements under the same local
+identifier and relations to a shared BASE goal not authored in that pack.
+It is a candidate-local comparison instrument, not a design generator,
+global graph or semantic judge. Mechanical validity is not design
+adequacy; an equal ID is not equivalent meaning; a missing record in a
+selected pack is not global absence. Preserve the actual proposed
+experiences and their conditions as the intellectual object. Direct
+side-by-side reading is adequate for many small choices.
+
+For example, consider a vertical-first realization and a revisable
+design-object practice serving the same delegated product-development
+purpose. If the beneficiary experience is developed enough, the latter
+could merely postpone value. If two possible experiences genuinely
+demand different architectures, green implementation checks for the
+former can conceal a deficient conception. Compare the intended
+experience and its condition before choosing a realization path. A
+productive synthesis is conditional, not a compulsory hybrid stage.
+The actual [December 8 workpiece](../../../docs/normal-use/2026-12-08-generative-situated-product-expertise.md)
+exercises these two authored proposals in detached candidate packs;
+no canonical knowledge admission or comparative performance claim.
