@@ -360,7 +360,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--subject", default=None,
                   help="Exact claim id; literal search text (search); one repository-relative "
                        "file path (rules-for, context-for); literal term (term); goal, "
-                       "opportunity, capability or source-condition claim id (possibility-ecology)")
+                       "opportunity, capability or source-condition claim id (possibility-ecology); "
+                       "optional exact goal id (product-outline)")
     @click.option("--path", "path_subjects", multiple=True,
                   help="Repeat 2..8 distinct paths for a bounded multi-file context-for query; "
                        "mutually exclusive with --subject")
@@ -500,7 +501,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   type=click.Choice(["context-for", "rules-for", "search", "explain", "why", "impact", "term",
                                      "orientation-summary", "product-outline", "possibility-ecology", "contradictions", "snapshot", "workspace-impact",
                                      "changes", "history"]))
-    @click.option("--subject", default=None, help="One repository-relative file path or the operation's subject; possibility-ecology takes a goal, opportunity, capability or source-condition claim id")
+    @click.option("--subject", default=None, help="One repository-relative file path or the operation's subject; product-outline optionally takes an exact goal id; possibility-ecology takes a goal, opportunity, capability or source-condition claim id")
     @click.option("--term", "search_terms", multiple=True, help="Repeat explicit literal OR phrase (search operation only)")
     @click.option("--query-text", default=None,
                   help="Opt-in ranked lexical word overlap (search only; no semantic inference)")

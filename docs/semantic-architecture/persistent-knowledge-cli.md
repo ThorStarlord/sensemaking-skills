@@ -798,6 +798,20 @@ engineering outcome.
 
 ## Product-level goal orientation (`product-outline`)
 
+When returning to one known developmental objective, add `--subject EXACT_GOAL_ID`
+to either query. This selects the nominated reviewed goal before limits and scopes
+counts to it (unrelated top-level goals and non-goals are outside scope). In
+addition to its ordinary standing, serving/constraint records, direct and one-hop
+indirect routes and optional candidates, the focused goal row includes
+`broader_goal_links` (outgoing `serves_goal` to a goal) and `explicit_references`
+(other incident `references`, excluding incoming observation references already
+represented as standing). Each added category has its own total/omitted count,
+source/evidence locators and authored direction; the flat envelope remains
+separately bounded. These are explicit records, not inferred dependencies,
+obligations, priorities or achievement. Missing or non-goal subjects refuse as
+NOT ASSESSED. Omit `--subject` for the original global view, and use `explain`
+for other incident relations.
+
 For an engineering responsibility spanning more than one source file, retrieve
 reviewed product intent and the **directly declared and one-hop goal-family**
 relationships between its goals, capabilities, opportunities and governing
