@@ -44,6 +44,24 @@ proof of absence or an established default. Check `--help` for installed-version
 direct source inquiry for unsupported versions or formats. No requirement to
 use this command for unrelated decisions.
 
+**Prospective authored configuration (when material).** After committed
+scene-resource-uses identifies relevant scenes, compose a bounded question
+with actual detached patch candidates. On versions supporting the options,
+`semantic patch-rehearsal --patch-file <patch> --ref <sha> --scene-focus <scene.tscn> --scene-resource <resource> --scene-node-property <property> --json`
+or `semantic patch-rehearsal-contrast --patch-a <a.patch> --patch-b <b.patch> --ref <sha>`
+with the same scene nominations compares literal BASE and verified overlay
+observations. Nominate 1..8 existing committed scenes, one literal resource,
+1..5 property names, and `--scene-project-root` for a nested project.
+The project marker must be an unchanged regular committed entry.
+Each candidate scene is bound to patch bytes or byte-verified unchanged
+BASE; unsupported scans remain NOT_ASSESSED, unavailable identity refuses.
+The paired view checks common BASE operands and retains candidate-local
+evidence. No automatic scope discovery in rehearsal; no resolved resource
+membership, effective defaults, script evaluation, runtime equivalence or
+selection. A shared script change can preserve every authored scene value.
+Read the actual consuming code and actual changed paths to reason about
+intervention scope. For a small decision, direct comparison remains valid.
+
 **Committed review of retained possibilities (when material).** During a
 committed review, `semantic workspace-review-context --include-candidates`
 evaluates explicit `file:`, `claim:` and `symbol:` references inside authored

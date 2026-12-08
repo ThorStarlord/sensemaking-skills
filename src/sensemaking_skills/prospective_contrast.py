@@ -436,6 +436,8 @@ def rehearse_intervention_contrast(
     include_unchanged_contract_consumers_a: bool = False,
     include_unchanged_contract_consumers_b: bool = False,
     source_route_pairs: tuple[tuple[str, str], ...] = (),
+    scene_focuses: tuple[str, ...] = (), scene_resource: str | None = None,
+    scene_node_properties: tuple[str, ...] = (), scene_project_root: str = ".",
 ) -> dict[str, Any]:
     """Return paired path evidence and explicitly requested premise context, not a ranking.
 
@@ -445,6 +447,9 @@ def rehearse_intervention_contrast(
     # Require an immutable commit address, not a moving branch resolved twice.
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", ref):
         raise ValueError("patch rehearsal contrast requires an exact committed BASE SHA")
+    if scene_focuses or scene_resource is not None or scene_node_properties or scene_project_root != ".":
+        from .semantic_architecture.godot_scene import validate_scene_rehearsal
+        validate_scene_rehearsal(scene_focuses, scene_resource, scene_node_properties, scene_project_root)
     if source_route_pairs:
         validate_candidate_route_pairs(source_route_pairs)
     def mode(
@@ -481,6 +486,9 @@ def rehearse_intervention_contrast(
             decision_focus=decision_focus, include_possibility_revisit=possibility is not None,
             claim_evidence_set=claim_evidence_set, limit=limit, **options,
             **({"source_route_pairs": source_route_pairs} if source_route_pairs else {}),
+            **({"scene_focuses": scene_focuses, "scene_resource": scene_resource,
+                "scene_node_properties": scene_node_properties, "scene_project_root": scene_project_root}
+               if scene_focuses else {}),
             **({"call_contract_focuses": focuses,
                 "include_unchanged_contract_consumers": unchanged} if focuses else {}),
         )
@@ -493,6 +501,16 @@ def rehearse_intervention_contrast(
         raise ValueError("paired rehearsal BASE identity disagrees")
     if a["patch_sha256"] == b["patch_sha256"]:
         raise ValueError("patch rehearsal contrast requires distinct patch bytes")
+    shared_scene_base = None
+    if scene_focuses:
+        scene_a, scene_b = a["candidate_scene_context"], b["candidate_scene_context"]
+        keys = ("base_ref", "project_root", "project_marker", "requested_scene_paths",
+                "requested_resource_path", "requested_node_properties", "base_scenes")
+        shared_scene_base = {key: scene_a[key] for key in keys}
+        if (shared_scene_base != {key: scene_b[key] for key in keys}
+                or any(context["base_ref"] != ref or context["patch_sha256"] != report["patch_sha256"]
+                       for context, report in ((scene_a, a), (scene_b, b)))):
+            raise ValueError("paired rehearsal scene BASE operands disagree")
     # An exact shared BASE is necessary for a structural comparison; a
     # recorded opportunity or decision is useful context, not a prerequisite.
     # When supplied, keep the original exact-operand equality requirements.
@@ -547,7 +565,7 @@ def rehearse_intervention_contrast(
             "claim_set_evidence": claims,
             **{key: report[key] for key in (
                 "candidate_knowledge", "candidate_knowledge_set", "candidate_source_additions",
-                "candidate_call_contract_set", "candidate_source_routes",
+                "candidate_call_contract_set", "candidate_source_routes", "candidate_scene_context",
                 "disposable_index_used", "candidate_objects_may_remain_in_shared_git_store",
             ) if key in report},
         }
@@ -559,6 +577,7 @@ def rehearse_intervention_contrast(
         "shared_base_possibility_ecology": ecology,
         "shared_base_revisit_condition": condition,
         "base_snapshot_comparison": _base_snapshot_comparison(a, b),
+        **({"shared_base_scene_context": shared_scene_base} if shared_scene_base is not None else {}),
         "path_contrast": _path_contrast(a, b),
         "reference_contrast": reference_contrast,
         **({"claim_evidence_contrast": _claim_evidence_contrast(a, b, claim_evidence_set)}
@@ -591,6 +610,7 @@ def rehearse_intervention_contrast(
               if call_contract_focuses_a or call_contract_focuses_b else []),
             *(["Identical explicit route questions use independently verified candidate Python overlays and equal literal BASE observations. Inspect candidate_a and candidate_b for patch identity, complete bounded observations and edge origins. Unavailable endpoints and incomplete negatives are NOT_COMPARABLE; witness differences do not establish dependency removal, behavior or a preferred design."]
               if source_route_pairs else []),
+            *(["Scene contexts use one matched literal BASE question and separately verified candidate bytes; inspect the candidate-specific authored expressions, source origins and limits alongside changed paths. Shared expressions do not establish effective configuration or equivalent behavior."] if scene_focuses else []),
             "Neither runtime effects, feasibility, adequacy, ranking, semantic reconsideration, acceptance nor authorization is established.",
         ],
     }

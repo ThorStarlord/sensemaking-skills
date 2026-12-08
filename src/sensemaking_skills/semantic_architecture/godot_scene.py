@@ -534,3 +534,85 @@ def build_scene_resource_uses(
             ] if node_properties else []),
         ],
     }
+
+def validate_scene_rehearsal(scene_paths: tuple[str, ...], resource: str | None,
+                              properties: tuple[str, ...], project_root: str) -> None:
+    """Validate one bounded, common authored-configuration question."""
+    if not scene_paths and resource is None and not properties and project_root == ".":
+        return
+    if not 1 <= len(scene_paths) <= 8 or len(set(scene_paths)) != len(scene_paths):
+        raise ValueError("scene rehearsal requires 1..8 distinct --scene-focus paths")
+    if resource is None or not properties:
+        raise ValueError("scene rehearsal requires --scene-resource and --scene-node-property")
+    _validate_property_names(properties, "")
+    if project_root != ".":
+        _literal_path(project_root)
+    for path in (*scene_paths, resource):
+        _literal_path(path)
+        if project_root != "." and not path.startswith(project_root + "/"):
+            raise ValueError("scene rehearsal paths must be inside the nominated project root")
+    if any(not path.endswith(".tscn") for path in scene_paths):
+        raise ValueError("scene rehearsal focuses require .tscn source paths")
+
+
+def build_candidate_scene_context(root: Path, ref: str, scene_paths: tuple[str, ...],
+                                  resource: str, properties: tuple[str, ...], project_root: str,
+                                  read_overlay: Any, files: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compose literal BASE and verified disposable-overlay source observations."""
+    from .source_access import committed_file_entries, read_committed_blob
+
+    validate_scene_rehearsal(scene_paths, resource, properties, project_root)
+    marker = "project.godot" if project_root == "." else project_root + "/project.godot"
+    changes = {row["path"]: row for row in files}
+    if marker in changes:
+        raise ValueError("scene rehearsal requires an unchanged project marker")
+    entries = committed_file_entries(root, ref, (marker, *scene_paths), literal_objects=True)
+    if any(row["status"] != "REGULAR_FILE" for row in entries.values()):
+        raise ValueError("scene rehearsal requires committed regular project and scene entries")
+
+    def project(path: str, raw: bytes) -> dict[str, Any]:
+        digest = hashlib.sha256(raw).hexdigest()
+        try:
+            view = scan_scene_composition(raw, project_root, node_properties=properties)
+        except (ValueError, UnicodeError) as exc:
+            return {"source_sha256": digest, "assessment": "NOT_ASSESSED", "reason": str(exc)[:240]}
+        return {"source_sha256": digest, "assessment": "SCANNED",
+                "resource_observation": _focused_scene_observation({**view, "scene_path": path}, resource),
+                "node_contexts": _focused_node_contexts(view, {resource}),
+                "issue_total": view["issue_total"], "issues": view["issues"],
+                "issues_omitted": view["issues_omitted"]}
+
+    base_rows, candidate_rows = [], []
+    for path in scene_paths:
+        oid = entries[path]["git_object"]
+        if not isinstance(oid, str):
+            raise ValueError("scene rehearsal BASE blob identity unavailable")
+        before = read_committed_blob(root, oid, max_bytes=_MAX_BYTES)
+        after = read_overlay(path)
+        if after is None:
+            raise ValueError(f"scene rehearsal overlay source unavailable: {path}")
+        base_digest = hashlib.sha256(before).hexdigest()
+        candidate_digest = hashlib.sha256(after).hexdigest()
+        change = changes.get(path)
+        if change is None:
+            if before != after:
+                raise ValueError("scene rehearsal unchanged source disagrees with literal BASE")
+        elif (change["before_sha256"] != base_digest or change["after_sha256"] != candidate_digest):
+            raise ValueError("scene rehearsal source disagrees with verified patch bytes")
+        base_rows.append({"scene_path": path, "scene_git_blob": oid, **project(path, before)})
+        candidate_rows.append({"scene_path": path,
+                               "source_origin": "VERIFIED_PATCH_BYTES" if change is not None else "BYTE_VERIFIED_UNCHANGED_BASE",
+                               **project(path, after)})
+    return {
+        "base_ref": ref, "project_root": project_root, "project_marker": entries[marker],
+        "requested_scene_paths": list(scene_paths), "requested_resource_path": resource,
+        "requested_node_properties": list(properties),
+        "base_scenes": base_rows, "candidate_scenes": candidate_rows,
+        "runtime_behavior_established": False, "action_authorized": False,
+        "limits": [
+            "Only explicit existing committed .tscn sources (1..8) are inspected. The ordinary scanner bounds and unsupported forms apply; unscannable bytes remain NOT_ASSESSED.",
+            "BASE scene blobs are read literally and overlay bytes checked against the verified patch or exact unchanged BASE; the project marker is an unchanged regular tree entry, not an evaluated project.",
+            "Focused observations are literal authored bindings and named expressions, not resolved target membership, inherited or effective defaults, script consumption or runtime behavior. A change to shared script bytes can preserve every authored scene expression.",
+            "No scope discovery, recursive dependencies, code execution, semantic equivalence or intervention selection is established by this projection.",
+        ],
+    }

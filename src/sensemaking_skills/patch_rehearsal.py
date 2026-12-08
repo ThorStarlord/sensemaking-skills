@@ -833,11 +833,16 @@ def rehearse_patch(
     include_possibility_revisit: bool = False,
     include_revisit_sweep: bool = False,
     source_route_pairs: tuple[tuple[str, str], ...] = (),
+    scene_focuses: tuple[str, ...] = (), scene_resource: str | None = None,
+    scene_node_properties: tuple[str, ...] = (), scene_project_root: str = ".",
 ) -> dict[str, Any]:
     """Apply a bounded candidate patch and compose existing BASE review evidence."""
     _require_unredirected_git_environment()
     if not 1 <= limit <= 100:
         raise ValueError("patch rehearsal requires limit 1..100")
+    if scene_focuses or scene_resource is not None or scene_node_properties or scene_project_root != ".":
+        from .semantic_architecture.godot_scene import validate_scene_rehearsal
+        validate_scene_rehearsal(scene_focuses, scene_resource, scene_node_properties, scene_project_root)
     if source_route_pairs:
         validate_candidate_route_pairs(source_route_pairs)
     if decision_focus is not None and not ID_PATTERN.fullmatch(decision_focus):
@@ -1019,6 +1024,15 @@ def rehearse_patch(
                         before[path], raw, path, source_symbol, limit=limit,
                     )
             files.append(item)
+        scene_context = None
+        if scene_focuses:
+            from .semantic_architecture.godot_scene import build_candidate_scene_context
+            assert scene_resource is not None
+            read_scene_overlay, _ = _claim_overlay_reader(checkout, tracked)
+            scene_context = build_candidate_scene_context(
+                root, sha, scene_focuses, scene_resource, scene_node_properties,
+                scene_project_root, read_scene_overlay, files,
+            )
         candidate_routes = (
             build_candidate_source_routes(
                 root, sha, {path: before[path] for path in candidate_python_sources},
@@ -1390,6 +1404,9 @@ def rehearse_patch(
                             "changed_paths_verified": True},
             "review_basis": "DISPOSABLE_PATCH_OVERLAY_BASE_KNOWLEDGE",
             "review": review,
+            **({"candidate_scene_context": {
+                **scene_context, "patch_sha256": hashlib.sha256(patch).hexdigest(),
+            }} if scene_context is not None else {}),
             **({"candidate_source_routes": {
                 **candidate_routes, "patch_sha256": hashlib.sha256(patch).hexdigest(),
             }} if candidate_routes is not None else {}),
