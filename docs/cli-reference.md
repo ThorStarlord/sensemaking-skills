@@ -219,6 +219,16 @@ syntactic witness avoiding that directed pair without editing source or
 changing module matching; this is not runtime failure or independence. See the
 [source-route contract](semantic-architecture/persistent-knowledge-cli.md#source-qualified-architectural-routes).
 
+For local JS/TS package declaration inquiries, use the same `source-route`
+with two literal committed `package.json` endpoints and repeat
+`--manifest-path` for additional manifests. A unique in-scope declared name
+and bare workspace marker (`workspace:*`, `workspace:^`, `workspace:~`)
+can form a directed candidate. Preserve field roles, exact Git blob identities
+and scoped omission counts; use `--avoid-edge` for an alternative witness.
+This single-ref mode does not resolve package-manager membership, versions,
+installation, import/export conditions, actual service composition or runtime
+dependencies. See [package declaration routes](semantic-architecture/persistent-knowledge-cli.md#package-declaration-routes).
+
 For an explicit proposed text patch that has not been applied to the active checkout,
 `sensemaking-skills semantic patch-rehearsal --repo . --ref BASE --patch-file FILE --json`
 applies it in a disposable exact-commit worktree and composes the existing

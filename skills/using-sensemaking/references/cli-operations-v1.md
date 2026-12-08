@@ -33,6 +33,16 @@ inspection if the CLI is unavailable. This is not a mandatory query, a strategic
 ranking mechanism or a step for narrow repairs. See
 `references/ontology-first-entry-v1.md` section 2.
 
+**Cross-package architectural inquiry (when material).** For a JS/TS monorepo,
+`semantic source-route --repo <checkout> --ref <sha> --from-path <package.json> --to-path <package.json> --manifest-path <intermediate-package.json> --json`
+can trace one declared candidate route through explicitly nominated manifests.
+Repeat the nomination for additional packages; `--avoid-edge` can investigate
+another witness. Distinguish development, peer, optional and ordinary dependency
+roles from actual imports, service injection, workspace resolution and execution.
+Use original consuming source and actual package contracts to decide what must
+change; neither a witness nor its absence settles runtime coupling. This is an
+optional source inquiry, not a whole-workspace dependency resolver.
+
 **Local versus shared Godot intervention (when material).** For a change to a
 shared script, scene or resource, the existing `semantic scene-resource-uses`
 compares explicit `--scene-path` nominations (1..8). On versions supporting
