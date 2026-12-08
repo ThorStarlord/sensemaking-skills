@@ -56,6 +56,20 @@ consequence, or report that the specific next responsibility remains unknown.
 No mandatory candidate count, extra Skill, strategic reopening or approval
 gate follows from this check. Clear authorized bounded work remains direct.
 
+## Do not let qualification determine the construction frontier
+
+The [developmental inversion correction](../value-directed-continuous-construction.md#avoid-developmental-inversion-2026-12-08)
+applies to repository-wide continuation. If an actor, host, or qualification
+route is unavailable, preserve that exact open responsibility and check
+independent product opportunities before declaring the endeavor blocked.
+Use already developed capabilities on a worthwhile new beneficiary decision;
+prefer real construction to another retrieval, delivery or evidence mechanism
+unless the latter has its own concrete beneficiary warrant. The
+[December 8 workpiece](../normal-use/2026-12-08-value-led-architectural-intervention-scope.md)
+shows the actual transition from the cache-support loop to a source-grounded
+architectural decision. Do not substitute a new general exploration gate for
+direct bounded work.
+
 ## Observed repository-only discovery miss (2026-10-27)
 
 An owner-shared coding-agent transcript at `e11a44f` exposed a failure of

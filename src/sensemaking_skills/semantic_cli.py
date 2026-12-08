@@ -851,20 +851,25 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--repo", "repo_dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
                   default=Path("."), show_default=True)
     @click.option("--ref", default="HEAD", show_default=True)
-    @click.option("--scene-path", "scene_paths", multiple=True, required=True,
+    @click.option("--scene-path", "scene_paths", multiple=True,
                   help="Select 1..8 repository-relative Godot .tscn sources")
+    @click.option("--scene-scope", default=None,
+                  help="Discover up to 64 committed .tscn paths under a literal directory instead")
     @click.option("--resource-path", "resource_paths", multiple=True, required=True,
                   help="Select 1..8 literal target resource paths")
     @click.option("--project-root", default=".", show_default=True, help="Literal project.godot parent")
     @click.option("--resource-property", "resource_properties", multiple=True,
                   help="Inspect a named res:// or direct ExtResource node property (up to five)")
+    @click.option("--node-property", "node_properties", multiple=True,
+                  help="Retain a named authored expression on a focused node (up to five)")
     @click.option("--json", "output_json", is_flag=True)
     def semantic_scene_resource_uses(
         repo_dir: Path, ref: str, scene_paths: tuple[str, ...],
         resource_paths: tuple[str, ...], project_root: str, output_json: bool,
-        resource_properties: tuple[str, ...],
+        resource_properties: tuple[str, ...], scene_scope: str | None,
+        node_properties: tuple[str, ...],
     ) -> None:
-        """Compare selected authored resource roles across committed Godot scenes."""
+        """Discover or compare authored resource roles and local configurations."""
         from .semantic_architecture.godot_scene import build_scene_resource_uses
         from .semantic_architecture.source_access import (
             workspace_checkout_root, resolve_workspace_commit, validate_workspace_ref,
@@ -877,6 +882,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             payload = build_scene_resource_uses(
                 root, sha, scene_paths, resource_paths, project_root=project_root,
                 resource_properties=resource_properties,
+                **({"scene_scope": scene_scope} if scene_scope is not None else {}),
+                **({"node_properties": node_properties} if node_properties else {}),
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc

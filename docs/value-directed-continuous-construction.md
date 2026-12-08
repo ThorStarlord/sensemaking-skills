@@ -49,6 +49,40 @@ does not require independent actors to continue construction. Independent
 comparative cognition and cross-domain transfer remain separate evidence
 responsibilities, not prerequisites to ordinary valuable self-use.
 
+### Avoid developmental inversion (2026-12-08)
+
+**Developmental inversion** is a proposed diagnostic for a real trajectory
+failure, not a new formal ontology term or blanket criticism of evidence work:
+instruments for supporting, observing and qualifying development become the
+effective ends of development. Locally legitimate corrections may still compose
+into a poor trajectory. The #1336/#1337 cache work resolved a useful concrete
+operating gap; a subsequent unavailable receiving actor justified deferring
+that receiving observation, not concluding that the whole product had no
+further useful construction. The [continuation review](normal-use/2026-12-08-value-led-architectural-intervention-scope.md)
+corrects that overbroad stop.
+
+Keep three distinct, cooperating developmental responsibilities:
+
+- Substantive product construction: discover and realize worthwhile beneficiary
+  possibilities, including opportunities disclosed by success, not only defects.
+- Intellectual development in practice: develop understanding, methods and
+  judgment through consequential work on those possibilities; retain the
+  relevant result, not obligatory new guidance or a lesson for every task.
+- Qualification: establish scoped reliability, transfer or comparative claims
+  under appropriate conditions. Preserve every actual qualification obligation;
+  do not make them general prerequisites for unrelated useful construction.
+
+At a consequential stopping decision, distinguish unavailable means or evidence
+from exhausted product opportunity. Where the broader direction remains open,
+re-enter value-led discovery over the actual product landscape. Compare a
+materially different credible beneficiary result with the inherited local
+responsibility before deciding to continue or stop. A concrete new useful
+capability may be warranted by a developed design and real source case even
+without a reproduced bug. This is not a mandatory breadth pass per local
+increment, a new approval gate, or a duty to manufacture work. If no independent
+warranted responsibility exists, stop honestly. Neither more construction nor
+weaker evidence standards repairs inversion by itself.
+
 ## 2. Reconstruct the governing context before selecting work
 
 Read **selectively**, with current source identity and explicit authority:
