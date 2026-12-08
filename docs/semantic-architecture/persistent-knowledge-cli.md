@@ -438,8 +438,9 @@ Facts that bound its use:
   then the nonempty `SENSEMAKING_INDEX_DIR` environment value, then the
   existing platform-specific per-user default. This is a command-line
   option default shared by `workspace-query`, `workspace-changes`,
-  `workspace-review-context` and `verification-plan`; optional method
-  precedents in a workspace query receive the same resolved option.
+  `workspace-review-context`, `verification-plan` and standalone
+  `semantic method context`; optional method precedents in a workspace
+  query receive the same resolved option.
   Use a private absolute directory outside every target checkout for a
   sustained shell/session, and unset the variable to restore the ordinary
   default. An explicit option still overrides the environment per call.
@@ -904,7 +905,14 @@ establish applicability; a miss is `NOT_ASSESSED`. This composition is
 available on `workspace-query` `product-outline` and `possibility-ecology`;
 method precedents are read at the outer query's resolved commit rather than
 resolving a moving ref again. Use `semantic method context --path` for
-source-path-anchored lesson discovery.
+source-path-anchored lesson discovery. Direct method context accepts
+`--index-dir DIR` and the same `SENSEMAKING_INDEX_DIR` environment
+default as the workspace operations. Explicit flags override the environment;
+without either, the platform cache remains the default. Inspect
+`workspace_index` for the actual cache path, revision and acquisition
+standing. To explicitly refresh an existing shared cache, use the existing
+`workspace-query --refresh` at that revision and location; the direct
+method-context command remains a read consumer.
 
 For methods already identified by the agent, repeat `--lesson <exact-lesson-id>`
 on the direct `semantic method context` command (at most eight input IDs,
