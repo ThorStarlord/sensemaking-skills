@@ -7,7 +7,14 @@ repository-wide responsibility, the existing optional
 `semantic workspace-query --operation product-outline --include-candidates --json`
 can expose reviewed product goals, proposed futures and source-linked
 goal-to-implementation routes
-*before* selecting work. When candidate relationships, realization states or
+*before* selecting work. When returning to one known objective, optionally add
+`--subject EXACT_GOAL_ID` to product-outline to retain its focused standing,
+broader goals and other explicit references before limits. Inspect those
+references in their original roles: a linked milestone, transition hypothesis
+or observation is not an achieved goal, dependency or outstanding obligation.
+Use ordinary `explain` or source reading when sufficient. Focused omission
+counts concern only the nominated goal's projection, not global coverage.
+When candidate relationships, realization states or
 authored assumptions could change the comparison, add
 `--operation possibility-ecology --subject <goal-or-opportunity-id>`; it projects
 only authored dimensions and one-hop relations, not a ranking or selection.

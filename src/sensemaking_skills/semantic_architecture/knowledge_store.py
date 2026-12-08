@@ -446,10 +446,11 @@ def _impact_selection(
 def _outline_selection(
     claims: dict[str, dict], relations: tuple[dict, ...], *, limit: int,
     include_candidates: bool, candidate_changed_paths: frozenset[str] | None,
+    focus_goal: str | None = None,
 ) -> tuple[dict, list[dict], list[dict], bool]:
     outline, selected_ids, relation_ids = product_outline(
         claims, relations, limit=limit, include_candidates=include_candidates,
-        candidate_changed_paths=candidate_changed_paths,
+        candidate_changed_paths=candidate_changed_paths, focus_goal=focus_goal,
     )
     found_claims = [claims[cid] for cid in selected_ids]
     related = set(relation_ids)
@@ -598,8 +599,6 @@ def query_knowledge(
         raise ValueError("candidate opportunities are supported only for product-outline")
     if candidate_changed_paths is not None and (not include_candidates or operation != "product-outline"):
         raise ValueError("candidate changed paths require product-outline with include_candidates")
-    if operation == "product-outline" and subject is not None:
-        raise ValueError("product-outline lists reviewed goals and does not accept --subject")
     if include_possibility_evolution and operation != "changes":
         raise ValueError("possibility evolution requires changes")
     if possibility_focus is not None and not include_possibility_evolution:
@@ -843,7 +842,7 @@ def query_knowledge(
         elif operation == "product-outline":
             extra["product_outline"], found_claims, found_relations, extra_truncated = _outline_selection(
                 claims, relations, limit=limit, include_candidates=include_candidates,
-                candidate_changed_paths=candidate_changed_paths,
+                candidate_changed_paths=candidate_changed_paths, focus_goal=subject,
             )
 
         if expected_kinds:

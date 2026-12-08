@@ -1309,6 +1309,7 @@ def product_outline(
     claims: Mapping[str, dict], relations: Iterable[dict], *, limit: int,
     include_candidates: bool = False,
     candidate_changed_paths: frozenset[str] | None = None,
+    focus_goal: str | None = None,
 ) -> tuple[dict, list[str], list[str]]:
     """Project explicit reviewed product goals, non-goals and declared links.
 
@@ -1320,8 +1321,10 @@ def product_outline(
     """
     goal_ids = sorted(cid for cid, claim in claims.items() if claim["kind"] == "goal")
     non_goal_ids = sorted(cid for cid, claim in claims.items() if claim["kind"] == "non_goal")
-    visible_goals = goal_ids[:limit]
-    visible_non_goals = non_goal_ids[:limit]
+    if focus_goal is not None and focus_goal not in goal_ids:
+        raise ValueError("product-outline subject must name an exact reviewed goal; NOT ASSESSED")
+    visible_goals = [focus_goal] if focus_goal is not None else goal_ids[:limit]
+    visible_non_goals = [] if focus_goal is not None else non_goal_ids[:limit]
     goal_set = set(goal_ids)
     visible_goal_set = set(visible_goals)
 
@@ -1735,6 +1738,75 @@ def product_outline(
             "goal. Direct candidates are not repeated; via_goal_claim_ids and "
             "via_goal_relations preserve the authored path. No arbitrary "
             "transitive closure, ranking or inferred goal hierarchy occurs."
+        )
+    if focus_goal is not None:
+        # Keep the full reviewed graph available for one-hop indirect routes,
+        # but scope display totals to the nominated goal, not unrelated goals.
+        focal = goals[0]
+        scoped_totals = {
+            "goals": 1, "non_goals": 0,
+            "serves_goal_edges": focal["serving_total"],
+            "goal_constraint_edges": focal["constraint_total"],
+            "implementation_routes": focal["implementation_route_total"],
+            "indirect_implementation_routes": focal["indirect_implementation_route_total"],
+            "assessed_standing_edges": focal["assessed_standing_total"],
+        }
+        omitted = {
+            "goals": 0, "non_goals": 0,
+            "serves_goal_edges": focal["serving_omitted"],
+            "goal_constraint_edges": focal["constraint_omitted"],
+            "implementation_routes": focal["implementation_route_omitted"],
+            "indirect_implementation_routes": focal["indirect_implementation_route_omitted"],
+            "assessed_standing_edges": focal["assessed_standing_omitted"],
+        }
+        if include_candidates:
+            for name, field in (("candidate_opportunity_edges", "candidate"),
+                                ("indirect_candidate_opportunity_edges", "indirect_candidate")):
+                scoped_totals[name] = focal[f"{field}_total"]
+                omitted[name] = focal[f"{field}_omitted"]
+        # Preserve the purpose served by this goal and explicit developmental
+        # references that are not observations of standing. References are not
+        # dependency, obligation or achievement judgments.
+        purpose_edges = [r for r in serving if r["subject"] == focus_goal
+                         and r["object"] != focus_goal]
+        reference_edges = sorted(
+            (r for r in edges if r["predicate"] == "references"
+             and focus_goal in (r["subject"], r["object"])
+             and r["subject"] in claims and r["object"] in claims
+             and not (r["object"] == focus_goal and claims[r["subject"]]["kind"] == "observation")),
+            key=lambda r: r["id"],
+        )
+        def contextual_link(r: dict) -> dict:
+            other = r["object"] if r["subject"] == focus_goal else r["subject"]
+            return {
+                **record(other),
+                "claim_evidence_refs": list(claims[other]["evidence_refs"]),
+                "relation_id": r["id"], "predicate": r["predicate"],
+                "subject": r["subject"], "object": r["object"],
+                "relation_epistemic_status": r["epistemic_status"],
+                "relation_source_ref": r.get("source_ref"),
+                "relation_evidence_refs": list(r["evidence_refs"]),
+                "relation_conceptual_role": r.get("attributes", {}).get("conceptual_relation"),
+            }
+        for name, rows in (("broader_goal_links", purpose_edges), ("explicit_references", reference_edges)):
+            shown = rows[:limit]
+            focal[name] = [contextual_link(r) for r in shown]
+            scoped_totals[name] = len(rows)
+            omitted[name] = len(rows) - len(shown)
+            selected_claim_ids.extend(item["claim_id"] for item in focal[name])
+            selected_relation_ids.extend(r["id"] for r in shown)
+        selected_claim_ids = list(dict.fromkeys(selected_claim_ids))
+        result.update({
+            "focus_goal": focus_goal,
+            "scope": "one explicitly nominated reviewed goal; unrelated goals and non-goals are outside scope",
+            "total_counts": scoped_totals, "omitted_counts": omitted,
+            "truncated": any(omitted.values()),
+        })
+        result["explicit_limits"].append(
+            "Focused counts concern only the nominated goal and the displayed relation families. "
+            "Broader goal links and explicit references are explicit authored links, not "
+            "inferred dependencies, outstanding obligations, standing or priorities. "
+            "Use the unscoped outline for wider goals/non-goals and explain for other incident links."
         )
     if candidate_changed_paths is not None:
         visible = [
