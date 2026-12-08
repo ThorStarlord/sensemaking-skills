@@ -357,7 +357,7 @@ def _focused_node_contexts(view: dict[str, Any], focuses: set[str]) -> list[dict
             })
             node.setdefault("bindings", [])
             node.setdefault("resource_properties", [])
-            node[kind].append(row)
+            node.setdefault(kind, []).append(row)
     return [
         node for _, node in sorted(by_node.items())
         if ((node["bindings"] and node["resource_properties"]) or node.get("node_properties"))

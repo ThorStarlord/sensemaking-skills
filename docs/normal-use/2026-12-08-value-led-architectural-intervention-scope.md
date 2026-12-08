@@ -144,8 +144,11 @@ unsupported scene: preserve the unassessed path instead of hiding it or
 reporting negative evidence. Challenge a global script with per-scene
 overrides: retain authored expressions without treating them as effective
 runtime values. Challenge a very large directory: refuse instead of returning
-an arbitrary truncated population. Preserve the existing strict explicit
-comparison and exact committed source boundary. Direct source inspection
+an arbitrary truncated population. Review found an integration defect in the initial construction: the node-context
+accumulator initialized only the original binding and resource-property buckets,
+so the new node-property rows would raise KeyError. Initialize the encountered
+bucket without adding empty configuration keys to legacy output. Preserve the
+existing strict explicit comparison and exact committed source boundary. Direct source inspection
 remains a viable competitor.
 
 Actual source inspection establishes the nine declaration witnesses and the
