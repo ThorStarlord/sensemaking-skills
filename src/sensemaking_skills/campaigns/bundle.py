@@ -16,6 +16,10 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+# Byte-exact MIT resource from astrofinancial-sensemaking at
+# ac64b1e0669e732388c2e9be099eaca896e9ab16; keep Campaign semantics here.
+from ._portable_archive import write_verified_zip
+
 BUNDLE_FORMAT = "sensemaking_campaign_bundle"
 BUNDLE_VERSION = 1
 MANIFEST_NAME = "bundle-manifest.json"
@@ -42,25 +46,35 @@ def _sha256(data: bytes) -> str:
 
 
 def _safe_member(name: str) -> bool:
-    if not name or "\\" in name:
-        return False
-    path = PurePosixPath(name)
-    if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
-        return False
-    return True
+    # Check literal components, not PurePosixPath's normalized projection.
+    return bool(name) and not (
+        "\\" in name or ":" in name
+        or any(part in {"", ".", ".."} for part in name.split("/"))
+        or any(ord(ch) < 32 or ord(ch) == 127 for ch in name)
+    )
+
+
+def _conflicting_members(names: list[str]) -> list[str]:
+    """Reject case-folded file aliases and file/directory conflicts."""
+    seen: set[str] = set()
+    directories: set[str] = set()
+    conflicts = []
+    for name in dict.fromkeys(names):
+        if not _safe_member(name):
+            continue
+        parts = name.split("/")
+        key = name.casefold()
+        parents = {"/".join(parts[:i]).casefold() for i in range(1, len(parts))}
+        if key in seen or key in directories or seen.intersection(parents):
+            conflicts.append(name)
+        seen.add(key)
+        directories.update(parents)
+    return conflicts
 
 
 def _is_zip_symlink(info: zipfile.ZipInfo) -> bool:
     mode = (info.external_attr >> 16) & 0xFFFF
     return stat.S_ISLNK(mode)
-
-
-def _write_deterministic_member(archive: zipfile.ZipFile, name: str, data: bytes) -> None:
-    info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
-    info.compress_type = zipfile.ZIP_DEFLATED
-    info.create_system = 3
-    info.external_attr = (0o100644 & 0xFFFF) << 16
-    archive.writestr(info, data)
 
 
 class CampaignBundleService:
@@ -99,11 +113,10 @@ class CampaignBundleService:
             json.dumps(manifest, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
         ).encode("utf-8")
 
-        output.parent.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(output, "w") as archive:
-            _write_deterministic_member(archive, MANIFEST_NAME, manifest_bytes)
-            for name, data in files:
-                _write_deterministic_member(archive, name, data)
+        # The manifest binds the selected workspace bytes. Publish the complete
+        # archive only after its staged members have been checked byte-for-byte.
+        write_verified_zip(output, [(MANIFEST_NAME, manifest_bytes), *files],
+                           compression=zipfile.ZIP_DEFLATED)
         return output
 
     @staticmethod
@@ -123,8 +136,10 @@ class CampaignBundleService:
                 names = [info.filename for info in infos]
                 if len(names) != len(set(names)):
                     diagnostics.append(CampaignBundleDiagnostic("BUNDLE_DUPLICATE_MEMBER", "bundle contains duplicate member names"))
+                for name in _conflicting_members(names):
+                    diagnostics.append(CampaignBundleDiagnostic("BUNDLE_MEMBER_CONFLICT", "case-folded member alias or file/directory conflict", name))
                 for info in infos:
-                    if not _safe_member(info.filename):
+                    if not _safe_member(info.orig_filename) or info.orig_filename != info.filename:
                         diagnostics.append(CampaignBundleDiagnostic("BUNDLE_UNSAFE_MEMBER", "unsafe archive member path", info.filename))
                     if _is_zip_symlink(info):
                         diagnostics.append(CampaignBundleDiagnostic("BUNDLE_SYMLINK_MEMBER", "symlink members are prohibited", info.filename))
