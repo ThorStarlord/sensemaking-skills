@@ -1,0 +1,327 @@
+diff --git a/game/scripts/dev/dev_scenario_bootstrap.gd b/game/scripts/dev/dev_scenario_bootstrap.gd
+--- a/game/scripts/dev/dev_scenario_bootstrap.gd
++++ b/game/scripts/dev/dev_scenario_bootstrap.gd
+@@ -12,6 +12,7 @@
+ const CAUSEWAY := "res://game/ruined_causeway.tscn"
+ const TITLE := "res://game/first_journey_title.tscn"
+ const DEV_FEATURE := "atlas_dev_scenarios"
++const BELL_TASK := preload("res://game/scripts/dev/bell_crossing_task.gd")
+ 
+ const SCENARIOS := {
+ 	"warden": {
+@@ -192,6 +193,10 @@
+ 	_progression_mode = String(request.get("progression", "suppress")).to_lower()
+ 	if _progression_mode != "record":
+ 		_progression_mode = "suppress"
++	if String(request.get("task", "")) == "bell":
++		if scenario_id != "warden" or _party_mode != "full" or _progression_mode != "suppress":
++			_fail("bell", "Bell task requires warden, full party, suppressed progression")
++			return
+ 	_prepare_mode = String(request.get("prepare", "")).to_lower()
+ 	_core_mode = String(request.get("core", "")).to_lower()
+ 	_imprint_mode = String(request.get("imprint", "")).to_lower()
+@@ -299,6 +304,7 @@
+ 
+ 	if (
+ 		_request_bool(request.get("reload_scene", false))
++		or String(request.get("task", "")) == "bell"
+ 		or tree.current_scene == null
+ 		or tree.current_scene.scene_file_path != CAUSEWAY
+ 	):
+@@ -380,6 +386,14 @@
+ 		if right != null:
+ 			right.global_position = hostile.global_position + Vector3(1.6, 0.0, 1.6)
+ 
++	if String(request.get("task", "")) == "bell":
++		var bell := BELL_TASK.new()
++		bell.name = "BellCrossingTask"
++		scene.add_child(bell)
++		if not bell.configure(left as PrototypeCompanionController):
++			bell.queue_free()
++			_fail("bell", "Could not bind the warning task to Sigrid in the isolated scene")
++			return
+ 	_scenario_id = scenario_id
+ 	if _boss == null:
+ 		_connect_boss()
+@@ -420,6 +434,12 @@
+ func _commence() -> void:
+ 	if _phase != "ready":
+ 		return
++	if String(_scenario_request.get("task", "")) == "bell":
++		var scene := get_tree().current_scene
++		var bell = scene.get_node_or_null("BellCrossingTask") if scene != null else null
++		if bell == null or not bell.start_attempt():
++			_fail("bell", "Warning task cannot start in this context")
++			return
+ 	_phase = "running"
+ 	_set_overlay_visible(false)
+ 	get_tree().paused = false
+diff --git a/game/scripts/dev/bell_crossing_task.gd b/game/scripts/dev/bell_crossing_task.gd
+new file mode 100644
+--- /dev/null
++++ b/game/scripts/dev/bell_crossing_task.gd
+@@ -0,0 +1,153 @@
++extends Node3D
++
++## Optional Warden development task. It owns only local warning progress.
++## The existing party, enemy, damage, and progression contracts stay intact.
++signal warning_rung(recipient: Node3D)
++
++const BELL_POSITION := Vector3(-3.0, 0.03, -40.5)
++const RADIUS := 1.2
++const REQUIRED_SECONDS := 2.0
++const MAX_SPEED := 0.35
++
++var _scene: Node
++var _recipient: PrototypeCompanionController
++var _combatant: Combatant
++var _profile_id: StringName
++var _state := "ready"
++var _elapsed := 0.0
++var _label: Label3D
++
++
++func _ready() -> void:
++	set_physics_process(false)
++
++
++func configure(recipient: PrototypeCompanionController) -> bool:
++	if _scene != null or not is_instance_valid(recipient):
++		return false
++	_scene = get_tree().current_scene
++	var progression := get_node_or_null("/root/Progression") as ProgressionService
++	if progression == null or progression.profile == null:
++		return false
++	_profile_id = progression.profile.profile_id
++	_recipient = recipient
++	_combatant = recipient.get_node_or_null("Combatant") as Combatant
++	if not _context_valid() or _combatant == null or recipient.companion_id != &"companion.sigrid":
++		return false
++	global_position = BELL_POSITION
++	var marker := MeshInstance3D.new()
++	var disk := CylinderMesh.new()
++	disk.top_radius = RADIUS
++	disk.bottom_radius = RADIUS
++	disk.height = 0.06
++	marker.mesh = disk
++	var material := StandardMaterial3D.new()
++	material.albedo_color = Color(0.85, 0.63, 0.15)
++	marker.material_override = material
++	add_child(marker)
++	_label = Label3D.new()
++	_label.position = Vector3(0, 1.8, 0)
++	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
++	_label.font_size = 36
++	_label.pixel_size = 0.006
++	add_child(_label)
++	_update_label()
++	return true
++
++
++func start_attempt() -> bool:
++	if _state != "ready" or not _context_valid() or not _recipient_alive():
++		return false
++	# Explicit lab starting condition, not damage or a production balance edit.
++	# Set current health only; preserve Sigrid's authored maximum and build.
++	_combatant.current_health = minf(_combatant.current_health, _combatant.max_health * 0.2)
++	_combatant.health_changed.emit(_combatant.current_health, _combatant.max_health)
++	_state = "seeking"
++	set_physics_process(true)
++	_update_label()
++	return true
++
++
++func _context_valid() -> bool:
++	if not is_inside_tree() or not is_instance_valid(_scene) or get_tree().current_scene != _scene:
++		return false
++	if get_parent() != _scene or not bool(_scene.get_meta("dev_scenario", false)):
++		return false
++	if not bool(_scene.get_meta("dev_progression_suppressed", false)):
++		return false
++	var progression := get_node_or_null("/root/Progression") as ProgressionService
++	return (
++		progression != null
++		and progression.is_isolated_profile()
++		and progression.profile != null
++		and progression.profile.profile_id == _profile_id
++	)
++
++
++func _recipient_alive() -> bool:
++	return (
++		is_instance_valid(_recipient)
++		and is_instance_valid(_combatant)
++		and _scene.is_ancestor_of(_recipient)
++		and _recipient.is_in_group("party_companion")
++		and _recipient.is_in_group("party_actor")
++		and _combatant.get_parent() == _recipient
++		and _combatant.current_health > 0.0
++	)
++
++
++func _physics_process(delta: float) -> void:
++	if _state in ["rung", "failed", "unavailable", "ready"]:
++		return
++	if not _context_valid():
++		_finish("unavailable")
++		return
++	if not _recipient_alive():
++		_finish("failed")
++		return
++	var offset := _recipient.global_position - global_position
++	var horizontal_distance := Vector2(offset.x, offset.z).length()
++	var speed := Vector2(_recipient.velocity.x, _recipient.velocity.z).length()
++	if horizontal_distance > RADIUS or absf(offset.y - 0.82) > 1.0 or speed > MAX_SPEED:
++		_elapsed = 0.0
++		_state = "seeking"
++	else:
++		_state = "ringing"
++		_elapsed = minf(REQUIRED_SECONDS, _elapsed + maxf(0.0, delta))
++		if _elapsed >= REQUIRED_SECONDS:
++			_finish("rung")
++			warning_rung.emit(_recipient)
++			return
++	_update_label()
++
++
++func _finish(state: String) -> void:
++	_state = state
++	set_physics_process(false)
++	_update_label()
++
++
++func _update_label() -> void:
++	if not is_instance_valid(_label):
++		return
++	match _state:
++		"rung":
++			_label.text = "WARNING SENT - route beacon lit"
++			_label.modulate = Color(0.4, 1.0, 0.5)
++		"failed":
++			_label.text = "WARNING FAILED - Sigrid fell\nF10 retries"
++			_label.modulate = Color(1.0, 0.4, 0.4)
++		"unavailable":
++			_label.text = "TASK UNAVAILABLE - isolated context lost"
++		"ringing":
++			_label.text = "Sigrid ringing the bell: %.1f / %.1fs" % [_elapsed, REQUIRED_SECONDS]
++		_:
++			_label.text = "WARNING BELL - guide Sigrid here\nHold still for 2s; protect or clear threats"
++
++
++func task_state() -> String:
++	return _state
++
++
++func progress_seconds() -> float:
++	return _elapsed
+diff --git a/tests/smoke_bell_crossing_task.gd b/tests/smoke_bell_crossing_task.gd
+new file mode 100644
+--- /dev/null
++++ b/tests/smoke_bell_crossing_task.gd
+@@ -0,0 +1,106 @@
++extends SceneTree
++
++# Mechanical scene integration candidate, not a natural-speed playthrough.
++# Start the actual opt-in lab, then hold the frame and vary the recipient state.
++var _bootstrap: Node
++var _progression: ProgressionService
++var _warning_count := 0
++var _live_id: StringName
++var _live_revision: int
++
++
++func _initialize() -> void:
++	call_deferred("_run")
++
++
++func _run() -> void:
++	_bootstrap = root.get_node_or_null("DevScenario")
++	_progression = root.get_node_or_null("Progression") as ProgressionService
++	if _bootstrap == null or _progression == null or _progression.profile == null:
++		_fail("missing development or progression service")
++		return
++	_live_id = _progression.profile.profile_id
++	_live_revision = _progression.profile.revision
++	_bootstrap.call("_start", {"scenario": "warden", "task": "bell", "progression": "suppress", "pause": "none"})
++	if not await _wait_ready():
++		_fail("bell lab did not become ready")
++		return
++	var task = current_scene.get_node_or_null("BellCrossingTask")
++	var recipient := current_scene.get_node_or_null("Sigrid") as PrototypeCompanionController
++	if task == null or recipient == null or not _progression.is_isolated_profile():
++		_fail("missing task, Sigrid, or isolated profile")
++		return
++	var combatant := recipient.get_node_or_null("Combatant") as Combatant
++	if combatant == null or task.task_state() != "ready":
++		_fail("unarmed task or missing combatant")
++		return
++	var before_max := combatant.max_health
++	task.warning_rung.connect(func(_actor: Node3D): _warning_count += 1)
++	_bootstrap.call("_commence")
++	paused = true
++	if task.task_state() != "seeking" or combatant.max_health != before_max or combatant.current_health > before_max * 0.2 + 0.001:
++		_fail("incorrect task initialization")
++		return
++	recipient.global_position = task.global_position + Vector3(0.0, 0.82, 0.0)
++	recipient.velocity = Vector3.ZERO
++	task._physics_process(1.0)
++	if task.task_state() != "ringing" or _warning_count != 0:
++		_fail("ringing must not count as a completed warning")
++		return
++	recipient.velocity = Vector3(1.0, 0.0, 0.0)
++	task._physics_process(1.0)
++	if task.progress_seconds() != 0.0:
++		_fail("movement did not reset the uninterrupted operation")
++		return
++	recipient.velocity = Vector3.ZERO
++	task._physics_process(2.0)
++	task._physics_process(2.0)
++	if task.task_state() != "rung" or _warning_count != 1:
++		_fail("warning did not complete exactly once")
++		return
++	# A new scene owns a fresh attempt; a dead recipient cannot ring.
++	_bootstrap.call("_reset_scenario")
++	if not await _wait_ready():
++		_fail("reset did not create a ready attempt")
++		return
++	task = current_scene.get_node_or_null("BellCrossingTask")
++	recipient = current_scene.get_node_or_null("Sigrid") as PrototypeCompanionController
++	if task == null or recipient == null or task.task_state() != "ready":
++		_fail("reset did not replace the terminal task")
++		return
++	_bootstrap.call("_commence")
++	paused = true
++	combatant = recipient.get_node_or_null("Combatant") as Combatant
++	if combatant == null:
++		_fail("missing combatant after reset")
++		return
++	combatant.current_health = 0.0
++	recipient.global_position = task.global_position + Vector3(0.0, 0.82, 0.0)
++	recipient.velocity = Vector3.ZERO
++	task._physics_process(2.0)
++	if task.task_state() != "failed" or task.progress_seconds() != 0.0:
++		_fail("defeated recipient completed the task")
++		return
++	if not _progression.restore_live_profile():
++		_fail("could not restore live profile")
++		return
++	if _progression.profile.profile_id != _live_id or _progression.profile.revision != _live_revision:
++		_fail("live profile identity or revision changed")
++		return
++	print("BELL_CROSSING_TASK_SMOKE_OK")
++	quit(0)
++
++
++func _wait_ready() -> bool:
++	for _frame in 900:
++		if String(_bootstrap.call("scenario_phase")) == "ready":
++			return true
++		await process_frame
++	return false
++
++
++func _fail(message: String) -> void:
++	print("BELL_CROSSING_TASK_SMOKE_FAILED: %s" % message)
++	if _progression != null and _progression.is_isolated_profile():
++		_progression.restore_live_profile()
++	quit(1)
