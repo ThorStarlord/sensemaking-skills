@@ -92,3 +92,12 @@ composed and exercised with actual registration and execute functions
 against stubbed services; this is not merged or qualified DSH behavior.
 Do not infer or grant dispatch, acceptance or closure authority from
 the preview.
+
+A bounded list can still lose its most important item if an individual
+history is unbounded. In the same Superagent workpiece, a long ledger
+caused the newest responsibility itself to be omitted. Bound the
+displayed fact/event sequences before the aggregate view budget, expose
+omissions, and compute the current state and report-bound assessment
+from the full authorized history. A short preview is not a shortened
+evidence base. Test an actual dense history and retain direct access
+to complete records for decisions that depend on omitted details.
