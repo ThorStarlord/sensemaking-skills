@@ -59,6 +59,23 @@ def test_scene_rehearsal_local_and_shared_alternatives(tmp_path):
     for row in (unchanged, *right["candidate_scenes"][:2]):
         assert row["source_origin"] == "BYTE_VERIFIED_UNCHANGED_BASE"
         assert row["node_contexts"][0]["node_property_observations"][0]["assessment"] == "NO_RECOGNIZED_AUTHORED_EXPRESSION"
+    assert base["base_script_defaults"]["properties"][0]["authored_default"] == "12.0"
+    assert left["base_script_defaults"] == right["base_script_defaults"] == base["base_script_defaults"]
+    left_defaults, right_defaults = (context["candidate_script_defaults"] for context in (left, right))
+    assert left_defaults["source_origin"] == "BYTE_VERIFIED_UNCHANGED_BASE"
+    assert right_defaults["source_origin"] == "VERIFIED_PATCH_BYTES"
+    assert left_defaults["properties"][0]["authored_default"] == "12.0"
+    assert right_defaults["properties"][0]["authored_default"] == "18.0"
+    local, other, unsupported = left_defaults["scene_relationships"]
+    prop = local["nodes"][0]["properties"][0]
+    assert prop["scene_expression"] == "18.0" and prop["script_default"] == "12.0"
+    assert prop["relationship"] == "SCENE_EXPRESSION_AND_LITERAL_DEFAULT"
+    assert other["nodes"][0]["properties"][0]["relationship"] == "LITERAL_DEFAULT_WITHOUT_RECOGNIZED_SCENE_EXPRESSION"
+    assert unsupported["assessment"] == "SCENE_NOT_ASSESSED"
+    for row in right_defaults["scene_relationships"][:2]:
+        prop = row["nodes"][0]["properties"][0]
+        assert prop["scene_expression"] is None and prop["script_default"] == "18.0"
+        assert prop["relationship"] == "LITERAL_DEFAULT_WITHOUT_RECOGNIZED_SCENE_EXPRESSION"
     assert not payload["selection_performed"] and not payload["target_code_executed"]
     assert git("status", "--porcelain") == b""
     old = runner.invoke(cli, command)
