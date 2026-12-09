@@ -19,12 +19,25 @@ For reviews where developmental strategy, intellectual capabilities, method deve
 
 For every completed work-bearing output under an adopted routine-review policy (including routine fixes, plans, analyses, handoffs and no-change conclusions), perform a compact pass even when no error is suspected. Progress messages, raw tool results and pure review findings are not recursively reviewed outputs. Re-check adopted corrections and new substantive claims, then finish; do not start an endless reviewer-of-reviewer chain.
 
+**Proportionate reflexivity.** The routine pass is a change of intellectual
+orientation toward a completed work-bearing result, not a mandatory separate
+actor, artifact, planning stage or approval gate. Preserve unfinished
+generative work while it is being developed; a coverage question can help
+exploration without prematurely judging its ideas. Scale challenge to the
+consequence, reversibility and plausible omitted value of the contemplated
+commitment. Reconsider when new evidence, a changed boundary or a material
+omission could change the result. When the next useful authorized action is
+adequately warranted, proceed after the applicable review; when actual
+construction is the cheapest sufficient discriminator, do not substitute
+another review for that construction. A positive retain/proceed judgment is
+a useful result. The local routine-review obligation remains intact.
+
 For an ordinary output answer these six questions from evidence:
 
 1. **Intent:** What was requested? Does the result actually satisfy it, or substitute a proxy?
 2. **Correctness and evidence:** Do the key claims match the source, scope and current revision? What consequential omission or counterexample is plausible?
 3. **Method and alternatives:** Was the approach fit for the task? Is there a credible materially better route?
-4. **Trajectory:** What changed for the beneficiary? What necessary condition remains, and is the proposed next action appropriate?
+4. **Trajectory:** What changed for the beneficiary? What necessary condition or unresolved decision remains, and is the proposed next action appropriate?
 5. **Authority:** Does the action stay within the granted scope and protected transitions?
 6. **Verification:** What is supported, unassessed or contradicted? Do not confuse implementation, checks, use, acceptance or qualification.
 
@@ -32,7 +45,7 @@ Return the supported judgment and relevant findings, even when there is no corre
 
 For a broad consequential review, cover these ten stable obligations: objective fidelity, problem framing, evidence/currentness, method selection, method execution, alternatives, developmental coherence, authority, verification/calibration and continuation. Mark material unassessed or inapplicable checks rather than inventing findings. For a specifically requested narrow review, apply the named method and state the limits of its coverage; a narrow pass is not a broad clearance.
 
-Use [focused review methods](references/focused-review-methods.md) for an object-specific strategy, roadmap, architecture, execution/closure, capability-realization or reasoning-method review. For a new or materially changed capability, the capability-realization operation compares intended accomplishment with actual exercise and develops the capability where warranted; a bounded functional test is part of the inquiry when executable and available. Each section can be invoked directly or combined with the broad pass; no requirement to execute all methods. For demanding analysis use [strategic review operations](references/strategic-review-operations.md) selectively. When a substantive rival strategy, developmental mechanism, semantic consequence or transferable opportunity could change the review, use [developmental strategy reconstruction](references/developmental-strategy-reconstruction.md); select the relevant mechanism rather than loading every reference. Never load the entire repository or all reference materials by default. Deepen when a plausible success-without-outcome case, missing necessary transition, consequential contract uncertainty, materially different feasible route or costly commitment could change the verdict; close the evaluative verdict when further inquiry cannot usefully change it. For a consequential developmental or reflexive inquiry, use [substantive developmental inquiry](references/substantive-developmental-inquiry.md) when an independently worthwhile explanatory question or intellectual transformation warrants it; its completion is not determined solely by the verdict.
+Use [focused review methods](references/focused-review-methods.md) for an object-specific strategy, roadmap, architecture, execution/closure, decision-readiness, capability-realization or reasoning-method review. For a new or materially changed capability, the capability-realization operation compares intended accomplishment with actual exercise and develops the capability where warranted; a bounded functional test is part of the inquiry when executable and available. Each section can be invoked directly or combined with the broad pass; no requirement to execute all methods. For demanding analysis use [strategic review operations](references/strategic-review-operations.md) selectively. When a substantive rival strategy, developmental mechanism, semantic consequence or transferable opportunity could change the review, use [developmental strategy reconstruction](references/developmental-strategy-reconstruction.md); select the relevant mechanism rather than loading every reference. Never load the entire repository or all reference materials by default. Deepen when a plausible success-without-outcome case, missing necessary transition, consequential contract uncertainty, materially different feasible route or costly commitment could change the verdict; close the evaluative verdict when further inquiry cannot usefully change it. For a consequential developmental or reflexive inquiry, use [substantive developmental inquiry](references/substantive-developmental-inquiry.md) when an independently worthwhile explanatory question or intellectual transformation warrants it; its completion is not determined solely by the verdict.
 
 ## 3. Judge and improve
 
