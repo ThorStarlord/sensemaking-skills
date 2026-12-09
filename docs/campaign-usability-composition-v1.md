@@ -14,6 +14,8 @@ Compose existing Campaign primitives into lower-friction deterministic surfaces 
 
 `campaign resume-profile` adds explicit `minimal`, `working`, and `audit` projections. `--max-items` applies deterministic tail-preserving bounds and reports omitted counts. The existing `campaign resume-context` v1 surface remains backward compatible.
 
+`minimal` remains compact orientation. `working` and `audit` return the full authored primary `active_responsibility` and `active_uncertainty` records, including scope, trigger evidence, success conditions, dependencies and uncertainty consequences. `--max-items` bounds the surrounding historical lists, not these active records. Absent active records remain null. This also applies to ephemeral `bundle-resume-context`; the working profile is the default on that surface. The projection does not establish the current applicability of a responsibility, authorize continuation or make the working profile an exhaustive Campaign state.
+
 ```text
 progressive disclosure != semantic summarization
 bounded output != evidence ranking
