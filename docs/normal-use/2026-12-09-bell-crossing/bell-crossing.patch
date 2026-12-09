@@ -60,7 +60,7 @@ diff --git a/game/scripts/dev/bell_crossing_task.gd b/game/scripts/dev/bell_cros
 new file mode 100644
 --- /dev/null
 +++ b/game/scripts/dev/bell_crossing_task.gd
-@@ -0,0 +1,153 @@
+@@ -0,0 +1,163 @@
 +extends Node3D
 +
 +## Optional Warden development task. It owns only local warning progress.
@@ -114,6 +114,7 @@ new file mode 100644
 +	_label.font_size = 36
 +	_label.pixel_size = 0.006
 +	add_child(_label)
++	_combatant.defeated.connect(_on_recipient_defeated)
 +	_update_label()
 +	return true
 +
@@ -124,8 +125,8 @@ new file mode 100644
 +	# Explicit lab starting condition, not damage or a production balance edit.
 +	# Set current health only; preserve Sigrid's authored maximum and build.
 +	_combatant.current_health = minf(_combatant.current_health, _combatant.max_health * 0.2)
-+	_combatant.health_changed.emit(_combatant.current_health, _combatant.max_health)
 +	_state = "seeking"
++	_combatant.health_changed.emit(_combatant.current_health, _combatant.max_health)
 +	set_physics_process(true)
 +	_update_label()
 +	return true
@@ -151,10 +152,12 @@ new file mode 100644
 +	return (
 +		is_instance_valid(_recipient)
 +		and is_instance_valid(_combatant)
++		and not _recipient.is_queued_for_deletion()
 +		and _scene.is_ancestor_of(_recipient)
 +		and _recipient.is_in_group("party_companion")
 +		and _recipient.is_in_group("party_actor")
 +		and _combatant.get_parent() == _recipient
++		and _combatant.max_health > 0.0
 +		and _combatant.current_health > 0.0
 +	)
 +
@@ -184,6 +187,13 @@ new file mode 100644
 +	_update_label()
 +
 +
++func _on_recipient_defeated() -> void:
++	# Preserve failure even if another action could restore health before the
++	# next sampled frame. Completed and not-yet-started attempts are unchanged.
++	if _state in ["seeking", "ringing"]:
++		_finish("failed" if _context_valid() else "unavailable")
++
++
 +func _finish(state: String) -> void:
 +	_state = state
 +	set_physics_process(false)
@@ -195,7 +205,7 @@ new file mode 100644
 +		return
 +	match _state:
 +		"rung":
-+			_label.text = "WARNING SENT - route beacon lit"
++			_label.text = "WARNING SENT - crossing marked"
 +			_label.modulate = Color(0.4, 1.0, 0.5)
 +		"failed":
 +			_label.text = "WARNING FAILED - Sigrid fell\nF10 retries"
@@ -218,7 +228,7 @@ diff --git a/tests/smoke_bell_crossing_task.gd b/tests/smoke_bell_crossing_task.
 new file mode 100644
 --- /dev/null
 +++ b/tests/smoke_bell_crossing_task.gd
-@@ -0,0 +1,106 @@
+@@ -0,0 +1,114 @@
 +extends SceneTree
 +
 +# Mechanical scene integration candidate, not a natural-speed playthrough.
@@ -262,8 +272,13 @@ new file mode 100644
 +	if task.task_state() != "seeking" or combatant.max_health != before_max or combatant.current_health > before_max * 0.2 + 0.001:
 +		_fail("incorrect task initialization")
 +		return
-+	recipient.global_position = task.global_position + Vector3(0.0, 0.82, 0.0)
++	recipient.global_position = task.global_position + Vector3(2.0, 0.82, 0.0)
 +	recipient.velocity = Vector3.ZERO
++	task._physics_process(2.0)
++	if task.progress_seconds() != 0.0 or _warning_count != 0:
++		_fail("outside the bell radius completed the warning")
++		return
++	recipient.global_position = task.global_position + Vector3(0.0, 0.82, 0.0)
 +	task._physics_process(1.0)
 +	if task.task_state() != "ringing" or _warning_count != 0:
 +		_fail("ringing must not count as a completed warning")
@@ -296,10 +311,13 @@ new file mode 100644
 +		_fail("missing combatant after reset")
 +		return
 +	combatant.current_health = 0.0
++	combatant.defeated.emit()
++	# Simulate recovery before a sampled frame; the failed attempt stays failed.
++	combatant.current_health = 10.0
 +	recipient.global_position = task.global_position + Vector3(0.0, 0.82, 0.0)
 +	recipient.velocity = Vector3.ZERO
 +	task._physics_process(2.0)
-+	if task.task_state() != "failed" or task.progress_seconds() != 0.0:
++	if task.task_state() != "failed" or task.progress_seconds() != 0.0 or _warning_count != 1:
 +		_fail("defeated recipient completed the task")
 +		return
 +	if not _progression.restore_live_profile():
