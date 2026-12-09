@@ -61,3 +61,34 @@ A reported result can satisfy collection while leaving the next developmental ch
 
 A useful receiving object is the result interpreted against purpose, evidence, remaining uncertainty and authority. Use an existing conversation or durable artifact where sufficient. Do not introduce a dashboard, status enum, independent reviewer or semantic transport engine by default. Independent qualification, broad mandate continuation and authority to dispatch are separate from a correct local explanation.
 
+## Decision-ready supervision: contract, evidence and disposition
+
+A returned supervision view needs enough of the original accomplishment
+and standing to discriminate warranted intervention from another task.
+The original scope and the reported outcome have independent meanings
+even when their text happens to match. Preserve that source distinction:
+a privacy test searching for identical strings cannot distinguish an
+allowed proposal preview from an unauthorized report-body relay.
+
+Compare a reported responsibility with one passed and one failed
+verification record, then a user disposition changing from accepted
+to requires-follow-up. The reported transport label is still correct
+but insufficient for judging continuation. Show report-bound evidence
+standing and current disposition separately; conflicting evidence is
+not a vote, and acceptance is not goal achievement. A disposition
+concerning another report cannot settle this one. Missing evidence is
+not failure. Recover the exact governing proposal/evidence when a
+bounded preview omits a decisive condition. Unknown admission still
+prohibits blind re-dispatch.
+
+In the pinned DeepSeek Harness example above, proposal and ledger
+already carry these distinct records. The read-only tool can present
+a bounded view without changing its writers, principal, admission
+states or other-coordinator privacy. The contributions are
+complementary: expected outcome/scope supplies a standard of judgment,
+evidence/disposition supplies historical standing. Direct authorized
+inspection remains a valid alternative. A detached candidate was
+composed and exercised with actual registration and execute functions
+against stubbed services; this is not merged or qualified DSH behavior.
+Do not infer or grant dispatch, acceptance or closure authority from
+the preview.
