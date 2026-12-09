@@ -202,7 +202,7 @@ If the named source has subsequently been admitted, use its admitted identity
 instead of the detached-origin operation; do not recreate an admitted claim.
 For the example, the earlier condition-origin design and its original prediction
 are retained, not restated as a second design. See the source exercise in the
-[opportunity-formation workpiece](../../../docs/normal-use/2026-12-09-generative-opportunity-formation.md#7-provisional-value-reframing--separate-accomplishment-from-enabling-evidence).
+[opportunity-formation workpiece](../../../docs/normal-use/2026-12-09-generative-opportunity-formation.md#6-provisional-value-reframing--separate-accomplishment-from-enabling-evidence).
 Use direct reasoning or hand-authored drafts when they better serve the actual
 developmental decision.
 
