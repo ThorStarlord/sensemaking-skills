@@ -70,3 +70,25 @@ Hold base damage at 40, recipient HP at 30, zero barrier, other multipliers at 1
 
 Generate alternatives by varying the receiving activity, not just damage: protect a moving courier with a short nominated window; hold a chokepoint so several allies complete independent actions; choose whom to assist when objectives compete; or prevent the threat through reconnaissance or interruption. Preserve a viable ordinary route unless class-specific necessity is an intended constraint. Design readable threat/ally intentions, choices, consequences and recovery; assess actual play, balance and progression separately.
 
+### Realize vulnerability at the intended configuration scope
+
+Recipient vulnerability is a design condition, not necessarily a property
+of an entire actor class. Distinguish shared script default, explicit
+scene-template assignment, instance-specific configuration and subsequent
+runtime assignment. In the inspected Atlas source the
+[Combatant script](https://github.com/ThorStarlord/atlas-midgard/blob/6aa20c8ea0a5bade61e39f634573d78309898cfb/game/scripts/runtime/combatant.gd#L11-L13)
+declares max_health 100; the [player](https://github.com/ThorStarlord/atlas-midgard/blob/6aa20c8ea0a5bade61e39f634573d78309898cfb/game/actors/player_proxy.tscn)
+and [companion](https://github.com/ThorStarlord/atlas-midgard/blob/6aa20c8ea0a5bade61e39f634573d78309898cfb/game/actors/companion_proxy.tscn)
+templates explicitly declare 100 and 90, whereas the
+[enemy template](https://github.com/ThorStarlord/atlas-midgard/blob/6aa20c8ea0a5bade61e39f634573d78309898cfb/game/actors/enemy_proxy.tscn)
+does not explicitly set it on the combatant. But the
+[enemy controller](https://github.com/ThorStarlord/atlas-midgard/blob/6aa20c8ea0a5bade61e39f634573d78309898cfb/game/scripts/runtime/enemy_actor.gd#L40-L53)
+assigns definition health and resets runtime. A shared default change
+cannot be presumed to realize a recipient-specific protective experience.
+A companion template change is still broader than an encounter-specific
+actor. Use [prospective authored configuration](cli-operations-v1.md)
+when comparing such candidate patches, then inspect the actual initializer
+and objective receiver. Choose the scope that changes the intended
+activity while preserving unrelated actors and ordinary routes. The
+30-HP contrast is a source-design discriminator, not a playtested
+balance prescription or a claim that the proposed rescue already exists.

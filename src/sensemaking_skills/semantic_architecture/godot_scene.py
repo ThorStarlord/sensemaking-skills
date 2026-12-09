@@ -603,7 +603,14 @@ def build_candidate_scene_context(root: Path, ref: str, scene_paths: tuple[str, 
         candidate_rows.append({"scene_path": path,
                                "source_origin": "VERIFIED_PATCH_BYTES" if change is not None else "BYTE_VERIFIED_UNCHANGED_BASE",
                                **project(path, after)})
+    script_context = {}
+    if resource.endswith(".gd"):
+        from .godot_script_defaults import build_script_default_context
+        script_context = build_script_default_context(
+            root, ref, resource, properties, read_overlay, changes, base_rows, candidate_rows,
+        )
     return {
+        **script_context,
         "base_ref": ref, "project_root": project_root, "project_marker": entries[marker],
         "requested_scene_paths": list(scene_paths), "requested_resource_path": resource,
         "requested_node_properties": list(properties),
@@ -613,6 +620,7 @@ def build_candidate_scene_context(root: Path, ref: str, scene_paths: tuple[str, 
             "Only explicit existing committed .tscn sources (1..8) are inspected. The ordinary scanner bounds and unsupported forms apply; unscannable bytes remain NOT_ASSESSED.",
             "BASE scene blobs are read literally and overlay bytes checked against the verified patch or exact unchanged BASE; the project marker is an unchanged regular tree entry, not an evaluated project.",
             "Focused observations are literal authored bindings and named expressions, not resolved target membership, inherited or effective defaults, script consumption or runtime behavior. A change to shared script bytes can preserve every authored scene expression.",
+            *(["For an existing nominated .gd script, compare bounded single-line plain @export var numeric/bool defaults (128 characters per literal) with recognized expressions on unambiguous directly script-bound typed nodes. No effective value, inheritance, setter, runtime assignment, script validity or behavioral effect is inferred. Unrecognized syntax or missing source is not proof of no default."] if script_context else []),
             "No scope discovery, recursive dependencies, code execution, semantic equivalence or intervention selection is established by this projection.",
         ],
     }

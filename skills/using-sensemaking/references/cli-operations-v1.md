@@ -78,6 +78,14 @@ membership, effective defaults, script evaluation, runtime equivalence or
 selection. A shared script change can preserve every authored scene value.
 Read the actual consuming code and actual changed paths to reason about
 intervention scope. For a small decision, direct comparison remains valid.
+For a nominated existing .gd resource, supported versions also return
+`base_script_defaults` and `candidate_script_defaults`: plain scalar export
+defaults alongside explicit scene expressions on directly script-bound
+typed nodes. Compare source layers rather than assume a shared-default
+edit changes local authored values. A missing scene expression does not
+prove that the default survives runtime assignment. Inspect actual
+consuming/initializing code, inherited configuration and relevant runtime
+evidence separately. The paired view checks the common literal script BASE.
 
 **Prospective product conceptions (when material).** The optional
 `--design-claim <exact-id>` (repeat 1..8) on `semantic patch-rehearsal`

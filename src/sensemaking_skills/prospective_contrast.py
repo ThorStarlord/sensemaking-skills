@@ -523,6 +523,10 @@ def rehearse_intervention_contrast(
         scene_a, scene_b = a["candidate_scene_context"], b["candidate_scene_context"]
         keys = ("base_ref", "project_root", "project_marker", "requested_scene_paths",
                 "requested_resource_path", "requested_node_properties", "base_scenes")
+        if "base_script_defaults" in scene_a or "base_script_defaults" in scene_b:
+            if not all("base_script_defaults" in context for context in (scene_a, scene_b)):
+                raise ValueError("paired rehearsal script BASE operands disagree")
+            keys += ("base_script_defaults",)
         shared_scene_base = {key: scene_a[key] for key in keys}
         if (shared_scene_base != {key: scene_b[key] for key in keys}
                 or any(context["base_ref"] != ref or context["patch_sha256"] != report["patch_sha256"]
