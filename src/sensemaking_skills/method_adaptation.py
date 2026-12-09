@@ -275,9 +275,10 @@ def method_context(
             ))
     ranked.sort(key=lambda item: (item[0], item[1], item[2], item[3]))
 
-    def project_candidate(
+    def project_lesson(
         identifier: str, claim: Mapping[str, Any], matched: tuple[str, ...],
-        routes: list[dict], neighbors: Mapping[str, Any],
+        routes: list[dict], neighbors: Mapping[str, Any], *,
+        has_authored_method: bool = True,
     ) -> dict[str, Any]:
         linked = claim.get("citing_records") or []
         indexed = {record.get("id"): record for record in neighbors.get("claims", [])}
@@ -400,27 +401,27 @@ def method_context(
         return {
             "id": identifier,
             "statement": claim.get("statement"),
-            "procedure": claim["attributes"]["method"],
+            **({"procedure": attributes["method"]} if has_authored_method else {}),
             "matched_tokens": list(matched),
             "matched_paths": routes,
             "epistemic_status": claim.get("epistemic_status"),
             "authority_ref": claim.get("authority_ref"),
             "evidence_refs": claim.get("evidence_refs", []),
             "recall_conditions": claim.get("recall_conditions", {}),
-            "procedure_change": {
+            **({"procedure_change": {
                 "method_before": attributes.get("method_before") or "NOT_RECORDED",
                 "prior_lesson_id": attributes.get("prior_lesson_id") or "NONE",
                 "method_disposition": attributes.get("method_disposition") or "NOT_RECORDED",
-            },
+            }} if has_authored_method else {}),
             "source_records": source_records,
             "later_related_records": history,
             "related_records_complete": related_records_complete,
             "applicability_to_present_task": "NOT_ESTABLISHED",
-            "present_method_decision": "AGENT_OWNED",
+            **({"present_method_decision": "AGENT_OWNED"} if has_authored_method else {}),
         }
 
     candidates = [
-        project_candidate(identifier, claim, matched, routes, explain(identifier))
+        project_lesson(identifier, claim, matched, routes, explain(identifier))
         for _, _, _, identifier, claim, matched, routes in ranked[:limit]
     ]
     result: dict[str, Any] = {
@@ -475,8 +476,6 @@ def method_context(
                 procedure = attributes.get("method")
                 if exact.get("kind") != "lesson":
                     entry["reason"] = "EXACT_SUBJECT_NOT_A_LESSON"
-                elif not isinstance(procedure, str) or not procedure.strip():
-                    entry["reason"] = "NO_AUTHORED_METHOD"
                 else:
                     # Prefer full-corpus recall conditions/citing records when
                     # available; exact one-hop enrichment is independent of
@@ -485,12 +484,31 @@ def method_context(
                     if (not isinstance(claim.get("recall_conditions"), Mapping)
                             or not isinstance(claim.get("citing_records"), list)):
                         raise ValueError("nominated lesson recall projection missing")
-                    matched, routes = match_candidate(claim, attributes, procedure)
-                    candidate = project_candidate(identifier, claim, matched, routes, neighbors)
-                    entry["candidate"] = candidate
-                    entry["status"] = "PROJECTED" if candidate["related_records_complete"] else "PARTIAL"
-                    if entry["status"] == "PARTIAL":
-                        entry["reason"] = "RELATED_RECORDS_INCOMPLETE"
+                    has_method = isinstance(procedure, str) and bool(procedure.strip())
+                    matched, routes = match_candidate(claim, attributes, procedure if has_method else "")
+                    projected = project_lesson(
+                        identifier, claim, matched, routes, neighbors,
+                        has_authored_method=has_method,
+                    )
+                    projection_status = "PROJECTED" if projected["related_records_complete"] else "PARTIAL"
+                    if has_method:
+                        entry["candidate"] = projected
+                        entry["status"] = projection_status
+                        if entry["status"] == "PARTIAL":
+                            entry["reason"] = "RELATED_RECORDS_INCOMPLETE"
+                    else:
+                        # The method nomination did not yield a procedure, but
+                        # the checked lesson is still substantive knowledge.
+                        # Keep it outside discovery and method composition.
+                        entry["reason"] = "NO_AUTHORED_METHOD"
+                        entry["retained_lesson"] = {
+                            **projected,
+                            "knowledge_role": "LESSON_WITHOUT_AUTHORED_METHOD",
+                            "projection_status": projection_status,
+                            "source_ref": claim.get("source_ref"),
+                            "authority_kind": claim.get("authority_kind"),
+                            "source_sha256": attributes.get("source_sha256", {}),
+                        }
             entries.append(entry)
         result["nominated_methods"] = {
             "target_ref": initial.get("target_ref"),
@@ -504,7 +522,8 @@ def method_context(
             "limits": [
                 "Exact nominated lesson IDs are reviewed independently of lexical rank and discovery limits.",
                 "Match tokens and source paths are descriptive; nomination is not method selection or applicability.",
-                "Missing IDs and non-method lessons are NOT_ASSESSED at this indexed revision, not proof of global absence.",
+                "Missing IDs and non-method lessons remain NOT_ASSESSED as methods at this indexed revision, not proof of global absence.",
+                "An explicitly nominated lesson without an authored method retains its checked statement, recall conditions and linked evidence in retained_lesson. Its projection status describes bounded knowledge retrieval, not applicability, an inferred procedure or method composition evidence.",
                 "A truncated or incomplete exact explain has PARTIAL related evidence; no completeness beyond the bounded source envelope is claimed.",
                 "The agent owns interpretation, composition, selection and authority.",
             ],
