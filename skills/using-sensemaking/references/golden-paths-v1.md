@@ -56,7 +56,7 @@ strategy inspect
 ## Fresh-context continuation
 
 ```text
-resume-profile --profile minimal
+resume-profile --profile working
 -> preflight
 -> doctor when a mechanical check fails
 -> AGENT: decide whether the current responsibility remains warranted
