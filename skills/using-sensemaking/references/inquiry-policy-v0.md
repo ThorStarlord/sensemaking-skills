@@ -158,6 +158,60 @@ When experimentation is materially considered, read
 Minimum Sufficient Experimental Rigor, Confounder Warrant, and claim-relative
 evidence guidance.
 
+### Adaptive decision wayfinding
+
+Use this constructive operation when a consequential destination is
+intelligible but several unresolved choices interact across a substantial
+endeavor. A compact **decision readiness review** can precede it: recover
+settled commitments, identify the precise contemplated action, and ask
+which plausible unresolved answers would change that action. If one
+ordinary inquiry or an already warranted action suffices, use it instead.
+A full decision map is not an obligatory review result.
+
+1. Name the destination, current authority and the scope of the commitment
+   being supported. Recover prior decisions with their standing, evidence
+   and reconsideration conditions. Keep established purpose distinct from
+   a provisional target, design and construction choice.
+2. Explore the decision space breadth-first only to the degree needed to
+   locate consequential gaps. Formulate each sharp question with the
+   decision it affects, the plausible differing answers and what each would
+   change. Separate evidence questions, intellectual/design choices,
+   implementation choices, verification and reserved authority. Leave
+   not-yet-formulable in-scope questions as conditional frontier notes;
+   keep excluded scope distinct. Do not convert every possibility into work.
+3. Identify decision dependencies: an answer is a prerequisite only where
+   it could change the framing, feasibility or warrant of a later decision.
+   Distinguish these from causal/enabling dependencies between actual
+   product-state transformations (see
+   [Developmental Trajectory Reasoning](developmental-trajectory-reasoning-v1.md))
+   and execution dependencies between selected tasks. Identify independent
+   useful actions and avoid artificial serialization.
+4. Select the nearest useful discriminator or warranted construction using
+   the existing [Warrant / Choice](warrant-choice-policy-v0.md) and
+   [Metareasoning](metareasoning-policy-v0.md) guidance. Research, divergence,
+   depth, domain expertise, comparative judgment, owner input where actually
+   reserved, verification or a reversible build may resolve a question.
+   Parallel inquiry is useful only where dependencies and coordination cost
+   permit; do not impose one ticket per session or require human participation
+   in an ordinary delegated choice.
+5. Reconcile the returned result into the actual decision, including changed
+   premises, downstream questions invalidated or now formulable, and the
+   next warranted action. Resolve directly when possible; only retain a
+   shared map in an existing issue, campaign, decision record or handoff
+   when continuity or cooperating actors need it. A concise index can point
+   to detailed decisions at their owning source, with blockers and frontier
+   notes when useful. No new mandatory artifact, tracker hierarchy, schema,
+   workflow or selector.
+
+**Stop at decision-relative sufficiency, not universal certainty.** A
+valuable construction can be both the next action and the evidence-producing
+operation. A map that resolves the present decision can close while
+subsequent development remains open. Reopen only on a consequential changed
+premise, omission or choice; a genuine authority/evidence boundary constrains
+its own branch, not independent authorized work. This operation coordinates
+the inquiry; it does not supply domain understanding, substitute for
+convergence or establish that the chosen trajectory is causally adequate.
+
 ## 6. Evidence-producing responsibility
 
 Inquiry may be satisfied by:
