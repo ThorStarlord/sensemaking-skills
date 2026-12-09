@@ -49,7 +49,7 @@ One source-based discriminator, **not an engine run or balancing prescription**:
 
 ## 4. Receiving acceptance and current evidence
 
-On an authorized target checkout of exact #104 head, inspect and use `git apply --check` before applying the detached patch, then perform target-required verification. The proposed test is `godot --headless --path . --script tests/smoke_bell_crossing_task.gd` (use the exact repository-required engine and entry convention). It is not registered as a release requirement. Existing protected transition rules remain.
+On an authorized target checkout of exact #104 head, inspect and use `git apply --check` before applying the detached patch, then perform target-required verification. The proposed test is `godot --headless --path . --script tests/smoke_bell_crossing_task.gd` (use the exact repository-required engine and entry convention). It is not registered as a release requirement. Run the proposed smoke only in a disposable target user-data environment, not against the owner's real saves: it intentionally loads an ordinary Causeway before exercising admission refusal. Existing protected transition rules remain.
 
 | Check | Intended evidence |
 | --- | --- |
