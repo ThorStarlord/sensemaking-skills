@@ -89,7 +89,11 @@ sensemaking-skills semantic workspace-query --operation search \
 ```
 
 This is optional, exact-revision lexical **discovery** over reviewed records,
-not an automated lesson extractor or a reliable semantic match. A returned
+not an automated lesson extractor or a reliable semantic match. Add
+`--include-lesson-context` when the question is phrased in terms of a lesson's
+scope, conditions, counterevidence or reconsideration conditions rather than
+its statement. Inspect `match_details[].matched_fields` to distinguish these
+sources; a counterevidence hit does not support applying the lesson. A returned
 candidate must be source-checked; no result does **not** imply there are no
 lessons. The CLI is not required for ordinary agent work. Follow the
 [human first-use guide](GETTING_STARTED.md#learn-from-prior-engineering-episodes-scl)
