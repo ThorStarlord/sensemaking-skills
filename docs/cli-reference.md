@@ -44,6 +44,10 @@ decision):
   `replay`.
 - **Evidence:** `ingest`, `lineage`, `reconciliation`.
 - **Continuity:** `handoff`, `resume`, `resume-context`, `resume-profile`.
+  `minimal` is compact orientation; `working` and `audit` preserve the full
+  authored primary responsibility and active uncertainty without applying
+  history limits to those records. Use `working` for the fresh-context
+  golden path, and consult additional boundaries when needed.
 - **Capabilities:** `capabilities`, `capability-context` (unranked candidates
   after the agent classifies a responsibility).
 - **Execution companion:** `execution handoff|inspect|result|result-template|

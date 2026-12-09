@@ -1136,6 +1136,8 @@ sensemaking-skills campaign advanced preflight \
   --json
 ```
 
+The working profile recovers the complete authored primary responsibility (including scope, trigger evidence, success conditions and dependencies) and active uncertainty (including consequences). The minimal profile is for orientation; use working or the existing full `resume-context` before relying on the operative records. Use audit or original state when additional boundaries or history matter. Neither a recorded authority classification nor mechanical preflight grants permission.
+
 Use `campaign doctor` when a mechanical preflight failure needs a bounded diagnostic path.
 
 ## Inspect capabilities after responsibility selection
