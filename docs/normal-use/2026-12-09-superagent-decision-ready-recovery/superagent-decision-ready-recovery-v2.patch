@@ -1,0 +1,308 @@
+diff --git a/packages/interaction/command-home-activity/README.md b/packages/interaction/command-home-activity/README.md
+index 8cc73a8945bc157942077facd336dac89b22bdc0..4302ebb837010e668db64e1fed52984518348821 100644
+--- a/packages/interaction/command-home-activity/README.md
++++ b/packages/interaction/command-home-activity/README.md
+@@ -43,7 +43,7 @@ The direct objective route writes the same append-only responsibility facts the
+ 
+ **Supervision scope.** One approval authorizes exactly one prompt per target inside one objective. It is not standing authority over later responsibilities: a further responsibility, or a follow-up objective, needs its own authorization, and nothing in this route renews an earlier approval. The delivered prompt is read-only in intent, so a responsibility that must change repository state belongs to the authenticated responsibility route, where the owner confirms that exact proposal and the target works under its own permission preset. Neither route converts the other's authorization into a broader envelope.
+ 
+-**Recovery.** `list_activity_responsibilities` shows a coordinating Session the responsibilities that Session itself recorded, with a state derived only from recorded facts — proposed, authorized but unsent, admission refused, dispatch uncertain, admitted awaiting report, or reported — plus the action that state warrants. Responsibilities other coordinators recorded in the same Activity are counted but never quoted, and every report body stays out, so a panel-confirmed responsibility is reconciled in the panel rather than through this view. An attempt with no settled admission is uncertain and must not be repeated; an admitted responsibility is collected rather than dispatched again. `collect_activity_objective_results` accepts Session ids named by a native objective receipt of this coordinator, searching the most recent eight receipts and at most four ids per call: a repeated target resolves to its newest receipt whose responsibility has no recorded report yet, so collecting twice recovers both an earlier and a later objective against the same target. A Session that no recent receipt names is refused, and older admitted work beyond that window is not collectable here.
++**Recovery.** `list_activity_responsibilities` shows a coordinating Session the responsibilities that Session itself recorded, with a state derived only from recorded facts — proposed, authorized but unsent, admission refused, dispatch uncertain, admitted awaiting report, or reported — plus the action that state warrants. The view includes bounded previews of the original expected outcome, scope, prerequisites, conflicts, fact kinds and source-event references. For the latest report, it counts recorded verification results by result and shows the latest owner disposition if it concerns that report. Inspect the full records in Coordinate Activity when a preview omits a decisive detail; the view neither assesses evidence independently nor authorizes further work. Responsibilities other coordinators recorded in the same Activity are counted but never quoted, and every report body stays out, so a panel-confirmed responsibility is reconciled in the panel rather than through this view. An attempt with no settled admission is uncertain and must not be repeated; an admitted responsibility is collected rather than dispatched again. `collect_activity_objective_results` accepts Session ids named by a native objective receipt of this coordinator, searching the most recent eight receipts and at most four ids per call: a repeated target resolves to its newest receipt whose responsibility has no recorded report yet, so collecting twice recovers both an earlier and a later objective against the same target. A Session that no recent receipt names is refused, and older admitted work beyond that window is not collectable here.
+ 
+ ### Minimal configuration
+ 
+diff --git a/packages/interaction/command-home-activity/README.zh.md b/packages/interaction/command-home-activity/README.zh.md
+index 2e518b12c7345782cbb10ea3ad4693c352bbbfc3..be3bc9d64de34647b188f87247ed9311589b0bb0 100644
+--- a/packages/interaction/command-home-activity/README.zh.md
++++ b/packages/interaction/command-home-activity/README.zh.md
+@@ -43,7 +43,7 @@ Web 和 SDK profile 会通过命令注册表、工具注册表、持久化 Activ
+ 
+ **监督范围。** 一次批准只在单个目标（objective）内为每个目标授权一条提示，最多四个目标。它不是对后续责任的持续授权：再增加一项责任，或提出后续目标，都需要各自的授权，本路径不会续展此前的批准。所投递的提示在意图上是只读的，因此需要改变仓库状态的责任属于经过身份验证的责任路径——由所有者确认那份确切提案，目标在自身的权限预设下工作。任一路径都不会把另一路径的授权转化为更宽泛的授权范围。
+ 
+-**恢复。** `list_activity_responsibilities` 向协调 Session 显示该 Session 自己记录的责任，并给出仅由已记录事实推导的状态——已提议、已授权但未发送、接纳被拒、派发不确定、已接纳待报告、已报告——以及该状态所要求的动作。同一 Activity 中由其他协调者记录的责任只会被计数而不会被引用，所有报告正文都不出现，因此经面板确认的责任应在面板中对账，而不是通过该视图。没有任何已结算接纳的派发尝试属于不确定，不得重复；已接纳的责任应被收集，而不是重新派发。`collect_activity_objective_results` 接受本协调者某个原生目标回执所指名的 Session 标识，只检索最近八条回执，且每次调用最多四个标识：重复目标解析为其责任尚未记录报告的最新回执，因此对同一目标收集两次可分别恢复先前和后续的目标（objective）。最近回执都未指名的 Session 会被拒绝，超出该窗口的更早已接纳工作无法在此收集。
++**恢复。** `list_activity_responsibilities` 向协调 Session 显示该 Session 自己记录的责任，并给出仅由已记录事实推导的状态——已提议、已授权但未发送、接纳被拒、派发不确定、已接纳待报告、已报告——以及该状态所要求的动作。该视图还提供原始预期结果、范围、前置条件、冲突事项、事实类型和来源事件引用的有界预览。对于最新报告，它按结果统计已记录的验证结果；只有最新所有者处置针对该报告时才显示该处置。预览省略了影响决策的细节时，请在 Coordinate Activity 中查阅完整记录；此视图不独立评估证据，也不授权后续工作。同一 Activity 中由其他协调者记录的责任只会被计数而不会被引用，所有报告正文都不出现，因此经面板确认的责任应在面板中对账，而不是通过该视图。没有任何已结算接纳的派发尝试属于不确定，不得重复；已接纳的责任应被收集，而不是重新派发。`collect_activity_objective_results` 接受本协调者某个原生目标回执所指名的 Session 标识，只检索最近八条回执，且每次调用最多四个标识：重复目标解析为其责任尚未记录报告的最新回执，因此对同一目标收集两次可分别恢复先前和后续的目标（objective）。最近回执都未指名的 Session 会被拒绝，超出该窗口的更早已接纳工作无法在此收集。
+ 
+ ### 最小配置
+ 
+diff --git a/packages/interaction/command-home-activity/src/coordination-responsibilities.ts b/packages/interaction/command-home-activity/src/coordination-responsibilities.ts
+index a594100e995b8649d3741b36e6b84420440fac46..e918648473d92dc45edf1f69e18ff0757d19cbb8 100644
+--- a/packages/interaction/command-home-activity/src/coordination-responsibilities.ts
++++ b/packages/interaction/command-home-activity/src/coordination-responsibilities.ts
+@@ -8,16 +8,16 @@
+  * counted, never quoted. It never reads Session content, never returns a report body, and never
+  * changes a fact, a link, or an authority.
+  *
+- * It exists because a coordinator could not otherwise tell an authorized-but-unsent prompt from an
+- * interrupted one, and re-dispatching is the failure that duplicates work.
++ * A bounded proposal and fact preview supports the next decision without treating a recorded
++ * report, verification result, or owner disposition as renewed dispatch authority.
+  * @module @deepseek-ai/dsh-command-home-activity/coordination-responsibilities
+  */
+ 
+ import type { Context } from '@deepseek-ai/cordis'
+ import type { Agent } from '@deepseek-ai/dsh-agent'
+ import type { Activity } from '@deepseek-ai/dsh-home-activity'
+ import type { HomeActivityAssociations } from '@deepseek-ai/dsh-home-activity/associations'
+-import type { ActivityResponsibilityHistory } from '@deepseek-ai/dsh-home-activity/responsibility-types'
++import type { ActivityResponsibilityFactId, ActivityResponsibilityHistory } from '@deepseek-ai/dsh-home-activity/responsibility-types'
+ import type { SessionId } from '@deepseek-ai/dsh-session'
+ import { defineTool } from '@deepseek-ai/dsh-tools'
+ import type { WorkspaceId } from '@deepseek-ai/dsh-workspace'
+@@ -28,6 +28,12 @@ const TOOL_NAME = 'list_activity_responsibilities'
+ const MAX_RESPONSIBILITIES = 12
+ const DEFAULT_RESPONSIBILITIES = 6
+ const MAX_TASK_CODE_UNITS = 320
++const MAX_OUTCOME_CODE_UNITS = 240
++const MAX_SCOPE_ITEMS = 2
++const MAX_SCOPE_ITEM_CODE_UNITS = 120
++const MAX_FACT_KINDS = 16
++const MAX_SOURCE_EVENTS = 8
++const MAX_DIAGNOSTIC_CODE_POINTS = 240
+ const MAX_BODY_CODE_UNITS = 8_000
+ 
+ const OUTPUT = {
+@@ -142,7 +148,7 @@ const GUIDANCE: Readonly<Record<ResponsibilityState, string>> = {
+   'dispatch-uncertain': 'A dispatch attempt is recorded with no settled admission, or the attempt settled uncertain. Do not dispatch again: confirm the target state with the owner and reconcile it in Coordinate Activity.',
+   'admission-refused': 'The prompt route did not admit the prompt; no target work started.',
+   'admitted-awaiting-report': 'The target accepted the prompt and no attributed report is recorded yet. Collect it rather than dispatching again.',
+-  reported: 'An attributed report is recorded; collect it to read the report text.',
++  reported: 'An attributed report is recorded; collect its text when needed. Assess the outcome against the responsibility, evidence and owner disposition before deciding further work.',
+ }
+ 
+ /** Responsibilities this Session recorded, newest first; ties keep the later append first. */
+@@ -183,7 +189,7 @@ function render(
+   let truncated = false
+   for (const history of shown) {
+     const section = renderResponsibility(history, titleCounts, ctx)
+-    if (body.join('\n').length + section.length > MAX_BODY_CODE_UNITS) {
++    if (body.join('\n').length + (body.length === 0 ? 0 : 1) + section.length > MAX_BODY_CODE_UNITS) {
+       truncated = true
+       break
+     }
+@@ -197,6 +203,7 @@ function render(
+   lines.push(
+     '',
+     'States: dispatch-uncertain means settlement is unknown. Never repeat such a dispatch; the owner reconciles it in Coordinate Activity. admitted-awaiting-report means collect, not dispatch.',
++    'Proposal, fact and source-event previews are bounded historical context, not the full records or new authority. Inspect the exact records in Coordinate Activity before a decision that depends on omitted details.',
+   )
+   return lines.join('\n')
+ }
+@@ -219,30 +226,73 @@ function renderResponsibility(
+   ctx: Context,
+ ): string {
+   const state = stateOf(history)
+-  const target = history.proposal.proposal.target
++  const proposal = history.proposal.proposal
++  const target = proposal.target
+   const workspace = ctx.workspaceRegistry.get(target.workspaceId)
+   const label = workspace === undefined
+     ? 'unknown Workspace'
+     : (titleCounts.get(workspace.title) ?? 0) > 1
+       ? `${bounded(workspace.title, 200)} — ${bounded(workspace.path, 400)}`
+       : bounded(workspace.title, 200)
+-  const facts = history.facts.map(fact => fact.kind).join(' → ')
++  const facts = boundedSequence(history.facts.map(fact => fact.kind), MAX_FACT_KINDS, ' → ')
+   const settled = history.facts.filter(fact => fact.kind === 'dispatch-settled').at(-1)
+   const reported = history.facts.filter(fact => fact.kind === 'reported').at(-1)
+   const progress = ctx.homeActivityResponsibilities.listTargetStatusReports(history.activityId, history.id)
+   return [
+     `- ${String(history.id).slice(0, 8)} · ${label} · ${state}`,
+-    `  task: ${bounded(history.proposal.proposal.task, MAX_TASK_CODE_UNITS)}`,
++    `  task: ${bounded(proposal.task, MAX_TASK_CODE_UNITS)}`,
++    `  expected outcome (preview): ${bounded(proposal.expectedOutcome, MAX_OUTCOME_CODE_UNITS)}`,
++    `  in scope (preview): ${boundedItems(proposal.inScope)}`,
++    `  out of scope (preview): ${boundedItems(proposal.outOfScope)}`,
++    ...(proposal.prerequisites.length === 0 ? [] : [`  prerequisites (preview): ${boundedItems(proposal.prerequisites)}`]),
++    ...(proposal.conflictingWork.length === 0 ? [] : [`  conflicting work (preview): ${boundedItems(proposal.conflictingWork)}`]),
+     `  facts: ${facts}`,
+-    ...(settled?.kind === 'dispatch-settled' ? [`  admission: ${settled.outcome}${settled.diagnostic === undefined ? '' : ` (${settled.diagnostic})`}`] : []),
++    ...(settled?.kind === 'dispatch-settled' ? [`  admission: ${settled.outcome}${settled.diagnostic === undefined ? '' : ` (${bounded(settled.diagnostic, MAX_DIAGNOSTIC_CODE_POINTS)})`}`] : []),
+     ...(reported?.kind === 'reported'
+-      ? [`  report: recorded from source events ${reported.sourceEventSeqs.join(', ')}`]
++      ? [`  report: recorded from source events ${boundedSequence(reported.sourceEventSeqs, MAX_SOURCE_EVENTS, ', ')}`, ...recordedAssessment(history, reported.id)]
+       : []),
+     ...(progress.length === 0 ? [] : [`  target progress reports: ${progress.length}`]),
+     `  ${GUIDANCE[state]}`,
+   ].join('\n')
+ }
+ 
++/** Keep the first and latest entries visible without dropping an entire long history. */
++function boundedSequence(items: readonly (string | number)[], maximum: number, separator: string): string {
++  if (items.length <= maximum) return items.join(separator)
++  const half = Math.floor(maximum / 2)
++  return [...items.slice(0, half), `(+${items.length - maximum} omitted)`, ...items.slice(-(maximum - half))].join(separator)
++}
++
++/** Show the recorded proposal, never a report, within fixed field and list bounds. */
++function boundedItems(items: readonly string[]): string {
++  if (items.length === 0) return '(none recorded)'
++  const visible = items.slice(0, MAX_SCOPE_ITEMS).map(item => bounded(item, MAX_SCOPE_ITEM_CODE_UNITS))
++  const omitted = items.length - visible.length
++  return `${visible.join(' | ')}${omitted > 0 ? ` (+${omitted} omitted)` : ''}`
++}
++
++/** Recorded evidence and owner disposition are independent of transport and outcome judgment. */
++function recordedAssessment(
++  history: ActivityResponsibilityHistory,
++  reportFactId: ActivityResponsibilityFactId,
++): string[] {
++  const counts = { passed: 0, failed: 0, inconclusive: 0, unavailable: 0 }
++  for (const fact of history.facts) {
++    if (fact.kind === 'verification-recorded' && fact.reportFactId === reportFactId) {
++      counts[fact.evidence.result] += 1
++    }
++  }
++  const evidence = Object.entries(counts).filter(([, count]) => count > 0)
++    .map(([result, count]) => `${result}=${count}`).join(', ')
++  const disposition = history.facts.findLast(fact => fact.kind === 'acceptance-recorded')
++  return [
++    `  verification evidence (recorded, not independently assessed): ${evidence || '(none for this report)'}`,
++    `  latest owner disposition: ${disposition === undefined ? '(none recorded)' : disposition.reportFactId === reportFactId
++      ? disposition.disposition : '(concerns another report)'}`,
++    '  Recorded evidence and disposition do not establish goal achievement or authority for a new dispatch.',
++  ]
++}
++
+ /** Trim one model-visible field to a bounded length without splitting a surrogate pair. */
+ function bounded(value: string, maximum: number): string {
+   const characters = Array.from(value)
+diff --git a/packages/interaction/command-home-activity/tests/coordination-responsibilities.spec.ts b/packages/interaction/command-home-activity/tests/coordination-responsibilities.spec.ts
+index f6616fcda9a8dbc5654408321cef18299ace3967..ebd2ed22028c2efd98412610f9d51a5727fb3883 100644
+--- a/packages/interaction/command-home-activity/tests/coordination-responsibilities.spec.ts
++++ b/packages/interaction/command-home-activity/tests/coordination-responsibilities.spec.ts
+@@ -7,6 +7,7 @@ import { Context } from '@deepseek-ai/cordis'
+ import { SessionId } from '@deepseek-ai/dsh-session'
+ import { WorkspaceId } from '@deepseek-ai/dsh-workspace'
+ import type { ToolDefinition, ToolRegistrationOptions } from '@deepseek-ai/dsh-tools'
++import type { ActivityResponsibilityProposal } from '@deepseek-ai/dsh-home-activity/responsibility-types'
+ import Storage from '@deepseek-ai/dsh-storage'
+ import * as StorageJson from '@deepseek-ai/dsh-storage-json'
+ import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
+@@ -77,17 +78,19 @@ async function fixture() {
+     await ctx.homeActivityAssociations.linkSession(activity.id, target)
+   }
+   await link()
+-  const propose = async (task: string, coordinatingSessionId: SessionId = caller) => ctx.homeActivityResponsibilities.createProposal({
++  const propose = async (task: string, coordinatingSessionId: SessionId = caller,
++    fields: Partial<Pick<ActivityResponsibilityProposal, 'expectedOutcome' | 'inScope' | 'outOfScope' | 'prerequisites' | 'conflictingWork'>> = {}) => ctx.homeActivityResponsibilities.createProposal({
+     activityId: activity.id,
+     requestId: activityResponsibilityRequestId(randomUUID()),
+     coordinatingSessionId,
+     target: { workspaceId: targetWorkspace, sessionId: target },
+     task,
+     inScope: ['Inspect the recorded state.'],
+     outOfScope: ['Do not change repository state.'],
+-    expectedOutcome: 'A recorded verdict.',
++    expectedOutcome: 'A bounded expected outcome.',
+     prerequisites: [],
+     conflictingWork: [],
++    ...fields,
+   })
+   return {
+     ctx,
+@@ -176,7 +179,7 @@ it('classifies each recorded state without inferring anything the facts do not r
+     promptRequestId: activityResponsibilityRequestId(reportedRequest),
+     outcome: 'accepted',
+   })
+-  await f.ctx.homeActivityResponsibilities.recordReport({
++  const result = await f.ctx.homeActivityResponsibilities.recordReport({
+     activityId: f.activity.id,
+     responsibilityId: reported.responsibilityId,
+     requestId: activityResponsibilityRequestId(randomUUID()),
+@@ -185,6 +188,26 @@ it('classifies each recorded state without inferring anything the facts do not r
+     summary: 'A recorded verdict.',
+     reportedAt: new Date().toISOString(),
+   })
++  for (const outcome of ['passed', 'failed'] as const) {
++    await f.ctx.homeActivityResponsibilities.recordVerification({
++      activityId: f.activity.id,
++      responsibilityId: reported.responsibilityId,
++      requestId: activityResponsibilityRequestId(randomUUID()),
++      reportFactId: result.id,
++      actor: { kind: 'authenticated-user', principal: { kind: 'owner' } },
++      evidence: { source: 'test', result: outcome, summary: 'Verification summary must remain private.' },
++    })
++  }
++  for (const disposition of ['accepted', 'requires-follow-up'] as const) {
++    await f.ctx.homeActivityResponsibilities.recordAcceptance({
++      activityId: f.activity.id,
++      responsibilityId: reported.responsibilityId,
++      requestId: activityResponsibilityRequestId(randomUUID()),
++      reportFactId: result.id,
++      principal: { kind: 'owner' },
++      disposition,
++    })
++  }
+ 
+   const text = await f.run({ activityName: 'Recover one dispatch', limit: 12 })
+   expect(text).toContain('5 recorded by this Session')
+@@ -196,10 +219,69 @@ it('classifies each recorded state without inferring anything the facts do not r
+   expect(text).toContain('Do not dispatch again')
+   expect(text).toContain('admission: accepted')
+   expect(text).toContain('report: recorded from source events 12, 14, 15')
++  expect(text).toContain('expected outcome (preview): A bounded expected outcome.')
++  expect(text).toContain('in scope (preview): Inspect the recorded state.')
++  expect(text).toContain('out of scope (preview): Do not change repository state.')
++  expect(text).toContain('verification evidence (recorded, not independently assessed): passed=1, failed=1')
++  expect(text).toContain('latest owner disposition: requires-follow-up')
++  expect(text).not.toContain('Verification summary must remain private.')
+   // Report text stays out of this view; collect is the only relay.
+   expect(text).not.toContain('A recorded verdict.')
+ })
+ 
++it('keeps the newest report separate from older assessment and bounds long recorded histories', async () => {
++  const f = await fixture()
++  const proposal = await f.propose('Recover the newest report', caller, {
++    expectedOutcome: 'x'.repeat(600),
++    inScope: ['a'.repeat(250), 'Inspect the evidence.', 'Omitted scope item.'],
++    outOfScope: [],
++    prerequisites: ['Prerequisite one.', 'Prerequisite two.', 'Omitted prerequisite.'],
++    conflictingWork: ['Existing work.'],
++  })
++  const ledger = f.ctx.homeActivityResponsibilities
++  const activityId = f.activity.id
++  const responsibilityId = proposal.responsibilityId
++  const requestId = () => activityResponsibilityRequestId(randomUUID())
++  const promptRequestId = requestId()
++  await ledger.confirm({ activityId, responsibilityId, requestId: requestId(),
++    proposalFactId: proposal.id, proposal: proposal.proposal, principal: { kind: 'owner' } })
++  await ledger.beginDispatch({ activityId, responsibilityId, promptRequestId })
++  await ledger.settleDispatch({ activityId, responsibilityId, promptRequestId, outcome: 'accepted' })
++  const oldReport = await ledger.recordReport({ activityId, responsibilityId, requestId: requestId(),
++    promptRequestId, sourceEventSeqs: [1], summary: 'Private older report.', reportedAt: new Date().toISOString() })
++  await ledger.recordAcceptance({ activityId, responsibilityId, requestId: requestId(),
++    reportFactId: oldReport.id, disposition: 'accepted', principal: { kind: 'owner' } })
++  const latestReport = await ledger.recordReport({ activityId, responsibilityId, requestId: requestId(),
++    promptRequestId, sourceEventSeqs: Array.from({ length: 12 }, (_, index) => index + 20),
++    summary: 'Private latest report.', reportedAt: new Date().toISOString() })
++  const beforeAssessment = await f.run({ activityName: 'Recover one dispatch' })
++  expect(beforeAssessment).toContain('verification evidence (recorded, not independently assessed): (none for this report)')
++  expect(beforeAssessment).toContain('latest owner disposition: (concerns another report)')
++  for (let index = 0; index < 20; index += 1) {
++    const result = index === 0 ? 'inconclusive' : index === 1 ? 'unavailable' : 'passed'
++    await ledger.recordVerification({ activityId, responsibilityId, requestId: requestId(),
++      reportFactId: latestReport.id, actor: { kind: 'authenticated-user', principal: { kind: 'owner' } },
++      evidence: { source: 'test', result, summary: 'Private evidence.' } })
++  }
++  await ledger.recordVerification({ activityId, responsibilityId, requestId: requestId(),
++    reportFactId: oldReport.id, actor: { kind: 'authenticated-user', principal: { kind: 'owner' } },
++    evidence: { source: 'test', result: 'failed', summary: 'Private older evidence.' } })
++  const text = await f.run({ activityName: 'Recover one dispatch' })
++  expect(text).toContain('Recover the newest report')
++  expect(text).toContain('passed=18, inconclusive=1, unavailable=1')
++  expect(text).not.toContain('failed=1')
++  expect(text).toContain('report: recorded from source events 20, 21, 22, 23, (+4 omitted), 28, 29, 30, 31')
++  expect(text).toContain('(+12 omitted)')
++  expect(text).toContain('out of scope (preview): (none recorded)')
++  expect(text).toContain('Prerequisite one. | Prerequisite two. (+1 omitted)')
++  expect(text).toContain('conflicting work (preview): Existing work.')
++  expect(text).not.toContain('Omitted scope item.')
++  expect(text).not.toContain('Omitted prerequisite.')
++  expect(text).not.toContain('Private latest report.')
++  expect(text).not.toContain('Private evidence.')
++  expect(text).not.toContain('Private older report.')
++})
++
+ it('shows the newest responsibilities first and honours the bound', async () => {
+   const f = await fixture()
+   for (const task of ['Oldest', 'Middle', 'Newest']) await f.propose(task)
