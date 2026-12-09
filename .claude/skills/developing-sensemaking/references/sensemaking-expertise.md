@@ -63,3 +63,82 @@ Compare two historical receiving cases. The [Nov 5 ontology author-reader episod
 
 Use the [knowledge-centered workpieces](../../../../docs/normal-use/2026-12-09-knowledge-centered-intellectual-development.md) for design judgment: correct delivery can leave a resource inert; a correct operation can be insufficient for its beneficiary; missing intellectual understanding may be repaired at the explanatory resource instead of transport. Name the received explanation and actual question, alternative or design it changes or sustains. Retain credible direct work; distinguish a developed explanation from later independent uptake. A good unchanged choice can be strengthened. Use existing Development Strategy Review capability-realization assessment; no new score, receipt, graph predicate, compulsory reader sequence or causal-effect claim is required.
 
+## 6. Generative knowledge of the product: from acquired means to new accomplishments
+
+The source-grounded development problem is not exhausted by knowing how to
+choose between proposed mechanisms. A Sensemaking beneficiary may delegate
+an endeavor without specifying its next capability. In that case the
+intellectual object is a **worthwhile future activity not yet formulated**.
+A task selector can find a sound repair and still fail that particular
+accomplishment. Conversely, when a goal already identifies the necessary
+change, a small repair can be excellent. The distinction concerns the
+delegated work, not the size or novelty of the diff.
+
+The following are productive relations of this particular architecture,
+not generic creativity prompts or claims of missing runtime features.
+They can furnish new designs when the actual beneficiary question warrants
+them. Their operands have different identities and standing.
+
+| Existing productive relation | How changing the relation generates an experience |
+| --- | --- |
+| Original source is recoverable separately from the question that once motivated it (selected committed sources; first-use question). | Keep the original design and evidence intact, vary the receiving question. A recipient can develop a different product conception from the same material, rather than inherit the predecessor's task. This requires actual reinterpretation and current authority, not merely a more complete handoff. |
+| A design can be constructed and inspected without becoming active knowledge or a product commitment (detached intervention; candidate-local design context). | Develop competing explanations into rival intended experiences *before* resolving their causal standing. Each can expose a different necessary condition. A recipient can preserve a useful element of a rejected conception without admitting its premises. The same ID is a nominated comparison operand, not proof of common meaning. |
+| Original value commitments, later observations and additional value hypotheses can remain distinct (prospective value formation). | An observed success can generate a new beneficiary or new standard of value rather than just confirm the original prediction. A change that makes previously impractical intellectual work affordable may alter what is worth developing. Preserve the original accountability; the new criterion is not already ratified. |
+| A retained lesson carries conditions and counterevidence, rather than a universal rule (method context; explicit lesson recall). | Transfer the relation that explains an accomplishment or failure into a different situation and vary its operands. A failed source-acquisition or authority condition can generate an arrangement that does not need that condition, rather than another repair of the failed route. Check the actual new mechanism; similarity is not transfer evidence. |
+
+These relations can combine in an accomplishment that is stronger than
+decision continuation: **opportunity-originating delegation**. The owner
+can delegate an open developmental mandate; the agent constructs a
+concrete next product possibility from acquired means, actual beneficiary
+needs and meaningful variation, makes its value and constitutive mechanism
+inspectable, and realizes the part warranted by evidence and authority.
+A later recipient can reconstruct and revise the possibility without
+having to accept the earlier conclusion. The new intellectual object is
+the developed possibility itself, not an ordered list of activities.
+
+A worked discrimination at main `a0c143bb3279592ac7584face720fc9a567a2c70`:
+[#1366](https://github.com/ThorStarlord/sensemaking-skills/pull/1366)
+demonstrated a bounded continuity vertical; [#1374](https://github.com/ThorStarlord/sensemaking-skills/pull/1374)
+admitted five scoped realization observations; the
+[#1371](https://github.com/ThorStarlord/sensemaking-skills/pull/1371)
+detached target candidate remained integration-blocked. Neither the
+presence of an open milestone nor the successful continuity vertical
+determines a new developmental objective. What became feasible is a
+decision that uses the *standing of* these results without repeating
+their previous responsibilities.
+
+Consider three concrete different ways of employing that acquired means:
+
+- **Faithful continuation:** an authorized recipient recovers an exact
+  selected task and finishes the required target integration. The main
+  intellectual burden is applicability and execution under the target
+  conditions. For #1371 the target checks are still necessary.
+- **Reconstructive development:** an owner questions why a sequence of
+  useful results has not realized the intended product. Preserve those
+  results; develop two rival explanations into different product designs
+  on the same source basis. A later observation can refute one explanation
+  while leaving an independently valuable design element available.
+  The burden is now the generation and criticism of a developmental
+  object, not restoration of the last task. This is the actual
+  dissatisfaction workpiece below.
+- **Generative transfer:** a known enabling relation from one completed
+  intervention can create a new independently useful arrangement in
+  another domain. The transferred operand is the relationship and its
+  conditions, not the earlier patch or authority. For example, a
+  pre-acquisition refusal boundary in a game and verified-input binding in
+  archive import are distinct implementations of protecting nonparticipating
+  state; neither licenses reusing the other's code. A worthwhile new
+  target must actually need that protection, and the solution depends
+  on the target's own ownership contract.
+
+The second is directly warranted by the current dissatisfaction; the first
+remains useful under its own conditions; the third is not a task assignment.
+The developed product experience and actual rival constructions are in
+[the December 9 opportunity-formation workpiece](../../../../docs/normal-use/2026-12-09-generative-opportunity-formation.md).
+Use its specific discriminators when the whole-product mandate is open.
+The [existing DTR option-creating operation](../../../../skills/using-sensemaking/references/developmental-trajectory-reasoning-v1.md)
+and [integrated experiences](../../../../skills/using-sensemaking/references/integrated-capability-experiences-v1.md)
+supply general operations; this account supplies situated architectural
+material and a worked invention. A direct agent with the same sources
+remains a credible rival. No new phase, compulsory comparative exercise,
+registered Skill or semantic inference engine is implied.

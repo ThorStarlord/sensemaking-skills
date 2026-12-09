@@ -55,3 +55,46 @@ The [reflexive design and alignment workpiece](normal-use/2026-12-06-product-des
 The operative design relation is a receiving activity using and transforming source-grounded intellectual material. Accessible guidance, validation and stored conclusions do not establish appropriation. Inspectable omitted obligations can direct adaptive inquiry; discoveries can revise coverage. The previous actual #1322 scoped review exercise illustrates this arrangement and its limits, including unassessed semantic coverage. Correctly implemented mechanisms without a demonstrated meaningful receiving accomplishment leave practical realization open. If the design itself permits that success-without-outcome, its adequacy is in question; a sound design can instead be unrealized or unassessed. This refinement favors existing direct practice, ordinary evolving workpieces, progressive evidence disclosure and source-linked return; it does not prescribe an artifact schema, runtime, new controller, or prove a comparative benefit.
 
 The five directly usable specialist candidates and two deepened methods in the workpiece are source-level construction. They are not registered/distributed Skills, independent qualification, or a substitute for the current target acceptance. Actual later use of the design-bearing distinction and candidate methods, where warranted, remains open.
+
+## Product design refinement — opportunity-originating delegation (2026-12-09)
+
+Within Conception C, distinguish **continuing an established responsibility**
+from **originating a worthwhile developmental possibility under an open
+mandate**. Both are legitimate product experiences. R2/R3/R5 already
+require meaningful judgment, productive intellectual interaction and
+outcome-oriented sustained realization; this distinction develops their
+meaning for the second experience rather than adding a criterion or
+changing acceptance for routine work.
+
+A beneficiary delegating "develop this product" without identifying the
+next feature should be able to receive a concretely developed possibility
+that was not simply inherited from a recent receipt or issue. The agent
+may originate it by developing a richer conception, changing an operative
+relationship, or using acquired means to make a previously impractical
+activity feasible. It should distinguish immediate value, conditions,
+credible rivals and what actually becomes possible. When the next needed
+change is already clear, direct construction is appropriate and invention
+for its own sake is not a requirement.
+
+A separating case: exact continuity artifacts, source-bound recall,
+successful local patches and reviewed standing can all work while an
+open developmental mandate never yields a new, meaningful product
+conception. This is a failure of the *originating* experience if that
+was the delegated activity; it is not evidence by itself of a missing
+runtime or deficient Skill text. Conversely, an agent may construct
+a valuable unfamiliar conception using direct current-source reasoning
+without using any optional CLI. The experience must not be assessed
+by frequency of invoking instruments, patch size or number of ideas.
+
+The [worked reconstruction](normal-use/2026-12-09-generative-opportunity-formation.md)
+develops two rival specialist designs in response to an actual
+owner-visible dissatisfaction, then constructs a concrete generative
+knowledge resource inside the existing specialist. It uses the current
+admitted realization observations as intellectual material rather than
+a backlog. The existing source-bearing comparison, return and detached
+design architecture supports this arrangement at the source level;
+a separate workspace, automatic task-originating controller or new
+knowledge schema is neither necessary nor authorized by this refinement.
+Same-context intellectual construction is not independent appropriation
+or practical qualification of the general experience. Retain all R1–R7,
+B1–B4, governing purpose and separate qualification boundaries.
