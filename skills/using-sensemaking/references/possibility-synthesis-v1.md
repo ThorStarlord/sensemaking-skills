@@ -125,6 +125,39 @@ build at the exact clean revision. Existing pack edits remain in-place checks.
 If tooling is unavailable, retain the original synthesis episode or draft
 outside knowledge, and report preflight NOT_RUN. No automatic promotion.
 
+
+### Provisional design succession
+
+When an earlier design is still unadmitted, it may nevertheless be useful
+intellectual material for a different successor. On versions supporting
+`source_draft`, name a single committed detached origin pack in the synthesis
+episode, for example:
+
+```json
+"source_draft": "artifacts/history/earlier-design.json",
+"source_candidate_refs": ["poss:earlier-design"]
+```
+
+The path must be a direct JSON file under `artifacts/history/` or
+`.sensemaking/proposals/`, tracked and present as a regular file at the
+episode's exact `source_revision`. Its working bytes must match the literal
+committed blob. The input is limited to 128 KiB, schema version 2, at most
+128 hypothetical opportunities/hypotheses and 256 hypothetical relations.
+At least one nominated source opportunity must belong to that draft. No
+origin claim may overlap current or source-revision active knowledge.
+Use `--draft-only` and a new output path; the producer preserves the parent's
+records and appends the successor and its authored relations, recording the
+origin blob and digest in its result. The parent itself is not rewritten.
+The combined output is a new unreviewed draft, not an active pack or a
+claim that the parent is true, selected, or required for realization.
+Run the existing detached knowledge preflight on the combined output before
+any separately authorized admission. It checks endpoints, evidence and
+cross-pack identity; producer creation alone does not establish preflight.
+A child with an explicit relation to an unadmitted parent cannot be admitted
+alone through this route. If the origin has been admitted, cite it through
+the ordinary active-origin path instead. Direct source reasoning and manual
+draft authoring remain useful alternatives.
+
 ## 4. Consumer and limits
 
 After review, the new candidate appears in existing `product-outline` and
