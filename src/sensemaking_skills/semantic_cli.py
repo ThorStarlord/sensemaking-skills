@@ -374,6 +374,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Opt-in ranked lexical word overlap (search only; no semantic inference)")
     @click.option("--search-kind", "search_kinds", multiple=True,
                   help="Repeat exact reviewed claim kinds to filter search candidates (search only)")
+    @click.option("--include-lesson-context", is_flag=True,
+                  help="Also match authored lesson scope, conditions and counterevidence (search with --query-text only)")
     @click.option("--expect-kind", "expected_kinds", multiple=True,
                   help="Repeat v1/v2 claim kinds to assess in the explicit one-hop explain/why neighborhood")
     @click.option("--include-candidates", is_flag=True,
@@ -386,6 +388,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         subject: str | None, path_subjects: tuple[str, ...],
         base_ref: str | None, repo_root: Path | None,
         search_terms: tuple[str, ...], query_text: str | None, search_kinds: tuple[str, ...],
+        include_lesson_context: bool,
         expected_kinds: tuple[str, ...], include_candidates: bool,
         limit: int, depth: int, output_json: bool,
     ) -> None:
@@ -396,6 +399,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             if include_candidates and operation != "product-outline":
                 raise ValueError("--include-candidates is supported only for product-outline")
             if path_subjects:
+                if include_lesson_context:
+                    raise ValueError("--include-lesson-context cannot be used with multi-path context")
                 if query_text is not None:
                     raise ValueError("--query-text cannot be used with multi-path context")
                 if search_kinds:
@@ -441,6 +446,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                     limit=limit, depth=depth,
                     search_terms=search_terms, expected_kinds=expected_kinds,
                     query_text=query_text, search_kinds=search_kinds,
+                    include_lesson_context=include_lesson_context,
                     include_candidates=include_candidates,
                     workspace_changed_paths=changed_paths,
                     workspace_untracked_directory_entries=untracked_directory_entries,
@@ -507,6 +513,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Opt-in ranked lexical word overlap (search only; no semantic inference)")
     @click.option("--search-kind", "search_kinds", multiple=True,
                   help="Repeat exact reviewed claim kinds to filter search candidates (search only)")
+    @click.option("--include-lesson-context", is_flag=True,
+                  help="Also match authored lesson scope, conditions and counterevidence (search with --query-text only)")
     @click.option("--expect-kind", "expected_kinds", multiple=True,
                   help="Repeat claim kinds to assess in the explicit one-hop explain/why neighborhood")
     @click.option("--include-candidates", is_flag=True,
@@ -542,6 +550,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     def semantic_workspace_query(
         paths: tuple[str, ...], operation: str, subject: str | None, search_terms: tuple[str, ...],
         query_text: str | None, search_kinds: tuple[str, ...], expected_kinds: tuple[str, ...],
+        include_lesson_context: bool,
         include_candidates: bool, method_question: str | None, method_limit: int,
         nominated_lesson_ids: tuple[str, ...],
         include_method_trials: bool, include_source_relationships: bool, symbol: str | None,
@@ -570,6 +579,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 repo=repo_dir, ref=ref, operation=operation, paths=paths, subject=subject,
                 search_terms=search_terms, expected_kinds=expected_kinds,
                 query_text=query_text, search_kinds=search_kinds,
+                include_lesson_context=include_lesson_context,
                 include_candidates=include_candidates,
                 include_source_relationships=include_source_relationships,
                 symbol=symbol,
