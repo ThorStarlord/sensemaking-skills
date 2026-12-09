@@ -8,6 +8,55 @@ Object: a proposed development direction or consequential choice. Reconstruct th
 
 Example: a plan to add orchestration because a product journey is incomplete may be weaker than exercising and repairing that existing journey. Establish whether orchestration is actually the limiting condition before recommending either.
 
+## Decision readiness review
+
+Object: an existing recommendation, selected direction, design or proposed
+next action whose sufficiency for commitment is uncertain. This evaluates
+the readiness of a particular decision, not whether all future questions
+have been answered. A sound recommendation can still leave the construction
+choice unresolved; a reversible local build can be warranted without a
+complete design of the eventual whole.
+
+- Name the intended accomplishment and the exact contemplated commitment
+  (e.g., select a capability, choose a design, start a vertical, or claim
+  closure). Recover governing choices, their authority and prior evidence.
+  Distinguish settled choices, provisional recommendations, superseded
+  decisions and decisions delegated to the agent. Do not relitigate a
+  sound decision merely to fill a map.
+- Reason backward from that commitment: which omitted choice, necessary
+  condition or uncertain premise would materially change the action?
+  Contrast plausible answers, their different consequences, and the
+  cheapest legitimate discriminator. Separate a factual inquiry from a
+  value/design choice, verification, or a genuinely reserved decision.
+  Distinguish blocking dependencies from downstream choices and independent
+  opportunities. A known decision can be unready; an unknown detail need
+  not block it. Unknown questions that cannot yet be formulated precisely
+  can remain a bounded frontier, not invented assignments.
+- Return a scoped judgment: proceed with a named action; resolve a specific
+  decision/inquiry; use a reversible construction to learn while creating
+  value; coordinate multiple interdependent decisions; defer/reopen; or
+  preserve a genuine authority/evidence boundary. Show which prerequisite
+  would change this judgment and what can proceed independently. Preserve
+  unresolved questions with reconsideration conditions only when they matter.
+
+Do not require exhaustive coverage or a decision-ticket hierarchy. When
+the route is too large for the current context, a decision map can coordinate
+resolution; its edges express which answers are needed for which commitments,
+not causal software dependencies. The existing portable
+[decision wayfinding operation](../../../../skills/using-sensemaking/references/inquiry-policy-v0.md#adaptive-decision-wayfinding)
+is an optional collaborator inside Sensemaking; the reviewer remains usable
+without it. The map does not choose or authorize work, and its completion
+does not establish product realization. The producer adjudicates and acts.
+
+Example: agreeing to improve knowledge appropriation does not select a
+database, richer references or a receiving mechanism. If an earlier retained
+explanation already reaches the actual agent and changes a consequential
+judgment, no additional retrieval infrastructure is warranted by that case.
+If the exact nominated explanation is discarded by an existing consumer,
+directly repair that receiving seam when evidence and authority suffice.
+Defer a choice about future generalization until an actual receiving need
+changes it. A further planning review is not needed just to name that choice.
+
 ## Developmental trajectory and roadmap review
 
 Object: successive proposed or observed product-state transitions. Trace the intended beneficiary outcome backward to necessary conditions, then trace the actual starting state forward. Map each increment to the gap it changes; distinguish enabling, substitutable and necessary dependencies. Locate missing or premature transitions, repeated proxy success, path dependence and the next binding constraint. A list of good tasks is not necessarily a trajectory. Construct a revised sequence with substantive state changes and observations, preserving viable independent work and the target. Do not create a new master roadmap for a small gap.
