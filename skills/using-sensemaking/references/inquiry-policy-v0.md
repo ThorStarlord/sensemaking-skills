@@ -158,14 +158,28 @@ When experimentation is materially considered, read
 Minimum Sufficient Experimental Rigor, Confounder Warrant, and claim-relative
 evidence guidance.
 
+### Decision readiness review
+
+For a consequential proposal or commitment, first name the intended
+accomplishment and the precise contemplated action. Recover settled
+commitments, their authority and evidence; distinguish a recommendation
+from an actual choice. Look for an omitted decision or premise whose
+plausible answers would redirect the action, change its scope, or make
+its consequences unacceptable. Identify the nearest discriminating
+source, comparison, or observation. Separate a prerequisite from a later
+choice, and a reserved decision from an ordinary delegated one. Return
+whether to proceed, inquire, build to learn, defer or escalate using the
+existing warrant and control policies. Include independent useful work
+where a particular branch is blocked. Do not invent a question merely to
+fill a map. A compact review can end at a warranted action, without
+coordinating any further decisions.
+
 ### Adaptive decision wayfinding
 
 Use this constructive operation when a consequential destination is
 intelligible but several unresolved choices interact across a substantial
-endeavor. A compact **decision readiness review** can precede it: recover
-settled commitments, identify the precise contemplated action, and ask
-which plausible unresolved answers would change that action. If one
-ordinary inquiry or an already warranted action suffices, use it instead.
+endeavor. A decision readiness review can precede it. If one ordinary
+inquiry or an already warranted action suffices, use it instead.
 A full decision map is not an obligatory review result.
 
 1. Name the destination, current authority and the scope of the commitment
