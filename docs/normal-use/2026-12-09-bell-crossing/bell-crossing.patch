@@ -9,18 +9,22 @@ diff --git a/game/scripts/dev/dev_scenario_bootstrap.gd b/game/scripts/dev/dev_s
  
  const SCENARIOS := {
  	"warden": {
-@@ -192,6 +193,10 @@
- 	_progression_mode = String(request.get("progression", "suppress")).to_lower()
- 	if _progression_mode != "record":
- 		_progression_mode = "suppress"
+@@ -172,6 +173,14 @@
+ func _start(request: Dictionary) -> void:
+ 	if not _dev_scenarios_enabled():
+ 		push_warning("Atlas development scenarios are disabled in this build")
+ 		return
 +	if String(request.get("task", "")) == "bell":
-+		if scenario_id != "warden" or _party_mode != "full" or _progression_mode != "suppress":
-+			_fail("bell", "Bell task requires warden, full party, suppressed progression")
++		if (
++			String(request.get("scenario", "")) != "warden"
++			or String(request.get("party", "full")).to_lower() != "full"
++			or String(request.get("progression", "suppress")).to_lower() != "suppress"
++		):
++			push_warning("Bell task requires warden, full party, suppressed progression")
 +			return
- 	_prepare_mode = String(request.get("prepare", "")).to_lower()
- 	_core_mode = String(request.get("core", "")).to_lower()
- 	_imprint_mode = String(request.get("imprint", "")).to_lower()
-@@ -299,6 +304,7 @@
+ 	_run_token += 1
+ 	var scenario_id := String(request.get("scenario", ""))
+@@ -299,6 +308,7 @@
  
  	if (
  		_request_bool(request.get("reload_scene", false))
@@ -28,7 +32,7 @@ diff --git a/game/scripts/dev/dev_scenario_bootstrap.gd b/game/scripts/dev/dev_s
  		or tree.current_scene == null
  		or tree.current_scene.scene_file_path != CAUSEWAY
  	):
-@@ -380,6 +386,14 @@
+@@ -380,6 +390,14 @@
  		if right != null:
  			right.global_position = hostile.global_position + Vector3(1.6, 0.0, 1.6)
  
@@ -43,7 +47,7 @@ diff --git a/game/scripts/dev/dev_scenario_bootstrap.gd b/game/scripts/dev/dev_s
  	_scenario_id = scenario_id
  	if _boss == null:
  		_connect_boss()
-@@ -420,6 +434,12 @@
+@@ -420,6 +438,12 @@
  func _commence() -> void:
  	if _phase != "ready":
  		return
@@ -228,7 +232,7 @@ diff --git a/tests/smoke_bell_crossing_task.gd b/tests/smoke_bell_crossing_task.
 new file mode 100644
 --- /dev/null
 +++ b/tests/smoke_bell_crossing_task.gd
-@@ -0,0 +1,114 @@
+@@ -0,0 +1,174 @@
 +extends SceneTree
 +
 +# Mechanical scene integration candidate, not a natural-speed playthrough.
@@ -250,8 +254,43 @@ new file mode 100644
 +	if _bootstrap == null or _progression == null or _progression.profile == null:
 +		_fail("missing development or progression service")
 +		return
++	# Exercise refusal on an ordinary scene before opening a lab.
++	if change_scene_to_file("res://game/ruined_causeway.tscn") != OK:
++		_fail("could not load the ordinary Causeway")
++		return
++	await process_frame
++	await process_frame
++	if current_scene == null or _progression.profile == null or _progression.is_isolated_profile():
++		_fail("ordinary scene or live profile missing")
++		return
 +	_live_id = _progression.profile.profile_id
 +	_live_revision = _progression.profile.revision
++	var ordinary_scene := current_scene
++	var initial_phase := String(_bootstrap.call("scenario_phase"))
++	var initial_token := int(_bootstrap.get("_run_token"))
++	var initial_paused := paused
++	var had_suppression := ordinary_scene.has_meta("dev_progression_suppressed")
++	var initial_suppression: Variant = ordinary_scene.get_meta("dev_progression_suppressed", false)
++	for request in [
++		{"scenario": "warden", "task": "bell", "party": "support"},
++		{"scenario": "warden", "task": "bell", "progression": "record"},
++		{"scenario": "castellan", "task": "bell"},
++	]:
++		_bootstrap.call("_start", request)
++		if (
++			current_scene != ordinary_scene
++			or String(_bootstrap.call("scenario_phase")) != initial_phase
++			or int(_bootstrap.get("_run_token")) != initial_token
++			or paused != initial_paused
++			or ordinary_scene.has_meta("dev_progression_suppressed") != had_suppression
++			or ordinary_scene.get_meta("dev_progression_suppressed", false) != initial_suppression
++			or _progression.is_isolated_profile()
++			or _progression.profile == null
++			or _progression.profile.profile_id != _live_id
++			or _progression.profile.revision != _live_revision
++		):
++			_fail("invalid bell request changed the ordinary context")
++			return
 +	_bootstrap.call("_start", {"scenario": "warden", "task": "bell", "progression": "suppress", "pause": "none"})
 +	if not await _wait_ready():
 +		_fail("bell lab did not become ready")
@@ -304,6 +343,7 @@ new file mode 100644
 +	if task == null or recipient == null or task.task_state() != "ready":
 +		_fail("reset did not replace the terminal task")
 +		return
++	task.warning_rung.connect(func(_actor: Node3D): _warning_count += 1)
 +	_bootstrap.call("_commence")
 +	paused = true
 +	combatant = recipient.get_node_or_null("Combatant") as Combatant
@@ -320,10 +360,34 @@ new file mode 100644
 +	if task.task_state() != "failed" or task.progress_seconds() != 0.0 or _warning_count != 1:
 +		_fail("defeated recipient completed the task")
 +		return
++	# Loss of the isolated profile during active partial progress must
++	# invalidate the task before it can emit a completion event.
++	_bootstrap.call("_reset_scenario")
++	if not await _wait_ready():
++		_fail("context-loss reset did not create a ready attempt")
++		return
++	task = current_scene.get_node_or_null("BellCrossingTask")
++	recipient = current_scene.get_node_or_null("Sigrid") as PrototypeCompanionController
++	if task == null or recipient == null or task.task_state() != "ready":
++		_fail("missing fresh task for context-loss case")
++		return
++	task.warning_rung.connect(func(_actor: Node3D): _warning_count += 1)
++	_bootstrap.call("_commence")
++	paused = true
++	recipient.global_position = task.global_position + Vector3(0.0, 0.82, 0.0)
++	recipient.velocity = Vector3.ZERO
++	task._physics_process(1.0)
++	if task.task_state() != "ringing" or _warning_count != 1:
++		_fail("context-loss case did not begin a partial operation")
++		return
 +	if not _progression.restore_live_profile():
 +		_fail("could not restore live profile")
 +		return
-+	if _progression.profile.profile_id != _live_id or _progression.profile.revision != _live_revision:
++	task._physics_process(2.0)
++	if task.task_state() != "unavailable" or _warning_count != 1:
++		_fail("lost context emitted a warning")
++		return
++	if _progression.profile == null or _progression.profile.profile_id != _live_id or _progression.profile.revision != _live_revision:
 +		_fail("live profile identity or revision changed")
 +		return
 +	print("BELL_CROSSING_TASK_SMOKE_OK")
