@@ -499,11 +499,13 @@ def _search_selection(
     claims: dict[str, dict], relations: tuple[dict, ...], *,
     subject: str | None, search_terms: tuple[str, ...] = (),
     query_text: str | None = None, search_kinds: tuple[str, ...] = (),
+    include_lesson_context: bool = False,
     limit: int,
 ) -> tuple[list[dict], dict]:
     found_claims, search_metadata = search_matches(
         claims, subject=subject, search_terms=search_terms,
         query_text=query_text, search_kinds=search_kinds, limit=limit,
+        include_lesson_context=include_lesson_context,
     )
     found_claims = [
         lesson_recall_view(claim, claims=claims, relations=relations)
@@ -548,6 +550,7 @@ def query_knowledge(
     limit: int = 50, depth: int = 2,
     search_terms: tuple[str, ...] = (), expected_kinds: tuple[str, ...] = (),
     query_text: str | None = None, search_kinds: tuple[str, ...] = (),
+    include_lesson_context: bool = False,
     include_candidates: bool = False,
     include_possibility_evolution: bool = False,
     possibility_focus: str | None = None,
@@ -643,7 +646,7 @@ def query_knowledge(
     validate_retrieval_options(
         operation=operation, subject=subject, search_terms=search_terms,
         expected_kinds=expected_kinds, query_text=query_text,
-        search_kinds=search_kinds,
+        search_kinds=search_kinds, include_lesson_context=include_lesson_context,
     )
     with _read_records(db_path, repository, target_ref, scope=_read_scope) as (conn, snap, claims, relations):
         found_claims: list[dict] = []
@@ -657,6 +660,7 @@ def query_knowledge(
             found_claims, search_metadata = _search_selection(
                 claims, relations, subject=subject, search_terms=search_terms,
                 query_text=query_text, search_kinds=search_kinds, limit=limit,
+                include_lesson_context=include_lesson_context,
             )
             extra.update(search_metadata)
         elif operation in {"explain", "why"}:
