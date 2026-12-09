@@ -443,6 +443,7 @@ def run_workspace_query(
     paths: tuple[str, ...] = (), subject: str | None = None,
     search_terms: tuple[str, ...] = (), expected_kinds: tuple[str, ...] = (),
     query_text: str | None = None, search_kinds: tuple[str, ...] = (),
+    include_lesson_context: bool = False,
     include_candidates: bool = False,
     include_source_relationships: bool = False,
     symbol: str | None = None,
@@ -455,6 +456,8 @@ def run_workspace_query(
         raise ValueError(_REFUSED_OPERATIONS[operation])
     if operation not in OPERATIONS:
         raise ValueError(f"unsupported workspace query operation: {operation}")
+    if include_lesson_context and (operation != "search" or query_text is None):
+        raise ValueError("--include-lesson-context requires search with --query-text")
     if query_text is not None and (operation != "search" or paths):
         raise ValueError("--query-text is supported only for search without positional paths")
     if search_kinds and operation != "search":
@@ -537,6 +540,7 @@ def run_workspace_query(
                     subject=query_paths[0] if operation == "context-for" else subject,
                     limit=limit, depth=depth, search_terms=search_terms, expected_kinds=expected_kinds,
                     query_text=query_text, search_kinds=search_kinds,
+                    include_lesson_context=include_lesson_context,
                     include_candidates=include_candidates, workspace_changed_paths=changed,
                     workspace_untracked_directory_entries=untracked_directory_entries,
                     workspace_untracked_expansion=untracked_expansion, _read_scope=scope,
