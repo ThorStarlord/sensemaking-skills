@@ -267,6 +267,31 @@ def _reference_contrast(a: dict, b: dict) -> list[dict]:
     return rows
 
 
+def _default_literal_contrast(a: dict, b: dict) -> dict[str, Any]:
+    """Align explicit parameter names and compare only observed literal syntax."""
+    if (a["status"] != "OBSERVED_DECLARATION" or b["status"] != "OBSERVED_DECLARATION"
+            or "authored_default_literals" not in a or "authored_default_literals" not in b):
+        return {"assessment": "NOT_ASSESSED", "parameters": []}
+    left, right = ({row["parameter"]: row for row in side["authored_default_literals"]}
+                   for side in (a, b))
+    parameters_a, parameters_b = ({row["name"] for key in ("positional", "keyword_only") for row in side[key]}
+                                   for side in (a, b))
+    rows = []
+    for name in sorted(left.keys() | right.keys()):
+        x, y = left.get(name), right.get(name)
+        assessment = "NOT_COMPARABLE"
+        if name in parameters_a and name in parameters_b:
+            if x is None or y is None:
+                assessment = "DEFAULT_ONLY_A" if x is not None else "DEFAULT_ONLY_B"
+            elif x["status"] == y["status"] == "OBSERVED_LITERAL":
+                assessment = ("SAME_LITERAL_SYNTAX" if x["literal_expression"] == y["literal_expression"]
+                              else "DIFFERENT_LITERAL_SYNTAX")
+        rows.append({"parameter": name, "assessment": assessment,
+                     "a": x, "b": y, "parameter_present_a": name in parameters_a,
+                     "parameter_present_b": name in parameters_b})
+    return {"assessment": "OBSERVED_DECLARATIONS", "parameters": rows}
+
+
 def _contract_focus_contrast(
     a: dict, b: dict, focuses_a: tuple[str, ...], focuses_b: tuple[str, ...],
 ) -> list[dict]:
@@ -291,10 +316,12 @@ def _contract_focus_contrast(
     for path, symbol in sorted(left.keys() | right.keys()):
         x, y = left.get((path, symbol)), right.get((path, symbol))
         base_comparison = shape_comparison = "NOT_ASSESSED"
+        default_comparison: dict[str, Any] = {"assessment": "NOT_ASSESSED", "parameters": []}
         if x is not None and y is not None:
             if x["base"] != y["base"]:
                 raise ValueError("paired rehearsal BASE contract operands disagree")
             base_comparison = "SAME_BASE_OPERAND"
+            default_comparison = _default_literal_contrast(x["candidate"], y["candidate"])
             if x["candidate"]["status"] == y["candidate"]["status"] == "OBSERVED_DECLARATION":
                 shape_comparison = (
                     "SAME_REPORTED_DECLARATION_SHAPE"
@@ -307,6 +334,7 @@ def _contract_focus_contrast(
             "b": y["candidate"]["status"] if y is not None else "NOT_NOMINATED",
             "base_operand_comparison": base_comparison,
             "candidate_declaration_shape_contrast": shape_comparison,
+            "candidate_default_literal_contrast": default_comparison,
         })
     return rows
 
@@ -629,7 +657,7 @@ def rehearse_intervention_contrast(
               if claim_evidence_set else []),
             *(["Structural sides retain their own source-addition or knowledge preflight result, including failed/unavailable validation and disposable-index disclosures. Missing preflight is not a failed preflight. Different scopes or equal statuses do not establish equivalence; no candidate pack is accepted or indexed. Git candidate objects may remain in the shared store."]
               if mode_a or mode_b else []),
-            *(["Each nominated contract set retains its own verified patch identity, declarations, direct call witnesses and omissions. Only identical path#symbol nominations align; NOT_NOMINATED is not absence of a declaration or failure. Equal BASE operands or reported candidate parameter shapes do not establish equivalent behavior. No call occurrence pairing, cross-symbol equivalence, complete consumer coverage or migration order is inferred."]
+            *(["Each nominated contract set retains its own verified patch identity, declarations, direct call witnesses and omissions. Only identical path#symbol nominations align; NOT_NOMINATED is not absence of a declaration or failure. Equal BASE operands or reported candidate parameter shapes do not establish equivalent behavior. The separate default-literal contrast aligns named parameters and compares bounded authored syntax, not evaluated defaults or their use by a caller. No call occurrence pairing, cross-symbol equivalence, complete consumer coverage or migration order is inferred."]
               if call_contract_focuses_a or call_contract_focuses_b else []),
             *(["Identical explicit route questions use independently verified candidate Python overlays and equal literal BASE observations. Inspect candidate_a and candidate_b for patch identity, complete bounded observations and edge origins. Unavailable endpoints and incomplete negatives are NOT_COMPARABLE; witness differences do not establish dependency removal, behavior or a preferred design."]
               if source_route_pairs else []),

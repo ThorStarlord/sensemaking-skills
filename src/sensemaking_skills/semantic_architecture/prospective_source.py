@@ -401,6 +401,28 @@ def build_unchanged_file_guard_consumer_context(
     return context
 
 
+def _default_literal(source: str, path: str, parameter: str, node: ast.expr) -> dict[str, Any]:
+    """Observe bounded numeric/bool/None syntax; never evaluate or expose strings."""
+    row: dict[str, Any] = {
+        "parameter": parameter, "status": "NOT_ASSESSED",
+        "literal_expression": None, "reason": "UNSUPPORTED_DEFAULT_EXPRESSION",
+        "evidence_ref": f"file:{path}:line:{node.lineno}",
+    }
+    value = node
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        value = node.operand
+        if not isinstance(value, ast.Constant) or type(value.value) not in (int, float):
+            return row
+    if not isinstance(value, ast.Constant) or type(value.value) not in (int, float, bool, type(None)):
+        return row
+    if node.end_lineno != node.lineno or node.end_col_offset - node.col_offset > 128:
+        return {**row, "reason": "DEFAULT_LITERAL_BOUND_EXCEEDED"}
+    expression = ast.get_source_segment(source, node)
+    if expression is None:
+        return {**row, "reason": "SOURCE_SEGMENT_UNAVAILABLE"}
+    return {**row, "status": "OBSERVED_LITERAL", "literal_expression": expression, "reason": None}
+
+
 def _declared_signature(
     raw: bytes | None, path: str, symbol: str, *,
     parse_cache: _ParsedSourceCache | None = None,
@@ -413,7 +435,7 @@ def _declared_signature(
     if raw is None:
         return {**result, "reason": "ABSENT_SOURCE"}
     try:
-        _, tree = _parse_source(raw, path, parse_cache)
+        source, tree = _parse_source(raw, path, parse_cache)
     except (UnicodeError, SyntaxError, ValueError, RecursionError):
         return {**result, "reason": "UNPARSEABLE_SOURCE"}
     definitions = [
@@ -445,6 +467,13 @@ def _declared_signature(
         ],
         "variadic_positional": args.vararg.arg if args.vararg else None,
         "variadic_keyword": args.kwarg.arg if args.kwarg else None,
+        "authored_default_literals": [
+            _default_literal(source, path, arg.arg, default)
+            for arg, default in [
+                *zip(positional[required_positional:], args.defaults, strict=True),
+                *zip(args.kwonlyargs, args.kw_defaults, strict=True),
+            ] if default is not None
+        ],
     }
 
 
@@ -606,6 +635,7 @@ def _build_overlay_call_contract_context(
             "Each reported call occurrence is independently compared with both exact declarations; BASE and candidate calls are not paired by identity or line.",
             "Binding is conditional on the syntactic reference actually targeting the unique undecorated top-level function; no import resolution, lexical rebinding, dynamic dispatch, types, values, decorator semantics or execution.",
             "Explicit positional/keyword shape, defaults by presence, positional-only, keyword-only and variadic declarations only; unpacking, omitted names and unavailable or bounded declarations remain NOT_ASSESSED.",
+            "Authored default literals separately expose bounded single-line numeric, bool and None expressions; strings and other expressions remain NOT_ASSESSED. No default evaluation or application to calls; equal syntax is not runtime equivalence.",
             "Reuse existing bounded same-file/changed-file direct references and optionally byte-verified unchanged BASE direct calls. Excluded tests, package re-exports, unreported calls and unscanned paths remain outside the assessment.",
             "A shape mismatch is not an observed runtime failure; a bindable shape is not proof of compatibility, safety, completeness or migration authority.",
         ],

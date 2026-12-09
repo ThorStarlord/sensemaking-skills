@@ -45,6 +45,20 @@ introduces a new discriminating distinction, revise the explanatory model
 and use it to construct a better alternative, not simply to assign a score.
 Direct source comparison remains sufficient for many small decisions.
 
+For a Python design decision involving an opt-in, policy switch or fallback,
+equal reported call shapes may conceal different authored default expressions.
+Use the existing paired patch rehearsal with identical explicit path#symbol
+nominations when this distinction matters. Each declaration's
+`authored_default_literals` and the paired
+`candidate_default_literal_contrast` expose bounded single-line numeric,
+boolean and None syntax, independently of the shape judgment. Unsupported
+expressions (including strings), absent parameters, and unavailable
+declarations are not comparable literal operands. Inspect the actual callers
+and guards: a caller may explicitly supply a parameter, or an omitted
+argument may change behavior even though the call binds in both versions.
+Equal or different literal syntax is not runtime equivalence or a preferred
+candidate. No extra invocation, execution or source acquisition is implied.
+
 ## Procedure
 
 ### 1. Recover the candidate as authored
