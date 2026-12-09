@@ -148,3 +148,56 @@ Across each of two fresh scratch runs, the actual result was 7 model requests, 4
 ### Reconciliation and review
 
 Same-context Development Strategy Review: retain the exact candidate and bounded model-facing evidence. This changes the previously unresolved question of whether the recovery payload can actually enter the assembled Agent Loop's next model request; the real registry, tool execution pipeline and live Session projection replace the previous tool-registration and Agent stubs. The remaining workspace/stat adapters, fixture-supplied authority facts and scripted model restrict the claim. No claim that the agent made a better decision, that a fresh coding context received Sensemaking knowledge, or that the full shipped composition executes. The actual tool results are larger because they carry more decision-relevant evidence; no token economy or reasoning-time improvement inferred. Do not relabel the scratch observations as a recorded-session scenario. The target's full checkout, native JSONL persistence, normal compatible toolchain, shipped-profile record/replay, authenticated dispatch/collection, owning Vitest, target doc-sync/build/typecheck and pre-push evidence remain outstanding. No new DSH source construction, target branch advance, knowledge admission, installation or release. Preserve B1/B2 partial, B3 distinct receiving context open, B4 not reached. Carry this stronger result into the remaining actual target integration; further offline reconstruction is warranted only if it can close a decision-relevant remaining boundary.
+
+
+## 8. Objective authorization, collection and recovery round trip (2026-12-09)
+
+**Standing:** owner-delegated continuation of section 7, exact Sensemaking BASE `bec3719d998efe909665e9d2e482618fe0e8c59f` (#1379). Target #82 remains draft at `0d8c68e65717119685854a8bda17aa21f3a043a2`, base `af5dd9365581b8b8e544001850935969198c351f`. The detached recovery candidate remains `458777901b3614f5245791c0d6252fcc962a21f5`. The preceding exercise created report facts directly. Here the relevant question is whether the existing objective tools themselves create a scoped admission receipt, collect the correctly attributed report, refuse unrelated receipt access and enable the retained recovery view. This is a material advance at the coordination-tool boundary, not another ledger-only test.
+
+### Exact execution operands
+
+Reuse section 7's actual recovered package workspace, bundle-derived Zod implementation and exact `candidate.mjs` (SHA-256 `7992a478e0da28f73b7305a0cf11fa5ecb0a38a67c574a6d11b595466283ef36`, source Git blob `e918648473d92dc45edf1f69e18ff0757d19cbb8`). The original DSH and vendor ZIP hashes remain identical to section 6. Direct imports of the original packaged ApprovalService and AuthorizationService succeeded. The full SessionController import refused missing mime-types, and native JSONL persistence refused missing p-limit; no complete installation or authenticated Client was recovered.
+
+Extract the original contiguous region from `@deepseek-ai/dsh-command-home-activity/lib/index.js` beginning with `//#region lib/types/objective-dispatch.js` through immediately before the next `//#endregion`. The original package module has SHA-256 `df28f5fcddc11ba31ee29c4c4ca90238d0ed1f1cf831b2d222a0ecf65979723b`. The region is 40,175 characters (not a rewritten implementation). Prepend these original imported dependencies and append `export {registerActivityObjectiveTools};` on a new line:
+
+```js
+import {z} from 'zod';
+import {randomUUID} from 'node:crypto';
+import {join} from 'node:path';
+import {existsSync} from 'node:fs';
+import {ActivityId} from '@deepseek-ai/dsh-home-activity';
+import {SessionId} from '@deepseek-ai/dsh-session';
+import {WorkspaceId} from '@deepseek-ai/dsh-workspace';
+import {defineTool} from '@deepseek-ai/dsh-tools';
+import {activityResponsibilityRequestId} from '@deepseek-ai/dsh-home-activity/responsibilities';
+```
+
+The resulting `objective.mjs` has SHA-256 `25dd33a36b2b60f5c1cb676dae80c67c4bd278569bdb158f38be0495a32df6f3`. The actual original ApprovalService compiled module has SHA-256 `031bd2a1ba45ed072064e1a273f8d5c6a6f8d0a0efdb2d3d24a7bcd2f71fef6e`. The objective tools themselves are unchanged. The only source delta under exercise remains the previously retained recovery function.
+
+Run the [exact executed workpiece](2026-12-09-superagent-decision-ready-recovery/objective-recovery-exercise.mjs) beside the recovered modules in the scratch package workspace. Runner Git blob `2efd623741d818c434afd0eb9c5560cccfdcda3f`, SHA-256 `b226a8a8159d3bbf0aee37c5ffccfbec49af94ada772c5b4259dc25fd740c223`. It refuses nonempty scratch roots.
+
+```bash
+fixture=$(mktemp -d)
+node objective-recovery-exercise.mjs "$fixture"
+```
+
+The actual tool registry, native executor, Agent Loop, Session projections, ApprovalService and JSON-backed Activity/association/responsibility services run together. The model adapter, answerer and Workspace lookup are explicit fixtures. The SessionController adapter drives real Agent Loop turns with the tool's request identity as rpcId and returns fixture admission/state/wait responses; the read adapter supplies actual live Session event slices, not native persisted JSONL reads. Explicitly select the scratch non-trusted approval mode, never consult a user's trusted-autonomy marker. This does not exercise authenticated Client dispatch, prompt admission concurrency, live-model decisions, native persistent Session reopen, or real owner approval. No repository work or external target dispatch is performed by the scripted reports.
+
+### Actual round-trip evidence
+
+In two fresh scratch runs all assertions passed, with identical measured counts. Four live Agent/Session objects were created; the coordinator and two targets ran model turns; the outsider remained unprompted. Fourteen scripted model requests, six actual coordinator tool-result events, two matched approval/asked and approval/decided pairs. Every coordinator tool result was asserted equal to the newly delivered tool message at the subsequent actual model-request boundary.
+
+| Exercise | Observed outcome |
+| --- | --- |
+| Denied objective | Actual rejection audit pair; no target prompt, responsibility or Session association recorded. |
+| One approved objective | One allowed-once audit pair; exact review contains both distinct tasks and expected outcomes; two fixture target admissions and two durable proposal/confirmation/attempt/settlement histories. |
+| Collection | Both original collection-tool reports use three actual target event references (request-bearing user message, assistant message, completed turn); the receipt's prompt request identities match the respective target source events. |
+| Repeat collection | Two reports returned again, exactly one recorded report remains in each history; no additional target prompt. This is report deduplication, not a claim of zero writes during repeat collection. |
+| Unrelated target collection | Tool error: no receipt names the target; refused before opening its Session content. |
+| Candidate recovery | Distinct tasks, passed/accepted and failed/requires-follow-up assessments recovered; neither raw report body returned. All three real ledger files byte-for-byte unchanged during recovery; still exactly two target prompts. |
+
+Second-run coordinator events: approval ask/decision seq 11/12 (rejected), 26/27 (allowed-once); tool results at seq 13, 28, 43, 56, 69 (intentional error), 82. Each target has a twelve-event Session with the final assistant message at seq 9 and completed turn at seq 11. The attribution assertions resolve the exact request-bearing user event from the report fact rather than relying on fixed sequence position. The recorded verification and acceptance facts are controlled fixture inputs, not findings of real work or real owner disposition. Four report-read adapter calls across two collection calls; unrelated collection adds none. The scratch observed-event and model-request JSON documents are observation artifacts, not canonical Session snapshot fixtures.
+
+### Review and disposition
+
+Same-context Development Strategy Review: retain the bounded functional evidence and existing candidate. The decisive improvement over section 7 is that the original objective tools, rather than fixture-written proposal/confirmation/settlement and report facts, perform the coordination-tool logic. The actual approval service records decisions through real turn-enclosed audit events, but the answerer is controlled; do not conflate the tool's owner-approval label with authenticated user acceptance. The fixture transport is synchronous for these two ordinary completed targets, so no general timing, uncertain-dispatch settlement, authentication or concurrency claim follows. This exercise establishes a meaningful scoped coordination round trip, not a substitute for native target replay. Retain sections 5–7's other boundary evidence; no need for another isolated ledger or delivery experiment. Full source checkout and compatible Node >=24.9/pnpm, normal dependencies, native JSONL persistence, actual authenticated SessionController/Client path, shipped-profile recorded scenario/keyless replay, owning Vitest, target doc-sync/typecheck/build/pre-push remain outstanding. No new target source change, target branch advance, manual CI, paid environment, shared-knowledge admission or release. B1/B2 partial, B3 distinct receiving context open, B4 not reached. The next material responsibility is closing the actual target integration boundary, not increasing the number of offline fixture exercises.
