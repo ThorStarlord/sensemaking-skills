@@ -1,0 +1,52 @@
+{
+  "possibility_id": "provisional-design-succession",
+  "actor": "active ChatGPT coding agent",
+  "source_revision": "2f9294f8651c5c26688b43f640a8df0857046cda",
+  "origin_date": "2026-12-09",
+  "title": "Provisional design succession without admission",
+  "statement": "An agent can develop a successor to an authored but still unadmitted product possibility, retain its original design and value hypothesis, and inspect the parent and successor jointly as a detached candidate. In a later developmental engagement the agent can reject or revise the successor without first asserting that the parent deserves admission. This makes multi-generation design inquiry possible before committing to a product direction.",
+  "goal_refs": [
+    "goal:compounding-product-knowledge",
+    "goal:domain-general-cognitive-development"
+  ],
+  "source_candidate_refs": [
+    "poss:condition-origin-product-design-inquiry"
+  ],
+  "source_draft": "artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json",
+  "dimensions": {
+    "alignment": {
+      "value": "ALIGNED",
+      "basis": "Preserves the owner-ratified reciprocal development purpose and separates intellectual origin from commitment."
+    },
+    "ambition": {
+      "value": "SUBSTANTIAL",
+      "basis": "Extends a single hypothetical design into a revisable succession without requiring admission at each generation."
+    },
+    "horizon": {
+      "value": "FORESEEABLE",
+      "basis": "Existing exact-commit source reading, detached record authoring, candidate preflight and prospective design comparison can be composed."
+    },
+    "realization": {
+      "value": "HYPOTHETICAL",
+      "basis": "Authoring and preservation can be mechanically exercised; no observed durable cognitive benefit is claimed."
+    }
+  },
+  "synthesis_basis": "The earlier design makes an authored condition a starting object for creative inquiry. Its historical draft remains outside reviewed knowledge. At the current baseline the ordinary producer resolves source_candidate_refs only against active authored packs; an exploratory design cannot serve as an explicit structured origin for a successor unless it is admitted first. Change the arrangement: retain the original hypothetical records as immutable input, construct a combined unreviewed candidate with an explicit successor-origin relation, and apply the existing detached preflight before any separately authorized admission. This does not require the parent to be true or selected. The combined candidate is a new prospective workpiece, not a new active source.",
+  "value_hypothesis": "A development agent can form and inspect multiple generations of a product design before deciding which intellectual work warrants stewardship, without false admission or overwriting the original rationale.",
+  "value_prediction": {
+    "beneficiary": "A development agent whose prior product design is useful but not yet reviewed or accepted.",
+    "criterion": "The successor is created from an exact committed detached parent and preserves its records, with an explicit derived_from relation; active knowledge remains unchanged.",
+    "comparison_baseline": "Existing possibility record with active-only origin lookup; direct manual authoring is possible and remains sufficient for one-off synthesis.",
+    "expected_observation": "The baseline refuses the actual unadmitted parent; the new authoring route retains the parent and value hypothesis unchanged while writing the new successor separately. Existing detached preflight should inspect the combined pack before any admission.",
+    "would_change_decision_if": "The output must force semantic adoption of the parent, original records are rewritten, direct editing is consistently preferable, or later practice never benefits from retaining lineage.",
+    "cost_and_downside": "An optional producer branch and larger detached draft; independent admission of a child that explicitly references an unadmitted parent is not provided."
+  },
+  "revisit_when": "A recipient develops or compares a further genuine alternative from the provisional family; assess whether the retained origin changes its decision.",
+  "counterevidence": "Direct source reading and hand-authored drafts already permit this activity. Mechanical provenance and complete candidate endpoints do not establish the merit of either possibility, improved reasoning or automatic generation.",
+  "claim_ceiling": "Hypothetical product possibility with a bounded mechanical authoring exercise, not admitted knowledge, semantic truth, independent qualification or causal benefit.",
+  "evidence_refs": [
+    "file:artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json",
+    "file:src/sensemaking_skills/possibility_synthesis.py",
+    "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py"
+  ]
+}

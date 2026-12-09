@@ -10,6 +10,7 @@ select a direction, claim realization or authorize work.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from datetime import date
@@ -23,8 +24,8 @@ from .semantic_architecture.knowledge import (
     POSSIBILITY_SOURCE_CONDITION_KINDS, read_authored_claim, read_authored_relation,
 )
 from .semantic_architecture.source_access import (
-    contained_producer_path as _relative,
-    producer_git_text as _git,
+    committed_file_entries, contained_producer_path as _relative,
+    producer_git_text as _git, read_committed_blob, require_unredirected_git_environment,
 )
 
 _SLUG = re.compile(r"[a-z0-9][a-z0-9-]{2,70}\Z")
@@ -226,6 +227,48 @@ def _episode_evidence(
     return tracked, references
 
 
+def _committed_origin_draft(
+    root: Path, path: str, revision: str, tracked: set[str],
+) -> tuple[dict, dict]:
+    """Read one explicitly nominated, still-detached hypothetical origin pack."""
+    require_unredirected_git_environment("possibility draft origin")
+    parts = path.split("/")
+    if (len(parts) != 3 or tuple(parts[:2]) not in {
+            ("artifacts", "history"), (".sensemaking", "proposals")}
+            or not parts[-1].endswith(".json")):
+        raise ValueError("source_draft must name a direct detached JSON draft")
+    file, _ = _relative(root, path, existing=True)
+    entry = committed_file_entries(root, revision, (path,), literal_objects=True)[path]
+    if entry["status"] != "REGULAR_FILE" or not entry["git_object"] or path not in tracked:
+        raise ValueError("source_draft must be a tracked regular file at source_revision")
+    raw = read_committed_blob(root, entry["git_object"], max_bytes=128 * 1024)
+    if file.stat().st_size != len(raw) or file.read_bytes() != raw:
+        raise ValueError("source_draft working bytes differ from the committed origin")
+    data = json.loads(raw.decode("utf-8"))
+    if (not isinstance(data, dict) or set(data) != {"schema_version", "claims", "relations"}
+            or data["schema_version"] != 2 or not isinstance(data["claims"], list)
+            or not isinstance(data["relations"], list)
+            or not 1 <= len(data["claims"]) <= 128 or len(data["relations"]) > 256):
+        raise ValueError("source_draft must be a bounded schema-version-2 origin pack")
+    claim_ids: set[str] = set()
+    relation_ids: set[str] = set()
+    for item in data["claims"]:
+        record = read_authored_claim(item, source_ref="file:" + path, schema_version=2)
+        if (record.kind not in {"opportunity", "hypothesis"}
+                or record.authority_kind != "hypothesis" or record.epistemic_status != "hypothetical"
+                or record.id in claim_ids):
+            raise ValueError("source_draft must contain distinct hypothetical opportunities or hypotheses")
+        claim_ids.add(record.id)
+    for item in data["relations"]:
+        relation = read_authored_relation(item, source_ref="file:" + path, schema_version=2)
+        if relation.epistemic_status != "hypothetical" or relation.id in relation_ids:
+            raise ValueError("source_draft must contain distinct hypothetical relations")
+        relation_ids.add(relation.id)
+    return data, {"path": path, "source_revision": revision, "git_blob": entry["git_object"],
+                  "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
+                  "claim_ids": sorted(claim_ids), "relation_ids": sorted(relation_ids)}
+
+
 def record_possibility_synthesis(
     repo: Path, episode_path: str, output_path: str, *, draft_only: bool = False,
 ) -> dict[str, Any]:
@@ -242,6 +285,7 @@ def record_possibility_synthesis(
         "statement",
         "goal_refs",
         "source_candidate_refs",
+        "source_draft",
         "source_capability_refs",
         "source_condition_refs",
         "capability_refs",
@@ -279,6 +323,22 @@ def record_possibility_synthesis(
     tracked, references = _episode_evidence(root, episode_relative, data, label="synthesis")
 
     claims = _claims_at_revision(root, source_revision)
+    origin_pack = None
+    origin_witness = None
+    if "source_draft" in data:
+        if not draft_only:
+            raise ValueError("source_draft requires --draft-only; no active knowledge output")
+        path = _string(data, "source_draft", maximum=240)
+        origin_pack, origin_witness = _committed_origin_draft(root, path, source_revision, tracked)
+        origin_ids = set(origin_witness["claim_ids"])
+        head = _git(root, "rev-parse", "HEAD")
+        active_ids = set(claims) | set(_known_claim_ids(root, tracked))
+        if head != source_revision:
+            active_ids.update(_claims_at_revision(root, head))
+        if origin_ids & active_ids:
+            raise ValueError("source_draft overlaps active knowledge; use admitted origins directly")
+        claims.update((item["id"], item) for item in origin_pack["claims"])
+        references = list(dict.fromkeys([*references, "file:" + path]))
     goal_refs = _refs(data, "goal_refs", minimum=1, maximum=_MAX_REFS, prefix="goal:")
     source_capability_refs = _refs(
         data, "source_capability_refs", minimum=0, maximum=_MAX_REFS, prefix="cap:"
@@ -300,6 +360,9 @@ def record_possibility_synthesis(
     contradiction_refs = _refs(
         data, "contradicts_refs", minimum=0, maximum=_MAX_REFS
     )
+
+    if origin_witness is not None and not set(source_refs).intersection(origin_witness["claim_ids"]):
+        raise ValueError("source_candidate_refs must nominate an opportunity in source_draft")
 
     for goal_id in goal_refs:
         record = claims.get(goal_id)
@@ -549,6 +612,13 @@ def record_possibility_synthesis(
             relation, source_ref="file:" + output_relative, schema_version=2
         )
 
+    if origin_pack is not None:
+        if set(origin_witness["relation_ids"]) & {item["id"] for item in relations}:
+            raise ValueError("new relations collide with source_draft relations")
+        # Retain the parent's actual records, not a rewritten conclusion. The
+        # combined draft is still a candidate; joint endpoints require preflight.
+        proposed_claims = [*origin_pack["claims"], *proposed_claims]
+        relations = [*origin_pack["relations"], *relations]
     proposal = {"schema_version": 2, "claims": proposed_claims, "relations": relations}
     output_file.parent.mkdir(parents=True, exist_ok=True)
     with output_file.open("x", encoding="utf-8", newline="\n") as stream:
@@ -563,6 +633,8 @@ def record_possibility_synthesis(
         "source_revision": source_revision,
         "goal_refs": goal_refs,
         "source_candidate_refs": source_refs,
+        **({"source_draft": origin_witness, "retained_origin_records": True}
+           if origin_witness is not None else {}),
         **({"source_capability_refs": source_capability_refs} if source_capability_refs else {}),
         **({"source_condition_refs": source_condition_refs} if source_condition_refs else {}),
         "capability_refs": capability_refs,
