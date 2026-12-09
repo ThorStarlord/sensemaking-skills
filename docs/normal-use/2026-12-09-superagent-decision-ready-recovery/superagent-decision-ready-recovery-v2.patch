@@ -10,6 +10,7 @@ index 8cc73a8945bc157942077facd336dac89b22bdc0..4302ebb837010e668db64e1fed529845
 +**Recovery.** `list_activity_responsibilities` shows a coordinating Session the responsibilities that Session itself recorded, with a state derived only from recorded facts — proposed, authorized but unsent, admission refused, dispatch uncertain, admitted awaiting report, or reported — plus the action that state warrants. The view includes bounded previews of the original expected outcome, scope, prerequisites, conflicts, fact kinds and source-event references. For the latest report, it counts recorded verification results by result and shows the latest owner disposition if it concerns that report. Inspect the full records in Coordinate Activity when a preview omits a decisive detail; the view neither assesses evidence independently nor authorizes further work. Responsibilities other coordinators recorded in the same Activity are counted but never quoted, and every report body stays out, so a panel-confirmed responsibility is reconciled in the panel rather than through this view. An attempt with no settled admission is uncertain and must not be repeated; an admitted responsibility is collected rather than dispatched again. `collect_activity_objective_results` accepts Session ids named by a native objective receipt of this coordinator, searching the most recent eight receipts and at most four ids per call: a repeated target resolves to its newest receipt whose responsibility has no recorded report yet, so collecting twice recovers both an earlier and a later objective against the same target. A Session that no recent receipt names is refused, and older admitted work beyond that window is not collectable here.
  
  ### Minimal configuration
+ 
 diff --git a/packages/interaction/command-home-activity/README.zh.md b/packages/interaction/command-home-activity/README.zh.md
 index 2e518b12c7345782cbb10ea3ad4693c352bbbfc3..be3bc9d64de34647b188f87247ed9311589b0bb0 100644
 --- a/packages/interaction/command-home-activity/README.zh.md
@@ -22,6 +23,7 @@ index 2e518b12c7345782cbb10ea3ad4693c352bbbfc3..be3bc9d64de34647b188f87247ed9311
 +**恢复。** `list_activity_responsibilities` 向协调 Session 显示该 Session 自己记录的责任，并给出仅由已记录事实推导的状态——已提议、已授权但未发送、接纳被拒、派发不确定、已接纳待报告、已报告——以及该状态所要求的动作。该视图还提供原始预期结果、范围、前置条件、冲突事项、事实类型和来源事件引用的有界预览。对于最新报告，它按结果统计已记录的验证结果；只有最新所有者处置针对该报告时才显示该处置。预览省略了影响决策的细节时，请在 Coordinate Activity 中查阅完整记录；此视图不独立评估证据，也不授权后续工作。同一 Activity 中由其他协调者记录的责任只会被计数而不会被引用，所有报告正文都不出现，因此经面板确认的责任应在面板中对账，而不是通过该视图。没有任何已结算接纳的派发尝试属于不确定，不得重复；已接纳的责任应被收集，而不是重新派发。`collect_activity_objective_results` 接受本协调者某个原生目标回执所指名的 Session 标识，只检索最近八条回执，且每次调用最多四个标识：重复目标解析为其责任尚未记录报告的最新回执，因此对同一目标收集两次可分别恢复先前和后续的目标（objective）。最近回执都未指名的 Session 会被拒绝，超出该窗口的更早已接纳工作无法在此收集。
  
  ### 最小配置
+ 
 diff --git a/packages/interaction/command-home-activity/src/coordination-responsibilities.ts b/packages/interaction/command-home-activity/src/coordination-responsibilities.ts
 index a594100e995b8649d3741b36e6b84420440fac46..e918648473d92dc45edf1f69e18ff0757d19cbb8 100644
 --- a/packages/interaction/command-home-activity/src/coordination-responsibilities.ts
