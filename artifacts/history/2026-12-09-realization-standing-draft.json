@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "observation:integrated-continuity-return-20261209",
+      "kind": "observation",
+      "statement": "The retained #1366 workpiece reports actual package-source and Campaign continuity use at be88b389: two selected Skill documents and three original selected claims with two authored relationships were carried, the active primary decision contract and evidence lineage recovered, 13 active-bundle and 20 terminal-bundle files matched on re-import, and the scoped local Campaign completed. A retained conditional lesson informed a same-context judgment to retain existing mechanisms instead of adding another validator or planner.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-05-realization-consolidation.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md"
+      ],
+      "attributes": {
+        "scope": "Section 13; one bounded actual continuity journey and its recorded same-context judgment; reconciled from the source at the assessed revision, not rerun in this assessment.",
+        "claim_ceiling": "Source-linked report of scoped mechanical receipt, use and conditional application. Native Skill loading, fresh receiving context, whole-epic closure and independent learning are not established. The terminal receipt concerns the local Campaign only.",
+        "assessed_at_revision": "e8d5693533cbe801f8ba41e5196f0616bd00ce20"
+      }
+    },
+    {
+      "id": "observation:condition-led-contract-judgment-20261209",
+      "kind": "observation",
+      "statement": "The retained #1368 workpiece reports a condition-led query recovering the source-identity lesson through its immutable-operation counterevidence, followed by source inspection and use of the existing verified candidate operand. Paired prospective comparison distinguished False versus True authored defaults at three query declarations while preserving identical declaration-shape results. Separate controlled direct API calls showed the existing opt-in design succeeded and the particular default-flip alternative refused all three literal searches.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-09-integrated-knowledge-based-product-development.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-09-integrated-knowledge-based-product-development.md"
+      ],
+      "attributes": {
+        "scope": "Section 5; selected historical-source reconstruction, actual paired CLI and controlled direct calls; same-context architectural choice retained in merged #1368.",
+        "claim_ceiling": "Supports this specific architectural decision and scoped construction. Does not establish general automatic-context incompatibility, runtime behavior from static syntax, full checkout, independent cognitive benefit or native agent use.",
+        "assessed_at_revision": "e8d5693533cbe801f8ba41e5196f0616bd00ce20"
+      }
+    },
+    {
+      "id": "observation:superagent-candidate-boundary-20261209",
+      "kind": "observation",
+      "statement": "The retained #1369 and #1371 workpiece reports complementary Superagent recovery design and a strengthened detached four-file candidate at DSH commit 458777901b3614f5245791c0d6252fcc962a21f5. A dense-history countercase revealed omission of the newest responsibility; the revised view bounds previews while classifying full history. Scoped strict type checks and 23 assertions using packaged tool components and service stubs passed. Target pre-push, ledger-backed replay and required host verification remained unavailable; no target branch update was made.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-09-superagent-decision-ready-recovery.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-09-superagent-decision-ready-recovery.md"
+      ],
+      "attributes": {
+        "scope": "Sections 1-5; exact nominated DSH source and detached candidate; same-context source and scoped executable exercise, target adoption not established.",
+        "claim_ceiling": "Candidate construction and a real design discrimination, not a live Superagent accomplishment, target integration, full dependency-backed verification, product closure or independent learning.",
+        "assessed_at_revision": "e8d5693533cbe801f8ba41e5196f0616bd00ce20"
+      }
+    },
+    {
+      "id": "observation:task-first-navigation-20261209",
+      "kind": "observation",
+      "statement": "The retained #1370 workpiece reports that on the same scoped handoff task the Markdown prompt heading moved from line 639 to 5 and the question from line 6 to 1. Continuity, target, authority and captured source fields were preserved. Prompt words were 700 versus 701, and 27 focused tests passed.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-05-realization-consolidation.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md"
+      ],
+      "attributes": {
+        "scope": "Section 14; actual CLI before/after on selected source reconstruction, presentation improvement merged in #1370.",
+        "claim_ceiling": "Navigation and task focus only. No demonstrated token, reasoning-time or independent cognitive-efficiency improvement; native receiving behavior and full current checkout were unassessed.",
+        "assessed_at_revision": "e8d5693533cbe801f8ba41e5196f0616bd00ce20"
+      }
+    },
+    {
+      "id": "observation:realization-recorded-standing-20261209",
+      "kind": "observation",
+      "statement": "The retained realization consolidation and subsequent integrated-development records distinguish scoped successful use and construction from broader product realization: B1 and B2 remain partial overall, B3 has same-context return but a distinct receiving context remains open, and B4 has not been reached. The blocked DSH candidate does not count as target integration. The current product mandate and independent qualification/release boundaries remain open.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "docs/normal-use/2026-12-05-realization-consolidation.md",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md",
+        "file:docs/normal-use/2026-12-09-integrated-knowledge-based-product-development.md",
+        "file:docs/normal-use/2026-12-09-superagent-decision-ready-recovery.md",
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "scope": "Reconciliation of recorded dispositions through #1371; no new native-host or independent evidence produced by this assessment.",
+        "claim_ceiling": "This is an attributed assessment of the recorded milestone standing, not a new measured completion result, an automated verdict, a change to the governing target or authorization to admit knowledge, merge target code, install or release.",
+        "assessed_at_revision": "e8d5693533cbe801f8ba41e5196f0616bd00ce20"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:integrated-continuity-return-r1-20261209",
+      "subject": "observation:integrated-continuity-return-20261209",
+      "predicate": "references",
+      "object": "goal:r1-accessible-repertoire",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:integrated-continuity-return-r3-20261209",
+      "subject": "observation:integrated-continuity-return-20261209",
+      "predicate": "references",
+      "object": "goal:r3-integrated-accomplishment",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:integrated-continuity-return-r4-20261209",
+      "subject": "observation:integrated-continuity-return-20261209",
+      "predicate": "references",
+      "object": "goal:r4-semantic-continuity",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:integrated-continuity-return-r5-20261209",
+      "subject": "observation:integrated-continuity-return-20261209",
+      "predicate": "references",
+      "object": "goal:r5-sustained-strategic-realization",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:integrated-continuity-return-r6-20261209",
+      "subject": "observation:integrated-continuity-return-20261209",
+      "predicate": "references",
+      "object": "goal:r6-learning-continuity",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:integrated-continuity-return-r7-20261209",
+      "subject": "observation:integrated-continuity-return-20261209",
+      "predicate": "references",
+      "object": "goal:r7-operational-coherence",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:condition-led-contract-judgment-r2-20261209",
+      "subject": "observation:condition-led-contract-judgment-20261209",
+      "predicate": "references",
+      "object": "goal:r2-understanding-prospective-judgment",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-09-integrated-knowledge-based-product-development.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:condition-led-contract-judgment-r3-20261209",
+      "subject": "observation:condition-led-contract-judgment-20261209",
+      "predicate": "references",
+      "object": "goal:r3-integrated-accomplishment",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-09-integrated-knowledge-based-product-development.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:condition-led-contract-judgment-r6-20261209",
+      "subject": "observation:condition-led-contract-judgment-20261209",
+      "predicate": "references",
+      "object": "goal:r6-learning-continuity",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-09-integrated-knowledge-based-product-development.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:superagent-candidate-boundary-r2-20261209",
+      "subject": "observation:superagent-candidate-boundary-20261209",
+      "predicate": "references",
+      "object": "goal:r2-understanding-prospective-judgment",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-09-superagent-decision-ready-recovery.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:superagent-candidate-boundary-r3-20261209",
+      "subject": "observation:superagent-candidate-boundary-20261209",
+      "predicate": "references",
+      "object": "goal:r3-integrated-accomplishment",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-09-superagent-decision-ready-recovery.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:task-first-navigation-r1-20261209",
+      "subject": "observation:task-first-navigation-20261209",
+      "predicate": "references",
+      "object": "goal:r1-accessible-repertoire",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:task-first-navigation-r7-20261209",
+      "subject": "observation:task-first-navigation-20261209",
+      "predicate": "references",
+      "object": "goal:r7-operational-coherence",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:realization-recorded-standing-b1-20261209",
+      "subject": "observation:realization-recorded-standing-20261209",
+      "predicate": "references",
+      "object": "goal:b1-usable-integrated-repertoire",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md",
+        "file:docs/normal-use/2026-12-09-integrated-knowledge-based-product-development.md",
+        "file:docs/normal-use/2026-12-09-superagent-decision-ready-recovery.md",
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:realization-recorded-standing-b2-20261209",
+      "subject": "observation:realization-recorded-standing-20261209",
+      "predicate": "references",
+      "object": "goal:b2-realized-product-vertical",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md",
+        "file:docs/normal-use/2026-12-09-integrated-knowledge-based-product-development.md",
+        "file:docs/normal-use/2026-12-09-superagent-decision-ready-recovery.md",
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:realization-recorded-standing-b3-20261209",
+      "subject": "observation:realization-recorded-standing-20261209",
+      "predicate": "references",
+      "object": "goal:b3-sustained-development-and-return",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md",
+        "file:docs/normal-use/2026-12-09-integrated-knowledge-based-product-development.md",
+        "file:docs/normal-use/2026-12-09-superagent-decision-ready-recovery.md",
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "partiallyEvidences",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:realization-recorded-standing-b4-20261209",
+      "subject": "observation:realization-recorded-standing-20261209",
+      "predicate": "references",
+      "object": "goal:b4-bounded-coherent-realization",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md",
+        "file:docs/normal-use/2026-12-09-integrated-knowledge-based-product-development.md",
+        "file:docs/normal-use/2026-12-09-superagent-decision-ready-recovery.md",
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "evidencesGapIn",
+        "establishment": "inferred"
+      }
+    },
+    {
+      "id": "rel:realization-recorded-standing-root-20261209",
+      "subject": "observation:realization-recorded-standing-20261209",
+      "predicate": "references",
+      "object": "goal:coherent-product-realization",
+      "evidence_refs": [
+        "file:docs/normal-use/2026-12-05-realization-consolidation.md",
+        "file:docs/normal-use/2026-12-09-integrated-knowledge-based-product-development.md",
+        "file:docs/normal-use/2026-12-09-superagent-decision-ready-recovery.md",
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "evidencesGapIn",
+        "establishment": "inferred"
+      }
+    }
+  ]
+}
