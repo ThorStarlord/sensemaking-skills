@@ -269,6 +269,29 @@ def _committed_origin_draft(
                   "claim_ids": sorted(claim_ids), "relation_ids": sorted(relation_ids)}
 
 
+def _include_draft_origin(
+    root: Path, data: Mapping[str, Any], revision: str, tracked: set[str],
+    claims: dict[str, dict], references: list[str], *, draft_only: bool,
+) -> tuple[dict | None, dict | None]:
+    """Include a pinned provisional origin without admitting or rewriting it."""
+    if "source_draft" not in data:
+        return None, None
+    if not draft_only:
+        raise ValueError("source_draft requires --draft-only; no active knowledge output")
+    path = _string(data, "source_draft", maximum=240)
+    pack, witness = _committed_origin_draft(root, path, revision, tracked)
+    head = _git(root, "rev-parse", "HEAD")
+    active_ids = set(claims) | set(_known_claim_ids(root, tracked))
+    if head != revision:
+        active_ids.update(_claims_at_revision(root, head))
+    if set(witness["claim_ids"]) & active_ids:
+        raise ValueError("source_draft overlaps active knowledge; use admitted origins directly")
+    claims.update((item["id"], item) for item in pack["claims"])
+    if "file:" + path not in references:
+        references.append("file:" + path)
+    return pack, witness
+
+
 def record_possibility_synthesis(
     repo: Path, episode_path: str, output_path: str, *, draft_only: bool = False,
 ) -> dict[str, Any]:
@@ -323,22 +346,9 @@ def record_possibility_synthesis(
     tracked, references = _episode_evidence(root, episode_relative, data, label="synthesis")
 
     claims = _claims_at_revision(root, source_revision)
-    origin_pack = None
-    origin_witness = None
-    if "source_draft" in data:
-        if not draft_only:
-            raise ValueError("source_draft requires --draft-only; no active knowledge output")
-        path = _string(data, "source_draft", maximum=240)
-        origin_pack, origin_witness = _committed_origin_draft(root, path, source_revision, tracked)
-        origin_ids = set(origin_witness["claim_ids"])
-        head = _git(root, "rev-parse", "HEAD")
-        active_ids = set(claims) | set(_known_claim_ids(root, tracked))
-        if head != source_revision:
-            active_ids.update(_claims_at_revision(root, head))
-        if origin_ids & active_ids:
-            raise ValueError("source_draft overlaps active knowledge; use admitted origins directly")
-        claims.update((item["id"], item) for item in origin_pack["claims"])
-        references = list(dict.fromkeys([*references, "file:" + path]))
+    origin_pack, origin_witness = _include_draft_origin(
+        root, data, source_revision, tracked, claims, references, draft_only=draft_only,
+    )
     goal_refs = _refs(data, "goal_refs", minimum=1, maximum=_MAX_REFS, prefix="goal:")
     source_capability_refs = _refs(
         data, "source_capability_refs", minimum=0, maximum=_MAX_REFS, prefix="cap:"
@@ -671,7 +681,7 @@ def record_possibility_value(
     )
     accepted = {
         "prediction_id", "actor", "source_revision", "origin_date",
-        "source_possibility", "prior_prediction_ref", "value_hypothesis",
+        "source_possibility", "source_draft", "prior_prediction_ref", "value_hypothesis",
         "value_prediction", "frame_basis", "assumption_refs", "mechanism",
         "counterevidence", "claim_ceiling", "evidence_refs",
     }
@@ -699,6 +709,13 @@ def record_possibility_value(
     tracked, references = _episode_evidence(root, episode_relative, data, label="value")
     source_relations: list[dict] = []
     claims = _claims_at_revision(root, source_revision, relations=source_relations)
+    origin_pack, origin_witness = _include_draft_origin(
+        root, data, source_revision, tracked, claims, references, draft_only=draft_only,
+    )
+    if origin_pack is not None:
+        if possibility not in origin_witness["claim_ids"]:
+            raise ValueError("source_possibility must nominate an opportunity in source_draft")
+        source_relations.extend(origin_pack["relations"])
     if (claims.get(possibility) or {}).get("kind") != "opportunity":
         raise ValueError("source_possibility must be an authored opportunity at source_revision")
     if prior:
@@ -766,9 +783,15 @@ def record_possibility_value(
     read_authored_claim(claim, source_ref="file:" + output_relative, schema_version=2)
     for relation in relations:
         read_authored_relation(relation, source_ref="file:" + output_relative, schema_version=2)
+    proposed_claims = [claim]
+    if origin_pack is not None:
+        if set(origin_witness["relation_ids"]) & {item["id"] for item in relations}:
+            raise ValueError("new relations collide with source_draft relations")
+        proposed_claims = [*origin_pack["claims"], claim]
+        relations = [*origin_pack["relations"], *relations]
     output_file.parent.mkdir(parents=True, exist_ok=True)
     with output_file.open("x", encoding="utf-8", newline="\n") as stream:
-        json.dump({"schema_version": 2, "claims": [claim], "relations": relations},
+        json.dump({"schema_version": 2, "claims": proposed_claims, "relations": relations},
                   stream, indent=2, ensure_ascii=False)
         stream.write("\n")
     return {
@@ -780,7 +803,9 @@ def record_possibility_value(
         "value_prediction_id": identifier,
         **({"prior_prediction_ref": prior} if prior else {}),
         "assumption_refs": assumptions,
-        "proposed_claim_ids": [identifier],
+        **({"source_draft": origin_witness, "retained_origin_records": True}
+           if origin_witness is not None else {}),
+        "proposed_claim_ids": [item["id"] for item in proposed_claims],
         "proposed_relation_ids": [item["id"] for item in relations],
         "evidence_paths_not_in_source_revision": sorted(
             {ref[5:] for ref in references if ref[5:] not in source_paths}

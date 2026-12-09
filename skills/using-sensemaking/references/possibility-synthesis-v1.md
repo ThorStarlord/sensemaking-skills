@@ -158,6 +158,54 @@ alone through this route. If the origin has been admitted, cite it through
 the ordinary active-origin path instead. Direct source reasoning and manual
 draft authoring remain useful alternatives.
 
+### Provisional value reframing
+
+A changed judgment of value does not necessarily require a successor design.
+For example, a design that arose from an unavailable execution condition may
+have a valid original criterion concerning provenance and authoring, while a
+later agent develops a criterion concerning the independently worthwhile
+beneficiary accomplishment that the changed arrangement would enable. Preserve
+both criteria and the original unfulfilled objective. A new prediction is
+neither an assessment nor a replacement of the earlier prediction.
+
+Use the existing `semantic possibility record-value` operation with an
+explicit `source_draft` and `source_possibility` in the tracked value episode.
+The latter must name an opportunity in the nominated draft. An optional
+`prior_prediction_ref` must explicitly belong to the same possibility, including
+its authored references relation. The same exact-commit, tracked-byte, bounded
+hypothetical-pack and active-identity refusal rules apply as for provisional
+design succession. The original pack is preserved, including its earlier value
+hypotheses and relationships. The new combined pack remains detached and
+unreviewed; the command does not generate the criterion, assess benefit,
+supersede a prediction or authorize admission. The ordinary admitted-origin
+path remains unchanged.
+
+A concrete source-bearing example is the
+[December 9 value-reframing episode](../../../artifacts/history/2026-12-09-provisional-value-reframing-episode.json).
+With the pinned original sources available in a compatible checkout, stage
+the episode and run:
+
+```bash
+sensemaking-skills semantic possibility record-value \
+  --repo . \
+  --episode artifacts/history/2026-12-09-provisional-value-reframing-episode.json \
+  --draft-only \
+  --output artifacts/history/2026-12-09-provisional-value-reframing-DRAFT.json --json
+
+sensemaking-skills semantic knowledge-proposal-check \
+  --repo . \
+  --proposal artifacts/history/2026-12-09-provisional-value-reframing-DRAFT.json \
+  --destination .sensemaking/knowledge/provisional-value-reframing.json --json
+```
+
+If the named source has subsequently been admitted, use its admitted identity
+instead of the detached-origin operation; do not recreate an admitted claim.
+For the example, the earlier condition-origin design and its original prediction
+are retained, not restated as a second design. See the source exercise in the
+[opportunity-formation workpiece](../../../docs/normal-use/2026-12-09-generative-opportunity-formation.md#6-provisional-value-reframing--separate-accomplishment-from-enabling-evidence).
+Use direct reasoning or hand-authored drafts when they better serve the actual
+developmental decision.
+
 ## 4. Consumer and limits
 
 After review, the new candidate appears in existing `product-outline` and

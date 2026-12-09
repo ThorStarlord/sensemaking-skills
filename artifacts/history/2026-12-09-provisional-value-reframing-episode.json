@@ -1,0 +1,28 @@
+{
+  "prediction_id": "condition-origin-beneficiary-accomplishment",
+  "actor": "active ChatGPT coding agent",
+  "source_revision": "9a99cd09e18724cdfe12485c1f3b8b600c1871f9",
+  "origin_date": "2026-12-09",
+  "source_possibility": "poss:condition-origin-product-design-inquiry",
+  "source_draft": "artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json",
+  "prior_prediction_ref": "conseq:condition-origin-product-design-inquiry-value",
+  "value_hypothesis": "Condition-origin inquiry can help a development agent discover an independently valuable accomplishment under a blocked prerequisite, while explicitly preserving the original unfulfilled objective. Its value is not exhausted by producing a new candidate or an additional verification result.",
+  "value_prediction": {
+    "beneficiary": "An agent developing a product under a sustained delegated mandate whose selected implementation depends on an unavailable execution condition.",
+    "criterion": "The new arrangement enables a concrete independently worthwhile beneficiary accomplishment and explicitly distinguishes its remaining dependence on the original blocked condition; the original objective is not declared achieved by proxy.",
+    "comparison_baseline": "The prior condition-origin frame checks successful authored origin and assumption distinctions; direct source reasoning can also select a different accomplishment without using the producer.",
+    "expected_observation": "An agent preserves the original integration responsibility, develops a distinct useful product arrangement from the limiting condition, and exercises that arrangement in actual beneficiary activity. The Superagent partial coordination results alone do not satisfy the original shipped-profile integration criterion.",
+    "would_change_decision_if": "The proposed alternative only accumulates supporting evidence, requires the same unavailable condition for its own value, misstates the original accomplishment, or direct work delivers the same value with less overhead.",
+    "cost_and_downside": "Reconsideration can expand scope or substitute a weaker outcome for a valued goal; retain the original criterion and assess the new one separately."
+  },
+  "frame_basis": "The original December 7 value frame appropriately tests preservation of explicit intellectual origin and assumptions. Subsequent Superagent development recovered actual ledger, Agent Loop and objective-tool behavior despite absent normal dependencies, while shipped-profile integration remained blocked. This discriminates learning and partial accomplishment from goal satisfaction. Develop an additional criterion of beneficiary value for condition-origin inquiry, not a replacement of the earlier mechanical criterion or a new product possibility.",
+  "mechanism": "Keep the original obstacle as an intellectual origin; vary the arrangement of activity and the intended independently valuable accomplishment. Preserve the original dependency and claim ceiling. The alternative frame evaluates the work made possible, not the number of new drafts or tests.",
+  "counterevidence": "The actual bounded offline Superagent exercises use controlled fixtures and do not establish independent receiving use or full target integration. Direct source reasoning remains sufficient in many cases. The new value frame is a hypothesis; no improvement in agent reasoning, effort or independence has been measured.",
+  "claim_ceiling": "Additional unreviewed value hypothesis for an existing provisional design. No semantic admission, changed ratified goal, demonstrated comparative value, independent receiving context, or target integration.",
+  "evidence_refs": [
+    "file:artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json",
+    "file:docs/normal-use/2026-12-09-superagent-decision-ready-recovery.md",
+    "file:docs/normal-use/2026-12-09-generative-opportunity-formation.md",
+    "file:src/sensemaking_skills/possibility_synthesis.py"
+  ]
+}
