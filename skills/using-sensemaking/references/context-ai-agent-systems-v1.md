@@ -50,3 +50,14 @@ When coupling this lens to sustained development, recover the receiving
 actor's current question and remaining authority before selecting a
 continuation. Use the actual target's security policy and do not export the
 Sensemaking repository's merge or deployment policy.
+
+## Developmental supervision: evidence, intervention and continued responsibility
+
+Monitoring observes delegated activity. Execution supervision uses observations to determine whether authorized intervention is warranted. Intellectual supervision assesses the reasoning and evidence for the result. Developmental supervision keeps the evolving beneficiary objective operative across responsibilities, adapting the next question, allocation or means when the result changes what is warranted. These are different powers, not levels of authorization or necessarily separate actors.
+
+DeepSeek Harness's [coordination responsibility view](https://github.com/ThorStarlord/deepseek-harness/blob/0d8c68e65717119685854a8bda17aa21f3a043a2/packages/interaction/command-home-activity/src/coordination-responsibilities.ts#L127-L147) distinguishes proposed/not authorized, authorized/not dispatched, uncertain dispatch, refused admission, admitted/awaiting report and reported. The [responsibility ledger](https://github.com/ThorStarlord/deepseek-harness/blob/0d8c68e65717119685854a8bda17aa21f3a043a2/packages/home/activity/src/responsibilities.ts) distinguishes a provider report from independently verified or accepted work. Its [objective-route architecture note](https://github.com/ThorStarlord/deepseek-harness/blob/0d8c68e65717119685854a8bda17aa21f3a043a2/.agents/notes/implemented/architecture/2026-12-08-objective-route-writes-the-responsibility-ledger.md) bounds one approval to one prompt per target; ambiguous admission must not trigger repeat dispatch, and the recovery view cannot itself settle uncertainty. This is pinned candidate source, not a live run or authority to extend it.
+
+A reported result can satisfy collection while leaving the next developmental choice open. Relate the result to the originating accomplishment, inspect decisive evidence, decide whether to retain or correct it, and recover authority for subsequent action. Compare two identical reported statuses: a correct local fix may advance the governing outcome or leave a necessary transition untouched. The first may warrant retention or continuation; the second calls for an evidence-bearing question or different responsibility. The insight does not authorize a new dispatch.
+
+A useful receiving object is the result interpreted against purpose, evidence, remaining uncertainty and authority. Use an existing conversation or durable artifact where sufficient. Do not introduce a dashboard, status enum, independent reviewer or semantic transport engine by default. Independent qualification, broad mandate continuation and authority to dispatch are separate from a correct local explanation.
+

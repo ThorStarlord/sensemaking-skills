@@ -34,6 +34,12 @@ actual product where useful; a richer reference is repertoire
 development, not proof of mastery. Preserve direct competent practice
 and deepen the context only where it adds real substance.
 
+## Appropriation: make a domain distinction operative
+
+When a reference could materially help, identify the actual phenomenon or decision it explains, not just shared vocabulary. Distinguish substantive transferable knowledge, conceptual relations, target-specific evidence and governing commitments. Read the receiving mechanism and its conditions; use the explanation to reconstruct a concrete contrast, alternative or judgment. Changing the recipient of protection differs from increasing its strength; observing a dispatched task differs from having authority to resolve its uncertainty. A graph connection or correct definition does not establish either effect.
+
+If the explanation cannot discriminate the case, distinguish missing domain content from inaccessible or stale material, wrong applicability, missing intellectual transformation and an unsuitable receiving arrangement. Develop the missing explanation, method or seam where warranted; direct work may suffice. Retain useful new explanations with scope, countercase and provenance through the appropriate resource or stewardship path. Do not retain every application, require a knowledge-loading report, or use changed answers as a substitute for comparative evidence.
+
 Use a lens with a concrete target and an output from an
 [integrated experience](integrated-capability-experiences-v1.md), or in a
 standalone specialist inquiry. For consequential software development-strategy decisions, use [Adaptive Developmental Strategy Reasoning](adaptive-development-strategy-v1.md). Develop further context only when an
