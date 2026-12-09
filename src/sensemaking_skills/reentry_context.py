@@ -14,6 +14,7 @@ import json
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -247,13 +248,16 @@ def selected_receipts(target: Path, names: tuple[str, ...]) -> list[dict[str, An
 # or a second semantic index.
 _MAX_CLAIM_PACK_BYTES = 512 * 1024
 _MAX_CLAIM_BYTES = 32 * 1024
+_MAX_SELECTED_RELATIONS = 16
+_MAX_SELECTED_RELATION_BYTES = 32 * 1024
 _PACK_PATH = re.compile(r"\.sensemaking/knowledge/[a-zA-Z0-9_.-]+\.json\Z")
 
 
 def selected_committed_claims(
-    target: Path, revision: str, addresses: tuple[str, ...],
+    target: Path, revision: str, addresses: tuple[str, ...], *,
+    include_relations: bool = False,
 ) -> list[dict[str, Any]]:
-    """Read only explicitly named claims from regular files at sampled HEAD.
+    """Read explicitly named claims and optional same-pack outgoing links at HEAD.
 
     Other pack identities, cross-pack relations and source truth are not
     checked. Do not open a worktree file, detached draft or derived cache.
@@ -353,7 +357,67 @@ def selected_committed_claims(
                 except (ValueError, TypeError, KeyError, RecursionError):
                     record["reason"] = "CLAIM_NOT_INSPECTABLE"
         result.append(record)
+    if include_relations:
+        for row in result:
+            peers = [other for other in result if other["path"] == row["path"] and other is not row]
+            if peers:
+                row["selected_outgoing_relations"] = _selected_outgoing_relations(
+                    row, peers, packs[row["path"]][3],
+                )
     return result
+
+
+def _selected_outgoing_relations(row: dict[str, Any], peers: list[dict[str, Any]],
+                                 data: dict | None) -> dict[str, Any]:
+    """Project bounded authored rows between explicitly selected distinct claims.
+
+    This is a literal local reading, not cross-pack admission or a graph query.
+    """
+    from .semantic_architecture.knowledge import (
+        EPISTEMIC_STATES, ID_PATTERN, PREDICATES, V2_PREDICATES, read_authored_relation,
+    )
+
+    nominated = {peer["claim_id"] for peer in peers}
+    unavailable = sorted(peer["claim_id"] for peer in peers if peer["status"] != "PROJECTED")
+    view: dict[str, Any] = {
+        "scope": "OUTGOING_TO_DISTINCT_NOMINATED_SAME_PACK_CLAIMS",
+        "peer_claim_ids": sorted(nominated), "unavailable_peer_ids": unavailable,
+        "status": "NOT_ASSESSED", "relations": [], "matching_row_count": None,
+        "omitted_count": None, "cross_pack_coverage_established": False,
+        "semantic_truth_established": False, "action_authorized": False,
+    }
+    if data is None or row["status"] != "PROJECTED":
+        return view
+    ids = Counter(edge["id"] for edge in data["relations"]
+                  if isinstance(edge, dict) and isinstance(edge.get("id"), str))
+    remaining = _MAX_SELECTED_RELATION_BYTES
+    matches = 0
+    for edge in data["relations"]:
+        if (not isinstance(edge, dict) or edge.get("subject") != row["claim_id"]
+                or not isinstance(edge.get("object"), str) or edge["object"] not in nominated):
+            continue
+        matches += 1
+        if edge["object"] in unavailable or len(view["relations"]) >= _MAX_SELECTED_RELATIONS:
+            continue
+        try:
+            relation = read_authored_relation(edge, source_ref="file:" + row["path"],
+                                              schema_version=data["schema_version"])
+            if (not isinstance(relation.id, str) or not ID_PATTERN.fullmatch(relation.id)
+                    or ids[relation.id] != 1 or relation.predicate not in PREDICATES | V2_PREDICATES
+                    or relation.epistemic_status not in EPISTEMIC_STATES
+                    or not relation.evidence_refs or any(not ref.strip() for ref in relation.evidence_refs)):
+                continue
+            size = len(json.dumps(edge, ensure_ascii=True, allow_nan=False).encode("utf-8"))
+        except (ValueError, TypeError, KeyError, RecursionError):
+            continue
+        if size > remaining:
+            continue
+        remaining -= size
+        view["relations"].append(edge)
+    omitted = matches - len(view["relations"])
+    view.update(status="PARTIAL" if unavailable or omitted else "PROJECTED",
+                matching_row_count=matches, omitted_count=omitted)
+    return view
 
 # Original document transport is distinct from reviewed claims and receipts.
 _MAX_SOURCE_DOCUMENT_BYTES = 128 * 1024
