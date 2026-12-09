@@ -94,7 +94,7 @@ Strategy inspection -> agent responsibility selection -> explicit strategy hando
 
 ### Fresh context
 
-Resume Profile -> preflight -> Doctor if a mechanical failure exists -> agent re-evaluates current responsibility -> bounded continuation or explicit Campaign decision.
+Resume Profile (`working`; `minimal` is optional orientation) -> preflight -> Doctor if a mechanical failure exists -> agent re-evaluates current responsibility against its authored scope, success conditions, dependencies and uncertainty consequences -> bounded continuation or explicit Campaign decision. Inspect audit or original state when additional boundaries or history matter.
 
 ### Transferred Campaign
 
