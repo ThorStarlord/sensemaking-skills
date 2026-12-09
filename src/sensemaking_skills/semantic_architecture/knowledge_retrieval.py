@@ -56,12 +56,20 @@ def lesson_recall_view(
     }
 
 
+# Search only authored textual fields that delimit a lesson's applicability.
+# Do not search arbitrary metadata, procedures, provenance or inferred relations.
+_LESSON_SEARCH_FIELDS = ("scope", "conditions", "counterevidence", "revisit_when", "staleness_condition")
+
+
 def validate_retrieval_options(
     *, operation: str, subject: str | None,
     search_terms: tuple[str, ...], expected_kinds: tuple[str, ...],
     query_text: str | None = None, search_kinds: tuple[str, ...] = (),
+    include_lesson_context: bool = False,
 ) -> None:
     """Reject misleading or ambiguous targeted-query option combinations."""
+    if include_lesson_context and (operation != "search" or query_text is None):
+        raise ValueError("--include-lesson-context requires search with --query-text")
     if query_text is not None:
         if operation != "search":
             raise ValueError("query text is supported only for search")
@@ -97,11 +105,13 @@ def search_matches(
     claims: Mapping[str, dict], *, subject: str | None,
     search_terms: tuple[str, ...] = (), query_text: str | None = None,
     search_kinds: tuple[str, ...] = (), limit: int = 50,
+    include_lesson_context: bool = False,
 ) -> tuple[list[dict], dict]:
     """Literal search, explicit OR phrases, or opt-in ranked lexical question tokens."""
     validate_retrieval_options(
         operation="search", subject=subject, search_terms=search_terms,
         expected_kinds=(), query_text=query_text, search_kinds=search_kinds,
+        include_lesson_context=include_lesson_context,
     )
     kind_filter = frozenset(search_kinds)
     candidates = [claim for claim in claims.values()
@@ -110,16 +120,33 @@ def search_matches(
     if query_text is not None:
         tokens = _query_tokens(query_text)
         content_words = tuple(word for word in tokens if word not in _FUNCTION_WORDS)
-        ranked: list[tuple[int, int, str, dict, tuple[str, ...]]] = []
+        ranked: list[tuple[int, int, str, dict, tuple[str, ...], dict[str, list[str]]]] = []
         for claim in candidates:
             # The kind prefix ("lesson:") is taxonomy shared by every claim of a kind, not topic.
             name = claim["id"].casefold().partition(":")[2] or claim["id"].casefold()
             statement = claim["statement"].casefold()
             matched = _match_content_words(content_words, name, statement)
+            by_field: dict[str, list[str]] = {}
+            if include_lesson_context:
+                fields = {"id": name, "statement": statement}
+                if claim["kind"] == "lesson":
+                    attributes = claim.get("attributes")
+                    if isinstance(attributes, Mapping):
+                        fields.update({
+                            f"attributes.{key}": value.casefold()
+                            for key in _LESSON_SEARCH_FIELDS
+                            if isinstance(value := attributes.get(key), str)
+                        })
+                by_field = {
+                    field: list(hits) for field, value in fields.items()
+                    if (hits := _match_content_words(content_words, "", value))
+                }
+                matched = tuple(word for word in content_words
+                                if any(word in hits for hits in by_field.values()))
             if matched:
                 ranked.append((
                     -len(matched), -sum(len(word) for word in matched),
-                    claim["id"], claim, matched,
+                    claim["id"], claim, matched, by_field,
                 ))
         ranked.sort(key=lambda item: (item[0], item[1], item[2]))
         found = [item[3] for item in ranked]
@@ -130,10 +157,21 @@ def search_matches(
             "query_tokens": list(tokens),
             "ignored_function_words": [word for word in tokens if word in _FUNCTION_WORDS],
             "match_details": [
-                {"claim_id": item[2], "matched_tokens": list(item[4])}
+                {"claim_id": item[2], "matched_tokens": list(item[4]),
+                 **({"matched_fields": item[5]} if include_lesson_context else {})}
                 for item in ranked[:limit]
             ],
             "match_details_truncated": len(ranked) > limit,
+            **({
+                "lesson_context_fields": list(_LESSON_SEARCH_FIELDS),
+                "lesson_context_limit": (
+                    "Only authored string values on lesson claims in the listed fields "
+                    "are searched in addition to ID and statement. Each token counts once; "
+                    "matched_fields identifies its literal sources. A match in counterevidence "
+                    "or a recall condition is not support for, or applicability of, the lesson. "
+                    "No missing fields, procedures, relationships or semantic relevance inferred."
+                ),
+            } if include_lesson_context else {}),
             "ranking_limit": (
                 "Ranked by number and total length of matching distinct content words "
                 "(function words ignored) or their stems (plural and tense forms), then claim ID. "
