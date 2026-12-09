@@ -1,0 +1,167 @@
+diff --git a/packages/interaction/command-home-activity/src/coordination-responsibilities.ts b/packages/interaction/command-home-activity/src/coordination-responsibilities.ts
+index a594100e995b8649d3741b36e6b84420440fac46..8962dc239153588ebf6c8399513fe4b21353caae 100644
+--- a/packages/interaction/command-home-activity/src/coordination-responsibilities.ts
++++ b/packages/interaction/command-home-activity/src/coordination-responsibilities.ts
+@@ -28,6 +28,9 @@ const TOOL_NAME = 'list_activity_responsibilities'
+ const MAX_RESPONSIBILITIES = 12
+ const DEFAULT_RESPONSIBILITIES = 6
+ const MAX_TASK_CODE_UNITS = 320
++const MAX_OUTCOME_CODE_UNITS = 240
++const MAX_SCOPE_ITEMS = 2
++const MAX_SCOPE_ITEM_CODE_UNITS = 120
+ const MAX_BODY_CODE_UNITS = 8_000
+ 
+ const OUTPUT = {
+@@ -142,7 +145,7 @@ const GUIDANCE: Readonly<Record<ResponsibilityState, string>> = {
+   'dispatch-uncertain': 'A dispatch attempt is recorded with no settled admission, or the attempt settled uncertain. Do not dispatch again: confirm the target state with the owner and reconcile it in Coordinate Activity.',
+   'admission-refused': 'The prompt route did not admit the prompt; no target work started.',
+   'admitted-awaiting-report': 'The target accepted the prompt and no attributed report is recorded yet. Collect it rather than dispatching again.',
+-  reported: 'An attributed report is recorded; collect it to read the report text.',
++  reported: 'An attributed report is recorded; collect its text when needed. Assess the outcome against the responsibility, evidence and owner disposition before deciding further work.',
+ }
+ 
+ /** Responsibilities this Session recorded, newest first; ties keep the later append first. */
+@@ -183,7 +186,7 @@ function render(
+   let truncated = false
+   for (const history of shown) {
+     const section = renderResponsibility(history, titleCounts, ctx)
+-    if (body.join('\n').length + section.length > MAX_BODY_CODE_UNITS) {
++    if (body.join('\n').length + (body.length === 0 ? 0 : 1) + section.length > MAX_BODY_CODE_UNITS) {
+       truncated = true
+       break
+     }
+@@ -197,6 +200,7 @@ function render(
+   lines.push(
+     '',
+     'States: dispatch-uncertain means settlement is unknown. Never repeat such a dispatch; the owner reconciles it in Coordinate Activity. admitted-awaiting-report means collect, not dispatch.',
++    'Proposal previews are bounded historical context, not the full contract or new authority. Inspect the exact proposal in Coordinate Activity before a decision that depends on omitted text.',
+   )
+   return lines.join('\n')
+ }
+@@ -219,7 +223,8 @@ function renderResponsibility(
+   ctx: Context,
+ ): string {
+   const state = stateOf(history)
+-  const target = history.proposal.proposal.target
++  const proposal = history.proposal.proposal
++  const target = proposal.target
+   const workspace = ctx.workspaceRegistry.get(target.workspaceId)
+   const label = workspace === undefined
+     ? 'unknown Workspace'
+@@ -232,17 +237,52 @@ function renderResponsibility(
+   const progress = ctx.homeActivityResponsibilities.listTargetStatusReports(history.activityId, history.id)
+   return [
+     `- ${String(history.id).slice(0, 8)} · ${label} · ${state}`,
+-    `  task: ${bounded(history.proposal.proposal.task, MAX_TASK_CODE_UNITS)}`,
++    `  task: ${bounded(proposal.task, MAX_TASK_CODE_UNITS)}`,
++    `  expected outcome (preview): ${bounded(proposal.expectedOutcome, MAX_OUTCOME_CODE_UNITS)}`,
++    `  in scope (preview): ${boundedItems(proposal.inScope)}`,
++    `  out of scope (preview): ${boundedItems(proposal.outOfScope)}`,
++    ...(proposal.prerequisites.length === 0 ? [] : [`  prerequisites (preview): ${boundedItems(proposal.prerequisites)}`]),
++    ...(proposal.conflictingWork.length === 0 ? [] : [`  conflicting work (preview): ${boundedItems(proposal.conflictingWork)}`]),
+     `  facts: ${facts}`,
+     ...(settled?.kind === 'dispatch-settled' ? [`  admission: ${settled.outcome}${settled.diagnostic === undefined ? '' : ` (${settled.diagnostic})`}`] : []),
+     ...(reported?.kind === 'reported'
+-      ? [`  report: recorded from source events ${reported.sourceEventSeqs.join(', ')}`]
++      ? [`  report: recorded from source events ${reported.sourceEventSeqs.join(', ')}`, ...recordedAssessment(history, reported.id)]
+       : []),
+     ...(progress.length === 0 ? [] : [`  target progress reports: ${progress.length}`]),
+     `  ${GUIDANCE[state]}`,
+   ].join('\n')
+ }
+ 
++/** Show the recorded proposal, never a report, within fixed field and list bounds. */
++function boundedItems(items: readonly string[]): string {
++  if (items.length === 0) return '(none recorded)'
++  const visible = items.slice(0, MAX_SCOPE_ITEMS).map(item => bounded(item, MAX_SCOPE_ITEM_CODE_UNITS))
++  const omitted = items.length - visible.length
++  return `${visible.join(' | ')}${omitted > 0 ? ` (+${omitted} omitted)` : ''}`
++}
++
++/** Recorded evidence and owner disposition are independent of transport and outcome judgment. */
++function recordedAssessment(
++  history: ActivityResponsibilityHistory,
++  reportFactId: Extract<ActivityResponsibilityHistory['facts'][number], { kind: 'reported' }>['id'],
++): string[] {
++  const counts = { passed: 0, failed: 0, inconclusive: 0, unavailable: 0 }
++  for (const fact of history.facts) {
++    if (fact.kind === 'verification-recorded' && fact.reportFactId === reportFactId) {
++      counts[fact.evidence.result] += 1
++    }
++  }
++  const evidence = Object.entries(counts).filter(([, count]) => count > 0)
++    .map(([result, count]) => `${result}=${count}`).join(', ')
++  const disposition = history.facts.findLast(fact => fact.kind === 'acceptance-recorded')
++  return [
++    `  verification evidence (recorded, not independently assessed): ${evidence || '(none for this report)'}`,
++    `  latest owner disposition: ${disposition === undefined ? '(none recorded)' : disposition.reportFactId === reportFactId
++      ? disposition.disposition : '(concerns another report)'}`,
++    '  Recorded evidence and disposition do not establish goal achievement or authority for a new dispatch.',
++  ]
++}
++
+ /** Trim one model-visible field to a bounded length without splitting a surrogate pair. */
+ function bounded(value: string, maximum: number): string {
+   const characters = Array.from(value)
+diff --git a/packages/interaction/command-home-activity/tests/coordination-responsibilities.spec.ts b/packages/interaction/command-home-activity/tests/coordination-responsibilities.spec.ts
+index f6616fcda9a8dbc5654408321cef18299ace3967..9e3050e745c43dc7654093cf88b1df6a07df65d3 100644
+--- a/packages/interaction/command-home-activity/tests/coordination-responsibilities.spec.ts
++++ b/packages/interaction/command-home-activity/tests/coordination-responsibilities.spec.ts
+@@ -85,7 +85,7 @@ async function fixture() {
+     task,
+     inScope: ['Inspect the recorded state.'],
+     outOfScope: ['Do not change repository state.'],
+-    expectedOutcome: 'A recorded verdict.',
++    expectedOutcome: 'A bounded expected outcome.',
+     prerequisites: [],
+     conflictingWork: [],
+   })
+@@ -176,7 +176,7 @@ it('classifies each recorded state without inferring anything the facts do not r
+     promptRequestId: activityResponsibilityRequestId(reportedRequest),
+     outcome: 'accepted',
+   })
+-  await f.ctx.homeActivityResponsibilities.recordReport({
++  const result = await f.ctx.homeActivityResponsibilities.recordReport({
+     activityId: f.activity.id,
+     responsibilityId: reported.responsibilityId,
+     requestId: activityResponsibilityRequestId(randomUUID()),
+@@ -185,6 +185,26 @@ it('classifies each recorded state without inferring anything the facts do not r
+     summary: 'A recorded verdict.',
+     reportedAt: new Date().toISOString(),
+   })
++  for (const outcome of ['passed', 'failed'] as const) {
++    await f.ctx.homeActivityResponsibilities.recordVerification({
++      activityId: f.activity.id,
++      responsibilityId: reported.responsibilityId,
++      requestId: activityResponsibilityRequestId(randomUUID()),
++      reportFactId: result.id,
++      actor: { kind: 'authenticated-user', principal: { kind: 'owner' } },
++      evidence: { source: 'test', result: outcome, summary: 'Verification summary must remain private.' },
++    })
++  }
++  for (const disposition of ['accepted', 'requires-follow-up'] as const) {
++    await f.ctx.homeActivityResponsibilities.recordAcceptance({
++      activityId: f.activity.id,
++      responsibilityId: reported.responsibilityId,
++      requestId: activityResponsibilityRequestId(randomUUID()),
++      reportFactId: result.id,
++      principal: { kind: 'owner' },
++      disposition,
++    })
++  }
+ 
+   const text = await f.run({ activityName: 'Recover one dispatch', limit: 12 })
+   expect(text).toContain('5 recorded by this Session')
+@@ -196,6 +216,12 @@ it('classifies each recorded state without inferring anything the facts do not r
+   expect(text).toContain('Do not dispatch again')
+   expect(text).toContain('admission: accepted')
+   expect(text).toContain('report: recorded from source events 12, 14, 15')
++  expect(text).toContain('expected outcome (preview): A bounded expected outcome.')
++  expect(text).toContain('in scope (preview): Inspect the recorded state.')
++  expect(text).toContain('out of scope (preview): Do not change repository state.')
++  expect(text).toContain('verification evidence (recorded, not independently assessed): passed=1, failed=1')
++  expect(text).toContain('latest owner disposition: requires-follow-up')
++  expect(text).not.toContain('Verification summary must remain private.')
+   // Report text stays out of this view; collect is the only relay.
+   expect(text).not.toContain('A recorded verdict.')
+ })
