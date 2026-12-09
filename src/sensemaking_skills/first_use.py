@@ -657,6 +657,7 @@ def _prompt(
             "selected work, applicability or permission. Inspect the original pack at",
             "its recorded target_ref, cited evidence and current source before use.",
             "No prebuilt semantic index is required for these exact source anchors.",
+            "For multiple nominations in one pack, inspect selected_outgoing_relations beside each claim in JSON; these are bounded authored links to other nominated claims, not inference or graph coverage.",
             "Missing, ambiguous or bounded claims are NOT_ASSESSED; read original sources.",
         ])
     if continuity.get("selected_sources"):
@@ -881,6 +882,10 @@ def _render_markdown(payload: dict[str, Any]) -> str:
             f"- Selected committed claim: `{record['path']}#{record['claim_id']}` "
             f"at `{record['target_ref']}` ({record['status']})"
         )
+        if "selected_outgoing_relations" in record:
+            relation_view = record["selected_outgoing_relations"]
+            lines.append(f"  - Selected same-pack outgoing relations: {relation_view['status']}; "
+                         f"{len(relation_view['relations'])} projected (see JSON for scope and omissions).")
     if continuity.get("selected_sources"):
         sources = continuity["selected_sources"]
         lines.extend(["", "### Explicit original committed documents", "",
@@ -1091,7 +1096,7 @@ def prepare_handoff(
     git = _git_facts(target)
     if resume_claims:
         continuity["selected_claims"] = selected_committed_claims(
-            target, git["head"] or "", resume_claims,
+            target, git["head"] or "", resume_claims, include_relations=True,
         )
     if resume_sources:
         continuity["selected_sources"] = selected_committed_sources(target, resume_sources)
@@ -1135,7 +1140,7 @@ def prepare_handoff(
         "semantic_truth_established": False,
         "action_authorized": False,
         "limits": list(_LIMITS) + ([
-            "Selected claims are bounded authored records from verified literal regular pack blobs at sampled target HEAD; replacement objects, working-tree bytes and derived indexes are not used. Pack-wide and cross-pack admission, cited evidence, relevance, semantic currentness and authority are not verified.",
+            "Selected claims are bounded authored records from verified literal regular pack blobs at sampled target HEAD; replacement objects, working-tree bytes and derived indexes are not used. Pack-wide and cross-pack admission, cited evidence, relevance, semantic currentness and authority are not verified. Same-pack outgoing links between distinct nominated claims are bounded source rows, not admission, cross-pack coverage, revision comparison or argumentative dependence.",
         ] if resume_claims else []) + ([
             "Explicit package-source selection is not harness installation or native loading. The legacy installed_skill field identifies the selected source in this mode; its digest describes the available entry tree, not a verified commit or loaded bytes.",
         ] if package_skill else []) + (continuity["revision_comparison"]["limits"] if compare_resume else [])
