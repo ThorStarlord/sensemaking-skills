@@ -299,8 +299,13 @@ def build_resume_capsule(
             "recent_transitions",
             omissions,
         )
+        # Working and audit profiles preserve the full authored primary
+        # decision contract. History limits must not trim current scope,
+        # success conditions, dependencies or uncertainty consequences.
         base.update(
             {
+                "active_responsibility": canonicalize(state.active_responsibility) if state.active_responsibility is not None else None,
+                "active_uncertainty": canonicalize(state.active_uncertainty) if state.active_uncertainty is not None else None,
                 "established_facts": facts,
                 "resolved_questions": resolved,
                 "deferred_responsibilities": deferred,
