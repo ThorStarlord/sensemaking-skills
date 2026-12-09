@@ -525,7 +525,11 @@ def _prompt(
     )
     package_selected = skill.get("selection_basis") == "EXECUTING_PACKAGE_SOURCE"
     carries_source = portable_skill_source is not None or bool(continuity.get("selected_sources"))
+    selected_context = bool(continuity["selected_receipts"] or continuity.get("selected_claims")
+                            or continuity.get("selected_sources"))
     lines = [
+        f"Question: {asked}",
+        "",
         ("Read the explicitly captured using-sensemaking/SKILL.md source in this handoff; use original source paths when available."
          if portable_skill_source is not None else
          (f"Producer entrypoint Skill path (observation, not a receiving locator): {skill['skill_md']}. "
@@ -554,27 +558,21 @@ def _prompt(
     lines.extend([
         (f"Producer output path (observation, not receiving write destination): {output}"
          if carries_source else f"Output directory: {output}"),
-        f"Question: {asked}",
         "",
     ])
-    if package_selected:
+    if package_selected and portable_skill_source is None:
         lines.extend([
             "This source is not a harness-installed or automatically loaded Skill.",
-            ("Use the captured source documents and obtain additional references separately when necessary."
-             if portable_skill_source is not None else
-             "Use the intended receiving source and its available sibling Skill references explicitly."
+            ("Use the intended receiving source and its available sibling Skill references explicitly."
              if carries_source else
              "Use the named source and its available sibling Skill references explicitly."),
-            ("If required source is unavailable, disclose the limitation; do not claim native invocation."
-             if portable_skill_source is not None else
-             "If the host cannot read/load that source, disclose the limitation; do not claim native invocation."),
+            "If the host cannot read/load that source, disclose the limitation; do not claim native invocation.",
             "",
         ])
     if portable_skill_source is not None:
         lines.extend([
-            "If the receiving context cannot access local Skill paths, read the explicitly captured source documents in this handoff (portable_skill_source in JSON).",
-            "Use the selected entrypoint and relevant nominated references. Their recorded hashes identify delivered text, not native Skill loading or a complete dependency tree.",
-            "Obtain omitted references and target evidence separately when material. Do not infer unavailable content or permission.",
+            "The captured package text (portable_skill_source in JSON) is not a harness-installed or automatically loaded Skill. Its hashes identify delivered text, not native loading or a complete dependency tree.",
+            "Use the selected entrypoint and relevant references; obtain material omitted sources separately. If unavailable, disclose the limit; do not infer content, permission or native invocation.",
             "All producer-local filesystem paths (including target, Skill, companion and output paths) describe the generating context.",
             "Bind the intended target to an explicitly supplied receiving repository or source locator and check the sampled HEAD when available.",
             "A matching commit alone does not establish repository identity, receiving worktree contents or authority; distinguish any different revision or overlay.",
@@ -588,11 +586,17 @@ def _prompt(
             "Bind the intended target and verify the sampled revision where available. If the required receiving Skill or target evidence is unavailable, disclose the limitation and narrow the claim.",
             "",
         ])
+    if selected_context:
+        lines.extend([
+            "Begin with the explicitly selected continuity evidence relevant to the question; check its currentness, applicability and sufficiency against current sources.",
+            "Use the inventory as navigation, not a required reading list. Broaden orientation only when a missing relationship or uncertainty could change the answer.",
+            "",
+        ])
     if companion_skills:
         lines.extend(_companion_lines(companion_skills) + [""])
     entry_documents = inventory.get("entry_documents") or []
     if entry_documents:
-        lines.append("Start with these entry documents: " + ", ".join(entry_documents))
+        lines.append("Entry documents (read as relevant): " + ", ".join(entry_documents))
     manifests = inventory.get("manifests") or []
     if manifests:
         lines.append("Manifests: " + ", ".join(manifests))
@@ -769,10 +773,36 @@ def _render_markdown(payload: dict[str, Any]) -> str:
     portable = payload.get("portable_skill_source")
     selected_sources = payload["continuity"].get("selected_sources")
     carries_source = portable is not None or bool(selected_sources)
+    prompt = payload["prompt"]
+    # The user's question may itself contain fenced code. Keep the copyable prompt intact.
+    prompt_fence = chr(96) * max(3, 1 + max((len(run) for run in re.findall(chr(96) + "+", prompt)), default=0))
     lines = [
         "# Sensemaking first-use handoff",
         "",
         f"Generated: {payload['generated_at']}",
+        "",
+        "## Prompt",
+        "",
+        prompt_fence + "text",
+        prompt,
+        prompt_fence,
+        "",
+        "## How to use",
+        "",
+        *([
+            "1. Give the receiving agent the prompt and relevant handoff evidence, with an explicit locator for the intended target sources.",
+            "2. Bind the receiving target and check the sampled HEAD when available; producer paths are not receiving destinations.",
+            "3. Read the captured entrypoint and relevant selected references below; obtain material omitted sources separately and write only where receiving authority permits.",
+        ] if portable is not None else [
+            "1. Bind the intended receiving repository and check the sampled HEAD when available; producer paths are observations, not receiving destinations.",
+            "2. Load the intended entry Skill through your available authorized source; obtain omitted evidence separately.",
+            "3. Give the agent the prompt and relevant handoff evidence; read the selected original documents below and write only to an authorized destination.",
+        ] if selected_sources else [
+            "1. Open the target repository in your coding-agent harness.",
+            "2. Make the installed Skill discoverable, or point the agent at the",
+            "   `SKILL.md` path below.",
+            "3. Give the agent the prompt and relevant handoff evidence, or point it at this file.",
+        ]),
         "",
         "## Target",
         "",
@@ -995,35 +1025,7 @@ def _render_markdown(payload: dict[str, Any]) -> str:
                 fence + "text", document["text"], fence,
             ])
         lines.extend(["", *[f"- {limit}" for limit in portable["limits"]]])
-    lines.extend([
-        "",
-        "## How to use",
-        "",
-        *([
-            "1. Give this handoff to the receiving agent with an explicit locator for the intended target sources.",
-            "2. Bind the receiving target and check the sampled HEAD when available; producer paths are not receiving destinations.",
-            "3. Read the captured entrypoint and relevant explicitly selected references above.",
-            "4. Use the prompt below; obtain material omitted source separately and write only where receiving authority permits.",
-        ] if portable is not None else [
-            "1. Bind the intended receiving repository and check the sampled HEAD when available; producer paths are observations, not receiving destinations.",
-            "2. Load the intended entry Skill through your available authorized source; obtain omitted evidence separately.",
-            "3. Read the selected original documents and use the prompt below; write only to an authorized destination.",
-        ] if selected_sources else [
-            "1. Open the target repository in your coding-agent harness.",
-            "2. Make the installed Skill discoverable, or point the agent at the",
-            "   `SKILL.md` path above.",
-            "3. Give the agent the prompt below, or point it at this file.",
-        ]),
-        "",
-        "## Prompt",
-        "",
-        "```text",
-        payload["prompt"],
-        "```",
-        "",
-        "## Limits",
-        "",
-    ])
+    lines.extend(["", "## Limits", ""])
     lines.extend(f"- {limit}" for limit in payload["limits"])
     lines.append("")
     return "\n".join(lines)

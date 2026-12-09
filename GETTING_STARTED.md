@@ -97,7 +97,7 @@ sensemaking-skills handoff --repo /path/to/target \
   --question "What should a new agent understand first?"
 ```
 
-The command verifies the installed `using-sensemaking` Skill, inventories the target repository's paths, manifests and entry documents, and writes `handoff.json` and `handoff.md`. It does **not** analyze the repository. Open the target in your coding-agent harness, make the Skill discoverable (or point the agent at the printed `SKILL.md` path), and give the agent the prompt from `handoff.md`.
+The command verifies the installed `using-sensemaking` Skill, inventories the target repository's paths, manifests and entry documents, and writes `handoff.json` and `handoff.md`. It does **not** analyze the repository. Open the target in your coding-agent harness, make the Skill discoverable (or point the agent at the printed `SKILL.md` path), and give the agent the prompt near the top of `handoff.md`, together with relevant handoff evidence. The prompt begins with your question; the detailed target, Skill and continuity observations remain below it and in `handoff.json`. Entry documents are navigation hints, not a mandatory reading list.
 
 If multiple installed copies exist, pass `--harness`, `--scope` or `--skill-path`. A stale or unrecorded copy is reported rather than silently trusted. A selected Skill tree with linked, special or unreadable entries cannot establish regular-tree currency; handoff refuses it and asks for inspection or another explicit source. `analyze` remains a compatibility alias with the same options.
 
@@ -129,7 +129,7 @@ explicit `--skill-path` behavior are unchanged.
 
 ### Re-enter sustained development
 
-Use the same handoff for a returning agent. It inventories bounded working-tree paths for reviewed knowledge, receipts and strategy. Select relevant prior sessions yourself rather than automatically following the latest receipt:
+Use the same handoff for a returning agent. It inventories bounded working-tree paths for reviewed knowledge, receipts and strategy. Select relevant prior sessions yourself rather than automatically following the latest receipt. Where you explicitly nominate receipts, claims or original documents, start with the material relevant to the current question and check its currentness and adequacy before repeating broad repository orientation:
 
 ```bash
 sensemaking-skills handoff --repo /path/to/target \
