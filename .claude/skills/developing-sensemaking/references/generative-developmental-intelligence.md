@@ -1,0 +1,84 @@
+# Generative developmental intelligence in Sensemaking
+
+**Standing:** specialist formation authorized 2026-12-10; original repository basis [9ad98184](https://github.com/ThorStarlord/sensemaking-skills/commit/9ad981841ff0cf8f2000b496a6145ccd0ba9f238). The governing [product strategy](../../../../docs/product-strategy.md), ADR 0038, Conception C, PATH-1 and #1285 are retained. This is substantive situated explanatory material, not a registered Skill, formal ontology extension, new controller, empirical model of cognition, or new Level-4 commitment. The [competency account](../../../../docs/semantic-architecture/skill-system-developed-competencies-v2.md) and [developmental reasoning](../../../../skills/using-sensemaking/references/developmental-trajectory-reasoning-v1.md) supply the portable foundations.
+
+## 1. Develop the developmental potential, not only the current product
+
+Generative Developmental Intelligence (GDI) is the intended compound capacity to understand an evolving domain, originate worthwhile developmental objects, develop their constitutive relationships and trajectories, and transform conditions for further valuable activity. The unity of the capacity is the accomplishment-bearing practice, not a bundle of invocations. A direct generalist with sufficient understanding can realize it. The specialist's contribution, when present, is the situated knowledge that changes what the actor can meaningfully conceive, discriminate or construct.
+
+The central explanatory distinction is among **present accomplishment**, **available means**, **developmental potential** and **governing commitment**. An accomplishment changes something valuable now. An acquired means makes an operation available. Developmental potential is the conditional space of worthwhile activities that becomes feasible or intelligible through a changed arrangement; it is not the set of operations in a registry. A commitment says which possibilities may govern action. A tool can expand available means without changing developmental potential if no valuable activity can appropriate it. A new conceptual distinction can expand potential without a software change by making a previously unformulated activity intelligible.
+
+For Sensemaking, a retained candidate, an exact original source, a developed explanation, a value criterion and an evidence observation are different intellectual objects. Their separability supports invention: an old source can answer a new question, a rejected design element may be useful under changed conditions, and a new criterion can develop the same candidate without retroactively changing its original accountability. Those are specific productive relations, not evidence that such use is already routine.
+
+## 2. Generative problem formation: where new product conceptions come from
+
+A problem is not simply an unfavorable state; it relates an intended accomplishment to the conditions and means under which it can or cannot be realized. Changing the intended activity, the relation to its beneficiary, the available means, or an unnecessary dependency can generate a different developmental object. This is why diagnosis, problem formation and solution design are distinct but mutually productive.
+
+Consider an agent with a precise handoff that faithfully recovers a selected responsibility. Under an ordinary mandate that is useful. Under an open mandate the same handoff can anchor the actor to the previous question. The relevant variation is not the amount of data but **which question organizes the use of the material**. A product that allows the recipient to reconstruct and develop the original argument under a new question can support invention without abandoning accountability. An old conclusion becomes material for a new object rather than an instruction.
+
+Four different mechanisms of origination follow from this account:
+
+| Variation in the governing relation | What it can generate in Sensemaking |
+| --- | --- |
+| Retain original source and vary the receiving question | A reinterpretation that does not depend on the predecessor's task assignment |
+| Retain the intended accomplishment and vary a dependency | An alternate means or a genuinely independent useful arrangement; distinguish both from a proxy |
+| Retain a provisional design and vary the value criterion | A richer understanding of its potential without duplicate identity or silently changed commitments |
+| Retain a useful relation from a prior candidate and vary its organization | A successor design whose own conditions and standards must be established |
+
+These mechanisms explain meaningful invention; they do not require every task to originate a new problem. A specifically requested repair with an adequately understood owning seam remains appropriately direct. The [December 9 opportunity-formation workpiece](../../../../docs/normal-use/2026-12-09-generative-opportunity-formation.md) shows the first situation in the actual #1375 mismatch: a good candidate repair under a badly narrowed open mandate. It does not establish a hidden causal mechanism.
+
+## 3. Living intellectual objects and productive appropriation
+
+A living intellectual object is a **meaningful argument, explanation, design or strategic possibility that can be developed by later activity**. Its life is not file mutability, a graph of versions, or persistence alone. It requires a relation between earlier work and a recipient's current purpose. Three independently variable features matter:
+
+- **Identity and integrity:** the earlier articulation, question, conditions, original value criterion and observed evidence can be recovered without silently substituting later representations.
+- **Interpretability:** a receiver can reconstruct the decision-bearing relation, distinguish source and inference, and see a credible rival. This is more than possessing exact bytes.
+- **Transformability:** a receiver can use a reason, countercase or previously unselected contribution to change a current conception, judgment or operation. The new result can preserve the earlier object's standing without inheriting its conclusion.
+
+A useful object may have a short source-bearing argument as its operative surface and exact underlying JSON, Git objects or original evidence as the authority for historical facts. Neither form automatically replaces the other. A structured proposal is useful when the next activity needs structured operations; a well-developed argument may be a better immediate medium for intellectual revision. The same subject can support several independent questions and value frames. Different interpretations of it need not create another product possibility identity.
+
+For example, the [original condition-origin draft](../../../../artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json) develops a way to preserve an inspiring condition independently of actual assumed premises. The [later value episode](../../../../artifacts/history/2026-12-09-provisional-value-reframing-episode.json) develops a different criterion for that same design. The first criterion concerns authored role preservation; the second concerns an independently worthwhile beneficiary activity under a blocked prerequisite. Neither the existence of the second frame nor a generated draft establishes its value. The changed receiving question in the [December 10 workpiece](../../../../docs/normal-use/2026-12-10-generative-developmental-intelligence.md) uses both to develop a new organization of product-design practice, rather than repeat either authoring operation.
+
+An important counterexample: a receiver reads every original record, reproduces the predecessor's conclusion and completes a valid transfer. If the delegated work was faithful continuation, this may be excellent. If it was to develop another conception, the transfer itself leaves the originating activity unrealized. Conversely, a direct source read followed by a well-founded novel conception may be a stronger receiving result than a perfect mechanical handoff. This is a distinction of accomplishments, not an argument against faithful transport.
+
+## 4. Developmental architecture: what changes the capacity to evolve?
+
+Structural architectural judgment asks how the current arrangement realizes an activity. Generative architectural judgment asks what different activity could be realized by changing the arrangement. Developmental architectural judgment asks how the arrangement changes the range, cost, independence and revisability of future worthwhile activity.
+
+In Sensemaking, stable source identity, detachable candidate evidence, explicitly authored roles, separable value frames and agent-owned judgment are development-bearing architectural relations. They can protect the ability to change a future design without retroactively changing what the earlier evidence established. But the same facilities can create friction: retaining every speculative branch makes relevant context harder to recognize; requiring a formal draft before a productive question can be developed couples intellectual inquiry to a mechanical authoring path; imposing a new runtime can reduce direct-agent autonomy. Architecture must therefore preserve **independent variability** where it matters, not maximize structural separation or abstraction.
+
+Three rival architectures for living design are distinct in what they make primary:
+
+| Arrangement | Constitutive relation | Where it is insufficient |
+| --- | --- | --- |
+| Candidate-centered structured practice | A nominated design record and its explicit relationships support repeatable operations and comparison. | A receiver can inherit a well-formed candidate without understanding its argument or recognizing a new question. |
+| Argument-centered supported practice | A decision-bearing, revisable argument organizes original material by a live question; optional source, draft and comparison instruments preserve the needed operands. | It depends on genuine interpretive work and current access; prose alone cannot certify exact evidence or runtime feasibility. |
+| Cooperative development | Different recipients contribute different domain explanations, counterexamples or constructions to the same live object. | Parallel reports or role assignments without a transformed shared object do not establish compound work. |
+
+These arrangements can coexist without a new runtime. The strongest economical ordinary route is direct practice when a capable agent has the source. Use structured operations when their repeatable comparison or source-binding capability actually changes the activity; use cooperation when a distinct viewpoint or expertise can transform the object. A blocked operating condition is not automatically a reason to construct an alternative coordination layer.
+
+## 5. Developmental value and possibility ecology
+
+Value is a relation between a beneficiary's meaningful accomplishment and actual or prospective conditions, not an intrinsic score attached to a change. An enabling change is valuable only through a credible future activity; a generative change is valuable through the different worthwhile activities it opens or makes intelligible. Distinguish value hypotheses from observed accomplishments and avoid double-counting a shared enabler as realized benefit in every successor.
+
+A present development can be valuable through immediate use, future enablement, explanatory improvement, increased independence, changed strategic options or reduced recurring friction. These dimensions can conflict. A candidate with substantial future potential may increase maintenance burden; an attractive new mechanism may make an originally direct activity depend on a larger environment. A small, well-chosen removal may transform the trajectory more than several new features. The operative comparison is between credible state transitions with different costs, conditions, lost options and possible later activities, not between numbers of prospective graph relations.
+
+A possibility ecology is consequently a field of **conditional productive relations**. Complementarity means one contribution transforms another's actual work. Shared foundations do not prove complementarity; an origin relation does not prove a prerequisite; absence of an authored assumption does not prove independence. Substitution can enlarge potential by removing a necessary dependency. Competition can impoverish it by consuming attention, authority or implementation resources. A successful accomplishment can reveal an unfamiliar branch, and a counterexample can change a value criterion without refuting the entire parent.
+
+Apply this to the original condition-origin design. The missing target host condition in the later Superagent case creates a reason to explore alternatives. It does not make an offline coordination round trip an alternative realization of the shipped-profile requirement. The round trip can instead supply a useful bounded understanding that contributes to a different design, whose independent beneficiary value must be established on its own terms. The old blocked objective remains outstanding. This prevents both defensive paralysis and developmental substitution.
+
+## 6. Intellectual formation and economy
+
+Substantive knowledge, methods, instruments, actual exercise and developed competency are different. Their productive feedback is not automatic. A new explanation is formative when it can discriminate cases not previously intelligible or generate a meaningful new object. A new method is formative when it changes the way an actor can transform such an object. An actual result can disclose a conditional relation that revises an earlier explanation or supports a new operation.
+
+The formative unit here is **a valuable intellectual or product transformation plus the relationship that made it possible**. It is not a quota of lessons, experiments or code changes. Preserve the relation and its conditions if it can improve later work; preserve the result itself even when no reusable lesson is warranted. Comparative assessment distinguishes whether supplied specialist material changed the question, interpretation, alternative or judgment relative to a credible direct route. The current-context exercise can develop the repertoire and show a local manifestation; it cannot isolate a comparative effect or establish dependable later practice. Model training is outside this account.
+
+Intellectual economy means greater meaningful accomplishment with less unnecessary friction. It can come from recognizing a decision-bearing source, developing a short reconstructable argument, eliminating a duplicated operation, substituting a direct route for an instrument, or making one independently valuable contribution usable in later work. Economy does not select the smallest task: a more substantial construction may eliminate recurring friction or open better trajectories. Conversely, a large repertoire or elaborate process can impoverish intellectual activity if its appropriation cost is disproportionate.
+
+In the worked case, exact original source and three focused historical objects are more useful than reloading every continuity episode or adding another authoring mechanism. The reader can ask a different question of them. If the receiver lacks original-source access, that economy has a real condition: supply the necessary source under authority or limit the claim. Do not claim that a link alone constitutes delivery, or that narrower evidence guarantees semantic coverage.
+
+## 7. Formative practice
+
+The eight responsibilities—generative domain/product understanding, product conception, developmental strategy, developmental architecture, developmental value/possibility ecology, reciprocal intellectual formation, economy/appropriation, and reflexive assessment—describe mutually productive contributions to this competency. They are not eight phases, packages or new obligations on routine tasks.
+
+A workpiece that merely invokes them all does not establish the competency. An unfamiliar consequential decision where a developed explanation changes the conception and a useful construction changes the domain provides a bounded manifestation. A later actor who productively revises it supplies distinct evidence of appropriation. Use the existing specialist, [Capability and Skill Design](../../../../skills/using-sensemaking/references/capability-and-skill-design-v1.md), developmental reasoning and current Development Strategy Review as appropriate. See the [actual December 10 construction](../../../../docs/normal-use/2026-12-10-generative-developmental-intelligence.md) for the worked receiving and architectural distinction. No new obligatory assessment, automatic ranking, universal workpiece schema or controller is implied.

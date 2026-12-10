@@ -142,3 +142,5 @@ supply general operations; this account supplies situated architectural
 material and a worked invention. A direct agent with the same sources
 remains a credible rival. No new phase, compulsory comparative exercise,
 registered Skill or semantic inference engine is implied.
+
+The broader [generative developmental intelligence account](generative-developmental-intelligence.md) develops the constitutive relationships of problem formation, intellectual-object appropriation, developmental architecture, value and reciprocal formation. Use it for consequential open mandates where the question is not only which existing possibility to realize, but what new class of valuable activity the acquired means could enable. Retain direct practice and the distinction between source-level expertise and demonstrated effective competency.
