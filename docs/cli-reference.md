@@ -287,6 +287,15 @@ The separate `candidate_claim_relation_delta` reports additions, removals and
 field changes within that one mechanically preflighted pack, with explicit
 endpoint membership, counts and omissions. It is not a candidate graph or
 a semantic validity judgment.
+With single-pack or joint knowledge co-design, repeat `--design-claim ID`
+for 1..8 distinct authored claim identities to receive the selected
+candidate argument's records and direct incident relations. Joint mode
+keeps each selected pack and the source pack/digest for every returned
+record or relation; unvalidated preflight withholds the projection.
+`patch-rehearsal-contrast` accepts the same design focus across independently
+nominated single or joint pack arrangements on each side. This is a
+bounded authored view, not a candidate graph or a semantic equivalence
+judgment. See [design across pack boundaries](semantic-architecture/persistent-knowledge-cli.md#receive-an-authored-design-across-pack-boundaries).
 By default it accepts at most eight existing tracked
 regular-file modifications and 256 KiB UTF-8 patch text; structural changes,
 links, binary changes and Git control files are refused. No target code/test

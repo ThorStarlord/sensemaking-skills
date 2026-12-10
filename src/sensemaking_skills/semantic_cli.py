@@ -1114,7 +1114,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--include-unchanged-contract-consumers", is_flag=True,
                   help="Include bounded byte-verified unchanged BASE caller evidence for each contract focus")
     @click.option("--design-claim", "design_claims", multiple=True,
-                  help="Inspect 1..8 exact IDs and incident relations in each nominated single co-design pack")
+                  help="Inspect 1..8 exact IDs and incident relations across explicitly nominated co-design packs")
     @click.option("--scene-focus", "scene_focuses", multiple=True,
                   help="Inspect 1..8 explicit committed Godot scene paths in BASE and candidate")
     @click.option("--scene-resource", help="One literal resource path for scene rehearsal")
@@ -1219,7 +1219,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--include-unchanged-contract-consumers-b", is_flag=True,
                   help="Candidate B: byte-verified unchanged BASE direct-call witnesses")
     @click.option("--design-claim", "design_claims", multiple=True,
-                  help="Inspect 1..8 exact IDs and incident relations in each nominated single co-design pack")
+                  help="Inspect 1..8 exact IDs and incident relations across explicitly nominated co-design packs")
     @click.option("--scene-focus", "scene_focuses", multiple=True,
                   help="Inspect 1..8 explicit committed Godot scene paths in BASE and candidate")
     @click.option("--scene-resource", help="One literal resource path for scene rehearsal")

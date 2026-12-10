@@ -3410,6 +3410,47 @@ automatic grouping, optimality, whole-candidate build, execution or
 admission is inferred.
 
 
+### Receive an authored design across pack boundaries
+
+Repeat `--design-claim ID` for 1..8 distinct exact claim identifiers
+when rehearsing one explicitly nominated knowledge proposal/update or a
+joint set of 2..8 changed packs. For example:
+
+```bash
+sensemaking-skills semantic patch-rehearsal --repo . --ref BASE_SHA \
+  --patch-file developed-design.patch \
+  --knowledge-pack .sensemaking/knowledge/experience.json \
+  --knowledge-pack .sensemaking/knowledge/value.json \
+  --design-claim hyp:experience --design-claim hyp:value --json
+```
+
+The `candidate_design_context` exposes nominated authored records and
+their incident direct relations from the verified candidate packs only,
+after successful preflight of the complete explicitly nominated scope.
+The original single-pack contract is unchanged. Joint mode reports the
+ordered `selected_packs` with each proposal's exact SHA-256, the source
+pack and its digest for every present nominated record and returned
+relation, and `PRESENT_IN_SELECTED_PACK_SET` or
+`NOT_IN_SELECTED_PACK_SET`. Relations are ordered by exact ID and bounded
+by `--limit` with a global total and omission count; the completeness
+flag concerns that selected scope and is not global semantic coverage.
+An unvalidated preflight or invalid/ambiguous authored inventory withholds
+the design rows (NOT_ASSESSED). The operation recaptures exact pack bytes
+and checks them against the verified overlay digests.
+
+Use the same `--design-claim` nominations in
+`patch-rehearsal-contrast` with side-specific
+`--knowledge-proposal-a/b`, `--knowledge-update-a/b`, or repeated
+`--knowledge-pack-a/b` options. One side may use a single pack and the
+other several. Each side keeps its own BASE/patch/preflight identity,
+authored records, relations, and physical source ownership. No synthetic
+joined pack, candidate indexing, automatic graph inference, acceptance,
+or implication that equal IDs establish the same intellectual object.
+Missing nominations are not global absence. Direct reading remains
+appropriate when it suffices. The [actual appropriation workpiece](../normal-use/2026-12-10-argument-boundary-appropriation.md)
+distinguishes a changed physical representation of an argument from a
+subsequent new integrative claim.
+
 ### Construct a detached intervention from explicit working drafts
 
 ```bash
