@@ -1,6 +1,6 @@
 ---
 name: logical-causal-developmental-exploration
-description: Develop materially different repository or product futures through explicit necessary intellectual accomplishments: adequate understanding, generative transformation, concrete development of alternatives, consequence depth, and possibility coverage. Use when broad or bounded developmental exploration is requested with a logical-causal organization; do not prematurely rank, select or construct unauthorized changes.
+description: Develop materially different repository or product futures through explicit necessary intellectual accomplishments including adequate understanding, generative transformation, concrete development of alternatives, consequence depth, and possibility coverage. Use when broad or bounded developmental exploration is requested with a logical-causal organization; do not prematurely rank, select or construct unauthorized changes.
 ---
 
 # Logical-Causal Developmental Exploration (candidate v1)
