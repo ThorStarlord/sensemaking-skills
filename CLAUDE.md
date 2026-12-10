@@ -117,7 +117,7 @@ For a consequential new capability, material architectural/design change or
 sustained development of **this repository**, invoke
 [`developing-sensemaking`](.claude/skills/developing-sensemaking/SKILL.md)
 as a repository-situated product-development specialist, or read its current
-source directly if the host does not discover it. It composes the existing
+source directly if the host does not discover it. When explicitly commissioned, use its [situated logical-causal counterpart](docs/candidate/logical-causal-developing-sensemaking/SKILL.md) instead; both share canonical Sensemaking expertise, but do not combine their methodological control instructions in a matched exercise. The selected specialist composes the existing
 portable repertoire with actual product/implementation context; it is not a
 second controller, a distributed registered Skill or a whole-repository
 reading requirement. Use the existing local review obligation and the
