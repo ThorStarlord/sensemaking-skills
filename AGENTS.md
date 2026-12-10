@@ -34,7 +34,7 @@ The owner-ratified [Generative Intellectual Agency vision](docs/product-strategy
 
 The owner-selected [parallel logical-causal and adaptive intellectual competency goal](docs/product-strategy.md#parallel-development-of-logical-causal-and-adaptive-intellectual-competencies-2026-12-10) develops both methodological organizations as independently valuable capabilities. For this repository's substantive Skill development, use the [two-track program](docs/sensemaking-product-realization-roadmap.md#parallel-development-of-logical-causal-and-adaptive-intellectual-competencies): initially deepen understanding and exploration, construct explicit logical-causal specialists that do not omit necessary intellectual contributions, and enrich adaptive specialists' substantive capabilities and regulation. Distinguish observed omissions from causal hypotheses; preserve situated judgment, direct local work, single public entrypoint, agent-owned semantic control and existing authority/evidence ceilings. Do not interpret this direction as a universal prescribed workflow or comparative proof.
 
-For explicitly commissioned logical-causal specialist practice in this repository, use the [direct-source practice guide](docs/candidate/parallel-intellectual-practice.md). It identifies the three candidate entrypoints and a neutral real-work commission for distinct receiving contexts. Keep their method/source revision and target revision explicit; do not claim an independent run from preparation or same-context exercise. The ordinary public entrypoint is unchanged.
+For explicitly commissioned logical-causal specialist practice in this repository, use the [direct-source practice guide](docs/candidate/parallel-intellectual-practice.md). It identifies the three general-purpose candidates and the explicitly commissioned [Logical-Causal Developing Sensemaking](docs/candidate/logical-causal-developing-sensemaking/SKILL.md) domain-specialized counterpart, and a neutral real-work commission for distinct receiving contexts. The two Sensemaking-specific specialists share the canonical situated expertise; select the explicitly commissioned methodological organization rather than invoking both control instructions. Keep their method/source revision and target revision explicit; do not claim an independent run from preparation or same-context exercise. The ordinary public entrypoint is unchanged.
 
 ## Current construction orientation
 
@@ -54,7 +54,7 @@ this repository's local prompt-merge policy to other targets.
 For consequential capability design/construction, material architecture
 changes or sustained product development, invoke the repository-local
 [`developing-sensemaking`](.claude/skills/developing-sensemaking/SKILL.md)
-specialist or read its source directly. Recover task-relevant product,
+specialist or read its source directly (or the domain-specialized logical-causal counterpart when explicitly commissioned above). Recover task-relevant product,
 architecture and implementation context at the actual revision; compose
 the existing portable repertoire and preserve the review obligation below.
 This is not a requirement to read the whole repository or to invoke a
