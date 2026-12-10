@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensemaking | Product futures</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#526476;--paper:#f7f5ef;--line:#cfd6d8;--accent:#216858;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:36px 24px 64px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(32px,6vw,54px);line-height:1.08;letter-spacing:-.035em}h2{font-size:25px;line-height:1.2}h3{font-size:20px;line-height:1.25}a{color:var(--accent);overflow-wrap:anywhere}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--accent)}.lead{font-size:19px;max-width:760px}.muted,small{color:var(--muted)}.hero{border-bottom:1px solid var(--line);padding-bottom:24px}section{margin-top:28px}.row{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.panel,.future{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px}.future{display:flex;flex-direction:column}.future.selected{border:2px solid var(--accent);padding:17px}.future p{font-size:14px}.future button{margin-top:auto}.tag{display:inline-block;align-self:flex-start;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:10px}button,select,textarea{font:inherit;color:inherit}button{background:#fff;border:1px solid #8495a0;border-radius:8px;padding:9px 13px;cursor:pointer;text-align:left}button[aria-pressed=true],button.primary{background:var(--accent);border-color:var(--accent);color:white}button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #c27824;outline-offset:3px}button:hover:not([aria-pressed=true]):not(.primary){background:#eef4f1}label{display:block;font-weight:650;margin:14px 0 5px}textarea,select{width:100%;border:1px solid #8495a0;border-radius:8px;background:white;padding:10px}textarea{resize:vertical;min-height:80px}#draft{min-height:250px;font:13px/1.5 ui-monospace,monospace}#detail{border-left:4px solid var(--accent);padding-left:18px;margin-top:18px}.source{font-size:13px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}.notice{background:#e7efe9;padding:12px 14px;border-radius:8px}#status{min-height:24px;font-size:14px;color:var(--accent);margin-top:8px}@media(max-width:720px){main{padding:22px 16px 44px}.grid{grid-template-columns:1fr}.future p{font-size:15px}}
+</style>
+<main>
+<header class="hero">
+<p class="eyebrow">A working developmental dialogue / Sensemaking</p>
+<h1>What should this product become?</h1>
+<p class="lead">Explore three concrete futures for the same product. Develop the desired experience rather than assign the next task. The agent has a recommendation; you do not have to make a selection or approve ordinary implementation.</p>
+<p class="muted">First authored case: Sensemaking itself, after PR #1385. These are developed prospective experiences, not observed agent performances.</p>
+</header>
+<section aria-labelledby="situation-title">
+<h2 id="situation-title">1. Start with the situation</h2>
+<div class="row" id="situations" role="group" aria-label="Situation"></div>
+<div class="panel" style="margin-top:12px"><p id="situation-text"></p><p class="muted" id="situation-boundary"></p></div>
+</section>
+<section aria-labelledby="futures-title">
+<h2 id="futures-title">2. Encounter the competing futures</h2>
+<p class="muted">Inspect any future. Inspecting is not selecting, approving, or changing the product thesis.</p>
+<div class="grid" id="futures"></div>
+<div id="detail" aria-live="polite"></div>
+</section>
+<section class="panel" aria-labelledby="contribute-title">
+<h2 id="contribute-title">3. Develop the desired accomplishment (optional)</h2>
+<p class="notice">You can leave these fields empty and delegate. A new preference is a contribution to the dialogue, not automatic adoption or new permission to act.</p>
+<label for="value">What should become possible for you or another beneficiary?</label>
+<textarea id="value" placeholder="Describe the experience or accomplishment, not a task."></textarea>
+<label for="concern">What still feels wrong, or what must not be lost?</label>
+<textarea id="concern" placeholder="An incomplete intuition is useful. You do not have to diagnose it."></textarea>
+<label for="standing">How should the agent treat this response?</label>
+<select id="standing"><option value="delegate">Continue agent-led development; I am not selecting a future</option><option value="explore">Explore a future without adopting it</option><option value="prefer">I express a preference, subject to the existing authority</option></select>
+<label for="direction">Explicitly name a future if you want to explore or prefer one</label>
+<select id="direction" disabled><option value="">No explicit future selected</option><option value="agency">Autonomous product agency</option><option value="partner">Developmental partnership</option><option value="collective">Collective developmental intelligence</option></select>
+<p class="muted"><small>Inspection above never changes this choice.</small></p>
+</section>
+<section aria-labelledby="return-title">
+<h2 id="return-title">4. Return a living question to the agent</h2>
+<p class="muted">The draft preserves the source revision, situation, recommendation and your actual contribution. It is not sent automatically. Copy it into your existing coding-agent conversation or save it for later.</p>
+<label for="draft">Review the draft before sharing</label>
+<textarea id="draft" readonly spellcheck="false"></textarea>
+<div class="row"><button type="button" class="primary" id="copy">Copy draft</button><button type="button" id="save">Save Markdown</button></div>
+<p id="status" role="status"></p>
+</section>
+<footer class="source">
+<p><strong>Source and authority.</strong> This workpiece is authored from <a href="https://github.com/ThorStarlord/sensemaking-skills/tree/097c99ad14b4673409a614c9caa619143d63afd5">main@097c99ad</a>. See <a href="https://github.com/ThorStarlord/sensemaking-skills/blob/097c99ad14b4673409a614c9caa619143d63afd5/docs/product-strategy.md">product strategy</a>, <a href="https://github.com/ThorStarlord/sensemaking-skills/blob/097c99ad14b4673409a614c9caa619143d63afd5/docs/sensemaking-product-realization-model.md">realization model</a>, and <a href="https://github.com/ThorStarlord/sensemaking-skills/pull/1385">PR #1385</a>. ADR 0029 and ADR 0038 remain governing. This page does not read a repository, run an agent, verify a claim, change a decision, or transmit information. Your entries stay in this page until you explicitly copy or save them. No persistence on reload.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const base='097c99ad14b4673409a614c9caa619143d63afd5';
+const futures=[
+ {id:'agency',name:'Autonomous product agency',role:'Agent develops the endeavor',power:'A capable agent conceives and constructs a beneficiary outcome without the owner supplying tasks.',limit:'It can still miss an evolving value criterion if technically correct construction is judged only against its own selected objective.',next:'Develop and realize a distinct beneficiary-facing accomplishment from the actual product; demonstrate what changed for the beneficiary, not just which mechanism was extended.'},
+ {id:'partner',name:'Developmental partnership',role:'Agent-selected direction',power:'The agent originates concrete product futures, chooses and constructs a worthwhile direction, and lets the owner develop intent through encounters with the results.',limit:'If this becomes another approval workflow or a collection of concept cards without construction, it defeats the design. Direct autonomous work remains available.',next:'Use the present intent and competing futures to originate a worthwhile product accomplishment; develop it into an actual usable result, preserve the strongest rival and return the achieved experience. Do not treat more work on this page as the default objective.'},
+ {id:'collective',name:'Collective developmental intelligence',role:'Independent contributions transform a common object',power:'Distinct substantive specialists originate, criticize and develop competing designs on the same product object.',limit:'Without genuinely different intellectual contributions, this is just sequential reports. Independent actors and a common receiving object must actually be available.',next:'When independent contexts are available and useful, develop competing substantive designs around one real beneficiary need, let their differences transform the selected design, and construct the result. If not, use capable direct work and disclose that limit.'}
+];
+const situations=[
+ {id:'open',name:'Open development mandate',text:'The owner delegates the development of Sensemaking, not a predefined feature. What would the next result look like?',boundary:'Actual context: ADR 0038 permits strategy-generating development; the previous #1385 feature is useful but does not settle the open mandate.',outputs:[['A newly conceived beneficiary capability, built and exercised under the existing authority.','The agent owns opportunity formation and construction; the owner sees a coherent result and remaining difference.'],['Competing developed product futures, an agent-selected direction, and a usable first realization. The owner can challenge the desired experience instead of assigning another task.','The shared object becomes the product future and the criteria that make it valuable, not a list of implementation responsibilities.'],['Distinct product conceptions constructed by different intellectual contributors, transformed through their disagreement, then realized by a responsible builder.','The collective changes what can be conceived, not merely how much work can be parallelized.']]},
+ {id:'unease',name:'Something feels wrong',text:'The owner receives technically correct work but cannot articulate why the developmental result feels inadequate.',boundary:'Actual context: #1385 realized cross-revision extraction; December 7 and 10 workpieces already formulated the underlying recovery possibility. Retain the valid feature.',outputs:[['Reassess whether the selected objective served the original mandate, construct a more valuable objective, and proceed.','The agent corrects its developmental direction rather than patching the previous implementation by default.'],['Present different concrete experiences of what Sensemaking could become, show what each would enable or sacrifice, and realize the selected direction. Let the owner express an intuition about the experience.','The owner can distinguish a missing ambition from a missing feature; the agent remains responsible for translating that distinction into construction.'],['One contributor reconstructs intent, another develops rival product conceptions, and another challenges the architecture; their substantive conflicts change a shared design.','The disagreement must alter the developmental objective, not merely result in a longer review.']]},
+ {id:'return',name:'A changed priority',text:'After a useful increment, the owner values a different beneficiary experience. How can development preserve useful work without inheriting the old direction?',boundary:'A changed value criterion is not a retroactive rejection of prior evidence or an automatic Level-4 revision.',outputs:[['Reconstruct the changed governing objective, retain compatible implementation, and pursue a different worthwhile result.','An existing roadmap is a means, not a binding list of tasks.'],['Recover the earlier design and its original purpose; expose the changed criterion alongside alternatives; let the owner develop that criterion while the agent pursues the next authorized result.','Prior work is material for invention, not inherited assignment. Changed preference and adopted authority stay distinct.'],['Reinterpret the same prior design through independent beneficiary, domain and architecture contributions, then synthesize a new coherent route.','Different understandings may change the design, but consensus cannot manufacture permission or evidence.']]}
+];
+const $=id=>document.getElementById(id);
+let situation=0, inspected=1;
+function el(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;}
+function render(){
+ const s=situations[situation]; $('situations').replaceChildren();
+ situations.forEach((item,i)=>{const b=el('button',item.name);b.type='button';b.setAttribute('aria-pressed',String(i===situation));b.onclick=()=>{situation=i;render();$('situations').children[i].focus();};$('situations').append(b);});
+ $('situation-text').textContent=s.text;$('situation-boundary').textContent=s.boundary;$('futures').replaceChildren();
+ futures.forEach((f,i)=>{const card=el('article',undefined,'future'+(i===inspected?' selected':''));card.append(el('span',f.role,'tag'),el('h3',f.name),el('p',s.outputs[i][0]),el('p',s.outputs[i][1],'muted'));const b=el('button',i===inspected?'Inspecting':'Inspect this future');b.type='button';b.setAttribute('aria-pressed',String(i===inspected));b.setAttribute('aria-label','Inspect '+f.name);b.onclick=()=>{inspected=i;render();$('futures').children[i].querySelector('button').focus();};card.append(b);$('futures').append(card);});
+ const f=futures[inspected];$('detail').replaceChildren(el('h3','What makes '+f.name.toLowerCase()+' different?'),el('p',f.power),el('p','Failure boundary: '+f.limit,'muted'));
+ update();
+}
+function update(){
+ const s=situations[situation],f=futures[inspected],mode=$('standing').value;
+ $('direction').disabled=mode==='delegate';
+ const chosen=mode==='delegate'?undefined:futures.find(x=>x.id===$('direction').value);
+ const stance=mode==='delegate'?'I am not selecting a future. Continue agent-led development within the already granted authority.':!chosen?'I have not explicitly named a future; do not infer a selection from inspection.':mode==='prefer'?'My expressed preference is '+chosen.name+'. Reconcile its meaning with existing authority before adoption.':'Develop '+chosen.name+' as a possibility; do not treat it as adopted.';
+ const next=chosen?chosen.next:futures[1].next;
+ $('draft').value=['# Continue generative product development','Target: ThorStarlord/sensemaking-skills. Source basis: '+base+'. Recheck current source before acting.','Situation: '+s.name+'. '+s.text,s.boundary,'Agent recommendation at the source basis: developmental partnership.','Inspected future (not approval): '+f.name+'. '+s.outputs[inspected][0],stance,'Owner-authored desired accomplishment: '+($('value').value.trim()||'(not supplied)'),'Owner-authored concern or preserved value: '+($('concern').value.trim()||'(not supplied)'),'Proposed next responsibility: '+next,'Retain the useful #1385 feature. Preserve ADR 0029, ADR 0038, Conception C, current verification/review and protected authority. This draft does not grant new write, merge, installation, release or Level-4 permission. Reconcile the new criterion before selection; pursue already authorized worthwhile work without requiring approval of ordinary decisions.'].join('\n\n');
+ $('status').textContent='';
+}
+ ['value','concern','standing','direction'].forEach(id=>$(id).addEventListener(id==='standing'||id==='direction'?'change':'input',()=>{if(id==='standing'&&$('standing').value==='delegate')$('direction').value='';update();}));
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('draft').value);$('status').textContent='Draft copied.';}catch{$('draft').focus();$('draft').select();$('status').textContent='Draft selected. Press Ctrl+C or Command+C to copy.';}};
+ $('save').onclick=()=>{const url=URL.createObjectURL(new Blob([$('draft').value+'\n'],{type:'text/markdown;charset=utf-8'}));const a=el('a');a.href=url;a.download='sensemaking-developmental-dialogue.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent='Markdown download requested.';};
+ render();
+</script>
+</html>
