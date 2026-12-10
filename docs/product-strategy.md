@@ -1,7 +1,7 @@
 # Sensemaking Skills Product Strategy
 
 **Status:** owner-ratified intended product thesis and strategic authority; empirical claims retain source evidence ceilings  
-**Updated:** 2026-11-27  
+**Updated:** 2026-12-10  
 **Control level:** Level 4 — Product Thesis / Strategy Revision  
 **Scope:** public repository strategy; empirical claims retain the ceilings of their source evidence
 
@@ -35,6 +35,18 @@ Sensemaking is a **domain-general cognitive-development substrate** enabling age
 
 [ADR 0038](adr/0038-long-horizon-adaptive-strategic-development.md) records the 2026-11-27 Level-4 REVISE; [ADR 0037](adr/0037-domain-general-cognitive-development.md) remains the compatible domain-general foundation. [The integrated portable lifecycle](../skills/using-sensemaking/references/long-horizon-strategic-development-v1.md) describes ordinary sustained use. General cognitive improvement, comparative benefit, longitudinal transfer and cross-host continuity remain NOT QUALIFIED.
 
+
+### Level-4 reinterpretation 2026-12-10: Generative Intellectual Agency
+
+**Long-term developmental vision.** Sensemaking aspires to enable **Generative Intellectual Agency**: the capacity of agents to develop substantive understanding, originate valuable possibilities, invent productive arrangements, exercise transformative judgment, and realize consequential accomplishments while expanding their own developmental potential. Its highest intended expression is the generative transformation of worthwhile endeavors through reciprocal domain and intellectual development.
+
+The agent is the bearer of agency; Sensemaking is the intellectual-development substrate. Long-Horizon Adaptive Strategic Development remains the defining purposeful activity, and reciprocal domain and cognitive development remains the value-creation relationship. Executive, adaptive and strategic agency remain legitimate and complementary forms of action. Generative agency develops questions, conceptions of value, possible directions and conditions for further worthwhile work, rather than merely selecting or executing pre-existing alternatives. Explanatory, conceptual, product, architectural, strategic, constructive and methodological origination are complementary powers, not new Skills, mandatory stages or a maturity scale.
+
+**Construction as Generative Inquiry.** Extend the existing Continuous Construction is the Probe principle: consequential construction can not only realize designs and disclose errors or test assumptions, but also develop substantive understanding, reveal unfamiliar worthwhile possibilities, transform developmental conditions and form intellectual capability. Pursue independently valuable accomplishments while selectively cultivating the intellectual and developmental opportunities disclosed through their realization. Understanding and conceptual work can be valuable accomplishments in their own right; construction need not generate novelty or a reusable lesson on every task. See [construction practice](value-directed-continuous-construction.md#construction-as-generative-inquiry) and the [integrated lifecycle](../skills/using-sensemaking/references/long-horizon-strategic-development-v1.md#construction-as-generative-inquiry).
+
+**Revision record (REINTERPRET).** The previous commitment is ADR 0038's sustained strategic development with reciprocal formation of the endeavor and the intellectual subject. The clarification makes origination of worthwhile new value and development of future potential explicit, without replacing that commitment. BASE: [6083f40d](https://github.com/ThorStarlord/sensemaking-skills/commit/6083f40d7ff000ff4035f771a8775e562263421e). Recent [#1385](https://github.com/ThorStarlord/sensemaking-skills/pull/1385), [#1386](https://github.com/ThorStarlord/sensemaking-skills/pull/1386) and [#1387](https://github.com/ThorStarlord/sensemaking-skills/pull/1387) illustrate retained contributions to prospective intervention, product conception and access, without establishing exceptional generative transformation or dependable cognitive growth. Existing [first coherent realization](sensemaking-product-realization-model.md) and [generative developmental intelligence](../.claude/skills/developing-sensemaking/references/generative-developmental-intelligence.md) support the aspiration. Retaining the wording without clarification would preserve sound foundations but leave the distinction between developing means and accomplishing substantive value underemphasized; replacing the thesis or creating a generic agency platform would change commitments without need. The agent recommended the bounded reinterpretation in the December 10 discussion; the owner explicitly replied, "I agree with your recommendations. Please add this to the repo documentation." This ratifies the vision and principle, not every possible future architecture or capability. Effective strategy: this dated reinterpretation under ADR 0038. The [Level-3 reconciliation](../STATUS.md#generative-intellectual-agency-level-3-reconciliation-2026-12-10) retains the existing practical target and reassesses developmental choices.
+
+**Evidence and authority ceilings.** Neither name establishes new effective competence, independent comparative advantage, longitudinal learning, universal domain mastery, model training, or equal implementation maturity. New valuable conceptions may be proposed; changes to reserved commitments still require the owner. ADRs 0029, 0034 and 0038 remain operative. Preserve current verification, knowledge-edit, release, publication and external-action authority. No new controller, runtime, automatic selection, ontology migration or qualification requirement is implied.
 
 ### Level-4 extension 2026-11-12: Adaptive Metareasoning System (ADR 0036)
 
@@ -193,7 +205,7 @@ Sensemaking may contribute through understanding, discovery, evaluation, strateg
 
 ## 6. Positioning and boundary
 
-**Long-term identity:** cognitive-development substrate for Long-Horizon Adaptive Strategic Development, not a separate agent, foundation model, universal runtime or execution platform. **Present implemented scope:** source-grounded repository knowledge, prospective reasoning, specialized Skills and bounded engineering/Campaign support. ADR 0029 remains the controlling **current external product boundary**, while ADR 0038 governs intended purpose and preserves the domain-general foundations of ADR 0037.
+**Long-term identity:** cognitive-development substrate for Long-Horizon Adaptive Strategic Development, aspiring to enable Generative Intellectual Agency, not a separate agent, foundation model, universal runtime or execution platform. **Present implemented scope:** source-grounded repository knowledge, prospective reasoning, specialized Skills and bounded engineering/Campaign support. ADR 0029 remains the controlling **current external product boundary**, while ADR 0038 governs intended purpose and preserves the domain-general foundations of ADR 0037.
 
 Functional integration must change the agent's future behavior through interactions among continuity, cognitive regulation and learning, not merely share a data store. The developmental objective persists, but particular mechanisms are revisable under contrary evidence.
 
@@ -247,6 +259,7 @@ The current Engineering and Product Management Domain Packs describe implemented
 23. Personal learning does not silently promote shared policy or third-party permissions.
 24. Preserve the developmental objective while allowing evidence to replace its technical realization.
 25. **Optimize the sustained developmental horizon:** maintain adequate semantic and strategic continuity and consider attributable method learning across real engagements. Local direct action remains appropriate; reconcile consequential knowledge under explicit authority at natural boundaries. Assess retention and rediscovery costs together, rather than counting artifacts or imposing fixed stages.
+26. **Construction as Generative Inquiry:** select independently valuable accomplishments, allow their realization to develop understanding and conception, and recognize consequential newly opened futures. Preserve proportionate verification and distinguish newly available means, realized beneficiary value, and later intellectual development. Novelty, artifact volume and uninterrupted construction are not ends in themselves.
 
 ## 8. Strategic non-goals
 

@@ -218,6 +218,10 @@ are part of that API. These rules exist because each was violated and caused a r
   loads, and which existing guidance does not already cover them. Otherwise put the detail in
   an existing reference and leave a one-line trigger in the core.
 
+## Construction as Generative Inquiry
+
+The owner-ratified [Generative Intellectual Agency vision](docs/product-strategy.md#level-4-reinterpretation-2026-12-10-generative-intellectual-agency) extends Continuous Construction is the Probe: worthwhile construction can realize value, deepen understanding, disclose new possibilities and develop the conditions for further accomplishment. In a sustained or open mandate, select the valuable developmental object before the convenient instrument; let actual work inform conception and the next warranted responsibility. See [Value-Directed Continuous Construction](docs/value-directed-continuous-construction.md#construction-as-generative-inquiry). This is not an obligation to invent, expand scope, retain a lesson or add a procedure on every task. Preserve the original mandate and all authority/evidence boundaries. The local verification and integration rules below are unchanged.
+
 ## Local verification scope
 
 **Current owner construction direction (2026-12-08, superseding the

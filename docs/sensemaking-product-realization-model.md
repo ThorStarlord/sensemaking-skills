@@ -14,6 +14,12 @@
 
 **Purpose:** sustained valuable development of endeavors and attributable development of the intellectual subject through consequential work. **Vision:** delegate a product outcome, not a task sequence; an agent understands, discovers, chooses, constructs, returns to relevant understanding and learns proportionately. **Strategy:** integrate and deepen existing intellectual resources, PATH-1 semantic stewardship, strategic continuity, AMS and SCL through real retained work. **Target:** an accessible, usable system enabling an integrated decision/construction/return experience toward a bounded software-product outcome, within authority.
 
+### Developmental horizon — Generative Intellectual Agency (2026-12-10)
+
+The owner-ratified [strategic reinterpretation](product-strategy.md#level-4-reinterpretation-2026-12-10-generative-intellectual-agency) makes the longer-horizon ambition explicit: agents should originate and realize valuable possibilities, develop the endeavor's potential, and become more capable through consequential activity. This is not a replacement for the selected Conception C (integrated realization with differentiated domain maturity). R1–R7 and B1–B4 remain the scoped first-realization criteria; broader cognitive mastery, collective accomplishment and reliable independent transfer remain separate horizons.
+
+In pursuing the bounded target, distinguish availability of intellectual means from productive appropriation, substantive origination, actual construction and the developmental consequences of that accomplishment. For an open software-product mandate, developing a new beneficiary experience and its actual architectural realization can exercise R2/R3/R5 and disclose a new future; adding an instrument for later exploration does not by itself realize that experience. A simpler direct solution or a deep source-grounded explanation can be the best accomplishment. Judge usefulness, explanatory and architectural depth, original warranted possibilities, realization, subsequent opportunity and later appropriation as relevant to the work, not as scores, new gates or mandatory outcomes for each repair. The [roadmap](sensemaking-product-realization-roadmap.md) remains bounded and adaptive.
+
 ## 2. Essential target accomplishments and acceptance
 
 C = construction evidence (source/contract and scoped verification); U = practical use (authentic beneficiary work); Q = independent qualification beyond initial construction. No score, quota, mandatory separate subsystem or experiment.

@@ -27,6 +27,18 @@ The intended product outcome is twofold:
 
 Neither the number of commits, pull requests, Skills, ontology entries, tests, nor documents is itself a product-value metric. A small fix can be more valuable than a large abstraction; a warranted new capability can be more valuable than the most convenient local repair. No product benefit or longitudinal improvement is established merely by building or indexing it.
 
+### Construction as Generative Inquiry
+
+The owner-ratified [2026-12-10 strategic reinterpretation](product-strategy.md#level-4-reinterpretation-2026-12-10-generative-intellectual-agency) extends Continuous Construction is the Probe. Construction as execution realizes an established design; construction as a probe discloses actual conditions and tests our understanding; construction as generative inquiry can also develop the design, open a different space of worthwhile possibilities and transform the conditions for subsequent intellectual or product work.
+
+A worthwhile construction may produce practical value, explanatory understanding, a new conception of value, expanded developmental potential or formative intellectual experience. These effects have different evidence requirements and are not guaranteed to co-occur. The formative relationship is especially valuable when an actual consequence changes a later question, explanation, design or judgment. Retain the source-linked relation when future use warrants it, not an obligatory lesson record per increment.
+
+In an open mandate, ask what genuinely valuable accomplishment the acquired product and intellectual means now make possible. Compare a stronger beneficiary experience or independent useful outcome with the obvious extension of the current machinery. Let actual construction disclose where the conception must develop. When successful work changes future conditions, reconsider the worthwhile opportunities rather than automatically returning to a fixed task list. This does not require novelty, speculative build, extra review, another tool, or a full exploration on every local task; retaining a good design or solving a clear problem directly remains appropriate.
+
+For example, a narrative-authoring system's multiple-perspective feature may reveal that event occurrence, character knowledge, interpretation and narrative revelation must vary independently. A corresponding architecture could enable dramatic irony and conflicting perspectives, not merely extra views. This is an illustrative design hypothesis, not an observed product result. The useful design and actual literary experience would still need construction and evidence. An interface for choosing that design alone would not establish the literary accomplishment.
+
+Preserve the original mandate and unfulfilled conditions when discovery opens another direction. Agent-selected ordinary design refinements remain within delegated authority; reserved changes go to the owner. Existing functional verification, source review, protected transitions and qualified-claim requirements remain unchanged. A well-verified implementation can still disappoint its intended beneficiary, and an unverified invention is not a realized accomplishment. See [CLAUDE.md](../CLAUDE.md) for the local rules.
+
 ### Self-development as ordinary beneficiary use
 
 For ongoing development of this repository, Sensemaking itself is both the

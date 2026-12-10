@@ -13,9 +13,11 @@ First realize the integrated Long-Horizon Adaptive Strategic Development experie
 | B2 — realized product vertical | Translate target difference into consequential authorized work and useful result | T3/T4; R2/R3/R5/R7 actual change |
 | B3 — sustained development and intellectual return | Later context reconstructs direction, checks knowledge and re-warrants work; conditional learning | T5; R4–R6 source and actual return |
 | B4 — bounded coherent realization | Essential outcomes available and working together under declared conditions | T6; all R1–R7 at scoped construction and practical levels; no known essential blocking gap |
-| Horizon II — evolution | Broader competencies, mastery, collective development and independent evidence | not B4 prerequisites unless an actual dependency is established |
+| Horizon II — Generative Intellectual Agency and evolution | More powerful substantive explanations, inventions, product and architectural accomplishments; expanded developmental potential, broader competencies, collective development and independent evidence | scoped actual work and its later appropriation; not B4 prerequisites unless an actual dependency is established |
 
 B1–B3 interdependent; one real sustained vertical can advance several. No fixed phase machine, quota or ticket-count completion. Separate release/qualification.
+
+The [2026-12-10 strategic reinterpretation](product-strategy.md#level-4-reinterpretation-2026-12-10-generative-intellectual-agency) retains this destination and adds the long-term horizon of generative agency. In present authorized work, prefer independently valuable product/intellectual accomplishments and develop the possibilities disclosed through their realization, rather than accumulating enabling mechanisms. Horizon II is not a separate mandatory construction program or a reason to delay B1–B4; it can inform their choice of real beneficiary work now.
 
 ## 2. Programs and work packages
 
