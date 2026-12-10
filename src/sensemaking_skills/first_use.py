@@ -590,6 +590,7 @@ def _prompt(
         lines.extend([
             "Begin with the explicitly selected continuity evidence relevant to the question; check its currentness, applicability and sufficiency against current sources.",
             "Use the inventory as navigation, not a required reading list. Broaden orientation only when a missing relationship or uncertainty could change the answer.",
+            "Selected evidence is a starting point, not a new scope. Preserve the full commissioned Question; do not treat a local result as a repository-wide understanding or exploration.",
             "",
         ])
     if companion_skills:

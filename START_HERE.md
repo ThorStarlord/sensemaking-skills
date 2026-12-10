@@ -16,6 +16,16 @@ The source distribution contains the canonical `skills/` repertoire, including i
 
 > Use the supplied `skills/using-sensemaking/SKILL.md` and relevant references on the target repository. Develop the product toward the outcome I describe, not just its backlog. Recover its purpose and actual constraints; originate and compare worthwhile product possibilities; choose a direction with ordinary decisions delegated to you. Where I authorize implementation, construct useful changes, verify them under the target's rules and reassess the remaining difference. Preserve higher-level commitments and report any real authority or environment boundary.
 
+### Understand the product as an accomplishment in its own right
+
+> Use the supplied Sensemaking entrypoint to develop a substantive understanding of the named product. Explain its governing purpose, beneficiary activities, major mechanisms and their relationships from current original sources. Develop a meaningful contrast or countercondition that tests the explanation; identify material unassessed scope. Return the understanding itself rather than a feature list or an obligatory next engineering task. Keep this engagement read-only.
+
+### Explore the product's developmental possibilities
+
+> Use the supplied Sensemaking entrypoint to develop a landscape of materially different possible futures for the named product. Reconstruct the relevant understanding first, use its actual relationships as material for invention, and develop distinct beneficiary experiences, conditions and consequences. Consider consequential omissions and a credible rival to the first promising idea. Return the landscape without selecting, implementing or ranking a direction unless I ask. Keep this engagement read-only.
+
+These are different intellectual outcomes, not different public controllers. Narrow either request to a particular system or question when that is the intended scope. A selected document or a prior result supplies evidence, not a new scope.
+
 ### Understand or design without changing the target
 
 > Use the supplied Sensemaking entrypoint to help me understand this product and develop competing designs for its intended beneficiary experience. Ground your account in the target's actual sources, compare the important alternatives and explain how they change what the beneficiary can accomplish. Keep this engagement read-only.

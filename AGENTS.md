@@ -34,6 +34,8 @@ The owner-ratified [Generative Intellectual Agency vision](docs/product-strategy
 
 The owner-selected [parallel logical-causal and adaptive intellectual competency goal](docs/product-strategy.md#parallel-development-of-logical-causal-and-adaptive-intellectual-competencies-2026-12-10) develops both methodological organizations as independently valuable capabilities. For this repository's substantive Skill development, use the [two-track program](docs/sensemaking-product-realization-roadmap.md#parallel-development-of-logical-causal-and-adaptive-intellectual-competencies): initially deepen understanding and exploration, construct explicit logical-causal specialists that do not omit necessary intellectual contributions, and enrich adaptive specialists' substantive capabilities and regulation. Distinguish observed omissions from causal hypotheses; preserve situated judgment, direct local work, single public entrypoint, agent-owned semantic control and existing authority/evidence ceilings. Do not interpret this direction as a universal prescribed workflow or comparative proof.
 
+For explicitly commissioned logical-causal specialist practice in this repository, use the [direct-source practice guide](docs/candidate/parallel-intellectual-practice.md). It identifies the three candidate entrypoints and a neutral real-work commission for distinct receiving contexts. Keep their method/source revision and target revision explicit; do not claim an independent run from preparation or same-context exercise. The ordinary public entrypoint is unchanged.
+
 ## Current construction orientation
 
 For engineering work, the bundled
