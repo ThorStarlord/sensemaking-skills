@@ -82,6 +82,8 @@ the **default entry responsibility**: establish the repository's semantic
 foundation before a repository-wide strategic selection. Who owns each step
 and when each is warranted: `adaptive-skill-composition-v1.md`.
 
+For a substantial repository-level understanding or possibility commission, use [Understanding and Exploration Intelligence](understanding-exploration-intelligence-v1.md). Reuse, reorder or substitute an operation only insofar as the necessary intellectual result is already adequate or realized by another means. The default semantic foundation and breadth-before-convergence are accomplishments, not optional boxes. A first local opportunity does not discharge a repository-wide understanding or exploration obligation. Develop actual explanatory relations and use them to generate distinct futures; an incomplete input or unexamined material region must limit the downstream claim.
+
 ### Is the existing model adequate?
 
 Adequacy is relative to the goal, not a size or density threshold. For a

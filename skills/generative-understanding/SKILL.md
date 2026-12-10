@@ -39,6 +39,8 @@ when meaning, perspective, context or transfer is central.
 - If a cross-domain analogy is useful, map the functional relation,
   specify what does not transfer, and realize it in a new receiving case.
 
+For a repository/product understanding commission, use [Understanding and Exploration Intelligence](../using-sensemaking/references/understanding-exploration-intelligence-v1.md) section 2. Reconstruct the ordinary beneficiary activity, follow a consequential mechanism through source and receiver, distinguish its invariant from its chosen realization, and develop a source-grounded explanatory contrast. For broad scope, examine relevant product systems/relationships and material unassessed areas, rather than treating a single illuminating concept as understanding of the whole. Select the operations appropriate to the question; return the explanatory transformation, not a prescribed report.
+
 ## Develop the consequence of understanding
 
 Work on the new object far enough to see whether it really differs
