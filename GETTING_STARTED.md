@@ -275,6 +275,24 @@ prior receipt where applicable. Inspect the handoff's source comparison and
 limitations before use; acquire other warranted references separately. No
 host installation, native load or useful result follows merely from delivery.
 
+### Develop the product's intended experience, not another task list
+
+Under an open developmental mandate, a useful agent can originate and
+compare concrete product futures, select and realize a worthwhile direction,
+and help the owner develop the intended experience without requiring the
+owner to assign the next task or approve ordinary decisions.
+
+For one actual source-grounded example, open the optional local
+[Product futures HTML workpiece](docs/normal-use/2026-12-10-generative-developmental-partnership.html) in a browser.
+Explore the three authored alternatives, leave intent unchanged or articulate
+a value or concern, then explicitly copy/save the draft for the active agent.
+Inspection is not preference, a preference is not adopted authority, and no
+agent is invoked by the page. No installation or workflow is required;
+direct conversation remains the primary path. See the
+[design and verification](docs/normal-use/2026-12-10-generative-developmental-partnership.md).
+The example is specific to Sensemaking at its recorded source basis; it is
+not a generic automatic planner or a claim of realized autonomous generativity.
+
 ### Choose a development approach that fits the project
 
 You need not choose a methodology in advance. When the way to develop the
