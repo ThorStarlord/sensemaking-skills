@@ -439,41 +439,87 @@ def build_candidate_design_context(
     preflight_status: str, limit: int,
 ) -> dict[str, Any]:
     """Inspect one verified proposed pack, never an admitted candidate graph."""
+    return _build_design_context({path: raw}, claim_ids,
+                                 preflight_status=preflight_status, limit=limit)
+
+
+def build_candidate_design_set_context(
+    packs: Mapping[str, bytes], claim_ids: tuple[str, ...], *,
+    preflight_status: str, limit: int,
+) -> dict[str, Any]:
+    """Inspect one argument across an explicitly preflighted pack set."""
+    if not 2 <= len(packs) <= 8:
+        raise ValueError("candidate design set requires 2..8 nominated packs")
+    return _build_design_context(packs, claim_ids,
+                                 preflight_status=preflight_status, limit=limit)
+
+
+def _build_design_context(
+    packs: Mapping[str, bytes], claim_ids: tuple[str, ...], *,
+    preflight_status: str, limit: int,
+) -> dict[str, Any]:
     validate_design_claims(claim_ids)
     if not 1 <= limit <= 100:
         raise ValueError("candidate design context requires limit 1..100")
+    multi = len(packs) > 1
+    digests = {path: hashlib.sha256(raw).hexdigest() for path, raw in packs.items()}
+    scope = "selected_pack_set" if multi else "selected_pack"
+    path = next(iter(packs))
+    identity = ({"selected_packs": [{"proposal": name, "proposal_sha256": digest}
+                                    for name, digest in digests.items()]}
+                if multi else {"selected_pack": path, "proposal_sha256": digests[path]})
     rows = [{"claim_id": claim_id, "record_status": "NOT_ASSESSED", "record": None,
              "direct_relation_total": None} for claim_id in claim_ids]
     result: dict[str, Any] = {
-        "selected_pack": path, "proposal_sha256": hashlib.sha256(raw).hexdigest(),
+        **identity,
         "candidate_preflight_status": preflight_status, "nominations": rows,
         "status": "NOT_ASSESSED", "reason": None, "direct_relations": [],
         "direct_relation_total": None, "direct_relations_omitted": None,
-        "complete_for_selected_pack_focus": False,
+        f"complete_for_{scope}_focus": False,
         "candidate_bytes_indexed": False, "semantic_truth_established": False,
         "action_authorized": False,
         "limits": [
-            "Only explicitly nominated records and incident direct relations in one mechanically preflighted proposed pack are projected. No BASE or whole-candidate neighborhood is constructed.",
-            "NOT_IN_SELECTED_PACK is not global absence. A claim can be an endpoint without being authored in this pack. All records and relations are candidate proposals regardless of their declared status.",
+            ("Only explicitly nominated records and incident direct relations across the jointly preflighted proposed packs are projected. No BASE or whole-candidate neighborhood is constructed."
+             if multi else
+             "Only explicitly nominated records and incident direct relations in one mechanically preflighted proposed pack are projected. No BASE or whole-candidate neighborhood is constructed."),
+            ("NOT_IN_SELECTED_PACK_SET is not global absence. Each record and relation retains its source pack and digest. All records and relations are candidate proposals regardless of their declared status."
+             if multi else
+             "NOT_IN_SELECTED_PACK is not global absence. A claim can be an endpoint without being authored in this pack. All records and relations are candidate proposals regardless of their declared status."),
             "Relation rows are ordered by ID and bounded by limit, with exact omission counts. No causal necessity, concept identity across candidates, semantic equivalence, feasibility, ranking or acceptance is established.",
         ],
     }
     if preflight_status != "MECHANICALLY_VALID":
-        result["reason"] = "CANDIDATE_PACK_PREFLIGHT_NOT_VALIDATED"
+        result["reason"] = ("CANDIDATE_PACK_SET_PREFLIGHT_NOT_VALIDATED" if multi
+                            else "CANDIDATE_PACK_PREFLIGHT_NOT_VALIDATED")
         return result
     try:
-        relations = _normalized_pack_relations(path, raw)
-        data = json.loads(raw.decode("utf-8"))
+        relations = {}
         records = {}
-        for item in data["claims"]:
-            claim = read_authored_claim(item, source_ref=f"file:{path}",
-                                        schema_version=data["schema_version"])
-            if claim.id in records:
-                raise ValueError("duplicate candidate claim")
-            records[claim.id] = record_dict(claim)
+        claim_sources = {}
+        relation_sources = {}
+        for name, raw in packs.items():
+            for identifier, relation in _normalized_pack_relations(name, raw).items():
+                if identifier in relations:
+                    raise ValueError("duplicate candidate relation across packs")
+                relations[identifier] = relation
+                relation_sources[identifier] = name
+            data = json.loads(raw.decode("utf-8"))
+            for item in data["claims"]:
+                claim = read_authored_claim(item, source_ref=f"file:{name}",
+                                            schema_version=data["schema_version"])
+                if claim.id in records:
+                    raise ValueError("duplicate candidate claim")
+                records[claim.id] = record_dict(claim)
+                claim_sources[claim.id] = name
     except (ValueError, TypeError, KeyError, AttributeError, RecursionError):
-        result["reason"] = "AUTHORED_DESIGN_PACK_UNAVAILABLE_OR_INVALID"
+        result["reason"] = ("AUTHORED_DESIGN_PACK_SET_UNAVAILABLE_OR_INVALID" if multi
+                            else "AUTHORED_DESIGN_PACK_UNAVAILABLE_OR_INVALID")
         return result
+
+    def source_fields(name: str | None) -> dict[str, Any]:
+        return ({"source_pack": name, "source_pack_sha256": digests.get(name)}
+                if multi else {})
+
     counts = dict.fromkeys(claim_ids, 0)
     selected = []
     for relation_id, relation in sorted(relations.items()):
@@ -482,13 +528,15 @@ def build_candidate_design_context(
             continue
         for item in incident:
             counts[item] += 1
-        selected.append({"relation_id": relation_id, "incident_claim_ids": incident, "record": relation})
+        selected.append({"relation_id": relation_id, "incident_claim_ids": incident, "record": relation,
+                         **source_fields(relation_sources[relation_id])})
     for row in rows:
         claim_id = row["claim_id"]
-        row.update({"record_status": "PRESENT_IN_SELECTED_PACK" if claim_id in records else "NOT_IN_SELECTED_PACK",
-                    "record": records.get(claim_id), "direct_relation_total": counts[claim_id]})
+        prefix = "PRESENT_IN_" if claim_id in records else "NOT_IN_"
+        row.update({"record_status": prefix + scope.upper(), "record": records.get(claim_id),
+                    "direct_relation_total": counts[claim_id], **source_fields(claim_sources.get(claim_id))})
     omitted = max(0, len(selected) - limit)
     result.update({"status": "PARTIAL" if omitted else "OBSERVED_PROPOSED_DESIGN",
                    "direct_relations": selected[:limit], "direct_relation_total": len(selected),
-                   "direct_relations_omitted": omitted, "complete_for_selected_pack_focus": not omitted})
+                   "direct_relations_omitted": omitted, f"complete_for_{scope}_focus": not omitted})
     return result

@@ -23,7 +23,7 @@ from .semantic_architecture.possibility_revisit import (
 from .semantic_architecture.prospective_knowledge import (
     build_candidate_claim_evidence, build_candidate_claim_relation_delta,
     build_candidate_claim_set_evidence, build_candidate_composition_witnesses,
-    build_candidate_design_context, validate_design_claims,
+    build_candidate_design_context, build_candidate_design_set_context, validate_design_claims,
 )
 from .semantic_architecture.source_access import (
     _local_evidence_path, _source, committed_file_entries,
@@ -901,8 +901,8 @@ def rehearse_patch(
     updating = knowledge_update is not None
     if design_claims:
         validate_design_claims(design_claims)
-        if selected_pack is None or knowledge_pack_set:
-            raise ValueError("--design-claim requires single-pack knowledge co-design")
+        if selected_pack is None and not knowledge_pack_set:
+            raise ValueError("--design-claim requires single-pack knowledge co-design or joint knowledge co-design")
     co_design = selected_pack is not None or bool(knowledge_pack_set)
     if allow_source_additions and co_design:
         raise ValueError("--allow-source-additions is separate from knowledge co-design")
@@ -1326,6 +1326,16 @@ def rehearse_patch(
                     or any(hashlib.sha256(_source(checkout, tracked, name).read_bytes()).hexdigest()
                            != pack_files[name]["after_sha256"] for name in knowledge_pack_set)):
                 raise ValueError("co-design overlay changed during joint proposal preflight")
+            if design_claims:
+                pack_bytes = {name: _source(checkout, tracked, name).read_bytes()
+                              for name in knowledge_pack_set}
+                if any(hashlib.sha256(raw).hexdigest() != pack_files[name]["after_sha256"]
+                       for name, raw in pack_bytes.items()):
+                    raise ValueError("co-design pack set changed during authored inspection")
+                design_context = build_candidate_design_set_context(
+                    pack_bytes, design_claims, preflight_status=candidate_knowledge_set["status"],
+                    limit=limit,
+                )
         if knowledge_composition_paths:
             all_files = {item["path"]: item for item in files}
             a_paths = set(knowledge_composition_paths)

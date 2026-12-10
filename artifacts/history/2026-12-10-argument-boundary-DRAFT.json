@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "hyp:argument-identity-independent-of-pack-boundary",
+      "kind": "hypothesis",
+      "statement": "A coherent design argument is constituted by its explicit claims and their intelligible relations, not by co-location in one knowledge pack. Preserve contribution ownership and original value frames while developing a common object. A different packaging arrangement can realize the same argument; a new integrative judgment develops the argument itself.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-12-10-two-axis-design-joint-DRAFT.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-10-two-axis-design-joint-DRAFT.json",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py"
+      ],
+      "attributes": {
+        "ordinary_case": "One author can maintain the two-axis argument in one pack. The separate-pack candidate preserves the same three original claims and three relations; only their physical authorship boundaries change.",
+        "changed_case": "When a distinct contributor develops the criterion or challenges the synthesis, the origin pack and the other arguments remain separately inspectable. The new integrative claim changes the intellectual object without rewriting original records.",
+        "design_choice": "Use one explicit receiving focus over the jointly preflighted selected packs. Keep ordinary single-pack receiving available. Do not require shared-file composition, infer intellectual equivalence from equal IDs, or replace separate provenance by a synthetic joined pack.",
+        "value_criterion": "A receiving agent can reconstruct the same original argument and inspect an added synthesis across independently named pack boundaries, with exact source ownership and explicit scope. A successful view is not proof of independent cooperation or improved reasoning.",
+        "countercase": "If contributions truly share a file or require an authored common record revision, the existing explicit composition and review arrangement may be more appropriate. Direct reading is sufficient if the selected argument is already readily inspectable.",
+        "source_revision": "d14815416dda2b830c647c49ac9ed690fab87a09",
+        "claim_ceiling": "Agent-authored later design judgment on the actual two-axis argument, not reviewed knowledge or empirical qualification."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:argument-identity-two-axis-origin",
+      "subject": "hyp:argument-identity-independent-of-pack-boundary",
+      "predicate": "references",
+      "object": "hyp:two-axis-developmental-design",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-10-two-axis-design-joint-DRAFT.json",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py"
+      ]
+    },
+    {
+      "id": "rel:argument-identity-design-origin",
+      "subject": "hyp:argument-identity-independent-of-pack-boundary",
+      "predicate": "references",
+      "object": "hyp:design-lineage-independent-of-premise",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-10-two-axis-design-joint-DRAFT.json",
+        "file:src/sensemaking_skills/possibility_synthesis.py"
+      ]
+    }
+  ]
+}
