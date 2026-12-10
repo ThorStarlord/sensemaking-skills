@@ -16,9 +16,20 @@
 
 ## How to use Sensemaking
 
-Start from the smallest surface that can answer the current question. Most users
-and agents should not traverse the repository's full documentation or capability
-catalog.
+**Start with an outcome, not an installation.** Open [START_HERE.md](START_HERE.md).
+If your agent can read repository files, it can begin from the intended
+`skills/using-sensemaking/SKILL.md` source and relevant sibling references,
+without installing Python, Skills into a harness, or a Campaign. Use the
+full pinned source repository when original evidence outside `skills/`
+matters. The source distribution (sdist) also includes this direct-use entry
+and the canonical Skill trees; extract it rather than install it for
+source-only work. This is explicit source use, not native Skill execution,
+a complete offline dependency closure, or a release qualification claim.
+
+Use native Skill discovery when convenient and install the compatible CLI
+when its mechanical capabilities are actually needed. Start from the smallest
+surface that can answer the current question; do not traverse the whole
+documentation or capability catalog.
 
 | Need | Start here |
 | --- | --- |

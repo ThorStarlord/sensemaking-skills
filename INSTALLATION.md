@@ -23,10 +23,12 @@ A PyPI version, a repository development version, and a frozen release candidate
 
 A lagging published distribution can lack both the current Skill set and the
 `semantic` commands the `repository-semantic-steward` Skill uses. Check
-`sensemaking-skills semantic --help` before relying on it. To use the Skills
-in another repository, install them and their CLI from the same source
-revision: either from source (below), or pinned to a commit as described
-under "Verify and pin the CLI" in `skills/repository-semantic-steward/SKILL.md`.
+`sensemaking-skills semantic --help` before relying on it. For native discovery and CLI-assisted work in another repository, install
+the Skills and CLI from the same source revision: either from source (below),
+or pinned to a commit as described under "Verify and pin the CLI" in
+`skills/repository-semantic-steward/SKILL.md`. For direct agent reading,
+installation is not necessary: use [START_HERE.md](START_HERE.md) in the
+full source checkout or extracted current-source sdist.
 
 ## Install from source
 

@@ -1,0 +1,37 @@
+# Start with an outcome, not an installation
+
+Sensemaking helps an agent develop a product or other worthwhile endeavor through understanding, prospective discovery, strategic judgment, construction when authorized, and learning from consequential work. It is not a coding-agent runtime and does not grant action authority.
+
+## Use the source directly
+
+You do not need to install Python, a CLI, a Skill profile, or a Campaign to begin intellectual work with a capable agent that can read these files.
+
+1. Give the agent access to this extracted directory (or a pinned repository revision) and to the actual target repository or other authorized working material. Keep the Sensemaking source and the target distinct, even when they are the same repository.
+2. Point the agent to [skills/using-sensemaking/SKILL.md](skills/using-sensemaking/SKILL.md). It is the one public entrypoint. The agent reads it and the relevant sibling references from this source, not from an assumed installed version.
+3. Give the agent the outcome, scope and authority. Use one of the examples below, or your own request. You do not need to choose a reasoning method in advance.
+
+The source distribution contains the canonical `skills/` repertoire, including its local references. Some references to the framework's ontology, historical cases, documentation or scripts outside `skills/` need the full source repository at the same revision. Retrieve decisive missing sources explicitly. Do not assume access, native Skill loading, complete dependency closure, or that a source-only agent can execute an unavailable CLI command.
+
+### Develop a product autonomously
+
+> Use the supplied `skills/using-sensemaking/SKILL.md` and relevant references on the target repository. Develop the product toward the outcome I describe, not just its backlog. Recover its purpose and actual constraints; originate and compare worthwhile product possibilities; choose a direction with ordinary decisions delegated to you. Where I authorize implementation, construct useful changes, verify them under the target's rules and reassess the remaining difference. Preserve higher-level commitments and report any real authority or environment boundary.
+
+### Understand or design without changing the target
+
+> Use the supplied Sensemaking entrypoint to help me understand this product and develop competing designs for its intended beneficiary experience. Ground your account in the target's actual sources, compare the important alternatives and explain how they change what the beneficiary can accomplish. Keep this engagement read-only.
+
+### Return to an ongoing endeavor
+
+> Use the supplied Sensemaking entrypoint. Recover the governing outcome and the relevant prior decisions, sources and actual results I provide. Check whether their conditions still hold. Use the prior work to develop today's question, rather than inheriting its last task. Continue under the authority I explicitly grant.
+
+For an ordinary bounded repair, ask directly. A full strategic process is not a prerequisite. See the [integrated capability experiences](skills/using-sensemaking/references/integrated-capability-experiences-v1.md) for more examples.
+
+## Choose the environment, not a different product
+
+- **Direct source:** the agent reads the supplied canonical files. Suitable for file-reading and repository-connected agents, including environments without a local checkout of Sensemaking. No installation or native Skill-loading claim.
+- **Native Skills:** use the [installation guide](INSTALLATION.md) if you want automatic discovery in a supported coding harness. Confirm which source the host actually loads when the distinction matters.
+- **CLI-assisted work:** install the matching source revision when you need its optional exact-revision queries, validation or durable handoff/Campaign operations. Keep these operations separate from the agent's semantic judgment.
+
+A source distribution's version alone does not identify the precise Git commit. For a GitHub Actions development artifact, preserve its full checkout SHA and validate the supplied distribution checksum; for a full source archive, preserve its pinned commit locator. Source identity and file delivery are not evidence of a host's behavior or improved reasoning. The full repository is [ThorStarlord/sensemaking-skills](https://github.com/ThorStarlord/sensemaking-skills). Its `GETTING_STARTED.md` contains the detailed human guide, and `docs/product-strategy.md` describes the intended product. Resolve these at the same source revision when they matter.
+
+Implementation, merging, publication, deployment and changes to reviewed shared knowledge remain subject to the user's actual authority and the target's policy. A source archive changes availability, not authority.
