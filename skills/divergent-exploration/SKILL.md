@@ -83,6 +83,8 @@ and its optional record format when needed. This is not a requirement to
 create durable records for every idea. Existing ontology meanings,
 specialist contracts and action authority stay intact.
 
+For substantial repository/product developmental exploration, use [Understanding and Exploration Intelligence](../using-sensemaking/references/understanding-exploration-intelligence-v1.md) section 3. Deliberately consume the actual explanatory material: vary a meaningful condition, construct the changed beneficiary episode and distinguish its nearest rival. If the commission is broad, check the major outcomes/systems and their relations, including substitution, composition and different beneficiary activities, before presenting a landscape as adequate. Deepen a consequential omitted region or disclose the scope limit. A compelling early idea can guide further exploration but cannot substitute for it. Remain adaptive about which generative instruments produce the landscape; do not conflate breadth with a candidate quota.
+
 ## Return the intellectual result
 
 When used within an authorized compound engagement, return the concrete possibility together with its differentiating mechanism, source/assumption boundary, and the new question or condition it creates. The controller may use that result for depth, consolidation, synthesis, judgment, or renewed exploration; do not require any of these moves. When domain expertise could materially change the generated possibility, use relevant [Context Guidance](../using-sensemaking/references/context-guidance-v1.md) and actual target sources. When the request is standalone, stop at the exploration result.
