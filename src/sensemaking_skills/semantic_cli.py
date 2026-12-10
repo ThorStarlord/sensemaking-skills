@@ -1002,6 +1002,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--repo", "repo_dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
                   default=Path("."), show_default=True)
     @click.option("--ref", required=True, help="Exact committed BASE SHA of the parent patch")
+    @click.option("--onto", "onto_ref", help="Distinct exact committed BASE SHA for non-pack files with unchanged preimages")
     @click.option("--patch-file", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
     @click.option("--retain-path", "retained_paths", multiple=True, required=True,
                   help="Explicit strict subset of changed complete file paths; repeat 1..7 times")
@@ -1014,6 +1015,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     def semantic_intervention_extract(
         repo_dir: Path, ref: str, patch_file: Path, retained_paths: tuple[str, ...],
         knowledge_packs: tuple[str, ...], output_path: Path, limit: int, output_json: bool,
+        onto_ref: str | None,
     ) -> None:
         """Construct a separately rehearsed exact file subset of a detached patch."""
         from .knowledge_intervention import extract_intervention
@@ -1022,7 +1024,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             payload = extract_intervention(
                 repo=repo_dir, ref=ref, patch_file=patch_file,
                 retained_paths=retained_paths, knowledge_packs=knowledge_packs,
-                output_path=output_path, limit=limit,
+                output_path=output_path, limit=limit, onto_ref=onto_ref,
             )
         except (ValueError, OSError, UnicodeError, RuntimeError) as exc:
             raise click.ClickException(str(exc)) from exc

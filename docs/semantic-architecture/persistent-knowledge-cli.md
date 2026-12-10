@@ -3510,6 +3510,50 @@ alternative. No requirement to branch every design or use this command.
 See the [actual design workpiece](../normal-use/2026-12-07-generative-product-architecture-developmental-intelligence.md)
 for the condition-origin producer/receiver case and changed conditions.
 
+#### Recover a contribution on another committed BASE
+
+A deferred or rejected intervention can contain a useful whole-file contribution
+even when the repository has evolved. Choose that contribution and a distinct
+exact commit explicitly, without changing the original candidate or its disposition.
+
+```bash
+sensemaking-skills semantic intervention-extract --repo . --ref ORIGINAL_BASE_SHA \
+  --onto OTHER_BASE_SHA --patch-file parent.patch \
+  --retain-path src/foundation.py --retain-path src/first_consumer.py \
+  --output /outside/checkout/alternate-corridor.patch --json
+```
+
+`--ref` identifies the original parent BASE; `--onto` identifies the new
+candidate BASE. Both must be exact, distinct committed SHAs. No ancestry
+relationship is required or established. The existing strict whole-file subset,
+path, size and exclusive-output limits still apply.
+
+Each retained path must have the same literal committed preimage on both
+BASEs: identical Git blob and file mode, or absence on both for an addition.
+A changed selected file, changed mode or occupied addition refuses extraction,
+even when the original hunk might apply cleanly. Changes to omitted paths are
+not disqualifying. Git replacements and graft overrides are refused. The
+parent and the extracted candidate are rehearsed separately on their own
+BASEs; retained before/after checkout digests and change kinds must match.
+
+Nominate all changed direct parent knowledge packs using the existing
+`--knowledge-pack` options, including omitted packs. Cross-revision extraction
+does not retain knowledge packs: author and assess them against the new BASE
+instead of transferring a historical knowledge proposal's standing.
+
+The returned `base_ref` identifies the new BASE, `parent_base_ref` identifies
+the original one, `cross_revision` is true and `retained_base_entries` records
+the verified literal preimages. Omitting `--onto` leaves same-BASE extraction
+and its report unchanged. The extracted candidate can be composed with
+another compatible candidate on the same new BASE, using the existing
+composition operation and explicit shared-path declarations where warranted.
+
+This preserves contribution identity, not semantic compatibility, runtime
+behavior, or prior acceptance. Re-evaluate dependency and design obligations
+in the new context. If selected source changed, explicitly author the
+adaptation and rehearse it rather than treating a textual merge as equivalent
+reuse. No active target mutation, automatic rebase or approval occurs.
+
 ### Construct a complementary intervention from two detached patches
 
 When two prepared interventions are deliberately complementary rather than
