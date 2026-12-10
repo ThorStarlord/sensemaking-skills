@@ -21,8 +21,8 @@ from .patch_rehearsal import (
 from .prospective_contrast import compare_component_contracts
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
 from .semantic_architecture.source_access import (
-    committed_regular_file_status, contained_producer_path, _source,
-    temporary_commit_checkout, verified_tracked_sources,
+    committed_file_entries, committed_regular_file_status, contained_producer_path, _source,
+    history_has_graft_override, temporary_commit_checkout, verified_tracked_sources,
 )
 from .semantic_architecture.worktree_context import (
     changed_paths_since_indexed_ref, guarded_git_text,
@@ -300,15 +300,38 @@ def _verified_intervention_files(
     return rows
 
 
+def _cross_base_entries(
+    root: Path, parent: str, target: str, paths: tuple[str, ...],
+) -> dict[str, dict[str, str | None]]:
+    """Require identical literal preimages (including modes and absence)."""
+    # Rehearsal materializes a checkout, so literal tree lookup alone is not
+    # sufficient when configured Git history could substitute another tree.
+    if ("GIT_REPLACE_REF_BASE" in os.environ
+            or guarded_git_text(root, "replace", "-l").strip()
+            or history_has_graft_override(root)):
+        raise ValueError("cross-revision extraction refuses Git replacements or grafts")
+    original = committed_file_entries(root, parent, paths, literal_objects=True)
+    current = committed_file_entries(root, target, paths, literal_objects=True)
+    different = [path for path in paths if original[path] != current[path]
+                 or original[path]["status"] not in {"REGULAR_FILE", "ABSENT_FROM_TREE"}]
+    if different:
+        raise ValueError("cross-revision extraction requires unchanged committed preimages (blob, mode or absence): "
+                         + ", ".join(different))
+    return original
+
+
 def extract_intervention(
     *, repo: str | Path, ref: str, patch_file: str | Path,
     retained_paths: tuple[str, ...], output_path: str | Path,
     knowledge_packs: tuple[str, ...] = (), limit: int = 25,
+    onto_ref: str | None = None,
 ) -> dict[str, Any]:
     """Construct one independently rehearsed strict file subset of a detached patch.
 
     The agent selects the prospective arrangement. Exact retained versions
     are not evidence of semantic independence, completeness or runtime fit.
+    A separately nominated BASE permits reuse of non-pack files only when
+    their complete original preimages and candidate bytes are unchanged.
     """
     _require_unredirected_git_environment()
     if not re.fullmatch(r"[0-9a-f]{40}", ref):
@@ -327,6 +350,17 @@ def extract_intervention(
     sha = _resolve_commit(root, ref)
     if sha != ref:
         raise ValueError("intervention extraction BASE identity disagrees")
+    candidate_base = sha
+    base_entries = None
+    if onto_ref is not None:
+        if not re.fullmatch(r"[0-9a-f]{40}", onto_ref) or onto_ref == sha:
+            raise ValueError("cross-revision extraction requires a distinct exact committed --onto SHA")
+        candidate_base = _resolve_commit(root, onto_ref, literal_objects=True)
+        if candidate_base != onto_ref:
+            raise ValueError("intervention extraction --onto identity disagrees")
+        if any(path.casefold().startswith(".sensemaking/knowledge/") for path in retained_paths):
+            raise ValueError("cross-revision extraction cannot retain knowledge packs; author and check them against the new BASE")
+        base_entries = _cross_base_entries(root, sha, candidate_base, retained_paths)
     output = _external_output(root, Path(output_path))
     parent_raw = _read_patch(Path(patch_file).expanduser())
     parent_mode = _intervention_mode(root, sha, knowledge_packs)
@@ -352,17 +386,20 @@ def extract_intervention(
         candidate_file = _external_output(root, scratch / "candidate.patch")
         candidate_file.write_bytes(candidate_raw)
         candidate = rehearse_patch(
-            repo=root, ref=sha, patch_file=candidate_file, limit=limit,
-            **_intervention_mode(root, sha, candidate_packs),
+            repo=root, ref=candidate_base, patch_file=candidate_file, limit=limit,
+            **_intervention_mode(root, candidate_base, candidate_packs),
         )
         actual = _verified_intervention_files(
-            candidate, candidate_raw, sha, operation="extraction candidate",
+            candidate, candidate_raw, candidate_base, operation="extraction candidate",
         )
         if (candidate["repository"] != parent["repository"] or set(actual) != selected
                 or any(actual[path][key] != original[path][key]
                        for path in selected
                        for key in ("before_sha256", "after_sha256", "change_kind"))):
             raise ValueError("extracted patch does not preserve the exact retained source versions")
+        if base_entries is not None and base_entries != _cross_base_entries(
+                root, sha, candidate_base, retained_paths):
+            raise ValueError("cross-revision extraction preimage identities changed during rehearsal")
 
     # Independently validate retained knowledge; do not inherit the parent's
     # outcome. Source-only subsets have no knowledge preflight to pass.
@@ -378,7 +415,9 @@ def extract_intervention(
     return {
         "code": "SEMANTIC_INTERVENTION_EXTRACTION_DRAFT",
         "status": "DRAFT_WRITTEN" if written else "NOT_WRITTEN",
-        "base_ref": sha, "repository": parent["repository"],
+        "base_ref": candidate_base, "repository": parent["repository"],
+        **({"parent_base_ref": sha, "cross_revision": True,
+            "retained_base_entries": base_entries} if base_entries is not None else {}),
         "parent_patch_sha256": hashlib.sha256(parent_raw).hexdigest(),
         "patch_sha256": hashlib.sha256(candidate_raw).hexdigest(),
         "patch_bytes": len(candidate_raw),
@@ -396,7 +435,9 @@ def extract_intervention(
         "limits": [
             "Retain complete explicitly nominated files only, never arbitrary hunks, inferred dependencies or a generated design.",
             "Exact retained versions do not establish omitted-file independence, behavior, completeness or compatibility.",
-            "The parent and extracted subset are independently rehearsed against the same BASE. Any retained knowledge is checked independently; no reviewed admission.",
+            ("Parent and subset are independently rehearsed against distinct nominated BASEs; only identical literal selected preimages and complete retained checkout byte digests are witnessed. No knowledge pack transfer, ancestry, dependency compatibility or reviewed admission is established."
+             if base_entries is not None else
+             "The parent and extracted subset are independently rehearsed against the same BASE. Any retained knowledge is checked independently; no reviewed admission."),
             "Publication requires no reported changed Python syntax failure in the extracted subset and mechanically valid retained knowledge when requested. A syntax failure in an omitted parent file alone does not prevent a useful successor; a hard parent rehearsal refusal still does.",
             "Candidate Git objects may remain in the shared object store. No active target application, staging, commit, merge or release is authorized.",
         ],
