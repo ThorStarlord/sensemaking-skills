@@ -20,7 +20,25 @@ GETTING_STARTED.md = human how-to entry point
 != operations/qualification runbook
 ```
 
+## Begin with direct source use or an installed environment
+
+Start at [START_HERE.md](START_HERE.md) if you want a useful intellectual
+or product-development outcome before configuring a local runtime. A
+capable agent with access to the intended source files and target evidence
+can read the single entrypoint and relevant references directly. Give it
+the outcome and authority; choose native discovery or a compatible CLI
+only when those capabilities add value.
+
+The extracted current-source sdist includes the same direct-use entry and
+the canonical Skill trees. For a development artifact, preserve the full
+checkout SHA and supplied checksum; its package version alone is not a
+source pin. Use the full repository at that revision to recover material
+outside the bundled Skill tree when needed. No native loading, executable
+availability or complete offline reference closure is inferred.
+
 ## Prerequisites
+
+For installed or CLI-assisted use:
 
 - Python 3.11+
 - A repository/workspace to work on
@@ -82,9 +100,10 @@ sensemaking-skills setup-skills --target claude --scope user --profile entrypoin
 
 Setup reports which active workflows have their required Skills installed in that location. That is installation availability. It is not workflow liveness and does not authorize execution. A workflow whose required Skills are missing is listed as not available.
 
-Installing the Skills is the only setup the entrypoint needs. Repository
-configuration through `setup-sensemaking-skills` is optional and never a
-prerequisite for `using-sensemaking`.
+For native harness discovery, installing the Skills is the entrypoint setup.
+Direct source use does not require that installation. Repository configuration
+through `setup-sensemaking-skills` is optional and never a prerequisite for
+`using-sensemaking`.
 
 ## Prepare a first-use handoff
 
