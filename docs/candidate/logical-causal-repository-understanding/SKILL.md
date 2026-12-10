@@ -19,6 +19,8 @@ Develop the following results in dependency order, iterating when a later contra
 
 Why this path: without purpose the model cannot distinguish irrelevant structure from relevant realization; without actual organization explanation is conjectural; without explanatory relations the map cannot support inference; without a separating case and coverage the account may preserve a consequential conflation; synthesis makes the contributions usable rather than merely adjacent.
 
+For a mechanism with multiple input paths or eligibility conditions, apply the shared foundation's operative-condition discrimination: derive independent variables from actual code/contract, exercise a representative true/false and changed case, and delimit the explanation by the path tested. This is necessary when otherwise a source-supported local statement would be generalized to the whole commissioned system. Return the distinction and its effect on the account, not an extra test report.
+
 ## Return and boundary
 
 Return the understanding itself, decisive original sources/revision, ordinary and changed cases, limitations, actual contribution of preceding results, and questions/variables that can serve exploration. Do not rank or select product futures as part of this responsibility. If any necessary contribution cannot be established, report the precise missing result and the strongest bounded account, not completed whole-repository understanding. A direct read can fully realize a bounded result. No repository change or knowledge admission without authority.

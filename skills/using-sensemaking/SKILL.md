@@ -72,6 +72,8 @@ ORIENT, ASSESS, CHOOSE, COMPOSE, INTERPRET, RECONCILE, CONTINUE or STOP: a loop,
 
 **Substantive understanding and exploration.** For a broad repository/product commission, use [Understanding and Exploration Intelligence](references/understanding-exploration-intelligence-v1.md) to develop the actual explanatory account and possibility landscape, not merely decide that analysis or exploration would be helpful. Adequate prior results can be re-used; a local next action does not establish adequacy for a broad mandate. Check the receiving contribution: which source-grounded relationship changes which possibility, and which developed alternative changes the design or decision? When an important contribution is absent, develop it or explicitly limit the scope; do not claim the broader result. Keep adaptive selection, depth and order agent-owned and direct bounded work available.
 
+**Commission and input scope are distinct.** Selected prior evidence, a bounded graph or a first promising result can narrow the available means without narrowing the user's requested intellectual outcome. When a broad commissioned understanding or exploration would be left incomplete, use the foundation's operative-condition discrimination and beneficiary-activity coverage to develop the missing substantive material. A standalone understanding or exploration can be complete without choosing a feature; keep bounded requests bounded.
+
 ## 4. Decision-changing uncertainty and warranted action
 
 Ask: *what fact could make the next action wrong?* Investigate until the next action is stable, then act or stop.
