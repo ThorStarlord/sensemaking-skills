@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "hyp:design-lineage-independent-of-premise",
+      "kind": "hypothesis",
+      "statement": "A genuinely different intended beneficiary experience is a new developmental object even when inspired by the same earlier condition. Preserve the condition as an intellectual origin separately from the premises the new design actually needs.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "src/sensemaking_skills/possibility_synthesis.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:skills/using-sensemaking/references/developmental-trajectory-reasoning-v1.md"
+      ],
+      "attributes": {
+        "design_consequence": "Represent a different receiving activity as a distinct proposed possibility with explicit origin; separately author assumptions. Do not create a new possibility just because its evidence or status changes.",
+        "case": "Uncertain spontaneous receiver recall motivates knowledgeable sender delivery of original sources. Delivery need not depend on future recall continuing to fail.",
+        "countercase": "Two descriptions of the same experience, with the same operative relations, do not warrant different design identities.",
+        "source_revision": "9ab80d6b8fdb2c2dc5a21a94c7f6e4ca16739824",
+        "claim_ceiling": "Provisional design reasoning, not observed benefit or reviewed knowledge."
+      }
+    },
+    {
+      "id": "hyp:value-frame-independent-of-design-identity",
+      "kind": "hypothesis",
+      "statement": "A later evaluative criterion can develop the same intended experience without making its earlier prediction true or false by a new standard. Preserve the earlier accountability frame and add a separate attributable value hypothesis.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "src/sensemaking_skills/possibility_synthesis.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ],
+      "attributes": {
+        "design_consequence": "Keep an enduring possibility identity when the intended activity and constitutive relations remain the same; attach the additional criterion as an independently assessable hypothesis. An observed effect applies only under its scoped frame.",
+        "case": "A source-delivery experience first valued for reduced rediscovery can later be valued for freedom to critically reinterpret an original argument. A successful delivery observation does not demonstrate the second value.",
+        "countercase": "If the new criterion requires a different beneficiary activity or operative arrangement, it may warrant a new possibility rather than another criterion for the old one.",
+        "source_revision": "9ab80d6b8fdb2c2dc5a21a94c7f6e4ca16739824",
+        "claim_ceiling": "Provisional design reasoning, not observed benefit or reviewed knowledge."
+      }
+    },
+    {
+      "id": "hyp:two-axis-developmental-design",
+      "kind": "hypothesis",
+      "statement": "A living developmental design has two independently variable dimensions: the conceived experience and the frame by which its value is assessed. Develop each in its own right; a changed value frame that changes the intended activity crosses into design origination. Reconcile this distinction explicitly instead of treating the latest version of a design pack as the latest truth or letting evidence migrate between frames.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "src/sensemaking_skills/possibility_synthesis.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md",
+        "file:skills/using-sensemaking/references/developmental-trajectory-reasoning-v1.md"
+      ],
+      "attributes": {
+        "ordinary_case": "When direct source delivery gives the same activity a different value criterion, retain the original possibility and original prediction, and add a new prospective criterion.",
+        "changed_case": "When the desired activity becomes cooperative redesign rather than faithful delivery, originate a different possibility using the old result as intellectual material. Keep the previous delivery evidence and obligations distinct from the new design and its criterion.",
+        "architectural_consequence": "Keep authored contribution identity, proposal/file identity, possibility identity, and evaluation/observation identity separate. Exact record preservation can support co-development of one pack, but the agent must author the integrative relation and assess its meaning. Conflicting edits of the same record cannot be adjudicated by record equality.",
+        "next_design_decision": "Use a shared, agent-authored knowledge object with separate hypotheses and an explicit synthesizing claim. Preserve the earlier argument; do not replace it by an automatic latest-version merge or a new generic controller.",
+        "source_revision": "9ab80d6b8fdb2c2dc5a21a94c7f6e4ca16739824",
+        "claim_ceiling": "New agent-authored explanatory synthesis, not proof of independent learning, semantic truth, or adoption."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:value-frame-considers-design-lineage",
+      "subject": "hyp:value-frame-independent-of-design-identity",
+      "predicate": "references",
+      "object": "hyp:design-lineage-independent-of-premise",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:two-axis-design-lineage",
+      "subject": "hyp:two-axis-developmental-design",
+      "predicate": "references",
+      "object": "hyp:design-lineage-independent-of-premise",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:skills/using-sensemaking/references/developmental-trajectory-reasoning-v1.md"
+      ]
+    },
+    {
+      "id": "rel:two-axis-design-value-frame",
+      "subject": "hyp:two-axis-developmental-design",
+      "predicate": "references",
+      "object": "hyp:value-frame-independent-of-design-identity",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py"
+      ]
+    }
+  ]
+}

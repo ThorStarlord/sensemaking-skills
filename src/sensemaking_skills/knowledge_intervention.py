@@ -9,6 +9,7 @@ import hashlib
 import os
 import re
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +21,7 @@ from .patch_rehearsal import (
 )
 from .prospective_contrast import compare_component_contracts
 from .semantic_architecture.knowledge_architecture import is_repository_file_path
+from .semantic_architecture.authored_composition import verify_record_composition
 from .semantic_architecture.source_access import (
     committed_file_entries, committed_regular_file_status, contained_producer_path, _source,
     history_has_graft_override, temporary_commit_checkout, verified_tracked_sources,
@@ -228,11 +230,12 @@ def construct_knowledge_intervention(
     }
 
 
-def _exclusive_component_patch(
+@contextmanager
+def _verified_component_overlay(
     root: Path, sha: str, raw: bytes, mode: dict[str, Any],
-    expected: dict[str, dict], retained_paths: list[str],
-) -> bytes:
-    """Extract a literal staged file partition, not a textual hunk merge."""
+    expected: dict[str, dict], capture: tuple[str, ...] = (),
+):
+    """Re-materialize exact independently rehearsed bytes in a disposable index."""
     with temporary_commit_checkout(root, sha) as checkout:
         checkout, tracked = verified_tracked_sources(checkout, sha)
         options = dict(mode)
@@ -250,6 +253,13 @@ def _exclusive_component_patch(
                 != expected[path]["before_sha256"]
             ):
                 raise ValueError("component partition BASE bytes disagree with rehearsal")
+        if not set(capture) <= set(paths):
+            raise ValueError("captured pack is outside the rehearsed component")
+        preimages = {path: None if path in added else _read_text(_source(checkout, tracked, path))
+                     for path in capture}
+        if any(raw_base is not None and hashlib.sha256(raw_base).hexdigest() != expected[path]["before_sha256"]
+               for path, raw_base in preimages.items()):
+            raise ValueError("captured BASE pack differs from rehearsal")
         _apply_git(checkout, raw, "--index", "--check")
         _apply_git(checkout, raw, "--index")
         changes = changed_paths_since_indexed_ref(checkout, sha)
@@ -263,7 +273,25 @@ def _exclusive_component_patch(
             if (hashlib.sha256(_source(checkout, tracked, path).read_bytes()).hexdigest()
                     != expected[path]["after_sha256"]):
                 raise ValueError("component partition candidate bytes disagree with rehearsal")
+        yield checkout, tracked, preimages
+
+
+def _exclusive_component_patch(
+    root: Path, sha: str, raw: bytes, mode: dict[str, Any],
+    expected: dict[str, dict], retained_paths: list[str],
+) -> bytes:
+    """Extract a literal staged file partition, not a textual hunk merge."""
+    with _verified_component_overlay(root, sha, raw, mode, expected) as (checkout, _, _base):
         return _staged_text_patch(checkout, sha, retained_paths)
+
+
+def _pack_versions(root, sha, raw, mode, expected, paths):
+    with _verified_component_overlay(root, sha, raw, mode, expected, paths) as (checkout, tracked, base):
+        after = {path: _read_text(_source(checkout, tracked, path)) for path in paths}
+        if any(hashlib.sha256(data).hexdigest() != expected[path]["after_sha256"]
+               for path, data in after.items()):
+            raise ValueError("captured candidate pack differs from rehearsal")
+        return base, after
 
 
 def _intervention_mode(root: Path, sha: str, selected: tuple[str, ...]) -> dict[str, Any]:
@@ -458,8 +486,10 @@ def compose_interventions(
 
     Disjoint-file union remains the default. Explicit identical non-pack
     overlaps may be retained once. An explicit full joint patch may resolve
-    nominated divergent non-pack overlaps; the agent authors that patch,
-    and every exclusive contribution must still be preserved byte-for-byte.
+    nominated divergent overlaps; the agent authors that patch, and every
+    exclusive file contribution must still be preserved byte-for-byte.
+    Explicitly shared knowledge packs require preservation of nonconflicting
+    record fields; new joint-only records must be authored in the joint patch.
     No textual merge or semantic preservation is inferred.
     An independently incomplete knowledge proposal can become admissible
     in a joint configuration; no side's preflight is inherited by the union.
@@ -491,14 +521,18 @@ def compose_interventions(
         raise ValueError("explicit resolution requires --resolved-patch and --resolved-path, without shared paths")
     if (len(resolved_paths) > _MAX_FILES
             or len({path.casefold() for path in resolved_paths}) != len(resolved_paths)
-            or any(not _literal_path(path)
-                   or path.casefold().startswith(".sensemaking/knowledge/")
-                   for path in resolved_paths)):
-        raise ValueError("resolved paths require distinct literal non-knowledge file paths")
+            or any(not _literal_path(path) for path in resolved_paths)):
+        raise ValueError("resolved paths require distinct literal file paths")
 
-    packs = knowledge_packs_a + knowledge_packs_b
+    resolved_packs = tuple(sorted(path for path in resolved_paths
+                                  if path.casefold().startswith(".sensemaking/knowledge/")))
+    common_packs = set(knowledge_packs_a) & set(knowledge_packs_b)
+    if set(resolved_packs) != common_packs:
+        raise ValueError("shared knowledge packs require explicit resolution and nomination in both components")
+    packs = tuple(dict.fromkeys(knowledge_packs_a + knowledge_packs_b))
     if (len(packs) > _MAX_FILES
             or len({path.casefold() for path in packs}) != len(packs)
+            or any(len(set(group)) != len(group) for group in (knowledge_packs_a, knowledge_packs_b))
             or any(not _literal_path(path) or not _is_pack(path) for path in packs)):
         raise ValueError("composition requires distinct explicit direct knowledge packs")
 
@@ -600,6 +634,16 @@ def compose_interventions(
                 "resolved rehearsal must preserve the complete path union, BASE and exclusive source versions"
                 if resolution_mode else "combined rehearsal did not preserve component source versions"
             )
+        record_composition = []
+        if resolved_packs:
+            base_a, after_a = _pack_versions(root, sha, left, mode(knowledge_packs_a), files_a, resolved_packs)
+            base_b, after_b = _pack_versions(root, sha, right, mode(knowledge_packs_b), files_b, resolved_packs)
+            base_j, after_j = _pack_versions(root, sha, combined, mode(packs), actual, resolved_packs)
+            if base_a != base_b or base_a != base_j:
+                raise ValueError("shared knowledge pack BASE bytes differ across rehearsals")
+            for path in resolved_packs:
+                record_composition.append({"path": path, **verify_record_composition(
+                    base_a[path], after_a[path], after_b[path], after_j[path], limit=limit)})
         # The occurrence comparator requires byte-identical contributed files.
         # It can still compare declaration observations, but a resolved file
         # is not a same-source call witness, even if one side was chosen.
@@ -687,6 +731,7 @@ def compose_interventions(
             for path, row in sorted(actual.items())
         ],
         "joint_rehearsal": joint,
+        **({"knowledge_record_composition": record_composition} if resolved_packs else {}),
         **({"component_contract_comparison": component_contract_comparison}
            if component_contract_comparison is not None else {}),
         "active_checkout_changed": False, "candidate_bytes_indexed": False,
@@ -700,7 +745,8 @@ def compose_interventions(
             ("Three independently admitted disposable rehearsals on one exact BASE; the joint patch preserves all exclusive component source versions and all BASE versions/change kinds. Component preflights do not establish joint validity."
              if resolution_mode else
              "Three independently admitted disposable rehearsals on one exact BASE; the joint patch must preserve every component source version. Component preflights do not establish joint validity."),
-            *(["Resolved paths must equal the complete divergent non-knowledge overlap. A/B/NEW compare exact resulting bytes, not contribution semantics. RESOLVED means the supplied joint patch determines the version, not that both intents are preserved. Identical overlap must use the existing shared-path mode. No mixed shared/resolved mode."] if resolution_mode else []),
+            *([("Resolved paths must equal the complete divergent overlap. A/B/NEW compare exact resulting bytes, not contribution semantics. Shared knowledge packs require explicit nomination by both sides; exact nonconflicting record fields are checked, with joint-only new records explicitly authored. Conflicting record edits fail closed. Record-field preservation does not establish semantic preservation. No mixed shared/resolved mode." if resolved_packs else
+               "Resolved paths must equal the complete divergent non-knowledge overlap. A/B/NEW compare exact resulting bytes, not contribution semantics. RESOLVED means the supplied joint patch determines the version, not that both intents are preserved. Identical overlap must use the existing shared-path mode. No mixed shared/resolved mode.")] if resolution_mode else []),
             *(["Shared paths must equal the full overlap and have identical before/after bytes and change kinds, with a distinct contribution from each side. B-only patch bytes are extracted from an additional independently verified disposable index; the original B operand remains separately reported. SHARED is exact source origin, not semantic independence or suitability for retention."] if overlap and not resolution_mode else []),
             "Source-only structural mode excludes knowledge changes. Nominated knowledge packs are preflighted jointly in the combined configuration. A failing component preflight alone does not forbid a mechanically valid joint candidate.",
             "Publication requires successful joint application, exact path/source correspondence, no changed Python syntax failure and mechanically valid joint knowledge preflight when requested. These are limited mechanical observations, not a whole build or runtime check.",

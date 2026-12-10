@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "hyp:design-lineage-independent-of-premise",
+      "kind": "hypothesis",
+      "statement": "A genuinely different intended beneficiary experience is a new developmental object even when inspired by the same earlier condition. Preserve the condition as an intellectual origin separately from the premises the new design actually needs.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "src/sensemaking_skills/possibility_synthesis.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:skills/using-sensemaking/references/developmental-trajectory-reasoning-v1.md"
+      ],
+      "attributes": {
+        "design_consequence": "Represent a different receiving activity as a distinct proposed possibility with explicit origin; separately author assumptions. Do not create a new possibility just because its evidence or status changes.",
+        "case": "Uncertain spontaneous receiver recall motivates knowledgeable sender delivery of original sources. Delivery need not depend on future recall continuing to fail.",
+        "countercase": "Two descriptions of the same experience, with the same operative relations, do not warrant different design identities.",
+        "source_revision": "9ab80d6b8fdb2c2dc5a21a94c7f6e4ca16739824",
+        "claim_ceiling": "Provisional design reasoning, not observed benefit or reviewed knowledge."
+      }
+    }
+  ],
+  "relations": []
+}

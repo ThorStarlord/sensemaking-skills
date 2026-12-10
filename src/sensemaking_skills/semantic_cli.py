@@ -1044,7 +1044,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--resolved-patch", type=click.Path(exists=True, dir_okay=False, path_type=Path),
                   help="Explicit full joint patch for divergent overlap; not an automatic merge")
     @click.option("--resolved-path", multiple=True,
-                  help="Nominate every divergent non-knowledge overlap; requires --resolved-patch")
+                  help="Nominate every divergent overlap; shared knowledge packs must be nominated in both components")
     @click.option("--output", "output_path", required=True, type=click.Path(dir_okay=False, path_type=Path),
                   help="New exclusive .patch outside the target checkout")
     @click.option("--call-contract-focus", multiple=True,

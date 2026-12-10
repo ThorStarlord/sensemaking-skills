@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "hyp:value-frame-independent-of-design-identity",
+      "kind": "hypothesis",
+      "statement": "A later evaluative criterion can develop the same intended experience without making its earlier prediction true or false by a new standard. Preserve the earlier accountability frame and add a separate attributable value hypothesis.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "src/sensemaking_skills/possibility_synthesis.py",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/consequence_standing.py",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ],
+      "attributes": {
+        "design_consequence": "Keep an enduring possibility identity when the intended activity and constitutive relations remain the same; attach the additional criterion as an independently assessable hypothesis. An observed effect applies only under its scoped frame.",
+        "case": "A source-delivery experience first valued for reduced rediscovery can later be valued for freedom to critically reinterpret an original argument. A successful delivery observation does not demonstrate the second value.",
+        "countercase": "If the new criterion requires a different beneficiary activity or operative arrangement, it may warrant a new possibility rather than another criterion for the old one.",
+        "source_revision": "9ab80d6b8fdb2c2dc5a21a94c7f6e4ca16739824",
+        "claim_ceiling": "Provisional design reasoning, not observed benefit or reviewed knowledge."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:value-frame-considers-design-lineage",
+      "subject": "hyp:value-frame-independent-of-design-identity",
+      "predicate": "references",
+      "object": "hyp:design-lineage-independent-of-premise",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:skills/using-sensemaking/references/long-horizon-strategic-development-v1.md"
+      ]
+    }
+  ]
+}
