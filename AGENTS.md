@@ -32,6 +32,8 @@
 
 The owner-ratified [Generative Intellectual Agency vision](docs/product-strategy.md#level-4-reinterpretation-2026-12-10-generative-intellectual-agency) clarifies the longer-horizon ambition of the existing product purpose. Exercise acquired intellectual powers on independently valuable accomplishments, not only improvements to the instruments of development. [Construction as Generative Inquiry](docs/value-directed-continuous-construction.md#construction-as-generative-inquiry) extends the existing continuous-construction principle without modifying review, verification, authority or stopping obligations.
 
+The owner-selected [parallel logical-causal and adaptive intellectual competency goal](docs/product-strategy.md#parallel-development-of-logical-causal-and-adaptive-intellectual-competencies-2026-12-10) develops both methodological organizations as independently valuable capabilities. For this repository's substantive Skill development, use the [two-track program](docs/sensemaking-product-realization-roadmap.md#parallel-development-of-logical-causal-and-adaptive-intellectual-competencies): initially deepen understanding and exploration, construct explicit logical-causal specialists that do not omit necessary intellectual contributions, and enrich adaptive specialists' substantive capabilities and regulation. Distinguish observed omissions from causal hypotheses; preserve situated judgment, direct local work, single public entrypoint, agent-owned semantic control and existing authority/evidence ceilings. Do not interpret this direction as a universal prescribed workflow or comparative proof.
+
 ## Current construction orientation
 
 For engineering work, the bundled
