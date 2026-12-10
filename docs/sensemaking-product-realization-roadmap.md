@@ -32,6 +32,24 @@ Original directions: integrated competencies and domain depth (G2/G3), long-hori
 | G4 Semantic/strategic/learning return | T5 | WP5 in genuine later work recover target, decision evidence, knowledge and lessons, check applicability and reconcile authorized consequential changes; retain only grounded learning. R4–R6. |
 | G5 Consolidation and completion | T6 | WP6 compare remaining actual-to-target gaps, repair essential deficits, align receiving guidance, verify scoped contracts; determine construction and practical completion separately. |
 
+### Parallel Development of Logical-Causal and Adaptive Intellectual Competencies
+
+**Standing:** owner-selected [developmental goal](product-strategy.md#parallel-development-of-logical-causal-and-adaptive-intellectual-competencies-2026-12-10), 2026-12-10. Elaborates G2/G3/G4 and informs Horizon II without replacing G0–G5, the existing practical target or R1–R7/B1–B4. Construction and comparative inquiry may proceed reciprocally; these are developmental responsibilities, not a new mandatory phase machine.
+
+| Track / responsibility | Intended transformation and useful work |
+| --- | --- |
+| Shared foundation | Develop explanatory understanding of how substantive intellectual powers, logical-causal dependencies and adaptive regulation contribute to real work. Inspect existing resources and current exercises before deciding what needs development; reuse shared substantive knowledge where appropriate. |
+| A1 — Logical-Causal Repository Understanding | Construct an independently usable specialist that develops actual repository/product/domain relationships and explanations through explicit necessary intellectual dependencies. |
+| A2 — Logical-Causal Developmental Exploration | Construct an independently usable specialist that builds meaningful alternatives from adequate understanding and develops their consequences and relevant possibility coverage before convergence. |
+| B-Understanding — Adaptive Repository Understanding | Strengthen existing adaptive resources to produce robust explanatory understanding and recognize missing decision-bearing inquiry. |
+| B-Exploration — Adaptive Developmental Exploration | Strengthen substantive possibility generation, coverage, developmental implications, and adaptive recognition of premature convergence. |
+| Compound development — both tracks | Develop a logical-causal product-development specialist and an enriched adaptive Developing Sensemaking specialist. Exercise both on worthwhile real product objects, using the foundational outputs in diagnosis, product/architecture design, strategy and authorized construction. |
+| Reciprocal development | Use useful results and discriminating contrasts to improve both organizations and shared intellectual resources. Where a comparison is decision-changing, hold task, source, model/effort and substantive method conditions as comparable as practical; distinguish method power, organization, uptake and integration. |
+
+Start with the shared understanding and exploration foundations and the two paired specialist responsibilities. Develop both tracks in parallel where meaningful work is independently possible; pursue a complete bounded accomplishment rather than a large initial package inventory. Integrate compound practice once its necessary intellectual inputs can be produced and actually used. Subsequent work may revise the sequence when a genuine dependency or valuable opportunity warrants it; a logical-causal specialist itself must not omit its necessary constituent accomplishments.
+
+**Evidence and acceptance:** source-level methods and explanatory resources are constructed, then exercised on actual repository problems. A useful understanding result explains consequential relationships and counterconditions; a useful exploration result develops materially different futures, their implications and relevant coverage; a compound result uses those contributions to develop a design, judgment or realized product outcome. Evaluate omission, depth, usefulness, productive integration and effort, not counts of steps or Skills. A paired baseline/enriched comparison can distinguish hypotheses but is not a required experimental gate; independent qualification and release remain separate. Do not use the two programs to declare previously open realization criteria satisfied.
+
 ## 3. Autonomous execution contract
 
 Goal is the bounded product state, not completing A or accumulating features. Use the target, current evidence and authority; prioritize nearest consequential gap where retained value is possible. For each material responsibility state the intended product change, necessary/enabling condition, selected alternative, evidence and contribution to the remaining difference. Use existing controller and strategic loop. On return recover intended whole and actual delta, not just last work item. Reassess route when consequential evidence changes it.
