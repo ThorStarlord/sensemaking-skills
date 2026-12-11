@@ -127,3 +127,72 @@ def test_draft_condition_contrast_does_not_equate_changed_authored_fields(draft_
     result = _run(repo, f"{new_ref}:{path_a}", f"{new_ref}:{path_b}", ("hyp:source-access",))
     assert result.exit_code == 0, result.output
     assert json.loads(result.output)["condition_contrast"][0]["endpoint_record_comparison"] == "DIFFERENT_AUTHORED_FIELDS"
+
+
+def _discover(repo, ref, condition="hyp:source-access", prefix=""):
+    return CliRunner().invoke(cli, ["semantic", "possibility", "draft-condition-discover",
+                                   "--repo", str(repo), "--ref", ref, "--condition", condition,
+                                   "--prefix", prefix, "--json"])
+
+
+def test_discovery_finds_unselected_candidates_and_preserves_source_scope(draft_repo):
+    repo, path_a, path_b, ref, git = draft_repo
+    a = "artifacts/history/a-DRAFT.json"
+    b = "artifacts/history/b-DRAFT.json"
+    # The same candidate ID in another pack is a different source witness.
+    duplicate = "artifacts/history/duplicate-DRAFT.json"
+    for source, dest in ((path_a, a), (path_b, b), (path_a, duplicate)):
+        (repo / dest).write_bytes((repo / source).read_bytes())
+    git("add", ".")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "draft corpus")
+    ref = git("rev-parse", "HEAD")
+    (repo / a).write_text("dirty source must not be read")
+    (repo / "artifacts/history/untracked-DRAFT.json").write_text("untracked")
+    before = git("status", "--porcelain")
+    result = _discover(repo, ref)
+    assert result.exit_code == 0, result.output
+    data = json.loads(result.output)
+    assert data["scope_status"] == "ALL_NOMINATED_SCOPE_PACKS_PARSED"
+    assert data["matched_path_count"] == data["parsed_pack_count"] == 3
+    assert [row["source"]["path"] for row in data["matches"]] == [a, b, duplicate]
+    assert data["matches"][0]["roles"] == ["EXPLICIT_ASSUMPTION", "INCOMING_RELATION"]
+    assert data["matches"][1]["roles"] == ["ORIGIN"]
+    assert data["matches"][1]["endpoint_status"] == "NOT_IN_SELECTED_PACK"
+    assert data["matches"][0]["source"]["git_blob"] == git("rev-parse", f"{ref}:{a}")
+    assert not data["active_knowledge_admitted"] and not data["action_authorized"]
+    assert not (repo / ".sensemaking").exists()
+    assert git("status", "--porcelain") == before
+    narrowed = json.loads(_discover(repo, ref, prefix="b-").output)
+    assert narrowed["matched_path_count"] == 1 and len(narrowed["matches"]) == 1
+    empty = json.loads(_discover(repo, ref, prefix="missing-").output)
+    assert empty["scope_status"] == "NO_MATCHING_DRAFT_PATHS" and not empty["matches"]
+
+
+def test_discovery_discloses_incomplete_and_refuses_unbounded_scope(draft_repo):
+    repo, path_a, _, ref, git = draft_repo
+    (repo / "artifacts/history/a-DRAFT.json").write_bytes((repo / path_a).read_bytes())
+    (repo / "artifacts/history/b-DRAFT.json").write_text('{"schema_version":2,"schema_version":1}')
+    git("add", ".")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "partial corpus")
+    ref = git("rev-parse", "HEAD")
+    data = json.loads(_discover(repo, ref).output)
+    assert data["scope_status"] == "PARTIAL" and data["unassessed_path_count"] == 1
+    assert len(data["matches"]) == 1
+    assert data["inspected_paths"][1]["status"] == "INVALID_OR_UNSUPPORTED_PACK"
+    (repo / "artifacts/history/c-DRAFT.json").write_text("x" * (256 * 1024 + 1))
+    (repo / "artifacts/history/d-DRAFT.json").write_bytes((repo / path_a).read_bytes())
+    git("add", ".")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "over budget")
+    ref = git("rev-parse", "HEAD")
+    data = json.loads(_discover(repo, ref).output)
+    assert data["scope_status"] == "PARTIAL"
+    assert [row["status"] for row in data["inspected_paths"]][-2:] == [
+        "SOURCE_UNAVAILABLE_OR_OVER_BUDGET", "NOT_READ_AFTER_SOURCE_FAILURE"]
+    assert _discover(repo, "HEAD").exit_code != 0
+    assert _discover(repo, ref, prefix="../").exit_code != 0
+    for index in range(33):
+        (repo / f"artifacts/history/extra-{index:02d}-DRAFT.json").write_bytes((repo / path_a).read_bytes())
+    git("add", ".")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "too many paths")
+    result = _discover(repo, git("rev-parse", "HEAD"))
+    assert result.exit_code != 0 and "narrow --prefix" in result.output

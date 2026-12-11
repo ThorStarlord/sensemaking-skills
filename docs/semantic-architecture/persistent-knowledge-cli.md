@@ -1281,6 +1281,20 @@ The two operands are distinct (full commit:historical JSON path, hypothetical op
 
 This differs from indexed possibility discovery and scenario contrast: it does not discover other candidates, evaluate held/negated scenarios, inspect omitted packs, verify evidence references, select or admit a design. For a readily inspectable pair direct original reading is sufficient. Use the [worked design inquiry](../normal-use/2026-12-11-provisional-condition-contrast.md) to see the distinct beneficiary activity and its limits.
 
+### Discover provisional designs from a condition
+
+When the condition is known but the provisional candidates are not, use the optional condition-led discovery operation. It complements explicit draft condition contrast and indexed possibility discovery without requiring admission:
+
+```bash
+sensemaking-skills semantic possibility draft-condition-discover --repo . \
+  --ref "$(git rev-parse HEAD)" \
+  --condition hyp:later-sessions-consult-knowledge --json
+```
+
+The operation enumerates literal committed leaf names, selecting direct `artifacts/history/*-DRAFT.json` paths with supported literal names. An optional `--prefix` narrows by literal basename prefix; more than 32 matching paths is refused. It reads at most 256 KiB of accepted original blob bytes, retains each pack's source identity, and projects direct authored relations linking the exact condition ID to a hypothetical opportunity authored in that same pack. Roles follow the existing draft contrast classifier. No candidate ID is needed, and duplicate candidate IDs in separate packs remain separate source witnesses. Missing endpoint records do not prevent showing a witnessed relation.
+
+Inspect `scope_status`, `inspected_paths` and `unassessed_path_count` before interpreting a result. Invalid/unsupported and nonregular files are explicit; an acquisition or byte-budget failure leaves later paths unassessed. The operation does not read working-tree drafts or arbitrary other files, resolve cross-pack endpoints, search indirectly related concepts, infer relevance, evaluate conditions, or admit/select designs. An empty result is not global absence. A direct source search is appropriate when enough; use indexed ecology for broader reviewed discovery. The [actual historical and successor inquiry](../normal-use/2026-12-11-condition-led-development.md) shows how recovered arguments can change a current design question and criterion rather than merely increase retrieval.
+
 ### Possibility synthesis producer
 
 After an agent inspects a goal-family ecology and forms a genuinely new

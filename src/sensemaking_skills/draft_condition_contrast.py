@@ -136,3 +136,99 @@ def contrast_draft_conditions(
             "An empty role list means no such authored link in this pack, not independence. Missing endpoint records and equal IDs or fields do not establish common meaning, applicability, feasibility or effect of negating a condition.",
         ],
     }
+
+
+_MAX_DISCOVERY_PATHS = 32
+_MAX_DISCOVERY_BYTES = 256 * 1024
+
+
+def discover_draft_conditions(
+    repo: Path, ref: str, condition: str, *, prefix: str = "",
+) -> dict[str, Any]:
+    """Find locally authored provisional opportunities linked to a nominated condition."""
+    import hashlib
+    import re
+
+    from .semantic_architecture.source_access import (
+        committed_file_entries, committed_tree_paths, read_committed_blob,
+        require_unredirected_git_environment,
+    )
+
+    if not _id(condition):
+        raise ValueError("condition requires an exact claim ID")
+    if not re.fullmatch(r"[0-9a-f]{40}", ref):
+        raise ValueError("draft discovery requires a full lowercase commit ID")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]{0,100}", prefix):
+        raise ValueError("prefix must be a literal draft basename prefix (0..100 characters)")
+    root = repo.resolve()
+    require_unredirected_git_environment("committed draft discovery")
+    paths = sorted(path for path in committed_tree_paths(root, ref)
+                   if re.fullmatch(r"artifacts/history/[A-Za-z0-9_.-]+-DRAFT\.json", path)
+                   and path.rsplit("/", 1)[1].startswith(prefix))
+    if len(paths) > _MAX_DISCOVERY_PATHS:
+        raise ValueError(f"draft discovery matched {len(paths)} paths; narrow --prefix to at most "
+                         f"{_MAX_DISCOVERY_PATHS} paths")
+    entries = committed_file_entries(root, ref, tuple(paths), literal_objects=True)
+    inspected = []
+    matches = []
+    remaining = _MAX_DISCOVERY_BYTES
+    for index, path in enumerate(paths):
+        entry = entries[path]
+        source = {"path": path, "source_ref": ref, "git_blob": entry["git_object"],
+                  "mode": entry["mode"]}
+        if entry["status"] != "REGULAR_FILE":
+            inspected.append({**source, "status": "NOT_REGULAR_FILE"})
+            continue
+        try:
+            raw = read_committed_blob(root, entry["git_object"], max_bytes=remaining)
+        except (ValueError, OSError) as exc:
+            inspected.append({**source, "status": "SOURCE_UNAVAILABLE_OR_OVER_BUDGET",
+                              "reason": str(exc)[:400]})
+            # Stop reading after an acquisition failure rather than infer coverage
+            # or keep spending an unestablished read budget.
+            for later in paths[index + 1:]:
+                inspected.append({"path": later, "source_ref": ref,
+                                  "git_blob": entries[later]["git_object"],
+                                  "mode": entries[later]["mode"], "status": "NOT_READ_AFTER_SOURCE_FAILURE"})
+            break
+        remaining -= len(raw)
+        source.update({"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)})
+        try:
+            claims, relations = _read_pack({**source, "text": raw.decode("utf-8", "strict")})
+        except (ValueError, TypeError, KeyError, AttributeError, RecursionError) as exc:
+            inspected.append({**source, "status": "INVALID_OR_UNSUPPORTED_PACK", "reason": str(exc)[:400]})
+            continue
+        inspected.append({**source, "status": "PARSED_AUTHORED_PACK"})
+        for candidate, claim in sorted(claims.items()):
+            if (candidate == condition or claim["kind"] != "opportunity"
+                    or claim.get("epistemic_status") != "hypothetical"
+                    or claim["authority_kind"] != "hypothesis"):
+                continue
+            witnesses = [{"role": _role(edge, candidate), "relation": edge}
+                         for _, edge in sorted(relations.items())
+                         if {edge["subject"], edge["object"]} == {candidate, condition}]
+            if witnesses:
+                matches.append({"source": source, "candidate": claim,
+                                "condition_record": claims.get(condition),
+                                "endpoint_status": ("PRESENT_IN_SELECTED_PACK" if condition in claims
+                                                    else "NOT_IN_SELECTED_PACK"),
+                                "roles": sorted({row["role"] for row in witnesses}),
+                                "witnesses": witnesses})
+    parsed_count = sum(row["status"] == "PARSED_AUTHORED_PACK" for row in inspected)
+    return {
+        "code": "SEMANTIC_DRAFT_CONDITION_DISCOVERY", "source_basis": "LITERAL_COMMITTED_BLOBS",
+        "source_ref": ref, "condition_id": condition, "basename_prefix": prefix,
+        "scope_status": ("PARTIAL" if parsed_count != len(paths) else
+                         "NO_MATCHING_DRAFT_PATHS" if not paths else "ALL_NOMINATED_SCOPE_PACKS_PARSED"),
+        "matched_path_count": len(paths), "parsed_pack_count": parsed_count,
+        "unassessed_path_count": len(paths) - parsed_count,
+        "source_bytes_read": _MAX_DISCOVERY_BYTES - remaining,
+        "inspected_paths": inspected, "matches": matches,
+        "active_knowledge_admitted": False, "semantic_truth_established": False,
+        "selection_performed": False, "action_authorized": False,
+        "limits": [
+            "Only direct committed artifacts/history/*-DRAFT.json paths with supported literal names and the requested basename prefix; at most 32 paths and 256 KiB of accepted blob bytes. No active index, working-tree content, proposal admission or patch rehearsal.",
+            "Matches only direct authored relations between the exact nominated condition ID and a hypothetical opportunity authored in the same parsed pack. No transitive search or cross-pack endpoint resolution. Same IDs in separate packs remain separate source witnesses.",
+            "Roles describe authored labels, not applicability or dependence. An unassessed path, empty result or missing condition record does not establish global absence. No novelty, completeness of design alternatives, ranking or feasibility judgment.",
+        ],
+    }
