@@ -48,6 +48,10 @@ This is an open developmental return, not a requirement to re-originate a settle
 
 For a concrete, optional beneficiary-facing experience, read the [actual developmental consultation on Sensemaking itself](docs/normal-use/2026-12-11-consequence-centered-development.md). It develops a real current question from accumulated evidence and permits inspection of three consequential countercases. It is authored reasoning, not a required form or a new execution route; direct conversation remains sufficient.
 
+### Develop an independent contribution before comparing interpretations
+
+For an open consequential design inquiry, a sender may provide the original question, governing commitments and decision-bearing sources before presenting a previous proposed answer. The [source-first inquiry packet](docs/normal-use/2026-12-11-evidence-first-inquiry-packet.md) is an actual Sensemaking design commission that can be used directly with a source-reading agent. It intentionally does not include the separately retained answer. Supply material contrary evidence and necessary constraints even if that makes isolation impossible; links are not delivery, source identity is not adequate interpretation, and a separate answer is not proof of independent cognition. When a later contribution is available, compare the actual arguments and develop the common object rather than requiring agreement. For ordinary faithful continuation, use the existing direct or handoff route instead. No extra software or required procedure.
+
 ### Develop your own judgment through practice
 
 If you want to work directly on an intellectual problem rather than delegate
