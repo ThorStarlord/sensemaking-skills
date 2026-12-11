@@ -36,7 +36,7 @@ from .semantic_architecture.prospective_source import (
 )
 from .semantic_architecture.prospective_stage import project_call_contract_stage
 from .semantic_architecture.source_relationships import (
-    build_changed_test_reference_set, build_committed_direct_reference_set,
+    build_changed_test_reference_set, _build_direct_reference_set_on_clean_checkout,
     build_source_relationship_set, build_candidate_source_routes, validate_candidate_route_pairs,
 )
 from .semantic_architecture.verification_plan import (
@@ -978,6 +978,20 @@ def rehearse_patch(
         # Git may retain candidate blobs in the shared object store.
         apply_options = ("--index",) if structural else ()
         _apply_git(checkout, patch, *apply_options, "--check")
+        base_focus_sources = {**before, **unchanged_focus_sources}
+        direct_base_inventories = {}
+        if include_unchanged_contract_consumers and not include_verification_plan:
+            existing_focuses = [
+                (path, symbol) for path, symbol in contract_focuses
+                if base_focus_sources[path] is not None
+            ]
+            if existing_focuses:
+                # The same verified disposable BASE is still clean here. Do
+                # not create a second checkout after mutating it. Retain only
+                # the bounded reference projection, never overlay discovery.
+                direct_base_inventories = _build_direct_reference_set_on_clean_checkout(
+                    checkout, sha, existing_focuses, limit=limit,
+                )
         _apply_git(checkout, patch, *apply_options)
         changes = changed_paths_since_indexed_ref(checkout, sha)
         if changes["paths"] != frozenset(paths) or changes["untracked"]:
@@ -1181,17 +1195,11 @@ def rehearse_patch(
         if include_unchanged_contract_consumers:
             invariant_contexts, unchanged_sources = {}, {}
             read_overlay, _ = _claim_overlay_reader(checkout, tracked)
-            base_focus_sources = {**before, **unchanged_focus_sources}
-            existing_focuses = [
-                (path, symbol) for path, symbol in contract_focuses if base_focus_sources[path] is not None
-            ]
             # Full BASE symbol views already acquired for verification also
-            # carry the needed bounded direct-call inventories. Otherwise
-            # retain the cheaper streaming direct-reference-only operation.
+            # carry the needed inventories. Otherwise reuse the bounded
+            # direct-reference projection captured before applying the patch.
             base_inventories = (
-                verification_sources if include_verification_plan else
-                build_committed_direct_reference_set(checkout, sha, existing_focuses, limit=limit)
-                if existing_focuses else {}
+                verification_sources if include_verification_plan else direct_base_inventories
             )
             for path, symbol in contract_focuses:
                 # Discover only committed BASE references; never scan the

@@ -1,4 +1,4 @@
-# Generative Developmental Consequence Synthesis — shared intellectual expertise (v1.1)
+# Generative Developmental Consequence Synthesis — shared intellectual expertise (v1.2)
 
 Develop explanatory knowledge of how accumulated accomplishments change the developmental potential of an endeavor. The object is neither its chronology nor an inventory of possible futures. It is the productive relationship through which earlier changes make a later beneficiary activity conceivable, reachable, preferable, or obsolete. This resource is identical for the logical-causal and adaptive candidates. It develops the existing GDCS/DTR resource, not a universal controller or a mandate to expand a product.
 
@@ -44,6 +44,21 @@ A materially different transfer: an earlier cache refresh preserves useful old b
 A productive return is not necessarily a cycle. An earlier accomplishment can become material for a later beneficiary activity without that activity owing a return to the earlier one. For a claimed reciprocal relationship, identify which intellectual or material result actually crosses a context, who can receive and assess it, and whether the later work depends on the contribution. Compare a missing return, an incorrect contribution and an ordinary direct route. Do not turn independently valuable formation, consultation or experimentation into an obligatory stage of autonomous development.
 
 Where different actors contribute, distinguish the authority to change a commitment, the merit of a contributed explanation or evidence, the choice of direction, and permission to act. A beneficiary can improve a diagnosis without selecting a design or changing a goal; a legitimate change of mandate can require a different action without proving a new explanatory claim. A received criticism is material for judgment, not a binding task or a vote. Greater access to shared worked interpretations may also reduce independent variation; corroboration requires evidence beyond shared source use. Consider that possible interference without presuming it occurred.
+
+## Developmental transformation of dependence
+
+Distinguish the actual accomplishment, the condition that enables it, the chosen means and the bearer of the relevant power. Reduced use of a particular mechanism can arise through four different phenomena:
+
+- **Recognized dispensability:** a better explanation reveals that the earlier means was never necessary in this scope. What changes is understanding or warrant, not necessarily the feasible activity.
+- **Functional substitution:** another means supplies the needed contribution under specified conditions. Compare the entire relevant accomplishment, actual consumers, evidence, cost and authority; equivalent local output does not establish equivalent shared operation.
+- **Transformative construction:** change the relationship or condition that creates the need for an intervention. For example, preserve the required evidence before a destructive state transition instead of reconstructing that state afterward. This can alter the organization of activity rather than merely substitute instruments.
+- **Intellectual appropriation:** a bearer can reconstruct, criticize and use a consequential distinction under changed conditions without previously necessary interpretive or procedural assistance. The appropriate resources may still be extensive. Demonstrate the relevant exercise and variation before claiming effective capability; successful software, received text, repeated conclusions and shorter procedures do not establish it.
+
+These phenomena can cooperate but are not a maturity scale. A richer shared repertoire may increase the independence of a particular actor; local independence may rely on more capable infrastructure elsewhere. Compare the dependency on a particular means, the dependence on legitimate supporting conditions, and the broader collective outcome separately. Preserve governing obligations and the original explanation even when a local carrier is dispensable. Identify an actual consumer and changed condition: what work can now be performed, what contribution remains necessary, what evidence preserves it, and which countercase would require the previous route? A reduction in setup, coordination or repeated computation is a useful product result in its own right; do not report it as intellectual maturation. Independence from one instrument is not independence from evidence, resources, other contributors or accountability.
+
+Consider also interference: retaining additional evidence earlier can lengthen its lifetime or shift work before a decision that may fail; fewer invocations can hide omitted contributions. When the earlier dependency remains necessary for other consumers, preserve that route rather than retire the capability globally. Prefer an actual consequential beneficiary accomplishment to an extra scaffold whose purpose is only to exhibit independence.
+
+The December 11 self-development case below is a scoped example of transformative rearrangement of means, not observed growth in a model's cognitive capacity. For original-source inspection use the [repository workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-11-developmental-transformation-of-dependence.md); distinguish its base, tested code and prospective interpretation. Use the previous frozen method revision for any still-open matched comparison.
 
 ## Scope, evidence and use
 
