@@ -228,6 +228,34 @@ within the beneficiary's authorized product landscape, including work with
 no DTR-specific code change. A single source-grounded continuation is not
 independent longitudinal improvement or cross-domain transfer.
 
+### Distinguish newly conceived, enabled, warranted and realized value
+
+A productive developmental return can change the conception of a valuable
+activity, its conditions of reachability, its comparative warrant, or its
+actual realization. These effects can vary independently. An already
+possible activity can become more worthwhile because the evidence or value
+criterion changed, without becoming newly feasible. Conversely an acquired
+mechanism can remove a particular receiving constraint without making the
+intended beneficiary activity worthwhile or realized. Do not treat all
+later opportunities as newly enabled by the latest construction.
+
+Use the actual prior/current condition and the direct or substitutable
+route to discriminate. In [Sensemaking's cumulative developmental consultation](../../../docs/normal-use/2026-12-11-consequence-centered-development.md),
+direct source reading could support critique of earlier JSON arguments
+before explicit historical JSON capture existed. The latter changes access
+for a constrained recipient who needs those exact originals; it does not
+perform criticism. The original two-axis argument, new integrative
+contribution and later scope correction make a subsequent developmental
+consultation better grounded, but do not prove that the transport
+mechanism was necessary for it. A new account of what is worthwhile can
+be a substantive intellectual accomplishment in its own right.
+
+Develop the specific new question or activity from the changed relation,
+and preserve the earlier actual result and its original obligations. If
+the current conclusion remains adequate or the direct path suffices, do
+not require a new method, artifact or experiment. Use the distinct
+consequences to decide, not to classify every increment.
+
 ## Construct and return consequential evidence
 
 After authorized real work, distinguish the actual outcome from expected transition and possible downstream effects. Ask:
