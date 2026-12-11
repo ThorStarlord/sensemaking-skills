@@ -7,7 +7,8 @@ over the target repository's `.sensemaking/receipts/` directory.
 It reports, mechanically and without judging meaning:
   - every receipt (session_ref, state, stop disposition, persistence);
   - receipts still `in_progress` (sessions that never finalized: possibly interrupted);
-  - open questions not resolved by any later receipt's continuity.resolves_questions;
+  - open questions without an ordinary recorded resolution, and the original question
+    and receipt witnesses for authored continuity.resolves_questions references;
   - final sessions' next responsibilities and predecessor links, plus the
     latest final session by update time (not a relevance or authority decision);
   - authored closure context for latest final candidates and any explicitly selected
@@ -221,6 +222,94 @@ def _remote_durability(records: list[dict], current_blobs: dict[str, str] | None
             "local_only_not_checked_out": [{"receipt": name} for name in not_checked_out]}
 
 
+def _question_resolution_context(sessions: list[dict]) -> tuple[list[dict], dict[str, Any]]:
+    """Retain authored question/answer pointers; never adjudicate the answer.
+
+    A reference can be useful even if receipt publication intervals overlap.
+    Review suspicious or unfinished references without hiding the question.
+    """
+    by_ref: dict[str, list[dict]] = defaultdict(list)
+    for record in sessions:
+        for ref in dict.fromkeys(record["data"]["continuity"].get("resolves_questions") or []):
+            by_ref[ref].append(record)
+
+    open_questions = []
+    referenced_questions = []
+    known_refs = set()
+    for record in sessions:
+        origin = record["data"]
+        for question in origin.get("open_questions") or []:
+            ref = f"{origin['session_ref']}#{question['id']}"
+            known_refs.add(ref)
+            item = {
+                "ref": ref,
+                "source": question["source"],
+                "blocking": question["blocking"],
+                "question": question["question"],
+                "options": [o["option"] for o in question.get("options") or []],
+                "durable_ref": question.get("durable_ref"),
+            }
+            witnesses = []
+            for resolver_record in by_ref.get(ref, []):
+                resolver = resolver_record["data"]
+                review = []
+                if resolver["session_ref"] == origin["session_ref"]:
+                    review.append("self_reference")
+                if resolver["target_repository"] != origin["target_repository"]:
+                    review.append("different_target_name")
+                if resolver["state"] != "final":
+                    review.append("resolver_not_final")
+                if (origin["created_at"] > origin["updated_at"] or
+                        resolver["created_at"] > resolver["updated_at"]):
+                    time_relation = "inconsistent_declared_interval"
+                    review.append(time_relation)
+                elif resolver["updated_at"] < origin["created_at"]:
+                    time_relation = "before_origin_creation"
+                    review.append(time_relation)
+                elif resolver["updated_at"] > origin["updated_at"]:
+                    time_relation = "after_origin_update"
+                else:
+                    time_relation = "within_origin_interval"
+                witnesses.append({
+                    "receipt": resolver_record["file"],
+                    "target_repository": resolver["target_repository"],
+                    "state": resolver["state"],
+                    "created_at": resolver["created_at"],
+                    "updated_at": resolver["updated_at"],
+                    "resumes": resolver["continuity"].get("resumes"),
+                    "declared_time_relation": time_relation,
+                    "review_reasons": review,
+                    "stop_reason": resolver["stop"]["reason"],
+                })
+            recorded = any(not witness["review_reasons"] for witness in witnesses)
+            if not recorded:
+                open_questions.append(item)
+            if witnesses:
+                referenced_questions.append({
+                    **item,
+                    "origin_receipt": record["file"],
+                    "origin_target_repository": origin["target_repository"],
+                    "origin_state": origin["state"],
+                    "origin_created_at": origin["created_at"],
+                    "origin_updated_at": origin["updated_at"],
+                    "recorded_resolution": recorded,
+                    "witnesses": witnesses,
+                })
+    return open_questions, {
+        "questions": referenced_questions,
+        "unmatched_references": [
+            {"ref": ref, "receipt": record["file"]}
+            for ref, records in sorted(by_ref.items()) if ref not in known_refs
+            for record in records
+        ],
+        "note": (
+            "Recorded references only; inspect original receipts and current authority. "
+            "Declared receipt times are not question/answer times. An open listing does not "
+            "prove a question is unanswered; a recorded resolution does not prove its warrant."
+        ),
+    }
+
+
 def summarize(receipt_dir: Path, repo_root: Path | None = None, *,
               closure_sessions: list[str] | None = None) -> dict[str, Any]:
     files = sorted(
@@ -256,24 +345,7 @@ def summarize(receipt_dir: Path, repo_root: Path | None = None, *,
     sessions.sort(key=lambda r: (r["data"]["updated_at"], r["data"]["session_ref"]))
     queries.sort(key=lambda r: (r["data"]["updated_at"], r["data"]["session_ref"]))
 
-    resolved: set[str] = set()
-    for record in sessions:
-        resolved.update(record["data"]["continuity"].get("resolves_questions") or [])
-
-    open_questions = []
-    for record in sessions:
-        data = record["data"]
-        for question in data.get("open_questions") or []:
-            qualified = f"{data['session_ref']}#{question['id']}"
-            if qualified not in resolved:
-                open_questions.append({
-                    "ref": qualified,
-                    "source": question["source"],
-                    "blocking": question["blocking"],
-                    "question": question["question"],
-                    "options": [o["option"] for o in question.get("options") or []],
-                    "durable_ref": question.get("durable_ref"),
-                })
+    open_questions, question_context = _question_resolution_context(sessions)
 
     finals = [r for r in sessions if r["data"]["state"] == "final"]
     final_sessions = [
@@ -391,6 +463,7 @@ def summarize(receipt_dir: Path, repo_root: Path | None = None, *,
         ],
         "unfinished": unfinished,
         "open_questions": open_questions,
+        "question_resolution_context": question_context,
         "next": next_step,
         "final_sessions": final_sessions,
         "latest_ties": latest_ties if len(latest_ties) > 1 else [],
@@ -427,11 +500,41 @@ def _print_text(summary: dict[str, Any]) -> None:
         )
     lines.append(f"UNFINISHED (in_progress; possibly interrupted): {len(summary['unfinished'])}")
     lines.extend(f"  {u['receipt']} (last update {u['updated_at']})" for u in summary["unfinished"])
+    question_context = summary["question_resolution_context"]
+    review_refs = {q["ref"] for q in question_context["questions"] if not q["recorded_resolution"]}
     lines.append(f"OPEN QUESTIONS: {len(summary['open_questions'])}")
     for q in summary["open_questions"]:
         flag = "BLOCKING " if q["blocking"] else ""
         lines.append(f"  {flag}{q['ref']} [{q['source']}] {q['question']}")
+        if q["ref"] in review_refs:
+            lines.append("    recorded references need inspection; see QUESTION RESOLUTION REFERENCES or JSON")
         lines.extend(f"    - option: {option}" for option in q["options"])
+    if question_context["questions"] or question_context["unmatched_references"]:
+        lines.append("QUESTION RESOLUTION REFERENCES (historical; inspect originals):")
+        lines.append(f"  {question_context['note']}")
+        questions = question_context["questions"]
+        for question in questions[:_ENTRY_LIST_LIMIT]:
+            standing = "recorded" if question["recorded_resolution"] else "review references"
+            lines.append(f"  {question['ref']} ({standing}): {question['question']}")
+            lines.append(f"    origin: {question['origin_receipt']} ({question['origin_target_repository']})")
+            witnesses = question["witnesses"]
+            for witness in witnesses[:_ENTRY_LIST_LIMIT]:
+                review = ", ".join(witness["review_reasons"]) or "none"
+                lines.append(
+                    f"    reference: {witness['receipt']} ({witness['target_repository']}; "
+                    f"{witness['state']}; {witness['declared_time_relation']}; review={review})"
+                )
+                lines.append(f"      authored stop reason: {witness['stop_reason']}")
+            if len(witnesses) > _ENTRY_LIST_LIMIT:
+                lines.append(f"    ... {len(witnesses) - _ENTRY_LIST_LIMIT} more references; see JSON")
+        if len(questions) > _ENTRY_LIST_LIMIT:
+            lines.append(f"  ... {len(questions) - _ENTRY_LIST_LIMIT} more questions; see JSON")
+        unmatched = question_context["unmatched_references"]
+        lines.append(f"  references without a question in the valid loaded receipts: {len(unmatched)}")
+        for witness in unmatched[:_ENTRY_LIST_LIMIT]:
+            lines.append(f"    {witness['receipt']} -> {witness['ref']}")
+        if len(unmatched) > _ENTRY_LIST_LIMIT:
+            lines.append(f"    ... {len(unmatched) - _ENTRY_LIST_LIMIT} more; see JSON")
     lines.append("FINAL SESSIONS (chronological; assess relevance and linked corrections):")
     for session in summary["final_sessions"]:
         predecessor = f" resumes={session['resumes']}" if session["resumes"] else ""
