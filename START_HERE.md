@@ -48,6 +48,19 @@ This is an open developmental return, not a requirement to re-originate a settle
 
 For a concrete, optional beneficiary-facing experience, read the [actual developmental consultation on Sensemaking itself](docs/normal-use/2026-12-11-consequence-centered-development.md). It develops a real current question from accumulated evidence and permits inspection of three consequential countercases. It is authored reasoning, not a required form or a new execution route; direct conversation remains sufficient.
 
+### Develop your own judgment through practice
+
+If you want to work directly on an intellectual problem rather than delegate
+it, the optional [Developmental Practice Studio](docs/normal-use/2026-12-11-developmental-practice.html)
+contains three actual Sensemaking development cases and a constructed transfer
+inquiry. Download the original HTML file from the source repository and open
+it locally in a browser. Form a judgment, inspect the reported evidence,
+consider a changed condition and revise your reasoning. No agent or package
+installation, assessment or approval is required. The page does not transmit
+or persist your notes; its local behavior is not evidence of improved
+competence. Direct discussion and source reading remain sufficient.
+This is not a prerequisite for delegating development.
+
 ## Choose the environment, not a different product
 
 - **Direct source:** the agent reads the supplied canonical files. Suitable for file-reading and repository-connected agents, including environments without a local checkout of Sensemaking. No installation or native Skill-loading claim.

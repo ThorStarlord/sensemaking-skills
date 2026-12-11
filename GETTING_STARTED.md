@@ -36,6 +36,19 @@ source pin. Use the full repository at that revision to recover material
 outside the bundled Skill tree when needed. No native loading, executable
 availability or complete offline reference closure is inferred.
 
+## Optional direct intellectual practice
+
+The [Developmental Practice Studio](docs/normal-use/2026-12-11-developmental-practice.html)
+is a self-contained, source-linked interactive experience for working on
+actual developmental decisions. Download the HTML from the full repository
+and open the original file locally; GitHub's source display is not the
+executing page. Compare initial and revised judgments, inspect historical
+observations and test a hypothetical change. This is an optional practice
+experience, not a scored course, another agent entrypoint or an owner gate.
+You can delegate an outcome without completing any case. See
+[the design and scoped verification](docs/normal-use/2026-12-11-generative-product-reconstitution.md).
+The source-first route and ordinary agent-led work remain available.
+
 ## Prerequisites
 
 For installed or CLI-assisted use:
