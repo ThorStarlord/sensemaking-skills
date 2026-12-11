@@ -99,6 +99,43 @@ survived variation. Do not mistake five sequential reports for such
 composition, or force every capability to participate. Direct reasoning
 that produces the same useful object remains valid.
 
+### Generative developmental inheritance
+
+When the returning mandate concerns a materially open direction, an earlier
+successful design can be material for a different worthwhile accomplishment,
+not just a task to resume. Distinguish governing commitments, the original
+question, its source-grounded argument and conditions, its selected conclusion,
+and the **present receiving question**. Preserve historical accountability
+without making earlier framing govern the new inquiry.
+
+For faithful continuation, recover the decisive rationale and proceed directly.
+For open development, ask what new beneficiary activity earlier accomplishments
+enable, or what different value frame warrants reconsidering an existing
+activity. Develop a credible successor or justified retention. If an earlier
+preference would anchor a genuine independent contribution, give the receiver
+governing purpose and decisive original evidence and let it develop an initial
+conception before comparing that preference, where feasible. Never suppress
+material contrary evidence, governing constraints or a necessary explanation
+to manufacture independence. Read the entire argument first when it is needed;
+independence is not established by delivery order.
+
+Compare actual conceptions and preserve what each contributes. A new criterion
+for the same experience is not necessarily a new design; a changed intended
+activity can be. Preserve consequential disagreements rather than force synthesis.
+Direct source reading suffices when material is accessible; use optional
+recall, handoff or candidate comparison only when its contribution matters.
+
+For example, accurately presenting an argument spanning separate source files
+supports faithful reconstruction. A later open mandate can use independent
+contribution boundaries to develop a different experience: contributors
+originate rival designs from common sources and subsequently develop a synthesis
+or preserve a reasoned disagreement. Correct presentation does not establish
+this experience. On a known repair retain faithful continuation; where prior
+evidence establishes a constraint, recover it immediately. Judge the transformed
+object and its conditions, not proposal counts or delivery fidelity. This is
+an optional experience, not a new handoff format, phase or claim of independent
+intellectual development.
+
 ## 1. Understand a complex endeavor
 
 **Request:** understand a repository, institution or creative system; explain

@@ -118,6 +118,8 @@ rejecting an old means, retaining a legitimate blocker, and continuing
 elsewhere. Reopen only when a material premise changes. No additional
 progress schema or mandatory report is needed.
 
+For a materially open returning mandate, use the [generative developmental inheritance experience](integrated-capability-experiences-v1.md#generative-developmental-inheritance) when earlier intellectual material can help originate a successor conception. Keep original accountability, governing constraints and the current question distinct. This complements faithful return; a different question does not itself change authority, and ordinary direct continuation remains valid.
+
 ### During and after construction
 
 Choose the intellectual approach through AMS in proportion to the decision. Consider future enablers and opportunity cost, compare material alternatives, and retain the decisive rationale where useful. Build, observe and evaluate a real product outcome when authorized. Consequential new facts, corrected assumptions, invalidated possibilities, new opportunities and method experience feed stewardship/SCL and strategic reconciliation as relevant. A minor change can leave the model unchanged; sustained absence or material staleness across substantial work merits attention even if no local task strictly required an ontology edit. Distinguish a real NO_MODEL_CHANGE from an unassessed or unauthorized knowledge responsibility.
