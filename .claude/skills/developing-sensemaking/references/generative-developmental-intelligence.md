@@ -69,6 +69,30 @@ attainment from a new instrument. The shared
 is available to both methodological organizations. Same-context source
 use is not an independent comparative result.
 
+### Critical developmental intelligence
+
+Criticism becomes generative when it transforms an explanation or design,
+not just when it evaluates an earlier result. A valid result may be
+inadequate for the present mandate because its accomplishment subject
+differs, even with the same method and broad value criterion. Distinguish
+the developing endeavor, the material from which understanding is drawn,
+the intellectual means, and what actual result is established for which
+subject. Preserve the earlier sound argument while constructing a
+separating countercase and a more powerful explanation. This complements
+generative inheritance: a recipient can develop the earlier argument
+through a discovered limit, rather than merely choose a new question or
+reject the earlier conclusion.
+
+The [actual self-target workpiece](../../../../docs/normal-use/2026-12-11-critical-development-of-sensemaking.md)
+uses the two-axis and argument-boundary drafts to explain why a detached
+target application and a genuine method-resource improvement do not
+together establish development of the intended product itself. It
+develops a new critical receiving activity and competing product futures
+without declaring either earlier design claim false. This is transferable
+situated understanding, not evidence of an independent actor's
+effectiveness. Direct source access and optional literal source capture
+are substitutable means; the critic remains responsible for meaning.
+
 ## 4. Developmental architecture: what changes the capacity to evolve?
 
 Structural architectural judgment asks how the current arrangement realizes an activity. Generative architectural judgment asks what different activity could be realized by changing the arrangement. Developmental architectural judgment asks how the arrangement changes the range, cost, independence and revisability of future worthwhile activity.
