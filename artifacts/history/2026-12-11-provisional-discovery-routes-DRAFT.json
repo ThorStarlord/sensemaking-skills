@@ -1,0 +1,86 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "hyp:indexed-condition-discovery-available",
+      "kind": "hypothesis",
+      "statement": "A receiving agent can access a compatible reviewed index containing relevant authored condition relationships.",
+      "authority_kind": "hypothesis",
+      "authority_ref": "docs/normal-use/2026-12-11-provisional-condition-contrast.md",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": ["file:src/sensemaking_skills/semantic_cli.py", "file:src/sensemaking_skills/possibility_contrast.py"]
+    },
+    {
+      "id": "hyp:original-design-operands-reachable",
+      "kind": "hypothesis",
+      "statement": "The receiving agent can identify and access the original explicitly nominated provisional design operands and relevant governing evidence.",
+      "authority_kind": "hypothesis",
+      "authority_ref": "docs/normal-use/2026-12-11-provisional-condition-contrast.md",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": ["file:src/sensemaking_skills/reentry_context.py", "file:docs/normal-use/2026-12-11-evidence-first-inquiry-packet.md"]
+    },
+    {
+      "id": "poss:index-supported-opportunity-discovery",
+      "kind": "opportunity",
+      "statement": "A returning development agent discovers previously unrecognized relevant opportunities and assumption relationships from the reviewed possibility ecology, then investigates their original sources before developing a successor design.",
+      "authority_kind": "hypothesis",
+      "authority_ref": "docs/normal-use/2026-12-11-provisional-condition-contrast.md",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": ["file:src/sensemaking_skills/semantic_cli.py", "file:src/sensemaking_skills/possibility_contrast.py"],
+      "attributes": {
+        "value_hypothesis": "Condition-led discovery across reviewed possibilities can reveal candidates the agent would not have explicitly nominated.",
+        "counterevidence": "An index can omit provisional or relevant unadmitted designs, and a matching relation does not establish present relevance."
+      }
+    },
+    {
+      "id": "poss:operand-led-provisional-design-inquiry",
+      "kind": "opportunity",
+      "statement": "A development agent compares and develops explicitly identified provisional designs directly from original committed operands, varying the question and condition roles without requiring active knowledge admission or a candidate rehearsal solely to recover their authored arguments.",
+      "authority_kind": "hypothesis",
+      "authority_ref": "docs/normal-use/2026-12-11-provisional-condition-contrast.md",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": ["file:src/sensemaking_skills/reentry_context.py", "file:docs/normal-use/2026-12-11-evidence-first-inquiry-packet.md"],
+      "attributes": {
+        "value_hypothesis": "Useful unresolved design differences can become operative intellectual material before a choice is adopted.",
+        "counterevidence": "Explicit operands do not discover unknown candidates or supply missing evidence; original source reading may suffice without the structured contrast."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:index-discovery-assumes-availability",
+      "subject": "poss:index-supported-opportunity-discovery",
+      "predicate": "references",
+      "object": "hyp:indexed-condition-discovery-available",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": ["file:src/sensemaking_skills/semantic_cli.py"],
+      "attributes": {"conceptual_relation": "assumes"}
+    },
+    {
+      "id": "rel:index-discovery-assumes-originals",
+      "subject": "poss:index-supported-opportunity-discovery",
+      "predicate": "references",
+      "object": "hyp:original-design-operands-reachable",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": ["file:src/sensemaking_skills/possibility_contrast.py"],
+      "attributes": {"conceptual_relation": "assumes"}
+    },
+    {
+      "id": "rel:operand-inquiry-origin-index-availability",
+      "subject": "poss:operand-led-provisional-design-inquiry",
+      "predicate": "derived_from",
+      "object": "hyp:indexed-condition-discovery-available",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": ["file:src/sensemaking_skills/semantic_cli.py"]
+    },
+    {
+      "id": "rel:operand-inquiry-assumes-originals",
+      "subject": "poss:operand-led-provisional-design-inquiry",
+      "predicate": "references",
+      "object": "hyp:original-design-operands-reachable",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": ["file:src/sensemaking_skills/reentry_context.py"],
+      "attributes": {"conceptual_relation": "assumes"}
+    }
+  ]
+}

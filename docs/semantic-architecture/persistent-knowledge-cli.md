@@ -1263,6 +1263,24 @@ scenarios, select a direction or authorize construction. A scenario is a
 hypothetical retention or negation, not evidence that an assumption is true or
 false. The agent authors scenarios and interprets the result.
 
+### Provisional design condition contrast
+
+Use the optional `semantic possibility draft-condition-contrast` operation when two original provisional designs are already nominated, but their different relationships to a condition matter before admission or implementation. It reads explicitly selected committed historical JSON packs via the existing literal source capture, not a reviewed index or a hypothetical patch.
+
+```bash
+REF=$(git rev-parse HEAD)
+DRAFT="$REF:artifacts/history/2026-12-11-provisional-discovery-routes-DRAFT.json"
+sensemaking-skills semantic possibility draft-condition-contrast --repo . \
+  --draft-a "$DRAFT" --candidate-a poss:index-supported-opportunity-discovery \
+  --draft-b "$DRAFT" --candidate-b poss:operand-led-provisional-design-inquiry \
+  --condition hyp:indexed-condition-discovery-available \
+  --condition hyp:original-design-operands-reachable --json
+```
+
+The two operands are distinct (full commit:historical JSON path, hypothetical opportunity ID) pairs; they may name distinct designs in the same pack or versions at different revisions. Nominate 1–8 distinct condition IDs other than the candidates. Only literal regular committed historical JSON sources are read, up to 128 KiB combined; there are per-pack bounds of 128 claims and 256 relations. Working source bytes are not read. Authored records are parsed with duplicate-key and nonfinite-JSON refusal, not admitted or fully preflighted. Each side preserves the original Git blob, SHA-256, commit, candidate, nominated endpoint record when present and exact direct relation witnesses. An outgoing `derived_from` is an origin; only outgoing `references` with `conceptual_relation=assumes` is an explicit assumption. Incoming and other relations remain distinct; the reported role describes an authored label, not assessed operative standing. Empty roles on both sides yield `NO_VISIBLE_ROLE_EITHER_SIDE`; a missing endpoint yields `NOT_ASSESSED` for record comparison. Equal roles or parsed fields do not establish common referent, truth, applicability or feasibility.
+
+This differs from indexed possibility discovery and scenario contrast: it does not discover other candidates, evaluate held/negated scenarios, inspect omitted packs, verify evidence references, select or admit a design. For a readily inspectable pair direct original reading is sufficient. Use the [worked design inquiry](../normal-use/2026-12-11-provisional-condition-contrast.md) to see the distinct beneficiary activity and its limits.
+
 ### Possibility synthesis producer
 
 After an agent inspects a goal-family ecology and forms a genuinely new
