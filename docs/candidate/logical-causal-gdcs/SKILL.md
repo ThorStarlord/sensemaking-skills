@@ -1,0 +1,23 @@
+---
+name: logical-causal-gdcs
+description: Develop generative developmental consequence synthesis through explicit necessary intellectual accomplishments. Use for an expressly commissioned logical-causal GDCS inquiry, cumulative consequences of multiple accomplishments, productive interactions, transformed developmental potential and materially different futures for a software product or other endeavor. Use the shared expertise for matched comparison with Adaptive GDCS. Not a chronology, generic feature exploration, autonomous construction mandate or automatic controller.
+---
+
+# Logical-Causal GDCS (candidate v1)
+
+Develop an independently useful explanation of how accumulated developmental consequences interact and transform an endeavor's developmental potential. Read [shared GDCS expertise](../gdcs-expertise.md), using its actual explanatory and generative operations. Recover the named target, current revision or evidence boundary, intended beneficiary outcome, governing commitments, and granted authority. Use supplied original sources or the appropriate connected repository/file tools; inspect decisive receiving mechanisms, not merely summaries. Sensemaking is an initial practice target, not the domain boundary. Keep the shared substantive expertise identical across the two candidates. Neither candidate is a public controller, planner, authorization or a product-development compound method.
+
+## Constitutive intellectual results
+
+For a broad GDCS commission accomplish all six results. Their dependency is intellectual, not a rigid order of tool calls. Reuse adequate results after checking scope, sources and applicability; revisit them when later work exposes a deficiency. Do not adaptively waive an essential contribution. Narrow explicitly bounded questions to their necessary results; do not force the whole product landscape onto a local explanation.
+
+1. **Developmental reconstruction.** Recover actual earlier and current accomplishments, original purposes, observed effects and remaining obligations. Distinguish operative source and beneficiary activity from capability labels and later interpretations. This supplies the actual objects for consequence inquiry.
+2. **Consequential understanding.** Explain the changes in relevant conditions, activities, value and possible action. Discriminate conceived, enabled, warranted and realized effects, including negative or displaced constraints. This supplies the meaningful variables for composition.
+3. **Productive relationship discovery.** Trace actual result-to-receiver relations. Compare complementarity, substitution, interference and reconstitution, with removal or substitution countercases and credible direct routes. Distinguish intellectual ancestry from functional necessity. This supplies the causal and constitutive material for synthesis.
+4. **Cumulative consequence synthesis.** Construct the explanatory whole: what can now be understood, done or valued differently because of these relationships? Explain how the joint condition or intellectual material differs from individual effects; develop meaningful counterevidence and limitations. Do not merely aggregate consequences. This is the central accomplishment and supplies generative material for new objectives.
+5. **Generative opportunity formation.** Develop new worthwhile objectives from the synthesis, including simplification or a different locus of value. Preserve earlier useful results and open obligations. If no new objective is warranted, explain the substantive reason rather than manufacture one.
+6. **Developmental possibility landscape.** Develop materially different beneficiary activities, arrangements, necessary/substitutable conditions, consequences and credible retention alternatives; assess relevant coverage. Use the formed objectives and decisive relationships, not a feature list. Return a discriminating landscape without premature convergence.
+
+## Completion
+
+Return substantive explanations, their source identities and actual/counterfactual conditions, the relationships exchanged between results, new objectives and developed alternatives, unassessed scope and what could revise the account. Do not equate six headings with six accomplishments. A missing premise is a limit, not permission to skip the necessary explanation. A read-only intellectual inquiry may be complete without ranking, selecting, building, packaging another Skill or modifying durable state. Downstream product-design and construction methods can consume the result under separate authority. Do not claim independent improvement or matched comparison from same-context practice.
