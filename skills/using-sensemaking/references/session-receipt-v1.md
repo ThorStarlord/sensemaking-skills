@@ -176,6 +176,22 @@ Then:
    acting. Apply the question ratchet: repository evidence first, then the
    owner. When answered, list it in your receipt's
    `continuity.resolves_questions` as `<session_ref>#Q-<n>`.
+   The reader's **QUESTION RESOLUTION REFERENCES** (`question_resolution_context`
+   in JSON) retains the original question and the matching receipt names,
+   target names, declared recording intervals, state, predecessor and authored
+   stop reason. A distinct final receipt naming the same target can record an
+   answer even when its update falls within the originating receipt's interval;
+   receipt timestamps are not question/answer timestamps. Self-references,
+   differing target names, non-final resolvers and inconsistent or apparently
+   pre-origin recording intervals remain visible for inspection rather than
+   silently removing the question from OPEN QUESTIONS. A matching ordinary
+   recorded reference removes it from that list, not from the original history.
+   Unmatched references mean the question was not found in the valid loaded
+   receipts. Text previews are bounded; JSON preserves the full projection.
+   Inspect the original question, resolver and current sources before relying
+   on an answer or asking the owner again. A recorded reference is not proof
+   of a correct answer, authority, current applicability or closure; a review
+   reference or open listing is not proof that the question was unanswered.
 3. **NEXT**: the final session with the latest `updated_at` is a *defeasible*
    starting point (Section 3 inherited-responsibility backstop), not an
    instruction. The reader lists final sessions with their timestamps,

@@ -218,6 +218,81 @@ def test_summarizer_tracks_open_questions_tombstones_and_repeated_misses(tmp_pat
     assert summary["next"]["from_session"] == "2026-10-26-fixture-resolution"
 
 
+@pytest.mark.parametrize("case,updated,expected_time,review", [
+    ("later", "2026-10-24T10:00:00Z", "after_origin_update", []),
+    ("overlap", "2026-10-24T09:15:00Z", "within_origin_interval", []),
+    ("tie", "2026-10-24T09:30:00Z", "within_origin_interval", []),
+    ("earlier", "2026-10-24T08:55:00Z", "before_origin_creation", ["before_origin_creation"]),
+    ("other_target", "2026-10-24T10:00:00Z", "after_origin_update", ["different_target_name"]),
+    ("unfinished", "2026-10-24T10:00:00Z", "after_origin_update", ["resolver_not_final"]),
+    ("inconsistent", "2026-10-24T10:00:00Z", "inconsistent_declared_interval", ["inconsistent_declared_interval"]),
+])
+def test_question_resolution_context_preserves_witness_and_boundaries(
+    tmp_path: Path, case: str, updated: str, expected_time: str, review: list[str],
+):
+    receipts = tmp_path / ".sensemaking" / "receipts"
+    origin = _fixture_body("session-final-owner-stop.md")
+    origin_path = _write_receipt(receipts, origin, "session")
+    ref = f"{origin['session_ref']}#Q-1"
+    if case == "unfinished":
+        resolver = _fixture_body("session-in-progress.md")
+    else:
+        resolver = _fixture_body("session-final-owner-stop.md")
+        resolver.update(open_questions=[], findings=[])
+        resolver["stop"] = {"disposition": "GOAL_SATISFIED", "reason": "Recorded an answer."}
+        resolver["next"] = {"warranted_responsibility": None, "blocked_on": []}
+    resolver.update(session_ref="2026-10-24-fixture-resolution", created_at=updated, updated_at=updated)
+    resolver["continuity"]["resumes"] = origin["session_ref"]
+    resolver["continuity"]["resolves_questions"] = [ref, ref, "2026-10-23-absent#Q-1"]
+    if case == "other_target":
+        resolver["target_repository"] = "other/app"
+    if case == "inconsistent":
+        resolver["created_at"] = "2026-10-24T10:01:00Z"
+    resolver_path = _write_receipt(receipts, resolver, "session")
+
+    result = _run(str(SCRIPTS / "summarize-receipts.py"), "--repo", str(tmp_path), "--json")
+    assert result.returncode == 0, result.stdout
+    summary = json.loads(result.stdout)
+    assert summary["invalid"] == []
+    assert [q["ref"] for q in summary["open_questions"]] == ([ref] if review else [])
+    context = summary["question_resolution_context"]
+    assert len(context["questions"]) == 1
+    question = context["questions"][0]
+    assert question["ref"] == ref
+    assert question["origin_receipt"] == origin_path.name
+    assert question["question"] == origin["open_questions"][0]["question"]
+    assert question["recorded_resolution"] is (not review)
+    assert len(question["witnesses"]) == 1
+    witness = question["witnesses"][0]
+    assert witness["receipt"] == resolver_path.name
+    assert witness["declared_time_relation"] == expected_time
+    assert witness["review_reasons"] == review
+    assert witness["stop_reason"] == resolver["stop"]["reason"]
+    assert context["unmatched_references"] == [
+        {"ref": "2026-10-23-absent#Q-1", "receipt": resolver_path.name}
+    ]
+    rendered = _run(str(SCRIPTS / "summarize-receipts.py"), "--repo", str(tmp_path))
+    assert rendered.returncode == 0
+    assert "QUESTION RESOLUTION REFERENCES" in rendered.stdout
+    assert resolver_path.name in rendered.stdout and origin_path.name in rendered.stdout
+    assert expected_time in rendered.stdout
+    assert ("recorded references need inspection" in rendered.stdout) is bool(review)
+    rendered.stdout.encode("ascii")
+
+
+def test_question_resolution_self_reference_does_not_hide_question(tmp_path: Path):
+    origin = _fixture_body("session-final-owner-stop.md")
+    ref = f"{origin['session_ref']}#Q-1"
+    origin["continuity"]["resolves_questions"] = [ref]
+    _write_receipt(tmp_path, origin, "session")
+    summary = summarizer.summarize(tmp_path)
+    assert summary["invalid"] == []
+    assert [q["ref"] for q in summary["open_questions"]] == [ref]
+    question = summary["question_resolution_context"]["questions"][0]
+    assert question["recorded_resolution"] is False
+    assert question["witnesses"][0]["review_reasons"] == ["self_reference"]
+
+
 def test_summarizer_reports_invalid_receipts_and_exit_code(tmp_path: Path):
     receipts = tmp_path / ".sensemaking" / "receipts"
     data = _fixture_body("session-final-owner-stop.md")
