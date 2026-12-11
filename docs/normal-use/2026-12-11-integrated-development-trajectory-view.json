@@ -1,0 +1,260 @@
+{
+  "view_version": 1,
+  "repository": "ThorStarlord/sensemaking-skills",
+  "target_ref": "0d7f07b1f9af6188b9a39e3caf08845ecd6a3791",
+  "indexed_ref": null,
+  "assessed_ref": null,
+  "question": "How should Sensemaking support sustained autonomous product development when later consultation cannot be assumed?",
+  "focus_ref": "goal:coherent-product-realization",
+  "provenance": "CURATED_SOURCE_ONLY",
+  "source_scope": [
+    "Two original detached drafts plus four explicitly nominated records and one relation from committed product/possibility packs at the stated revision. This is not an indexed snapshot."
+  ],
+  "explicit_limits": [
+    "Original historical draft blobs verified locally: 0fa39d6e1d23cfa687f8dbcd6c75f2b811434491, c6e721804bb9a9f2d7d7b4608507e94851bbc91f.",
+    "The selected active-pack records were read via the GitHub connector at the stated revision. Complete active packs and index were not materialized or checked locally.",
+    "The original condition relation in the November draft has attributes.conceptual_relation=assumes; the December draft instead uses derived_from. The view displays projected role labels, not the full authored attributes. Inspect the original files.",
+    "Original predictions are hypothetical. No assumption that later consultation is unavailable, that either design is selected, or that current practice has improved."
+  ],
+  "nodes": [
+    {
+      "id": "poss:prospective-value-commitment",
+      "kind": "opportunity",
+      "label": "When an agent forms a consequential new product possibility, it can preserve the intended beneficiary effect and its evaluation frame as a linked, source-attributed prospective hypothesis in the same unreviewed synthesis proposal. A later agent can use the original criterion, comparison and reversal conditions when assessing outcomes and reconsidering value.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-27-prospective-value-commitment-synthesis.json",
+      "source_ref": "file:artifacts/history/2026-11-27-prospective-value-commitment-DRAFT.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-value-commitment-synthesis.json",
+        "file:artifacts/history/2026-11-27-possibility-value-feedback.md",
+        "file:docs/normal-use/2026-11-25-prospective-decision-rehearsal.md",
+        "file:artifacts/history/2026-11-27-detached-possibility-stewardship-synthesis.json",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:docs/semantic-architecture/possibility-assessment-ontology.md",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "establishment": "SOURCE_DECLARED"
+    },
+    {
+      "id": "conseq:prospective-value-commitment-value",
+      "kind": "hypothesis",
+      "label": "A later agent considering a genuinely consequential newly synthesized possibility can recover its original expected effect and evaluation frame through the existing value-feedback path without a separate retrospective conversion of the original prose to a consequence claim.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-11-27-prospective-value-commitment-synthesis.json",
+      "source_ref": "file:artifacts/history/2026-11-27-prospective-value-commitment-DRAFT.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-value-commitment-synthesis.json",
+        "file:artifacts/history/2026-11-27-possibility-value-feedback.md",
+        "file:docs/normal-use/2026-11-25-prospective-decision-rehearsal.md",
+        "file:artifacts/history/2026-11-27-detached-possibility-stewardship-synthesis.json",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:docs/semantic-architecture/possibility-assessment-ontology.md",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "establishment": "SOURCE_DECLARED"
+    },
+    {
+      "id": "poss:condition-origin-product-design-inquiry",
+      "kind": "opportunity",
+      "label": "A development agent can begin from an exact authored condition that limits an intended product accomplishment, develop a materially different design relationship, and retain the condition as an intellectual origin separately from conditions the proposed design still assumes. A returning agent can recover those explicit roles and the original design basis from the same condition.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+      "source_ref": "file:artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+        "file:.sensemaking/knowledge/possibilities.json",
+        "file:.sensemaking/knowledge/product.json",
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "establishment": "SOURCE_DECLARED"
+    },
+    {
+      "id": "conseq:condition-origin-product-design-inquiry-value",
+      "kind": "hypothesis",
+      "label": "Agents can retain and revisit transformed product possibilities from the actual conditions that inspired them, without inventing an earlier candidate or falsely asserting an assumption.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+      "source_ref": "file:artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+        "file:.sensemaking/knowledge/possibilities.json",
+        "file:.sensemaking/knowledge/product.json",
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "establishment": "SOURCE_DECLARED"
+    },
+    {
+      "id": "hyp:later-sessions-consult-knowledge",
+      "kind": "hypothesis",
+      "label": "Separately started later sessions will query reviewed knowledge when it is relevant.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "artifacts/history/2026-10-23-strategic-repository-analysis.md",
+      "source_ref": "file:.sensemaking/knowledge/possibilities.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-10-23-strategic-repository-analysis.md:line:201"
+      ],
+      "establishment": "SOURCE_DECLARED"
+    },
+    {
+      "id": "goal:coherent-product-realization",
+      "kind": "goal",
+      "label": "Intended bounded realization of Sensemaking as an integrated, usable Long-Horizon Adaptive Strategic Development system for software products, with domain-general foundations and explicit unequal domain maturity. This is an intended product state, not an achieved one; construction completeness, practical realization and independent qualification are separate levels.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-model.md",
+      "source_ref": "file:.sensemaking/knowledge/product.json",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "establishment": "SOURCE_DECLARED"
+    },
+    {
+      "id": "goal:r5-sustained-strategic-realization",
+      "kind": "goal",
+      "label": "R5 sustained strategic realization: a real mandate advances through successive warranted responsibilities and genuine returns, with the remaining difference and stop reconstructible.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-model.md",
+      "source_ref": "file:.sensemaking/knowledge/product.json",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ],
+      "establishment": "SOURCE_DECLARED"
+    },
+    {
+      "id": "goal:b3-sustained-development-and-return",
+      "kind": "goal",
+      "label": "B3 sustained development and intellectual return: a later context reconstructs direction, checks knowledge and re-warrants work, with conditional learning (R4-R6). B1-B4 are interdependent product states, not a fixed phase sequence.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "docs/sensemaking-product-realization-roadmap.md",
+      "source_ref": "file:.sensemaking/knowledge/product.json",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-roadmap.md"
+      ],
+      "establishment": "SOURCE_DECLARED"
+    }
+  ],
+  "edges": [
+    {
+      "id": "rel:possibility-prospective-value-commitment-assumes-2",
+      "subject": "poss:prospective-value-commitment",
+      "object": "hyp:later-sessions-consult-knowledge",
+      "predicate": "references",
+      "role": "CONTEXT_ONLY",
+      "establishment": "SOURCE_DECLARED",
+      "epistemic_status": "hypothetical",
+      "source_ref": "file:artifacts/history/2026-11-27-prospective-value-commitment-DRAFT.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-value-commitment-synthesis.json",
+        "file:artifacts/history/2026-11-27-possibility-value-feedback.md",
+        "file:docs/normal-use/2026-11-25-prospective-decision-rehearsal.md",
+        "file:artifacts/history/2026-11-27-detached-possibility-stewardship-synthesis.json",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:docs/semantic-architecture/possibility-assessment-ontology.md",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "scenario_only": false
+    },
+    {
+      "id": "rel:possibility-prospective-value-commitment-value-prediction",
+      "subject": "conseq:prospective-value-commitment-value",
+      "object": "poss:prospective-value-commitment",
+      "predicate": "references",
+      "role": "CONTEXT_ONLY",
+      "establishment": "SOURCE_DECLARED",
+      "epistemic_status": "hypothetical",
+      "source_ref": "file:artifacts/history/2026-11-27-prospective-value-commitment-DRAFT.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-11-27-prospective-value-commitment-synthesis.json",
+        "file:artifacts/history/2026-11-27-possibility-value-feedback.md",
+        "file:docs/normal-use/2026-11-25-prospective-decision-rehearsal.md",
+        "file:artifacts/history/2026-11-27-detached-possibility-stewardship-synthesis.json",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:docs/semantic-architecture/possibility-assessment-ontology.md",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "scenario_only": false
+    },
+    {
+      "id": "rel:possibility-condition-origin-product-design-inquiry-derived-from-condition-1",
+      "subject": "poss:condition-origin-product-design-inquiry",
+      "object": "hyp:later-sessions-consult-knowledge",
+      "predicate": "derived_from",
+      "role": "UNKNOWN",
+      "establishment": "SOURCE_DECLARED",
+      "epistemic_status": "hypothetical",
+      "source_ref": "file:artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+        "file:.sensemaking/knowledge/possibilities.json",
+        "file:.sensemaking/knowledge/product.json",
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "scenario_only": false
+    },
+    {
+      "id": "rel:possibility-condition-origin-product-design-inquiry-value-prediction",
+      "subject": "conseq:condition-origin-product-design-inquiry-value",
+      "object": "poss:condition-origin-product-design-inquiry",
+      "predicate": "references",
+      "role": "CONTEXT_ONLY",
+      "establishment": "SOURCE_DECLARED",
+      "epistemic_status": "hypothetical",
+      "source_ref": "file:artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json",
+      "evidence_refs": [
+        "file:artifacts/history/2026-12-07-condition-origin-product-design-synthesis.json",
+        "file:.sensemaking/knowledge/possibilities.json",
+        "file:.sensemaking/knowledge/product.json",
+        "file:artifacts/history/2026-11-29-explicit-claim-continuity.md",
+        "file:src/sensemaking_skills/possibility_synthesis.py",
+        "file:src/sensemaking_skills/semantic_architecture/knowledge_architecture.py",
+        "file:docs/adr/0038-long-horizon-adaptive-strategic-development.md"
+      ],
+      "scenario_only": false
+    },
+    {
+      "id": "rel:r5-sustained-strategic-realization-serves-coherent-realization",
+      "subject": "goal:r5-sustained-strategic-realization",
+      "object": "goal:coherent-product-realization",
+      "predicate": "serves_goal",
+      "role": "UNKNOWN",
+      "establishment": "SOURCE_DECLARED",
+      "epistemic_status": "NOT_ASSESSED",
+      "source_ref": "file:.sensemaking/knowledge/product.json",
+      "evidence_refs": [
+        "file:docs/sensemaking-product-realization-model.md"
+      ],
+      "scenario_only": false
+    }
+  ],
+  "comparisons": [],
+  "scenarios": [],
+  "coverage": {
+    "omitted_nodes": 0,
+    "omitted_edges": 9,
+    "source_truncated": true,
+    "truncated": true,
+    "unassessed": [
+      "The rest of both active packs and their graph relations were not selected. The node count covers only nominated records and is not an absence claim.",
+      "Draft relations to unnominated endpoints omitted; counts cover the two exact detached source packs only."
+    ]
+  },
+  "semantic_truth_established": false,
+  "action_authorized": false
+}

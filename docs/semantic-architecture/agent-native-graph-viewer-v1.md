@@ -101,6 +101,28 @@ optional secondary inspection experience; the primary agent can read those
 same sources directly. See the later [integrated product design workpiece](../normal-use/2026-12-07-integrated-product-design-intelligence.md)
 for the exact source and evidence boundary of this development.
 
+### Develop and exchange provisional product designs
+
+The optional Developmental Design Workspace in the existing rendered graph supports
+two draft arguments about one beneficiary outcome. Nominate the selected record
+or directed relationship for either draft, describe each arrangement, conditions,
+countercase and value criterion, and retain the outstanding obligations and open
+question. Up to six material witnesses per draft; bounded evidence and scope
+omissions are disclosed. The projected role is not a causal or necessity judgment.
+
+Prepare a comparison commission with separate drafts and pins, or a source-first
+inquiry with the deduplicated combined material and shared question, without draft
+wording and assignments. Make the latter question self-contained; selected
+original sources or the question can still disclose earlier interpretations.
+Neither mode establishes independence, completeness, authority or a selection.
+Review the generated text before copying; edits and scenario changes invalidate
+the prepared design commission. Drafts remain transient in the local page.
+No automatic sending or persistence. Ordinary source reasoning and the original
+graph follow-up remain sufficient and this workspace is not a required owner gate.
+
+See the [actual source-grounded trajectory and exercise](../normal-use/2026-12-11-integrated-developmental-agency.md)
+and its [curated renderable view](../normal-use/2026-12-11-integrated-development-trajectory-view.json).
+
 ## 5. Original source and epistemic safety rules
 
 - `source_ref` / `evidence_refs` are presented as **text**, not constructed remote URLs. Inspect original source at the relevant exact revision. A valid link is not proof of its content's correctness.

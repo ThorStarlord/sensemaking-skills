@@ -65,6 +65,10 @@ or persist your notes; its local behavior is not evidence of improved
 competence. Direct discussion and source reading remain sufficient.
 This is not a prerequisite for delegating development.
 
+### Develop and exchange rival product designs
+
+When the graphical view is useful, its optional [Developmental Design Workspace](docs/semantic-architecture/agent-native-graph-viewer-v1.md#develop-and-exchange-provisional-product-designs) lets you develop two evidence-bearing alternatives around a shared intended accomplishment, and prepare a comparison or source-first commission for an agent. A [worked Sensemaking case](docs/normal-use/2026-12-11-integrated-developmental-agency.md) includes a renderable curated view. Direct conversation remains sufficient; the workspace neither selects a route nor grants authority, and no owner participation is required for ordinary delegated development.
+
 ## Choose the environment, not a different product
 
 - **Direct source:** the agent reads the supplied canonical files. Suitable for file-reading and repository-connected agents, including environments without a local checkout of Sensemaking. No installation or native Skill-loading claim.
