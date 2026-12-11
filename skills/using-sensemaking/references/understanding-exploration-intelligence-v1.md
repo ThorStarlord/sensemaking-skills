@@ -69,6 +69,38 @@ Construct one actual current journey and derive rival journeys by changing the l
 
 Example: a first-use handoff can deliver the same exact selected sources to an agent asked for a bounded explanation or for a repository-wide possibility landscape. Delivery scope does not determine commission scope. A stronger prompt can retain selected evidence as a starting point without treating it as the boundary of the question. A different beneficiary experience is commissioning understanding alone as a complete result, rather than necessarily producing a next engineering task. An automatic task classifier is a rival arrangement, but not needed when the owner can state the intended result and the agent can interpret it. Apply this discrimination to the actual source entrypoint, not to every routine fix.
 
+### Develop the subject of the accomplishment through criticism
+
+When an earlier result is valid but seems not to answer the present
+mandate, distinguish the **endeavor being developed**, the material used
+to understand it, the method that transforms that material, and the
+subject and scope of the actual accomplishment. Product design identity,
+evaluation criterion, receiving question and accomplishment subject can
+vary independently. A method exercised on one target can be useful
+evidence about that scoped exercise without realizing another target's
+intended outcome. The fact that a change was committed in the method
+repository does not make the primary application object that repository's
+own product.
+
+Use the mismatch as generative material. Reconstruct the strongest sound
+prior argument; develop a separating case in which its result and the
+currently desired accomplishment vary independently. Identify the
+unsupported transfer or missing relation, not a presumed private cause.
+Then construct a better explanation, changed beneficiary activity or
+justified retention. Preserve what remains valid and its original scope.
+For a settled local repair, direct correction can suffice; do not require
+new conception or a separate critique artifact. A useful counterexample
+can develop an existing intellectual object without refuting its sound
+local claims.
+
+The [actual Sensemaking self-development case](../../../docs/normal-use/2026-12-11-critical-development-of-sensemaking.md)
+develops this distinction from two original design arguments and a
+concrete owner correction: a valuable Atlas candidate plus a Sensemaking
+method improvement did not constitute the requested development of
+Sensemaking itself. The distinction produced a different question and
+critical developmental experience. Exact source delivery, whether direct
+or explicitly nominated, can support criticism but does not perform it.
+
 ## 4. Productive composition and coverage
 
 The unit of integrated work is a shared intellectual object, not a procession of reports. Understanding supplies meaningful variables, conditions and invariants to exploration. Exploration supplies counterfactual cases and alternative arrangements that can refine understanding. Design consumes both to define a beneficiary experience and its realizing relationships. Strategy consumes designs and conditions to develop credible transitions; construction exposes actual constraints and new possibilities. Revisit the contributing account when its consuming activity exposes a material error. Carry the original purpose and evidence, not just the preceding task.

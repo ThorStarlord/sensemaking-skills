@@ -145,3 +145,55 @@ def test_ordinary_unmodified_literal_handoff(repository, tmp_path):
     assert payload["continuity"]["selected_sources"]["documents"][0]["text"] == "# Original evidence\n"
     assert payload["target"]["git"]["head"] == target
     assert git(root, "status", "--porcelain") == ""
+
+
+def test_literal_historical_json_is_original_evidence_not_knowledge(repository, tmp_path):
+    root, base, _, _ = repository
+    draft_path = "artifacts/history/argument-DRAFT.json"
+    draft = root / draft_path
+    draft.parent.mkdir(parents=True)
+    # Exact CRLF bytes distinguish original capture from a parsed/re-serialized draft.
+    raw = b'{"claims":[{"id":"hyp:provisional","epistemic_status":"hypothetical"}]}\r\n'
+    git(root, "config", "core.autocrlf", "false")
+    draft.write_bytes(raw)
+    git(root, "add", draft_path)
+    git(root, "commit", "-qm", "retain original argument")
+    revision = git(root, "rev-parse", "HEAD")
+    original = git(root, "rev-parse", f"{revision}:{draft_path}")
+    replacement = subprocess.check_output(
+        ["git", "-C", str(root), "hash-object", "-w", "--stdin"],
+        input=b'{"claims":[]}',
+    ).decode("ascii").strip()
+    git(root, "replace", original, replacement)
+    draft.write_bytes(b"uncommitted draft")
+
+    result = handoff(
+        root, tmp_path, "--resume-source", f"{base}:README.md",
+        "--resume-source", f"{revision}:{draft_path}",
+    )
+    assert result.exit_code == 0, result.output
+    payload = json.loads(result.output)
+    selected = payload["continuity"]["selected_sources"]
+    first, second = selected["documents"]
+    assert first["text"] == "# Original evidence\n"
+    assert second["source_ref"] == revision and second["git_blob"] == original
+    assert second["text"].encode("utf-8") == raw
+    assert second["sha256"] == hashlib.sha256(raw).hexdigest()
+    assert second["bytes"] == len(raw)
+    assert selected["total_bytes"] == len(raw) + len(first["text"].encode("utf-8"))
+    assert not selected["semantic_truth_established"] and not selected["action_authorized"]
+    assert [row["claim"]["id"] for row in payload["continuity"]["selected_claims"]] == ["lesson:continuity"]
+    written = json.loads((tmp_path / "out/handoff.json").read_text(encoding="utf-8"))
+    assert written["continuity"]["selected_sources"] == selected
+    markdown = (tmp_path / "out/handoff.md").read_text(encoding="utf-8")
+    assert draft_path in markdown and "hyp:provisional" in markdown
+    assert "unparsed source text" in markdown
+    assert draft.read_bytes() == b"uncommitted draft"
+
+    # Historical JSON is a narrow explicit source class; reviewed packs retain
+    # their separate --resume-claim path and no arbitrary JSON scope is admitted.
+    rejected = handoff(root, tmp_path, "--resume-source", f"{revision}:{PACK}")
+    assert rejected.exit_code != 0 and "artifacts/history JSON path" in rejected.output
+    rejected = handoff(root, tmp_path, "--resume-source", f"{revision}:artifacts/history/../../{PACK}")
+    assert rejected.exit_code != 0 and "literal relative" in rejected.output
+    assert json.loads((tmp_path / "out/handoff.json").read_text(encoding="utf-8")) == written

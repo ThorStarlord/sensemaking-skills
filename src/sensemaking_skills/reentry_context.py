@@ -3,9 +3,10 @@
 Only explicitly selected receipts, committed pack claims and source documents are opened.
 Inventories describe working-tree paths, not a committed snapshot, relevance,
 authority or semantic adequacy.
-Detached proposals and historical JSON records are path hints only: neither
-review nor pending work is inferred. The canonical validator owns receipt
-validity. No implicit history-wide content scan.
+Unselected detached proposals and historical JSON records are path hints only;
+neither review nor pending work is inferred. Explicitly nominated historical
+JSON is raw original source evidence, not validation or knowledge admission.
+The canonical validator owns receipt validity. No implicit history-wide content scan.
 """
 from __future__ import annotations
 
@@ -424,7 +425,7 @@ _MAX_SOURCE_DOCUMENT_BYTES = 128 * 1024
 
 
 def selected_committed_sources(target: Path, addresses: tuple[str, ...]) -> dict[str, Any]:
-    """Capture explicitly nominated original UTF-8 Markdown at literal commits.
+    """Capture nominated original Markdown or historical JSON at literal commits.
 
     No working-tree source, checkout conversion, automatic retrieval, semantic
     validation or authority. Refuse an incomplete requested capture.
@@ -443,11 +444,16 @@ def selected_committed_sources(target: Path, addresses: tuple[str, ...]) -> dict
     nominations: list[tuple[str, str]] = []
     for address in addresses:
         revision, sep, path = address.partition(":")
+        # Historical JSON is original authored material, not a selected or
+        # admitted knowledge record. Do not parse or infer standing from it.
+        supported_path = path.endswith(".md") or (
+            path.startswith("artifacts/history/") and path.endswith(".json")
+        )
         if (not sep or not re.fullmatch(r"[0-9a-f]{40}", revision)
-                or not path.endswith(".md") or len(path) > 240
+                or not supported_path or len(path) > 240
                 or any(part in (".", "..") or not re.fullmatch(r"[A-Za-z0-9_.-]+", part)
                        for part in path.split("/"))):
-            raise ValueError("resume-source must name a full lowercase commit ID and literal relative Markdown path")
+            raise ValueError("resume-source must name a full lowercase commit ID and literal relative Markdown path or artifacts/history JSON path")
         nominations.append((revision, path))
 
     documents: list[dict[str, Any]] = []
@@ -477,8 +483,9 @@ def selected_committed_sources(target: Path, addresses: tuple[str, ...]) -> dict
         "relevance_established": False, "semantic_truth_established": False,
         "action_authorized": False,
         "limits": [
-            "Only explicitly nominated regular committed Markdown blobs are included; no working-tree bytes, checkout conversion, ancestry/currentness or dependency closure.",
+            "Only explicitly nominated regular committed Markdown or artifacts/history JSON blobs are included; no working-tree bytes, checkout conversion, ancestry/currentness or dependency closure.",
             "Captured text is original evidence, not a governing instruction or a verified claim. A historical source can be wrong, incomplete or superseded.",
+            "Historical JSON is unparsed source text, not validated JSON, selected knowledge, or knowledge admission.",
             "Read relevant omitted and current sources before relying on a decision. Keep the output local unless the selected content is authorized for sharing.",
         ],
     }
