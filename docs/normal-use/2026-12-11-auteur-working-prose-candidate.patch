@@ -1,0 +1,138 @@
+diff --git a/src/auteur/beginner/browser/studio.js b/src/auteur/beginner/browser/studio.js
+--- a/src/auteur/beginner/browser/studio.js
++++ b/src/auteur/beginner/browser/studio.js
+@@ -2192,7 +2192,19 @@
+       svg.appendChild(line);
+     });
+   }
+-  function renderInspector() {
++  function renderWorkingContentPreview(item) {
++    var scene = item.kind === "scene";
++    $("write").hidden = !scene;
++    $("scene-preview").hidden = !scene;
++    var preview = scene ? String(item.content || "").trim() : "";
++    $("scene-preview-text").textContent = preview
++      ? (preview.length > 280 ? preview.slice(0, 280).trimEnd() + "…" : preview)
++      : "No prose yet. Write this scene to start drafting.";
++    $("working-content-label").textContent = scene
++      ? "Working scene prose (same text as the writing editor)" : "Working note";
++    $("save").textContent = scene ? "Save working prose" : "Save working note";
++  }
++  function renderInspector() {
+     renderWritingReturn();
+     var source = state.workspace === "realization" && state.derived &&
+       state.derived.nodes.find(function (n) { return n.id === state.selectedDerived; });
+@@ -2360,12 +2372,7 @@
+       : "Choose a visible working or source item to inspect it.";
+     if (!item) return;
+     $("title").value = item.title; $("group").value = item.group || ""; $("kind").value = item.kind; $("content").value = item.content;
+-    $("write").hidden = item.kind !== "scene";
+-    var preview = item.kind === "scene" ? String(item.content || "").trim() : "";
+-    $("scene-preview").hidden = item.kind !== "scene";
+-    $("scene-preview-text").textContent = preview
+-      ? (preview.length > 280 ? preview.slice(0, 280).trimEnd() + "…" : preview)
+-      : "No prose yet. Write this scene to start drafting.";
++    renderWorkingContentPreview(item);
+     var target = $("target"); target.replaceChildren();
+     state.items.filter(function (entry) { return entry.id !== item.id; }).forEach(function (entry) {
+       var opt = document.createElement("option"); opt.value = entry.id; opt.textContent = entry.title; target.appendChild(opt);
+@@ -3235,25 +3242,25 @@
+   }
+   // Keep the inspector and the working-document model in sync before focus changes.
+   // This is working author material only; it cannot accept story canon.
+-  function captureInspectorFields() {
+-    var item = selected(); if (!item || !remote.ready) return;
+-    item.title = $("title").value.trim() || "Untitled";
+-    item.kind = $("kind").value;
+-    item.content = $("content").value;
+-    item.group = $("group").value.trim();
+-    if (item.id === "story-vision") $("vision-text").value = item.content;
+-    $("write").hidden = item.kind !== "scene";
+-    Array.prototype.forEach.call(document.querySelectorAll(".node"), function (node) {
+-      if (node.dataset.itemId !== item.id) return;
+-      var label = node.querySelector(".label");
+-      if (label) label.textContent = item.title;
+-      node.dataset.kind = item.kind;
+-      node.setAttribute("aria-label", item.kind + ": " + item.title + ". Arrow keys move this item.");
+-    });
+-    scheduleSave();
+-    status(remote.failed ? "SAVE FAILED: export your working notes before leaving." :
+-      "Working note changed. Saving locally...");
+-  }
++  function captureInspectorFields() {
++    var item = selected(); if (!item || !remote.ready) return;
++    item.title = $("title").value.trim() || "Untitled";
++    item.kind = $("kind").value;
++    item.content = $("content").value;
++    item.group = $("group").value.trim();
++    if (item.id === "story-vision") $("vision-text").value = item.content;
++    renderWorkingContentPreview(item);
++    Array.prototype.forEach.call(document.querySelectorAll(".node"), function (node) {
++      if (node.dataset.itemId !== item.id) return;
++      var label = node.querySelector(".label");
++      if (label) label.textContent = item.title;
++      node.dataset.kind = item.kind;
++      node.setAttribute("aria-label", item.kind + ": " + item.title + ". Arrow keys move this item.");
++    });
++    scheduleSave();
++    status(remote.failed ? "SAVE FAILED: export your working notes before leaving." :
++      "Working note changed. Saving locally...");
++  }
+   function saveCurrent() {
+     var item = selected(); if (!item) return;
+     item.title = $("title").value.trim() || "Untitled";
+diff --git a/src/auteur/beginner/browser/studio.html b/src/auteur/beginner/browser/studio.html
+--- a/src/auteur/beginner/browser/studio.html
++++ b/src/auteur/beginner/browser/studio.html
+@@ -391,7 +391,7 @@
+           <p id="scene-preview-text" class="scene-preview-text muted"></p>
+           <button type="button" id="write">Write this scene</button>
+         </div>
+-        <label for="content">Notes / scene text</label><textarea id="content" rows="9" maxlength="20000"></textarea>
++        <label id="working-content-label" for="content">Working note</label><textarea id="content" rows="9" maxlength="20000"></textarea>
+         <button type="button" id="save">Save working note</button>
+         <h3>Connect to another item</h3>
+         <label for="target">Target</label><select id="target"></select>
+diff --git a/tests/test_beginner_studio_return_to_writing_browser.py b/tests/test_beginner_studio_return_to_writing_browser.py
+--- a/tests/test_beginner_studio_return_to_writing_browser.py
++++ b/tests/test_beginner_studio_return_to_writing_browser.py
+@@ -842,3 +842,39 @@
+         wait_for_persisted(page, studio.store, written)
+     finally:
+         studio.close()
++
++
++def test_scene_inspector_preview_tracks_shared_working_prose_and_type(tmp_path, browser):
++    studio = Studio(browser, tmp_path, 1440, 900)
++    page = studio.page
++    try:
++        page.get_by_role("button", name="Story Realization").click()
++        page.locator('#nodes .node[data-item-id="scene-crossing"]').click()
++        preview = page.locator("#scene-preview-text")
++        assert preview.text_content() == OPENING
++        assert "same text" in page.locator("#working-content-label").text_content()
++        edited = OPENING + " She kept the lantern lit."
++        page.locator("#content").fill(edited)
++        assert preview.text_content() == edited
++        wait_for_persisted(page, studio.store, edited)
++        page.locator("#kind").select_option("character")
++        assert page.locator("#scene-preview").is_hidden()
++        assert page.locator("#save").text_content() == "Save working note"
++        page.locator("#kind").select_option("scene")
++        assert page.locator("#scene-preview").is_visible()
++        assert page.locator("#write").is_visible()
++        assert page.locator("#save").text_content() == "Save working prose"
++        assert preview.text_content() == edited
++        page.locator("#write").click()
++        assert page.locator("#scene-text").input_value() == edited
++        assert not page.locator("#scene-generation").evaluate("(node) => node.open")
++        revised = edited + " The landing was silent."
++        page.locator("#scene-text").fill(revised)
++        page.locator("#save-scene").click()
++        assert preview.text_content() == revised
++        wait_for_persisted(page, studio.store, revised)
++        page.locator("#write").click()
++        assert page.locator("#scene-text").input_value() == revised
++        studio.assert_no_authority_or_generation()
++    finally:
++        studio.close()
