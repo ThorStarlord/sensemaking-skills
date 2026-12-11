@@ -1,4 +1,4 @@
-# Generative Developmental Consequence Synthesis — shared intellectual expertise (v1)
+# Generative Developmental Consequence Synthesis — shared intellectual expertise (v1.1)
 
 Develop explanatory knowledge of how accumulated accomplishments change the developmental potential of an endeavor. The object is neither its chronology nor an inventory of possible futures. It is the productive relationship through which earlier changes make a later beneficiary activity conceivable, reachable, preferable, or obsolete. This resource is identical for the logical-causal and adaptive candidates. It develops the existing GDCS/DTR resource, not a universal controller or a mandate to expand a product.
 
@@ -38,6 +38,12 @@ Sensemaking's [two-axis argument](https://github.com/ThorStarlord/sensemaking-sk
 Compare three cases. A direct source reader can synthesize the arguments without a new authoring mechanism: the intellectual possibility already exists. A constrained structured producer that only accepts one origin cannot retain both as separate nominated origins; the new multi-origin route changes that particular authoring condition. An agent that merely unions the four original claims has preserved material but has not produced the new intellectual object. The original source record may be correct, the new value prediction may be weak, and the proposed experience may remain unrealized. These conditions are independent.
 
 A materially different transfer: an earlier cache refresh preserves useful old bytes on failure. That preservation can improve later recovery, but cannot establish that those bytes represent a different target revision. Combine source identity and failure isolation to develop a correct receiving judgment instead of asserting that recovery proves currentness. See the [actual cache report](https://github.com/ThorStarlord/sensemaking-skills/blob/5dc4542d9a358204cce53484aaed31fb424315db/docs/normal-use/2026-12-01-recoverable-derived-cache-refresh.md). Retaining value can be generative without transferring its earlier accomplishment standing.
+
+## Independent value, contribution and authority
+
+A productive return is not necessarily a cycle. An earlier accomplishment can become material for a later beneficiary activity without that activity owing a return to the earlier one. For a claimed reciprocal relationship, identify which intellectual or material result actually crosses a context, who can receive and assess it, and whether the later work depends on the contribution. Compare a missing return, an incorrect contribution and an ordinary direct route. Do not turn independently valuable formation, consultation or experimentation into an obligatory stage of autonomous development.
+
+Where different actors contribute, distinguish the authority to change a commitment, the merit of a contributed explanation or evidence, the choice of direction, and permission to act. A beneficiary can improve a diagnosis without selecting a design or changing a goal; a legitimate change of mandate can require a different action without proving a new explanatory claim. A received criticism is material for judgment, not a binding task or a vote. Greater access to shared worked interpretations may also reduce independent variation; corroboration requires evidence beyond shared source use. Consider that possible interference without presuming it occurred.
 
 ## Scope, evidence and use
 
