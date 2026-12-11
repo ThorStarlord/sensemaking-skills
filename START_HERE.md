@@ -42,6 +42,12 @@ For an ordinary bounded repair, ask directly. A full strategic process is not a 
 
 This is an open developmental return, not a requirement to re-originate a settled task. See [generative developmental inheritance](skills/using-sensemaking/references/integrated-capability-experiences-v1.md#generative-developmental-inheritance).
 
+### Understand what accumulated development has made possible
+
+> Use the supplied Sensemaking entrypoint on the target and its relevant actual development history. Develop a source-grounded account of what changed, distinguish new conceptions, changed enabling conditions, changed comparative warrant and actual realized effects, and derive materially different worthwhile successor activities. Preserve the original accomplishment and outstanding obligations. Choose and construct within the authority I grant; do not require me to manage tasks or approve ordinary decisions.
+
+For a concrete, optional beneficiary-facing experience, read the [actual developmental consultation on Sensemaking itself](docs/normal-use/2026-12-11-consequence-centered-development.md). It develops a real current question from accumulated evidence and permits inspection of three consequential countercases. It is authored reasoning, not a required form or a new execution route; direct conversation remains sufficient.
+
 ## Choose the environment, not a different product
 
 - **Direct source:** the agent reads the supplied canonical files. Suitable for file-reading and repository-connected agents, including environments without a local checkout of Sensemaking. No installation or native Skill-loading claim.
