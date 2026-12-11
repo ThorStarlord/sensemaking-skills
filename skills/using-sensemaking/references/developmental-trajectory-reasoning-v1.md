@@ -143,6 +143,23 @@ make a query show it. Develop an architecture only when the new
 organization of activities serves a real remaining need, not merely
 when a representational distinction can be named.
 
+An earlier alternative can be retained for a condition whose meaning changes
+under a new question. If the new accomplishment requires a fact that its
+predecessor's source cannot express, inspect the other existing authorities
+before concluding that a new durable representation is necessary.
+Distinguish the retained fact, present operative capacity, available
+option, eligibility to act, and actual reachability. Each can vary
+independently. For example, a completed adventure remains history even
+if the affected institution is currently strained; an institution's
+available support need not imply that a service can select that support,
+or that the service is reachable. A successor that makes available
+support intelligible for a freely chosen activity may use current
+service state rather than extend the historical record or introduce a
+second world-state authority. A genuinely enduring new choice outside
+all existing authorities would warrant a different inquiry. Reopen the
+question, not automatically the earlier mechanism. See the optional
+[worked source-grounded example](../../../docs/normal-use/2026-12-11-civic-capability-inheritance.md).
+
 ## Retain a useful landscape with existing surfaces
 
 | Existing surface | DTR producer and later consumer |

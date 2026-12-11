@@ -1,0 +1,168 @@
+diff --git a/game/larkspur_commons.tscn b/game/larkspur_commons.tscn
+--- a/game/larkspur_commons.tscn
++++ b/game/larkspur_commons.tscn
+@@ -235,8 +235,9 @@
+ station_id = &"station.wayhouse_gate"
+ display_name = "Wayhouse Gate"
+ summary_text = "Roadwardens, route dispatchers, message bundles, emergency stores, and animal loading rails turn Connection into daily work."
+-primary_action_text = "Inspect the Causeway route board"
+-primary_result_text = "The board traces how a Causeway closure delays medicine, repair fittings, Archive copies, and creature feed rather than merely adding travel time."
++primary_action_text = "Inspect the Causeway route board"
++primary_result_text = "The board traces how a Causeway closure delays medicine, repair fittings, Archive copies, and creature feed rather than merely adding travel time."
++alternate_action_text = "Ask how to prepare for an expedition"
+ sigrid_reaction = "A road is a promise between places. Someone has to keep making good on it."
+ eira_reaction = "Every line on that map is also a relationship."
+ 
+diff --git a/game/scripts/world/larkspur_morning_circuit.gd b/game/scripts/world/larkspur_morning_circuit.gd
+--- a/game/scripts/world/larkspur_morning_circuit.gd
++++ b/game/scripts/world/larkspur_morning_circuit.gd
+@@ -82,8 +82,11 @@
+ 				" The other repair stays on the public queue; this is a morning priority, "
+ 				+ "not an irreversible world-state choice."
+ 			)
+-		&"station.wayhouse_gate":
+-			result = _wayhouse_result(result)
++		&"station.wayhouse_gate":
++			if alternate and not station.alternate_action_text.is_empty():
++				result = _wayhouse_consultation_result()
++			else:
++				result = _wayhouse_result(result)
+ 		&"station.overlook":
+ 			result = _overlook_result(result)
+ 
+@@ -156,7 +159,58 @@
+ 	) % regional_support_name()
+ 
+ 
+-func _overlook_result(base_text: String) -> String:
++# Consultation is presentation, not preparation or travel authority.
++static func expedition_consultation_text(
++	profile: PlayerProfile, historical_context: bool
++) -> String:
++	if historical_context:
++		return "Present-day regional preparations do not apply in a historical context."
++	if profile == null:
++		return "No saved regional state is available."
++	var available := RegionalPreparationCatalog.available_preparations(profile)
++	if available.is_empty():
++		return "No regional support is currently available. Earlier History is not erased."
++
++	var options: Array[String] = []
++	for preparation_id in available:
++		var purpose := RegionalPreparationCatalog.description(preparation_id)
++		match preparation_id:
++			RegionalPreparationCatalog.PREP_ROUTE_SUPPORT:
++				purpose = "stamina recovery"
++			RegionalPreparationCatalog.PREP_ARCHIVE_INTEL:
++				purpose = "stability and interrupts"
++			RegionalPreparationCatalog.PREP_RELIEF_SUPPORT:
++				purpose = "healing and barriers"
++		options.append("%s (%s)" % [
++			RegionalPreparationCatalog.display_name(preparation_id), purpose
++		])
++
++	# Availability of regional support does not establish a reachable service.
++	# Delegate eligibility to the same catalog used by ProgressionService.
++	var eligible_hearth := false
++	for hearth_key in profile.hearth_states:
++		if RegionalPreparationCatalog.can_prepare_at(profile, StringName(str(hearth_key))):
++			eligible_hearth = true
++			break
++	var action := (
++		"Choose at a reachable eligible Hearth (J)."
++		if eligible_hearth
++		else "No Hearth currently offers preparation."
++	)
++	return "For your next journey: %s.\n%s" % ["; ".join(options), action]
++
++
++func _wayhouse_consultation_result() -> String:
++	var progression := get_node_or_null("/root/Progression") as ProgressionService
++	var profile: PlayerProfile = null
++	if progression != null and progression.has_profile():
++		profile = progression.profile
++	var chronos := get_node_or_null("/root/Chronos") as ChronosSession
++	var historical := chronos != null and chronos.is_historical_context_active()
++	return expedition_consultation_text(profile, historical)
++
++
++func _overlook_result(base_text: String) -> String:
+ 	if morning_circuit_complete():
+ 		return (
+ 			base_text
+diff --git a/tests/smoke_package_15_larkspur_ordinary_life.gd b/tests/smoke_package_15_larkspur_ordinary_life.gd
+--- a/tests/smoke_package_15_larkspur_ordinary_life.gd
++++ b/tests/smoke_package_15_larkspur_ordinary_life.gd
+@@ -5,8 +5,46 @@
+ 	call_deferred("_run")
+ 
+ 
+-func _run() -> void:
+-	assert(InputMap.has_action("world_interact"))
++func _assert_expedition_consultation() -> void:
++	var fixture := PlayerProfile.create_default(&"profile.consultation.fixture")
++	assert(LarkspurMorningCircuit.expedition_consultation_text(null, false).contains("No saved"))
++	assert(LarkspurMorningCircuit.expedition_consultation_text(fixture, false).contains("No regional support"))
++	var causeway := fixture.get_or_create_hearth(ProgressionCatalog.HEARTH_CAUSEWAY_CAMP)
++	var archive := fixture.get_or_create_hearth(ProgressionCatalog.HEARTH_SKALD_ARCHIVE)
++	for hearth in [causeway, archive]:
++		for domain in [&"domain.shelter", &"domain.connection", &"domain.craft", &"domain.people", &"domain.memory"]:
++			hearth.restore_domain(domain)
++	var before := fixture.to_dictionary().duplicate(true)
++	var advice := LarkspurMorningCircuit.expedition_consultation_text(fixture, false)
++	assert(advice.contains("Route Support"))
++	assert(advice.contains("Archive Intel"))
++	assert(advice.contains("Relief Support"))
++	assert(advice.contains("No Hearth currently offers preparation"))
++	assert(fixture.to_dictionary() == before)
++
++	causeway.unlock_service(&"service.preparation")
++	before = fixture.to_dictionary().duplicate(true)
++	advice = LarkspurMorningCircuit.expedition_consultation_text(fixture, false)
++	assert(advice.contains("reachable eligible Hearth"))
++	assert(fixture.to_dictionary() == before)
++	var historical := LarkspurMorningCircuit.expedition_consultation_text(fixture, true)
++	assert(historical.contains("historical context"))
++	assert(not historical.contains("Route Support"))
++	assert(fixture.to_dictionary() == before)
++
++	causeway.breached = true
++	before = fixture.to_dictionary().duplicate(true)
++	advice = LarkspurMorningCircuit.expedition_consultation_text(fixture, false)
++	assert(not advice.contains("Route Support"))
++	assert(advice.contains("Archive Intel"))
++	assert(not advice.contains("Relief Support"))
++	assert(advice.contains("No Hearth currently offers preparation"))
++	assert(fixture.to_dictionary() == before)
++
++
++func _run() -> void:
++	_assert_expedition_consultation()
++	assert(InputMap.has_action("world_interact"))
+ 	assert(InputMap.has_action("world_interact_alt"))
+ 
+ 	var progression := root.get_node_or_null("Progression") as ProgressionService
+@@ -84,8 +122,21 @@
+ 
+ 	scene.interact_station(teaching, true)
+ 	scene.interact_station(creature_yard, true)
+-	scene.interact_station(wayhouse, false)
+-	assert(not scene.morning_circuit_complete())
++	scene.interact_station(wayhouse, false)
++	assert(not wayhouse.alternate_action_text.is_empty())
++	var before_consultation := scene.station_visit_count()
++	scene.interact_station(wayhouse, true)
++	assert(scene.station_visit_count() == before_consultation)
++	var consultation_profile: PlayerProfile = null
++	if progression != null and progression.has_profile():
++		consultation_profile = progression.profile
++	var chronos := root.get_node_or_null("Chronos") as ChronosSession
++	var historical := chronos != null and chronos.is_historical_context_active()
++	assert(
++		(scene.get_node("HUD/StationBody") as Label).text
++		== LarkspurMorningCircuit.expedition_consultation_text(consultation_profile, historical)
++	)
++	assert(not scene.morning_circuit_complete())
+ 	scene.interact_station(overlook, false)
+ 	assert(scene.morning_circuit_complete())
+ 	assert(scene.station_visit_count() == 6)
