@@ -17,6 +17,8 @@ def test_multi_origin_synthesis(tmp_path):
     b = "artifacts/history/b.json"
     overlap = "artifacts/history/overlap.json"
     edge_overlap = "artifacts/history/edge-overlap.json"
+    duplicate = "artifacts/history/duplicate.json"
+    nonfinite = "artifacts/history/nonfinite.json"
     episode_path = "artifacts/history/episode.json"
     output = "artifacts/history/new-design.json"
     goal_path = ".sensemaking/knowledge/goal.json"
@@ -50,6 +52,8 @@ def test_multi_origin_synthesis(tmp_path):
     raw_a, raw_b = write(a, pa).read_bytes(), write(b, pb).read_bytes()
     write(overlap, pack(2, [claim("hyp:design")], []))
     write(edge_overlap, pack(2, [claim("hyp:other")], [edge("rel:a", "hyp:other", "goal:product")]))
+    (repo / duplicate).write_text('{"schema_version":2,"schema_version":1,"claims":[],"relations":[]}\n')
+    (repo / nonfinite).write_text('{"schema_version":2,"claims":[1e999],"relations":[]}\n')
     git("init", "-q")
     git("add", ".")
     git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "base")
@@ -109,6 +113,8 @@ def test_multi_origin_synthesis(tmp_path):
         ({"source_drafts": [a]}, "2..4"),
         ({"source_drafts": [a, overlap]}, "overlapping claim or relation"),
         ({"source_drafts": [a, edge_overlap]}, "overlapping claim or relation"),
+        ({"source_drafts": [a, duplicate]}, "duplicate JSON key"),
+        ({"source_drafts": [a, nonfinite]}, "Out of range float values"),
         ({"source_condition_refs": ["hyp:design"]}, "explicit candidate or condition nomination"),
     ):
         refused = run({**episode, **changes})

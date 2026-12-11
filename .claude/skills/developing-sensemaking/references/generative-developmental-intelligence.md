@@ -93,6 +93,19 @@ situated understanding, not evidence of an independent actor's
 effectiveness. Direct source access and optional literal source capture
 are substitutable means; the critic remains responsible for meaning.
 
+### Generative developmental consequence synthesis
+
+Several prior accomplishments can develop the conditions of a later
+accomplishment without each being a technical prerequisite. Use the
+[shared substantive resource](../../../../skills/using-sensemaking/references/generative-developmental-consequence-synthesis-v1.md)
+to distinguish productive ancestry, enabling relations, changed warrant and
+reconstitution of the beneficiary activity. The
+[actual self-target practice](../../../../docs/normal-use/2026-12-11-independent-origin-design-synthesis.md)
+originates a new design from separately authored provisional explanations
+and exercises the existing producer's bounded multi-origin authoring path.
+Keep direct practice and actual autonomous realization governing; no new
+Skill or evidence of independent competency follows.
+
 ## 4. Developmental architecture: what changes the capacity to evolve?
 
 Structural architectural judgment asks how the current arrangement realizes an activity. Generative architectural judgment asks what different activity could be realized by changing the arrangement. Developmental architectural judgment asks how the arrangement changes the range, cost, independence and revisability of future worthwhile activity.

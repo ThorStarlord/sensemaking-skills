@@ -256,6 +256,17 @@ the current conclusion remains adequate or the direct path suffices, do
 not require a new method, artifact or experiment. Use the distinct
 consequences to decide, not to classify every increment.
 
+### Synthesize cumulative developmental consequences
+
+When several actual accomplishments become productive together, distinguish
+their enabling conditions, intellectual contributions, changed value and
+actual beneficiary activity. [Generative developmental consequence synthesis](generative-developmental-consequence-synthesis-v1.md)
+develops these relationships and a separating worked case. Multiple
+intellectual origins can produce a new design without a shared predecessor
+possibility; origins are not necessarily its prerequisites. Develop the
+worthwhile new object rather than merely joining consequence records or
+adding another tool. Preserve a direct route and actual evidence limits.
+
 ## Construct and return consequential evidence
 
 After authorized real work, distinguish the actual outcome from expected transition and possible downstream effects. Ask:

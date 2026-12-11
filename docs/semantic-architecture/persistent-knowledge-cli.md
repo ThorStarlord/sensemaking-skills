@@ -1340,6 +1340,48 @@ review remain necessary. After review, existing `product-outline` and
 `possibility-ecology` consumers expose the new candidate with its authored
 provenance.
 
+### Synthesize a distinct design from several detached provisional origins
+
+When the agent has genuinely developed a new possibility from separate
+provisional arguments rather than a single predecessor opportunity, use
+the existing producer with `--draft-only` and a tracked episode containing
+`source_drafts`: 2..4 distinct direct detached JSON paths under
+`artifacts/history/` or `.sensemaking/proposals/`. This is mutually exclusive
+with the existing singular `source_draft`. Explicitly nominate at least one
+`source_candidate_refs` or `source_condition_refs` claim from each origin.
+Hypothetical source conditions may inspire a design without being assumptions.
+
+The original files must be regular, tracked, byte-identical to their literal
+committed versions at the exact `source_revision`. Multi-origin mode supports
+v1 or v2 origin packs, validates original records and v2 compatibility, and
+preserves their parsed fields in the exclusive v2 output. Original bytes
+remain separately pinned. Across all origins: at most 128 KiB, 128 claims and
+256 relations. Refuse overlapping identities, active claim overlap, duplicate
+JSON keys, nonfinite values, drift and unused origins. Each origin witness
+retains path, revision, Git blob, SHA-256, original schema and record IDs.
+Ordinary singular and value producers remain available.
+
+For an actual authored example, use the
+[canonical independent-origin episode](../../artifacts/history/2026-12-11-independent-origin-design-episode.json) on a checkout
+containing the source revision and new producer:
+
+```bash
+sensemaking-skills semantic possibility record --repo . \
+  --episode artifacts/history/2026-12-11-independent-origin-design-episode.json \
+  --output artifacts/history/independent-origin-DRAFT.json --draft-only --json
+sensemaking-skills semantic knowledge-proposal-check --repo . \
+  --proposal artifacts/history/independent-origin-DRAFT.json \
+  --destination .sensemaking/knowledge/independent-origin.json --json
+```
+
+Preflight remains a separate requirement; the output is unreviewed and not
+admitted. The agent, not the producer, authors the synthesis, meaningful
+relationships and value hypothesis. A successful preservation or preflight
+is not proof of intellectual novelty, semantic truth, independent
+co-development, actual value or authorization. Direct source authoring
+remains sufficient when no structured proposal is needed. See the
+[actual scoped exercise](../normal-use/2026-12-11-independent-origin-design-synthesis.md).
+
 ### Source-linked capability-to-component routes
 
 The **default** `product-outline` response also groups
