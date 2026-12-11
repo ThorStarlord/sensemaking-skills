@@ -227,8 +227,18 @@ def _episode_evidence(
     return tracked, references
 
 
+def _unique_draft_object(pairs: list[tuple[str, Any]]) -> dict:
+    result: dict = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key in source_draft")
+        result[key] = value
+    return result
+
+
 def _committed_origin_draft(
-    root: Path, path: str, revision: str, tracked: set[str],
+    root: Path, path: str, revision: str, tracked: set[str], *,
+    allow_schema_v1: bool = False,
 ) -> tuple[dict, dict]:
     """Read one explicitly nominated, still-detached hypothetical origin pack."""
     require_unredirected_git_environment("possibility draft origin")
@@ -244,26 +254,35 @@ def _committed_origin_draft(
     raw = read_committed_blob(root, entry["git_object"], max_bytes=128 * 1024)
     if file.stat().st_size != len(raw) or file.read_bytes() != raw:
         raise ValueError("source_draft working bytes differ from the committed origin")
-    data = json.loads(raw.decode("utf-8"))
+    data = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_draft_object)
+    # Reject non-finite values (including overflowing JSON numbers) before
+    # any output can be written. The original bytes remain separately pinned.
+    json.dumps(data, allow_nan=False)
+    versions = (1, 2) if allow_schema_v1 else (2,)
     if (not isinstance(data, dict) or set(data) != {"schema_version", "claims", "relations"}
-            or data["schema_version"] != 2 or not isinstance(data["claims"], list)
+            or type(data["schema_version"]) is not int or data["schema_version"] not in versions
+            or not isinstance(data["claims"], list)
             or not isinstance(data["relations"], list)
             or not 1 <= len(data["claims"]) <= 128 or len(data["relations"]) > 256):
-        raise ValueError("source_draft must be a bounded schema-version-2 origin pack")
+        raise ValueError("source_draft must be a bounded origin pack of the supported schema version")
     claim_ids: set[str] = set()
     relation_ids: set[str] = set()
     for item in data["claims"]:
-        record = read_authored_claim(item, source_ref="file:" + path, schema_version=2)
+        record = read_authored_claim(item, source_ref="file:" + path, schema_version=data["schema_version"])
         if (record.kind not in {"opportunity", "hypothesis"}
                 or record.authority_kind != "hypothesis" or record.epistemic_status != "hypothetical"
                 or record.id in claim_ids):
             raise ValueError("source_draft must contain distinct hypothetical opportunities or hypotheses")
         claim_ids.add(record.id)
+        if data["schema_version"] == 1:
+            read_authored_claim(item, source_ref="file:" + path, schema_version=2)
     for item in data["relations"]:
-        relation = read_authored_relation(item, source_ref="file:" + path, schema_version=2)
+        relation = read_authored_relation(item, source_ref="file:" + path, schema_version=data["schema_version"])
         if relation.epistemic_status != "hypothetical" or relation.id in relation_ids:
             raise ValueError("source_draft must contain distinct hypothetical relations")
         relation_ids.add(relation.id)
+        if data["schema_version"] == 1:
+            read_authored_relation(item, source_ref="file:" + path, schema_version=2)
     return data, {"path": path, "source_revision": revision, "git_blob": entry["git_object"],
                   "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
                   "claim_ids": sorted(claim_ids), "relation_ids": sorted(relation_ids)}
@@ -292,6 +311,55 @@ def _include_draft_origin(
     return pack, witness
 
 
+def _include_synthesis_drafts(
+    root: Path, data: Mapping[str, Any], revision: str, tracked: set[str],
+    claims: dict[str, dict], references: list[str], *, draft_only: bool,
+) -> tuple[dict | None, list[dict]]:
+    """Retain explicitly separate provisional contributions for a new design."""
+    if "source_drafts" not in data:
+        pack, witness = _include_draft_origin(
+            root, data, revision, tracked, claims, references, draft_only=draft_only,
+        )
+        return pack, [witness] if witness is not None else []
+    if "source_draft" in data:
+        raise ValueError("source_drafts and source_draft are mutually exclusive")
+    if not draft_only:
+        raise ValueError("source_drafts requires --draft-only; no active knowledge output")
+    paths = data["source_drafts"]
+    if (not isinstance(paths, list) or not 2 <= len(paths) <= 4
+            or any(not isinstance(path, str) or not 1 <= len(path) <= 240
+                   or path != path.strip() for path in paths)
+            or len(set(paths)) != len(paths)):
+        raise ValueError("source_drafts requires 2..4 distinct literal detached paths")
+    head = _git(root, "rev-parse", "HEAD")
+    active_ids = set(claims) | _known_claim_ids(root, tracked)
+    if head != revision:
+        active_ids.update(_claims_at_revision(root, head))
+    combined: dict = {"schema_version": 2, "claims": [], "relations": []}
+    witnesses: list[dict] = []
+    claim_ids: set[str] = set()
+    relation_ids: set[str] = set()
+    total_bytes = 0
+    for path in paths:
+        pack, witness = _committed_origin_draft(root, path, revision, tracked, allow_schema_v1=True)
+        ids, edges = set(witness["claim_ids"]), set(witness["relation_ids"])
+        if ids & active_ids:
+            raise ValueError("source_drafts overlaps active knowledge; use admitted origins directly")
+        if ids & claim_ids or edges & relation_ids:
+            raise ValueError("source_drafts contains overlapping claim or relation identities")
+        claim_ids.update(ids)
+        relation_ids.update(edges)
+        total_bytes += witness["bytes"]
+        if total_bytes > 128 * 1024 or len(claim_ids) > 128 or len(relation_ids) > 256:
+            raise ValueError("source_drafts exceeds combined origin bounds")
+        combined["claims"].extend(pack["claims"])
+        combined["relations"].extend(pack["relations"])
+        witnesses.append({**witness, "schema_version": pack["schema_version"]})
+    claims.update((item["id"], item) for item in combined["claims"])
+    references.extend("file:" + path for path in paths if "file:" + path not in references)
+    return combined, witnesses
+
+
 def record_possibility_synthesis(
     repo: Path, episode_path: str, output_path: str, *, draft_only: bool = False,
 ) -> dict[str, Any]:
@@ -309,6 +377,7 @@ def record_possibility_synthesis(
         "goal_refs",
         "source_candidate_refs",
         "source_draft",
+        "source_drafts",
         "source_capability_refs",
         "source_condition_refs",
         "capability_refs",
@@ -346,7 +415,7 @@ def record_possibility_synthesis(
     tracked, references = _episode_evidence(root, episode_relative, data, label="synthesis")
 
     claims = _claims_at_revision(root, source_revision)
-    origin_pack, origin_witness = _include_draft_origin(
+    origin_pack, origin_witnesses = _include_synthesis_drafts(
         root, data, source_revision, tracked, claims, references, draft_only=draft_only,
     )
     goal_refs = _refs(data, "goal_refs", minimum=1, maximum=_MAX_REFS, prefix="goal:")
@@ -371,7 +440,11 @@ def record_possibility_synthesis(
         data, "contradicts_refs", minimum=0, maximum=_MAX_REFS
     )
 
-    if origin_witness is not None and not set(source_refs).intersection(origin_witness["claim_ids"]):
+    if "source_drafts" in data:
+        nominated = set(source_refs) | set(source_condition_refs)
+        if any(not nominated.intersection(witness["claim_ids"]) for witness in origin_witnesses):
+            raise ValueError("each source_drafts origin requires an explicit candidate or condition nomination")
+    elif origin_witnesses and not set(source_refs).intersection(origin_witnesses[0]["claim_ids"]):
         raise ValueError("source_candidate_refs must nominate an opportunity in source_draft")
 
     for goal_id in goal_refs:
@@ -623,9 +696,10 @@ def record_possibility_synthesis(
         )
 
     if origin_pack is not None:
-        if set(origin_witness["relation_ids"]) & {item["id"] for item in relations}:
+        origin_relation_ids = {item["id"] for item in origin_pack["relations"]}
+        if origin_relation_ids & {item["id"] for item in relations}:
             raise ValueError("new relations collide with source_draft relations")
-        # Retain the parent's actual records, not a rewritten conclusion. The
+        # Retain the parents' actual records, not a rewritten conclusion. The
         # combined draft is still a candidate; joint endpoints require preflight.
         proposed_claims = [*origin_pack["claims"], *proposed_claims]
         relations = [*origin_pack["relations"], *relations]
@@ -643,8 +717,10 @@ def record_possibility_synthesis(
         "source_revision": source_revision,
         "goal_refs": goal_refs,
         "source_candidate_refs": source_refs,
-        **({"source_draft": origin_witness, "retained_origin_records": True}
-           if origin_witness is not None else {}),
+        **({"source_drafts": origin_witnesses, "retained_origin_records": True}
+           if "source_drafts" in data else
+           {"source_draft": origin_witnesses[0], "retained_origin_records": True}
+           if origin_witnesses else {}),
         **({"source_capability_refs": source_capability_refs} if source_capability_refs else {}),
         **({"source_condition_refs": source_condition_refs} if source_condition_refs else {}),
         "capability_refs": capability_refs,
