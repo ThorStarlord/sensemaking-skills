@@ -104,3 +104,9 @@ knowledge schema is neither necessary nor authorized by this refinement.
 Same-context intellectual construction is not independent appropriation
 or practical qualification of the general experience. Retain all R1–R7,
 B1–B4, governing purpose and separate qualification boundaries.
+
+## Generative developmental inheritance
+
+The [owner-approved design refinement](normal-use/2026-12-10-generative-developmental-inheritance.md) distinguishes the original argument and its accountable standing from the question governing later work. For an open mandate, a receiving agent should be able to use earlier source-grounded explanations, designs and consequences to originate a successor conception or justified retention, not merely continue the predecessor's selected responsibility. Preserve governing commitments, material contrary evidence and the earlier argument's identity; a new question is not an authority grant. Changed value criteria and changed intended experiences have different consequences. For an established responsibility, faithful continuation remains sufficient.
+
+The operative receiving relation is the meaningful transformation of earlier intellectual material into current work. Accurate delivery without such transformation can satisfy a settled return but cannot by itself establish generative inheritance. Existing source-first entry and integrated experience support this through direct practice; optional mechanical delivery remains substitutable. No new R criterion or separate architecture is implied. This is a source-level and same-context design contribution to R2/R3/R5 and the R4/R6 return experience, not independent use or B3/B4 closure. Preserve Conception C and separate Horizon II, qualification and release boundaries.

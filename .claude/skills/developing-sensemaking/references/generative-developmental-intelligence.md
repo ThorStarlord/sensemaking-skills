@@ -41,6 +41,34 @@ For example, the [original condition-origin draft](../../../../artifacts/history
 
 An important counterexample: a receiver reads every original record, reproduces the predecessor's conclusion and completes a valid transfer. If the delegated work was faithful continuation, this may be excellent. If it was to develop another conception, the transfer itself leaves the originating activity unrealized. Conversely, a direct source read followed by a well-founded novel conception may be a stronger receiving result than a perfect mechanical handoff. This is a distinction of accomplishments, not an argument against faithful transport.
 
+### Generative developmental inheritance
+
+An argument can retain its historical question, evidence, original value
+frame and source identity while a later receiver develops a different
+question. A useful earlier conclusion is not necessarily a premise of
+the new inquiry. This turns the living-object account into a generative
+receiving operation: compare the selected earlier experience with what
+its accomplishment now enables. Preserve original accountability and
+actual constraints, and let the recipient originate, criticize or
+synthesize successor conceptions. For a settled responsibility faithful
+continuation remains sufficient. Where independence matters, a receiving
+actor may form a preliminary conception from governing purpose and
+decisive original material before comparing an earlier preference.
+Do not withhold a necessary explanation or material contrary evidence to
+manufacture independence. A genuinely different receiving activity changes
+design identity; another value criterion alone need not do so.
+
+The [actual successor design](../../../../docs/normal-use/2026-12-10-generative-developmental-inheritance.md)
+applies the earlier two-axis and argument-boundary hypotheses to a new
+question: independent development of successor directions from shared
+intellectual material. It develops the distinction between immediate
+benefit, intellectual leverage and developmental leverage. The first
+can be observed without the second or third; do not infer future
+attainment from a new instrument. The shared
+[portable receiving experience](../../../../skills/using-sensemaking/references/integrated-capability-experiences-v1.md#generative-developmental-inheritance)
+is available to both methodological organizations. Same-context source
+use is not an independent comparative result.
+
 ## 4. Developmental architecture: what changes the capacity to evolve?
 
 Structural architectural judgment asks how the current arrangement realizes an activity. Generative architectural judgment asks what different activity could be realized by changing the arrangement. Developmental architectural judgment asks how the arrangement changes the range, cost, independence and revisability of future worthwhile activity.

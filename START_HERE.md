@@ -36,6 +36,12 @@ These are different intellectual outcomes, not different public controllers. Nar
 
 For an ordinary bounded repair, ask directly. A full strategic process is not a prerequisite. See the [integrated capability experiences](skills/using-sensemaking/references/integrated-capability-experiences-v1.md) for more examples.
 
+### Develop a successor direction
+
+> Use the supplied Sensemaking entrypoint on the named endeavor and its relevant prior source-grounded arguments, decisions and evidence. Preserve governing commitments and the earlier argument's accountability, but do not assume its selected direction is my current question. Develop what prior accomplishments now make possible, compare meaningful successor conceptions or justify retention, and explain which inherited distinctions actually changed your judgment. Implement worthwhile changes only within my granted authority. Use direct source access where sufficient.
+
+This is an open developmental return, not a requirement to re-originate a settled task. See [generative developmental inheritance](skills/using-sensemaking/references/integrated-capability-experiences-v1.md#generative-developmental-inheritance).
+
 ## Choose the environment, not a different product
 
 - **Direct source:** the agent reads the supplied canonical files. Suitable for file-reading and repository-connected agents, including environments without a local checkout of Sensemaking. No installation or native Skill-loading claim.
