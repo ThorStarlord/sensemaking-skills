@@ -2010,3 +2010,22 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         except (ValueError, OSError, UnicodeError, KeyError, TypeError, RecursionError) as exc:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)
+
+    @semantic_possibility.command(name="draft-condition-discover")
+    @click.option("--repo", "repo_dir", default=Path("."),
+                  type=click.Path(exists=True, file_okay=False, path_type=Path))
+    @click.option("--ref", required=True, help="Exact committed revision to inspect")
+    @click.option("--condition", required=True, help="Exact authored condition ID")
+    @click.option("--prefix", default="", help="Optional literal historical draft basename prefix")
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_draft_condition_discover(
+        repo_dir: Path, ref: str, condition: str, prefix: str, output_json: bool,
+    ) -> None:
+        """Discover linked provisional designs in a bounded committed draft corpus."""
+        from .draft_condition_contrast import discover_draft_conditions
+
+        try:
+            payload = discover_draft_conditions(repo_dir, ref, condition, prefix=prefix)
+        except (ValueError, OSError, UnicodeError, KeyError, TypeError, RecursionError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)

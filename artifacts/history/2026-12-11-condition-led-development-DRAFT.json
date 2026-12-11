@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "hyp:bounded-provisional-corpus-reachable",
+      "kind": "hypothesis",
+      "statement": "The receiving agent can inspect a bounded committed historical draft corpus and the governing sources relevant to a nominated unresolved condition.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "docs/normal-use/2026-12-11-condition-led-development.md",
+      "evidence_refs": ["file:src/sensemaking_skills/draft_condition_contrast.py", "file:src/sensemaking_skills/semantic_architecture/source_access.py"]
+    },
+    {
+      "id": "poss:condition-led-provisional-development",
+      "kind": "opportunity",
+      "statement": "A returning development agent starts from an unresolved condition of the current endeavor, retrieves differently situated provisional arguments without inheriting a selected predecessor design, develops a worthwhile successor from their actual relations, and retains distinct value and outstanding obligations before commitment.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "docs/normal-use/2026-12-11-condition-led-development.md",
+      "evidence_refs": ["file:artifacts/history/2026-12-11-provisional-discovery-routes-DRAFT.json", "file:artifacts/history/2026-11-27-prospective-value-commitment-DRAFT.json", "file:artifacts/history/2026-12-07-condition-origin-product-design-DRAFT.json", "file:src/sensemaking_skills/draft_condition_contrast.py"],
+      "attributes": {
+        "value_hypothesis": "Condition-led discovery can recover useful alternative treatments of a problem before adoption and change a consequential question, successor design or judgment without assuming that the earlier selected possibility governs today's work.",
+        "counterevidence": "If the decisive candidates are already known, original direct reading or the existing contrast suffices. If the problem has no useful authored condition anchor or the necessary sources are outside the bounded corpus, use substantive domain inquiry or broader authorized discovery. Match counts do not establish value.",
+        "criterion": "A previously unselected original argument contributes a decision-bearing distinction to an independently worthwhile present accomplishment; preserve the old responsibility and evidence limits. A newly retrieved match alone is insufficient."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:condition-led-development-origin-index",
+      "subject": "poss:condition-led-provisional-development",
+      "predicate": "derived_from",
+      "object": "hyp:indexed-condition-discovery-available",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": ["file:artifacts/history/2026-12-11-provisional-discovery-routes-DRAFT.json"]
+    },
+    {
+      "id": "rel:condition-led-development-origin-discovery",
+      "subject": "poss:condition-led-provisional-development",
+      "predicate": "derived_from",
+      "object": "poss:index-supported-opportunity-discovery",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": ["file:artifacts/history/2026-12-11-provisional-discovery-routes-DRAFT.json"]
+    },
+    {
+      "id": "rel:condition-led-development-origin-inquiry",
+      "subject": "poss:condition-led-provisional-development",
+      "predicate": "derived_from",
+      "object": "poss:operand-led-provisional-design-inquiry",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": ["file:artifacts/history/2026-12-11-provisional-discovery-routes-DRAFT.json"]
+    },
+    {
+      "id": "rel:condition-led-development-assumes-corpus",
+      "subject": "poss:condition-led-provisional-development",
+      "predicate": "references",
+      "object": "hyp:bounded-provisional-corpus-reachable",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": ["file:src/sensemaking_skills/draft_condition_contrast.py"],
+      "attributes": {"conceptual_relation": "assumes"}
+    },
+    {
+      "id": "rel:condition-led-development-assumes-originals",
+      "subject": "poss:condition-led-provisional-development",
+      "predicate": "references",
+      "object": "hyp:original-design-operands-reachable",
+      "epistemic_status": "hypothetical",
+      "evidence_refs": ["file:artifacts/history/2026-12-11-provisional-discovery-routes-DRAFT.json"],
+      "attributes": {"conceptual_relation": "assumes"}
+    }
+  ]
+}
