@@ -1985,3 +1985,28 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             **contrast,
         }
         _emit(payload, output_json=output_json)
+
+    @semantic_possibility.command(name="draft-condition-contrast")
+    @click.option("--repo", "repo_dir", default=Path("."),
+                  type=click.Path(exists=True, file_okay=False, path_type=Path))
+    @click.option("--draft-a", required=True, help="Full commit:artifacts/history/...json")
+    @click.option("--candidate-a", required=True, help="Hypothetical opportunity ID in draft A")
+    @click.option("--draft-b", required=True, help="Full commit:artifacts/history/...json")
+    @click.option("--candidate-b", required=True, help="Hypothetical opportunity ID in draft B")
+    @click.option("--condition", "conditions", multiple=True, required=True,
+                  help="Repeat 1..8 exact condition IDs to inspect in both drafts")
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_draft_condition_contrast(
+        repo_dir: Path, draft_a: str, candidate_a: str, draft_b: str, candidate_b: str,
+        conditions: tuple[str, ...], output_json: bool,
+    ) -> None:
+        """Contrast explicit condition roles in detached designs without an index."""
+        from .draft_condition_contrast import contrast_draft_conditions
+
+        try:
+            payload = contrast_draft_conditions(
+                repo_dir, draft_a, candidate_a, draft_b, candidate_b, conditions,
+            )
+        except (ValueError, OSError, UnicodeError, KeyError, TypeError, RecursionError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
