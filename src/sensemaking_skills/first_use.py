@@ -10,7 +10,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -75,6 +77,7 @@ _LIMITS = (
     "The generated prompt must be executed by a capable agent with repository access and its own authority.",
     "A stale or unrecorded Skill may differ from the package; resolve the actual source before consequential use.",
     "No semantic truth, decision authority or action authorization is established.",
+    "The Markdown view records the exact on-disk JSON SHA-256. Check that digest before combining the files; it does not verify Markdown integrity, currentness or authority. Staged publication attempts recovery for ordinary failures, not a concurrent-writer or power-loss transaction.",
 )
 
 
@@ -539,6 +542,7 @@ def _prompt(
          if package_selected else
          f"Use the installed Sensemaking entrypoint Skill at {skill['skill_md']}."),
         "Verify actual loaded Skill identity where the host exposes it; otherwise disclose unknown.",
+        "If combining handoff.md with handoff.json, verify the JSON file SHA-256 recorded in Markdown; do not combine mismatched generations. Even on a match, verify the current question and target.",
         (f"Producer target path (observation, not receiving locator): {target}"
          if carries_source else f"Target repository: {target}"),
     ]
@@ -767,7 +771,7 @@ def _prompt(
     return "\n".join(lines)
 
 
-def _render_markdown(payload: dict[str, Any]) -> str:
+def _render_markdown(payload: dict[str, Any], *, json_sha256: str) -> str:
     skill = payload["installed_skill"]
     target = payload["target"]
     inventory = target["inventory"]
@@ -781,6 +785,9 @@ def _render_markdown(payload: dict[str, Any]) -> str:
         "# Sensemaking first-use handoff",
         "",
         f"Generated: {payload['generated_at']}",
+        f"Exact handoff.json SHA-256: `{json_sha256}`",
+        "",
+        "Before using both files together, compare this digest with the original on-disk JSON bytes (not reformatted JSON or CLI stdout). If they differ, recover the intended generation instead of mixing questions or evidence. A match identifies the declared JSON bytes, not Markdown integrity, source authenticity, currentness, relevance or authority. Verify the current question and target separately.",
         "",
         "## Prompt",
         "",
@@ -1032,6 +1039,81 @@ def _render_markdown(payload: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _check_handoff_destination(path: Path) -> None:
+    if _is_link_like(path) or (path.exists() and not path.is_file()):
+        raise ValueError(f"handoff output is not a regular file: {path}")
+
+
+def _publish_handoff(output_dir: Path, json_bytes: bytes, markdown_bytes: bytes) -> None:
+    """Stage both representations; publish canonical JSON last.
+
+    Restore the previous Markdown on an ordinary final-publication failure.
+    The digest in Markdown detects a mixed pair after interruption. This is
+    not a two-file atomic rename, a concurrent-writer lock or fsync protocol.
+    """
+    json_path = output_dir / "handoff.json"
+    markdown_path = output_dir / "handoff.md"
+    for destination in (json_path, markdown_path):
+        _check_handoff_destination(destination)
+    stage = Path(tempfile.mkdtemp(prefix=".handoff-stage-", dir=output_dir))
+    retain_recovery = False
+    try:
+        staged_json = stage / json_path.name
+        staged_markdown = stage / markdown_path.name
+        old_markdown = stage / "previous-handoff.md"
+        for destination, candidate, content in (
+            (json_path, staged_json, json_bytes),
+            (markdown_path, staged_markdown, markdown_bytes),
+        ):
+            candidate.write_bytes(content)
+            _check_handoff_destination(destination)
+            if destination.exists():
+                # Preserve mode bits where supported, not owner/ACL identity.
+                shutil.copymode(destination, candidate)
+            else:
+                candidate.chmod(0o600)
+        _check_handoff_destination(markdown_path)
+        had_markdown = markdown_path.exists()
+        if had_markdown:
+            shutil.copy2(markdown_path, old_markdown)
+        for destination in (json_path, markdown_path):
+            _check_handoff_destination(destination)
+        staged_markdown.replace(markdown_path)
+        try:
+            _check_handoff_destination(json_path)
+            staged_json.replace(json_path)
+        except (ValueError, OSError) as exc:
+            try:
+                _check_handoff_destination(markdown_path)
+                if not markdown_path.is_file() or markdown_path.read_bytes() != markdown_bytes:
+                    raise ValueError("published Markdown changed; refusing to overwrite it during recovery")
+                if had_markdown:
+                    old_markdown.replace(markdown_path)
+                else:
+                    markdown_path.unlink()
+            except (ValueError, OSError) as recovery:
+                retain_recovery = True
+                raise OSError(
+                    f"handoff publication failed: {exc}; Markdown recovery failed: {recovery}. "
+                    f"Recovery files retained at {stage}. Do not combine the output pair; "
+                    "inspect the retained sources or regenerate in a fresh output directory."
+                ) from exc
+            raise OSError(
+                f"handoff publication failed before JSON replacement; previous output restored: {exc}"
+            ) from exc
+    finally:
+        if not retain_recovery:
+            prior_error = sys.exception()
+            try:
+                shutil.rmtree(stage)
+            except OSError as cleanup:
+                prefix = f"{prior_error}; " if prior_error is not None else ""
+                raise OSError(
+                    f"{prefix}handoff staging cleanup failed at {stage}: {cleanup}. "
+                    "Inspect the output pair and retained staging before retrying."
+                ) from cleanup
+
+
 def prepare_handoff(
     repo: str | Path,
     output: str | Path = "artifacts/sensemaking-handoff",
@@ -1116,9 +1198,7 @@ def prepare_handoff(
         )
     output_dir.mkdir(parents=True, exist_ok=True)
     for name in ("handoff.json", "handoff.md"):
-        destination = output_dir / name
-        if destination.is_symlink() or (destination.exists() and not destination.is_file()):
-            raise ValueError(f"handoff output is not a regular file: {destination}")
+        _check_handoff_destination(output_dir / name)
     payload: dict[str, Any] = {
         "artifact_id": HANDOFF_ARTIFACT_ID,
         "schema_version": HANDOFF_SCHEMA_VERSION,
@@ -1162,12 +1242,9 @@ def prepare_handoff(
         continuity=continuity, source_expectation=payload["source_expectation"],
         companion_skills=companions, portable_skill_source=portable,
     )
-    (output_dir / "handoff.json").write_text(
-        json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=True) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
-    (output_dir / "handoff.md").write_text(
-        _render_markdown(payload), encoding="utf-8", newline="\n",
-    )
+    json_bytes = (json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=True) + "\n").encode("utf-8")
+    markdown_bytes = _render_markdown(
+        payload, json_sha256=hashlib.sha256(json_bytes).hexdigest(),
+    ).encode("utf-8")
+    _publish_handoff(output_dir, json_bytes, markdown_bytes)
     return payload

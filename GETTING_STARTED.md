@@ -131,6 +131,23 @@ sensemaking-skills handoff --repo /path/to/target \
 
 The command verifies the installed `using-sensemaking` Skill, inventories the target repository's paths, manifests and entry documents, and writes `handoff.json` and `handoff.md`. It does **not** analyze the repository. Open the target in your coding-agent harness, make the Skill discoverable (or point the agent at the printed `SKILL.md` path), and give the agent the prompt near the top of `handoff.md`, together with relevant handoff evidence. The prompt begins with your question; the detailed target, Skill and continuity observations remain below it and in `handoff.json`. Entry documents are navigation hints, not a mandatory reading list.
 
+When renewing an existing handoff, the command stages both representations
+before publishing them and attempts to restore the previous output if final
+publication fails. The Markdown header includes the SHA-256 of the exact
+on-disk `handoff.json`; compare it with `Get-FileHash handoff.json -Algorithm
+SHA256` (PowerShell) or `sha256sum handoff.json` before combining the files.
+The digest is for the original file, not reformatted JSON or `--json` stdout.
+A mismatch means do not combine the pair; recover the intended generation or
+regenerate in a fresh authorized output directory. Older handoffs without the
+digest are historical material, not a digest-checked pair. Even a match does
+not establish Markdown integrity, source authenticity, currentness, relevance
+or authority; verify the commissioned question and target separately. If
+recovery or cleanup fails, the command identifies the retained staging
+directory for inspection. Keep its contents private and out of tracked
+artifacts unless authorized. Use a dedicated local output directory; this
+is not a concurrent-writer lock, power-loss transaction or ACL-preservation
+contract. See the [actual renewal exercise](docs/normal-use/2026-12-11-trustworthy-developmental-continuity.md).
+
 If multiple installed copies exist, pass `--harness`, `--scope` or `--skill-path`. A stale or unrecorded copy is reported rather than silently trusted. A selected Skill tree with linked, special or unreadable entries cannot establish regular-tree currency; handoff refuses it and asks for inspection or another explicit source. `analyze` remains a compatibility alias with the same options.
 
 If a coding agent can explicitly read Skill source but a harness installation

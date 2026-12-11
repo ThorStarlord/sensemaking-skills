@@ -137,3 +137,156 @@ def test_selected_evidence_precedes_inventory_without_losing_boundaries(
         assert payload["portable_skill_source"]["documents"][0]["text"] == (skill / "SKILL.md").read_text()
         assert payload["portable_skill_source"]["loaded_skill_identity"] == "NOT_OBSERVED"
         assert markdown.index("## Prompt") < markdown.index("## Portable selected Skill source")
+
+
+def test_refresh_binds_markdown_to_exact_json_bytes(tmp_path: Path) -> None:
+    import hashlib
+
+    target = tmp_path / "target"
+    target.mkdir()
+    output = tmp_path / "out"
+    skill = _fake_skill(tmp_path)
+    first = prepare_handoff(target, output, question="Original question", skill_path=skill)
+    original_json = (output / "handoff.json").read_bytes()
+    assert hashlib.sha256(original_json).hexdigest() in (output / "handoff.md").read_text(encoding="utf-8")
+    second = prepare_handoff(target, output, question="Successor question", skill_path=skill)
+    new_json = (output / "handoff.json").read_bytes()
+    new_markdown = (output / "handoff.md").read_text(encoding="utf-8")
+    assert first["question"] != second["question"]
+    assert json.loads(new_json) == second
+    assert "Question: Successor question" in new_markdown
+    assert hashlib.sha256(new_json).hexdigest() in new_markdown
+    assert hashlib.sha256(original_json).hexdigest() not in new_markdown
+    assert not list(output.glob(".handoff-stage-*"))
+
+
+@pytest.mark.parametrize("existing", [False, True])
+def test_failed_final_publication_restores_previous_output(tmp_path: Path, monkeypatch, existing: bool) -> None:
+    from click.testing import CliRunner
+    from sensemaking_skills.cli import cli
+
+    target = tmp_path / "target"
+    target.mkdir()
+    output = tmp_path / "out"
+    skill = _fake_skill(tmp_path)
+    names = ("handoff.json", "handoff.md")
+    if existing:
+        prepare_handoff(target, output, question="Prior question", skill_path=skill)
+    previous = {name: (output / name).read_bytes() for name in names} if existing else {}
+    original = Path.replace
+
+    def fail_final(self, destination):
+        if Path(destination) == output / "handoff.json":
+            raise OSError("injected final publication failure")
+        return original(self, destination)
+
+    monkeypatch.setattr(Path, "replace", fail_final)
+    result = CliRunner().invoke(cli, ["handoff", "--repo", str(target), "--output", str(output),
+                                      "--skill-path", str(skill), "--question", "Successor question"])
+    assert result.exit_code != 0 and "previous output restored" in result.output
+    for name in names:
+        if existing:
+            assert (output / name).read_bytes() == previous[name]
+        else:
+            assert not (output / name).exists()
+    assert not list(output.glob(".handoff-stage-*"))
+
+
+def test_failed_markdown_recovery_preserves_recovery_material(tmp_path: Path, monkeypatch) -> None:
+    import hashlib
+    from click.testing import CliRunner
+    from sensemaking_skills.cli import cli
+
+    target = tmp_path / "target"
+    target.mkdir()
+    output = tmp_path / "out"
+    skill = _fake_skill(tmp_path)
+    prepare_handoff(target, output, question="Prior question", skill_path=skill)
+    old_json = (output / "handoff.json").read_bytes()
+    old_markdown = (output / "handoff.md").read_bytes()
+    original = Path.replace
+
+    def fail_final_and_recovery(self, destination):
+        if Path(destination) == output / "handoff.json" or self.name == "previous-handoff.md":
+            raise OSError("injected publication/recovery failure")
+        return original(self, destination)
+
+    monkeypatch.setattr(Path, "replace", fail_final_and_recovery)
+    result = CliRunner().invoke(cli, ["handoff", "--repo", str(target), "--output", str(output),
+                                      "--skill-path", str(skill), "--question", "Successor question"])
+    assert result.exit_code != 0 and "Recovery files retained" in result.output
+    (stage,) = list(output.glob(".handoff-stage-*"))
+    assert (output / "handoff.json").read_bytes() == old_json
+    assert (stage / "previous-handoff.md").read_bytes() == old_markdown
+    candidate_json = (stage / "handoff.json").read_bytes()
+    assert json.loads(candidate_json)["question"] == "Successor question"
+    markdown = (output / "handoff.md").read_text(encoding="utf-8")
+    assert hashlib.sha256(candidate_json).hexdigest() in markdown
+    assert hashlib.sha256(old_json).hexdigest() not in markdown
+    assert "Do not combine the output pair" in result.output
+
+
+def test_rendering_failure_leaves_existing_output_untouched(tmp_path: Path, monkeypatch) -> None:
+    target = tmp_path / "target"
+    target.mkdir()
+    output = tmp_path / "out"
+    skill = _fake_skill(tmp_path)
+    prepare_handoff(target, output, question="Prior question", skill_path=skill)
+    names = ("handoff.json", "handoff.md")
+    previous = {name: (output / name).read_bytes() for name in names}
+
+    def refuse(*args, **kwargs):
+        raise ValueError("injected rendering failure")
+
+    monkeypatch.setattr(first_use, "_render_markdown", refuse)
+    with pytest.raises(ValueError, match="injected rendering failure"):
+        prepare_handoff(target, output, question="Successor question", skill_path=skill)
+    assert {name: (output / name).read_bytes() for name in names} == previous
+    assert not list(output.glob(".handoff-stage-*"))
+
+
+def test_failed_first_publication_preserves_pair(tmp_path: Path, monkeypatch) -> None:
+    target = tmp_path / "target"
+    target.mkdir()
+    output = tmp_path / "out"
+    skill = _fake_skill(tmp_path)
+    prepare_handoff(target, output, question="Prior question", skill_path=skill)
+    names = ("handoff.json", "handoff.md")
+    previous = {name: (output / name).read_bytes() for name in names}
+    original = Path.replace
+
+    def fail_markdown(self, destination):
+        if Path(destination) == output / "handoff.md":
+            raise OSError("injected first publication failure")
+        return original(self, destination)
+
+    monkeypatch.setattr(Path, "replace", fail_markdown)
+    with pytest.raises(OSError, match="injected first publication failure"):
+        prepare_handoff(target, output, question="Successor question", skill_path=skill)
+    assert {name: (output / name).read_bytes() for name in names} == previous
+    assert not list(output.glob(".handoff-stage-*"))
+
+
+def test_recovery_does_not_replace_unexpected_markdown_bytes(tmp_path: Path, monkeypatch) -> None:
+    target = tmp_path / "target"
+    target.mkdir()
+    output = tmp_path / "out"
+    skill = _fake_skill(tmp_path)
+    prepare_handoff(target, output, question="Prior question", skill_path=skill)
+    old_markdown = (output / "handoff.md").read_bytes()
+    old_json = (output / "handoff.json").read_bytes()
+    original = Path.replace
+
+    def change_markdown_then_fail(self, destination):
+        if Path(destination) == output / "handoff.json":
+            (output / "handoff.md").write_bytes(b"Unexpected edit")
+            raise OSError("injected final publication failure")
+        return original(self, destination)
+
+    monkeypatch.setattr(Path, "replace", change_markdown_then_fail)
+    with pytest.raises(OSError, match="published Markdown changed"):
+        prepare_handoff(target, output, question="Successor question", skill_path=skill)
+    assert (output / "handoff.md").read_bytes() == b"Unexpected edit"
+    assert (output / "handoff.json").read_bytes() == old_json
+    (stage,) = list(output.glob(".handoff-stage-*"))
+    assert (stage / "previous-handoff.md").read_bytes() == old_markdown
