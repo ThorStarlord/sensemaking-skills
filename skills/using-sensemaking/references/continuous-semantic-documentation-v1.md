@@ -10,6 +10,73 @@ Identify the actual intellectual object and intended recipient: question/problem
 
 For sustained work, return a durable, source-linked account of **material state and changes of state** at natural boundaries, within authority. Five jointly useful perspectives (not mandatory headings): directional commitments and judgments; semantic product/domain/architecture understanding; prospective possibilities and enabling conditions; cognitive experience and methods; developmental accomplishments and actual changes of powers/conditions. Update the appropriate existing carrier or create a dated tracked workpiece where no adequate carrier exists. A changed question, corrected explanation, rejected possibility, observed absence of meaningful change, or newly feasible activity can be a consequential result without code edits. Keep source diff, inferred meaning, planned capability, realized behavior, evidence, acceptance and qualification separate.
 
+## Living owner intent — a specialized intellectual workpiece
+
+Owner intent is not exhausted by a requirement list, current task, preference
+score or a summary of implemented behavior. For a sustained repository mandate,
+construct or recover an intelligible, source-bound model of what the owner seeks
+to accomplish. Existing authority documents and reviewed claims remain the
+normative sources. A dedicated living workpiece is appropriate when distinct
+sources, history, interpretation and receiving use need integration; reuse an
+adequate existing carrier otherwise.
+
+Distinguish the roles and standing of the content:
+
+- **Purpose / Intent / RatifiedIntent:** the sought transformation and beneficiary,
+  and which commitments are actually stated or approved.
+- **Goal and value relationship:** particular accomplishments, what makes them
+  valuable, and how they serve or constrain one another. Distinguish current
+  priorities and preferences from protected invariants/non-goals.
+- **Decision and delegation:** selected means, scope, reserved choices and actual
+  authority; a current commission may end while durable purpose remains.
+- **Interpretation and possibility:** source-grounded explanatory synthesis,
+  credible rival readings, unresolved preferences, proposed elaborations and
+  implications. These can develop without a change in owner commitment.
+- **Observation / evidence:** actual product or receiving result and its exact
+  identity, contrasted with intended and future state. Implementation or
+  mechanical conformance does not establish intent or product value.
+
+A useful current view names the target, assessed source revision(s), stable
+documentary object identities, scope, original authorizing sources, standing,
+relationships, consequential discriminators and remaining uncertainty. A selected
+history shows effective dates and previous/later **meaning**, not just file
+diffs. Separate retrospectively reconstructed historical decisions from actual
+artifact revision history, whose predecessor is addressable in Git. Existing
+thesis/owner revision authority governs actual commitment change; an agent's
+correction of its understanding belongs to the artifact's own history.
+
+For a material return, identify the affected object(s), previous/new meaning,
+and which changed: owner commitment, interpretation, evidence/applicability,
+prospective possibility or representation/availability. Record the actual actor,
+source, effective versus recording date, reason, preserved commitments,
+downstream consequences, and receiving use/limits. Reaffirm or leave unchanged
+where adequate; retain contradictions and meaningful supersession rather than
+erase them. No material change is different from not assessed. A changed source
+hash prompts examination, not automatic semantic mutation.
+
+A concrete receiver can take a purpose as a criterion for its product design,
+a constraint as a discriminator between mechanisms, or an old rejected option
+as revisable material for newly warranted exploration. Return what was used,
+what it changed or sustained, and any corrected interpretation. Read the
+workpiece when its content can change a consequential decision; do not require
+it on every Skill invocation, commit, or routine already-grounded repair.
+Logical-causal and adaptive practice can share this intellectual material
+without sharing control instructions.
+
+Place a conditional pointer at an existing repository orientation or product
+map and verify the cited originals at use. Rich Markdown plus existing
+contractual intent/amendment artifacts and selectively reviewed typed
+goal/non_goal, constraint, decision and evidence claims can coexist; don't
+create an independent authority store. A new machine projection is warranted
+only by a real receiving/retrieval gap and under the existing knowledge contract
+and admission authority. Arbitrary Markdown is not automatically indexed.
+
+When adapting to another target, reconstruct *that target's* authority and
+domain distinctions; do not transfer this repository's goals, policy, identifiers
+or merge permissions. Verify at least one actual consequential decision or
+recorded transition against original sources; source-level exercise is not
+independent longitudinal qualification.
+
 ## Documentary transition profile (adapt depth to actual object)
 
 Use existing contracts first; this illustrative Markdown shape can live in a PR, dated episode, design/analysis/learning document or other appropriate artifact. It is not a new required field set.
