@@ -168,6 +168,7 @@ def _inspect_knowledge_proposals(
     relations = []
     pack_records = []
     proposal_digests: dict[str, str] = {}
+    candidate_raw_by_pack: dict[str, dict] = {}
     for selected_path, selected_relative in selected:
         raw = selected_path.read_bytes()
         if len(raw) > _MAX_PROPOSAL_BYTES:
@@ -180,6 +181,7 @@ def _inspect_knowledge_proposals(
             raise ValueError("proposal must use an authored semantic schema_version (1 or 2) with array records")
         if len(data["claims"]) > 500 or len(data["relations"]) > 1000:
             raise ValueError("proposal exceeds authored record limits")
+        candidate_raw_by_pack[selected_relative] = data
         version = data["schema_version"]
         claims.extend(read_authored_claim(
             item, source_ref=f"file:{selected_relative}", schema_version=version,
@@ -250,6 +252,15 @@ def _inspect_knowledge_proposals(
             continue
         other = _head_pack(root, target_ref, name)
         if name in selected_names:
+            candidate = candidate_raw_by_pack[name]
+            old_continuity_ids = {record["id"] for record in other["claims"]
+                                  if isinstance(record, dict) and PROFILE in record.get("attributes", {})}
+            for record in other["claims"]:
+                if record.get("id") in old_continuity_ids and record not in candidate["claims"]:
+                    raise ValueError(f"continuity history is append-only; retain {record['id']}")
+            for record in other["relations"]:
+                if (record.get("subject") in old_continuity_ids or record.get("object") in old_continuity_ids) and record not in candidate["relations"]:
+                    raise ValueError(f"continuity relationship history is append-only; retain {record['id']}")
             previous_ids.update(
                 record["id"] for record in other["claims"]
                 if isinstance(record, dict) and isinstance(record.get("id"), str)

@@ -79,3 +79,23 @@ emit the resulting state with consumes links. Reading records alone is not
 evidence of influence. Reconcile at a consequential work boundary under the
 controller, including a warranted NO_MODEL_CHANGE when no durable change
 occurred. Withheld write authority means provisional output, not persistence.
+
+## Synchronized human view
+After indexing a reviewed intent update, generate the Markdown view from the
+exact native index (not from notes or the findings input):
+
+```bash
+sensemaking-skills semantic continuity-render --repository "$ID" --db "$DB" \
+  --target-ref "$COMMITTED_REF" --output docs/living-owner-intent.md
+sensemaking-skills semantic continuity-render --repository "$ID" --db "$DB" \
+  --target-ref "$COMMITTED_REF" --output docs/living-owner-intent.md --check
+```
+
+The view omits the enclosing commit identity to avoid self-reference; commit
+the generated view, rebuild the index for that resulting revision and check
+again. Developmental-state records remain separately queryable in the same
+index. Rendering refuses truncated context rather than silently omitting
+records. Pending intent may not be removed or edited in normal proposal
+maintenance; closing it needs new direct human evidence, not reclassification
+of the same source. The human-source attribution itself still needs human
+verification; mechanical checks cannot authenticate the speaker.

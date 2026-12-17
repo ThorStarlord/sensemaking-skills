@@ -48,7 +48,7 @@ def _path(value):
 def _git(root, *args):
     require_unredirected_git_environment("continuity source inspection")
     result = subprocess.run(
-        ["git", "--no-replace-objects", "-C", str(root), *args],
+        ["git", "--no-replace-objects", "--literal-pathspecs", "-C", str(root), *args],
         capture_output=True, timeout=30, check=False,
     )
     if result.returncode:
@@ -115,7 +115,8 @@ def validate_profile(kind, status, authority, attrs, refs, identifier):
                 or p["standing"] not in INTENT_STANDING
                 or (status, authority) != INTENT_STANDING[p["standing"]]
                 or not _nonempty(p["owner_attribution"])
-                or (p["standing"] in PENDING) != _nonempty(p["ratification_question"])
+                or (p["standing"] in PENDING and not _nonempty(p["ratification_question"]))
+                or (p["standing"] not in PENDING and p["ratification_question"] is not None)
                 or (p["role"] in {"question", "tension"} and p["standing"] not in PENDING)
                 or (p["revises"] is not None and not _nonempty(p["revises"]))):
             raise ValueError(f"invalid intent standing/role/ratification: {identifier}")
@@ -159,9 +160,28 @@ def validate_links(claims, relations, existence_only_ids):
             if previous not in existence_only_ids:
                 pred = by_id[previous].attributes.get(PROFILE, {})
                 if (pred.get("record_type") != p["record_type"] or pred.get("object_id") != p["object_id"]
-                        or pred.get("dimension") != p.get("dimension") or pred.get("role") != p.get("role")):
+                        or pred.get("dimension") != p.get("dimension")):
                     raise ValueError(f"continuity predecessor object mismatch: {c.id}")
+                if p["record_type"] == "owner_intent" and pred.get("standing") in PENDING:
+                    if p["standing"] == "recorded_ratification":
+                        raise ValueError(f"pending owner intent needs direct human evidence, not recorded ratification: {c.id}")
+                    if p["standing"] == "direct_owner_statement":
+                        old_sources = {(source["sha256"], source["quote"]) for source in pred["sources"]}
+                        if not any((source["sha256"], source["quote"]) not in old_sources for source in p["sources"]):
+                            raise ValueError(f"pending owner intent needs newly sourced human evidence: {c.id}")
     # Branches and cycles would make the current projection ambiguous.
+    if not existence_only_ids:
+        active = {}
+        old = {p for c in claims if PROFILE in c.attributes for p in
+               (c.attributes[PROFILE].get("previous_state"), c.attributes[PROFILE].get("revises")) if p}
+        for c in claims:
+            if PROFILE not in c.attributes or c.id in old:
+                continue
+            p = c.attributes[PROFILE]
+            key = (p["record_type"], p["object_id"])
+            if key in active:
+                raise ValueError(f"continuity object has multiple current records: {key}")
+            active[key] = c.id
     for field in ("previous_state", "revises"):
         predecessors = {}
         for c in claims:

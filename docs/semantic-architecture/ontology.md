@@ -574,3 +574,21 @@ connects source-bound assessment, target-specific warrant, actual attributable
 widening architecture/path relation endpoints, or creating implementation
 authority. [Local competencies](convergent-direction-selection-competency-v1.md)
 assess that documentary distinction.
+
+## Executable continuous documentation profile
+
+Repository Owner Intent and Repository Developmental State are distinct
+intellectual objects. The authored knowledge schema v2
+`attributes.continuity_v1` profile defines their validated standing,
+source pins, producer, and consumed object references. Intent roles map to
+existing goal, decision, constraint, non_goal and hypothesis kinds; a
+recorded ratification is documentary attribution, not a direct owner
+statement. Unconfirmed inference, suspected drift and unresolved intent
+are queue items, not decisions. Developmental state maps to lifecycle_state
+with typed capability, architecture, adequacy, evidence, possibility and risk
+dimensions. State evolution uses transitions_to, intent revision uses
+supersedes, and actual consumption uses references. Semantic claims carry
+their source/authority ceilings; the graph does not establish owner
+authentication, authority or causality. The native continuity-context query
+projects current IDs and the ratification queue. See the
+[operational profile contract](../../skills/repository-semantic-steward/references/continuity.md).
