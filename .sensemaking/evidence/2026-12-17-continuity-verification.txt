@@ -17,4 +17,3 @@ Command: semantic knowledge-build --repo . --repository ThorStarlord/sensemaking
 
 Command: semantic continuity-render --repository ThorStarlord/sensemaking-skills --target-ref <Target revision> --db /tmp/sm-continuity.sqlite --output docs/living-owner-intent.md --check
 {"action_authorized": false, "code": "SEMANTIC_CONTINUITY_PROJECTION_CURRENT", "output": "docs/living-owner-intent.md", "repository": "ThorStarlord/sensemaking-skills", "semantic_truth_established": false, "target_ref": "5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c"}
-

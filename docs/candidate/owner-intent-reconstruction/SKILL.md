@@ -32,7 +32,7 @@ Use a bounded countercase: could the same desired outcome be accomplished by a m
 ## Return
 
 Return an intelligible governing intent, evidence and rivals, proposed development of the intent where valuable, design implications, remaining discrimination and any actual authority boundary. Preserve explicit/inferred/proposed status in existing records. Use direct problem framing for a sufficiently clear task; a decision capsule is for a genuine reserved choice; semantic stewardship verifies the repository's actual meaning. This candidate may work without those Skills. No fixed questionnaire, psychological claim, automatic owner decision or mandatory invocation.
- 
+
 ## Executable output contract for repository continuity
 Use the Steward's [continuity execution contract](../../../skills/repository-semantic-steward/references/continuity.md).
 Consume prior indexed intent and state, inspect original sources and produce
