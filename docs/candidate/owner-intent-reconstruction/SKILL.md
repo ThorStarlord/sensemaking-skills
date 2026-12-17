@@ -11,7 +11,7 @@ The object is the owner's intended accomplishment, not a transcript or a list of
 
 Read the original request, relevant prior decisions and rejected alternatives, governing product sources and actual object of dissatisfaction. Pin source/currentness. Identify the beneficiary, desired transformation, protected commitments and what would count as a disappointing success. Distinguish a stable commitment from an earlier choice of means, a temporary reaction or a changed preference. Where historical statements conflict, use explicit supersession or ask a discriminating question; do not manufacture agreement.
 
-Separate four kinds of material in ordinary prose or an existing workpiece:
+Separate four kinds of material; for commissioned continuity emit the typed objects below:
 - Expressly stated or ratified commitments (source and scope).
 - Reasonable inference, with evidence and credible rival reading.
 - Candidate elaboration that might better serve the owner, not an attributed preference.
@@ -31,4 +31,13 @@ Use a bounded countercase: could the same desired outcome be accomplished by a m
 
 ## Return
 
-Return an intelligible governing intent, evidence and rivals, proposed development of the intent where valuable, design implications, remaining discrimination and any actual authority boundary. Preserve explicit/inferred/proposed status in existing records. Use direct problem framing for a sufficiently clear task; a decision capsule is for a genuine reserved choice; semantic stewardship verifies the repository's actual meaning. This candidate may work without those Skills. No fixed questionnaire, psychological claim, new intent schema, automatic owner decision or mandatory invocation.
+Return an intelligible governing intent, evidence and rivals, proposed development of the intent where valuable, design implications, remaining discrimination and any actual authority boundary. Preserve explicit/inferred/proposed status in existing records. Use direct problem framing for a sufficiently clear task; a decision capsule is for a genuine reserved choice; semantic stewardship verifies the repository's actual meaning. This candidate may work without those Skills. No fixed questionnaire, psychological claim, automatic owner decision or mandatory invocation.
+ 
+## Executable output contract for repository continuity
+Use the Steward's [continuity execution contract](../../../skills/repository-semantic-steward/references/continuity.md).
+Consume prior indexed intent and state, inspect original sources and produce
+owner_intent records with distinct direct_owner_statement, recorded_ratification,
+agent_inference, suspected_drift and unresolved standing. Run continuity-prepare,
+proposal-check, and the reviewed Git/index lifecycle. Return exact IDs and the
+human ratification queue. The Skill may recommend revisions but cannot ratify
+them; new owner responses must be independently sourced.

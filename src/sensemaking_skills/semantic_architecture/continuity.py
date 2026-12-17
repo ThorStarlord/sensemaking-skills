@@ -1,0 +1,233 @@
+"""Typed intellectual continuity profile of the existing authored knowledge store.
+
+The agent interprets evidence; the mechanical substrate pins excerpts, validates
+standing and links, and returns the retained records. No authority is inferred.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+from .source_access import require_unredirected_git_environment
+
+PROFILE = "continuity_v1"
+INTENT_KINDS = {
+    "purpose": "goal", "value": "goal", "goal": "goal", "preference": "goal",
+    "constraint": "constraint", "non_goal": "non_goal", "commitment": "decision",
+    "question": "hypothesis", "tension": "hypothesis", "commission": "goal",
+}
+INTENT_STANDING = {
+    "direct_owner_statement": ("declared", "owner"),
+    "recorded_ratification": ("declared", "document"),
+    "agent_inference": ("hypothetical", "hypothesis"),
+    "suspected_drift": ("contested", "hypothesis"),
+    "unresolved": ("contested", "hypothesis"),
+}
+PENDING = {"agent_inference", "suspected_drift", "unresolved"}
+DIMENSIONS = {"capability", "architecture", "adequacy", "evidence", "possibility", "risk"}
+STAGES = {"understanding", "design", "build", "verification", "review", "reconcile"}
+STATE_STANDING = {"proposed", "observed", "verified", "reviewed", "blocked", "unassessed"}
+SHA = re.compile(r"[0-9a-f]{40}")
+DIGEST = re.compile(r"[0-9a-f]{64}")
+IDENTITY = re.compile(r"[a-z][a-z0-9-]{1,70}")
+
+
+def _nonempty(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _path(value):
+    return (_nonempty(value) and not value.startswith("/") and "\\" not in value
+            and all(part not in {"", ".", ".."} for part in value.split("/"))
+            and not any(ord(c) < 32 for c in value))
+
+
+def _git(root, *args):
+    require_unredirected_git_environment("continuity source inspection")
+    result = subprocess.run(
+        ["git", "--no-replace-objects", "-C", str(root), *args],
+        capture_output=True, timeout=30, check=False,
+    )
+    if result.returncode:
+        raise ValueError("continuity Git inspection failed: " + result.stderr.decode("utf-8", "replace").strip())
+    return result.stdout
+
+
+def pin_source(root: Path, ref: str, path: str, quote: str) -> dict:
+    if not isinstance(ref, str) or not SHA.fullmatch(ref) or not _path(path) or not _nonempty(quote):
+        raise ValueError("continuity requires an exact commit, safe repository path and literal excerpt")
+    if _git(root, "cat-file", "-t", ref).strip() != b"commit":
+        raise ValueError("continuity source revision must be a commit")
+    entry = _git(root, "ls-tree", "-z", ref, "--", path)
+    if not entry.startswith((b"100644 blob ", b"100755 blob ")) or entry.count(b"\0") != 1:
+        raise ValueError("continuity source must be one regular tracked file")
+    stored_path = entry.split(b"\t", 1)[1].rstrip(b"\0").decode()
+    if stored_path != path:
+        raise ValueError("continuity source path mismatch")
+    raw = _git(root, "cat-file", "blob", ref + ":" + path)
+    source = raw.decode("utf-8")
+    if source.count(quote) != 1:
+        raise ValueError(f"continuity excerpt must occur exactly once: {path}")
+    start = source.index(quote)
+    return {"revision": ref, "path": path, "quote": quote,
+            "line": source.count("\n", 0, start) + 1,
+            "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def evidence_ref(pin):
+    return f"git:{pin['revision']}:{pin['path']}:line:{pin['line']}"
+
+
+def validate_profile(kind, status, authority, attrs, refs, identifier):
+    if PROFILE not in attrs:
+        return
+    p = attrs[PROFILE]
+    if not isinstance(p, dict):
+        raise ValueError(f"invalid continuity profile: {identifier}")
+    common = {"object_id", "record_type", "standing", "sources", "producer", "consumes"}
+    specific = ({"role", "ratification_question", "owner_attribution", "revises"} if p.get("record_type") == "owner_intent"
+                else {"dimension", "stage", "effect", "claim_ceiling", "previous_state"})
+    if set(p) != common | specific:
+        raise ValueError(f"invalid continuity fields: {identifier}")
+    if not isinstance(p["object_id"], str) or not IDENTITY.fullmatch(p["object_id"]):
+        raise ValueError(f"invalid continuity object identity: {identifier}")
+    if not _nonempty(p["producer"]) or not isinstance(p["consumes"], list) or any(
+        not _nonempty(x) for x in p["consumes"]
+    ) or len(set(p["consumes"])) != len(p["consumes"]):
+        raise ValueError(f"invalid continuity producer/consumes: {identifier}")
+    if identifier in p["consumes"]:
+        raise ValueError(f"continuity cannot consume itself: {identifier}")
+    if not isinstance(p["sources"], list) or not p["sources"]:
+        raise ValueError(f"continuity needs pinned sources: {identifier}")
+    for pin in p["sources"]:
+        if (not isinstance(pin, dict) or set(pin) != {"revision", "path", "quote", "line", "sha256"}
+                or not isinstance(pin["revision"], str) or not SHA.fullmatch(pin["revision"])
+                or not _path(pin["path"]) or not _nonempty(pin["quote"])
+                or type(pin["line"]) is not int or pin["line"] < 1
+                or not isinstance(pin["sha256"], str) or not DIGEST.fullmatch(pin["sha256"])
+                or evidence_ref(pin) not in refs):
+            raise ValueError(f"invalid continuity evidence pin: {identifier}")
+    if p["record_type"] == "owner_intent":
+        if (p["role"] not in INTENT_KINDS or kind != INTENT_KINDS[p["role"]]
+                or p["standing"] not in INTENT_STANDING
+                or (status, authority) != INTENT_STANDING[p["standing"]]
+                or not _nonempty(p["owner_attribution"])
+                or (p["standing"] in PENDING) != _nonempty(p["ratification_question"])
+                or (p["role"] in {"question", "tension"} and p["standing"] not in PENDING)
+                or (p["revises"] is not None and not _nonempty(p["revises"]))):
+            raise ValueError(f"invalid intent standing/role/ratification: {identifier}")
+    elif p["record_type"] == "developmental_state":
+        expected = "observed" if p["standing"] in {"observed", "verified", "reviewed"} else "hypothetical"
+        if (kind != "lifecycle_state" or status != expected
+                or authority != ("document" if expected == "observed" else "hypothesis")
+                or p["standing"] not in STATE_STANDING or p["dimension"] not in DIMENSIONS
+                or p["stage"] not in STAGES or not _nonempty(p["effect"]) or not _nonempty(p["claim_ceiling"])
+                or (p["previous_state"] is not None and not _nonempty(p["previous_state"]))):
+            raise ValueError(f"invalid developmental state: {identifier}")
+    else:
+        raise ValueError(f"unknown continuity record type: {identifier}")
+
+
+def verify_pins(root, profile):
+    """Verify original bytes, not today's similarly named document."""
+    for source in profile["sources"]:
+        if pin_source(root, source["revision"], source["path"], source["quote"]) != source:
+            raise ValueError("continuity source pin mismatch: " + evidence_ref(source))
+
+
+def validate_links(claims, relations, existence_only_ids):
+    by_id = {c.id: c for c in claims}
+    triples = {(r.subject, r.predicate, r.object) for r in relations}
+    for c in claims:
+        p = c.attributes.get(PROFILE)
+        if not p or c.id in existence_only_ids:
+            continue
+        for consumed in p["consumes"]:
+            if (c.id, "references", consumed) not in triples:
+                raise ValueError(f"continuity consumption missing references edge: {c.id}")
+            if consumed not in existence_only_ids and PROFILE not in by_id[consumed].attributes:
+                raise ValueError(f"continuity consumption requires typed continuity record: {c.id}")
+        previous = p.get("previous_state") or p.get("revises")
+        if previous:
+            relation = ((previous, "transitions_to", c.id) if p["record_type"] == "developmental_state"
+                        else (c.id, "supersedes", previous))
+            if relation not in triples or previous == c.id:
+                raise ValueError(f"continuity predecessor edge missing: {c.id}")
+            if previous not in existence_only_ids:
+                pred = by_id[previous].attributes.get(PROFILE, {})
+                if (pred.get("record_type") != p["record_type"] or pred.get("object_id") != p["object_id"]
+                        or pred.get("dimension") != p.get("dimension") or pred.get("role") != p.get("role")):
+                    raise ValueError(f"continuity predecessor object mismatch: {c.id}")
+    # Branches and cycles would make the current projection ambiguous.
+    for field in ("previous_state", "revises"):
+        predecessors = {}
+        for c in claims:
+            p = c.attributes.get(PROFILE, {})
+            if c.id not in existence_only_ids and p.get(field):
+                if p[field] in predecessors.values():
+                    raise ValueError(f"continuity has divergent successors: {p[field]}")
+                predecessors[c.id] = p[field]
+        for node in predecessors:
+            seen = set()
+            while node in predecessors:
+                if node in seen:
+                    raise ValueError("continuity predecessor cycle")
+                seen.add(node)
+                node = predecessors[node]
+
+
+def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = None) -> dict:
+    from .knowledge import read_authored_claim, stable_id
+    pack = json.loads(json.dumps(previous)) if previous is not None else {"schema_version": 2, "claims": [], "relations": []}
+    if set(pack) != {"schema_version", "claims", "relations"} or pack["schema_version"] != 2:
+        raise ValueError("continuity requires an authored v2 pack")
+    if not isinstance(findings, list) or not findings:
+        raise ValueError("continuity requires a nonempty findings array")
+    for finding in findings:
+        profile = dict(finding)
+        statement = profile.pop("statement")
+        profile["sources"] = [pin_source(root, ref, s["path"], s["quote"]) for s in profile["sources"]]
+        # Identity includes meaning, provenance, standing, producer and predecessors.
+        identifier = stable_id("intent" if profile["record_type"] == "owner_intent" else "devstate",
+                               json.dumps(profile, sort_keys=True), statement)
+        if profile["record_type"] == "owner_intent":
+            kind = INTENT_KINDS[profile["role"]]
+            status, authority = INTENT_STANDING[profile["standing"]]
+        else:
+            kind = "lifecycle_state"
+            status = "observed" if profile["standing"] in {"observed", "verified", "reviewed"} else "hypothetical"
+            authority = "document" if status == "observed" else "hypothesis"
+        refs = [evidence_ref(pin) for pin in profile["sources"]]
+        claim = {"id": identifier, "kind": kind, "statement": statement, "epistemic_status": status,
+                 "authority_kind": authority, "authority_ref": refs[0], "evidence_refs": refs,
+                 "attributes": {PROFILE: profile}}
+        read_authored_claim(claim, source_ref="continuity proposal", schema_version=2)
+        if claim in pack["claims"]:
+            continue
+        if any(c["id"] == identifier for c in pack["claims"]):
+            raise ValueError("continuity record identity collision")
+        pack["claims"].append(claim)
+        links = [(identifier, "references", c) for c in profile["consumes"]]
+        if profile.get("previous_state"):
+            links.append((profile["previous_state"], "transitions_to", identifier))
+        if profile.get("revises"):
+            links.append((identifier, "supersedes", profile["revises"]))
+        for subject, predicate, obj in links:
+            pack["relations"].append({"id": stable_id("continuity-edge", subject, predicate, obj),
+                                     "subject": subject, "predicate": predicate, "object": obj,
+                                     "epistemic_status": status, "derivation": "authored", "evidence_refs": refs})
+    return pack
+
+
+def select_context(claims, relations):
+    records = sorted((c for c in claims.values() if PROFILE in c["attributes"]), key=lambda c: c["id"])
+    ids = {c["id"] for c in records}
+    edges = [r for r in relations if r["subject"] in ids and r["object"] in ids]
+    historical = {p for c in records for p in
+                  [c["attributes"][PROFILE].get("previous_state"), c["attributes"][PROFILE].get("revises")] if p}
+    queue = [{"id": c["id"], "question": c["attributes"][PROFILE]["ratification_question"]}
+             for c in records if c["id"] not in historical and c["attributes"][PROFILE]["standing"] in PENDING]
+    return records, edges, {"current_ids": sorted(ids - historical), "owner_ratification_queue": queue}

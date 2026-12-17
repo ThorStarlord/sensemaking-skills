@@ -349,6 +349,22 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)
 
+    @semantic_group.command(name="continuity-prepare")
+    @click.option("--repo", "repo_root", required=True, type=click.Path(exists=True, file_okay=False, path_type=Path))
+    @click.option("--target-ref", required=True)
+    @click.option("--findings", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--previous", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    def semantic_continuity_prepare(repo_root: Path, target_ref: str, findings: Path, previous: Path | None) -> None:
+        """Compile interpreted findings into a source-pinned authored proposal; no writes."""
+        from .semantic_architecture.continuity import prepare_pack
+
+        try:
+            pack = prepare_pack(repo_root, target_ref, json.loads(findings.read_text(encoding="utf-8")),
+                                json.loads(previous.read_text(encoding="utf-8")) if previous else None)
+        except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        click.echo(json.dumps(pack, ensure_ascii=False, indent=2))
+
     @semantic_group.command(name="knowledge-query")
     @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
     @click.option("--repository", "repository_id", required=True)
@@ -356,7 +372,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--operation", required=True,
                   type=click.Choice(["snapshot", "search", "explain", "impact", "why", "contradictions", "history", "changes",
                                      "workspace-impact", "rules-for", "term", "orientation-summary", "product-outline",
-                                     "possibility-ecology", "context-for"]))
+                                     "possibility-ecology", "context-for", "continuity-context"]))
     @click.option("--subject", default=None,
                   help="Exact claim id; literal search text (search); one repository-relative "
                        "file path (rules-for, context-for); literal term (term); goal, "

@@ -14,6 +14,7 @@ import locale
 import re
 from pathlib import Path
 
+from .continuity import PROFILE, verify_pins
 from .knowledge import (
     AUTHORED_SCHEMA_VERSIONS, KnowledgeClaim, KnowledgeSnapshot, read_authored_claim,
     read_authored_relation, stable_id, validate_snapshot,
@@ -202,6 +203,8 @@ def _inspect_knowledge_proposals(
                 _source(root, tracked, local)
                 evidence.add(local)
         if isinstance(item, KnowledgeClaim):
+            if PROFILE in item.attributes:
+                verify_pins(root, item.attributes[PROFILE])
             for owned_path in item.attributes.get("owned_paths", []):
                 _source(root, tracked, owned_path)
                 evidence.add(owned_path)

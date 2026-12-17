@@ -1,0 +1,81 @@
+# Semantic continuity execution contract (v1)
+
+This is the portable operational profile of the existing authored knowledge
+contract, not a controller, router, separate database or authority source.
+
+## Producer: owner-intent reconstruction
+For any Git target, identify its exact repository identity/revision and inspect
+owner-provided sources, accepted ADRs, strategy, rejected alternatives, and
+actual contradictory evidence. Interpret the owner's purpose, goal, value,
+constraint, preference, non-goal, commitment and commission separately.
+Retain candidate inferences, suspected agent-authored drift and unresolved
+tensions/questions with discriminating human questions. A repository claim
+about owner approval is recorded ratification, not a direct statement or
+independent authentication. Direct statements require an actual owner-supplied
+source known to the acting agent; a source's label, AI review or delegated
+construction decision is insufficient. Do not publish private conversations;
+without an authorized source pin, report the statement as unpersisted.
+Original ADRs retain authority. Do not rewrite them from these projections.
+
+## Producer: developmental state
+Architect, Builder, verification and reconciliation emit separate state
+records for consequential capability, architecture, adequacy, evidence,
+possibility or risk. Start a stable object at the observed or proposed state;
+when evidence changes it, append a new state with the predecessor's exact
+claim ID. Record effect, stage and evidence/claim ceiling; proposed is not
+realized, observed code is not independently qualified, blocked is not absent.
+Do not treat revisions to an intent view as developmental transitions.
+Record only consequential changes, including negative outcomes.
+
+## Mechanics (run at the target repository)
+The agent supplies a JSON array of interpreted findings. Each has
+`object_id` (stable kebab-case concept identity), `record_type`
+(`owner_intent` or `developmental_state`), `statement`, `producer`
+(actual Skill), `standing`, `sources` (array of
+`{"path":"repo/path","quote":"unique literal excerpt"}` at target-ref),
+and `consumes` (exact typed IDs actually used, not just available).
+Intent adds `role`, `owner_attribution` (explain original source/provenance),
+`ratification_question` (mandatory for agent_inference, suspected_drift,
+unresolved; null otherwise), `revises` (prior intent record ID or null).
+Other intent standings: direct_owner_statement, recorded_ratification.
+State adds `dimension`, `stage` (understanding/design/build/verification/
+review/reconcile), `effect`, `claim_ceiling`, `previous_state`
+(prior state ID or null). State standings: proposed, observed, verified,
+reviewed, blocked, unassessed. For a new revision reuse object identity
+and preserve predecessor; never overwrite an old claim.
+
+```bash
+sensemaking-skills semantic continuity-prepare --repo . --target-ref "$REF" \
+  --findings /tmp/findings.json > /tmp/continuity-proposal.json
+# For maintenance, add --previous .sensemaking/knowledge/development-state.json
+# (or owner-intent.json) to append, not overwrite, records.
+# With knowledge-edit authority, copy the output into the target's
+# .sensemaking/knowledge/owner-intent.json or development-state.json.
+sensemaking-skills semantic knowledge-proposal-check --repo . \
+  --proposal .sensemaking/knowledge/owner-intent.json --json
+# Review the original sources and proposal, then commit by target policy.
+sensemaking-skills semantic knowledge-build --repo . --repository "$ID" \
+  --target-ref "$COMMITTED_REF" --db "$DB" --json
+sensemaking-skills semantic knowledge-query --repository "$ID" --db "$DB" \
+  --target-ref "$COMMITTED_REF" --operation continuity-context --limit 250 --json
+```
+
+Use normal exact-revision index workflow. Pin original committed excerpts;
+retain their history (a shallow clone lacking a cited commit must fetch it).
+Proposal checks are not semantic or authority approval. A queue item stays
+pending until actual human confirmation/rejection/clarification is available
+with its own evidence; revise with a new record, never use an agent's assent.
+A rejected candidate can be revised to an explicit owner non-goal or other
+accurate record; keep the prior claim and its source.
+
+## Consumer
+Read the exact indexed context before a decision that depends on continuity;
+if truncated, retrieve exact IDs with explain; if unavailable, explicitly
+report the gap and recover original source rather than inventing history.
+Use current_ids to distinguish current state from historical records. Check
+original sources, revision alignment, claim ceiling and pending queue.
+State which exact IDs changed the actual product/design/strategy decision and
+emit the resulting state with consumes links. Reading records alone is not
+evidence of influence. Reconcile at a consequential work boundary under the
+controller, including a warranted NO_MODEL_CHANGE when no durable change
+occurred. Withheld write authority means provisional output, not persistence.

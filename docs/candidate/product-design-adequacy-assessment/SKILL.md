@@ -40,3 +40,13 @@ unrelatedness; a successful navigation is not proof of improved judgment.
 ## Return
 
 Return scope and source-linked retained judgments, material design defects versus open premises, a concrete improved design where warranted, rival implications, and a disposition: adequate for the stated decision, revise, investigate or defer. Name the unresolved condition and exact next responsibility. Adequacy is relative to the decision and changing evidence, not an assertion of complete knowledge. Use Product–Architecture Alignment for actual correspondence and Development Strategy Review for broader trajectory or implementation judgment; no new mandatory review gate.
+
+## Commissioned repository continuity: input/output contract
+Consume the exact indexed current owner_intent and developmental_state
+records under the [continuity execution contract](../../../skills/repository-semantic-steward/references/continuity.md).
+Check original evidence and pending owner questions before you assess the product against its intended accomplishment and evidence.
+Emit consequential developmental_state records with stage `review`, dimension
+`adequacy` (or another warranted profile dimension), precise effect, standing,
+claim ceiling, exact consumed IDs and previous_state where a state changed.
+Use the Steward's proposal/index lifecycle and preserve the single controller.
+Neither a review finding nor inferred intent is owner ratification.

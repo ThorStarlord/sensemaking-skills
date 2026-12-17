@@ -169,3 +169,14 @@ sensemaking-skills semantic knowledge-audit --db /outside/index.sqlite --repo . 
 ```
 
 None of `knowledge-build`, `knowledge-orient`, `knowledge-check-rules` and exact-source `knowledge-audit` reads dirty bytes; each reads a clean committed revision, from the active checkout when it is clean or from a temporary worktree with `--temporary-checkout`. The database path must stay outside target checkout; the generated SQLite file is not a reviewed semantic source. Query results describe declared edges and indexed source, not a validated complete graph.
+
+## Continuous semantic documentation profile
+Authored schema v2 accepts the validated `attributes.continuity_v1` profile.
+The [execution contract](continuity.md) specifies its fields and producers.
+Owner intent uses goal/constraint/non_goal/decision/hypothesis kinds with
+explicit role and epistemic standing. Repository state uses lifecycle_state
+with typed dimension, stage and standing. Existing references,
+transitions_to and supersedes encode consumption and evolution. Pinned Git
+excerpts must match source bytes; owner attribution is not authentication.
+The current context and pending queue are projected by knowledge-query
+continuity-context, not separately authored.

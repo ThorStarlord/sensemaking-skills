@@ -731,3 +731,12 @@ not an instruction to implement (return convention:
 `../using-sensemaking/references/adaptive-skill-composition-v1.md`, section 5).
 An architectural synthesis may revise or reopen a path here, and consequence
 findings may send the controller back to breadth.
+
+## Commissioned repository continuity
+Read current typed owner_intent and developmental_state through the Steward's
+[continuity execution contract](../repository-semantic-steward/references/continuity.md).
+Use their exact IDs where they influence a consequential strategic judgment.
+Emit `developmental_state` with stage `design`, dimension `possibility`
+(or warranted alternative), evidence/effect/claim ceiling, consumes and
+previous_state. Return the human ratification queue unchanged by agent assent;
+the existing controller owns scope and responsibility selection.

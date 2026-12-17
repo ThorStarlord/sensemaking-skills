@@ -256,3 +256,9 @@ loop **after loading the Skill**, grounded in whatever authentic sources
 that target has. Discovery still depends on its host/Skill installation;
 missing documentation neither guarantees auto-loading nor prevents the
 Skill from functioning when loaded.
+
+## Commissioned continuity
+Apply the portable [continuity execution contract](../../skills/repository-semantic-steward/references/continuity.md)
+on this repository. The reviewed typed packs and exact index are the
+handoff medium. Do not use an edited intent Markdown file as a proxy for
+a product state transition.

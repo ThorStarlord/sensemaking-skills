@@ -55,3 +55,12 @@ path transition effect != roadmap status
 transition established != next transition selected
 mechanical PASS != semantic truth
 ```
+
+## Commissioned repository continuity
+Read current typed owner_intent and developmental_state through the Steward's
+[continuity execution contract](../repository-semantic-steward/references/continuity.md).
+Use their exact IDs where they influence a consequential strategic judgment.
+Emit `developmental_state` with stage `reconcile`, dimension `evidence`
+(or warranted alternative), evidence/effect/claim ceiling, consumes and
+previous_state. Return the human ratification queue unchanged by agent assent;
+the existing controller owns scope and responsibility selection.

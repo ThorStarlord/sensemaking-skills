@@ -17,6 +17,7 @@ from .knowledge import (
     AUTHORED_SCHEMA_VERSIONS, KnowledgeClaim, KnowledgeRelation, KnowledgeSnapshot, read_authored_claim,
     read_authored_relation, stable_id, validate_snapshot,
 )
+from .continuity import PROFILE, verify_pins
 from .committed_source import CommittedSourceUnsupported, CommittedSourceView
 from .models import ObservationKind
 from .probes import probe_js_module_imports, probe_manifest_dependencies, probe_python_imports
@@ -185,6 +186,8 @@ def _authored_records(
         for record in data["claims"]:
             claim = read_authored_claim(record, source_ref=f"file:{p}", schema_version=data["schema_version"])
             _check_authored_evidence(root, tracked, claim.evidence_refs)
+            if PROFILE in claim.attributes:
+                verify_pins(root, claim.attributes[PROFILE])
             for owned_path in claim.attributes.get("owned_paths", []):
                 _source(root, tracked, owned_path)
             references = (*claim.evidence_refs,

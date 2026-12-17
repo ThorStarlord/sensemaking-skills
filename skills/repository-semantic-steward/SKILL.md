@@ -211,3 +211,11 @@ normal review. Schema and rules:
 Report: exact repository/commit and index revision; inspected authority sources; useful claims and links actually reviewed; decision-relevant coverage gaps and omissions; proposals made or changed; unresolved contradictions; evidence/verification level; cost or maintenance observations; next warranted knowledge responsibility. Distinguish successful extraction, verified interpretation, engineering usefulness, and independent-session longitudinal evidence via [qualification](references/qualification.md).
 
 Do not create a new master plan or independent semantic controller merely because this Skill ran.
+
+## Execute semantic continuity
+For an explicitly commissioned continuous repository understanding engagement,
+apply [the operational continuity contract](references/continuity.md).
+BOOTSTRAP/RECONCILE emits separate typed owner-intent and developmental-state
+packs; RECALL consumes the exact indexed continuity context. Verify pins,
+review proposed state transitions, and surface the human Owner Ratification
+Queue; do not ratify or discard pending claims yourself.
