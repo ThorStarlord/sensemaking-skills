@@ -26,6 +26,8 @@ actions remain externally authorized.
 
 ## Purpose
 
+[Continuous Semantic Documentation and Intellectual Continuity](../continuous-semantic-documentation-and-intellectual-continuity.md) develops the documentary relationship among rich intellectual workpieces, state transformations, existing typed knowledge and receiving practice. It uses the current ontology and mechanical subset without adding graph kinds or authority.
+
 Sensemaking needs a shared semantic model so different Skills can reason about repositories with consistent meanings for repository structure, evidence, claims, uncertainty, responsibility, capability, authority, change, and validation.
 
 The bounded earlier substrate focused on a **minimal-but-sufficient semantic architecture** to preserve provenance and state what had actually been established. ADR 0031 selects a richer long-horizon typed knowledge model for products and their development history, built incrementally from real sources. This is not a universal ontology of every possible software concept or an automated semantic truth oracle.

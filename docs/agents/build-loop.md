@@ -49,6 +49,10 @@ implementation queues. Both authored goal records
 2026-10-26 reconciliation. Never silently merge them, assert an additional
 relationship, or infer product authority from an indexed record.
 
+## Preserve consequential intellectual continuity
+
+For sustained local development, apply the [continuous semantic documentation profile](../../skills/using-sensemaking/references/continuous-semantic-documentation-v1.md) at natural material boundaries. Preserve substantive intellectual results and changes in the endeavor's state in appropriate existing sources or a dated workpiece, reconcile affected reviewed knowledge under its own authority, and make the actual material recoverable for a later receiving responsibility. The [framework conception](../continuous-semantic-documentation-and-intellectual-continuity.md) explains the hybrid and evidence limits. Local PR/status/receipt rules remain unchanged.
+
 ## Keep recent receipts from becoming a backlog
 
 A recent session receipt or PR recommendation is history, not a new local
