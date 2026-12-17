@@ -62,6 +62,9 @@ sensemaking-skills semantic knowledge-query --repository "$ID" --db "$DB" \
 
 Use normal exact-revision index workflow. Pin original committed excerpts;
 retain their history (a shallow clone lacking a cited commit must fetch it).
+When authored records pin intermediate construction commits, integrate by a
+history-preserving merge, not squash/rebase unless original source commits are
+retained and accessible through an explicit durable ref.
 Proposal checks are not semantic or authority approval. A queue item stays
 pending until actual human confirmation/rejection/clarification is available
 with its own evidence; revise with a new record, never use an agent's assent.
