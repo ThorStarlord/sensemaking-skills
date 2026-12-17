@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "devstate:df3c84222dc2423c6b51987e",
+      "kind": "lifecycle_state",
+      "statement": "The current living owner intent Markdown is manually authored and is not generated from indexed continuity records; implement deterministic projection of typed intent and the ratification queue.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:3d12751cbbf441d1a5da1884e411ed12d913d565:docs/living-owner-intent.md:line:3",
+      "evidence_refs": [
+        "git:3d12751cbbf441d1a5da1884e411ed12d913d565:docs/living-owner-intent.md:line:3",
+        "git:3d12751cbbf441d1a5da1884e411ed12d913d565:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "intent-projection",
+          "record_type": "developmental_state",
+          "standing": "proposed",
+          "dimension": "capability",
+          "stage": "design",
+          "effect": "A generated view would make typed intent the maintained communication object while retaining the human view.",
+          "claim_ceiling": "This is a prospective architecture decision; no renderer or synchronization has yet been implemented or tested.",
+          "previous_state": null,
+          "producer": "product-design-construction",
+          "consumes": [
+            "intent:2ef4435bd0dfa2f109cb2ede",
+            "intent:46586757da01e125aa8d75c0"
+          ],
+          "sources": [
+            {
+              "revision": "3d12751cbbf441d1a5da1884e411ed12d913d565",
+              "path": "docs/living-owner-intent.md",
+              "quote": "documentary identity, not a registered machine kind",
+              "line": 3,
+              "sha256": "60a46b10f2236bae24c493b6e6e19a43b0f53d41c8b9d8d8e8e665e8c78c5b1e"
+            },
+            {
+              "revision": "3d12751cbbf441d1a5da1884e411ed12d913d565",
+              "path": ".sensemaking/evidence/2026-12-17-continuity-commission.md",
+              "quote": "Keep any human-readable Markdown views (such as `living-owner-intent.md`) synchronized with or projected from those typed records, never as a substitute for them.",
+              "line": 7,
+              "sha256": "696ef53bbe1d7ded75805b4ae41b52aef6091e097a54512d775409c4456cf5ea"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:1a3193e3a0d335106544932a",
+      "subject": "devstate:df3c84222dc2423c6b51987e",
+      "predicate": "references",
+      "object": "intent:2ef4435bd0dfa2f109cb2ede",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:3d12751cbbf441d1a5da1884e411ed12d913d565:docs/living-owner-intent.md:line:3",
+        "git:3d12751cbbf441d1a5da1884e411ed12d913d565:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:2d0c0710e23a108457437695",
+      "subject": "devstate:df3c84222dc2423c6b51987e",
+      "predicate": "references",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:3d12751cbbf441d1a5da1884e411ed12d913d565:docs/living-owner-intent.md:line:3",
+        "git:3d12751cbbf441d1a5da1884e411ed12d913d565:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:7"
+      ]
+    }
+  ]
+}

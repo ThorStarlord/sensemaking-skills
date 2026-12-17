@@ -363,6 +363,72 @@
           "ratification_question": "Is retaining consequential rejected alternatives and unresolved possibilities an intended durable preference, or a delegated implementation choice?"
         }
       }
+    },
+    {
+      "id": "intent:379b3d86205081fa985890d7",
+      "kind": "constraint",
+      "statement": "For this commissioned capability, Markdown is a projection of typed semantic records, not the communication medium itself.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "git:3d12751cbbf441d1a5da1884e411ed12d913d565:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:7",
+      "evidence_refs": [
+        "git:3d12751cbbf441d1a5da1884e411ed12d913d565:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "typed-projection",
+          "record_type": "owner_intent",
+          "role": "constraint",
+          "standing": "direct_owner_statement",
+          "sources": [
+            {
+              "revision": "3d12751cbbf441d1a5da1884e411ed12d913d565",
+              "path": ".sensemaking/evidence/2026-12-17-continuity-commission.md",
+              "quote": "Keep any human-readable Markdown views (such as `living-owner-intent.md`) synchronized with or projected from those typed records, never as a substitute for them.",
+              "line": 7,
+              "sha256": "696ef53bbe1d7ded75805b4ae41b52aef6091e097a54512d775409c4456cf5ea"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Direct user technical commission received by acting agent on 2026-12-17; excerpt retained by this agent, not independently authenticated.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:eae8cbda45fff817b4937692",
+      "kind": "constraint",
+      "statement": "Repository developmental state is distinct from the history of the owner intent artifact.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "git:3d12751cbbf441d1a5da1884e411ed12d913d565:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:9",
+      "evidence_refs": [
+        "git:3d12751cbbf441d1a5da1884e411ed12d913d565:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "separate-product-state",
+          "record_type": "owner_intent",
+          "role": "constraint",
+          "standing": "direct_owner_statement",
+          "sources": [
+            {
+              "revision": "3d12751cbbf441d1a5da1884e411ed12d913d565",
+              "path": ".sensemaking/evidence/2026-12-17-continuity-commission.md",
+              "quote": "Do NOT conflate repository developmental state with edits to the owner-intent document itself (V1 -> V2).",
+              "line": 9,
+              "sha256": "696ef53bbe1d7ded75805b4ae41b52aef6091e097a54512d775409c4456cf5ea"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Direct user technical commission received by acting agent on 2026-12-17; excerpt retained by this agent, not independently authenticated.",
+          "ratification_question": null
+        }
+      }
     }
   ],
   "relations": []
