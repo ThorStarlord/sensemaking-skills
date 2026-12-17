@@ -29,6 +29,8 @@ Retrieve by the actual receiving question. Verify governing sources, specific pr
 
 In cross-Skill collaboration, communicate actual material (e.g., a domain relation that changes the design variables or an assessment that changes an architecture criterion), not just completion. In cross-agent collaboration, the same material and evidence must be recoverable independently of chat history. Distinguish availability, delivery, appropriation (used in receiving judgment), observable transformation, and general competence or comparative benefit. A same-agent succession is valid exercise but not independent transfer. A receiver may reject a prior recommendation or use a rejected design in a new question.
 
+A concrete receiving pattern: place a narrow source-bound excerpt or claim, its applicability conditions and a counterexample beside the design criterion it informs; link the original full explanation and distinguish its standing from the receiving judgment. This is a read-only intellectual contribution, not a second source owner. Test whether it actually changes or discriminates a design alternative. Where a premise, criterion or owner commitment is contested, perform the appropriate attributable inquiry/reconciliation rather than silently editing its source from the receiving view. Use a direct source read instead where sufficient.
+
 Generative continuity: ask what acquired understanding, realized capability or changed conditions make newly conceivable or worthwhile; use prior material to develop a new question/possibility, compare meaningful alternatives, and preserve its standing. Reconsider inherited possibilities only when warranted; no forced new idea or report for every task.
 
 ## Economy and review
