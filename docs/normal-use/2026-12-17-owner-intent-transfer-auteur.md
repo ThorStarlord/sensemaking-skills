@@ -1,6 +1,7 @@
 # Living owner intent — transfer exercise: Auteur
 
-**Standing:** 2026-12-17, source-grounded documentary candidate authored in Sensemaking Skills as part of the [living owner-intent development](../living-owner-intent.md). This is a genuine application of the portable practice to another repository's actual sources, not an installation in Auteur, authority grant, accepted Auteur policy, fresh runtime test or independent qualification. No Auteur files were changed.  
+**Standing:** 2026-12-17, source-grounded documentary candidate authored in Sensemaking Skills as part of the [living owner-intent development](../living-owner-intent.md). This is a genuine application of the portable practice to another repository's actual sources, not an installation in Auteur, authority grant, accepted Auteur policy, fresh runtime test or independent qualification. No Auteur files were changed.
+
 **Documentary identity:** `owner-intent:auteur`; candidate v1. **Assessed target:** [ThorStarlord/auteur at e5c418b7](https://github.com/ThorStarlord/auteur/commit/e5c418b737d5af5908ec718bbe898ab9bdd635bf), merge of PR #853. Source addresses below are pinned; re-check current originals when returning. Governing authority belongs to Auteur, not Sensemaking's ADRs or local prompt-merge rules.
 
 ## Reconstructed current intent
