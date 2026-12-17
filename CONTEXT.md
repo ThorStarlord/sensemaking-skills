@@ -63,6 +63,7 @@ See:
 - [skills/using-sensemaking/references/long-horizon-strategic-development-v1.md](skills/using-sensemaking/references/long-horizon-strategic-development-v1.md) — portable integrated strategic development lifecycle
 - [docs/adr/0037-domain-general-cognitive-development.md](docs/adr/0037-domain-general-cognitive-development.md) — domain-general foundation
 - [docs/product-strategy.md](docs/product-strategy.md) — Level-4 product thesis and strategic authority
+- [docs/living-owner-intent.md](docs/living-owner-intent.md) — integrated, versioned owner-intent reconstruction and semantic transition history; consult selectively when governing intent or its changed interpretation affects a consequential decision (original authority still prevails)
 - [docs/adr/0031-persistent-semantic-stewardship.md](docs/adr/0031-persistent-semantic-stewardship.md) — owner-selected persistent knowledge platform direction
 - [docs/persistent-semantic-stewardship-plan.md](docs/persistent-semantic-stewardship-plan.md) — detailed staged knowledge-model and long-term learning construction
 - [docs/adr/0030-target-repository-grounding.md](docs/adr/0030-target-repository-grounding.md) — compact Grounding Pack contract, not a platform-wide ontology budget
@@ -494,7 +495,7 @@ The legacy CLI path may still expose planning/execution modes and registered wor
 ## Current product boundaries and open edges
 
 Current, ratified/operationally grounded:
-- ADR 0037 owner-ratified **intended product purpose**: domain-general cognitive development; comparative/transfer benefit is NOT QUALIFIED;
+- ADR 0038 owner-ratified **intended product purpose**: Long-Horizon Adaptive Strategic Development and reciprocal domain/cognitive development, retaining ADR 0037's domain-general foundation; comparative/transfer benefit is NOT QUALIFIED;
 - ADR 0029 current product boundary: agent-native repository decision support/control with agent-owned semantic selection;
 - agent-native semantic control by the active coding agent;
 - canonical four-level control architecture as repository documentation/authority model;
