@@ -67,6 +67,8 @@ unassessed cases. Fall back to direct source comparison when the CLI is unavaila
 
 ## A durable lifecycle, not a fixed sequence
 
+For sustained work where substantive intellectual results or material state changes must travel between Skills or agents, use [Continuous Semantic Documentation and Intellectual Continuity](continuous-semantic-documentation-v1.md). Retain the change-bearing intellectual material and its source/conditions at natural boundaries, not merely a status or NEXT. This profile extends the receiving use of existing carriers; no new mandatory artifact or workflow.
+
 | Surface | Producer / creation trigger | Consumer / use | Update / omission |
 | --- | --- | --- | --- |
 | Target governing docs and optional `.sensemaking/intent.md`, invariants and decisions | Owner/authorized agent captures non-derivable intent, goals, non-goals and authority links | Entry and strategic decision; inspect actual governing sources | Update on authorized intent change; reuse authoritative existing docs rather than duplicating |
