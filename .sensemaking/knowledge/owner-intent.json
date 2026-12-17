@@ -1,0 +1,369 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "intent:7a3437049ed8a84ad2f70888",
+      "kind": "goal",
+      "statement": "Develop worthwhile endeavors through sustained strategic and cognitive activity within delegated authority.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:19",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:19"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "sustained-development",
+          "record_type": "owner_intent",
+          "role": "purpose",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/adr/0038-long-horizon-adaptive-strategic-development.md",
+              "quote": "Long-Horizon Adaptive Strategic Development is the sustained development of a product or other worthwhile endeavor through persistent understanding, prospective discovery, reflective strategic judgment, adaptive intellectual activity and learning from consequential experience.",
+              "line": 19,
+              "sha256": "abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:a2bd4f32219cfc83ee13d866",
+      "kind": "goal",
+      "statement": "Both the domain and the agent’s attributable intellectual capabilities should develop through consequential work.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:20",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:20"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "reciprocal-development",
+          "record_type": "owner_intent",
+          "role": "value",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/adr/0038-long-horizon-adaptive-strategic-development.md",
+              "quote": "The object of activity (the product/domain) and the subject of activity (the agent's attributable understanding, judgment and intellectual methods) are both intended to develop through consequential work.",
+              "line": 20,
+              "sha256": "abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:0b53bdebd47d011f0e4e0a52",
+      "kind": "goal",
+      "statement": "Prioritize software product development while retaining a domain-general cognitive core.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:21",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:21"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "software-first",
+          "record_type": "owner_intent",
+          "role": "preference",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/adr/0038-long-horizon-adaptive-strategic-development.md",
+              "quote": "Software product development is the flagship construction and positioning priority: delegate the development of a product, not merely its tasks.",
+              "line": 21,
+              "sha256": "abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:46586757da01e125aa8d75c0",
+      "kind": "constraint",
+      "statement": "Keep using-sensemaking as the sole public agent-native controller; specialized Skills retain their responsibilities.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0034-ontology-first-adaptive-sensemaking.md:line:26",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0034-ontology-first-adaptive-sensemaking.md:line:26"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "single-controller",
+          "record_type": "owner_intent",
+          "role": "constraint",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/adr/0034-ontology-first-adaptive-sensemaking.md",
+              "quote": "**B. Single public entrypoint.** `using-sensemaking` owns public invocation and adaptive control.",
+              "line": 26,
+              "sha256": "0f6b5e38ff34b223acad125c1b0fdebb66b5beb33072b66eb01ee35676559dda"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:2ef4435bd0dfa2f109cb2ede",
+      "kind": "decision",
+      "statement": "Maintain adequate source-grounded semantic knowledge under explicit knowledge-edit authority in sustained development without imposing exhaustive per-task ceremony.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:24",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:24"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "stewardship",
+          "record_type": "owner_intent",
+          "role": "commitment",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/adr/0038-long-horizon-adaptive-strategic-development.md",
+              "quote": "For sustained repository development, maintaining adequate reviewed semantic knowledge and considering attributable method learning are ongoing intended responsibilities, not independent optional extras repeatedly skipped for immediate economy.",
+              "line": 24,
+              "sha256": "abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:407e6a246e09399bffc05d90",
+      "kind": "goal",
+      "statement": "Develop generative intellectual agency as a longer-horizon vision, not evidence of realized mastery.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:41",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:41"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "generative-agency",
+          "record_type": "owner_intent",
+          "role": "goal",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/product-strategy.md",
+              "quote": "Sensemaking aspires to enable **Generative Intellectual Agency**: the capacity of agents to develop substantive understanding, originate valuable possibilities, invent productive arrangements, exercise transformative judgment, and realize consequential accomplishments while expanding their own developmental potential.",
+              "line": 41,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:9d31da504aa4b4d47f67e49d",
+      "kind": "goal",
+      "statement": "Develop logical-causal and adaptive intellectual competencies as independently valuable methods.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:208",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:208"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "parallel-competencies",
+          "record_type": "owner_intent",
+          "role": "goal",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/product-strategy.md",
+              "quote": "Develop two complementary, independently valuable families of specialized intellectual competencies, and use their productive exercise to deepen understanding of how intellectual work should be organized.",
+              "line": 208,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:362ca05cac3a51795c423a21",
+      "kind": "goal",
+      "statement": "The previous artifact recommends a selectively typed projection and a rival Markdown-only route; its standing as owner preference is unsupported and may conflict with the operational commission.",
+      "epistemic_status": "contested",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/living-owner-intent.md:line:45",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/living-owner-intent.md:line:45"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "representation-choice",
+          "record_type": "owner_intent",
+          "role": "preference",
+          "standing": "suspected_drift",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/living-owner-intent.md",
+              "quote": "Select C for sustained work, while retaining A or direct source as a legitimate local route.",
+              "line": 45,
+              "sha256": "60a46b10f2236bae24c493b6e6e19a43b0f53d41c8b9d8d8e8e665e8c78c5b1e"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Agent-authored v2 reconstruction; no independent owner ratification of this choice.",
+          "ratification_question": "Should this historical recommendation be rejected for commissioned continuity (typed records must be the actual medium), while retaining direct source for ordinary local work?"
+        }
+      }
+    },
+    {
+      "id": "intent:f566e2bd049f2286bf495519",
+      "kind": "hypothesis",
+      "statement": "Continuous documentation can conflict with bounded retention economy; the consequentiality threshold remains a judgment rather than a fixed rule.",
+      "epistemic_status": "contested",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:24",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:24"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "retention-threshold",
+          "record_type": "owner_intent",
+          "role": "tension",
+          "standing": "unresolved",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/adr/0038-long-horizon-adaptive-strategic-development.md",
+              "quote": "No exhaustive model, per-task artifact quota, or mandatory strategy reopen.",
+              "line": 24,
+              "sha256": "abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Tradeoff inferred from recorded ADR and current commission; not owner approval.",
+          "ratification_question": "Should every development stage emit state even when no consequential change occurred, or should a no-change disposition suffice?"
+        }
+      }
+    },
+    {
+      "id": "intent:49b2bf9375844a23d87f8402",
+      "kind": "goal",
+      "statement": "A future software ecosystem might be a worthwhile developmental direction, but documented exploration is not a selected architecture.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:204",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:204"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "generative-ecosystem",
+          "record_type": "owner_intent",
+          "role": "goal",
+          "standing": "agent_inference",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/product-strategy.md",
+              "quote": "the owner authorized documentation of this prospective extension, not a new Level-4 thesis, selected ecosystem architecture, empirical capability, mandatory implementation or package-platform build.",
+              "line": 204,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Agent interpretation of recorded authorization, not ratification.",
+          "ratification_question": "Should Generative Resource Development remain exploratory or become an explicitly selected longer-horizon commitment?"
+        }
+      }
+    },
+    {
+      "id": "intent:66a56830772bce3e78ae4971",
+      "kind": "goal",
+      "statement": "Generative inheritance may warrant retaining rejected alternatives and unresolved possibilities when they are consequential, rather than merely retaining decisions.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:229",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:229"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "inheritance-scope",
+          "record_type": "owner_intent",
+          "role": "value",
+          "standing": "agent_inference",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/product-strategy.md",
+              "quote": "preserve original understanding, evidence, commitments and accountability; vary revisable questions, designs and criteria where doing so serves the authorized endeavor.",
+              "line": 229,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Inference from recorded developmental emphasis.",
+          "ratification_question": "Is retaining consequential rejected alternatives and unresolved possibilities an intended durable preference, or a delegated implementation choice?"
+        }
+      }
+    }
+  ],
+  "relations": []
+}
