@@ -1,7 +1,9 @@
 # Living Owner Intent — Sensemaking Skills
 
-**Artifact identity:** `owner-intent:sensemaking-skills` (documentary identity, not a registered machine kind).  
-**Current artifact state:** v2, 2026-12-17; predecessor [v1 at 9e46e1d](https://github.com/ThorStarlord/sensemaking-skills/blob/9e46e1dc3a9df6e34e1dbe1ef4d553ed84042d21/docs/living-owner-intent.md). Governing source basis: [58611a3](https://github.com/ThorStarlord/sensemaking-skills/commit/58611a33297a0d51460c9a48967a4d2b00d8d4a4); the receiver inspected v1 and the governing sources at [9e46e1d](https://github.com/ThorStarlord/sensemaking-skills/commit/9e46e1dc3a9df6e34e1dbe1ef4d553ed84042d21). Relative authority links are current-source navigation, not immutable evidence; use the pinned basis to reconstruct this judgment.  
+**Artifact identity:** `owner-intent:sensemaking-skills` (documentary identity, not a registered machine kind).
+
+**Current artifact state:** v2, 2026-12-17; predecessor [v1 at 9e46e1d](https://github.com/ThorStarlord/sensemaking-skills/blob/9e46e1dc3a9df6e34e1dbe1ef4d553ed84042d21/docs/living-owner-intent.md). Governing source basis: [58611a3](https://github.com/ThorStarlord/sensemaking-skills/commit/58611a33297a0d51460c9a48967a4d2b00d8d4a4); the receiver inspected v1 and the governing sources at [9e46e1d](https://github.com/ThorStarlord/sensemaking-skills/commit/9e46e1dc3a9df6e34e1dbe1ef4d553ed84042d21). Relative authority links are current-source navigation, not immutable evidence; use the pinned basis to reconstruct this judgment.
+
 **Standing:** agent-authored, owner-commissioned reconstruction, corrected after distinct-context receiving review. It is not owner ratification of new Level-4 commitments, a grant of authority, or an implementation/qualification report. Original authority prevails. Historical owner statements are attributed through repository records, not independently authenticated transcripts.
 
 ## Current semantic state
