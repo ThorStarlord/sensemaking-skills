@@ -45,6 +45,136 @@
           ]
         }
       }
+    },
+    {
+      "id": "devstate:988511fde03effda43b85d04",
+      "kind": "lifecycle_state",
+      "statement": "The native semantic CLI now renders and checks the living owner intent Markdown using exact indexed typed intent and the current ratification queue.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:102",
+      "evidence_refs": [
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:102",
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_cli.py:line:368"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "intent-projection",
+          "record_type": "developmental_state",
+          "standing": "observed",
+          "dimension": "capability",
+          "stage": "build",
+          "effect": "A downstream agent can obtain the human view from the real semantic store; repository developmental history remains a distinct queryable stream.",
+          "claim_ceiling": "Source-inspected implementation and receiving agent execution on this repository; no general cross-repository or comparative qualification.",
+          "previous_state": "devstate:df3c84222dc2423c6b51987e",
+          "producer": "product-architecture-alignment-review / receiving Builder",
+          "consumes": [
+            "devstate:df3c84222dc2423c6b51987e",
+            "intent:379b3d86205081fa985890d7",
+            "intent:eae8cbda45fff817b4937692",
+            "intent:2ef4435bd0dfa2f109cb2ede",
+            "intent:46586757da01e125aa8d75c0",
+            "intent:362ca05cac3a51795c423a21"
+          ],
+          "sources": [
+            {
+              "revision": "5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c",
+              "path": "src/sensemaking_skills/semantic_architecture/continuity_projection.py",
+              "quote": "def project_owner_intent(db_path: Path, *, repository: str, target_ref: str) -> str:",
+              "line": 102,
+              "sha256": "05bb37a5d796ed3e37150f1906e4cbc72efebc440dfdc1818e4d33498b8e3132"
+            },
+            {
+              "revision": "5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c",
+              "path": "src/sensemaking_skills/semantic_cli.py",
+              "quote": "@semantic_group.command(name=\"continuity-render\")",
+              "line": 368,
+              "sha256": "6abf878e26a8570d288f8e349b59ae39e21f2e7f6f8adcce2598597d7398d205"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "devstate:c210a56ed4c5f4981ad90b7b",
+      "kind": "lifecycle_state",
+      "statement": "Projection refuses a truncated continuity-context result; long-running histories exceeding the native bounded query need a future scoped or paginated retrieval capability.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:106",
+      "evidence_refs": [
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:106",
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:30"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "continuity-query-bound",
+          "record_type": "developmental_state",
+          "standing": "observed",
+          "dimension": "risk",
+          "stage": "review",
+          "effect": "No silent omission, but large histories cannot currently render through this command.",
+          "claim_ceiling": "Bounded by the current 250-record/edge query limit, not evidence of actual exhaustion on this repository.",
+          "previous_state": null,
+          "producer": "development-strategy-review",
+          "consumes": [
+            "devstate:df3c84222dc2423c6b51987e",
+            "intent:379b3d86205081fa985890d7"
+          ],
+          "sources": [
+            {
+              "revision": "5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c",
+              "path": "src/sensemaking_skills/semantic_architecture/continuity_projection.py",
+              "quote": "operation=\"continuity-context\", limit=250)",
+              "line": 106,
+              "sha256": "05bb37a5d796ed3e37150f1906e4cbc72efebc440dfdc1818e4d33498b8e3132"
+            },
+            {
+              "revision": "5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c",
+              "path": "src/sensemaking_skills/semantic_architecture/continuity_projection.py",
+              "quote": "owner intent projection requires a complete continuity-context query",
+              "line": 30,
+              "sha256": "05bb37a5d796ed3e37150f1906e4cbc72efebc440dfdc1818e4d33498b8e3132"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "devstate:a32b9f5deea67145e64102d9",
+      "kind": "lifecycle_state",
+      "statement": "Historical evidence pin verification requires local access to original Git commits; shallow clones lacking those commits cannot index the profile until history is fetched.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity.py:line:138",
+      "evidence_refs": [
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity.py:line:138"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "pinned-history-access",
+          "record_type": "developmental_state",
+          "standing": "observed",
+          "dimension": "architecture",
+          "stage": "review",
+          "effect": "Source provenance is verified rather than silently degraded, at the cost of historical source availability.",
+          "claim_ceiling": "Source-inspected failure mechanism; no claim of native installation or cross-host availability.",
+          "previous_state": null,
+          "producer": "development-strategy-review",
+          "consumes": [
+            "intent:2ef4435bd0dfa2f109cb2ede"
+          ],
+          "sources": [
+            {
+              "revision": "5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c",
+              "path": "src/sensemaking_skills/semantic_architecture/continuity.py",
+              "quote": "if pin_source(root, source[\"revision\"], source[\"path\"], source[\"quote\"]) != source:",
+              "line": 138,
+              "sha256": "aa77ea7d47a2561d22bcc53876ad930950d69b49a13c46b44ec3599cd2e1d599"
+            }
+          ]
+        }
+      }
     }
   ],
   "relations": [
@@ -70,6 +200,125 @@
       "evidence_refs": [
         "git:3d12751cbbf441d1a5da1884e411ed12d913d565:docs/living-owner-intent.md:line:3",
         "git:3d12751cbbf441d1a5da1884e411ed12d913d565:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:6a7326879f78054333162e84",
+      "subject": "devstate:988511fde03effda43b85d04",
+      "predicate": "references",
+      "object": "devstate:df3c84222dc2423c6b51987e",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:102",
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_cli.py:line:368"
+      ]
+    },
+    {
+      "id": "continuity-edge:cf932500cf9c99a13c080f30",
+      "subject": "devstate:988511fde03effda43b85d04",
+      "predicate": "references",
+      "object": "intent:379b3d86205081fa985890d7",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:102",
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_cli.py:line:368"
+      ]
+    },
+    {
+      "id": "continuity-edge:c9da57acc4d68d84d20899d5",
+      "subject": "devstate:988511fde03effda43b85d04",
+      "predicate": "references",
+      "object": "intent:eae8cbda45fff817b4937692",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:102",
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_cli.py:line:368"
+      ]
+    },
+    {
+      "id": "continuity-edge:f4ed07cc72c9f4af5e357512",
+      "subject": "devstate:988511fde03effda43b85d04",
+      "predicate": "references",
+      "object": "intent:2ef4435bd0dfa2f109cb2ede",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:102",
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_cli.py:line:368"
+      ]
+    },
+    {
+      "id": "continuity-edge:1f4b0326e91e40fd6bc358c7",
+      "subject": "devstate:988511fde03effda43b85d04",
+      "predicate": "references",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:102",
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_cli.py:line:368"
+      ]
+    },
+    {
+      "id": "continuity-edge:89c270043d83cc116407d81a",
+      "subject": "devstate:988511fde03effda43b85d04",
+      "predicate": "references",
+      "object": "intent:362ca05cac3a51795c423a21",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:102",
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_cli.py:line:368"
+      ]
+    },
+    {
+      "id": "continuity-edge:098a9a8970f2a221dddb03b0",
+      "subject": "devstate:df3c84222dc2423c6b51987e",
+      "predicate": "transitions_to",
+      "object": "devstate:988511fde03effda43b85d04",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:102",
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_cli.py:line:368"
+      ]
+    },
+    {
+      "id": "continuity-edge:49b405a9263366128914d5f0",
+      "subject": "devstate:c210a56ed4c5f4981ad90b7b",
+      "predicate": "references",
+      "object": "devstate:df3c84222dc2423c6b51987e",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:106",
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:30"
+      ]
+    },
+    {
+      "id": "continuity-edge:cd90fe67a4dfe93b4703cb98",
+      "subject": "devstate:c210a56ed4c5f4981ad90b7b",
+      "predicate": "references",
+      "object": "intent:379b3d86205081fa985890d7",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:106",
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity_projection.py:line:30"
+      ]
+    },
+    {
+      "id": "continuity-edge:1eba08f35f7ec06467b62e5c",
+      "subject": "devstate:a32b9f5deea67145e64102d9",
+      "predicate": "references",
+      "object": "intent:2ef4435bd0dfa2f109cb2ede",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:5e06ef39b09e9d4fd616a10dea1bdcbb99faba2c:src/sensemaking_skills/semantic_architecture/continuity.py:line:138"
       ]
     }
   ]
