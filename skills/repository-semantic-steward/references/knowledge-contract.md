@@ -177,10 +177,14 @@ Owner intent uses goal/constraint/non_goal/decision/hypothesis kinds with
 explicit role and epistemic standing. Repository state uses lifecycle_state
 with typed dimension, stage and standing. Forward stages use decision or
 alternative kinds with typed stage, standing, causal consumption,
-`alternative_to` and `reconsider_when` fields. Existing references,
-transitions_to, supersedes and derived_from encode consumption and evolution;
-forward_stage consumption adds derived_from causal edges. Pinned Git
-excerpts must match source bytes; owner attribution is not authentication.
+`alternative_to` and `reconsider_when` fields. Forward-stage alternatives may
+carry `previous_state` to supersede an earlier alternative of the same stage.
+Fresh-context substantive review findings are developmental states at stage
+`review` consuming the reviewed active record; they are not owner ratification.
+Existing references, transitions_to, supersedes and derived_from encode
+consumption and evolution; forward_stage consumption adds derived_from causal
+edges. Pinned Git excerpts must match source bytes; owner attribution is not
+authentication.
 Historical sources use durable commit pins. Immutable `.sensemaking/evidence/`
 files use `file:<path>` pins with `content_sha256` verified against the target
 committed tree, so PR evidence survives squash-merge and shallow clones.

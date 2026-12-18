@@ -80,6 +80,12 @@ PASS or verified closure. Continue independently warranted work. No recursive re
 raw tool results or progress messages. Record a compact review receipt in
 the existing PR, handoff or response; no new artifact required.
 
+For a Forward artifact chain, the routine Development Strategy Review is not
+sufficient independent review: run the [Fresh-Context Substantive Review](skills/using-sensemaking/references/fresh-context-substantive-review-v1.md)
+under `using-sensemaking` with a reviewer that did not produce the stage, using
+the independent critic and Steward checks. The same-context fallback above does
+not satisfy this Forward gate.
+
 This is an owner-adopted local operating obligation, not an automatic router,
 a universal policy for downstream repositories, independent qualification,
 or review authority to mutate/approve/merge. See CLAUDE.md for local rules.
