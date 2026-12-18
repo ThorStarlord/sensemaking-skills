@@ -10,7 +10,7 @@ Missing records mean not assessed, not absent.
 
 Owner-ratification queue: empty.
 
-This view includes the active layer record, its causal predecessors, linked findings and retained alternatives.
+This view includes the active layer record, its consumed records and context, linked developmental records and retained alternatives.
 Record IDs, original pinned source revisions and content-addressed evidence identify this view's inputs;
 the rendering does not include its own enclosing commit ID.
 
@@ -18,33 +18,37 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-product-definition
 
-- Record: `stage:c7c4aef2c10aaf294039e284`
+- Record: `stage:f5be164de9f9946d46dbc6dd`
 - Forward stage: product-definition; standing: **active**
-- Statement: Sensemaking Skills serves owners and coding agents undertaking sustained software development in repositories. It packages the single public \`using-sensemaking\` controller with explicit specialist Skills and a local semantic CLI/store that turns committed repository sources into source-pinned typed records and deterministic human-readable projections. Its domain is long-horizon repository understanding, product/design/architecture reconciliation and prospective development; it is not an autonomous planner, automatic router, qualification authority or guarantee of semantic truth.
-- Effect: Establishes the served beneficiaries, domain reality and real product boundary across Skills, CLI and semantic store for the following design stage.
-- Claim ceiling: Source-grounded product definition at this revision; not a new thesis, market claim, qualification or completed product guarantee.
-- Consumes: intent:0b53bdebd47d011f0e4e0a52, intent:23716c1f1673209c96d64755, intent:2ef4435bd0dfa2f109cb2ede, intent:379b3d86205081fa985890d7, intent:3e9f0ab169b5fac1b1740ced, intent:407e6a246e09399bffc05d90, intent:46586757da01e125aa8d75c0, intent:4a1e983b9348dc976e1055d6, intent:7a3437049ed8a84ad2f70888, intent:95ff86bda5e5b8375933636b, intent:a2bd4f32219cfc83ee13d866, intent:a47d851a938dc585c2af2f18, intent:eae8cbda45fff817b4937692, devstate:3d38dcea1db7eb55731d8648, devstate:4d730236f7c925a6251978c8, devstate:4eb3c9addd74ebc1e5d5ee57, devstate:9b9c167147b92ce93f15eaab, devstate:b3d469c3de20f90bea6835bf, devstate:c8c6c9c88256c323fa9693bf
-- Pinned original sources:
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 12, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
+- Statement: Sensemaking Skills serves owners and coding agents undertaking sustained software work. Its canonical deliverable is the portable \`using-sensemaking\` Skill and its specialist Skills, usable from original repository sources without installation, an index or a CLI. A local semantic CLI, source-pinned typed continuity records and deterministic projections are an optional supporting surface for configured repositories; agents author the records and mechanically pin selected excerpts. The domain is software-first with a retained domain-general cognitive core. The product is not an automatic planner, router, second controller, qualification authority or guarantee of semantic truth.
+- Effect: Defines the canonical portable Skill, optional continuity/CLI surface, software-first with domain-general core, and non-authority/controller boundary for design.
+- Claim ceiling: Product definition at this revision; not a market, qualification, implementation or owner-ratification claim.
+- Previous state: stage:c7c4aef2c10aaf294039e284
+- Consumes: intent:0b53bdebd47d011f0e4e0a52, intent:23716c1f1673209c96d64755, intent:2ef4435bd0dfa2f109cb2ede, intent:379b3d86205081fa985890d7, intent:3e9f0ab169b5fac1b1740ced, intent:407e6a246e09399bffc05d90, intent:46586757da01e125aa8d75c0, intent:4a1e983b9348dc976e1055d6, intent:7a3437049ed8a84ad2f70888, intent:95ff86bda5e5b8375933636b, intent:a2bd4f32219cfc83ee13d866, intent:a47d851a938dc585c2af2f18, intent:eae8cbda45fff817b4937692, devstate:3d38dcea1db7eb55731d8648, devstate:4d730236f7c925a6251978c8, devstate:9b9c167147b92ce93f15eaab, devstate:4eb3c9addd74ebc1e5d5ee57, devstate:b3d469c3de20f90bea6835bf, devstate:c8c6c9c88256c323fa9693bf
+- Pinned sources:
+  - `skills/using-sensemaking/SKILL.md` line 8, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6`)
+    — It needs no \`CONTEXT.md\`, index or CLI
+  - `START_HERE.md` line 7, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f`)
+    — You do not need to install Python, a CLI, a Skill profile, or a Campaign
+  - `docs/product-strategy.md` line 28, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
     — Sensemaking's \*\*owner-ratified defining purpose\*\* is \*\*Long-Horizon Adaptive Strategic Development\*\*
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 14, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — \`using-sensemaking\` is the single public entrypoint and adaptive controller.
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 16, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — no second public controller, deterministic router
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 20, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
+  - `CONTEXT.md` line 5, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4`)
+    — Software product development is the flagship practical priority.
+  - `CONTEXT.md` line 5, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4`)
+    — Sensemaking remains a domain-general cognitive-development substrate
+  - `CONTEXT.md` line 398, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4`)
     — The \*\*core CLI/package is local-first\*\*
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 24, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — The repository ships 70 Skills under \`skills/\`.
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 30, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
+  - `skills/using-sensemaking/SKILL.md` line 159, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6`)
     — The active agent remains the single controller;
 
-## Causal predecessors
+## Consumed records and context
 
 ### generative-agency
 
@@ -221,26 +225,27 @@ the rendering does not include its own enclosing commit ID.
 - Previous state: devstate:ed8d1bae621ad6c30658e736
 - Consumes: devstate:ed8d1bae621ad6c30658e736, intent:7a3437049ed8a84ad2f70888, intent:a2bd4f32219cfc83ee13d866, intent:0b53bdebd47d011f0e4e0a52, intent:46586757da01e125aa8d75c0, intent:2ef4435bd0dfa2f109cb2ede, intent:407e6a246e09399bffc05d90
 
-## Findings and reviews
+## Linked developmental records
 
 ### product-definition-established
 
-- Record: `devstate:c032496dc4647d748840441e`
+- Record: `devstate:0144b6b86d06dba5cb7d88ae`
 - Developmental state (capability; review); standing: **reviewed**
-- Statement: The Sensemaking product definition is established for the current Forward pass: owners and coding agents are served through the single public using-sensemaking controller, explicit packaged specialists and the local semantic CLI/store, within the recorded non-autonomy and non-qualification boundaries.
-- Effect: Provides the converged product definition for the design stage and makes its boundary available as typed state.
-- Claim ceiling: Definition-stage state at this revision; not new authority, qualification or economic/benefit claim.
-- Consumes: stage:c7c4aef2c10aaf294039e284
-- Pinned original sources:
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 12, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
+- Statement: The revised product definition is established for this Forward pass: the portable Skills are canonical, the local semantic CLI/store and generated projections are optional supporting surfaces, and the purpose remains software-first with a domain-general cognitive core.
+- Effect: Carries the corrected definition boundary into the design stage and preserves the prior definition as history.
+- Claim ceiling: Definition-stage state at this revision; not new authority, qualification or benefit claim.
+- Previous state: devstate:c032496dc4647d748840441e
+- Consumes: stage:f5be164de9f9946d46dbc6dd
+- Pinned sources:
+  - `skills/using-sensemaking/SKILL.md` line 8, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6`)
+    — It needs no \`CONTEXT.md\`, index or CLI
+  - `START_HERE.md` line 7, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f`)
+    — You do not need to install Python, a CLI, a Skill profile, or a Campaign
+  - `docs/product-strategy.md` line 28, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
     — Sensemaking's \*\*owner-ratified defining purpose\*\* is \*\*Long-Horizon Adaptive Strategic Development\*\*
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 14, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — \`using-sensemaking\` is the single public entrypoint and adaptive controller.
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 20, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — The \*\*core CLI/package is local-first\*\*
 
 ## Deferred or rejected alternatives
 

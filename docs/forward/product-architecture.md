@@ -10,7 +10,7 @@ Missing records mean not assessed, not absent.
 
 Owner-ratification queue: empty.
 
-This view includes the active layer record, its causal predecessors, linked findings and retained alternatives.
+This view includes the active layer record, its consumed records and context, linked developmental records and retained alternatives.
 Record IDs, original pinned source revisions and content-addressed evidence identify this view's inputs;
 the rendering does not include its own enclosing commit ID.
 
@@ -18,33 +18,37 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-product-architecture
 
-- Record: `stage:3f75f2f77e11bf240f1547b3`
+- Record: `stage:c4a4eef04bc6fab91e04d785`
 - Forward stage: product-architecture; standing: **active**
-- Statement: The architecture keeps \`using-sensemaking\` as the single public controller and forward contract, packages the stage Skills under \`skills/\`, stores source-pinned \`continuity\_v1\` records in the authored knowledge packs, and builds a local SQLite index from committed sources. The semantic CLI owns stage preparation, proposal validation, indexing, query, and deterministic \`continuity-render\`/\`forward-render\`; \`forward\_stage\` records carry \`references\` and \`derived\_from\` causal edges plus deferred/rejected alternatives, while adequacy and alignment findings are developmental states consuming the active stage. No second controller, automatic router or isolated per-stage store is introduced.
-- Effect: Defines the structural mechanisms and boundaries that realize the active Forward design on the current codebase.
-- Claim ceiling: Architecture description at this revision; not release qualification, semantic truth or independent review.
-- Consumes: stage:3681dce17f9db03d519b5a0c, devstate:fa6abd68be902caf8548cc45, devstate:3d38dcea1db7eb55731d8648, devstate:4d730236f7c925a6251978c8, devstate:4eb3c9addd74ebc1e5d5ee57, devstate:9b9c167147b92ce93f15eaab, devstate:b3d469c3de20f90bea6835bf, devstate:c032496dc4647d748840441e, devstate:c8c6c9c88256c323fa9693bf
-- Pinned original sources:
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 83, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — FORWARD\_STAGES = \{"product-definition", "product-design", "product-architecture", "development-roadmap"\}
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 87, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — def project\_forward\_view(db\_path: Path, \*, repository: str, target\_ref: str, view: str) -\> str:
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 91, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — def semantic\_forward\_render(
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 20, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
+- Statement: The Forward chain is realized as portable Skill text plus optional supporting machinery. \`using-sensemaking\` remains the single controller and contract; stage Skills under \`skills/\` produce typed records; authored JSON packs carry source-pinned forward\_stage and developmental\_state records; the local semantic CLI provides preparation, validation, indexing, query and deterministic render/check operations; generated docs under \`docs/forward/\` are projections only. Direct JSON/file reading and source inspection remain available without the CLI. No second controller, automatic router or isolated per-stage store is introduced; the CLI/store is a supporting surface, not a mandatory authority.
+- Effect: Defines the actual mechanisms, optional CLI/store boundary and non-controller limits that realize the revised design.
+- Claim ceiling: Architecture description at this revision; independent review is recorded separately; not release qualification, semantic truth or implementation authority.
+- Previous state: stage:3f75f2f77e11bf240f1547b3
+- Consumes: stage:a2c49ec7684bcfec3c8a9d92, devstate:593fe3afb8b6575f6b350146, devstate:0144b6b86d06dba5cb7d88ae, devstate:3d38dcea1db7eb55731d8648, devstate:4d730236f7c925a6251978c8, devstate:9b9c167147b92ce93f15eaab, devstate:4eb3c9addd74ebc1e5d5ee57, devstate:b3d469c3de20f90bea6835bf, devstate:c8c6c9c88256c323fa9693bf
+- Pinned sources:
+  - `skills/using-sensemaking/SKILL.md` line 8, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6`)
+    — It needs no \`CONTEXT.md\`, index or CLI
+  - `START_HERE.md` line 7, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f`)
+    — You do not need to install Python, a CLI, a Skill profile, or a Campaign
+  - `CONTEXT.md` line 398, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4`)
     — The \*\*core CLI/package is local-first\*\*
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 46, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — remains the single controller; this reference defines the stage contract, not
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 77, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — Determine whether the existing or proposed organization realizes the intended product experience under meaningful conditions.
+  - `src/sensemaking_skills/semantic_architecture/continuity.py` line 32, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `3cbcd67662f19243401f07eaca225a69fbc57bf09c996ab7a8a15cb88c4dc515`)
+    — FORWARD\_STAGES = \{"product-definition", "product-design", "product-architecture", "development-roadmap"\}
+  - `src/sensemaking_skills/semantic_architecture/forward_projection.py` line 273, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `0e96aaf5952b24cd4c11a319597abb28a46ddbdfe74bedaccfe3bc94627e6d63`)
+    — def project\_forward\_view(db\_path: Path, \*, repository: str, target\_ref: str, view: str) -\> str:
+  - `src/sensemaking_skills/semantic_cli.py` line 412, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `6e976efc48ca495d8087601209bc83a0fdc60fc4ab8bfc99198ff47b7dd3b348`)
+    — def semantic\_forward\_render(
+  - `skills/using-sensemaking/SKILL.md` line 159, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6`)
+    — The active agent remains the single controller;
 
-## Causal predecessors
+## Consumed records and context
 
 ### generative-agency
 
@@ -165,30 +169,33 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-product-definition
 
-- Record: `stage:c7c4aef2c10aaf294039e284`
+- Record: `stage:f5be164de9f9946d46dbc6dd`
 - Forward stage: product-definition; standing: **active**
-- Statement: Sensemaking Skills serves owners and coding agents undertaking sustained software development in repositories. It packages the single public \`using-sensemaking\` controller with explicit specialist Skills and a local semantic CLI/store that turns committed repository sources into source-pinned typed records and deterministic human-readable projections. Its domain is long-horizon repository understanding, product/design/architecture reconciliation and prospective development; it is not an autonomous planner, automatic router, qualification authority or guarantee of semantic truth.
-- Effect: Establishes the served beneficiaries, domain reality and real product boundary across Skills, CLI and semantic store for the following design stage.
-- Claim ceiling: Source-grounded product definition at this revision; not a new thesis, market claim, qualification or completed product guarantee.
-- Consumes: intent:0b53bdebd47d011f0e4e0a52, intent:23716c1f1673209c96d64755, intent:2ef4435bd0dfa2f109cb2ede, intent:379b3d86205081fa985890d7, intent:3e9f0ab169b5fac1b1740ced, intent:407e6a246e09399bffc05d90, intent:46586757da01e125aa8d75c0, intent:4a1e983b9348dc976e1055d6, intent:7a3437049ed8a84ad2f70888, intent:95ff86bda5e5b8375933636b, intent:a2bd4f32219cfc83ee13d866, intent:a47d851a938dc585c2af2f18, intent:eae8cbda45fff817b4937692, devstate:3d38dcea1db7eb55731d8648, devstate:4d730236f7c925a6251978c8, devstate:4eb3c9addd74ebc1e5d5ee57, devstate:9b9c167147b92ce93f15eaab, devstate:b3d469c3de20f90bea6835bf, devstate:c8c6c9c88256c323fa9693bf
+- Statement: Sensemaking Skills serves owners and coding agents undertaking sustained software work. Its canonical deliverable is the portable \`using-sensemaking\` Skill and its specialist Skills, usable from original repository sources without installation, an index or a CLI. A local semantic CLI, source-pinned typed continuity records and deterministic projections are an optional supporting surface for configured repositories; agents author the records and mechanically pin selected excerpts. The domain is software-first with a retained domain-general cognitive core. The product is not an automatic planner, router, second controller, qualification authority or guarantee of semantic truth.
+- Effect: Defines the canonical portable Skill, optional continuity/CLI surface, software-first with domain-general core, and non-authority/controller boundary for design.
+- Claim ceiling: Product definition at this revision; not a market, qualification, implementation or owner-ratification claim.
+- Previous state: stage:c7c4aef2c10aaf294039e284
+- Consumes: intent:0b53bdebd47d011f0e4e0a52, intent:23716c1f1673209c96d64755, intent:2ef4435bd0dfa2f109cb2ede, intent:379b3d86205081fa985890d7, intent:3e9f0ab169b5fac1b1740ced, intent:407e6a246e09399bffc05d90, intent:46586757da01e125aa8d75c0, intent:4a1e983b9348dc976e1055d6, intent:7a3437049ed8a84ad2f70888, intent:95ff86bda5e5b8375933636b, intent:a2bd4f32219cfc83ee13d866, intent:a47d851a938dc585c2af2f18, intent:eae8cbda45fff817b4937692, devstate:3d38dcea1db7eb55731d8648, devstate:4d730236f7c925a6251978c8, devstate:9b9c167147b92ce93f15eaab, devstate:4eb3c9addd74ebc1e5d5ee57, devstate:b3d469c3de20f90bea6835bf, devstate:c8c6c9c88256c323fa9693bf
 
 ### sensemaking-product-design
 
-- Record: `stage:3681dce17f9db03d519b5a0c`
+- Record: `stage:a2c49ec7684bcfec3c8a9d92`
 - Forward stage: product-design; standing: **active**
-- Statement: The Forward experience is a fixed, inspectable sequence under the single \`using-sensemaking\` controller: the agent retrieves current owner intent and developmental state from the local indexed store, conducts the targeted specialist stage, prepares source-pinned typed stage records with exact causal consumes, renders a deterministic Markdown stage view for review, and carries the active record IDs into the next stage. Non-selected options and their reconsideration triggers remain typed; the owner or delegated agent can inspect, correct, ratify or stop at each stage. Specialist Skills are packaged and explicitly invoked; automatic stage routing and a second public controller are not part of this design.
-- Effect: Defines the target owner/agent workflow and inspectable experience for the Forward sequence, including its human-review and session-continuity boundaries.
-- Claim ceiling: Design choice for the fixed Forward sequence; not an implementation, adequacy or comparative benefit claim.
-- Consumes: stage:c7c4aef2c10aaf294039e284, devstate:c032496dc4647d748840441e
+- Statement: A maintainer or coding agent explicitly commissioning the Forward sequence can inspect a compact source-pinned chain and see what the product is, what design and architecture were chosen, which alternatives remain live and what would reopen them, and what the next bounded step is. A later agent can recover the same chain without the conversation, inspect original sources, and correct or stop a stage. Ordinary repository work remains direct source reading and lightweight guidance; the Forward chain is used only for an explicit commission. The experience must also hold for a changed case: a target without a CLI or index uses the portable Skills directly; pending owner intent remains visible rather than settled; a missing source or failed review blocks or qualifies the relevant claim; and a returned or rejected stage leaves its typed alternative and reconsideration trigger intact. Stage records remain agent-delegated decisions; the owner can inspect and correct them, but this design does not encode a per-stage owner-ratification gate.
+- Effect: Defines the intended owner/agent experience, ordinary practice, changed cases, delegated correction boundary and review requirement.
+- Claim ceiling: Design choice; no adequacy, implementation, owner-ratification or comparative benefit claim.
+- Previous state: stage:3681dce17f9db03d519b5a0c
+- Consumes: stage:f5be164de9f9946d46dbc6dd, devstate:0144b6b86d06dba5cb7d88ae
 
 ### product-design-adequacy
 
-- Record: `devstate:fa6abd68be902caf8548cc45`
+- Record: `devstate:593fe3afb8b6575f6b350146`
 - Developmental state (adequacy; review); standing: **reviewed**
-- Statement: The fixed Forward design is adequate for its bounded purpose at this revision: the packaged stage Skills, continuity\_v1 forward\_stage schema, local CLI/store and deterministic forward-render exist and are exercised by tests. It is not yet adequate for adaptive stage selection, arbitrary-repository qualification or claims of comparative benefit.
-- Effect: Qualifies the design as adequate for the fixed-sequence proof while preserving the Adaptive and qualification gaps.
-- Claim ceiling: Source-inspected and focused-test adequacy assessment at this revision; not an implementation, semantic truth or benefit guarantee.
-- Consumes: stage:3681dce17f9db03d519b5a0c
+- Statement: The revised Forward design is adequate only for a bounded mechanism proof: the actual Sensemaking chain exists, consumes the required typed records, renders deterministically and has been independently reviewed. The synthetic tests establish schema and rendering behavior, not beneficiary value. A chain can render fully while remaining ceremony for its owner; the CLI-less Forward path, return or failure cases and independent beneficiary benefit remain unassessed. The design is not adequate for claiming general product experience or qualification.
+- Effect: Narrows the adequacy claim to the evidence actually available and keeps beneficiary-experience and transfer gaps open.
+- Claim ceiling: Bounded mechanism adequacy at this revision; no beneficiary-experience, transfer or benefit claim.
+- Previous state: devstate:fa6abd68be902caf8548cc45
+- Consumes: stage:a2c49ec7684bcfec3c8a9d92
 
 ### pinned-history-access
 
@@ -250,74 +257,99 @@ the rendering does not include its own enclosing commit ID.
 
 ### product-definition-established
 
-- Record: `devstate:c032496dc4647d748840441e`
+- Record: `devstate:0144b6b86d06dba5cb7d88ae`
 - Developmental state (capability; review); standing: **reviewed**
-- Statement: The Sensemaking product definition is established for the current Forward pass: owners and coding agents are served through the single public using-sensemaking controller, explicit packaged specialists and the local semantic CLI/store, within the recorded non-autonomy and non-qualification boundaries.
-- Effect: Provides the converged product definition for the design stage and makes its boundary available as typed state.
-- Claim ceiling: Definition-stage state at this revision; not new authority, qualification or economic/benefit claim.
-- Consumes: stage:c7c4aef2c10aaf294039e284
+- Statement: The revised product definition is established for this Forward pass: the portable Skills are canonical, the local semantic CLI/store and generated projections are optional supporting surfaces, and the purpose remains software-first with a domain-general cognitive core.
+- Effect: Carries the corrected definition boundary into the design stage and preserves the prior definition as history.
+- Claim ceiling: Definition-stage state at this revision; not new authority, qualification or benefit claim.
+- Previous state: devstate:c032496dc4647d748840441e
+- Consumes: stage:f5be164de9f9946d46dbc6dd
 
-## Findings and reviews
+## Linked developmental records
 
 ### product-architecture-alignment
 
-- Record: `devstate:2419567a21efe903a977871b`
+- Record: `devstate:1550280ca8af529d7a9490d2`
 - Developmental state (architecture; review); standing: **reviewed**
-- Statement: The implemented architecture aligns with the active design for the fixed Forward sequence: continuity.py defines forward\_stage records and causal edges, forward\_projection.py renders the four stage views, semantic\_cli exposes forward-render, the stage Skills are packaged (70 total), and the focused tests pass. Automatic routing and Adaptive stage selection are intentionally absent; the boundary is explicit.
-- Effect: Confirms the architecture/realization correspondence for the fixed sequence and identifies the Adaptive boundary as the remaining architectural gap.
-- Claim ceiling: Source-inspected code and focused-test alignment at this revision; no independent review, comparative benefit or release qualification.
-- Consumes: stage:3f75f2f77e11bf240f1547b3
-- Pinned original sources:
-  - `.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt` line 6, immutable file at target revision
-    (SHA-256: `fcda7ada8ca9c8dcaecee53b49d9eb9a36b1cb0ccbf0dd5852123a63177ba42e`)
-    — pytest tests/test\_forward\_stage\_projection.py: 3 passed.
-  - `.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt` line 5, immutable file at target revision
-    (SHA-256: `fcda7ada8ca9c8dcaecee53b49d9eb9a36b1cb0ccbf0dd5852123a63177ba42e`)
-    — installed 70 Skill directories; development-strategy-review/SKILL.md was present.
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 83, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — FORWARD\_STAGES = \{"product-definition", "product-design", "product-architecture", "development-roadmap"\}
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 87, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
+- Statement: The implemented mechanisms correspond to the revised architecture for the fixed forward sequence: the schema, CLI commands, projection modules, tests and packaged Skills exist; the actual Sensemaking chain is recorded; and the CLI/index is optional with projections as derived views. This is not evidence of beneficiary experience, design adequacy, automatic routing or Adaptive selection. Independent review found the earlier claims overstated and they were narrowed.
+- Effect: Records code-to-architecture correspondence and the limits exposed by independent review.
+- Claim ceiling: Source-inspected code and focused-test alignment at this revision; independent review is recorded separately; no independent benefit, release qualification or semantic truth.
+- Previous state: devstate:2419567a21efe903a977871b
+- Consumes: stage:c4a4eef04bc6fab91e04d785
+- Pinned sources:
+  - `tests/test_forward_stage_projection.py` line 241, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `8f730d6b5842e2e7b1c1f226b2898596d57bb407639a97c2c2768036c0d03773`)
+    — def test\_forward\_stage\_projection\_and\_cli(
+  - `src/sensemaking_skills/semantic_architecture/forward_projection.py` line 273, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `0e96aaf5952b24cd4c11a319597abb28a46ddbdfe74bedaccfe3bc94627e6d63`)
     — def project\_forward\_view(db\_path: Path, \*, repository: str, target\_ref: str, view: str) -\> str:
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 91, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
+  - `src/sensemaking_skills/semantic_cli.py` line 412, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `6e976efc48ca495d8087601209bc83a0fdc60fc4ab8bfc99198ff47b7dd3b348`)
     — def semantic\_forward\_render(
+  - `skills/product-architecture-alignment-review/SKILL.md` line 18, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `281698068ec7387f6fd1c3b3d95265ab549b191e72a438008d1dfbc0660abcca`)
+    — successful schema validation or generic green CI does not establish a beneficiary experience.
+  - `START_HERE.md` line 7, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f`)
+    — You do not need to install Python, a CLI, a Skill profile, or a Campaign
 
 ## Deferred or rejected alternatives
 
+### product-architecture-file-only
+
+- Record: `stage:ce291f6fb7caeaa1634daf79`
+- Forward stage: product-architecture; standing: **deferred**
+- Statement: Realize Forward stages with direct JSON/file evidence and source inspection, without the local SQLite index or CLI; projections remain optional derived helpers.
+- Effect: Keeps a file-only, CLI-optional realization available as a live architectural choice.
+- Claim ceiling: Deferred alternative; not the active architecture.
+- Alternative to: stage:c4a4eef04bc6fab91e04d785
+- Reconsider when: A target cannot install the CLI or the index cost exceeds its benefit for a small repository.
+- Consumes: stage:c4a4eef04bc6fab91e04d785, stage:a2c49ec7684bcfec3c8a9d92, devstate:593fe3afb8b6575f6b350146
+- Pinned sources:
+  - `START_HERE.md` line 7, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f`)
+    — You do not need to install Python, a CLI, a Skill profile, or a Campaign
+  - `skills/using-sensemaking/SKILL.md` line 8, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6`)
+    — It needs no \`CONTEXT.md\`, index or CLI
+  - `CONTEXT.md` line 398, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4`)
+    — The \*\*core CLI/package is local-first\*\*
+
 ### product-architecture-separate-stores
 
-- Record: `stage:6ac071619fbfd045263542d6`
+- Record: `stage:f7c86974c7dd0771347b335f`
 - Forward stage: product-architecture; standing: **rejected**
-- Statement: Give each Forward stage its own independent store and controller instead of one typed continuity store under the single public controller.
+- Statement: Give each Forward stage its own independent store and controller instead of one shared typed continuity store under the single public controller.
 - Effect: Would isolate stage data but duplicate the continuity store and controller.
 - Claim ceiling: Rejected alternative; conflicts with the single-controller and shared typed-store architecture.
-- Alternative to: stage:3f75f2f77e11bf240f1547b3
-- Reconsider when: A harness or tenant isolation boundary prevents a shared typed store or the single controller.
-- Consumes: stage:3f75f2f77e11bf240f1547b3, stage:3681dce17f9db03d519b5a0c, devstate:fa6abd68be902caf8548cc45
-- Pinned original sources:
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 14, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — \`using-sensemaking\` is the single public entrypoint and adaptive controller.
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 20, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
+- Previous state: stage:6ac071619fbfd045263542d6
+- Alternative to: stage:c4a4eef04bc6fab91e04d785
+- Reconsider when: A target or tenant isolation boundary forbids a shared typed store or the single controller.
+- Consumes: stage:c4a4eef04bc6fab91e04d785, stage:a2c49ec7684bcfec3c8a9d92, devstate:593fe3afb8b6575f6b350146
+- Pinned sources:
+  - `skills/using-sensemaking/SKILL.md` line 159, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6`)
+    — The active agent remains the single controller;
+  - `CONTEXT.md` line 398, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4`)
     — The \*\*core CLI/package is local-first\*\*
 
 ### product-architecture-workflow-runtime
 
-- Record: `stage:01fb2ed35e603c20fa003630`
+- Record: `stage:d1a25fe56df5d86fbf08911e`
 - Forward stage: product-architecture; standing: **deferred**
-- Statement: Introduce a separate workflow/routing runtime that executes and selects the Forward stages automatically.
+- Statement: Add a separate workflow/routing runtime while keeping using-sensemaking as the public entrypoint; that runtime would execute and select stages automatically.
 - Effect: Would move stage execution and selection into a new runtime.
-- Claim ceiling: Deferred alternative; no second controller or automatic router is part of this architecture.
-- Alternative to: stage:3f75f2f77e11bf240f1547b3
-- Reconsider when: The Adaptive Stage-Selection Skill Set is specified and real stage selection or reentry requires an explicit runtime beyond the single agent controller.
-- Consumes: stage:3f75f2f77e11bf240f1547b3, stage:3681dce17f9db03d519b5a0c, devstate:fa6abd68be902caf8548cc45
-- Pinned original sources:
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 65, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — Stage-Selection Skill Set may choose stage entry, reentry, skip or return, but it
-  - `.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md` line 16, immutable file at target revision
-    (SHA-256: `e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2`)
-    — no second public controller, deterministic router
+- Claim ceiling: Deferred alternative; no second controller or automatic router is part of the active architecture.
+- Previous state: stage:01fb2ed35e603c20fa003630
+- Alternative to: stage:c4a4eef04bc6fab91e04d785
+- Reconsider when: A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary.
+- Consumes: stage:c4a4eef04bc6fab91e04d785, stage:a2c49ec7684bcfec3c8a9d92, devstate:593fe3afb8b6575f6b350146
+- Pinned sources:
+  - `skills/using-sensemaking/references/forward-logical-causal-v1.md` line 91, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `0e995715dcd41e500a3c5adf0cd783c6379e6818b05841791af31de59cdaeb59`)
+    — automatic routing, scoring or hidden controller is introduced here.
+  - `docs/product-strategy.md` line 223, revision `7e065deaab87fdf39c900baf7668fa137a642c61`
+    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
+    — Directly exercised logical-causal specialists may coexist with the public adaptive controller; no second public controller, deterministic router

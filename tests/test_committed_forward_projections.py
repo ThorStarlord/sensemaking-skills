@@ -1,0 +1,56 @@
+"""The committed Forward chain and its generated views must stay aligned."""
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+from sensemaking_skills.semantic_architecture.continuity import verify_pins
+from sensemaking_skills.semantic_architecture.continuity_projection import render_owner_intent
+from sensemaking_skills.semantic_architecture.forward_projection import render_forward_view
+from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
+from sensemaking_skills.semantic_architecture.knowledge_store import query_knowledge, store_snapshot
+
+ROOT = Path(__file__).resolve().parents[1]
+REPOSITORY = "ThorStarlord/sensemaking-skills"
+STAGES = ("product-definition", "product-design", "product-architecture", "development-roadmap")
+
+
+def test_committed_forward_chain_and_projections(tmp_path):
+    ref = subprocess.check_output(
+        ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True,
+    ).strip()
+    for path in sorted((ROOT / ".sensemaking/knowledge").glob("*.json")):
+        pack = json.loads(path.read_text(encoding="utf-8"))
+        for claim in pack["claims"]:
+            profile = claim.get("attributes", {}).get("continuity_v1")
+            if profile:
+                verify_pins(ROOT, profile, ref)
+
+    db = tmp_path / "forward-chain.sqlite"
+    snapshot = build_knowledge_snapshot(ROOT, repository=REPOSITORY, target_ref=ref)
+    store_snapshot(db, snapshot, source_root=ROOT)
+    payload = query_knowledge(
+        db, repository=REPOSITORY, target_ref=ref,
+        operation="continuity-context", limit=250, complete=True,
+    )
+    assert payload["truncated"] is False
+
+    for stage in STAGES:
+        expected = (ROOT / "docs/forward" / f"{stage}.md").read_text(encoding="utf-8")
+        assert render_forward_view(payload, stage) == expected
+    assert render_owner_intent(payload) == (ROOT / "docs/living-owner-intent.md").read_text(encoding="utf-8")
+
+    current = set(payload["continuity"]["current_ids"])
+    reviews = [
+        claim for claim in payload["claims"]
+        if claim["id"] in current
+        and claim["attributes"].get("continuity_v1", {}).get("object_id")
+        == "forward-fresh-context-substantive-review"
+    ]
+    assert reviews
+    assert any(
+        "adversarial-review" in claim["attributes"]["continuity_v1"]["producer"]
+        and "architectural-review" in claim["attributes"]["continuity_v1"]["producer"]
+        for claim in reviews
+    )
