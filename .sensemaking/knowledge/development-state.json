@@ -332,6 +332,85 @@
           "previous_state": "devstate:c210a56ed4c5f4981ad90b7b"
         }
       }
+    },
+    {
+      "id": "devstate:a1b28e75c205dc5f5b7e94bb",
+      "kind": "lifecycle_state",
+      "statement": "The five product-definition, design and architecture specialists are shipped in the packaged skills tree and installed by setup-skills; the packaged inventory is 69 Skills with no automatic routing.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "specialist-skill-distribution",
+          "record_type": "developmental_state",
+          "producer": "repository-semantic-steward / Build Loop",
+          "standing": "verified",
+          "consumes": [
+            "intent:379b3d86205081fa985890d7",
+            "intent:eae8cbda45fff817b4937692"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "installed 69 Skill directories, including owner-intent-reconstruction",
+              "line": 7,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            }
+          ],
+          "dimension": "architecture",
+          "stage": "verification",
+          "effect": "External repositories can install and explicitly invoke the owner-intent, domain-understanding, product-design and architecture-alignment specialists.",
+          "claim_ceiling": "Source-inspected packaged inventory and setup test; no native harness load, comparative quality or automatic routing claim.",
+          "previous_state": null
+        }
+      }
+    },
+    {
+      "id": "devstate:4d730236f7c925a6251978c8",
+      "kind": "lifecycle_state",
+      "statement": "Auteur, as external target repository #2, recorded 14 source-pinned owner_intent records and a proposed-to-verified continuity state from MISSION.md; the packaged Skill and CLI built, queried and projected them with an empty ratification queue.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:13",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:13",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "auteur-target-continuity",
+          "record_type": "developmental_state",
+          "producer": "owner-intent-reconstruction / repository-semantic-steward",
+          "standing": "verified",
+          "consumes": [
+            "intent:379b3d86205081fa985890d7",
+            "intent:eae8cbda45fff817b4937692"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "with 14 source-pinned owner_intent records reconstructed from MISSION.md.",
+              "line": 13,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "merged as 1aea7da2f2af6c3115f53f356480c927f0a47ade.",
+              "line": 12,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            }
+          ],
+          "dimension": "evidence",
+          "stage": "verification",
+          "effect": "The continuity system has been exercised on one repository outside Sensemaking with committed, queryable typed records and a generated view.",
+          "claim_ceiling": "One external target validation; source-grounded reconstruction and focused native checks, not independent comparative benefit, human authentication or general transfer.",
+          "previous_state": null
+        }
+      }
     }
   ],
   "relations": [
@@ -668,6 +747,52 @@
       "evidence_refs": [
         "file:.sensemaking/evidence/2026-12-18-continuity-query-scaling.md:line:17",
         "file:.sensemaking/evidence/2026-12-18-continuity-query-scaling.md:line:29"
+      ]
+    },
+    {
+      "id": "continuity-edge:cb5bd514d92449f519940292",
+      "subject": "devstate:a1b28e75c205dc5f5b7e94bb",
+      "predicate": "references",
+      "object": "intent:379b3d86205081fa985890d7",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:dae31a1814e6fc94189013c3",
+      "subject": "devstate:a1b28e75c205dc5f5b7e94bb",
+      "predicate": "references",
+      "object": "intent:eae8cbda45fff817b4937692",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:e477bb587e40f97fe4f50e95",
+      "subject": "devstate:4d730236f7c925a6251978c8",
+      "predicate": "references",
+      "object": "intent:379b3d86205081fa985890d7",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:13",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12"
+      ]
+    },
+    {
+      "id": "continuity-edge:0daf463ec60104f3dd09186c",
+      "subject": "devstate:4d730236f7c925a6251978c8",
+      "predicate": "references",
+      "object": "intent:eae8cbda45fff817b4937692",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:13",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12"
       ]
     }
   ]
