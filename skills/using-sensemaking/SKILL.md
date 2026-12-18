@@ -145,6 +145,7 @@ Specialists: [Divergent Exploration](../divergent-exploration/SKILL.md), [Depth 
 - `../strategic-repository-analysis/references/convergent-direction-selection-v1.md`: selection.
 - `../strategic-repository-analysis/references/connected-prospective-inquiry-v1.md`: consequences.
 - `references/cli-operations-v1.md`: optional CLI operations and decision-time product context.
+- `references/fresh-context-substantive-review-v1.md`: independent review gate for Forward stages and chains; producer is not sole reviewer, and structural checks are not sufficient.
 - `references/priority-framing-v1.md` value basis; `references/intellectual-method-portfolio-v1.md` better method; `references/decision-observability-v1.md` transparency; `references/adaptive-skill-composition-v1.md` composition; `references/developmental-trajectory-reasoning-v1.md` future paths; `references/experiment-economy-v1.md` experiment; `references/inquiry-policy-v0.md` what to learn; `references/warrant-choice-policy-v0.md` competing targets; `references/learning-reconciliation-policy-v0.md` evidence returned; `references/exploration-policy-v0.md` search stuck; `references/adaptive-guidance-v0.md` rigor; `references/adaptive-policy-coordinator-v0.md` several policies; `references/practical-agent-architecture-v0.md` delegation; `references/golden-paths-v1.md` recurring; `references/policy-details-v1.md` verbatim.
 
 ## Continuous semantic documentation (commissioned sustained work)
@@ -173,3 +174,12 @@ with `semantic forward-render --stage ... --check`. Non-selected alternatives
 stay in the store with their reconsideration triggers. Adaptive stage selection
 is a separate later capability; it may choose stages through this same store and
 contract but is not implemented here.
+
+Before a Forward stage is treated as converged for handoff, or the full chain is
+used as the current roadmap, run the [Fresh-context substantive review](references/fresh-context-substantive-review-v1.md)
+gate in a context that did not produce the stage. Use `adversarial-review` and,
+where architecture is in scope, `architectural-review`, paired with
+`repository-semantic-steward` AUDIT/RELATE. Structural checks alone do not pass
+the gate; a same-context producer review is provisional only. Record the review
+as a source-pinned developmental state and remediate material findings. This
+adds no Skill ID, stage or second controller.

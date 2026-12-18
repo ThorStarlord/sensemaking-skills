@@ -1,8 +1,8 @@
 """Deterministic Markdown views of the Forward Logical-Causal stages.
 
-The views project converged typed records, their causal lineage, linked
-findings and retained alternatives. They are derived from the indexed store;
-they are not authority surfaces or a second knowledge source.
+The views project converged typed records, their consumed records and context,
+linked developmental records and retained alternatives. They are derived from
+the indexed store; they are not authority surfaces or a second knowledge source.
 """
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ def _record_lines(claim: dict, *, include_sources: bool = True) -> list[str]:
         lines.append(f"- Reconsider when: {_text(profile['reconsider_when'])}")
     lines.append(f"- Consumes: {', '.join(_text(i) for i in profile['consumes']) or 'none'}")
     if include_sources:
-        lines.append("- Pinned original sources:")
+        lines.append("- Pinned sources:")
         for pin in profile["sources"]:
             lines.extend(_pin_lines(pin))
     lines.append("")
@@ -246,18 +246,18 @@ def render_forward_view(payload: dict, view: str) -> str:
             "empty." if not queue
             else f"{len(queue)} pending question(s); do not treat pending intent as converged."
         ), "",
-        "This view includes the active layer record, its causal predecessors, linked findings and retained alternatives.",
+        "This view includes the active layer record, its consumed records and context, linked developmental records and retained alternatives.",
         "Record IDs, original pinned source revisions and content-addressed evidence identify this view's inputs;",
         "the rendering does not include its own enclosing commit ID.", "",
         f"## Active {stage} record", "",
     ]
     lines.extend(_record_lines(active))
-    lines.extend(["## Causal predecessors", ""])
+    lines.extend(["## Consumed records and context", ""])
     if not predecessors:
         lines.extend(["No indexed causal predecessors.", ""])
     for claim in predecessors:
         lines.extend(_record_lines(claim, include_sources=False))
-    lines.extend(["## Findings and reviews", ""])
+    lines.extend(["## Linked developmental records", ""])
     if not findings:
         lines.extend(["No indexed findings or reviews consume this active record.", ""])
     for claim in findings:

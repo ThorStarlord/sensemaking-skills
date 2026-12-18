@@ -37,6 +37,15 @@ Keep one active `forward_stage` per stage. Non-selected choices remain
 active record through `alternative_to` and `consumes`, with `reconsider_when`
 stating the exact reconsideration trigger. Adequacy and alignment findings remain
 `developmental_state` records that consume the relevant active stage record.
+A producer cannot be the sole reviewer of its Forward output. Use the
+[Fresh-context substantive review](../../using-sensemaking/references/fresh-context-substantive-review-v1.md)
+gate before a stage is treated as converged for handoff or a chain is used as
+the current roadmap. Record the review as a source-pinned `developmental_state`
+at stage `review`, consuming the reviewed active record and naming the actual
+critic producer. A producer's self-check is not an independent review.
+Forward-stage alternatives may carry `previous_state` to supersede an earlier
+alternative of the same object identity and stage when the active record or the
+alternative itself is revised; the successor must target the new active record.
 
 ## Mechanics (run at the target repository)
 The agent supplies a JSON array of interpreted findings. Each has
@@ -63,10 +72,11 @@ rejected alternative; null for an active record) and `reconsider_when`
 (exact trigger for a deferred or rejected alternative; null for an active
 record). Active forward records use standing `active`; alternatives use
 `deferred` or `rejected` and must include `alternative_to` in `consumes`.
-Forward-stage consumption emits both `references` and `derived_from` edges.
-An active record must not have an empty `consumes` list. A stage has at most one
-active record; alternatives may only target the current active record of the
-same stage.
+An alternative may carry `previous_state` to supersede a prior alternative
+of the same object identity and stage. Forward-stage consumption emits both
+`references` and `derived_from` edges. An active record must not have an empty
+`consumes` list. A stage has at most one active record; alternatives may only
+target the current active record of the same stage.
 
 ```bash
 sensemaking-skills semantic continuity-prepare --repo . --target-ref "$REF" \

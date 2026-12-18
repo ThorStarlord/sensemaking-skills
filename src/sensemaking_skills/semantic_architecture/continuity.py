@@ -176,7 +176,7 @@ def validate_profile(kind, status, authority, attrs, refs, identifier):
         else:
             if (kind != "alternative" or status != "hypothetical" or authority != "hypothesis"
                     or not _nonempty(p["alternative_to"]) or not _nonempty(p["reconsider_when"])
-                    or p["previous_state"] is not None
+                    or (p["previous_state"] is not None and not _nonempty(p["previous_state"]))
                     or p["alternative_to"] not in p["consumes"]):
                 raise ValueError(f"invalid forward stage alternative: {identifier}")
     else:

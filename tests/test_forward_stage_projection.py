@@ -253,7 +253,7 @@ def test_forward_stage_projection_and_cli(repo, tmp_path):
     for view in FORWARD_VIEWS:
         rendered = render_forward_view(payload, view)
         assert "Do not edit this view." in rendered
-        assert "## Causal predecessors" in rendered
+        assert "## Consumed records and context" in rendered
         assert "## Deferred or rejected alternatives" in rendered
     design_text = render_forward_view(payload, "product-design")
     assert built["design"] in design_text
@@ -332,3 +332,67 @@ def test_forward_stage_successor_supersedes_previous_active(repo, tmp_path):
     assert second_id in payload["continuity"]["current_ids"]
     assert first_id not in payload["continuity"]["current_ids"]
     assert "Revised definition." in render_forward_view(payload, "product-definition")
+
+
+def test_forward_alternative_successor_supersedes_previous_alternative(repo, tmp_path):
+    ref = git(repo, "rev-parse", "HEAD")
+    owner = prepare_pack(repo, ref, [
+        finding("owner-purpose", "purpose", "Develop durable product understanding.",
+                "Owner purpose: durable product understanding."),
+    ])
+    owner_id = owner["claims"][0]["id"]
+    forward_pack = prepare_pack(repo, ref, [
+        forward("product-definition", "product-definition", "active",
+                "domain-understanding-development", "First definition.",
+                "Product definition: serve maintainers with a local semantic store.",
+                [owner_id], effect="First definition.", claim_ceiling="Definition only."),
+    ])
+    first_active = forward_pack["claims"][0]["id"]
+    forward_pack = prepare_pack(repo, ref, [
+        forward("product-definition-history", "product-definition", "deferred",
+                "domain-understanding-development",
+                "Keep the prior definition only in prose instead of a typed local record.",
+                "Product definition: serve maintainers with a local semantic store.",
+                [first_active], effect="A prose-only definition alternative.",
+                claim_ceiling="Deferred alternative; not the active definition.",
+                alternative_to=first_active,
+                reconsider_when="The owner commissions a one-off definition with no durable reuse."),
+    ], previous=forward_pack)
+    first_alternative = forward_pack["claims"][-1]["id"]
+    forward_pack = prepare_pack(repo, ref, [
+        forward("product-definition", "product-definition", "active",
+                "domain-understanding-development", "Revised definition.",
+                "Product definition: serve maintainers with a local semantic store.",
+                [owner_id], effect="Revised definition.", claim_ceiling="Definition only.",
+                previous_state=first_active),
+    ], previous=forward_pack)
+    second_active = forward_pack["claims"][-1]["id"]
+    forward_pack = prepare_pack(repo, ref, [
+        forward("product-definition-history", "product-definition", "deferred",
+                "domain-understanding-development",
+                "Retain the definition as prose while the revised typed definition is active.",
+                "Product definition: serve maintainers with a local semantic store.",
+                [second_active], effect="A revised prose-only definition alternative.",
+                claim_ceiling="Deferred alternative; not the active definition.",
+                alternative_to=second_active,
+                reconsider_when="The owner retires typed continuity for this stage.",
+                previous_state=first_alternative),
+    ], previous=forward_pack)
+    second_alternative = forward_pack["claims"][-1]["id"]
+    write_pack(repo, "owner-intent.json", owner)
+    write_pack(repo, "forward-stages.json", forward_pack)
+    commit(repo)
+    ref = git(repo, "rev-parse", "HEAD")
+    db = tmp_path / "alternative-successor.sqlite"
+    snapshot = build_knowledge_snapshot(repo, repository=REPOSITORY, target_ref=ref)
+    store_snapshot(db, snapshot, source_root=repo)
+    payload = query_knowledge(
+        db, repository=REPOSITORY, target_ref=ref,
+        operation="continuity-context", limit=250, complete=True,
+    )
+    current = set(payload["continuity"]["current_ids"])
+    assert {second_active, second_alternative} <= current
+    assert first_active not in current and first_alternative not in current
+    rendered = render_forward_view(payload, "product-definition")
+    assert "Revised definition." in rendered
+    assert "product-definition-history" in rendered

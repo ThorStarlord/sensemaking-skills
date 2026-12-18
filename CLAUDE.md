@@ -98,7 +98,9 @@ The active coding agent owns the top-level control loop (ADR 0013). Use
   disclose same-context fallback, reconcile and verify adopted corrections.
   Record a short receipt (object, checked evidence, findings/retained result,
   context and limits). This is not recursive review, a human approval gate,
-  automatic routing, or permission to bypass CI/authority.
+  automatic routing, or permission to bypass CI/authority. A Forward artifact
+  chain additionally requires the independent [Fresh-Context Substantive Review](skills/using-sensemaking/references/fresh-context-substantive-review-v1.md)
+  under `using-sensemaking`; a producer of the stage cannot be its sole reviewer.
 - **Validation is not closure.** Mechanical PASS makes an artifact eligible
   for semantic use; it does not prove the conclusion, work claim, or original
   finding is resolved.

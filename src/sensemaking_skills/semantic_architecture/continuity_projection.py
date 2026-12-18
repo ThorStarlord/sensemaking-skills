@@ -75,7 +75,7 @@ def render_owner_intent(payload: dict) -> str:
                 f"- Producer: {_text(p['producer'])}",
                 f"- Revises: {_text(p['revises']) if p['revises'] else 'none'}",
                 f"- Consumes: {', '.join(_text(i) for i in p['consumes']) or 'none'}",
-                "- Pinned original sources:",
+                "- Pinned sources:",
             ])
             for pin in p["sources"]:
                 if "revision" in pin:

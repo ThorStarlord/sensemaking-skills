@@ -23,7 +23,7 @@ the rendering does not include its own enclosing commit ID.
 - Producer: owner-intent-reconstruction
 - Revises: none
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `docs/product-strategy.md` line 41, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
     (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
     — Sensemaking aspires to enable \*\*Generative Intellectual Agency\*\*: the capacity of agents to develop substantive understanding, originate valuable possibilities, invent productive arrangements, exercise transformative judgment, and realize consequential accomplishments while expanding their own developmental potential.
@@ -37,7 +37,7 @@ the rendering does not include its own enclosing commit ID.
 - Producer: owner-intent-reconstruction / repository-semantic-steward
 - Revises: intent:49b2bf9375844a23d87f8402
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 11, immutable file at target revision
     (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
     — Keep speculative/theoretical ambitions (like Generative Ecosystem / parallel-competencies) exploratory or lightweight rather than heavy mandatory commitments unless strictly needed.
@@ -51,7 +51,7 @@ the rendering does not include its own enclosing commit ID.
 - Producer: owner-intent-reconstruction / repository-semantic-steward
 - Revises: intent:66a56830772bce3e78ae4971
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 13, immutable file at target revision
     (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
     — Preserve consequential rejected/deferred alternatives and their reconsideration conditions in the knowledge store.
@@ -65,7 +65,7 @@ the rendering does not include its own enclosing commit ID.
 - Producer: owner-intent-reconstruction / repository-semantic-steward
 - Revises: intent:9d31da504aa4b4d47f67e49d
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 11, immutable file at target revision
     (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
     — Keep speculative/theoretical ambitions (like Generative Ecosystem / parallel-competencies) exploratory or lightweight rather than heavy mandatory commitments unless strictly needed.
@@ -79,7 +79,7 @@ the rendering does not include its own enclosing commit ID.
 - Producer: owner-intent-reconstruction
 - Revises: none
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `docs/adr/0038-long-horizon-adaptive-strategic-development.md` line 20, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
     (SHA-256: `abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b`)
     — The object of activity (the product/domain) and the subject of activity (the agent's attributable understanding, judgment and intellectual methods) are both intended to develop through consequential work.
@@ -93,7 +93,7 @@ the rendering does not include its own enclosing commit ID.
 - Producer: owner-intent-reconstruction / repository-semantic-steward
 - Revises: intent:362ca05cac3a51795c423a21
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 9, immutable file at target revision
     (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
     — Keep typed semantic records primary and Markdown deterministically projected, while letting agents read source code directly for normal work.
@@ -107,7 +107,7 @@ the rendering does not include its own enclosing commit ID.
 - Producer: owner-intent-reconstruction / repository-semantic-steward
 - Revises: intent:f566e2bd049f2286bf495519
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 15, immutable file at target revision
     (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
     — Avoid noisy boilerplate state records on no-op tasks (no-change disposition suffices; emit full transitions on consequential changes).
@@ -121,7 +121,7 @@ the rendering does not include its own enclosing commit ID.
 - Producer: owner-intent-reconstruction
 - Revises: none
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `.sensemaking/evidence/2026-12-17-continuity-commission.md` line 9, immutable file at target revision
     (SHA-256: `696ef53bbe1d7ded75805b4ae41b52aef6091e097a54512d775409c4456cf5ea`)
     — Do NOT conflate repository developmental state with edits to the owner-intent document itself (V1 -\> V2).
@@ -135,7 +135,7 @@ the rendering does not include its own enclosing commit ID.
 - Producer: owner-intent-reconstruction
 - Revises: none
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `docs/adr/0034-ontology-first-adaptive-sensemaking.md` line 26, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
     (SHA-256: `0f6b5e38ff34b223acad125c1b0fdebb66b5beb33072b66eb01ee35676559dda`)
     — \*\*B. Single public entrypoint.\*\* \`using-sensemaking\` owns public invocation and adaptive control.
@@ -149,7 +149,7 @@ the rendering does not include its own enclosing commit ID.
 - Producer: owner-intent-reconstruction
 - Revises: none
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `docs/adr/0038-long-horizon-adaptive-strategic-development.md` line 21, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
     (SHA-256: `abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b`)
     — Software product development is the flagship construction and positioning priority: delegate the development of a product, not merely its tasks.
@@ -163,7 +163,7 @@ the rendering does not include its own enclosing commit ID.
 - Producer: owner-intent-reconstruction
 - Revises: none
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `docs/adr/0038-long-horizon-adaptive-strategic-development.md` line 24, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
     (SHA-256: `abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b`)
     — For sustained repository development, maintaining adequate reviewed semantic knowledge and considering attributable method learning are ongoing intended responsibilities, not independent optional extras repeatedly skipped for immediate economy.
@@ -177,7 +177,7 @@ the rendering does not include its own enclosing commit ID.
 - Producer: owner-intent-reconstruction
 - Revises: none
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `docs/adr/0038-long-horizon-adaptive-strategic-development.md` line 19, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
     (SHA-256: `abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b`)
     — Long-Horizon Adaptive Strategic Development is the sustained development of a product or other worthwhile endeavor through persistent understanding, prospective discovery, reflective strategic judgment, adaptive intellectual activity and learning from consequential experience.
@@ -191,7 +191,7 @@ the rendering does not include its own enclosing commit ID.
 - Producer: owner-intent-reconstruction
 - Revises: none
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `.sensemaking/evidence/2026-12-17-continuity-commission.md` line 7, immutable file at target revision
     (SHA-256: `696ef53bbe1d7ded75805b4ae41b52aef6091e097a54512d775409c4456cf5ea`)
     — Keep any human-readable Markdown views (such as \`living-owner-intent.md\`) synchronized with or projected from those typed records, never as a substitute for them.
@@ -214,7 +214,7 @@ No indexed pending questions.
 - Producer: owner-intent-reconstruction
 - Revises: none
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `docs/product-strategy.md` line 204, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
     (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
     — the owner authorized documentation of this prospective extension, not a new Level-4 thesis, selected ecosystem architecture, empirical capability, mandatory implementation or package-platform build.
@@ -229,7 +229,7 @@ No indexed pending questions.
 - Producer: owner-intent-reconstruction
 - Revises: none
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `docs/product-strategy.md` line 229, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
     (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
     — preserve original understanding, evidence, commitments and accountability; vary revisable questions, designs and criteria where doing so serves the authorized endeavor.
@@ -244,7 +244,7 @@ No indexed pending questions.
 - Producer: owner-intent-reconstruction
 - Revises: none
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `docs/product-strategy.md` line 208, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
     (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
     — Develop two complementary, independently valuable families of specialized intellectual competencies, and use their productive exercise to deepen understanding of how intellectual work should be organized.
@@ -258,7 +258,7 @@ No indexed pending questions.
 - Producer: owner-intent-reconstruction
 - Revises: none
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `docs/living-owner-intent.md` line 45, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
     (SHA-256: `60a46b10f2236bae24c493b6e6e19a43b0f53d41c8b9d8d8e8e665e8c78c5b1e`)
     — Select C for sustained work, while retaining A or direct source as a legitimate local route.
@@ -273,7 +273,7 @@ No indexed pending questions.
 - Producer: owner-intent-reconstruction
 - Revises: none
 - Consumes: none
-- Pinned original sources:
+- Pinned sources:
   - `docs/adr/0038-long-horizon-adaptive-strategic-development.md` line 24, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
     (SHA-256: `abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b`)
     — No exhaustive model, per-task artifact quota, or mandatory strategy reopen.
