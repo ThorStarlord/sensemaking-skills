@@ -310,7 +310,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             disclosure = _temporary_checkout_disclosure(repo_root, target_ref) if temporary_checkout else {}
             with _pinned_source(repo_root, target_ref, temporary_checkout) as source_root:
                 root, tracked = verified_tracked_sources(source_root, target_ref)
-                claims, relations = _authored_records(root, tracked)
+                claims, relations = _authored_records(root, tracked, target_ref)
                 claim_map = {c.id: record_dict(c) for c in claims}
                 payload = check_rule_findings(
                     claim_map,

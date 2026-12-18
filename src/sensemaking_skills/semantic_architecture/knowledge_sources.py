@@ -169,7 +169,7 @@ def _adr_claims(
 
 
 def _authored_records(
-    root: Path, tracked: set[str], target_ref: str, *,
+    root: Path, tracked: set[str], target_ref: str | None = None, *,
     fingerprint_memo: dict[Path, str] | None = None,
 ) -> tuple[list[KnowledgeClaim], list[KnowledgeRelation]]:
     claims: list[KnowledgeClaim] = []

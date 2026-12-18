@@ -158,7 +158,7 @@ def validate_profile(kind, status, authority, attrs, refs, identifier):
         raise ValueError(f"unknown continuity record type: {identifier}")
 
 
-def verify_pins(root, profile, target_ref):
+def verify_pins(root, profile, target_ref=None):
     """Verify original bytes, not today's similarly named document.
 
     A historical commit pin is checked at its cited commit. An immutable file
@@ -170,6 +170,8 @@ def verify_pins(root, profile, target_ref):
         if "revision" in source:
             current = pin_source(root, source["revision"], source["path"], source["quote"])
         else:
+            if target_ref is None:
+                raise ValueError("continuity file pin verification requires a target ref")
             current = pin_file_source(root, target_ref, source["path"], source["quote"])
         if current != source:
             raise ValueError("continuity source pin mismatch: " + evidence_ref(source))
