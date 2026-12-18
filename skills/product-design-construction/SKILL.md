@@ -3,7 +3,7 @@ name: product-design-construction
 description: Construct a discriminating conception of a product as an intended beneficiary experience and organization of activity. Use when purpose, capabilities or requirements are known but do not yet govern architectural choices; construct rival product experiences, productive relations, conditions and concrete design consequences. Not UI mockups alone, a feature catalogue, architecture synthesis by another name or approval to build.
 ---
 
-# Product Design Construction (candidate v1)
+# Product Design Construction (v1)
 
 A product design expresses what valuable activity the product makes possible, how its constituent experiences and relationships create that value, and the obligations a realization must preserve. It should discriminate between materially different architectures without prematurely fixing interchangeable technical means.
 
@@ -68,7 +68,7 @@ Produce a developed intended product experience, meaningfully different alternat
 
 ## Commissioned repository continuity: input/output contract
 Consume the exact indexed current owner_intent and developmental_state
-records under the [continuity execution contract](../../../skills/repository-semantic-steward/references/continuity.md).
+records under the [continuity execution contract](../repository-semantic-steward/references/continuity.md).
 Check original evidence and pending owner questions before you select a product conception and its consequential possibilities.
 Emit consequential developmental_state records with stage `design`, dimension
 `possibility` (or another warranted profile dimension), precise effect, standing,

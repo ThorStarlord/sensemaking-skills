@@ -87,6 +87,31 @@ ecosystems:
         availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
         status: current
         status_note: "Experimental agent-native Skill; no automatic routing, registered output artifact, or native qualification."
+      - id: owner-intent-reconstruction
+        purpose: reconstruct and develop governing owner intent with explicit provenance and standing
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental shipped specialist; explicit use, no automatic routing, registered output artifact, or native qualification."
+      - id: domain-understanding-development
+        purpose: develop a coherent substantive understanding of a domain and its conditions
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental shipped specialist; explicit use, no automatic routing, registered output artifact, or native qualification."
+      - id: product-design-construction
+        purpose: construct a discriminating product conception as an intended beneficiary experience
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental shipped specialist; explicit use, no automatic routing, registered output artifact, or native qualification."
+      - id: product-design-adequacy-assessment
+        purpose: assess whether an intended product design is developed enough to guide consequential choices
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental shipped specialist; explicit use, no automatic routing, registered output artifact, or native qualification."
+      - id: product-architecture-alignment-review
+        purpose: evaluate and improve correspondence between intended design, architecture and realization
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental shipped specialist; explicit use, no automatic routing, registered output artifact, or native qualification."
       - id: strategic-repository-analysis
         purpose: model repository evolution paths and strategic tradeoffs
         artifact: strategic_repository_analysis

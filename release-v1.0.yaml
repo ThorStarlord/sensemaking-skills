@@ -115,6 +115,11 @@ skill_inventory:
     - implementation-planning
     - reflective-learning
     - possibility-consolidation
+    - owner-intent-reconstruction
+    - domain-understanding-development
+    - product-design-construction
+    - product-design-adequacy-assessment
+    - product-architecture-alignment-review
 
 claims:
   - id: campaign-integrity
