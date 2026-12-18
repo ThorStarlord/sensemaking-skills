@@ -1,0 +1,18 @@
+Continuity system operational evidence (2026-12-18)
+
+Sensemaking repository
+- PR #1414 merged as a23f638d: typed owner intent and developmental-state continuity, durable evidence pins, owner ratifications and rejected/deferred alternatives.
+- PR #1415 merged as b50aaf98: five product-definition, design and architecture specialists shipped in skills/; packaged inventory 69 Skills.
+- PR #1416 merged as 775ecbce: opt-in complete continuity-context query for long histories beyond the generic 250-record envelope.
+- Setup check: sensemaking-skills setup-skills --target custom --skills-dir <empty-temp-dir> --profile full exited 0 and installed 69 Skill directories, including owner-intent-reconstruction, domain-understanding-development, product-design-construction, product-design-adequacy-assessment and product-architecture-alignment-review.
+- Release contract: 69 canonical Skills, 38 supported Skills with manifests.
+- Continuity verification at merged main: 26 continuity records; ordinary and complete query returned no truncation and an empty owner-ratification queue; continuity-render --check returned SEMANTIC_CONTINUITY_PROJECTION_CURRENT; direct verify_pins reported 12 commit pins and 19 file pins.
+
+Auteur as external target repository #2
+- PR https://github.com/ThorStarlord/auteur/pull/863 merged as 1aea7da2f2af6c3115f53f356480c927f0a47ade.
+- Committed .sensemaking/knowledge/owner-intent.json with 14 source-pinned owner_intent records reconstructed from MISSION.md.
+- Committed .sensemaking/knowledge/development-state.json with a proposed->verified transition for the semantic-continuity capability.
+- Built the native index at final validation revision 7710ef458cfe88852cc40c47b19dbf59888dc912: 77 claims, 39 relations.
+- continuity-context query: 16 continuity claims, 15 current IDs, empty owner-ratification queue.
+- continuity-render --check: SEMANTIC_CONTINUITY_PROJECTION_CURRENT.
+- Direct verify_pins: 15 commit pins and 2 file pins.
