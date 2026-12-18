@@ -427,7 +427,223 @@
           "ratification_question": null
         }
       }
+    },
+    {
+      "id": "intent:23716c1f1673209c96d64755",
+      "kind": "goal",
+      "statement": "Keep typed semantic records primary and Markdown deterministically projected, while letting agents read source code directly for normal work.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "representation-choice",
+          "record_type": "owner_intent",
+          "role": "preference",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction / repository-semantic-steward",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-delegation.md",
+              "quote": "Keep typed semantic records primary and Markdown deterministically projected, while letting agents read source code directly for normal work.",
+              "line": 9,
+              "content_sha256": "3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86"
+            }
+          ],
+          "revises": "intent:362ca05cac3a51795c423a21",
+          "owner_attribution": "Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:95ff86bda5e5b8375933636b",
+      "kind": "goal",
+      "statement": "Keep parallel-competencies exploratory or lightweight rather than a heavy mandatory commitment unless strictly needed.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "parallel-competencies",
+          "record_type": "owner_intent",
+          "role": "preference",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction / repository-semantic-steward",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-delegation.md",
+              "quote": "Keep speculative/theoretical ambitions (like Generative Ecosystem / parallel-competencies) exploratory or lightweight rather than heavy mandatory commitments unless strictly needed.",
+              "line": 11,
+              "content_sha256": "3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86"
+            }
+          ],
+          "revises": "intent:9d31da504aa4b4d47f67e49d",
+          "owner_attribution": "Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:3e9f0ab169b5fac1b1740ced",
+      "kind": "goal",
+      "statement": "Keep Generative Ecosystem exploratory or lightweight rather than a heavy mandatory commitment unless strictly needed.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "generative-ecosystem",
+          "record_type": "owner_intent",
+          "role": "preference",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction / repository-semantic-steward",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-delegation.md",
+              "quote": "Keep speculative/theoretical ambitions (like Generative Ecosystem / parallel-competencies) exploratory or lightweight rather than heavy mandatory commitments unless strictly needed.",
+              "line": 11,
+              "content_sha256": "3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86"
+            }
+          ],
+          "revises": "intent:49b2bf9375844a23d87f8402",
+          "owner_attribution": "Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:a47d851a938dc585c2af2f18",
+      "kind": "goal",
+      "statement": "Preserve consequential rejected/deferred alternatives and their reconsideration conditions in the knowledge store.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:13",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:13"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "inheritance-scope",
+          "record_type": "owner_intent",
+          "role": "value",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction / repository-semantic-steward",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-delegation.md",
+              "quote": "Preserve consequential rejected/deferred alternatives and their reconsideration conditions in the knowledge store.",
+              "line": 13,
+              "content_sha256": "3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86"
+            }
+          ],
+          "revises": "intent:66a56830772bce3e78ae4971",
+          "owner_attribution": "Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:4a1e983b9348dc976e1055d6",
+      "kind": "goal",
+      "statement": "A no-change disposition suffices on no-op tasks; emit full transitions on consequential changes.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:15",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:15"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "retention-threshold",
+          "record_type": "owner_intent",
+          "role": "preference",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction / repository-semantic-steward",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-delegation.md",
+              "quote": "Avoid noisy boilerplate state records on no-op tasks (no-change disposition suffices; emit full transitions on consequential changes).",
+              "line": 15,
+              "content_sha256": "3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86"
+            }
+          ],
+          "revises": "intent:f566e2bd049f2286bf495519",
+          "owner_attribution": "Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.",
+          "ratification_question": null
+        }
+      }
     }
   ],
-  "relations": []
+  "relations": [
+    {
+      "id": "continuity-edge:575c0914b4709f0b3c90c739",
+      "subject": "intent:23716c1f1673209c96d64755",
+      "predicate": "supersedes",
+      "object": "intent:362ca05cac3a51795c423a21",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:01f3d520be9e8db5118a6045",
+      "subject": "intent:95ff86bda5e5b8375933636b",
+      "predicate": "supersedes",
+      "object": "intent:9d31da504aa4b4d47f67e49d",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11"
+      ]
+    },
+    {
+      "id": "continuity-edge:4aca0c6913482464959c01ab",
+      "subject": "intent:3e9f0ab169b5fac1b1740ced",
+      "predicate": "supersedes",
+      "object": "intent:49b2bf9375844a23d87f8402",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11"
+      ]
+    },
+    {
+      "id": "continuity-edge:acfc0a686473f479355b334d",
+      "subject": "intent:a47d851a938dc585c2af2f18",
+      "predicate": "supersedes",
+      "object": "intent:66a56830772bce3e78ae4971",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:84fd0c279c9b0f442eebc825",
+      "subject": "intent:4a1e983b9348dc976e1055d6",
+      "predicate": "supersedes",
+      "object": "intent:f566e2bd049f2286bf495519",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:15"
+      ]
+    }
+  ]
 }
