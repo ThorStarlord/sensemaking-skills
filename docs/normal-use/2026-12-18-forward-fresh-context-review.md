@@ -18,6 +18,10 @@
 8. **Verification evidence and Layer-4 narrative had drifted.** The recorded verification described the machinery before the reviewed chain existed, not the chain at its record commit. Manually maintained roadmap and status text restated stage priorities and duplicated typed state; the `STATUS.md` “Current next step” section still presented 2026-12-11 notes as current.
 9. **Labels overstated the machinery.** `prepare_pack` pins agent-authored records and selected excerpts; it does not automatically derive semantic records from sources. The projection’s “Causal predecessors” and “Findings and reviews” sections also include consumed context and capability-state records, not only stage-to-stage causal lineage or findings.
 
+## Verification
+
+The revised record set and generated views were verified at `d081f1a0194273397708e8831538ebe061fca0c4`: source pins, real-index build, complete continuity query, all four `forward-render --check` projections, `continuity-render --check`, validators and focused tests. Details are in [the verification evidence](../../.sensemaking/evidence/2026-12-18-forward-substantive-review-verification.txt). The committed-chain drift check is `tests/test_committed_forward_projections.py`.
+
 ## What changed
 
 - **Independent gate:** added the [Fresh-Context Substantive Review](../../skills/using-sensemaking/references/fresh-context-substantive-review-v1.md) reference under `using-sensemaking`, wired it into the controller and Forward contract, and updated the local completed-output-review notes. It uses `adversarial-review`, `architectural-review` and `repository-semantic-steward` checks; no new review Skill ID is added.
