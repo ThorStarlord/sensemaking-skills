@@ -548,6 +548,7 @@ def query_knowledge(
     subject: str | None = None,
     base_ref: str | None = None, base_db_path: str | Path | None = None,
     limit: int = 50, depth: int = 2,
+    complete: bool = False,
     search_terms: tuple[str, ...] = (), expected_kinds: tuple[str, ...] = (),
     query_text: str | None = None, search_kinds: tuple[str, ...] = (),
     include_lesson_context: bool = False,
@@ -580,6 +581,8 @@ def query_knowledge(
              "possibility-ecology", "context-for", "continuity-context"}
     if operation not in valid:
         raise ValueError(f"unsupported semantic knowledge query: {operation}")
+    if complete and operation != "continuity-context":
+        raise ValueError("complete is supported only for continuity-context")
     if operation in {"explain", "impact", "why", "history"} and not subject:
         raise ValueError(f"{operation} requires a claim identifier")
     if operation == "rules-for" and not subject:
@@ -859,10 +862,17 @@ def query_knowledge(
                 found_claims, expected_kinds=expected_kinds, limit=limit,
             )
 
+        envelope_limit = limit
+        if complete and operation == "continuity-context":
+            # Continuity projection needs the complete typed record set. The
+            # generic 250-record envelope remains the default for ordinary
+            # queries; this opt-in path returns exactly the profile's records
+            # and reports no omission.
+            envelope_limit = max(len(found_claims), len(found_relations), 1)
         return _query_envelope(
             snap, repository=repository, target_ref=target_ref, operation=operation,
             found_claims=found_claims, found_relations=found_relations,
-            extra=extra, extra_truncated=extra_truncated, limit=limit,
+            extra=extra, extra_truncated=extra_truncated, limit=envelope_limit,
         )
 
 

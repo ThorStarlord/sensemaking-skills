@@ -62,6 +62,11 @@ sensemaking-skills semantic knowledge-query --repository "$ID" --db "$DB" \
   --target-ref "$COMMITTED_REF" --operation continuity-context --limit 250 --json
 ```
 
+Ordinary `continuity-context` queries remain bounded by the generic envelope
+and report truncation. Pass `--complete` for the full continuity record and
+relation set without that envelope bound; `continuity-render` uses this so a
+long history is not silently refused. Other query operations remain bounded.
+
 Use normal exact-revision index workflow. Pin original committed excerpts.
 Historical sources already on `main` use durable commit pins, which still
 require that cited commit object. Evidence introduced by a PR belongs in an
