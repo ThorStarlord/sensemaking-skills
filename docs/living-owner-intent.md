@@ -9,8 +9,8 @@ and no record, queue item or projection grants action authority.
 Missing records mean not assessed, not absent.
 
 Repository developmental states are deliberately excluded; they have a separate typed history.
-Record IDs and original pinned source revisions identify this view's inputs; the rendering
-does not include its own enclosing commit ID.
+Record IDs, original pinned source revisions and content-addressed evidence identify this view's inputs;
+the rendering does not include its own enclosing commit ID.
 
 ## Current owner intent
 
@@ -126,7 +126,7 @@ does not include its own enclosing commit ID.
 - Revises: none
 - Consumes: none
 - Pinned original sources:
-  - `.sensemaking/evidence/2026-12-17-continuity-commission.md` line 9, revision `3d12751cbbf441d1a5da1884e411ed12d913d565`
+  - `.sensemaking/evidence/2026-12-17-continuity-commission.md` line 9, immutable file at target revision
     (SHA-256: `696ef53bbe1d7ded75805b4ae41b52aef6091e097a54512d775409c4456cf5ea`)
     — Do NOT conflate repository developmental state with edits to the owner-intent document itself (V1 -\> V2).
 
@@ -196,7 +196,7 @@ does not include its own enclosing commit ID.
 - Revises: none
 - Consumes: none
 - Pinned original sources:
-  - `.sensemaking/evidence/2026-12-17-continuity-commission.md` line 7, revision `3d12751cbbf441d1a5da1884e411ed12d913d565`
+  - `.sensemaking/evidence/2026-12-17-continuity-commission.md` line 7, immutable file at target revision
     (SHA-256: `696ef53bbe1d7ded75805b4ae41b52aef6091e097a54512d775409c4456cf5ea`)
     — Keep any human-readable Markdown views (such as \`living-owner-intent.md\`) synchronized with or projected from those typed records, never as a substitute for them.
 
