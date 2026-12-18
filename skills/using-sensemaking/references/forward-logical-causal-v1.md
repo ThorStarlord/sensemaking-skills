@@ -28,13 +28,15 @@ the typed stage records.
   inference target; never invent speculative alternatives for it. If the
   owner-ratification queue is non-empty, keep those questions open and do not
   present pending intent as converged.
-- Stage 3 consumes the active `product-definition` record.
+- Stage 3 consumes the active `product-definition` record and every current
+  finding or review that consumes it.
 - The adequacy finding consumes the active `product-design` record.
-- Stage 4 consumes the active `product-design` record and every current
-  adequacy finding produced by `product-design-adequacy-assessment`.
+- Stage 4 consumes the active `product-design` record and every current finding
+  or review that consumes that design, including adequacy findings.
 - The alignment finding consumes the active `product-architecture` record.
 - Stage 5 consumes the active `product-architecture` record and every current
-  alignment finding produced by `product-architecture-alignment-review`.
+  finding or review that consumes that architecture, including alignment
+  findings.
 
 Every `forward_stage` consumption must be an exact indexed record ID. The
 preparation path emits both `references` and `derived_from` edges for those
