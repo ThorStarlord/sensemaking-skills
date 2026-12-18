@@ -527,3 +527,13 @@ use of existing documentation and reviewed knowledge, and (e) later independent
 agent benefit. A source-level review alone establishes none of (c)--(e).
 Do not invent a code change or run a synthetic exercise merely to claim a
 successful portability probe.
+
+## Semantic continuity at commissioned development boundaries
+Use the Steward's [continuity contract](../../repository-semantic-steward/references/continuity.md).
+ARCHITECT consumes current intent and developmental-state IDs, emits proposed
+design state and possible consequences. BUILDER consumes that state and emits
+observed capability/architecture or blocked risk state with predecessor link
+and exact source pins. Verification emits separately warranted evidence state;
+RECONCILE compares prior state and new evidence, retains typed transitions and
+regenerates the owner-intent view; it never self-ratifies intent. Only
+consequential changes need records; distinguish unassessed from no change.

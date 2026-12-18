@@ -1,122 +1,280 @@
-# Living Owner Intent — Sensemaking Skills
+# Living owner intent
 
-**Artifact identity:** `owner-intent:sensemaking-skills` (documentary identity, not a registered machine kind).
+Repository: **ThorStarlord/sensemaking-skills**
 
-**Current artifact state:** v2, 2026-12-17; predecessor [v1 at 9e46e1d](https://github.com/ThorStarlord/sensemaking-skills/blob/9e46e1dc3a9df6e34e1dbe1ef4d553ed84042d21/docs/living-owner-intent.md). Governing source basis: [58611a3](https://github.com/ThorStarlord/sensemaking-skills/commit/58611a33297a0d51460c9a48967a4d2b00d8d4a4); the receiver inspected v1 and the governing sources at [9e46e1d](https://github.com/ThorStarlord/sensemaking-skills/commit/9e46e1dc3a9df6e34e1dbe1ef4d553ed84042d21). Relative authority links are current-source navigation, not immutable evidence; use the pinned basis to reconstruct this judgment.
+Generated from exact indexed typed continuity records. Do not edit this view.
+Update reviewed owner-intent records through the existing Steward lifecycle and regenerate.
+Original authority prevails; source attribution is not independent authentication,
+and no record, queue item or projection grants action authority.
+Missing records mean not assessed, not absent.
 
-**Standing:** agent-authored, owner-commissioned reconstruction, corrected after distinct-context receiving review. It is not owner ratification of new Level-4 commitments, a grant of authority, or an implementation/qualification report. Original authority prevails. Historical owner statements are attributed through repository records, not independently authenticated transcripts.
+Repository developmental states are deliberately excluded; they have a separate typed history.
+Record IDs, original pinned source revisions and content-addressed evidence identify this view's inputs;
+the rendering does not include its own enclosing commit ID.
 
-## Current semantic state
+## Current owner intent
 
-The objects below distinguish **Intent / Goal / RatifiedIntent**, values and criteria, constraints, decisions, delegated commissions and interpretive hypotheses. Their identity is the meaning and scope, not this table or its wording. Some rows group closely related contents; expand at a consequential receiver's resolution, not to populate a taxonomy.
+### generative-agency
 
-| Stable object | Kind / standing | Meaning and consequential implication | Original source |
-|---|---|---|---|
-| OI-01 | RatifiedIntent — durable purpose | Long-Horizon Adaptive Strategic Development: help agents develop worthwhile endeavors through persistent understanding, discovery, reflective strategic judgment, adaptive intellectual activity and learning from experience. Delegate product development rather than merely tasks; a fixed backlog is insufficient. | [ADR 0038](adr/0038-long-horizon-adaptive-strategic-development.md), [strategy §1](product-strategy.md#1-product-purpose) |
-| OI-02 | Ratified value-creation relationship | Reciprocal domain and cognitive development: valuable work develops the endeavor and the agent's attributable understanding, judgment and methods; those intellectual gains should improve later work. Neither is merely an excuse for the other. | ADR 0038 |
-| OI-03 | Ratified foundation / current practical priority | Domain-general cognitive substrate; software product development is the flagship construction and positioning priority, not a restriction of the cognitive core. | [ADR 0037](adr/0037-domain-general-cognitive-development.md), ADR 0038 |
-| OI-04 | Ratified vision / reinterpretation | Generative Intellectual Agency: originate worthwhile possibilities, exercise transformative judgment and realize consequential accomplishments that expand developmental potential. Construction can itself be generative inquiry; substantive inquiry is also independently valuable. This is a horizon, not a claim of mastery. | [December 10 reinterpretation](product-strategy.md#level-4-reinterpretation-2026-12-10-generative-intellectual-agency) |
-| OI-05 | Ratified architectural direction / learning goal | Persistent source-grounded semantic stewardship, including rich typed, queryable product understanding, and selective learning are foundations. Preserve substantive meaning across contexts, not just task state. Every episode is eligible for learning consideration, not every episode merits a retained lesson. | [ADR 0031](adr/0031-persistent-semantic-stewardship.md), [ADR 0035](adr/0035-sensemaking-continuous-learning.md), ADR 0038 |
-| OI-06 | Ratified constraint / non-goals / authority | The active agent owns semantic judgment; `using-sensemaking` is the single public controller. The implemented product remains within ADR 0029; no automatic routing, semantic truth oracle, independent external-action authority or automatic policy/knowledge promotion. High delegation is not increased granted authority. | [ADR 0029](adr/0029-current-product-boundary.md), [ADR 0034](adr/0034-ontology-first-adaptive-sensemaking.md), [strategy §§7–8](product-strategy.md#7-strategic-principles) |
-| OI-07 | Explicit current commission — not durable thesis | Develop continuous semantic documentation, including a repository-specific owner-intent artifact that records changes in its own state and serves cross-context work. First target is Sensemaking Skills; the December 17 follow-up delegates development of the recommended next steps. | Owner commission/follow-up in this conversation; [prior program PR #1412](https://github.com/ThorStarlord/sensemaking-skills/pull/1412) and [initial artifact PR #1413](https://github.com/ThorStarlord/sensemaking-skills/pull/1413). Conversation is not an independently retrievable Git source. |
-| OI-08 | Inferred interpretation — revisable | The artifact should be an intellectual resource that lets a later agent discriminate worthwhile choices, not a static requirements summary or automatic work queue. OI-01/02/04/07 support this. A concise snapshot or direct original-source reading is an adequate rival for narrow work. | Agent synthesis; corroborating receiving judgment below, not ratification |
-| OI-09 | Ratified developmental goal | Develop logical-causal and adaptive intellectual competencies as two independently valuable methodological families. Both need substantive understanding and exploration. Logical-causal necessary contributions must occur; adaptive activity changes selection and order without omitting necessary results. Do not equate either with a universal workflow or comparative superiority. | [December 10 parallel-development goal](product-strategy.md#parallel-development-of-logical-causal-and-adaptive-intellectual-competencies-2026-12-10) |
-| OI-10 | Ratified engineering specialization / regulatory capability | Ontology-grounded repository understanding and prospective judgment; develop an adequate model when the repository-wide responsibility needs it. AMS regulates activity conditionally; direct ACT/STOP remains appropriate for narrow work. | ADR 0034, [ADR 0036](adr/0036-adaptive-metareasoning-system.md), [strategy §4](product-strategy.md#4-job-to-be-done) |
-| OI-11 | Owner-approved developmental emphasis | Generative Developmental Inheritance: preserve original understanding, evidence, commitments and accountability while varying revisable questions/designs/criteria to generate worthwhile successor activity. Immediate accomplishment, intellectual and developmental leverage are distinct. | [December 10 inheritance](product-strategy.md#generative-developmental-inheritance-and-reciprocal-development-2026-12-10) |
-| OI-12 | Prospective hypothesis / documented opportunity | Generative Resource Development, including a possible Generative Software Ecosystem, may expand future productive capacity. Documented for exploration, not a selected architecture, platform build, new thesis or completion condition. | [December 8 prospective extension](product-strategy.md#generative-resource-development--prospective-strategic-extension-2026-12-08) |
-| OI-13 | Ratified interaction value / preference | High desired delegation, beginner-first guidance and expert-capable direct access; be opinionated about invariants and adaptive about process, with progressive disclosure. Scale ceremony to the situation. | [strategy §§3, 7](product-strategy.md#3-primary-users-and-anti-persona) |
+- Record: `intent:407e6a246e09399bffc05d90`
+- Role: goal; standing: **recorded\_ratification**
+- Statement: Develop generative intellectual agency as a longer-horizon vision, not evidence of realized mastery.
+- Owner attribution: Repository-recorded authority assertion, not independently authenticated human evidence.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/product-strategy.md` line 41, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
+    — Sensemaking aspires to enable \*\*Generative Intellectual Agency\*\*: the capacity of agents to develop substantive understanding, originate valuable possibilities, invent productive arrangements, exercise transformative judgment, and realize consequential accomplishments while expanding their own developmental potential.
 
-**Delegated current realization choice (not an additional owner-ratified purpose):** Conception C, PATH-1, coherent realization with differentiated domain maturity; R1–R7 clarify access, understanding/possibility judgment, integrated accomplishment, semantic continuity, sustained realization, learning and operational coherence. See [realization model](sensemaking-product-realization-model.md) and [reviewed product knowledge](../.sensemaking/knowledge/product.json). Neither completion of a checklist nor all future ambitions define this scoped target. Existing strategic selection and [STATUS](../STATUS.md) govern current work.
+### generative-ecosystem
 
-## Integrated understanding: relationships and practical discrimination
+- Record: `intent:3e9f0ab169b5fac1b1740ced`
+- Role: preference; standing: **direct\_owner\_statement**
+- Statement: Keep Generative Ecosystem exploratory or lightweight rather than a heavy mandatory commitment unless strictly needed.
+- Owner attribution: Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.
+- Producer: owner-intent-reconstruction / repository-semantic-steward
+- Revises: intent:49b2bf9375844a23d87f8402
+- Consumes: none
+- Pinned original sources:
+  - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 11, immutable file at target revision
+    (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
+    — Keep speculative/theoretical ambitions (like Generative Ecosystem / parallel-competencies) exploratory or lightweight rather than heavy mandatory commitments unless strictly needed.
 
-The desired beneficiary is an agent entrusted with developing an endeavor, and indirectly the human beneficiary. Two disappointing successes: many correct tasks and records without understanding why the product matters or discovering a better direction; sophisticated cognitive machinery with no independently worthwhile domain accomplishment. This is interpretation, not a quotation.
+### inheritance-scope
 
-These are **semantic relations in the existing intellectual ontology**, not new machine predicates. [Intellectual objects and practice](semantic-architecture/skill-system-intellectual-objects-practice-v2.md) and [productive relations](semantic-architecture/skill-system-intellectual-relations-v2.md) govern the meanings.
+- Record: `intent:a47d851a938dc585c2af2f18`
+- Role: value; standing: **direct\_owner\_statement**
+- Statement: Preserve consequential rejected/deferred alternatives and their reconsideration conditions in the knowledge store.
+- Owner attribution: Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.
+- Producer: owner-intent-reconstruction / repository-semantic-steward
+- Revises: intent:66a56830772bce3e78ae4971
+- Consumes: none
+- Pinned original sources:
+  - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 13, immutable file at target revision
+    (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
+    — Preserve consequential rejected/deferred alternatives and their reconsideration conditions in the knowledge store.
 
-| Relationship | Consequence for judgment |
-|---|---|
-| OI-01 is the intended end; OI-02 describes how value is mutually produced; OI-04 and OI-11 develop the horizon of that end | Distinguish beneficial product construction, acquired intellectual means and newly opened future possibilities. A successor may formulate a new candidate under the same end rather than inherit a to-do. |
-| OI-03 establishes conceptual scope and practical priority; OI-10 selects current engineering specialization | Design the cognitive core for domain generality, but do not claim equal maturity in every domain or launch an unrelated runtime. |
-| OI-05 supports OI-01/02/11 by preserving operative meaning; OI-09 develops two legitimate organizations of intellectual work | A preserved explanation can enable design, criticism or renewed inquiry; availability is not appropriation. Both families can use identical intellectual material without adopting the same control path. |
-| OI-06 constrains every method, implementation and proposal; OI-13 shapes the experience | A proposed decision does not become authorized because it is well reasoned. The owner holds reserved choices, not every implementation detail. A mandatory gate may add ceremony without protecting any actual invariant. |
-| OI-07 selects this commission; OI-08 interprets its desired value; OI-12 is an open possibility rather than an obligation | Develop an actual reusable artifact and receiving use; do not turn an experiment or roadmap into a durable commitment. |
+### parallel-competencies
 
-Rival conceptions: (A) an immutable owner statement/snapshot, excellent for stable direct intent but unable on its own to carry revised interpretation; (B) a mandatory machine ledger, good for bounded addressability but inadequate to express decisive explanations, rival interpretations and authority; (C) a living authored intellectual model with current view, meaningful transition history, original authority and selective existing typed projection. Select C for sustained work, while retaining A or direct source as a legitimate local route. Neither the product purpose nor the owner's commission establishes C's comparative superiority, automated extraction, cross-host identity, or longitudinal cognitive growth.
+- Record: `intent:95ff86bda5e5b8375933636b`
+- Role: preference; standing: **direct\_owner\_statement**
+- Statement: Keep parallel-competencies exploratory or lightweight rather than a heavy mandatory commitment unless strictly needed.
+- Owner attribution: Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.
+- Producer: owner-intent-reconstruction / repository-semantic-steward
+- Revises: intent:9d31da504aa4b4d47f67e49d
+- Consumes: none
+- Pinned original sources:
+  - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 11, immutable file at target revision
+    (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
+    — Keep speculative/theoretical ambitions (like Generative Ecosystem / parallel-competencies) exploratory or lightweight rather than heavy mandatory commitments unless strictly needed.
 
-## Retrospective semantic history of governing intent
+### reciprocal-development
 
-The artifact did not exist at these historical dates. Effective dates below come from the recorded authorities. Entries added during v2 reconstruction have stable suffixes so existing T01–T06 citations remain intelligible. This is a selected decision-bearing history, not a complete owner-decision log.
+- Record: `intent:a2bd4f32219cfc83ee13d866`
+- Role: value; standing: **recorded\_ratification**
+- Statement: Both the domain and the agent’s attributable intellectual capabilities should develop through consequential work.
+- Owner attribution: Repository-recorded authority assertion, not independently authenticated human evidence.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/adr/0038-long-horizon-adaptive-strategic-development.md` line 20, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b`)
+    — The object of activity (the product/domain) and the subject of activity (the agent's attributable understanding, judgment and intellectual methods) are both intended to develop through consequential work.
 
-| Transition / effective date | Affected objects | Prior → later meaning; standing and consequence |
-|---|---|---|
-| T01 · 2026-09-11 | OI-06 | Narrow July diagnosis boundary → broader agent-native repository decision-support/control boundary. Ratified SUPERSEDE, ADR 0029; ADR 0014 remains historical. |
-| T02 · 2026-10-15 | OI-05 | Immediate responsibility-selection aid → persistent semantic stewardship as long-term purpose/platform direction. Ratified REVISE, ADR 0031; rich knowledge foundation, not proof of benefit. |
-| T02a · 2026-10-28 | OI-06/10 | Ontology as supporting substrate → ontology-first adaptive repository understanding and prospective reasoning; single public entrypoint and agent-owned control. Ratified revision, ADR 0034; neither every task nor every Skill requires a new ontology exercise. |
-| T02b · 2026-11-12 | OI-05/10 | Prior knowledge/decision support → explicit SCL and AMS intended capabilities (ADRs 0035/0036). Learning consideration and selective retention, adaptive cognitive regulation; not autonomous self-modification. |
-| T03 · 2026-11-13 | OI-01/03 | Repository-centered ultimate purpose → domain-general cognitive development. Ratified REVISE, ADR 0037; repository methods become specialization; implemented boundary remains. |
-| T04 · 2026-11-27 | OI-01/02/03 | Integrated cognitive development → Long-Horizon Adaptive Strategic Development with reciprocal development and software product-development priority. Ratified REVISE, ADR 0038; preserves domain-general foundation. |
-| T04a · 2026-12-08 | OI-12 | Existing reciprocal model → documented possibility of generative resource development. Prospective extension only; no new ratified thesis or selected ecosystem architecture. |
-| T05 · 2026-12-10 | OI-04 | Reciprocal development → explicit Generative Intellectual Agency horizon. Ratified REINTERPRET, product strategy; origination and developmental potential explicit, not replacement of ADR 0038. |
-| T05a · 2026-12-10 | OI-09 | Concern over insufficient understanding/exploration → parallel development of two legitimate competency families. Ratified developmental goal, product strategy; no comparative causal conclusion. |
-| T05b · 2026-12-10 | OI-11 | Faithful continuation → explicitly complementary generative inheritance. Owner-approved emphasis, product strategy; preserve accountability while developing revisable intellectual material. |
+### representation-choice
 
-## Actual artifact-state lineage and receiving return
+- Record: `intent:23716c1f1673209c96d64755`
+- Role: preference; standing: **direct\_owner\_statement**
+- Statement: Keep typed semantic records primary and Markdown deterministically projected, while letting agents read source code directly for normal work.
+- Owner attribution: Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.
+- Producer: owner-intent-reconstruction / repository-semantic-steward
+- Revises: intent:362ca05cac3a51795c423a21
+- Consumes: none
+- Pinned original sources:
+  - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 9, immutable file at target revision
+    (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
+    — Keep typed semantic records primary and Markdown deterministically projected, while letting agents read source code directly for normal work.
 
-These transitions are changes in this intellectual object's representation, understanding and use, not necessarily changes in the owner's mind. The prior artifact is reconstructible independently of the later interpretation.
+### retention-threshold
 
-### T06 — creation (absent → v1, 2026-12-17)
+- Record: `intent:4a1e983b9348dc976e1055d6`
+- Role: preference; standing: **direct\_owner\_statement**
+- Statement: A no-change disposition suffices on no-op tasks; emit full transitions on consequential changes.
+- Owner attribution: Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.
+- Producer: owner-intent-reconstruction / repository-semantic-steward
+- Revises: intent:f566e2bd049f2286bf495519
+- Consumes: none
+- Pinned original sources:
+  - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 15, immutable file at target revision
+    (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
+    — Avoid noisy boilerplate state records on no-op tasks (no-change disposition suffices; emit full transitions on consequential changes).
 
-- Basis: [continuous documentation program #1412](https://github.com/ThorStarlord/sensemaking-skills/pull/1412), owner commission, governing source baseline above. The agent authored the [initial Git workpiece at 9e46e1d](https://github.com/ThorStarlord/sensemaking-skills/blob/9e46e1dc3a9df6e34e1dbe1ef4d553ed84042d21/docs/living-owner-intent.md), OI-01–08 and T01–06.
-- Newly available material: an integrated purpose, constraints and distinguished inference plus five historical authority transitions. The creation did not alter product authority. No receiving result existed at creation.
+### separate-product-state
 
-### T07 — v1 → v2 (actual reconstruction, review and appropriation, 2026-12-17)
+- Record: `intent:eae8cbda45fff817b4937692`
+- Role: constraint; standing: **direct\_owner\_statement**
+- Statement: Repository developmental state is distinct from the history of the owner intent artifact.
+- Owner attribution: Direct user technical commission received by acting agent on 2026-12-17; excerpt retained by this agent, not independently authenticated.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `.sensemaking/evidence/2026-12-17-continuity-commission.md` line 9, immutable file at target revision
+    (SHA-256: `696ef53bbe1d7ded75805b4ae41b52aef6091e097a54512d775409c4456cf5ea`)
+    — Do NOT conflate repository developmental state with edits to the owner-intent document itself (V1 -\> V2).
 
-**Commission:** owner requested the recommended next development steps. A distinct-context receiving agent was asked to read v1 and decisive originals, then resolve a real design decision: require universal artifact use and per-commit/per-Skill updates, or conditionally consume and maintain it; add a separate typed projection, or reuse existing reviewed claims.
+### single-controller
 
-**Observed receiving result:** the receiver used OI-01/02/05/06/08 and checked ADRs 0038, 0034, 0035, 0036 and product strategy. It retained the conditional design: always respect applicable governing intent, but load this workpiece when that intent, scope, alternative value or continuity changes judgment; consider updates at consequential boundaries, not every invocation. Direct source/local contract remains sufficient for bounded tasks. It found v1's separation of commission and inference and chronology useful as navigation and discrimination, but original sources corrected omissions: ADR 0034 was missing from OI-06 and the history, and the two methodological families were absent. AMS/SCL distinctions and concrete non-goals sharpen conditional maintenance. It inspected `.sensemaking/knowledge/product.json` and found existing overlap; arbitrary Markdown is not indexed. The receiver recommended no parallel graph, conditional discovery, and scoped additions. This is actual separate-agent source-based use in the same commissioned work, nominated v1 and originals; it is not a blind comparison or isolated effect, native-harness qualification, or demonstration of months of continuity.
+- Record: `intent:46586757da01e125aa8d75c0`
+- Role: constraint; standing: **recorded\_ratification**
+- Statement: Keep using-sensemaking as the sole public agent-native controller; specialized Skills retain their responsibilities.
+- Owner attribution: Repository-recorded authority assertion, not independently authenticated human evidence.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/adr/0034-ontology-first-adaptive-sensemaking.md` line 26, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `0f6b5e38ff34b223acad125c1b0fdebb66b5beb33072b66eb01ee35676559dda`)
+    — \*\*B. Single public entrypoint.\*\* \`using-sensemaking\` owns public invocation and adaptive control.
 
-| Object(s) | v1 → v2 semantic delta | Standing / practical effect |
-|---|---|---|
-| OI-01–04 | Core intent retained; distinguish purpose, value relationship, practical priority and vision/horizon | Clarification; no new authority or thesis |
-| OI-05/06/10, T02a/b | Stewardship/controller implicit in compressed rows → distinct actual learning/regulation/specialization commitments and explicit authority constraints with original sources | Corrected and deepened reconstruction; blocks a false inference of universal loading/routing or self-edit authority |
-| OI-07/08 | Commission and inference distinguished → follow-up commission recorded, conditional design tested in receiving work | New commission evidence, supported interpretive judgment; not ratification of inferred intent |
-| OI-09/11/12/13, T04a/T05a/b | Omitted durable goals/preferences/approved emphasis and prospective possibility → separately identified with standing | Newly represented prior intent, not new owner decisions; protects dual-track design and speculative boundaries |
-| Artifact discovery and typed projection | Standalone file with outstanding receiving/projection questions → stable repository discovery, portable update guidance, existing claim crosswalk and actual bounded transfer example | Delegated representation/availability change; no duplicate typed knowledge or new runtime; downstream use can now be attempted |
+### software-first
 
-**Reconciliation:** accepted/corrected the receiving findings in this artifact and the linked discovery and portable profile. Preserved source authority and all v1 identities. No new Level-4 disposition is warranted: product purpose, Conception C/PATH-1, existing non-goals, proof ceilings and controller are unchanged. The [Auteur transfer workpiece](normal-use/2026-12-17-owner-intent-transfer-auteur.md) exercises the developed distinction on another repository's real sources; it does not mutate Auteur or establish independent transfer. If future original sources contradict this account, mark it contested/stale and reconcile rather than overwrite the prior semantic history.
+- Record: `intent:0b53bdebd47d011f0e4e0a52`
+- Role: preference; standing: **recorded\_ratification**
+- Statement: Prioritize software product development while retaining a domain-general cognitive core.
+- Owner attribution: Repository-recorded authority assertion, not independently authenticated human evidence.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/adr/0038-long-horizon-adaptive-strategic-development.md` line 21, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b`)
+    — Software product development is the flagship construction and positioning priority: delegate the development of a product, not merely its tasks.
 
-## Receiving and maintenance contract
+### stewardship
 
-This is a complementary view, not a replacement for `user_intent`/ `user_intent_amendment`, strategic analysis, source ADRs, reviewed knowledge or task handoff.
+- Record: `intent:2ef4435bd0dfa2f109cb2ede`
+- Role: commitment; standing: **recorded\_ratification**
+- Statement: Maintain adequate source-grounded semantic knowledge under explicit knowledge-edit authority in sustained development without imposing exhaustive per-task ceremony.
+- Owner attribution: Repository-recorded authority assertion, not independently authenticated human evidence.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/adr/0038-long-horizon-adaptive-strategic-development.md` line 24, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b`)
+    — For sustained repository development, maintaining adequate reviewed semantic knowledge and considering attributable method learning are ongoing intended responsibilities, not independent optional extras repeatedly skipped for immediate economy.
 
-| Receiving practice | Intellectual content to appropriate | Result returned when consequential |
-|---|---|---|
-| Owner Intent Reconstruction / Domain Understanding | OI-01–03, 06–08, 13 and original authority, open preferences, credible rival readings | New explanatory model or conditional interpretation; unsupported preference remains unresolved |
-| Product Design / Adequacy Assessment | OI-02/04/09–11, beneficiary, criteria, rationale and non-goals | Meaningful contrasting designs and whether they serve intent; recommendation is not acceptance |
-| Architecture / Builder | OI-05/06/10 plus target contracts and source evidence | Scope-preserving mechanism and actual realized evidence; no implicit thesis amendment |
-| Strategic analysis / reconciliation / Development Strategy Review | Prior state, current object and source, history, discrepancy, prospective possibility | Reaffirm, deepen interpretation, raise tension or prepare an authorized revision; show changed and preserved commitments |
-| Semantic Steward / later agent | Relevant stable IDs, exact prior artifact/source revision, conditional learning, open discrimination | Actual recall, applicability, correction or new transition under authority; not automatic index admission |
+### sustained-development
 
-At a consequential boundary, ask whether **the governing commitment**, **the interpretation**, **the evidence/applicability**, **the prospective possibility** or **the expression/availability** changed. Preserve prior and new meaning, affected IDs, original effective date vs recording date, sources with exact assessed revision, actor/standing, reason, unchanged commitments, uncertainty, and downstream consequence. Consider actual receiving use and cumulative omissions. Reaffirmation or NO_MODEL_CHANGE is appropriate when no material delta exists; no routine artifact churn. Unassessed differs from no change. A source drift alert is a question, not a new owner commitment. If an authority-bearing object changes, record the change only on its accepted authority path and apply the [Level-4 revision contract](product-thesis-revision.md) when relevant; never infer ratification from an agent recommendation, an artifact edit or code.
+- Record: `intent:7a3437049ed8a84ad2f70888`
+- Role: purpose; standing: **recorded\_ratification**
+- Statement: Develop worthwhile endeavors through sustained strategic and cognitive activity within delegated authority.
+- Owner attribution: Repository-recorded authority assertion, not independently authenticated human evidence.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/adr/0038-long-horizon-adaptive-strategic-development.md` line 19, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b`)
+    — Long-Horizon Adaptive Strategic Development is the sustained development of a product or other worthwhile endeavor through persistent understanding, prospective discovery, reflective strategic judgment, adaptive intellectual activity and learning from consequential experience.
 
-### Existing typed knowledge, not a parallel graph
+### typed-projection
 
-The reviewed [product](../.sensemaking/knowledge/product.json) and [stewardship](../.sensemaking/knowledge/stewardship.json) packs already represent selected governing content, e.g.:
+- Record: `intent:379b3d86205081fa985890d7`
+- Role: constraint; standing: **direct\_owner\_statement**
+- Statement: For this commissioned capability, Markdown is a projection of typed semantic records, not the communication medium itself.
+- Owner attribution: Direct user technical commission received by acting agent on 2026-12-17; excerpt retained by this agent, not independently authenticated.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `.sensemaking/evidence/2026-12-17-continuity-commission.md` line 7, immutable file at target revision
+    (SHA-256: `696ef53bbe1d7ded75805b4ae41b52aef6091e097a54512d775409c4456cf5ea`)
+    — Keep any human-readable Markdown views (such as \`living-owner-intent.md\`) synchronized with or projected from those typed records, never as a substitute for them.
 
-| Documentary objects | Existing reviewed claim IDs (not new aliases or identical content) |
-|---|---|
-| OI-01/02/03 | `goal:domain-general-cognitive-development` |
-| OI-05 | `goal:compounding-product-knowledge`, `goal:longterm-stewardship`, `goal:r4-semantic-continuity`, `goal:r6-learning-continuity` |
-| OI-06/10 | `con:agent-owns-semantic-control`, `decision:ontology-first-adaptive-sensemaking`, `ng:automatic-selection`, `ng:mechanical-semantic-truth`, `ng:autonomous-operations` |
-| Delegated realization | `decision:integrated-realization-target`, `goal:coherent-product-realization` and R1–R7 claims |
+## Pending owner ratification
 
-Use exact existing claim IDs and verified original sources in a query or direct-source recall. There is no machine OI registry; this table is source navigation, not admitted relations. Existing [knowledge contract](../skills/repository-semantic-steward/references/knowledge-contract.md) expresses intent as goal/non_goal, constraints/invariants and decisions, with scoped evidence and epistemic status. This exercise did not identify a decision-changing query gap demanding additional admission; a genuinely missing claim can be proposed selectively with explicit knowledge-edit authority, the existing preflight/review and exact clean-commit build. Do not force the full explanatory model into JSON or assert this Markdown is indexed.
+These questions require owner evidence; no answer is inferred here.
 
-## Open discriminations
+No indexed pending questions.
 
-- Retention and retrieval economy across long, varied development remains unmeasured. No global size cap or update cadence selected.
-- One distinct receiver used v1 with original sources and corrected it. Repeated cold-context use of the resulting v2, comparative benefit and cross-host identity remain unestablished.
-- The original owner commission is attributed, not independently authenticated by a Git transcript. A future explicit change in protected intent requires original authority and separate reconciliation.
 
-See [continuous semantic documentation](continuous-semantic-documentation-and-intellectual-continuity.md) and its [portable practice](../skills/using-sensemaking/references/continuous-semantic-documentation-v1.md).
+## Historical owner-intent records
+
+### generative-ecosystem
+
+- Record: `intent:49b2bf9375844a23d87f8402`
+- Role: goal; standing: **agent\_inference**
+- Statement: A future software ecosystem might be a worthwhile developmental direction, but documented exploration is not a selected architecture.
+- Owner attribution: Agent interpretation of recorded authorization, not ratification.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/product-strategy.md` line 204, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
+    — the owner authorized documentation of this prospective extension, not a new Level-4 thesis, selected ecosystem architecture, empirical capability, mandatory implementation or package-platform build.
+- Recorded question: Should Generative Resource Development remain exploratory or become an explicitly selected longer-horizon commitment?
+
+### inheritance-scope
+
+- Record: `intent:66a56830772bce3e78ae4971`
+- Role: value; standing: **agent\_inference**
+- Statement: Generative inheritance may warrant retaining rejected alternatives and unresolved possibilities when they are consequential, rather than merely retaining decisions.
+- Owner attribution: Inference from recorded developmental emphasis.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/product-strategy.md` line 229, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
+    — preserve original understanding, evidence, commitments and accountability; vary revisable questions, designs and criteria where doing so serves the authorized endeavor.
+- Recorded question: Is retaining consequential rejected alternatives and unresolved possibilities an intended durable preference, or a delegated implementation choice?
+
+### parallel-competencies
+
+- Record: `intent:9d31da504aa4b4d47f67e49d`
+- Role: goal; standing: **recorded\_ratification**
+- Statement: Develop logical-causal and adaptive intellectual competencies as independently valuable methods.
+- Owner attribution: Repository-recorded authority assertion, not independently authenticated human evidence.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/product-strategy.md` line 208, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
+    — Develop two complementary, independently valuable families of specialized intellectual competencies, and use their productive exercise to deepen understanding of how intellectual work should be organized.
+
+### representation-choice
+
+- Record: `intent:362ca05cac3a51795c423a21`
+- Role: preference; standing: **suspected\_drift**
+- Statement: The previous artifact recommends a selectively typed projection and a rival Markdown-only route; its standing as owner preference is unsupported and may conflict with the operational commission.
+- Owner attribution: Agent-authored v2 reconstruction; no independent owner ratification of this choice.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/living-owner-intent.md` line 45, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `60a46b10f2236bae24c493b6e6e19a43b0f53d41c8b9d8d8e8e665e8c78c5b1e`)
+    — Select C for sustained work, while retaining A or direct source as a legitimate local route.
+- Recorded question: Should this historical recommendation be rejected for commissioned continuity (typed records must be the actual medium), while retaining direct source for ordinary local work?
+
+### retention-threshold
+
+- Record: `intent:f566e2bd049f2286bf495519`
+- Role: tension; standing: **unresolved**
+- Statement: Continuous documentation can conflict with bounded retention economy; the consequentiality threshold remains a judgment rather than a fixed rule.
+- Owner attribution: Tradeoff inferred from recorded ADR and current commission; not owner approval.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/adr/0038-long-horizon-adaptive-strategic-development.md` line 24, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b`)
+    — No exhaustive model, per-task artifact quota, or mandatory strategy reopen.
+- Recorded question: Should every development stage emit state even when no consequential change occurred, or should a no-change disposition suffice?

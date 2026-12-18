@@ -65,3 +65,13 @@ domain understanding of the relation, not by a request for a new screen.
 ## Deliver
 
 Produce a developed intended product experience, meaningfully different alternatives, operative relationships and conditions, acceptance counterexamples and consequences for architecture and realization. Select a design within authority only if evidence and delegated choices warrant it. State what remains a candidate and what would change it. An excellent design may preserve existing architecture. Architecture Synthesis constructs the selected arrangement of responsibilities and mechanisms; design construction develops the experience and discriminating grounds that make such synthesis meaningful. Use both flexibly or directly; do not demand two artifacts or a fixed pipeline.
+
+## Commissioned repository continuity: input/output contract
+Consume the exact indexed current owner_intent and developmental_state
+records under the [continuity execution contract](../../../skills/repository-semantic-steward/references/continuity.md).
+Check original evidence and pending owner questions before you select a product conception and its consequential possibilities.
+Emit consequential developmental_state records with stage `design`, dimension
+`possibility` (or another warranted profile dimension), precise effect, standing,
+claim ceiling, exact consumed IDs and previous_state where a state changed.
+Use the Steward's proposal/index lifecycle and preserve the single controller.
+Neither a review finding nor inferred intent is owner ratification.

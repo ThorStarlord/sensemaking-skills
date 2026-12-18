@@ -66,3 +66,13 @@ mechanical reachability with semantic derivation.
 ## Return
 
 Return substantive understanding itself, its supported mechanisms and source locators, contrastive cases, meaningful unresolved questions, what it permits a recipient to infer or design, and a counterexample or future observation that could revise it. Keep facts, proposed conceptual constructions, conditional explanations and empirical uncertainty separate. Preserve a useful explanation for later appropriation where authorized. Direct Generative Understanding is sufficient for a single opaque concept; Domain Ontology Generation addresses inadequate domain concepts; this candidate sustains the explanatory whole across several related phenomena. None is a compulsory predecessor or evidence of mastery.
+
+## Commissioned repository continuity: input/output contract
+Consume the exact indexed current owner_intent and developmental_state
+records under the [continuity execution contract](../../../skills/repository-semantic-steward/references/continuity.md).
+Check original evidence and pending owner questions before you develop the explanation of the actual domain and its constraints.
+Emit consequential developmental_state records with stage `understanding`, dimension
+`architecture` (or another warranted profile dimension), precise effect, standing,
+claim ceiling, exact consumed IDs and previous_state where a state changed.
+Use the Steward's proposal/index lifecycle and preserve the single controller.
+Neither a review finding nor inferred intent is owner ratification.

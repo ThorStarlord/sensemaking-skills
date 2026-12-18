@@ -146,3 +146,15 @@ Specialists: [Divergent Exploration](../divergent-exploration/SKILL.md), [Depth 
 - `../strategic-repository-analysis/references/connected-prospective-inquiry-v1.md`: consequences.
 - `references/cli-operations-v1.md`: optional CLI operations and decision-time product context.
 - `references/priority-framing-v1.md` value basis; `references/intellectual-method-portfolio-v1.md` better method; `references/decision-observability-v1.md` transparency; `references/adaptive-skill-composition-v1.md` composition; `references/developmental-trajectory-reasoning-v1.md` future paths; `references/experiment-economy-v1.md` experiment; `references/inquiry-policy-v0.md` what to learn; `references/warrant-choice-policy-v0.md` competing targets; `references/learning-reconciliation-policy-v0.md` evidence returned; `references/exploration-policy-v0.md` search stuck; `references/adaptive-guidance-v0.md` rigor; `references/adaptive-policy-coordinator-v0.md` several policies; `references/practical-agent-architecture-v0.md` delegation; `references/golden-paths-v1.md` recurring; `references/policy-details-v1.md` verbatim.
+
+## Continuous semantic documentation (commissioned sustained work)
+When the owner commissions continuous intent/state maintenance, select the
+Steward's [continuity contract](../repository-semantic-steward/references/continuity.md)
+at entry. Recover typed owner intent and current developmental state before
+the first consequential decision; maintain separate records at Architect,
+Builder, Verification and Reconcile boundaries where meaning changes. Require
+receiving specialists to consume exact indexed IDs and emit actual consequential
+state changes with predecessor and consumption links. Report missing evidence,
+authority, truncation and the Owner Ratification Queue; do not resolve the
+queue by agent consensus. The active agent remains the single controller;
+no automatic Skill routing or mandatory procedure for ordinary local tasks.

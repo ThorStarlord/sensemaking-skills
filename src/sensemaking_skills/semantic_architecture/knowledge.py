@@ -13,6 +13,8 @@ import re
 from dataclasses import asdict, dataclass, field
 from typing import Any, Iterable, Mapping
 
+from .continuity import PROFILE, validate_links, validate_profile
+
 SCHEMA_VERSION = 1
 # Version of the reviewed authored-document format. Kept separate from
 # SCHEMA_VERSION, which versions the SQLite store: bumping the store would force
@@ -232,6 +234,8 @@ def validate_snapshot(snapshot: KnowledgeSnapshot, *, existence_only_ids: frozen
         _json_object(item.attributes, item.id)
         if item.id not in existence_only_ids and (item.kind == "architecture_rule" or (item.kind == "component" and "owned_paths" in item.attributes)):
             validate_v2_attributes(item.kind, None, item.attributes, item.id)
+        if item.id not in existence_only_ids:
+            validate_profile(item.kind, item.epistemic_status, item.authority_kind, item.attributes, item.evidence_refs, item.id)
     kinds = {item.id: item.kind for item in snapshot.claims}
     for item in snapshot.claims:
         if item.kind == "architecture_rule":
@@ -269,6 +273,7 @@ def validate_snapshot(snapshot: KnowledgeSnapshot, *, existence_only_ids: frozen
                     raise ValueError(f"flows_to must reference a contract in carries: {relation.id}")
             if relation.predicate in {"synonym_of", "distinct_from"} and (a != "domain_concept" or b != "domain_concept"):
                 raise ValueError(f"{relation.predicate} needs two domain concepts: {relation.id}")
+    validate_links(snapshot.claims, snapshot.relations, existence_only_ids)
     scoped_rules = {rel.subject for rel in snapshot.relations if rel.predicate == "applies_to"}
     for claim in snapshot.claims:
         if claim.kind == "architecture_rule" and claim.id not in existence_only_ids and not claim.attributes.get("applies_to") and claim.id not in scoped_rules:
@@ -401,6 +406,9 @@ def read_authored_claim(data: dict[str, Any], *, source_ref: str, schema_version
         if schema_version < 2:
             raise ValueError(f"kind {data['kind']} requires schema_version 2: {data['id']}")
         validate_v2_attributes(data["kind"], None, attrs, data["id"])
+    if PROFILE in attrs and schema_version < 2:
+        raise ValueError("continuity requires authored schema_version 2")
+    validate_profile(data["kind"], status, authority, attrs, refs, data["id"])
     return KnowledgeClaim(
         id=data["id"], kind=data["kind"], statement=data["statement"],
         epistemic_status=status,

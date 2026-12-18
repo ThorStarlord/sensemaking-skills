@@ -1,0 +1,649 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "intent:7a3437049ed8a84ad2f70888",
+      "kind": "goal",
+      "statement": "Develop worthwhile endeavors through sustained strategic and cognitive activity within delegated authority.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:19",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:19"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "sustained-development",
+          "record_type": "owner_intent",
+          "role": "purpose",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/adr/0038-long-horizon-adaptive-strategic-development.md",
+              "quote": "Long-Horizon Adaptive Strategic Development is the sustained development of a product or other worthwhile endeavor through persistent understanding, prospective discovery, reflective strategic judgment, adaptive intellectual activity and learning from consequential experience.",
+              "line": 19,
+              "sha256": "abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:a2bd4f32219cfc83ee13d866",
+      "kind": "goal",
+      "statement": "Both the domain and the agent’s attributable intellectual capabilities should develop through consequential work.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:20",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:20"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "reciprocal-development",
+          "record_type": "owner_intent",
+          "role": "value",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/adr/0038-long-horizon-adaptive-strategic-development.md",
+              "quote": "The object of activity (the product/domain) and the subject of activity (the agent's attributable understanding, judgment and intellectual methods) are both intended to develop through consequential work.",
+              "line": 20,
+              "sha256": "abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:0b53bdebd47d011f0e4e0a52",
+      "kind": "goal",
+      "statement": "Prioritize software product development while retaining a domain-general cognitive core.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:21",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:21"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "software-first",
+          "record_type": "owner_intent",
+          "role": "preference",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/adr/0038-long-horizon-adaptive-strategic-development.md",
+              "quote": "Software product development is the flagship construction and positioning priority: delegate the development of a product, not merely its tasks.",
+              "line": 21,
+              "sha256": "abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:46586757da01e125aa8d75c0",
+      "kind": "constraint",
+      "statement": "Keep using-sensemaking as the sole public agent-native controller; specialized Skills retain their responsibilities.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0034-ontology-first-adaptive-sensemaking.md:line:26",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0034-ontology-first-adaptive-sensemaking.md:line:26"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "single-controller",
+          "record_type": "owner_intent",
+          "role": "constraint",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/adr/0034-ontology-first-adaptive-sensemaking.md",
+              "quote": "**B. Single public entrypoint.** `using-sensemaking` owns public invocation and adaptive control.",
+              "line": 26,
+              "sha256": "0f6b5e38ff34b223acad125c1b0fdebb66b5beb33072b66eb01ee35676559dda"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:2ef4435bd0dfa2f109cb2ede",
+      "kind": "decision",
+      "statement": "Maintain adequate source-grounded semantic knowledge under explicit knowledge-edit authority in sustained development without imposing exhaustive per-task ceremony.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:24",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:24"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "stewardship",
+          "record_type": "owner_intent",
+          "role": "commitment",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/adr/0038-long-horizon-adaptive-strategic-development.md",
+              "quote": "For sustained repository development, maintaining adequate reviewed semantic knowledge and considering attributable method learning are ongoing intended responsibilities, not independent optional extras repeatedly skipped for immediate economy.",
+              "line": 24,
+              "sha256": "abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:407e6a246e09399bffc05d90",
+      "kind": "goal",
+      "statement": "Develop generative intellectual agency as a longer-horizon vision, not evidence of realized mastery.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:41",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:41"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "generative-agency",
+          "record_type": "owner_intent",
+          "role": "goal",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/product-strategy.md",
+              "quote": "Sensemaking aspires to enable **Generative Intellectual Agency**: the capacity of agents to develop substantive understanding, originate valuable possibilities, invent productive arrangements, exercise transformative judgment, and realize consequential accomplishments while expanding their own developmental potential.",
+              "line": 41,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:9d31da504aa4b4d47f67e49d",
+      "kind": "goal",
+      "statement": "Develop logical-causal and adaptive intellectual competencies as independently valuable methods.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:208",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:208"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "parallel-competencies",
+          "record_type": "owner_intent",
+          "role": "goal",
+          "standing": "recorded_ratification",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/product-strategy.md",
+              "quote": "Develop two complementary, independently valuable families of specialized intellectual competencies, and use their productive exercise to deepen understanding of how intellectual work should be organized.",
+              "line": 208,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Repository-recorded authority assertion, not independently authenticated human evidence.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:362ca05cac3a51795c423a21",
+      "kind": "goal",
+      "statement": "The previous artifact recommends a selectively typed projection and a rival Markdown-only route; its standing as owner preference is unsupported and may conflict with the operational commission.",
+      "epistemic_status": "contested",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/living-owner-intent.md:line:45",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/living-owner-intent.md:line:45"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "representation-choice",
+          "record_type": "owner_intent",
+          "role": "preference",
+          "standing": "suspected_drift",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/living-owner-intent.md",
+              "quote": "Select C for sustained work, while retaining A or direct source as a legitimate local route.",
+              "line": 45,
+              "sha256": "60a46b10f2236bae24c493b6e6e19a43b0f53d41c8b9d8d8e8e665e8c78c5b1e"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Agent-authored v2 reconstruction; no independent owner ratification of this choice.",
+          "ratification_question": "Should this historical recommendation be rejected for commissioned continuity (typed records must be the actual medium), while retaining direct source for ordinary local work?"
+        }
+      }
+    },
+    {
+      "id": "intent:f566e2bd049f2286bf495519",
+      "kind": "hypothesis",
+      "statement": "Continuous documentation can conflict with bounded retention economy; the consequentiality threshold remains a judgment rather than a fixed rule.",
+      "epistemic_status": "contested",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:24",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/adr/0038-long-horizon-adaptive-strategic-development.md:line:24"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "retention-threshold",
+          "record_type": "owner_intent",
+          "role": "tension",
+          "standing": "unresolved",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/adr/0038-long-horizon-adaptive-strategic-development.md",
+              "quote": "No exhaustive model, per-task artifact quota, or mandatory strategy reopen.",
+              "line": 24,
+              "sha256": "abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Tradeoff inferred from recorded ADR and current commission; not owner approval.",
+          "ratification_question": "Should every development stage emit state even when no consequential change occurred, or should a no-change disposition suffice?"
+        }
+      }
+    },
+    {
+      "id": "intent:49b2bf9375844a23d87f8402",
+      "kind": "goal",
+      "statement": "A future software ecosystem might be a worthwhile developmental direction, but documented exploration is not a selected architecture.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:204",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:204"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "generative-ecosystem",
+          "record_type": "owner_intent",
+          "role": "goal",
+          "standing": "agent_inference",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/product-strategy.md",
+              "quote": "the owner authorized documentation of this prospective extension, not a new Level-4 thesis, selected ecosystem architecture, empirical capability, mandatory implementation or package-platform build.",
+              "line": 204,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Agent interpretation of recorded authorization, not ratification.",
+          "ratification_question": "Should Generative Resource Development remain exploratory or become an explicitly selected longer-horizon commitment?"
+        }
+      }
+    },
+    {
+      "id": "intent:66a56830772bce3e78ae4971",
+      "kind": "goal",
+      "statement": "Generative inheritance may warrant retaining rejected alternatives and unresolved possibilities when they are consequential, rather than merely retaining decisions.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:229",
+      "evidence_refs": [
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/product-strategy.md:line:229"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "inheritance-scope",
+          "record_type": "owner_intent",
+          "role": "value",
+          "standing": "agent_inference",
+          "sources": [
+            {
+              "revision": "c9291cb46aa8fa8226babecbf461c63e26aad842",
+              "path": "docs/product-strategy.md",
+              "quote": "preserve original understanding, evidence, commitments and accountability; vary revisable questions, designs and criteria where doing so serves the authorized endeavor.",
+              "line": 229,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Inference from recorded developmental emphasis.",
+          "ratification_question": "Is retaining consequential rejected alternatives and unresolved possibilities an intended durable preference, or a delegated implementation choice?"
+        }
+      }
+    },
+    {
+      "id": "intent:379b3d86205081fa985890d7",
+      "kind": "constraint",
+      "statement": "For this commissioned capability, Markdown is a projection of typed semantic records, not the communication medium itself.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "typed-projection",
+          "record_type": "owner_intent",
+          "role": "constraint",
+          "standing": "direct_owner_statement",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-17-continuity-commission.md",
+              "quote": "Keep any human-readable Markdown views (such as `living-owner-intent.md`) synchronized with or projected from those typed records, never as a substitute for them.",
+              "line": 7,
+              "content_sha256": "696ef53bbe1d7ded75805b4ae41b52aef6091e097a54512d775409c4456cf5ea"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Direct user technical commission received by acting agent on 2026-12-17; excerpt retained by this agent, not independently authenticated.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:eae8cbda45fff817b4937692",
+      "kind": "constraint",
+      "statement": "Repository developmental state is distinct from the history of the owner intent artifact.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "separate-product-state",
+          "record_type": "owner_intent",
+          "role": "constraint",
+          "standing": "direct_owner_statement",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-17-continuity-commission.md",
+              "quote": "Do NOT conflate repository developmental state with edits to the owner-intent document itself (V1 -> V2).",
+              "line": 9,
+              "content_sha256": "696ef53bbe1d7ded75805b4ae41b52aef6091e097a54512d775409c4456cf5ea"
+            }
+          ],
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "revises": null,
+          "owner_attribution": "Direct user technical commission received by acting agent on 2026-12-17; excerpt retained by this agent, not independently authenticated.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:23716c1f1673209c96d64755",
+      "kind": "goal",
+      "statement": "Keep typed semantic records primary and Markdown deterministically projected, while letting agents read source code directly for normal work.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "representation-choice",
+          "record_type": "owner_intent",
+          "role": "preference",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction / repository-semantic-steward",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-delegation.md",
+              "quote": "Keep typed semantic records primary and Markdown deterministically projected, while letting agents read source code directly for normal work.",
+              "line": 9,
+              "content_sha256": "3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86"
+            }
+          ],
+          "revises": "intent:362ca05cac3a51795c423a21",
+          "owner_attribution": "Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:95ff86bda5e5b8375933636b",
+      "kind": "goal",
+      "statement": "Keep parallel-competencies exploratory or lightweight rather than a heavy mandatory commitment unless strictly needed.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "parallel-competencies",
+          "record_type": "owner_intent",
+          "role": "preference",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction / repository-semantic-steward",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-delegation.md",
+              "quote": "Keep speculative/theoretical ambitions (like Generative Ecosystem / parallel-competencies) exploratory or lightweight rather than heavy mandatory commitments unless strictly needed.",
+              "line": 11,
+              "content_sha256": "3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86"
+            }
+          ],
+          "revises": "intent:9d31da504aa4b4d47f67e49d",
+          "owner_attribution": "Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:3e9f0ab169b5fac1b1740ced",
+      "kind": "goal",
+      "statement": "Keep Generative Ecosystem exploratory or lightweight rather than a heavy mandatory commitment unless strictly needed.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "generative-ecosystem",
+          "record_type": "owner_intent",
+          "role": "preference",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction / repository-semantic-steward",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-delegation.md",
+              "quote": "Keep speculative/theoretical ambitions (like Generative Ecosystem / parallel-competencies) exploratory or lightweight rather than heavy mandatory commitments unless strictly needed.",
+              "line": 11,
+              "content_sha256": "3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86"
+            }
+          ],
+          "revises": "intent:49b2bf9375844a23d87f8402",
+          "owner_attribution": "Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:a47d851a938dc585c2af2f18",
+      "kind": "goal",
+      "statement": "Preserve consequential rejected/deferred alternatives and their reconsideration conditions in the knowledge store.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:13",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:13"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "inheritance-scope",
+          "record_type": "owner_intent",
+          "role": "value",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction / repository-semantic-steward",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-delegation.md",
+              "quote": "Preserve consequential rejected/deferred alternatives and their reconsideration conditions in the knowledge store.",
+              "line": 13,
+              "content_sha256": "3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86"
+            }
+          ],
+          "revises": "intent:66a56830772bce3e78ae4971",
+          "owner_attribution": "Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:4a1e983b9348dc976e1055d6",
+      "kind": "goal",
+      "statement": "A no-change disposition suffices on no-op tasks; emit full transitions on consequential changes.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:15",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:15"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "retention-threshold",
+          "record_type": "owner_intent",
+          "role": "preference",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction / repository-semantic-steward",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-delegation.md",
+              "quote": "Avoid noisy boilerplate state records on no-op tasks (no-change disposition suffices; emit full transitions on consequential changes).",
+              "line": 15,
+              "content_sha256": "3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86"
+            }
+          ],
+          "revises": "intent:f566e2bd049f2286bf495519",
+          "owner_attribution": "Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.",
+          "ratification_question": null
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:575c0914b4709f0b3c90c739",
+      "subject": "intent:23716c1f1673209c96d64755",
+      "predicate": "supersedes",
+      "object": "intent:362ca05cac3a51795c423a21",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:01f3d520be9e8db5118a6045",
+      "subject": "intent:95ff86bda5e5b8375933636b",
+      "predicate": "supersedes",
+      "object": "intent:9d31da504aa4b4d47f67e49d",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11"
+      ]
+    },
+    {
+      "id": "continuity-edge:4aca0c6913482464959c01ab",
+      "subject": "intent:3e9f0ab169b5fac1b1740ced",
+      "predicate": "supersedes",
+      "object": "intent:49b2bf9375844a23d87f8402",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11"
+      ]
+    },
+    {
+      "id": "continuity-edge:acfc0a686473f479355b334d",
+      "subject": "intent:a47d851a938dc585c2af2f18",
+      "predicate": "supersedes",
+      "object": "intent:66a56830772bce3e78ae4971",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:84fd0c279c9b0f442eebc825",
+      "subject": "intent:4a1e983b9348dc976e1055d6",
+      "predicate": "supersedes",
+      "object": "intent:f566e2bd049f2286bf495519",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:15"
+      ]
+    }
+  ]
+}

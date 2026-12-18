@@ -47,3 +47,13 @@ transport, use and improved judgment as different evidence claims.
 ## Return
 
 Provide source-linked cross-layer trace and findings, the retained architecture, materially improved arrangement where warranted, and next realization/observation with claim ceiling. State the disposition and what the review does not establish. Architectural Review can critique a concrete proposal and Architecture Synthesis can construct it; Product Design Adequacy challenges the design premise; Development Strategy Review evaluates broader judgment and trajectory. This candidate concerns their cross-layer correspondence and may use them or direct reasoning without a mandated sequence or approval power.
+
+## Commissioned repository continuity: input/output contract
+Consume the exact indexed current owner_intent and developmental_state
+records under the [continuity execution contract](../../../skills/repository-semantic-steward/references/continuity.md).
+Check original evidence and pending owner questions before you compare realized or proposed architecture with the governing intent.
+Emit consequential developmental_state records with stage `review`, dimension
+`architecture` (or another warranted profile dimension), precise effect, standing,
+claim ceiling, exact consumed IDs and previous_state where a state changed.
+Use the Steward's proposal/index lifecycle and preserve the single controller.
+Neither a review finding nor inferred intent is owner ratification.

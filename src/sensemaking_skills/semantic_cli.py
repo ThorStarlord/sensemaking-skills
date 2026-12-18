@@ -310,7 +310,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             disclosure = _temporary_checkout_disclosure(repo_root, target_ref) if temporary_checkout else {}
             with _pinned_source(repo_root, target_ref, temporary_checkout) as source_root:
                 root, tracked = verified_tracked_sources(source_root, target_ref)
-                claims, relations = _authored_records(root, tracked)
+                claims, relations = _authored_records(root, tracked, target_ref)
                 claim_map = {c.id: record_dict(c) for c in claims}
                 payload = check_rule_findings(
                     claim_map,
@@ -349,6 +349,57 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)
 
+    @semantic_group.command(name="continuity-prepare")
+    @click.option("--repo", "repo_root", required=True, type=click.Path(exists=True, file_okay=False, path_type=Path))
+    @click.option("--target-ref", required=True)
+    @click.option("--findings", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--previous", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    def semantic_continuity_prepare(repo_root: Path, target_ref: str, findings: Path, previous: Path | None) -> None:
+        """Compile interpreted findings into a source-pinned authored proposal; no writes."""
+        from .semantic_architecture.continuity import prepare_pack
+
+        try:
+            pack = prepare_pack(repo_root, target_ref, json.loads(findings.read_text(encoding="utf-8")),
+                                json.loads(previous.read_text(encoding="utf-8")) if previous else None)
+        except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        click.echo(json.dumps(pack, ensure_ascii=False, indent=2))
+
+    @semantic_group.command(name="continuity-render")
+    @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--repository", "repository_id", required=True)
+    @click.option("--target-ref", required=True, help="Exact indexed Git revision")
+    @click.option("--output", "output_path", required=True, type=click.Path(dir_okay=False, path_type=Path))
+    @click.option("--check", is_flag=True, help="Refuse missing or different output; never write")
+    def semantic_continuity_render(
+        db_path: Path, repository_id: str, target_ref: str, output_path: Path, check: bool,
+    ) -> None:
+        """Render or check a Markdown view of indexed owner intent and pending questions."""
+        from .semantic_architecture.continuity_projection import project_owner_intent
+
+        try:
+            if (output_path.suffix.lower() != ".md" or output_path.is_symlink()
+                    or (output_path.exists() and not output_path.is_file())):
+                raise ValueError("projection output must be a regular Markdown file")
+            parts = output_path.resolve().parts
+            if any(parts[i:i + 2] == (".sensemaking", "knowledge") for i in range(len(parts) - 1)):
+                raise ValueError("projection output must not be inside reviewed knowledge")
+            rendered = project_owner_intent(
+                db_path, repository=repository_id, target_ref=target_ref,
+            ).encode("utf-8")
+            if check:
+                if not output_path.is_file() or output_path.read_bytes() != rendered:
+                    raise ValueError("owner intent projection is missing or out of date")
+            else:
+                output_path.write_bytes(rendered)
+        except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit({
+            "code": "SEMANTIC_CONTINUITY_PROJECTION_CURRENT" if check else "SEMANTIC_CONTINUITY_PROJECTION_RENDERED",
+            "repository": repository_id, "target_ref": target_ref, "output": str(output_path),
+            "semantic_truth_established": False, "action_authorized": False,
+        }, output_json=True)
+
     @semantic_group.command(name="knowledge-query")
     @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
     @click.option("--repository", "repository_id", required=True)
@@ -356,7 +407,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--operation", required=True,
                   type=click.Choice(["snapshot", "search", "explain", "impact", "why", "contradictions", "history", "changes",
                                      "workspace-impact", "rules-for", "term", "orientation-summary", "product-outline",
-                                     "possibility-ecology", "context-for"]))
+                                     "possibility-ecology", "context-for", "continuity-context"]))
     @click.option("--subject", default=None,
                   help="Exact claim id; literal search text (search); one repository-relative "
                        "file path (rules-for, context-for); literal term (term); goal, "

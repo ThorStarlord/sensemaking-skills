@@ -64,3 +64,13 @@ Return the review object and checked scope, context identity (separate or same),
 The receiving agent adjudicates findings, applies authorized corrections, and verifies the affected claims. For material findings record accepted/corrected, accepted/deferred, rejected with grounds, or unresolved in the existing response, PR or handoff; no separate artifact or forced agreement. Do not require agreement, invent disagreement, block unrelated work or authorize mutation, merge, release, or acceptance. Never convert unavailable review into a PASS. If an independent actor is unavailable, a disclosed same-context pass is a useful fallback, not an independent result.
 
 Develop the review or producer method when an established deficiency, recurring limitation or substantive developmental opportunity warrants it. Distinguish correcting inadequate activity from constructing qualitatively more powerful capabilities. An adequate existing method does not preclude a worthwhile new method; novelty alone does not justify development. In sustained delegated development, recognize and pursue valuable opportunities proportionately, including those arising from success, new understanding or composition; construct substantive resources, not only instructions or plans. Respect separate method-edit, shared-knowledge and qualification authority. Keep method changes distinct from task corrections and shared-knowledge admission. Compare methods in real work with matched source boundaries and frozen instructions only when the comparison changes a decision; preserve negative/null results and context/effort limits. A review obligation is a reliability mitigation, not a guarantee, an empirical error-rate claim, a universal product gate or a new router.
+
+## Commissioned repository continuity: input/output contract
+Consume the exact indexed current owner_intent and developmental_state
+records under the [continuity execution contract](../../../skills/repository-semantic-steward/references/continuity.md).
+Check original evidence and pending owner questions before you assess the direction, evidence standing and residual risks.
+Emit consequential developmental_state records with stage `review`, dimension
+`risk` (or another warranted profile dimension), precise effect, standing,
+claim ceiling, exact consumed IDs and previous_state where a state changed.
+Use the Steward's proposal/index lifecycle and preserve the single controller.
+Neither a review finding nor inferred intent is owner ratification.
