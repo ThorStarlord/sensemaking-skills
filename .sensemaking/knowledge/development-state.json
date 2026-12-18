@@ -411,6 +411,331 @@
           "previous_state": null
         }
       }
+    },
+    {
+      "id": "devstate:9b9c167147b92ce93f15eaab",
+      "kind": "lifecycle_state",
+      "statement": "The packaged specialist set now includes the Forward Stage 5 Development Strategy Review; setup-skills installs 70 Skills, including all five Forward stage owners, with explicit invocation and no automatic routing.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:14"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "specialist-skill-distribution",
+          "record_type": "developmental_state",
+          "dimension": "architecture",
+          "stage": "verification",
+          "standing": "verified",
+          "producer": "repository-semantic-steward / Build Loop",
+          "consumes": [
+            "intent:46586757da01e125aa8d75c0",
+            "intent:23716c1f1673209c96d64755"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt",
+              "quote": "installed 70 Skill directories; development-strategy-review/SKILL.md was present.",
+              "line": 5,
+              "content_sha256": "fcda7ada8ca9c8dcaecee53b49d9eb9a36b1cb0ccbf0dd5852123a63177ba42e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "`using-sensemaking` is the single public entrypoint and adaptive controller.",
+              "line": 14,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            }
+          ],
+          "effect": "External repositories can install and explicitly invoke all Forward stage owners while the active agent remains the single controller.",
+          "claim_ceiling": "Packaged inventory and setup check; no native harness load, automatic routing or comparative quality claim.",
+          "previous_state": "devstate:a1b28e75c205dc5f5b7e94bb"
+        }
+      }
+    },
+    {
+      "id": "devstate:4eb3c9addd74ebc1e5d5ee57",
+      "kind": "lifecycle_state",
+      "statement": "The fixed Forward Logical-Causal Skill Set is operational at this revision: Stages 1-5 have responsible Skills, continuity_v1 supports forward_stage records with derived_from causal edges and deferred/rejected alternatives, and forward-render generates deterministic stage views. Adaptive stage selection remains out of scope.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:83",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:87"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "forward-skill-set",
+          "record_type": "developmental_state",
+          "dimension": "capability",
+          "stage": "verification",
+          "standing": "verified",
+          "producer": "repository-semantic-steward / Build Loop",
+          "consumes": [
+            "intent:46586757da01e125aa8d75c0",
+            "intent:379b3d86205081fa985890d7",
+            "intent:23716c1f1673209c96d64755"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt",
+              "quote": "pytest tests/test_forward_stage_projection.py: 3 passed.",
+              "line": 6,
+              "content_sha256": "fcda7ada8ca9c8dcaecee53b49d9eb9a36b1cb0ccbf0dd5852123a63177ba42e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "FORWARD_STAGES = {\"product-definition\", \"product-design\", \"product-architecture\", \"development-roadmap\"}",
+              "line": 83,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "def project_forward_view(db_path: Path, *, repository: str, target_ref: str, view: str) -> str:",
+              "line": 87,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            }
+          ],
+          "effect": "The controller can execute the fixed forward contract with typed cross-stage provenance and deterministic views; it cannot yet choose or adapt stage order.",
+          "claim_ceiling": "Source-inspected schema, CLI, tests and packaging at this revision; no independent comparison, production-scale or Adaptive selection claim.",
+          "previous_state": null
+        }
+      }
+    },
+    {
+      "id": "devstate:c032496dc4647d748840441e",
+      "kind": "lifecycle_state",
+      "statement": "The Sensemaking product definition is established for the current Forward pass: owners and coding agents are served through the single public using-sensemaking controller, explicit packaged specialists and the local semantic CLI/store, within the recorded non-autonomy and non-qualification boundaries.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:12",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:12",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:14",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:20"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-definition-established",
+          "record_type": "developmental_state",
+          "dimension": "capability",
+          "stage": "review",
+          "standing": "reviewed",
+          "producer": "domain-understanding-development",
+          "consumes": [
+            "stage:c7c4aef2c10aaf294039e284"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "Sensemaking's **owner-ratified defining purpose** is **Long-Horizon Adaptive Strategic Development**",
+              "line": 12,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "`using-sensemaking` is the single public entrypoint and adaptive controller.",
+              "line": 14,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "The **core CLI/package is local-first**",
+              "line": 20,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            }
+          ],
+          "effect": "Provides the converged product definition for the design stage and makes its boundary available as typed state.",
+          "claim_ceiling": "Definition-stage state at this revision; not new authority, qualification or economic/benefit claim.",
+          "previous_state": null
+        }
+      }
+    },
+    {
+      "id": "devstate:fa6abd68be902caf8548cc45",
+      "kind": "lifecycle_state",
+      "statement": "The fixed Forward design is adequate for its bounded purpose at this revision: the packaged stage Skills, continuity_v1 forward_stage schema, local CLI/store and deterministic forward-render exist and are exercised by tests. It is not yet adequate for adaptive stage selection, arbitrary-repository qualification or claims of comparative benefit.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:7",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:83",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:87",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:91"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-design-adequacy",
+          "record_type": "developmental_state",
+          "dimension": "adequacy",
+          "stage": "review",
+          "standing": "reviewed",
+          "producer": "product-design-adequacy-assessment",
+          "consumes": [
+            "stage:3681dce17f9db03d519b5a0c"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt",
+              "quote": "installed 70 Skill directories; development-strategy-review/SKILL.md was present.",
+              "line": 5,
+              "content_sha256": "fcda7ada8ca9c8dcaecee53b49d9eb9a36b1cb0ccbf0dd5852123a63177ba42e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt",
+              "quote": "pytest tests/test_forward_stage_projection.py: 3 passed.",
+              "line": 6,
+              "content_sha256": "fcda7ada8ca9c8dcaecee53b49d9eb9a36b1cb0ccbf0dd5852123a63177ba42e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt",
+              "quote": "SEMANTIC_KNOWLEDGE_INDEXED; 609 claims, 1039 relations.",
+              "line": 7,
+              "content_sha256": "fcda7ada8ca9c8dcaecee53b49d9eb9a36b1cb0ccbf0dd5852123a63177ba42e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "FORWARD_STAGES = {\"product-definition\", \"product-design\", \"product-architecture\", \"development-roadmap\"}",
+              "line": 83,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "def project_forward_view(db_path: Path, *, repository: str, target_ref: str, view: str) -> str:",
+              "line": 87,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "def semantic_forward_render(",
+              "line": 91,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            }
+          ],
+          "effect": "Qualifies the design as adequate for the fixed-sequence proof while preserving the Adaptive and qualification gaps.",
+          "claim_ceiling": "Source-inspected and focused-test adequacy assessment at this revision; not an implementation, semantic truth or benefit guarantee.",
+          "previous_state": null
+        }
+      }
+    },
+    {
+      "id": "devstate:2419567a21efe903a977871b",
+      "kind": "lifecycle_state",
+      "statement": "The implemented architecture aligns with the active design for the fixed Forward sequence: continuity.py defines forward_stage records and causal edges, forward_projection.py renders the four stage views, semantic_cli exposes forward-render, the stage Skills are packaged (70 total), and the focused tests pass. Automatic routing and Adaptive stage selection are intentionally absent; the boundary is explicit.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:83",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:87",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:91"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-architecture-alignment",
+          "record_type": "developmental_state",
+          "dimension": "architecture",
+          "stage": "review",
+          "standing": "reviewed",
+          "producer": "product-architecture-alignment-review",
+          "consumes": [
+            "stage:3f75f2f77e11bf240f1547b3"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt",
+              "quote": "pytest tests/test_forward_stage_projection.py: 3 passed.",
+              "line": 6,
+              "content_sha256": "fcda7ada8ca9c8dcaecee53b49d9eb9a36b1cb0ccbf0dd5852123a63177ba42e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt",
+              "quote": "installed 70 Skill directories; development-strategy-review/SKILL.md was present.",
+              "line": 5,
+              "content_sha256": "fcda7ada8ca9c8dcaecee53b49d9eb9a36b1cb0ccbf0dd5852123a63177ba42e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "FORWARD_STAGES = {\"product-definition\", \"product-design\", \"product-architecture\", \"development-roadmap\"}",
+              "line": 83,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "def project_forward_view(db_path: Path, *, repository: str, target_ref: str, view: str) -> str:",
+              "line": 87,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "def semantic_forward_render(",
+              "line": 91,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            }
+          ],
+          "effect": "Confirms the architecture/realization correspondence for the fixed sequence and identifies the Adaptive boundary as the remaining architectural gap.",
+          "claim_ceiling": "Source-inspected code and focused-test alignment at this revision; no independent review, comparative benefit or release qualification.",
+          "previous_state": null
+        }
+      }
+    },
+    {
+      "id": "devstate:5eedaa755f91fe7bea4b5e5c",
+      "kind": "lifecycle_state",
+      "statement": "The Forward development roadmap is established for the current horizon: validate Stages 2-5 on Auteur as the next external use, then build the Adaptive Stage-Selection Skill Set under using-sensemaking; broader independent qualification follows only after those capabilities are real.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:65",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:14"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "development-roadmap-established",
+          "record_type": "developmental_state",
+          "dimension": "capability",
+          "stage": "review",
+          "standing": "reviewed",
+          "producer": "development-strategy-review",
+          "consumes": [
+            "stage:77dcf9cc01b343a35ac1e9dd"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "Auteur as external target repository #2",
+              "line": 11,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "Stage-Selection Skill Set may choose stage entry, reentry, skip or return, but it",
+              "line": 65,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md",
+              "quote": "`using-sensemaking` is the single public entrypoint and adaptive controller.",
+              "line": 14,
+              "content_sha256": "e1585bed95ed85c331e2012944f9b78f649b1884e4f41f841aefe428ed7165f2"
+            }
+          ],
+          "effect": "Commits the next bounded external validation and the Adaptive milestone to the typed developmental record for later sessions.",
+          "claim_ceiling": "Roadmap state at this revision; not a calendar commitment, implementation authorization or qualification claim.",
+          "previous_state": null
+        }
+      }
     }
   ],
   "relations": [
@@ -793,6 +1118,138 @@
       "evidence_refs": [
         "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:13",
         "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12"
+      ]
+    },
+    {
+      "id": "continuity-edge:b3e2b8926915e89d67e3a887",
+      "subject": "devstate:9b9c167147b92ce93f15eaab",
+      "predicate": "references",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:14"
+      ]
+    },
+    {
+      "id": "continuity-edge:d038ed4045fb47ee5282c23d",
+      "subject": "devstate:9b9c167147b92ce93f15eaab",
+      "predicate": "references",
+      "object": "intent:23716c1f1673209c96d64755",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:14"
+      ]
+    },
+    {
+      "id": "continuity-edge:6eddbbc0d7c7e06200f36b49",
+      "subject": "devstate:a1b28e75c205dc5f5b7e94bb",
+      "predicate": "transitions_to",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:14"
+      ]
+    },
+    {
+      "id": "continuity-edge:f671a60c80ef4c468f661df1",
+      "subject": "devstate:4eb3c9addd74ebc1e5d5ee57",
+      "predicate": "references",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:83",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:87"
+      ]
+    },
+    {
+      "id": "continuity-edge:a53620a7b06e95ef90df95a3",
+      "subject": "devstate:4eb3c9addd74ebc1e5d5ee57",
+      "predicate": "references",
+      "object": "intent:379b3d86205081fa985890d7",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:83",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:87"
+      ]
+    },
+    {
+      "id": "continuity-edge:e864bfc03663a68db6302aa2",
+      "subject": "devstate:4eb3c9addd74ebc1e5d5ee57",
+      "predicate": "references",
+      "object": "intent:23716c1f1673209c96d64755",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:83",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:87"
+      ]
+    },
+    {
+      "id": "continuity-edge:e947720c5a5fc4b52809e1b8",
+      "subject": "devstate:c032496dc4647d748840441e",
+      "predicate": "references",
+      "object": "stage:c7c4aef2c10aaf294039e284",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:12",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:14",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:20"
+      ]
+    },
+    {
+      "id": "continuity-edge:b058c313a34f2ab6ff7f7e34",
+      "subject": "devstate:fa6abd68be902caf8548cc45",
+      "predicate": "references",
+      "object": "stage:3681dce17f9db03d519b5a0c",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:7",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:83",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:87",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:91"
+      ]
+    },
+    {
+      "id": "continuity-edge:afe1e4f7af2e580916953675",
+      "subject": "devstate:2419567a21efe903a977871b",
+      "predicate": "references",
+      "object": "stage:3f75f2f77e11bf240f1547b3",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:83",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:87",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:91"
+      ]
+    },
+    {
+      "id": "continuity-edge:2dbca90a87578d756d47db07",
+      "subject": "devstate:5eedaa755f91fe7bea4b5e5c",
+      "predicate": "references",
+      "object": "stage:77dcf9cc01b343a35ac1e9dd",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:65",
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:14"
       ]
     }
   ]
