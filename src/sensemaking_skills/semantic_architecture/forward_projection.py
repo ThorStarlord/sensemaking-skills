@@ -182,6 +182,9 @@ def render_forward_view(payload: dict, view: str) -> str:
         previous = _active(current, "product-definition")
         if previous["id"] not in active_profile["consumes"]:
             raise ValueError("product-design must consume the active product-definition record")
+        for finding in _linked_findings(current, previous["id"]):
+            if finding["id"] not in active_profile["consumes"]:
+                raise ValueError("product-design must consume all current findings for the product-definition stage")
         if not _linked_findings(
             current, active["id"], dimension="adequacy",
             producer="product-design-adequacy-assessment",
@@ -191,15 +194,14 @@ def render_forward_view(payload: dict, view: str) -> str:
         previous = _active(current, "product-design")
         if previous["id"] not in active_profile["consumes"]:
             raise ValueError("product-architecture must consume the active product-design record")
-        adequacy = _linked_findings(
+        for finding in _linked_findings(current, previous["id"]):
+            if finding["id"] not in active_profile["consumes"]:
+                raise ValueError("product-architecture must consume all current findings for the product-design stage")
+        if not _linked_findings(
             current, previous["id"], dimension="adequacy",
             producer="product-design-adequacy-assessment",
-        )
-        if not adequacy:
+        ):
             raise ValueError("product-architecture view requires linked adequacy findings")
-        for finding in adequacy:
-            if finding["id"] not in active_profile["consumes"]:
-                raise ValueError("product-architecture must consume linked adequacy findings")
         if not _linked_findings(
             current, active["id"], dimension="architecture",
             producer="product-architecture-alignment-review",
@@ -209,15 +211,14 @@ def render_forward_view(payload: dict, view: str) -> str:
         previous = _active(current, "product-architecture")
         if previous["id"] not in active_profile["consumes"]:
             raise ValueError("development-roadmap must consume the active product-architecture record")
-        alignment = _linked_findings(
+        for finding in _linked_findings(current, previous["id"]):
+            if finding["id"] not in active_profile["consumes"]:
+                raise ValueError("development-roadmap must consume all current findings for the product-architecture stage")
+        if not _linked_findings(
             current, previous["id"], dimension="architecture",
             producer="product-architecture-alignment-review",
-        )
-        if not alignment:
+        ):
             raise ValueError("development-roadmap view requires linked architecture-alignment findings")
-        for finding in alignment:
-            if finding["id"] not in active_profile["consumes"]:
-                raise ValueError("development-roadmap must consume linked architecture-alignment findings")
 
     alternatives = [
         claim for claim in current.values()
