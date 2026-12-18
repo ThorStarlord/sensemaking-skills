@@ -1,0 +1,147 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "alternative:markdown-primary",
+      "kind": "alternative",
+      "statement": "Use Markdown as the primary, manually maintained owner-intent representation instead of projecting it from typed semantic records.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:9"
+      ],
+      "attributes": {
+        "disposition": "REJECTED",
+        "resolved_by": "intent:23716c1f1673209c96d64755",
+        "reconsider_when": "Typed semantic records cease to be the primary continuity medium, or deterministic projection becomes infeasible for ordinary work.",
+        "claim_ceiling": "Retained rejected alternative; not a current recommendation."
+      }
+    },
+    {
+      "id": "alternative:mandatory-parallel-competencies",
+      "kind": "alternative",
+      "statement": "Elevate parallel logical-causal and adaptive competency development to a heavy mandatory commitment.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11"
+      ],
+      "attributes": {
+        "disposition": "DEFERRED",
+        "resolved_by": "intent:95ff86bda5e5b8375933636b",
+        "reconsider_when": "Concrete evidence shows independent value and the owner prioritizes a mandatory parallel commitment.",
+        "claim_ceiling": "Retained deferred alternative; not a current commitment."
+      }
+    },
+    {
+      "id": "alternative:selected-generative-ecosystem",
+      "kind": "alternative",
+      "statement": "Elevate Generative Resource Development to a selected architecture or heavy mandatory commitment.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11"
+      ],
+      "attributes": {
+        "disposition": "DEFERRED",
+        "resolved_by": "intent:3e9f0ab169b5fac1b1740ced",
+        "reconsider_when": "Concrete cross-repository evidence shows the ecosystem is needed and the owner selects it.",
+        "claim_ceiling": "Retained deferred alternative; not a current architecture or commitment."
+      }
+    },
+    {
+      "id": "alternative:decisions-only-retention",
+      "kind": "alternative",
+      "statement": "Retain only decisions and commitments, discarding consequential rejected and deferred alternatives.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:13"
+      ],
+      "attributes": {
+        "disposition": "REJECTED",
+        "resolved_by": "intent:a47d851a938dc585c2af2f18",
+        "reconsider_when": "Retention and retrieval cost materially outweighs the value of preserved alternatives.",
+        "claim_ceiling": "Retained rejected alternative; not a current retention policy."
+      }
+    },
+    {
+      "id": "alternative:always-emit-full-state",
+      "kind": "alternative",
+      "statement": "Emit a full typed developmental-state transition at every development stage, even when no consequential change occurred.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-delegation.md",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:15"
+      ],
+      "attributes": {
+        "disposition": "REJECTED",
+        "resolved_by": "intent:4a1e983b9348dc976e1055d6",
+        "reconsider_when": "An audit requirement shows that no-change dispositions hide necessary history.",
+        "claim_ceiling": "Retained rejected alternative; not a current emission policy."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:markdown-primary-references-resolution",
+      "subject": "alternative:markdown-primary",
+      "predicate": "references",
+      "object": "intent:23716c1f1673209c96d64755",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:9"
+      ]
+    },
+    {
+      "id": "rel:mandatory-parallel-references-resolution",
+      "subject": "alternative:mandatory-parallel-competencies",
+      "predicate": "references",
+      "object": "intent:95ff86bda5e5b8375933636b",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11"
+      ]
+    },
+    {
+      "id": "rel:generative-ecosystem-references-resolution",
+      "subject": "alternative:selected-generative-ecosystem",
+      "predicate": "references",
+      "object": "intent:3e9f0ab169b5fac1b1740ced",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:11"
+      ]
+    },
+    {
+      "id": "rel:decisions-only-references-resolution",
+      "subject": "alternative:decisions-only-retention",
+      "predicate": "references",
+      "object": "intent:a47d851a938dc585c2af2f18",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:13"
+      ]
+    },
+    {
+      "id": "rel:always-emit-references-resolution",
+      "subject": "alternative:always-emit-full-state",
+      "predicate": "references",
+      "object": "intent:4a1e983b9348dc976e1055d6",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:15"
+      ]
+    }
+  ]
+}
