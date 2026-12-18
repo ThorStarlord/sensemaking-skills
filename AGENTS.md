@@ -65,8 +65,8 @@ second controller on routine local fixes.
 Review every completed coding-agent work-bearing output before relying on it
 or returning it to the owner, including routine patches, analysis, plans,
 handoffs, no-change and closure claims. Do not wait for suspected error.
-Load the [Development Strategy Review candidate](docs/candidate/development-strategy-review/SKILL.md)
-directly from this repository (no installation or registered ID required).
+Load the [Development Strategy Review Skill](skills/development-strategy-review/SKILL.md)
+directly; it is also packaged for installation by `setup-skills`.
 Give every covered output the compact broad pass; deepen with broad or
 focused methods when consequences demand them. A focused-only review does
 not substitute for this baseline. Prefer a separate review context when available;
@@ -90,7 +90,7 @@ Choose local test scope by the change's risk. The full policy is in
 `CLAUDE.md`, section "Local verification scope"; follow it. For new or
 materially changed executable capabilities, perform proportionate bounded
 functional verification by default, and use the Development Strategy Review
-[capability-realization assessment](docs/candidate/development-strategy-review/references/focused-review-methods.md#capability-realization-assessment)
+[capability-realization assessment](skills/development-strategy-review/references/focused-review-methods.md#capability-realization-assessment)
 where it can change the construction or acceptance judgment. This combines
 analysis and practical exercise without requiring independent qualification
 or a full local suite on every increment.

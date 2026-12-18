@@ -4,7 +4,7 @@
 selection rule. It is subordinate to each Skill's own `skills/<name>/SKILL.md`,
 `docs/system-capability-atlas-v1.md`, and `docs/canonical-vocabulary.yaml`.
 
-The repository ships 69 Skills under `skills/`. This page says what each one
+The repository ships 70 Skills under `skills/`. This page says what each one
 is for and how visible it should normally be. Per the operating discipline,
 **choose the responsibility first, then the Skill**; a Skill's existence is not
 a reason to invoke it.
@@ -90,6 +90,7 @@ shipped
 | `owner-decision-capsule` | Package an owner-reserved decision into options and consequences without choosing for the owner. |
 | `thesis-review-packet` | Prepare a Level-4 thesis review packet; does not ratify a change. |
 | `external-evidence-packet` | Preserve provenance and currentness limits of evidence that lives outside repository authority. |
+| `development-strategy-review` | Specialized experimental review: evaluate strategies, roadmaps, architecture decisions and capability realization; preserve sound work and construct better feasible strategies with source-linked findings. |
 
 ## 4. Product definition, design and architecture
 
@@ -111,7 +112,7 @@ shipped
 
 This domain is shipped for explicit product-management work but is not part of the default repository-engineering cognitive surface. Contracts in
 `docs/product-management/`, manifests in `skill-manifests/pm/`. Every setup target
-installs these Skills with the rest of the 69 unless `--profile entrypoint` is given.
+installs these Skills with the rest of the 70 unless `--profile entrypoint` is given.
 `--include product-management` adds them to that profile.
 
 | Group | Skills |

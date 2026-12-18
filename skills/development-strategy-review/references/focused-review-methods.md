@@ -43,7 +43,7 @@ Do not require exhaustive coverage or a decision-ticket hierarchy. When
 the route is too large for the current context, a decision map can coordinate
 resolution; its edges express which answers are needed for which commitments,
 not causal software dependencies. The existing portable
-[decision wayfinding operation](../../../../skills/using-sensemaking/references/inquiry-policy-v0.md#adaptive-decision-wayfinding)
+[decision wayfinding operation](../../using-sensemaking/references/inquiry-policy-v0.md#adaptive-decision-wayfinding)
 is an optional collaborator inside Sensemaking; the reviewer remains usable
 without it. The map does not choose or authorize work, and its completion
 does not establish product realization. The producer adjudicates and acts.
@@ -134,7 +134,7 @@ Exercise a real source case with that property omitted; preserve the
 binding and explicitly distinguish no recognized authored expression from
 an unsupported expression or unassessed scene. Recheck a legacy explicit
 query and never infer an effective default from the absent row. See the
-repository's [December 8 workpiece](../../../normal-use/2026-12-08-capability-realization-assessment.md)
+repository's [December 8 workpiece](../../../docs/normal-use/2026-12-08-capability-realization-assessment.md)
 when available. The portable operation does not require this repository.
 
 ## Reasoning-method review
