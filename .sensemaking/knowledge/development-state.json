@@ -290,6 +290,48 @@
           "previous_state": "devstate:ed8d1bae621ad6c30658e736"
         }
       }
+    },
+    {
+      "id": "devstate:b3d469c3de20f90bea6835bf",
+      "kind": "lifecycle_state",
+      "statement": "Continuity projection now uses an opt-in complete continuity-context query that returns the full continuity record and relation set beyond the generic 250-record envelope.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-continuity-query-scaling.md:line:17",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-query-scaling.md:line:17",
+        "file:.sensemaking/evidence/2026-12-18-continuity-query-scaling.md:line:29"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "continuity-query-bound",
+          "record_type": "developmental_state",
+          "producer": "repository-semantic-steward / Build Loop",
+          "standing": "verified",
+          "consumes": [
+            "devstate:c210a56ed4c5f4981ad90b7b"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-query-scaling.md",
+              "quote": "envelope_limit = max(len(found_claims), len(found_relations), 1)",
+              "line": 17,
+              "content_sha256": "59926d1c745896d2bd0229909cbf830ba1f8f126bc9a32cb4c536a8ca8a91ee5"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-query-scaling.md",
+              "quote": "complete query truncated=False with all 251 claims.",
+              "line": 29,
+              "content_sha256": "59926d1c745896d2bd0229909cbf830ba1f8f126bc9a32cb4c536a8ca8a91ee5"
+            }
+          ],
+          "dimension": "risk",
+          "stage": "verification",
+          "effect": "Long continuity histories can be retrieved and projected without the generic 250-record envelope cutting them off; ordinary continuity-context queries remain bounded and still disclose truncation.",
+          "claim_ceiling": "Source-inspected implementation and a focused 251-record index test; no production-scale, performance or comparative qualification claim.",
+          "previous_state": "devstate:c210a56ed4c5f4981ad90b7b"
+        }
+      }
     }
   ],
   "relations": [
@@ -602,6 +644,30 @@
       "derivation": "authored",
       "evidence_refs": [
         "file:.sensemaking/evidence/2026-12-17-owner-final-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:3cf6fe3ea7c590bb3613cf76",
+      "subject": "devstate:b3d469c3de20f90bea6835bf",
+      "predicate": "references",
+      "object": "devstate:c210a56ed4c5f4981ad90b7b",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-query-scaling.md:line:17",
+        "file:.sensemaking/evidence/2026-12-18-continuity-query-scaling.md:line:29"
+      ]
+    },
+    {
+      "id": "continuity-edge:0a344afa7af13937871f44c9",
+      "subject": "devstate:c210a56ed4c5f4981ad90b7b",
+      "predicate": "transitions_to",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-query-scaling.md:line:17",
+        "file:.sensemaking/evidence/2026-12-18-continuity-query-scaling.md:line:29"
       ]
     }
   ]

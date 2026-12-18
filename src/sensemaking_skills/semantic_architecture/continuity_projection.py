@@ -109,5 +109,5 @@ def project_owner_intent(db_path: Path, *, repository: str, target_ref: str) -> 
     if not SHA.fullmatch(target_ref):
         raise ValueError("owner intent projection requires an exact indexed Git revision")
     payload = query_knowledge(db_path, repository=repository, target_ref=target_ref,
-                              operation="continuity-context", limit=250)
+                              operation="continuity-context", limit=250, complete=True)
     return render_owner_intent(payload)

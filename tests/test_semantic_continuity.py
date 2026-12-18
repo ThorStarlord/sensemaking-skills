@@ -5,7 +5,8 @@ import subprocess
 import pytest
 
 from sensemaking_skills.semantic_architecture.continuity import prepare_pack
-from sensemaking_skills.semantic_architecture.knowledge import read_authored_claim
+from sensemaking_skills.semantic_architecture.continuity_projection import project_owner_intent
+from sensemaking_skills.semantic_architecture.knowledge import KnowledgeClaim, KnowledgeSnapshot, read_authored_claim
 from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
 from sensemaking_skills.semantic_architecture.knowledge_store import query_knowledge, store_snapshot
 from sensemaking_skills.semantic_architecture.stewardship_validation import inspect_knowledge_proposal
@@ -187,3 +188,58 @@ def test_evidence_file_pin_survives_shallow_clone(repo, tmp_path):
         target_ref=shallow_ref, operation="continuity-context",
     )
     assert context["continuity"]["current_ids"] == [pack["claims"][0]["id"]]
+
+
+def test_complete_continuity_context_scales_beyond_the_generic_limit(tmp_path):
+    root = tmp_path / "target"
+    root.mkdir()
+    repository = "test/target"
+    revision = "a" * 40
+    path = "authority.md"
+    quote = "Unresolved: retention threshold."
+    pin = {"revision": revision, "path": path, "quote": quote, "line": 2,
+           "sha256": "b" * 64}
+    reference = f"git:{revision}:{path}:line:2"
+    claims = tuple(
+        KnowledgeClaim(
+            id=f"intent:goal-{index}", kind="goal", statement=f"Explore goal {index}",
+            epistemic_status="hypothetical", authority_kind="hypothesis",
+            authority_ref=reference, source_ref="file:test",
+            evidence_refs=(reference,),
+            attributes={"continuity_v1": {
+                "object_id": f"goal-{index}", "record_type": "owner_intent",
+                "role": "goal", "standing": "agent_inference",
+                "sources": [pin], "producer": "owner-intent-reconstruction",
+                "consumes": [], "revises": None,
+                "owner_attribution": "Explicit source attribution; not authentication",
+                "ratification_question": f"Should goal {index} be retained?",
+            }},
+        )
+        for index in range(251)
+    )
+    snapshot = KnowledgeSnapshot(
+        repository=repository, target_ref=revision,
+        claims=claims, relations=(), source_scope=("test",), limits=("test",),
+    )
+    db = tmp_path / "index.sqlite"
+    store_snapshot(db, snapshot, source_root=root)
+    bounded = query_knowledge(
+        db, repository=repository, target_ref=revision,
+        operation="continuity-context", limit=250,
+    )
+    assert bounded["truncated"] is True
+    assert len(bounded["claims"]) == 250
+    complete = query_knowledge(
+        db, repository=repository, target_ref=revision,
+        operation="continuity-context", limit=250, complete=True,
+    )
+    assert complete["truncated"] is False
+    assert len(complete["claims"]) == 251
+    assert "### goal-250" in project_owner_intent(
+        db, repository=repository, target_ref=revision,
+    )
+    with pytest.raises(ValueError, match="complete is supported only"):
+        query_knowledge(
+            db, repository=repository, target_ref=revision,
+            operation="snapshot", complete=True,
+        )
