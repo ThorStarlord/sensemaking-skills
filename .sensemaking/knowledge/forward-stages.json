@@ -576,6 +576,668 @@
           "reconsider_when": "External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized."
         }
       }
+    },
+    {
+      "id": "stage:f5be164de9f9946d46dbc6dd",
+      "kind": "decision",
+      "statement": "Sensemaking Skills serves owners and coding agents undertaking sustained software work. Its canonical deliverable is the portable `using-sensemaking` Skill and its specialist Skills, usable from original repository sources without installation, an index or a CLI. A local semantic CLI, source-pinned typed continuity records and deterministic projections are an optional supporting surface for configured repositories; agents author the records and mechanically pin selected excerpts. The domain is software-first with a retained domain-general cognitive core. The product is not an automatic planner, router, second controller, qualification authority or guarantee of semantic truth.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "sensemaking-product-definition",
+          "record_type": "forward_stage",
+          "stage": "product-definition",
+          "standing": "active",
+          "producer": "domain-understanding-development",
+          "consumes": [
+            "intent:0b53bdebd47d011f0e4e0a52",
+            "intent:23716c1f1673209c96d64755",
+            "intent:2ef4435bd0dfa2f109cb2ede",
+            "intent:379b3d86205081fa985890d7",
+            "intent:3e9f0ab169b5fac1b1740ced",
+            "intent:407e6a246e09399bffc05d90",
+            "intent:46586757da01e125aa8d75c0",
+            "intent:4a1e983b9348dc976e1055d6",
+            "intent:7a3437049ed8a84ad2f70888",
+            "intent:95ff86bda5e5b8375933636b",
+            "intent:a2bd4f32219cfc83ee13d866",
+            "intent:a47d851a938dc585c2af2f18",
+            "intent:eae8cbda45fff817b4937692",
+            "devstate:3d38dcea1db7eb55731d8648",
+            "devstate:4d730236f7c925a6251978c8",
+            "devstate:9b9c167147b92ce93f15eaab",
+            "devstate:4eb3c9addd74ebc1e5d5ee57",
+            "devstate:b3d469c3de20f90bea6835bf",
+            "devstate:c8c6c9c88256c323fa9693bf"
+          ],
+          "sources": [
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/using-sensemaking/SKILL.md",
+              "quote": "It needs no `CONTEXT.md`, index or CLI",
+              "line": 8,
+              "sha256": "2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "START_HERE.md",
+              "quote": "You do not need to install Python, a CLI, a Skill profile, or a Campaign",
+              "line": 7,
+              "sha256": "861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "docs/product-strategy.md",
+              "quote": "Sensemaking's **owner-ratified defining purpose** is **Long-Horizon Adaptive Strategic Development**",
+              "line": 28,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "CONTEXT.md",
+              "quote": "Software product development is the flagship practical priority.",
+              "line": 5,
+              "sha256": "e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "CONTEXT.md",
+              "quote": "Sensemaking remains a domain-general cognitive-development substrate",
+              "line": 5,
+              "sha256": "e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "CONTEXT.md",
+              "quote": "The **core CLI/package is local-first**",
+              "line": 398,
+              "sha256": "e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/using-sensemaking/SKILL.md",
+              "quote": "The active agent remains the single controller;",
+              "line": 159,
+              "sha256": "2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6"
+            }
+          ],
+          "effect": "Defines the canonical portable Skill, optional continuity/CLI surface, software-first with domain-general core, and non-authority/controller boundary for design.",
+          "claim_ceiling": "Product definition at this revision; not a market, qualification, implementation or owner-ratification claim.",
+          "previous_state": "stage:c7c4aef2c10aaf294039e284",
+          "alternative_to": null,
+          "reconsider_when": null
+        }
+      }
+    },
+    {
+      "id": "stage:a2c49ec7684bcfec3c8a9d92",
+      "kind": "decision",
+      "statement": "A maintainer or coding agent explicitly commissioning the Forward sequence can inspect a compact source-pinned chain and see what the product is, what design and architecture were chosen, which alternatives remain live and what would reopen them, and what the next bounded step is. A later agent can recover the same chain without the conversation, inspect original sources, and correct or stop a stage. Ordinary repository work remains direct source reading and lightweight guidance; the Forward chain is used only for an explicit commission. The experience must also hold for a changed case: a target without a CLI or index uses the portable Skills directly; pending owner intent remains visible rather than settled; a missing source or failed review blocks or qualifies the relevant claim; and a returned or rejected stage leaves its typed alternative and reconsideration trigger intact. Stage records remain agent-delegated decisions; the owner can inspect and correct them, but this design does not encode a per-stage owner-ratification gate.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:8",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "sensemaking-product-design",
+          "record_type": "forward_stage",
+          "stage": "product-design",
+          "standing": "active",
+          "producer": "product-design-construction",
+          "consumes": [
+            "stage:f5be164de9f9946d46dbc6dd",
+            "devstate:0144b6b86d06dba5cb7d88ae"
+          ],
+          "sources": [
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/product-design-construction/SKILL.md",
+              "quote": "A product design expresses what valuable activity the product makes possible",
+              "line": 8,
+              "sha256": "18bf970600064aa85af36fcdb57466af99d4057284c5b0bb3afa53d09e035a5a"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/product-design-construction/SKILL.md",
+              "quote": "Start from a concrete episode, not a list of desired capabilities:",
+              "line": 12,
+              "sha256": "18bf970600064aa85af36fcdb57466af99d4057284c5b0bb3afa53d09e035a5a"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/product-design-construction/SKILL.md",
+              "quote": "Compare at least the strong ordinary existing or simpler conception with a materially different possibility where a choice matters.",
+              "line": 12,
+              "sha256": "18bf970600064aa85af36fcdb57466af99d4057284c5b0bb3afa53d09e035a5a"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/using-sensemaking/SKILL.md",
+              "quote": "It needs no `CONTEXT.md`, index or CLI",
+              "line": 8,
+              "sha256": "2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "START_HERE.md",
+              "quote": "You do not need to install Python, a CLI, a Skill profile, or a Campaign",
+              "line": 7,
+              "sha256": "861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/using-sensemaking/SKILL.md",
+              "quote": "The active agent remains the single controller;",
+              "line": 159,
+              "sha256": "2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6"
+            }
+          ],
+          "effect": "Defines the intended owner/agent experience, ordinary practice, changed cases, delegated correction boundary and review requirement.",
+          "claim_ceiling": "Design choice; no adequacy, implementation, owner-ratification or comparative benefit claim.",
+          "previous_state": "stage:3681dce17f9db03d519b5a0c",
+          "alternative_to": null,
+          "reconsider_when": null
+        }
+      }
+    },
+    {
+      "id": "stage:8a9c898a78e57fb41f040608",
+      "kind": "alternative",
+      "statement": "Let an Adaptive Stage-Selection capability determine stage entry, order and reentry dynamically instead of the fixed Forward sequence.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-design-adaptive-first",
+          "record_type": "forward_stage",
+          "stage": "product-design",
+          "standing": "deferred",
+          "producer": "product-design-construction",
+          "consumes": [
+            "stage:a2c49ec7684bcfec3c8a9d92",
+            "stage:f5be164de9f9946d46dbc6dd",
+            "devstate:0144b6b86d06dba5cb7d88ae"
+          ],
+          "sources": [
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/using-sensemaking/references/forward-logical-causal-v1.md",
+              "quote": "Stage-Selection Skill Set may choose stage entry, reentry, skip or return, but it",
+              "line": 89,
+              "sha256": "0e995715dcd41e500a3c5adf0cd783c6379e6818b05841791af31de59cdaeb59"
+            }
+          ],
+          "effect": "Would make stage entry and order a live decision rather than a fixed sequence.",
+          "claim_ceiling": "Deferred alternative; not the active design.",
+          "previous_state": "stage:ef2661605d832f2b30bf8874",
+          "alternative_to": "stage:a2c49ec7684bcfec3c8a9d92",
+          "reconsider_when": "An owner-confirmed commission cannot start at Owner Intent or needs to return to an earlier stage, and the fixed sequence cannot represent that need."
+        }
+      }
+    },
+    {
+      "id": "stage:e8296482a081ccfd799b88c9",
+      "kind": "alternative",
+      "statement": "For a one-off Forward commission, use direct source reading and a lightweight written recommendation without typed stage records, reserving typed continuity for results that must be reused across sessions.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-design-prose-handoffs",
+          "record_type": "forward_stage",
+          "stage": "product-design",
+          "standing": "deferred",
+          "producer": "product-design-construction",
+          "consumes": [
+            "stage:a2c49ec7684bcfec3c8a9d92",
+            "stage:f5be164de9f9946d46dbc6dd",
+            "devstate:0144b6b86d06dba5cb7d88ae"
+          ],
+          "sources": [
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/product-design-construction/SKILL.md",
+              "quote": "Compare at least the strong ordinary existing or simpler conception with a materially different possibility where a choice matters.",
+              "line": 12,
+              "sha256": "18bf970600064aa85af36fcdb57466af99d4057284c5b0bb3afa53d09e035a5a"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "START_HERE.md",
+              "quote": "You do not need to install Python, a CLI, a Skill profile, or a Campaign",
+              "line": 7,
+              "sha256": "861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/using-sensemaking/SKILL.md",
+              "quote": "It needs no `CONTEXT.md`, index or CLI",
+              "line": 8,
+              "sha256": "2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6"
+            }
+          ],
+          "effect": "Preserves the strong ordinary/simpler mode for a one-off commission.",
+          "claim_ceiling": "Deferred alternative; not the active design.",
+          "previous_state": "stage:3560ff57daf4b71708be2c3c",
+          "alternative_to": "stage:a2c49ec7684bcfec3c8a9d92",
+          "reconsider_when": "The owner commissions a Forward pass whose result is used once and does not need durable cross-session provenance."
+        }
+      }
+    },
+    {
+      "id": "stage:c4a4eef04bc6fab91e04d785",
+      "kind": "decision",
+      "statement": "The Forward chain is realized as portable Skill text plus optional supporting machinery. `using-sensemaking` remains the single controller and contract; stage Skills under `skills/` produce typed records; authored JSON packs carry source-pinned forward_stage and developmental_state records; the local semantic CLI provides preparation, validation, indexing, query and deterministic render/check operations; generated docs under `docs/forward/` are projections only. Direct JSON/file reading and source inspection remain available without the CLI. No second controller, automatic router or isolated per-stage store is introduced; the CLI/store is a supporting surface, not a mandatory authority.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "sensemaking-product-architecture",
+          "record_type": "forward_stage",
+          "stage": "product-architecture",
+          "standing": "active",
+          "producer": "product-architecture-alignment-review",
+          "consumes": [
+            "stage:a2c49ec7684bcfec3c8a9d92",
+            "devstate:593fe3afb8b6575f6b350146",
+            "devstate:0144b6b86d06dba5cb7d88ae",
+            "devstate:3d38dcea1db7eb55731d8648",
+            "devstate:4d730236f7c925a6251978c8",
+            "devstate:9b9c167147b92ce93f15eaab",
+            "devstate:4eb3c9addd74ebc1e5d5ee57",
+            "devstate:b3d469c3de20f90bea6835bf",
+            "devstate:c8c6c9c88256c323fa9693bf"
+          ],
+          "sources": [
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/using-sensemaking/SKILL.md",
+              "quote": "It needs no `CONTEXT.md`, index or CLI",
+              "line": 8,
+              "sha256": "2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "START_HERE.md",
+              "quote": "You do not need to install Python, a CLI, a Skill profile, or a Campaign",
+              "line": 7,
+              "sha256": "861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "CONTEXT.md",
+              "quote": "The **core CLI/package is local-first**",
+              "line": 398,
+              "sha256": "e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "src/sensemaking_skills/semantic_architecture/continuity.py",
+              "quote": "FORWARD_STAGES = {\"product-definition\", \"product-design\", \"product-architecture\", \"development-roadmap\"}",
+              "line": 32,
+              "sha256": "3cbcd67662f19243401f07eaca225a69fbc57bf09c996ab7a8a15cb88c4dc515"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "src/sensemaking_skills/semantic_architecture/forward_projection.py",
+              "quote": "def project_forward_view(db_path: Path, *, repository: str, target_ref: str, view: str) -> str:",
+              "line": 273,
+              "sha256": "0e96aaf5952b24cd4c11a319597abb28a46ddbdfe74bedaccfe3bc94627e6d63"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "src/sensemaking_skills/semantic_cli.py",
+              "quote": "def semantic_forward_render(",
+              "line": 412,
+              "sha256": "6e976efc48ca495d8087601209bc83a0fdc60fc4ab8bfc99198ff47b7dd3b348"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/using-sensemaking/SKILL.md",
+              "quote": "The active agent remains the single controller;",
+              "line": 159,
+              "sha256": "2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6"
+            }
+          ],
+          "effect": "Defines the actual mechanisms, optional CLI/store boundary and non-controller limits that realize the revised design.",
+          "claim_ceiling": "Architecture description at this revision; independent review is recorded separately; not release qualification, semantic truth or implementation authority.",
+          "previous_state": "stage:3f75f2f77e11bf240f1547b3",
+          "alternative_to": null,
+          "reconsider_when": null
+        }
+      }
+    },
+    {
+      "id": "stage:d1a25fe56df5d86fbf08911e",
+      "kind": "alternative",
+      "statement": "Add a separate workflow/routing runtime while keeping using-sensemaking as the public entrypoint; that runtime would execute and select stages automatically.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:91",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:91",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-architecture-workflow-runtime",
+          "record_type": "forward_stage",
+          "stage": "product-architecture",
+          "standing": "deferred",
+          "producer": "product-architecture-alignment-review",
+          "consumes": [
+            "stage:c4a4eef04bc6fab91e04d785",
+            "stage:a2c49ec7684bcfec3c8a9d92",
+            "devstate:593fe3afb8b6575f6b350146"
+          ],
+          "sources": [
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/using-sensemaking/references/forward-logical-causal-v1.md",
+              "quote": "automatic routing, scoring or hidden controller is introduced here.",
+              "line": 91,
+              "sha256": "0e995715dcd41e500a3c5adf0cd783c6379e6818b05841791af31de59cdaeb59"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "docs/product-strategy.md",
+              "quote": "Directly exercised logical-causal specialists may coexist with the public adaptive controller; no second public controller, deterministic router",
+              "line": 223,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            }
+          ],
+          "effect": "Would move stage execution and selection into a new runtime.",
+          "claim_ceiling": "Deferred alternative; no second controller or automatic router is part of the active architecture.",
+          "previous_state": "stage:01fb2ed35e603c20fa003630",
+          "alternative_to": "stage:c4a4eef04bc6fab91e04d785",
+          "reconsider_when": "A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary."
+        }
+      }
+    },
+    {
+      "id": "stage:f7c86974c7dd0771347b335f",
+      "kind": "alternative",
+      "statement": "Give each Forward stage its own independent store and controller instead of one shared typed continuity store under the single public controller.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-architecture-separate-stores",
+          "record_type": "forward_stage",
+          "stage": "product-architecture",
+          "standing": "rejected",
+          "producer": "product-architecture-alignment-review",
+          "consumes": [
+            "stage:c4a4eef04bc6fab91e04d785",
+            "stage:a2c49ec7684bcfec3c8a9d92",
+            "devstate:593fe3afb8b6575f6b350146"
+          ],
+          "sources": [
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/using-sensemaking/SKILL.md",
+              "quote": "The active agent remains the single controller;",
+              "line": 159,
+              "sha256": "2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "CONTEXT.md",
+              "quote": "The **core CLI/package is local-first**",
+              "line": 398,
+              "sha256": "e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4"
+            }
+          ],
+          "effect": "Would isolate stage data but duplicate the continuity store and controller.",
+          "claim_ceiling": "Rejected alternative; conflicts with the single-controller and shared typed-store architecture.",
+          "previous_state": "stage:6ac071619fbfd045263542d6",
+          "alternative_to": "stage:c4a4eef04bc6fab91e04d785",
+          "reconsider_when": "A target or tenant isolation boundary forbids a shared typed store or the single controller."
+        }
+      }
+    },
+    {
+      "id": "stage:ce291f6fb7caeaa1634daf79",
+      "kind": "alternative",
+      "statement": "Realize Forward stages with direct JSON/file evidence and source inspection, without the local SQLite index or CLI; projections remain optional derived helpers.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-architecture-file-only",
+          "record_type": "forward_stage",
+          "stage": "product-architecture",
+          "standing": "deferred",
+          "producer": "product-architecture-alignment-review",
+          "consumes": [
+            "stage:c4a4eef04bc6fab91e04d785",
+            "stage:a2c49ec7684bcfec3c8a9d92",
+            "devstate:593fe3afb8b6575f6b350146"
+          ],
+          "sources": [
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "START_HERE.md",
+              "quote": "You do not need to install Python, a CLI, a Skill profile, or a Campaign",
+              "line": 7,
+              "sha256": "861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/using-sensemaking/SKILL.md",
+              "quote": "It needs no `CONTEXT.md`, index or CLI",
+              "line": 8,
+              "sha256": "2fc8c7437169ed24ea5aa0fbc348e6e803745c3f732ec172c236615c3c92e2c6"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "CONTEXT.md",
+              "quote": "The **core CLI/package is local-first**",
+              "line": 398,
+              "sha256": "e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4"
+            }
+          ],
+          "effect": "Keeps a file-only, CLI-optional realization available as a live architectural choice.",
+          "claim_ceiling": "Deferred alternative; not the active architecture.",
+          "previous_state": null,
+          "alternative_to": "stage:c4a4eef04bc6fab91e04d785",
+          "reconsider_when": "A target cannot install the CLI or the index cost exceeds its benefit for a small repository."
+        }
+      }
+    },
+    {
+      "id": "stage:f281f5a89fbe1d6065dfbcce",
+      "kind": "decision",
+      "statement": "The immediate bounded next step is to confirm the current Sensemaking chain after this review and use the fixed Forward sequence on Auteur as external target #2, using the recorded Auteur operational note and its owner-intent and continuity state; that note is agent-authored evidence and requires independent confirmation before it is treated as verified external evidence. The Adaptive Stage-Selection Skill Set is a proposed next capability, not an owner-ratified priority: the current owner-intent records do not rank it, so the owner should confirm whether to build it next or validate Auteur first. Broader external use and comparative qualification follow only after those capabilities are real. Open gaps: the fixed sequence has been exercised on Sensemaking but not independently shown to improve beneficiary work; no Adaptive selector exists; Auteur has no source-pinned Forward chain in this repository; production-scale and comparative qualification remain unassessed.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "sensemaking-development-roadmap",
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "standing": "active",
+          "producer": "development-strategy-review",
+          "consumes": [
+            "stage:c4a4eef04bc6fab91e04d785",
+            "devstate:1550280ca8af529d7a9490d2",
+            "devstate:0144b6b86d06dba5cb7d88ae",
+            "devstate:593fe3afb8b6575f6b350146",
+            "devstate:3d38dcea1db7eb55731d8648",
+            "devstate:4d730236f7c925a6251978c8",
+            "devstate:9b9c167147b92ce93f15eaab",
+            "devstate:4eb3c9addd74ebc1e5d5ee57",
+            "devstate:b3d469c3de20f90bea6835bf",
+            "devstate:c8c6c9c88256c323fa9693bf"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "Auteur as external target repository #2",
+              "line": 11,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "PR https://github.com/ThorStarlord/auteur/pull/863 merged as 1aea7da2f2af6c3115f53f356480c927f0a47ade.",
+              "line": 12,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "docs/product-strategy.md",
+              "quote": "Directly exercised logical-causal specialists may coexist with the public adaptive controller; no second public controller, deterministic router",
+              "line": 223,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            },
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/using-sensemaking/references/forward-logical-causal-v1.md",
+              "quote": "Stage-Selection Skill Set may choose stage entry, reentry, skip or return, but it",
+              "line": 89,
+              "sha256": "0e995715dcd41e500a3c5adf0cd783c6379e6818b05841791af31de59cdaeb59"
+            }
+          ],
+          "effect": "Sets the next bounded sequence and makes the Adaptive priority an explicit owner choice instead of an ungrounded claim.",
+          "claim_ceiling": "Roadmap proposal at this revision; Adaptive priority and Auteur validation require owner or independent confirmation; no calendar, implementation or qualification authority.",
+          "previous_state": "stage:77dcf9cc01b343a35ac1e9dd",
+          "alternative_to": null,
+          "reconsider_when": null
+        }
+      }
+    },
+    {
+      "id": "stage:347db975ae36f91a451623b2",
+      "kind": "alternative",
+      "statement": "Start the Adaptive Stage-Selection Skill Set before validating Auteur or confirming the current chain.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "development-roadmap-adaptive-first",
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "standing": "deferred",
+          "producer": "development-strategy-review",
+          "consumes": [
+            "stage:f281f5a89fbe1d6065dfbcce",
+            "stage:c4a4eef04bc6fab91e04d785",
+            "devstate:1550280ca8af529d7a9490d2"
+          ],
+          "sources": [
+            {
+              "revision": "7e065deaab87fdf39c900baf7668fa137a642c61",
+              "path": "skills/using-sensemaking/references/forward-logical-causal-v1.md",
+              "quote": "Stage-Selection Skill Set may choose stage entry, reentry, skip or return, but it",
+              "line": 89,
+              "sha256": "0e995715dcd41e500a3c5adf0cd783c6379e6818b05841791af31de59cdaeb59"
+            }
+          ],
+          "effect": "Would make Adaptive selection the next work rather than Auteur validation.",
+          "claim_ceiling": "Deferred alternative; not the active roadmap.",
+          "previous_state": "stage:852eabb87eeec6855d21b8e2",
+          "alternative_to": "stage:f281f5a89fbe1d6065dfbcce",
+          "reconsider_when": "The owner confirms Adaptive selection as the next priority, or a live workflow cannot enter or return stages under the fixed order."
+        }
+      }
+    },
+    {
+      "id": "stage:95cf0040c81951f2b1616f99",
+      "kind": "alternative",
+      "statement": "Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "development-roadmap-sensemaking-only",
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "standing": "rejected",
+          "producer": "development-strategy-review",
+          "consumes": [
+            "stage:f281f5a89fbe1d6065dfbcce",
+            "stage:c4a4eef04bc6fab91e04d785",
+            "devstate:1550280ca8af529d7a9490d2"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "Auteur as external target repository #2",
+              "line": 11,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            }
+          ],
+          "effect": "Would narrow the product to the first repository.",
+          "claim_ceiling": "Rejected alternative; not the active roadmap.",
+          "previous_state": "stage:1ec367a00133327c69d987ad",
+          "alternative_to": "stage:f281f5a89fbe1d6065dfbcce",
+          "reconsider_when": "External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized."
+        }
+      }
     }
   ],
   "relations": [
@@ -2265,6 +2927,1934 @@
       "evidence_refs": [
         "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:95",
         "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:16"
+      ]
+    },
+    {
+      "id": "continuity-edge:d75b102eeca7c100cce10c67",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "intent:0b53bdebd47d011f0e4e0a52",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:1c2a4479e949a95675505adc",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "intent:23716c1f1673209c96d64755",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:939fba4f9e6b9ccbbfcc8462",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "intent:2ef4435bd0dfa2f109cb2ede",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:d3cad605299a31c2d99b89f2",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "intent:379b3d86205081fa985890d7",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:2f34006c6aec0f7ec97528c9",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "intent:3e9f0ab169b5fac1b1740ced",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:094ef1d069279603bb5444c5",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "intent:407e6a246e09399bffc05d90",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:0f00fa99d1ec3872106c8d96",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:f27a5da4bbea640ded488d3f",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "intent:4a1e983b9348dc976e1055d6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:d34926654620f70805f2352b",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "intent:7a3437049ed8a84ad2f70888",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:75056abe44ad8ad27d04ed8d",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "intent:95ff86bda5e5b8375933636b",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:9e5a9f1473a1fa05d4b9623f",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "intent:a2bd4f32219cfc83ee13d866",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:a9b362a5f8771111efaf1afd",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "intent:a47d851a938dc585c2af2f18",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:97e3ca3f9342c604804563d3",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "intent:eae8cbda45fff817b4937692",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:d1a03dc83e2e236fadce98a1",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:d57ee17f52058b6189e0ec0b",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:d83273ab62dd8932e5c6c7a2",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:14163f45a35191fa030db4f3",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "devstate:4eb3c9addd74ebc1e5d5ee57",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:68c2f629d113613d77005bfd",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:76c2d1810e1771e69c2a0def",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "references",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:a26fd3c063838fa003d1ff16",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "intent:0b53bdebd47d011f0e4e0a52",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:6b961726bea76b3aa48cf73a",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "intent:23716c1f1673209c96d64755",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:d7efb1f2fd301c4b54e8a8b1",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "intent:2ef4435bd0dfa2f109cb2ede",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:7ccecf1aa3479bfd0e448b82",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "intent:379b3d86205081fa985890d7",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:9d0ad108d6e50c1c822072ff",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "intent:3e9f0ab169b5fac1b1740ced",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:6c00bc3673bb4fd49bba712e",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "intent:407e6a246e09399bffc05d90",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:898f1cdf51ad4f11f268782c",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:a3ceb423d8dccdd2f15750ab",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "intent:4a1e983b9348dc976e1055d6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:f93f64820fc885dd4557a36f",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "intent:7a3437049ed8a84ad2f70888",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:1c573e974d635487c0f92c83",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "intent:95ff86bda5e5b8375933636b",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:7a83d15f6d629eb97ab94566",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "intent:a2bd4f32219cfc83ee13d866",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:ecbd938b2a607bd892a2f4a8",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "intent:a47d851a938dc585c2af2f18",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:950bcd0fe1364fd9071d290d",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "intent:eae8cbda45fff817b4937692",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:350c9ae9bb45f1bbd09adda3",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:cd8e7aaf9b54c9578ee0fe39",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:4607ea69b46c2a9834ee3d27",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:ea7d0e105e8930a128ed2ffa",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "devstate:4eb3c9addd74ebc1e5d5ee57",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:b64823f477419588fc72582d",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:c1775e0e338bc0114fd06853",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "derived_from",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:621fdf43301d34c963355457",
+      "subject": "stage:f5be164de9f9946d46dbc6dd",
+      "predicate": "supersedes",
+      "object": "stage:c7c4aef2c10aaf294039e284",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:5",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:0452c84cc3d23e08c0733239",
+      "subject": "stage:a2c49ec7684bcfec3c8a9d92",
+      "predicate": "references",
+      "object": "stage:f5be164de9f9946d46dbc6dd",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:a35465e113e33547fe96e672",
+      "subject": "stage:a2c49ec7684bcfec3c8a9d92",
+      "predicate": "references",
+      "object": "devstate:0144b6b86d06dba5cb7d88ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:0fec187eff7bad03e4c802fb",
+      "subject": "stage:a2c49ec7684bcfec3c8a9d92",
+      "predicate": "derived_from",
+      "object": "stage:f5be164de9f9946d46dbc6dd",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:787d0b8efa2aa5a41f574666",
+      "subject": "stage:a2c49ec7684bcfec3c8a9d92",
+      "predicate": "derived_from",
+      "object": "devstate:0144b6b86d06dba5cb7d88ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:53a9a7d2141b17b9091c7cbf",
+      "subject": "stage:a2c49ec7684bcfec3c8a9d92",
+      "predicate": "supersedes",
+      "object": "stage:3681dce17f9db03d519b5a0c",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:2a091496d124c3176c11fe37",
+      "subject": "stage:8a9c898a78e57fb41f040608",
+      "predicate": "references",
+      "object": "stage:a2c49ec7684bcfec3c8a9d92",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:21fbe44ed10a6f4cbfc13860",
+      "subject": "stage:8a9c898a78e57fb41f040608",
+      "predicate": "references",
+      "object": "stage:f5be164de9f9946d46dbc6dd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:be4b211c07688a88c3100392",
+      "subject": "stage:8a9c898a78e57fb41f040608",
+      "predicate": "references",
+      "object": "devstate:0144b6b86d06dba5cb7d88ae",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:d99d16f1540e1bf5b0d30172",
+      "subject": "stage:8a9c898a78e57fb41f040608",
+      "predicate": "derived_from",
+      "object": "stage:a2c49ec7684bcfec3c8a9d92",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:f6c719b70878c59bedf565db",
+      "subject": "stage:8a9c898a78e57fb41f040608",
+      "predicate": "derived_from",
+      "object": "stage:f5be164de9f9946d46dbc6dd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:c2b5816303214d973718f747",
+      "subject": "stage:8a9c898a78e57fb41f040608",
+      "predicate": "derived_from",
+      "object": "devstate:0144b6b86d06dba5cb7d88ae",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:bb00a07e8f2b0d8da35fa370",
+      "subject": "stage:8a9c898a78e57fb41f040608",
+      "predicate": "supersedes",
+      "object": "stage:ef2661605d832f2b30bf8874",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:b3ffeb8d296fd521756968f1",
+      "subject": "stage:e8296482a081ccfd799b88c9",
+      "predicate": "references",
+      "object": "stage:a2c49ec7684bcfec3c8a9d92",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:403de9efbd5779a67feb7fee",
+      "subject": "stage:e8296482a081ccfd799b88c9",
+      "predicate": "references",
+      "object": "stage:f5be164de9f9946d46dbc6dd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:dc34bff0e65188b0debb91bf",
+      "subject": "stage:e8296482a081ccfd799b88c9",
+      "predicate": "references",
+      "object": "devstate:0144b6b86d06dba5cb7d88ae",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:ab33f00d725f1357ea0a4fc7",
+      "subject": "stage:e8296482a081ccfd799b88c9",
+      "predicate": "derived_from",
+      "object": "stage:a2c49ec7684bcfec3c8a9d92",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:1478b0875e6b126bce6e917c",
+      "subject": "stage:e8296482a081ccfd799b88c9",
+      "predicate": "derived_from",
+      "object": "stage:f5be164de9f9946d46dbc6dd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:9fe6599cffad4d022f2e6b3e",
+      "subject": "stage:e8296482a081ccfd799b88c9",
+      "predicate": "derived_from",
+      "object": "devstate:0144b6b86d06dba5cb7d88ae",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:1b0667af223ebbf3b56f255e",
+      "subject": "stage:e8296482a081ccfd799b88c9",
+      "predicate": "supersedes",
+      "object": "stage:3560ff57daf4b71708be2c3c",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:56b59625f461ab02c76b6c74",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "references",
+      "object": "stage:a2c49ec7684bcfec3c8a9d92",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:b6559b306c730301bf8ede15",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "references",
+      "object": "devstate:593fe3afb8b6575f6b350146",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:94dbd06f674e1dd9ea05b987",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "references",
+      "object": "devstate:0144b6b86d06dba5cb7d88ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:b39b90846899efa3be502059",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "references",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:cfbdf4bced39fc5496ddce80",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "references",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:a3a1c8b44f497353589f33db",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "references",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:6c15cd347f677cb7150ee644",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "references",
+      "object": "devstate:4eb3c9addd74ebc1e5d5ee57",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:a7c3f1d1ed810cbf9c4d93e1",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "references",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:6a4af3b112b15c79e5b1df2c",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "references",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:8ec72f365a794eb2f20f5eaa",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "derived_from",
+      "object": "stage:a2c49ec7684bcfec3c8a9d92",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:0d47fa33cc3f2e47988fc28d",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "derived_from",
+      "object": "devstate:593fe3afb8b6575f6b350146",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:4f865061beb07a0c9bcc3ce8",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "derived_from",
+      "object": "devstate:0144b6b86d06dba5cb7d88ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:8a61ac34724a30fae1386f79",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "derived_from",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:f0e3c6a5e7683b06a72acf3b",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "derived_from",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:7fff5253811a27f3032498c2",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "derived_from",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:d1144291b0ee9f38de94d7b9",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "derived_from",
+      "object": "devstate:4eb3c9addd74ebc1e5d5ee57",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:b2326015306d527a1b46a931",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "derived_from",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:6e41715de8f6d40cc6400b47",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "derived_from",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:f0c2b2448e9619da62fe8588",
+      "subject": "stage:c4a4eef04bc6fab91e04d785",
+      "predicate": "supersedes",
+      "object": "stage:3f75f2f77e11bf240f1547b3",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159"
+      ]
+    },
+    {
+      "id": "continuity-edge:405d87d05de446fbdcdebfb2",
+      "subject": "stage:d1a25fe56df5d86fbf08911e",
+      "predicate": "references",
+      "object": "stage:c4a4eef04bc6fab91e04d785",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:91",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223"
+      ]
+    },
+    {
+      "id": "continuity-edge:f8078484681bf115501bbc66",
+      "subject": "stage:d1a25fe56df5d86fbf08911e",
+      "predicate": "references",
+      "object": "stage:a2c49ec7684bcfec3c8a9d92",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:91",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223"
+      ]
+    },
+    {
+      "id": "continuity-edge:cfc24df1fd1f1e3a90cb4158",
+      "subject": "stage:d1a25fe56df5d86fbf08911e",
+      "predicate": "references",
+      "object": "devstate:593fe3afb8b6575f6b350146",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:91",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223"
+      ]
+    },
+    {
+      "id": "continuity-edge:02ba80e9fbd71985d4feca35",
+      "subject": "stage:d1a25fe56df5d86fbf08911e",
+      "predicate": "derived_from",
+      "object": "stage:c4a4eef04bc6fab91e04d785",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:91",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223"
+      ]
+    },
+    {
+      "id": "continuity-edge:26d495d8af1b3766c92a7c0b",
+      "subject": "stage:d1a25fe56df5d86fbf08911e",
+      "predicate": "derived_from",
+      "object": "stage:a2c49ec7684bcfec3c8a9d92",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:91",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223"
+      ]
+    },
+    {
+      "id": "continuity-edge:1e12774d53325504ae04a8a7",
+      "subject": "stage:d1a25fe56df5d86fbf08911e",
+      "predicate": "derived_from",
+      "object": "devstate:593fe3afb8b6575f6b350146",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:91",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223"
+      ]
+    },
+    {
+      "id": "continuity-edge:a502d7d761bb1534ea1714d1",
+      "subject": "stage:d1a25fe56df5d86fbf08911e",
+      "predicate": "supersedes",
+      "object": "stage:01fb2ed35e603c20fa003630",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:91",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223"
+      ]
+    },
+    {
+      "id": "continuity-edge:65a747e1720263c2c9c9d72a",
+      "subject": "stage:f7c86974c7dd0771347b335f",
+      "predicate": "references",
+      "object": "stage:c4a4eef04bc6fab91e04d785",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ]
+    },
+    {
+      "id": "continuity-edge:bf54cd60c8447d54aa6e8ac1",
+      "subject": "stage:f7c86974c7dd0771347b335f",
+      "predicate": "references",
+      "object": "stage:a2c49ec7684bcfec3c8a9d92",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ]
+    },
+    {
+      "id": "continuity-edge:fa8f75d6a18736cc65865d4d",
+      "subject": "stage:f7c86974c7dd0771347b335f",
+      "predicate": "references",
+      "object": "devstate:593fe3afb8b6575f6b350146",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ]
+    },
+    {
+      "id": "continuity-edge:5fdf08ed3447b818d55758de",
+      "subject": "stage:f7c86974c7dd0771347b335f",
+      "predicate": "derived_from",
+      "object": "stage:c4a4eef04bc6fab91e04d785",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ]
+    },
+    {
+      "id": "continuity-edge:621a0dfbc2d456dfd48b78ef",
+      "subject": "stage:f7c86974c7dd0771347b335f",
+      "predicate": "derived_from",
+      "object": "stage:a2c49ec7684bcfec3c8a9d92",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ]
+    },
+    {
+      "id": "continuity-edge:2825cf594be9652cefe6377b",
+      "subject": "stage:f7c86974c7dd0771347b335f",
+      "predicate": "derived_from",
+      "object": "devstate:593fe3afb8b6575f6b350146",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ]
+    },
+    {
+      "id": "continuity-edge:ccf5637dfc59a67a7a858b7f",
+      "subject": "stage:f7c86974c7dd0771347b335f",
+      "predicate": "supersedes",
+      "object": "stage:6ac071619fbfd045263542d6",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:159",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ]
+    },
+    {
+      "id": "continuity-edge:890be84637a163f43d5351de",
+      "subject": "stage:ce291f6fb7caeaa1634daf79",
+      "predicate": "references",
+      "object": "stage:c4a4eef04bc6fab91e04d785",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ]
+    },
+    {
+      "id": "continuity-edge:a8a921f6678d2968d1da930d",
+      "subject": "stage:ce291f6fb7caeaa1634daf79",
+      "predicate": "references",
+      "object": "stage:a2c49ec7684bcfec3c8a9d92",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ]
+    },
+    {
+      "id": "continuity-edge:fd2a5763b571e81bafe7ac4c",
+      "subject": "stage:ce291f6fb7caeaa1634daf79",
+      "predicate": "references",
+      "object": "devstate:593fe3afb8b6575f6b350146",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ]
+    },
+    {
+      "id": "continuity-edge:1a69771b7fb273e70ec40ac2",
+      "subject": "stage:ce291f6fb7caeaa1634daf79",
+      "predicate": "derived_from",
+      "object": "stage:c4a4eef04bc6fab91e04d785",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ]
+    },
+    {
+      "id": "continuity-edge:6891af8686ecbc18fca1d444",
+      "subject": "stage:ce291f6fb7caeaa1634daf79",
+      "predicate": "derived_from",
+      "object": "stage:a2c49ec7684bcfec3c8a9d92",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ]
+    },
+    {
+      "id": "continuity-edge:0f3f95597e3b856e6143833f",
+      "subject": "stage:ce291f6fb7caeaa1634daf79",
+      "predicate": "derived_from",
+      "object": "devstate:593fe3afb8b6575f6b350146",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:CONTEXT.md:line:398"
+      ]
+    },
+    {
+      "id": "continuity-edge:0a1962f10fc744d9f4f112cc",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "references",
+      "object": "stage:c4a4eef04bc6fab91e04d785",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:ecf730b6e4926991c7b6d12b",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "references",
+      "object": "devstate:1550280ca8af529d7a9490d2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:62404d2b1264935d9ec22027",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "references",
+      "object": "devstate:0144b6b86d06dba5cb7d88ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:dc1f199212b23cdf739f8619",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "references",
+      "object": "devstate:593fe3afb8b6575f6b350146",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:386c3e6e6087a02e7f5798ab",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "references",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:f662547a5c1253233e726676",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "references",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:e600e0e8e107aa6b695ce26b",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "references",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:7a7157ed4559ee8c6df22236",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "references",
+      "object": "devstate:4eb3c9addd74ebc1e5d5ee57",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:a93594f157ebd9899e17d25d",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "references",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:8f8d9eac67dc78ab01088aef",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "references",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:c70c008a621a90dc9b981c11",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "derived_from",
+      "object": "stage:c4a4eef04bc6fab91e04d785",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:8ab1508803473849505fbc9b",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "derived_from",
+      "object": "devstate:1550280ca8af529d7a9490d2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:7cf0fa697eab6073e0619ba2",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "derived_from",
+      "object": "devstate:0144b6b86d06dba5cb7d88ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:dddb636275a623773fba687d",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "derived_from",
+      "object": "devstate:593fe3afb8b6575f6b350146",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:d9937a98f2d9f927a5b9db4b",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "derived_from",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:6f9e64e8e683d869779f99c1",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "derived_from",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:d39dc093b7054d50f9ce68ef",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "derived_from",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:9246efde6d854723a6ee89b0",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "derived_from",
+      "object": "devstate:4eb3c9addd74ebc1e5d5ee57",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:e59c5f11b31ad7f64829f647",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "derived_from",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:26b33056e3b80f7ee1984f0d",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "derived_from",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:285156145dac4f92378916d6",
+      "subject": "stage:f281f5a89fbe1d6065dfbcce",
+      "predicate": "supersedes",
+      "object": "stage:77dcf9cc01b343a35ac1e9dd",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:71a01606d5f35351254f4e38",
+      "subject": "stage:347db975ae36f91a451623b2",
+      "predicate": "references",
+      "object": "stage:f281f5a89fbe1d6065dfbcce",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:67e3cceed9717e4cfd19cb3b",
+      "subject": "stage:347db975ae36f91a451623b2",
+      "predicate": "references",
+      "object": "stage:c4a4eef04bc6fab91e04d785",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:62f2fa2860ef387c690c834c",
+      "subject": "stage:347db975ae36f91a451623b2",
+      "predicate": "references",
+      "object": "devstate:1550280ca8af529d7a9490d2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:628aa4255bffe429308f9da1",
+      "subject": "stage:347db975ae36f91a451623b2",
+      "predicate": "derived_from",
+      "object": "stage:f281f5a89fbe1d6065dfbcce",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:34130703e8a484e75715bc48",
+      "subject": "stage:347db975ae36f91a451623b2",
+      "predicate": "derived_from",
+      "object": "stage:c4a4eef04bc6fab91e04d785",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:49ffadefa3a5260adecddb55",
+      "subject": "stage:347db975ae36f91a451623b2",
+      "predicate": "derived_from",
+      "object": "devstate:1550280ca8af529d7a9490d2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:841c9af3c7f05496966bad11",
+      "subject": "stage:347db975ae36f91a451623b2",
+      "predicate": "supersedes",
+      "object": "stage:852eabb87eeec6855d21b8e2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+      ]
+    },
+    {
+      "id": "continuity-edge:7767e86ae10e3329126de7cb",
+      "subject": "stage:95cf0040c81951f2b1616f99",
+      "predicate": "references",
+      "object": "stage:f281f5a89fbe1d6065dfbcce",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11"
+      ]
+    },
+    {
+      "id": "continuity-edge:4c67a8319ff865df3f7ed990",
+      "subject": "stage:95cf0040c81951f2b1616f99",
+      "predicate": "references",
+      "object": "stage:c4a4eef04bc6fab91e04d785",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11"
+      ]
+    },
+    {
+      "id": "continuity-edge:ad902e9a4ae50eaacf1a9bb5",
+      "subject": "stage:95cf0040c81951f2b1616f99",
+      "predicate": "references",
+      "object": "devstate:1550280ca8af529d7a9490d2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11"
+      ]
+    },
+    {
+      "id": "continuity-edge:5b6ec984dfd3226f00f7771e",
+      "subject": "stage:95cf0040c81951f2b1616f99",
+      "predicate": "derived_from",
+      "object": "stage:f281f5a89fbe1d6065dfbcce",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11"
+      ]
+    },
+    {
+      "id": "continuity-edge:d0e992c45fe4323d4665f73d",
+      "subject": "stage:95cf0040c81951f2b1616f99",
+      "predicate": "derived_from",
+      "object": "stage:c4a4eef04bc6fab91e04d785",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11"
+      ]
+    },
+    {
+      "id": "continuity-edge:cae69c9e8ea7d3ae64c2a2d1",
+      "subject": "stage:95cf0040c81951f2b1616f99",
+      "predicate": "derived_from",
+      "object": "devstate:1550280ca8af529d7a9490d2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11"
+      ]
+    },
+    {
+      "id": "continuity-edge:8741e3dec5faaeb05426b320",
+      "subject": "stage:95cf0040c81951f2b1616f99",
+      "predicate": "supersedes",
+      "object": "stage:1ec367a00133327c69d987ad",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11"
       ]
     }
   ]
