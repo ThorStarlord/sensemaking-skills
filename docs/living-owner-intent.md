@@ -30,47 +30,45 @@ the rendering does not include its own enclosing commit ID.
 
 ### generative-ecosystem
 
-- Record: `intent:49b2bf9375844a23d87f8402`
-- Role: goal; standing: **agent\_inference**
-- Statement: A future software ecosystem might be a worthwhile developmental direction, but documented exploration is not a selected architecture.
-- Owner attribution: Agent interpretation of recorded authorization, not ratification.
-- Producer: owner-intent-reconstruction
-- Revises: none
+- Record: `intent:3e9f0ab169b5fac1b1740ced`
+- Role: preference; standing: **direct\_owner\_statement**
+- Statement: Keep Generative Ecosystem exploratory or lightweight rather than a heavy mandatory commitment unless strictly needed.
+- Owner attribution: Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.
+- Producer: owner-intent-reconstruction / repository-semantic-steward
+- Revises: intent:49b2bf9375844a23d87f8402
 - Consumes: none
 - Pinned original sources:
-  - `docs/product-strategy.md` line 204, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
-    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
-    — the owner authorized documentation of this prospective extension, not a new Level-4 thesis, selected ecosystem architecture, empirical capability, mandatory implementation or package-platform build.
-- Recorded question: Should Generative Resource Development remain exploratory or become an explicitly selected longer-horizon commitment?
+  - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 11, immutable file at target revision
+    (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
+    — Keep speculative/theoretical ambitions (like Generative Ecosystem / parallel-competencies) exploratory or lightweight rather than heavy mandatory commitments unless strictly needed.
 
 ### inheritance-scope
 
-- Record: `intent:66a56830772bce3e78ae4971`
-- Role: value; standing: **agent\_inference**
-- Statement: Generative inheritance may warrant retaining rejected alternatives and unresolved possibilities when they are consequential, rather than merely retaining decisions.
-- Owner attribution: Inference from recorded developmental emphasis.
-- Producer: owner-intent-reconstruction
-- Revises: none
+- Record: `intent:a47d851a938dc585c2af2f18`
+- Role: value; standing: **direct\_owner\_statement**
+- Statement: Preserve consequential rejected/deferred alternatives and their reconsideration conditions in the knowledge store.
+- Owner attribution: Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.
+- Producer: owner-intent-reconstruction / repository-semantic-steward
+- Revises: intent:66a56830772bce3e78ae4971
 - Consumes: none
 - Pinned original sources:
-  - `docs/product-strategy.md` line 229, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
-    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
-    — preserve original understanding, evidence, commitments and accountability; vary revisable questions, designs and criteria where doing so serves the authorized endeavor.
-- Recorded question: Is retaining consequential rejected alternatives and unresolved possibilities an intended durable preference, or a delegated implementation choice?
+  - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 13, immutable file at target revision
+    (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
+    — Preserve consequential rejected/deferred alternatives and their reconsideration conditions in the knowledge store.
 
 ### parallel-competencies
 
-- Record: `intent:9d31da504aa4b4d47f67e49d`
-- Role: goal; standing: **recorded\_ratification**
-- Statement: Develop logical-causal and adaptive intellectual competencies as independently valuable methods.
-- Owner attribution: Repository-recorded authority assertion, not independently authenticated human evidence.
-- Producer: owner-intent-reconstruction
-- Revises: none
+- Record: `intent:95ff86bda5e5b8375933636b`
+- Role: preference; standing: **direct\_owner\_statement**
+- Statement: Keep parallel-competencies exploratory or lightweight rather than a heavy mandatory commitment unless strictly needed.
+- Owner attribution: Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.
+- Producer: owner-intent-reconstruction / repository-semantic-steward
+- Revises: intent:9d31da504aa4b4d47f67e49d
 - Consumes: none
 - Pinned original sources:
-  - `docs/product-strategy.md` line 208, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
-    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
-    — Develop two complementary, independently valuable families of specialized intellectual competencies, and use their productive exercise to deepen understanding of how intellectual work should be organized.
+  - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 11, immutable file at target revision
+    (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
+    — Keep speculative/theoretical ambitions (like Generative Ecosystem / parallel-competencies) exploratory or lightweight rather than heavy mandatory commitments unless strictly needed.
 
 ### reciprocal-development
 
@@ -88,33 +86,31 @@ the rendering does not include its own enclosing commit ID.
 
 ### representation-choice
 
-- Record: `intent:362ca05cac3a51795c423a21`
-- Role: preference; standing: **suspected\_drift**
-- Statement: The previous artifact recommends a selectively typed projection and a rival Markdown-only route; its standing as owner preference is unsupported and may conflict with the operational commission.
-- Owner attribution: Agent-authored v2 reconstruction; no independent owner ratification of this choice.
-- Producer: owner-intent-reconstruction
-- Revises: none
+- Record: `intent:23716c1f1673209c96d64755`
+- Role: preference; standing: **direct\_owner\_statement**
+- Statement: Keep typed semantic records primary and Markdown deterministically projected, while letting agents read source code directly for normal work.
+- Owner attribution: Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.
+- Producer: owner-intent-reconstruction / repository-semantic-steward
+- Revises: intent:362ca05cac3a51795c423a21
 - Consumes: none
 - Pinned original sources:
-  - `docs/living-owner-intent.md` line 45, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
-    (SHA-256: `60a46b10f2236bae24c493b6e6e19a43b0f53d41c8b9d8d8e8e665e8c78c5b1e`)
-    — Select C for sustained work, while retaining A or direct source as a legitimate local route.
-- Recorded question: Should this historical recommendation be rejected for commissioned continuity (typed records must be the actual medium), while retaining direct source for ordinary local work?
+  - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 9, immutable file at target revision
+    (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
+    — Keep typed semantic records primary and Markdown deterministically projected, while letting agents read source code directly for normal work.
 
 ### retention-threshold
 
-- Record: `intent:f566e2bd049f2286bf495519`
-- Role: tension; standing: **unresolved**
-- Statement: Continuous documentation can conflict with bounded retention economy; the consequentiality threshold remains a judgment rather than a fixed rule.
-- Owner attribution: Tradeoff inferred from recorded ADR and current commission; not owner approval.
-- Producer: owner-intent-reconstruction
-- Revises: none
+- Record: `intent:4a1e983b9348dc976e1055d6`
+- Role: preference; standing: **direct\_owner\_statement**
+- Statement: A no-change disposition suffices on no-op tasks; emit full transitions on consequential changes.
+- Owner attribution: Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.
+- Producer: owner-intent-reconstruction / repository-semantic-steward
+- Revises: intent:f566e2bd049f2286bf495519
 - Consumes: none
 - Pinned original sources:
-  - `docs/adr/0038-long-horizon-adaptive-strategic-development.md` line 24, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
-    (SHA-256: `abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b`)
-    — No exhaustive model, per-task artifact quota, or mandatory strategy reopen.
-- Recorded question: Should every development stage emit state even when no consequential change occurred, or should a no-change disposition suffice?
+  - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 15, immutable file at target revision
+    (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
+    — Avoid noisy boilerplate state records on no-op tasks (no-change disposition suffices; emit full transitions on consequential changes).
 
 ### separate-product-state
 
@@ -204,11 +200,81 @@ the rendering does not include its own enclosing commit ID.
 
 These questions require owner evidence; no answer is inferred here.
 
-- `intent:362ca05cac3a51795c423a21`: Should this historical recommendation be rejected for commissioned continuity (typed records must be the actual medium), while retaining direct source for ordinary local work?
-- `intent:49b2bf9375844a23d87f8402`: Should Generative Resource Development remain exploratory or become an explicitly selected longer-horizon commitment?
-- `intent:66a56830772bce3e78ae4971`: Is retaining consequential rejected alternatives and unresolved possibilities an intended durable preference, or a delegated implementation choice?
-- `intent:f566e2bd049f2286bf495519`: Should every development stage emit state even when no consequential change occurred, or should a no-change disposition suffice?
+No indexed pending questions.
+
 
 ## Historical owner-intent records
 
-No indexed records in this section.
+### generative-ecosystem
+
+- Record: `intent:49b2bf9375844a23d87f8402`
+- Role: goal; standing: **agent\_inference**
+- Statement: A future software ecosystem might be a worthwhile developmental direction, but documented exploration is not a selected architecture.
+- Owner attribution: Agent interpretation of recorded authorization, not ratification.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/product-strategy.md` line 204, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
+    — the owner authorized documentation of this prospective extension, not a new Level-4 thesis, selected ecosystem architecture, empirical capability, mandatory implementation or package-platform build.
+- Recorded question: Should Generative Resource Development remain exploratory or become an explicitly selected longer-horizon commitment?
+
+### inheritance-scope
+
+- Record: `intent:66a56830772bce3e78ae4971`
+- Role: value; standing: **agent\_inference**
+- Statement: Generative inheritance may warrant retaining rejected alternatives and unresolved possibilities when they are consequential, rather than merely retaining decisions.
+- Owner attribution: Inference from recorded developmental emphasis.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/product-strategy.md` line 229, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
+    — preserve original understanding, evidence, commitments and accountability; vary revisable questions, designs and criteria where doing so serves the authorized endeavor.
+- Recorded question: Is retaining consequential rejected alternatives and unresolved possibilities an intended durable preference, or a delegated implementation choice?
+
+### parallel-competencies
+
+- Record: `intent:9d31da504aa4b4d47f67e49d`
+- Role: goal; standing: **recorded\_ratification**
+- Statement: Develop logical-causal and adaptive intellectual competencies as independently valuable methods.
+- Owner attribution: Repository-recorded authority assertion, not independently authenticated human evidence.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/product-strategy.md` line 208, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
+    — Develop two complementary, independently valuable families of specialized intellectual competencies, and use their productive exercise to deepen understanding of how intellectual work should be organized.
+
+### representation-choice
+
+- Record: `intent:362ca05cac3a51795c423a21`
+- Role: preference; standing: **suspected\_drift**
+- Statement: The previous artifact recommends a selectively typed projection and a rival Markdown-only route; its standing as owner preference is unsupported and may conflict with the operational commission.
+- Owner attribution: Agent-authored v2 reconstruction; no independent owner ratification of this choice.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/living-owner-intent.md` line 45, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `60a46b10f2236bae24c493b6e6e19a43b0f53d41c8b9d8d8e8e665e8c78c5b1e`)
+    — Select C for sustained work, while retaining A or direct source as a legitimate local route.
+- Recorded question: Should this historical recommendation be rejected for commissioned continuity (typed records must be the actual medium), while retaining direct source for ordinary local work?
+
+### retention-threshold
+
+- Record: `intent:f566e2bd049f2286bf495519`
+- Role: tension; standing: **unresolved**
+- Statement: Continuous documentation can conflict with bounded retention economy; the consequentiality threshold remains a judgment rather than a fixed rule.
+- Owner attribution: Tradeoff inferred from recorded ADR and current commission; not owner approval.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned original sources:
+  - `docs/adr/0038-long-horizon-adaptive-strategic-development.md` line 24, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
+    (SHA-256: `abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b`)
+    — No exhaustive model, per-task artifact quota, or mandatory strategy reopen.
+- Recorded question: Should every development stage emit state even when no consequential change occurred, or should a no-change disposition suffice?
