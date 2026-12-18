@@ -692,6 +692,7 @@ def committed_file_bytes(root: Path | CommittedSourceView, ref: str, path: str) 
     """
     if not re.fullmatch(r"[0-9a-f]{40}", ref):
         raise ValueError("committed file read requires an exact Git SHA")
+    require_unredirected_git_environment("committed file source inspection")
     repo = root.root if isinstance(root, CommittedSourceView) else root
     entries = committed_file_entries(repo, ref, (path,), literal_objects=True)
     if entries[path]["status"] != "REGULAR_FILE":
