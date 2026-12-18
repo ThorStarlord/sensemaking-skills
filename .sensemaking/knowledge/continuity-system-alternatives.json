@@ -1,0 +1,158 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "decision:continuity-system-operationalization",
+      "kind": "decision",
+      "statement": "Operationalize the continuity system by keeping typed semantic records primary, shipping the five product-definition/design/architecture specialists as explicit experimental Skills, adding an opt-in complete continuity query without changing the generic 250-record bound for other queries, and validating owner-intent extraction plus developmental-state records on Auteur as external target #2.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt"
+      ],
+      "attributes": {
+        "scope": "Sensemaking continuity vertical and one external target validation.",
+        "claim_ceiling": "Delegated implementation reconciliation; source-inspected checks and one external target, not independent comparative or semantic truth.",
+        "decision_changed": "The continuity capability now travels through the packaged Skill inventory and can project long histories; an external repository can persist and query its own typed continuity records."
+      }
+    },
+    {
+      "id": "alternative:specialists-stay-source-only",
+      "kind": "alternative",
+      "statement": "Keep the five product-definition, design and architecture specialists as source-only candidates rather than shipping them in the installed Skill tree.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt"
+      ],
+      "attributes": {
+        "disposition": "REJECTED_FOR_NOW",
+        "reconsider_when": "Packaged distribution produces concrete maintenance, routing or user-confusion costs, or external adoption stays negligible while source-only use dominates.",
+        "claim_ceiling": "Retained rejected alternative; not a current distribution recommendation."
+      }
+    },
+    {
+      "id": "alternative:generic-query-pagination",
+      "kind": "alternative",
+      "statement": "Implement generic pagination for all bounded knowledge queries instead of a continuity-scoped complete query.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt"
+      ],
+      "attributes": {
+        "disposition": "DEFERRED",
+        "reconsider_when": "A real consumer repeatedly needs multi-page access to non-continuity results beyond 250 records.",
+        "claim_ceiling": "Retained deferred alternative; not a current query contract."
+      }
+    },
+    {
+      "id": "alternative:global-query-limit-increase",
+      "kind": "alternative",
+      "statement": "Raise the global knowledge-query limit above 250 rather than adding an opt-in complete continuity path.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt"
+      ],
+      "attributes": {
+        "disposition": "REJECTED_FOR_NOW",
+        "reconsider_when": "Operational measurements show a uniform higher bound suffices and query-specific omission semantics are unnecessary.",
+        "claim_ceiling": "Retained rejected alternative; not a current query bound."
+      }
+    },
+    {
+      "id": "alternative:auteur-validation-uncommitted",
+      "kind": "alternative",
+      "statement": "Keep the Auteur owner-intent and developmental-state validation local to Sensemaking without committing the records to the target repository.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt"
+      ],
+      "attributes": {
+        "disposition": "REJECTED_FOR_NOW",
+        "reconsider_when": "The target repository forbids reviewed knowledge records or cannot accept a documentation-only PR.",
+        "claim_ceiling": "Retained rejected alternative; not a current validation policy."
+      }
+    },
+    {
+      "id": "alternative:package-strategy-review-now",
+      "kind": "alternative",
+      "statement": "Ship the Development Strategy Review candidate as a packaged Skill in the same continuity reconciliation.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt"
+      ],
+      "attributes": {
+        "disposition": "DEFERRED",
+        "reconsider_when": "A live target workflow needs the strategy reviewer installed rather than read as a source candidate.",
+        "claim_ceiling": "Retained deferred alternative; the reviewer remains a source candidate."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:specialists-stay-source-only-references-decision",
+      "subject": "alternative:specialists-stay-source-only",
+      "predicate": "references",
+      "object": "decision:continuity-system-operationalization",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt"
+      ]
+    },
+    {
+      "id": "rel:generic-query-pagination-references-decision",
+      "subject": "alternative:generic-query-pagination",
+      "predicate": "references",
+      "object": "decision:continuity-system-operationalization",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt"
+      ]
+    },
+    {
+      "id": "rel:global-query-limit-increase-references-decision",
+      "subject": "alternative:global-query-limit-increase",
+      "predicate": "references",
+      "object": "decision:continuity-system-operationalization",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt"
+      ]
+    },
+    {
+      "id": "rel:auteur-validation-uncommitted-references-decision",
+      "subject": "alternative:auteur-validation-uncommitted",
+      "predicate": "references",
+      "object": "decision:continuity-system-operationalization",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt"
+      ]
+    },
+    {
+      "id": "rel:package-strategy-review-now-references-decision",
+      "subject": "alternative:package-strategy-review-now",
+      "predicate": "references",
+      "object": "decision:continuity-system-operationalization",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt"
+      ]
+    }
+  ]
+}
