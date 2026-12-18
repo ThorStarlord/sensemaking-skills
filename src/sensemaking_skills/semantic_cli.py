@@ -400,6 +400,45 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             "semantic_truth_established": False, "action_authorized": False,
         }, output_json=True)
 
+    @semantic_group.command(name="forward-render")
+    @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--repository", "repository_id", required=True)
+    @click.option("--target-ref", required=True, help="Exact indexed Git revision")
+    @click.option("--stage", required=True,
+                  type=click.Choice(["product-definition", "product-design",
+                                     "product-architecture", "development-roadmap"]))
+    @click.option("--output", "output_path", required=True, type=click.Path(dir_okay=False, path_type=Path))
+    @click.option("--check", is_flag=True, help="Refuse missing or different output; never write")
+    def semantic_forward_render(
+        db_path: Path, repository_id: str, target_ref: str, stage: str,
+        output_path: Path, check: bool,
+    ) -> None:
+        """Render or check a Markdown view of one Forward stage and its causal lineage."""
+        from .semantic_architecture.forward_projection import project_forward_view
+
+        try:
+            if (output_path.suffix.lower() != ".md" or output_path.is_symlink()
+                    or (output_path.exists() and not output_path.is_file())):
+                raise ValueError("projection output must be a regular Markdown file")
+            parts = output_path.resolve().parts
+            if any(parts[i:i + 2] == (".sensemaking", "knowledge") for i in range(len(parts) - 1)):
+                raise ValueError("projection output must not be inside reviewed knowledge")
+            rendered = project_forward_view(
+                db_path, repository=repository_id, target_ref=target_ref, view=stage,
+            ).encode("utf-8")
+            if check:
+                if not output_path.is_file() or output_path.read_bytes() != rendered:
+                    raise ValueError("forward stage projection is missing or out of date")
+            else:
+                output_path.write_bytes(rendered)
+        except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit({
+            "code": "SEMANTIC_FORWARD_PROJECTION_CURRENT" if check else "SEMANTIC_FORWARD_PROJECTION_RENDERED",
+            "repository": repository_id, "target_ref": target_ref, "stage": stage,
+            "output": str(output_path), "semantic_truth_established": False, "action_authorized": False,
+        }, output_json=True)
+
     @semantic_group.command(name="knowledge-query")
     @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
     @click.option("--repository", "repository_id", required=True)

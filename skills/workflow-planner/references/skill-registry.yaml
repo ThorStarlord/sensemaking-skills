@@ -112,6 +112,11 @@ ecosystems:
         availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
         status: current
         status_note: "Experimental shipped specialist; explicit use, no automatic routing, registered output artifact, or native qualification."
+      - id: development-strategy-review
+        purpose: review strategies, roadmaps and architecture decisions and construct better feasible development paths
+        availability: { type: local, executable_by_orchestrator: false, requires_installed_skill: true }
+        status: current
+        status_note: "Experimental shipped specialist for Forward Stage 5; explicit use, no automatic routing, registered output artifact, or native qualification."
       - id: strategic-repository-analysis
         purpose: model repository evolution paths and strategic tradeoffs
         artifact: strategic_repository_analysis

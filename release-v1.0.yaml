@@ -120,6 +120,7 @@ skill_inventory:
     - product-design-construction
     - product-design-adequacy-assessment
     - product-architecture-alignment-review
+    - development-strategy-review
 
 claims:
   - id: campaign-integrity

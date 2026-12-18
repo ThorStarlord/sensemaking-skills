@@ -37,7 +37,7 @@ repository-local discovery is possible where supported; native host
 loading is not established by source presence. No new registered or shipped
 Skill ID; independent installable package is separate.
 
-Develop [capability realization assessment](../candidate/development-strategy-review/references/focused-review-methods.md#capability-realization-assessment)
+Develop [capability realization assessment](../../skills/development-strategy-review/references/focused-review-methods.md#capability-realization-assessment)
 as a focused operation of the existing Development Strategy Review v6
 candidate. It compares the intended beneficiary accomplishment with actual
 exercise, then develops the limiting relationship. The normal broad review

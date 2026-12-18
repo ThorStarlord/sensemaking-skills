@@ -29,6 +29,8 @@ PENDING = {"agent_inference", "suspected_drift", "unresolved"}
 DIMENSIONS = {"capability", "architecture", "adequacy", "evidence", "possibility", "risk"}
 STAGES = {"understanding", "design", "build", "verification", "review", "reconcile"}
 STATE_STANDING = {"proposed", "observed", "verified", "reviewed", "blocked", "unassessed"}
+FORWARD_STAGES = {"product-definition", "product-design", "product-architecture", "development-roadmap"}
+FORWARD_STANDING = {"active", "deferred", "rejected"}
 SHA = re.compile(r"[0-9a-f]{40}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 IDENTITY = re.compile(r"[a-z][a-z0-9-]{1,70}")
@@ -103,8 +105,15 @@ def validate_profile(kind, status, authority, attrs, refs, identifier):
     if not isinstance(p, dict):
         raise ValueError(f"invalid continuity profile: {identifier}")
     common = {"object_id", "record_type", "standing", "sources", "producer", "consumes"}
-    specific = ({"role", "ratification_question", "owner_attribution", "revises"} if p.get("record_type") == "owner_intent"
-                else {"dimension", "stage", "effect", "claim_ceiling", "previous_state"})
+    if p.get("record_type") == "owner_intent":
+        specific = {"role", "ratification_question", "owner_attribution", "revises"}
+    elif p.get("record_type") == "developmental_state":
+        specific = {"dimension", "stage", "effect", "claim_ceiling", "previous_state"}
+    elif p.get("record_type") == "forward_stage":
+        specific = {"stage", "effect", "claim_ceiling", "previous_state",
+                    "alternative_to", "reconsider_when"}
+    else:
+        raise ValueError(f"unknown continuity record type: {identifier}")
     if set(p) != common | specific:
         raise ValueError(f"invalid continuity fields: {identifier}")
     if not isinstance(p["object_id"], str) or not IDENTITY.fullmatch(p["object_id"]):
@@ -154,6 +163,22 @@ def validate_profile(kind, status, authority, attrs, refs, identifier):
                 or p["stage"] not in STAGES or not _nonempty(p["effect"]) or not _nonempty(p["claim_ceiling"])
                 or (p["previous_state"] is not None and not _nonempty(p["previous_state"]))):
             raise ValueError(f"invalid developmental state: {identifier}")
+    elif p["record_type"] == "forward_stage":
+        if (p["standing"] not in FORWARD_STANDING or p["stage"] not in FORWARD_STAGES
+                or not _nonempty(p["effect"]) or not _nonempty(p["claim_ceiling"])
+                or not p["consumes"]):
+            raise ValueError(f"invalid forward stage: {identifier}")
+        if p["standing"] == "active":
+            if (kind != "decision" or status != "declared" or authority != "delegated"
+                    or p["alternative_to"] is not None or p["reconsider_when"] is not None
+                    or (p["previous_state"] is not None and not _nonempty(p["previous_state"]))):
+                raise ValueError(f"invalid active forward stage: {identifier}")
+        else:
+            if (kind != "alternative" or status != "hypothetical" or authority != "hypothesis"
+                    or not _nonempty(p["alternative_to"]) or not _nonempty(p["reconsider_when"])
+                    or p["previous_state"] is not None
+                    or p["alternative_to"] not in p["consumes"]):
+                raise ValueError(f"invalid forward stage alternative: {identifier}")
     else:
         raise ValueError(f"unknown continuity record type: {identifier}")
 
@@ -187,6 +212,8 @@ def validate_links(claims, relations, existence_only_ids):
         for consumed in p["consumes"]:
             if (c.id, "references", consumed) not in triples:
                 raise ValueError(f"continuity consumption missing references edge: {c.id}")
+            if p["record_type"] == "forward_stage" and (c.id, "derived_from", consumed) not in triples:
+                raise ValueError(f"forward stage causal edge missing: {c.id}")
             if consumed not in existence_only_ids and PROFILE not in by_id[consumed].attributes:
                 raise ValueError(f"continuity consumption requires typed continuity record: {c.id}")
         previous = p.get("previous_state") or p.get("revises")
@@ -198,7 +225,8 @@ def validate_links(claims, relations, existence_only_ids):
             if previous not in existence_only_ids:
                 pred = by_id[previous].attributes.get(PROFILE, {})
                 if (pred.get("record_type") != p["record_type"] or pred.get("object_id") != p["object_id"]
-                        or pred.get("dimension") != p.get("dimension")):
+                        or pred.get("dimension") != p.get("dimension")
+                        or (p["record_type"] == "forward_stage" and pred.get("stage") != p.get("stage"))):
                     raise ValueError(f"continuity predecessor object mismatch: {c.id}")
                 if p["record_type"] == "owner_intent" and pred.get("standing") in PENDING:
                     if p["standing"] == "recorded_ratification":
@@ -210,6 +238,7 @@ def validate_links(claims, relations, existence_only_ids):
     # Branches and cycles would make the current projection ambiguous.
     if not existence_only_ids:
         active = {}
+        forward_active = {}
         old = {p for c in claims if PROFILE in c.attributes for p in
                (c.attributes[PROFILE].get("previous_state"), c.attributes[PROFILE].get("revises")) if p}
         for c in claims:
@@ -220,6 +249,23 @@ def validate_links(claims, relations, existence_only_ids):
             if key in active:
                 raise ValueError(f"continuity object has multiple current records: {key}")
             active[key] = c.id
+            if p["record_type"] == "forward_stage" and p["standing"] == "active":
+                if p["stage"] in forward_active:
+                    raise ValueError(f"forward stage has multiple active records: {p['stage']}")
+                forward_active[p["stage"]] = c.id
+        for c in claims:
+            p = c.attributes.get(PROFILE, {})
+            if (c.id in old or p.get("record_type") != "forward_stage"
+                    or p.get("standing") not in {"deferred", "rejected"}):
+                continue
+            target = p.get("alternative_to")
+            target_claim = by_id.get(target)
+            if target_claim is None:
+                raise ValueError(f"forward stage alternative target missing: {c.id}")
+            tp = target_claim.attributes.get(PROFILE, {})
+            if (target in old or tp.get("record_type") != "forward_stage"
+                    or tp.get("standing") != "active" or tp.get("stage") != p.get("stage")):
+                raise ValueError(f"forward stage alternative target mismatch: {c.id}")
     for field in ("previous_state", "revises"):
         predecessors = {}
         for c in claims:
@@ -254,11 +300,16 @@ def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = N
             for source in profile["sources"]
         ]
         # Identity includes meaning, provenance, standing, producer and predecessors.
-        identifier = stable_id("intent" if profile["record_type"] == "owner_intent" else "devstate",
-                               json.dumps(profile, sort_keys=True), statement)
+        prefix = {"owner_intent": "intent", "forward_stage": "stage"}.get(profile["record_type"], "devstate")
+        identifier = stable_id(prefix, json.dumps(profile, sort_keys=True), statement)
         if profile["record_type"] == "owner_intent":
             kind = INTENT_KINDS[profile["role"]]
             status, authority = INTENT_STANDING[profile["standing"]]
+        elif profile["record_type"] == "forward_stage":
+            if profile["standing"] == "active":
+                kind, status, authority = "decision", "declared", "delegated"
+            else:
+                kind, status, authority = "alternative", "hypothetical", "hypothesis"
         else:
             kind = "lifecycle_state"
             status = "observed" if profile["standing"] in {"observed", "verified", "reviewed"} else "hypothetical"
@@ -274,8 +325,13 @@ def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = N
             raise ValueError("continuity record identity collision")
         pack["claims"].append(claim)
         links = [(identifier, "references", c) for c in profile["consumes"]]
+        if profile["record_type"] == "forward_stage":
+            links.extend((identifier, "derived_from", c) for c in profile["consumes"])
         if profile.get("previous_state"):
-            links.append((profile["previous_state"], "transitions_to", identifier))
+            if profile["record_type"] == "developmental_state":
+                links.append((profile["previous_state"], "transitions_to", identifier))
+            else:
+                links.append((identifier, "supersedes", profile["previous_state"]))
         if profile.get("revises"):
             links.append((identifier, "supersedes", profile["revises"]))
         for subject, predicate, obj in links:

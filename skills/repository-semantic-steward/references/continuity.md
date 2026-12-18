@@ -27,10 +27,21 @@ realized, observed code is not independently qualified, blocked is not absent.
 Do not treat revisions to an intent view as developmental transitions.
 Record only consequential changes, including negative outcomes.
 
+## Producer: forward stages
+The fixed Forward Logical-Causal sequence uses `forward_stage` records for
+Product Definition, Product Design, Product Architecture and Development
+Roadmap. The responsible Skills, causal handoff rules and Adaptive Stage
+Selection boundary are specified in the [Forward Logical-Causal sequence](../../using-sensemaking/references/forward-logical-causal-v1.md).
+Keep one active `forward_stage` per stage. Non-selected choices remain
+`forward_stage` records with standing `deferred` or `rejected`, linked to the
+active record through `alternative_to` and `consumes`, with `reconsider_when`
+stating the exact reconsideration trigger. Adequacy and alignment findings remain
+`developmental_state` records that consume the relevant active stage record.
+
 ## Mechanics (run at the target repository)
 The agent supplies a JSON array of interpreted findings. Each has
 `object_id` (stable kebab-case concept identity), `record_type`
-(`owner_intent` or `developmental_state`), `statement`, `producer`
+(`owner_intent`, `developmental_state` or `forward_stage`), `statement`, `producer`
 (actual Skill), `standing`, `sources` (array of
 `{"path":"repo/path","quote":"unique literal excerpt"}` at target-ref;
 sources under `.sensemaking/evidence/` become immutable file pins, while other
@@ -45,6 +56,17 @@ review/reconcile), `effect`, `claim_ceiling`, `previous_state`
 (prior state ID or null). State standings: proposed, observed, verified,
 reviewed, blocked, unassessed. For a new revision reuse object identity
 and preserve predecessor; never overwrite an old claim.
+Forward stage adds `stage` (product-definition, product-design,
+product-architecture, development-roadmap), `effect`, `claim_ceiling`,
+`previous_state`, `alternative_to` (the active record for a deferred or
+rejected alternative; null for an active record) and `reconsider_when`
+(exact trigger for a deferred or rejected alternative; null for an active
+record). Active forward records use standing `active`; alternatives use
+`deferred` or `rejected` and must include `alternative_to` in `consumes`.
+Forward-stage consumption emits both `references` and `derived_from` edges.
+An active record must not have an empty `consumes` list. A stage has at most one
+active record; alternatives may only target the current active record of the
+same stage.
 
 ```bash
 sensemaking-skills semantic continuity-prepare --repo . --target-ref "$REF" \
@@ -104,7 +126,15 @@ sensemaking-skills semantic continuity-render --repository "$ID" --db "$DB" \
   --target-ref "$COMMITTED_REF" --output docs/living-owner-intent.md
 sensemaking-skills semantic continuity-render --repository "$ID" --db "$DB" \
   --target-ref "$COMMITTED_REF" --output docs/living-owner-intent.md --check
+sensemaking-skills semantic forward-render --repository "$ID" --db "$DB" \
+  --target-ref "$COMMITTED_REF" --stage product-design \
+  --output docs/forward/product-design.md --check
 ```
+
+`forward-render` accepts `product-definition`, `product-design`,
+`product-architecture` and `development-roadmap`. It projects the active stage
+record, its causal predecessors, linked findings and retained alternatives.
+The same deterministic record and source-pin rules apply.
 
 The view omits the enclosing commit identity to avoid self-reference; commit
 the generated view, rebuild the index for that resulting revision and check

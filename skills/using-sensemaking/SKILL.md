@@ -158,3 +158,18 @@ state changes with predecessor and consumption links. Report missing evidence,
 authority, truncation and the Owner Ratification Queue; do not resolve the
 queue by agent consensus. The active agent remains the single controller;
 no automatic Skill routing or mandatory procedure for ordinary local tasks.
+
+### Forward logical-causal sequence (Stages 1-5)
+When the owner explicitly requests the fixed Forward sequence or a caller
+selects one of its stages, load [Forward Logical-Causal sequence](references/forward-logical-causal-v1.md).
+The stages are Owner Intent (`owner-intent-reconstruction`), Product Definition
+(`domain-understanding-development`), Product Design plus adequacy
+(`product-design-construction`, `product-design-adequacy-assessment`), Product
+Architecture plus alignment (`product-architecture-alignment-review`), and
+Development Roadmap (`development-strategy-review`). Each stage must consume the
+previous stage's exact active typed record from the indexed store, retain
+source-pinned `forward_stage` records, and render its own deterministic view
+with `semantic forward-render --stage ... --check`. Non-selected alternatives
+stay in the store with their reconsideration triggers. Adaptive stage selection
+is a separate later capability; it may choose stages through this same store and
+contract but is not implemented here.

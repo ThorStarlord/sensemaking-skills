@@ -587,8 +587,12 @@ statement. Unconfirmed inference, suspected drift and unresolved intent
 are queue items, not decisions. Developmental state maps to lifecycle_state
 with typed capability, architecture, adequacy, evidence, possibility and risk
 dimensions. State evolution uses transitions_to, intent revision uses
-supersedes, and actual consumption uses references. Semantic claims carry
+supersedes, and actual consumption uses references. Forward stage records add
+derived_from edges for upstream stage consumption and typed alternative_to /
+reconsider_when fields for deferred or rejected choices. Semantic claims carry
 their source/authority ceilings; the graph does not establish owner
 authentication, authority or causality. The native continuity-context query
-projects current IDs and the ratification queue. See the
+projects current IDs and the ratification queue; deterministic forward-render
+projects the active stage, causal predecessors, findings and retained
+alternatives. See the
 [operational profile contract](../../skills/repository-semantic-steward/references/continuity.md).

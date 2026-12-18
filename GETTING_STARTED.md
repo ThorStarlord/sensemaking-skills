@@ -101,7 +101,7 @@ sensemaking-skills setup-skills --target claude --scope project --project-root /
 
 Use `--dry-run` to preview. Divergent installed Skill trees are preserved unless `--force` is explicit. After upgrading the package, `--update` replaces only the copies that are unchanged since `setup-skills` recorded installing them (from a Git checkout, also unrecorded copies identical to a committed version). Each replacement is staged and verified before the existing Skill is moved; ordinary publication errors attempt to restore the prior directory. See the [recoverable installation guidance](INSTALLATION.md#updating-installed-skills) for failure and recovery boundaries.
 
-With no `--profile` flag, every packaged Skill is installed (69), as before. To install a smaller, dependency-closed set:
+With no `--profile` flag, every packaged Skill is installed (70), as before. To install a smaller, dependency-closed set:
 
 ```bash
 # the public entrypoint and the Skills its repository-understanding path needs (31)
@@ -523,13 +523,15 @@ and [focused activities in the Method Portfolio](skills/using-sensemaking/refere
 The existing `journey guide --intent intellectual-development` points to
 the portfolio; it does not route or execute a method.
 
-The five experimental product specialists are shipped in `skills/` and are
-installed by `setup-skills` alongside the other Skills:
+The five experimental product specialists and the Forward Stage 5
+Development Strategy Review are shipped in `skills/` and are installed by
+`setup-skills` alongside the other Skills:
 [Owner Intent Reconstruction](skills/owner-intent-reconstruction/SKILL.md),
 [Domain Understanding Development](skills/domain-understanding-development/SKILL.md),
 [Product Design Construction](skills/product-design-construction/SKILL.md),
-[Product Design Adequacy Assessment](skills/product-design-adequacy-assessment/SKILL.md)
-and [Product–Architecture Alignment Review](skills/product-architecture-alignment-review/SKILL.md).
+[Product Design Adequacy Assessment](skills/product-design-adequacy-assessment/SKILL.md),
+[Product–Architecture Alignment Review](skills/product-architecture-alignment-review/SKILL.md)
+and [Development Strategy Review](skills/development-strategy-review/SKILL.md).
 They remain experimental and are not automatically routed or invoked. Ordinary
 use does not depend on them. If a specialist is unavailable, state which
 existing source or direct method was used; do not claim native loading or

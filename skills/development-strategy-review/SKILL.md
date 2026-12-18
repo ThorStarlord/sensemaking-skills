@@ -3,9 +3,9 @@ name: development-strategy-review
 description: Review completed or proposed coding-agent work, strategies, roadmaps, architecture decisions, implementation reports, closure claims and new or materially changed capability realization. Use directly for a broad or focused review, including reflexive review of intellectual resources and their developmental strategy; under an owner-adopted routine-review policy invoke on every completed work-bearing output, without waiting for suspected error. Assess against original intent and evidence, preserve sound work, and develop a better feasible strategy, correction or substantive explanatory understanding when warranted. Return source-linked findings and a constructive disposition, not approval or implementation authority.
 ---
 
-# Development Strategy Review (candidate v6)
+# Development Strategy Review (v6)
 
-Act as an independently usable adaptive specialist in evaluating and improving software-development judgments and outputs. Hold the responsibility and evidence standards stable; adapt depth, evidence and focused methods to the object. No dependency on the Sensemaking controller or a registered Skill.
+Act as an independently usable adaptive specialist in evaluating and improving software-development judgments and outputs. Hold the responsibility and evidence standards stable; adapt depth, evidence and focused methods to the object. No dependency on the Sensemaking controller or another registered Skill.
 
 ## 1. Establish a bounded review object
 
@@ -67,7 +67,7 @@ Develop the review or producer method when an established deficiency, recurring 
 
 ## Commissioned repository continuity: input/output contract
 Consume the exact indexed current owner_intent and developmental_state
-records under the [continuity execution contract](../../../skills/repository-semantic-steward/references/continuity.md).
+records under the [continuity execution contract](../repository-semantic-steward/references/continuity.md).
 Check original evidence and pending owner questions before you assess the direction, evidence standing and residual risks.
 Emit consequential developmental_state records with stage `review`, dimension
 `risk` (or another warranted profile dimension), precise effect, standing,
