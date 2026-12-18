@@ -152,3 +152,38 @@ def test_proposal_cannot_erase_pending_intent(repo):
     path.write_text(json.dumps({"schema_version": 2, "claims": [], "relations": []}))
     with pytest.raises(ValueError, match="append-only"):
         inspect_knowledge_proposal(repo, path)
+
+
+def test_evidence_file_pin_survives_shallow_clone(repo, tmp_path):
+    evidence = repo / ".sensemaking/evidence/decision.md"
+    evidence.parent.mkdir(parents=True)
+    evidence.write_text("Owner decision: retain the evidence file.\n")
+    ref = commit(repo)
+    finding = dict(
+        object_id="retained-evidence", record_type="owner_intent", role="preference",
+        standing="direct_owner_statement", statement="Retain the evidence file",
+        producer="owner-intent-reconstruction",
+        consumes=[], revises=None,
+        sources=[dict(path=".sensemaking/evidence/decision.md",
+                      quote="Owner decision: retain the evidence file.")],
+        owner_attribution="Direct test evidence; not an authentication claim",
+        ratification_question=None,
+    )
+    pack = prepare_pack(repo, ref, [finding])
+    pin = pack["claims"][0]["attributes"]["continuity_v1"]["sources"][0]
+    assert "revision" not in pin and "content_sha256" in pin
+    write_pack(repo, "owner-intent.json", pack)
+    commit(repo)
+    clone = tmp_path / "shallow"
+    git(tmp_path, "clone", "--depth", "1", repo.as_uri(), str(clone))
+    shallow_ref = git(clone, "rev-parse", "HEAD")
+    assert git(clone, "rev-list", "--count", "HEAD") == "1"
+    snapshot = build_knowledge_snapshot(
+        clone, repository="test/target", target_ref=shallow_ref,
+    )
+    store_snapshot(tmp_path / "shallow.sqlite", snapshot, source_root=clone)
+    context = query_knowledge(
+        tmp_path / "shallow.sqlite", repository="test/target",
+        target_ref=shallow_ref, operation="continuity-context",
+    )
+    assert context["continuity"]["current_ids"] == [pack["claims"][0]["id"]]

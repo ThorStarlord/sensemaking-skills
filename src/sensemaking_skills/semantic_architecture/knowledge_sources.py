@@ -169,7 +169,8 @@ def _adr_claims(
 
 
 def _authored_records(
-    root: Path, tracked: set[str], *, fingerprint_memo: dict[Path, str] | None = None,
+    root: Path, tracked: set[str], target_ref: str, *,
+    fingerprint_memo: dict[Path, str] | None = None,
 ) -> tuple[list[KnowledgeClaim], list[KnowledgeRelation]]:
     claims: list[KnowledgeClaim] = []
     edges: list[KnowledgeRelation] = []
@@ -187,7 +188,7 @@ def _authored_records(
             claim = read_authored_claim(record, source_ref=f"file:{p}", schema_version=data["schema_version"])
             _check_authored_evidence(root, tracked, claim.evidence_refs)
             if PROFILE in claim.attributes:
-                verify_pins(root, claim.attributes[PROFILE])
+                verify_pins(root, claim.attributes[PROFILE], target_ref)
             for owned_path in claim.attributes.get("owned_paths", []):
                 _source(root, tracked, owned_path)
             references = (*claim.evidence_refs,
@@ -441,7 +442,9 @@ def build_knowledge_snapshot(
         *_grounding_claims(root, tracked, fingerprint_memo=fingerprint_memo),
         *_adr_claims(root, tracked, fingerprint_memo=fingerprint_memo),
     ]
-    authored_claims, authored_edges = _authored_records(root, tracked, fingerprint_memo=fingerprint_memo)
+    authored_claims, authored_edges = _authored_records(
+        root, tracked, target_ref, fingerprint_memo=fingerprint_memo,
+    )
     claims.extend(authored_claims)
     edges = [*authored_edges]
     limits = list(_LIMITS)

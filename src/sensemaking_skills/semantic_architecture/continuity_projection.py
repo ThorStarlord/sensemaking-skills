@@ -54,8 +54,8 @@ def render_owner_intent(payload: dict) -> str:
         "and no record, queue item or projection grants action authority.",
         "Missing records mean not assessed, not absent.", "",
         "Repository developmental states are deliberately excluded; they have a separate typed history.",
-        "Record IDs and original pinned source revisions identify this view's inputs; the rendering",
-        "does not include its own enclosing commit ID.", "",
+        "Record IDs, original pinned source revisions and content-addressed evidence identify this view's inputs;",
+        "the rendering does not include its own enclosing commit ID.", "",
     ]
 
     def section(title, records):
@@ -78,9 +78,15 @@ def render_owner_intent(payload: dict) -> str:
                 "- Pinned original sources:",
             ])
             for pin in p["sources"]:
+                if "revision" in pin:
+                    source_label = f"revision `{pin['revision']}`"
+                    digest = pin["sha256"]
+                else:
+                    source_label = "immutable file at target revision"
+                    digest = pin["content_sha256"]
                 lines.extend([
-                    f"  - {_code(pin['path'])} line {pin['line']}, revision `{pin['revision']}`",
-                    f"    (SHA-256: `{pin['sha256']}`)",
+                    f"  - {_code(pin['path'])} line {pin['line']}, {source_label}",
+                    f"    (SHA-256: `{digest}`)",
                     f"    — {_text(pin['quote'])}",
                 ])
             if p["ratification_question"]:

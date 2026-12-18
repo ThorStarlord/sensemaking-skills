@@ -682,6 +682,27 @@ def committed_file_entries(
     return result
 
 
+def committed_file_bytes(root: Path | CommittedSourceView, ref: str, path: str) -> bytes:
+    """Read literal bytes of one regular tracked file at an exact commit.
+
+    This verifies tree membership and regular-file identity before reading the
+    blob, so a tree pin cannot silently resolve to a directory, symlink or
+    submodule. The caller still decides whether the pinned excerpt identity and
+    content digest match.
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}", ref):
+        raise ValueError("committed file read requires an exact Git SHA")
+    repo = root.root if isinstance(root, CommittedSourceView) else root
+    entries = committed_file_entries(repo, ref, (path,), literal_objects=True)
+    if entries[path]["status"] != "REGULAR_FILE":
+        raise ValueError(f"continuity source must be one regular tracked file: {path}")
+    raw = guarded_git_text(
+        repo, "--no-replace-objects", "--literal-pathspecs", "cat-file", "blob",
+        f"{ref}:{path}", disable_filters=False, errors="surrogateescape",
+    )
+    return raw.encode("utf-8", "surrogateescape")
+
+
 COMMITTED_PYTHON_MAX_SOURCE_BYTES = 512 * 1024
 
 

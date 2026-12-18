@@ -178,5 +178,8 @@ explicit role and epistemic standing. Repository state uses lifecycle_state
 with typed dimension, stage and standing. Existing references,
 transitions_to and supersedes encode consumption and evolution. Pinned Git
 excerpts must match source bytes; owner attribution is not authentication.
+Historical sources use durable commit pins. Immutable `.sensemaking/evidence/`
+files use `file:<path>` pins with `content_sha256` verified against the target
+committed tree, so PR evidence survives squash-merge and shallow clones.
 The current context and pending queue are projected by knowledge-query
 continuity-context, not separately authored.

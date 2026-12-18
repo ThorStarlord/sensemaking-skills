@@ -206,7 +206,7 @@ def _inspect_knowledge_proposals(
                 evidence.add(local)
         if isinstance(item, KnowledgeClaim):
             if PROFILE in item.attributes:
-                verify_pins(root, item.attributes[PROFILE])
+                verify_pins(root, item.attributes[PROFILE], target_ref)
             for owned_path in item.attributes.get("owned_paths", []):
                 _source(root, tracked, owned_path)
                 evidence.add(owned_path)

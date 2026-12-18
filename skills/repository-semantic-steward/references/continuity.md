@@ -32,7 +32,9 @@ The agent supplies a JSON array of interpreted findings. Each has
 `object_id` (stable kebab-case concept identity), `record_type`
 (`owner_intent` or `developmental_state`), `statement`, `producer`
 (actual Skill), `standing`, `sources` (array of
-`{"path":"repo/path","quote":"unique literal excerpt"}` at target-ref),
+`{"path":"repo/path","quote":"unique literal excerpt"}` at target-ref;
+sources under `.sensemaking/evidence/` become immutable file pins, while other
+sources become historical commit pins),
 and `consumes` (exact typed IDs actually used, not just available).
 Intent adds `role`, `owner_attribution` (explain original source/provenance),
 `ratification_question` (mandatory for agent_inference, suspected_drift,
@@ -60,11 +62,16 @@ sensemaking-skills semantic knowledge-query --repository "$ID" --db "$DB" \
   --target-ref "$COMMITTED_REF" --operation continuity-context --limit 250 --json
 ```
 
-Use normal exact-revision index workflow. Pin original committed excerpts;
-retain their history (a shallow clone lacking a cited commit must fetch it).
-When authored records pin intermediate construction commits, integrate by a
-history-preserving merge, not squash/rebase unless original source commits are
-retained and accessible through an explicit durable ref.
+Use normal exact-revision index workflow. Pin original committed excerpts.
+Historical sources already on `main` use durable commit pins, which still
+require that cited commit object. Evidence introduced by a PR belongs in an
+immutable `.sensemaking/evidence/...` file pinned by its repository path and
+`content_sha256` at the target ref, so it survives squash-merge, branch
+deletion and shallow clones. Do not convert evolving documents to tree pins;
+keep their historical commit pins. When authored records pin intermediate
+construction commits, integrate by a history-preserving merge, not
+squash/rebase unless original source commits are retained and accessible
+through an explicit durable ref.
 Proposal checks are not semantic or authority approval. A queue item stays
 pending until actual human confirmation/rejection/clarification is available
 with its own evidence; revise with a new record, never use an agent's assent.

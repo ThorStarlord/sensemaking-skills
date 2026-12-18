@@ -23,6 +23,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Historical continuity pins cite durable main commits; the campaign
+          # bridge indexes the committed knowledge pack and must verify them.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:

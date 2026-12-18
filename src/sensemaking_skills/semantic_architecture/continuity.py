@@ -8,10 +8,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import subprocess
 from pathlib import Path
 
-from .source_access import require_unredirected_git_environment
+from .source_access import committed_file_bytes
 
 PROFILE = "continuity_v1"
 INTENT_KINDS = {
@@ -33,6 +32,13 @@ STATE_STANDING = {"proposed", "observed", "verified", "reviewed", "blocked", "un
 SHA = re.compile(r"[0-9a-f]{40}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 IDENTITY = re.compile(r"[a-z][a-z0-9-]{1,70}")
+COMMIT_PIN_FIELDS = {"revision", "path", "quote", "line", "sha256"}
+FILE_PIN_FIELDS = {"path", "quote", "line", "content_sha256"}
+EVIDENCE_PREFIX = ".sensemaking/evidence/"
+
+
+def _pin_digest(pin):
+    return pin["content_sha256"] if "content_sha256" in pin else pin["sha256"]
 
 
 def _nonempty(value):
@@ -45,40 +51,49 @@ def _path(value):
             and not any(ord(c) < 32 for c in value))
 
 
-def _git(root, *args):
-    require_unredirected_git_environment("continuity source inspection")
-    result = subprocess.run(
-        ["git", "--no-replace-objects", "--literal-pathspecs", "-C", str(root), *args],
-        capture_output=True, timeout=30, check=False,
-    )
-    if result.returncode:
-        raise ValueError("continuity Git inspection failed: " + result.stderr.decode("utf-8", "replace").strip())
-    return result.stdout
-
-
-def pin_source(root: Path, ref: str, path: str, quote: str) -> dict:
+def _pinned_excerpt(root, ref, path, quote):
     if not isinstance(ref, str) or not SHA.fullmatch(ref) or not _path(path) or not _nonempty(quote):
         raise ValueError("continuity requires an exact commit, safe repository path and literal excerpt")
-    if _git(root, "cat-file", "-t", ref).strip() != b"commit":
-        raise ValueError("continuity source revision must be a commit")
-    entry = _git(root, "ls-tree", "-z", ref, "--", path)
-    if not entry.startswith((b"100644 blob ", b"100755 blob ")) or entry.count(b"\0") != 1:
-        raise ValueError("continuity source must be one regular tracked file")
-    stored_path = entry.split(b"\t", 1)[1].rstrip(b"\0").decode()
-    if stored_path != path:
-        raise ValueError("continuity source path mismatch")
-    raw = _git(root, "cat-file", "blob", ref + ":" + path)
+    raw = committed_file_bytes(root, ref, path)
     source = raw.decode("utf-8")
     if source.count(quote) != 1:
         raise ValueError(f"continuity excerpt must occur exactly once: {path}")
     start = source.index(quote)
-    return {"revision": ref, "path": path, "quote": quote,
-            "line": source.count("\n", 0, start) + 1,
-            "sha256": hashlib.sha256(raw).hexdigest()}
+    return {
+        "path": path,
+        "quote": quote,
+        "line": source.count("\n", 0, start) + 1,
+        "raw": raw,
+    }
+
+
+def pin_source(root: Path, ref: str, path: str, quote: str) -> dict:
+    """Pin a historical source to the exact bytes at its durable commit."""
+    excerpt = _pinned_excerpt(root, ref, path, quote)
+    return {
+        "revision": ref,
+        "path": excerpt["path"],
+        "quote": excerpt["quote"],
+        "line": excerpt["line"],
+        "sha256": hashlib.sha256(excerpt["raw"]).hexdigest(),
+    }
+
+
+def pin_file_source(root: Path, ref: str, path: str, quote: str) -> dict:
+    """Pin an immutable evidence file to the committed tree at the target ref."""
+    excerpt = _pinned_excerpt(root, ref, path, quote)
+    return {
+        "path": excerpt["path"],
+        "quote": excerpt["quote"],
+        "line": excerpt["line"],
+        "content_sha256": hashlib.sha256(excerpt["raw"]).hexdigest(),
+    }
 
 
 def evidence_ref(pin):
-    return f"git:{pin['revision']}:{pin['path']}:line:{pin['line']}"
+    if "revision" in pin:
+        return f"git:{pin['revision']}:{pin['path']}:line:{pin['line']}"
+    return f"file:{pin['path']}:line:{pin['line']}"
 
 
 def validate_profile(kind, status, authority, attrs, refs, identifier):
@@ -103,11 +118,22 @@ def validate_profile(kind, status, authority, attrs, refs, identifier):
     if not isinstance(p["sources"], list) or not p["sources"]:
         raise ValueError(f"continuity needs pinned sources: {identifier}")
     for pin in p["sources"]:
-        if (not isinstance(pin, dict) or set(pin) != {"revision", "path", "quote", "line", "sha256"}
-                or not isinstance(pin["revision"], str) or not SHA.fullmatch(pin["revision"])
-                or not _path(pin["path"]) or not _nonempty(pin["quote"])
+        if not isinstance(pin, dict):
+            raise ValueError(f"invalid continuity evidence pin: {identifier}")
+        commit_pin = set(pin) == COMMIT_PIN_FIELDS
+        file_pin = set(pin) == FILE_PIN_FIELDS
+        if not (commit_pin or file_pin):
+            raise ValueError(f"invalid continuity evidence pin: {identifier}")
+        if (commit_pin and (not isinstance(pin["revision"], str)
+                            or not SHA.fullmatch(pin["revision"])
+                            or not isinstance(pin["sha256"], str)
+                            or not DIGEST.fullmatch(pin["sha256"]))):
+            raise ValueError(f"invalid continuity evidence pin: {identifier}")
+        if (file_pin and (not isinstance(pin["content_sha256"], str)
+                          or not DIGEST.fullmatch(pin["content_sha256"]))):
+            raise ValueError(f"invalid continuity evidence pin: {identifier}")
+        if (not _path(pin["path"]) or not _nonempty(pin["quote"])
                 or type(pin["line"]) is not int or pin["line"] < 1
-                or not isinstance(pin["sha256"], str) or not DIGEST.fullmatch(pin["sha256"])
                 or evidence_ref(pin) not in refs):
             raise ValueError(f"invalid continuity evidence pin: {identifier}")
     if p["record_type"] == "owner_intent":
@@ -132,10 +158,20 @@ def validate_profile(kind, status, authority, attrs, refs, identifier):
         raise ValueError(f"unknown continuity record type: {identifier}")
 
 
-def verify_pins(root, profile):
-    """Verify original bytes, not today's similarly named document."""
+def verify_pins(root, profile, target_ref):
+    """Verify original bytes, not today's similarly named document.
+
+    A historical commit pin is checked at its cited commit. An immutable file
+    pin is checked against the committed tree at ``target_ref``, so the same
+    evidence remains verifiable after squash-merge, branch deletion or in a
+    shallow clone that has only the target commit.
+    """
     for source in profile["sources"]:
-        if pin_source(root, source["revision"], source["path"], source["quote"]) != source:
+        if "revision" in source:
+            current = pin_source(root, source["revision"], source["path"], source["quote"])
+        else:
+            current = pin_file_source(root, target_ref, source["path"], source["quote"])
+        if current != source:
             raise ValueError("continuity source pin mismatch: " + evidence_ref(source))
 
 
@@ -166,8 +202,8 @@ def validate_links(claims, relations, existence_only_ids):
                     if p["standing"] == "recorded_ratification":
                         raise ValueError(f"pending owner intent needs direct human evidence, not recorded ratification: {c.id}")
                     if p["standing"] == "direct_owner_statement":
-                        old_sources = {(source["sha256"], source["quote"]) for source in pred["sources"]}
-                        if not any((source["sha256"], source["quote"]) not in old_sources for source in p["sources"]):
+                        old_sources = {(_pin_digest(source), source["quote"]) for source in pred["sources"]}
+                        if not any((_pin_digest(source), source["quote"]) not in old_sources for source in p["sources"]):
                             raise ValueError(f"pending owner intent needs newly sourced human evidence: {c.id}")
     # Branches and cycles would make the current projection ambiguous.
     if not existence_only_ids:
@@ -209,7 +245,12 @@ def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = N
     for finding in findings:
         profile = dict(finding)
         statement = profile.pop("statement")
-        profile["sources"] = [pin_source(root, ref, s["path"], s["quote"]) for s in profile["sources"]]
+        profile["sources"] = [
+            pin_file_source(root, ref, source["path"], source["quote"])
+            if source["path"].startswith(EVIDENCE_PREFIX)
+            else pin_source(root, ref, source["path"], source["quote"])
+            for source in profile["sources"]
+        ]
         # Identity includes meaning, provenance, standing, producer and predecessors.
         identifier = stable_id("intent" if profile["record_type"] == "owner_intent" else "devstate",
                                json.dumps(profile, sort_keys=True), statement)
