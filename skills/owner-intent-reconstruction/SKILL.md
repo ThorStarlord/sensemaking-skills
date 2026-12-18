@@ -3,7 +3,7 @@ name: owner-intent-reconstruction
 description: Reconstruct and develop governing owner intent from statements, dissatisfaction, decisions, product history and actual beneficiary needs. Use when the requested outcome is underarticulated, competing interpretations would materially change development, or a sustained mandate needs recoverable purpose. Develop and compare concrete interpretations; distinguish owner commitments, inference, proposed development and reserved choices. Not requirements extraction alone or an authority grant.
 ---
 
-# Owner Intent Reconstruction and Development (candidate v1)
+# Owner Intent Reconstruction and Development (v1)
 
 The object is the owner's intended accomplishment, not a transcript or a list of requests. Make the intention sufficiently intelligible to guide a consequential choice, including where the owner cannot yet articulate the alternative. Preserve the possibility that your own interpretation is wrong.
 
@@ -31,10 +31,10 @@ Use a bounded countercase: could the same desired outcome be accomplished by a m
 
 ## Return
 
-Return an intelligible governing intent, evidence and rivals, proposed development of the intent where valuable, design implications, remaining discrimination and any actual authority boundary. Preserve explicit/inferred/proposed status in existing records. Use direct problem framing for a sufficiently clear task; a decision capsule is for a genuine reserved choice; semantic stewardship verifies the repository's actual meaning. This candidate may work without those Skills. No fixed questionnaire, psychological claim, automatic owner decision or mandatory invocation.
+Return an intelligible governing intent, evidence and rivals, proposed development of the intent where valuable, design implications, remaining discrimination and any actual authority boundary. Preserve explicit/inferred/proposed status in existing records. Use direct problem framing for a sufficiently clear task; a decision capsule is for a genuine reserved choice; semantic stewardship verifies the repository's actual meaning. This Skill may work without those Skills. No fixed questionnaire, psychological claim, automatic owner decision or mandatory invocation.
 
 ## Executable output contract for repository continuity
-Use the Steward's [continuity execution contract](../../../skills/repository-semantic-steward/references/continuity.md).
+Use the Steward's [continuity execution contract](../repository-semantic-steward/references/continuity.md).
 Consume prior indexed intent and state, inspect original sources and produce
 owner_intent records with distinct direct_owner_statement, recorded_ratification,
 agent_inference, suspected_drift and unresolved standing. Run continuity-prepare,

@@ -3,7 +3,7 @@ name: product-design-adequacy-assessment
 description: Assess whether an intended product design is developed enough to guide consequential architecture, technical choices and development. Use before or during substantial construction when desired qualities are vague, rival product conceptions remain unresolved, or successful implementation could still deliver the wrong experience. Construct a better product conception where warranted; not a checklist, architecture-only review, approval or release gate.
 ---
 
-# Product Design Adequacy Assessment (candidate v1)
+# Product Design Adequacy Assessment (v1)
 
 The primary object is the intended design, not the code or the correctness of its implementation. A technically coherent architecture can faithfully realize the wrong product. Determine whether the design discriminates consequential choices and can be meaningfully realized for the intended beneficiary.
 
@@ -43,7 +43,7 @@ Return scope and source-linked retained judgments, material design defects versu
 
 ## Commissioned repository continuity: input/output contract
 Consume the exact indexed current owner_intent and developmental_state
-records under the [continuity execution contract](../../../skills/repository-semantic-steward/references/continuity.md).
+records under the [continuity execution contract](../repository-semantic-steward/references/continuity.md).
 Check original evidence and pending owner questions before you assess the product against its intended accomplishment and evidence.
 Emit consequential developmental_state records with stage `review`, dimension
 `adequacy` (or another warranted profile dimension), precise effect, standing,

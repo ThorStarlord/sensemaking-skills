@@ -3,7 +3,7 @@ name: domain-understanding-development
 description: Develop a coherent substantive understanding of a domain or bounded domain problem, including its phenomena, mechanisms, relations, conditions, dynamics, standards and generative possibilities. Use when applying existing expertise or constructing an ontology alone cannot explain consequential cases. Develop knowledge useful for new judgments; distinguish conceptual accounts from empirical claims. Not an exhaustive literature survey, taxonomy generator or automatic construction authority.
 ---
 
-# Domain Understanding Development (candidate v1)
+# Domain Understanding Development (v1)
 
 The accomplishment is a coherent explanatory body of knowledge adequate for the intended intellectual work, not coverage of every noun or the completion of a prescribed research procedure. Select a bounded domain and live questions whose answers could change understanding or action. Broaden when a missing part would materially change the account, narrow when the decision and explanatory object permit it.
 
@@ -19,7 +19,7 @@ Develop mutually correcting inquiries:
 
 These are intellectual lenses, not sections to fill. Maintain a revisable account of live coverage obligations and sources; add newly discovered obligations rather than forcing exhaustive inspection. When uncertain about a consequential mechanism, compare credible explanations, identify a discriminating observation or construct a contrastive case. Do not infer universal causal effects from an analogy or from static source alone. Read a receiving mechanism, not only the declaration. Critically evaluate claims about empirical behavior with relevant evidence and report absent evidence.
 
-For consequential repository or product understanding, also use [Understanding and Exploration Intelligence](../../../skills/using-sensemaking/references/understanding-exploration-intelligence-v1.md) section 2. Establish which material domain relationships the commissioned scope needs, follow actual mechanisms and receiving conditions, and develop a contrast that changes a plausible inference or design. Select and revisit these inquiries intelligently, but do not treat a single local explanation as adequate coverage of a broader commissioned domain. State unassessed material regions and develop any that could revise the account.
+For consequential repository or product understanding, also use [Understanding and Exploration Intelligence](../using-sensemaking/references/understanding-exploration-intelligence-v1.md) section 2. Establish which material domain relationships the commissioned scope needs, follow actual mechanisms and receiving conditions, and develop a contrast that changes a plausible inference or design. Select and revisit these inquiries intelligently, but do not treat a single local explanation as adequate coverage of a broader commissioned domain. State unassessed material regions and develop any that could revise the account.
 
 ## Worked contrast: architectural reuse
 
@@ -65,11 +65,11 @@ mechanical reachability with semantic derivation.
 
 ## Return
 
-Return substantive understanding itself, its supported mechanisms and source locators, contrastive cases, meaningful unresolved questions, what it permits a recipient to infer or design, and a counterexample or future observation that could revise it. Keep facts, proposed conceptual constructions, conditional explanations and empirical uncertainty separate. Preserve a useful explanation for later appropriation where authorized. Direct Generative Understanding is sufficient for a single opaque concept; Domain Ontology Generation addresses inadequate domain concepts; this candidate sustains the explanatory whole across several related phenomena. None is a compulsory predecessor or evidence of mastery.
+Return substantive understanding itself, its supported mechanisms and source locators, contrastive cases, meaningful unresolved questions, what it permits a recipient to infer or design, and a counterexample or future observation that could revise it. Keep facts, proposed conceptual constructions, conditional explanations and empirical uncertainty separate. Preserve a useful explanation for later appropriation where authorized. Direct Generative Understanding is sufficient for a single opaque concept; Domain Ontology Generation addresses inadequate domain concepts; this Skill sustains the explanatory whole across several related phenomena. None is a compulsory predecessor or evidence of mastery.
 
 ## Commissioned repository continuity: input/output contract
 Consume the exact indexed current owner_intent and developmental_state
-records under the [continuity execution contract](../../../skills/repository-semantic-steward/references/continuity.md).
+records under the [continuity execution contract](../repository-semantic-steward/references/continuity.md).
 Check original evidence and pending owner questions before you develop the explanation of the actual domain and its constraints.
 Emit consequential developmental_state records with stage `understanding`, dimension
 `architecture` (or another warranted profile dimension), precise effect, standing,

@@ -4,7 +4,7 @@
 selection rule. It is subordinate to each Skill's own `skills/<name>/SKILL.md`,
 `docs/system-capability-atlas-v1.md`, and `docs/canonical-vocabulary.yaml`.
 
-The repository ships 64 Skills under `skills/`. This page says what each one
+The repository ships 69 Skills under `skills/`. This page says what each one
 is for and how visible it should normally be. Per the operating discipline,
 **choose the responsibility first, then the Skill**; a Skill's existence is not
 a reason to invoke it.
@@ -91,17 +91,27 @@ shipped
 | `thesis-review-packet` | Prepare a Level-4 thesis review packet; does not ratify a change. |
 | `external-evidence-packet` | Preserve provenance and currentness limits of evidence that lives outside repository authority. |
 
-## 4. Campaign execution
+## 4. Product definition, design and architecture
+
+| Skill | Purpose |
+| --- | --- |
+| `owner-intent-reconstruction` | Reconstruct and develop governing owner intent from explicit statements, inference and evidence; preserve standing, provenance and unresolved questions. Experimental specialist. |
+| `domain-understanding-development` | Develop a coherent explanatory understanding of a domain, its mechanisms, conditions and generative possibilities. Experimental specialist. |
+| `product-design-construction` | Construct the intended beneficiary experience, operative relations and discriminating design rationale before choosing mechanisms. Experimental specialist. |
+| `product-design-adequacy-assessment` | Challenge the intended product conception against meaningful use and construct a better design where warranted. Experimental specialist. |
+| `product-architecture-alignment-review` | Trace intended design to actual arrangement and realization, distinguish gaps, and construct a better alignment where warranted. Experimental specialist. |
+
+## 5. Campaign execution
 
 | Skill | Purpose |
 | --- | --- |
 | `coding-agent-native-campaign` | Run an approved `coding_agent_native` campaign under the one-word `approve` contract. See [coding-agent-native-campaign.md](coding-agent-native-campaign.md). |
 
-## 5. Optional Product Management domain pack (ADR 0028)
+## 6. Optional Product Management domain pack (ADR 0028)
 
 This domain is shipped for explicit product-management work but is not part of the default repository-engineering cognitive surface. Contracts in
 `docs/product-management/`, manifests in `skill-manifests/pm/`. Every setup target
-installs these Skills with the rest of the 64 unless `--profile entrypoint` is given.
+installs these Skills with the rest of the 69 unless `--profile entrypoint` is given.
 `--include product-management` adds them to that profile.
 
 | Group | Skills |
@@ -117,14 +127,14 @@ installs these Skills with the rest of the 64 unless `--profile entrypoint` is g
 `to-issues` is an internal engineering Skill. It is not part of this domain pack
 and has no `skill-manifests/pm/` manifest.
 
-## 6. Skill maintenance
+## 7. Skill maintenance
 
 | Skill | Purpose |
 | --- | --- |
 | `usage-researcher` | Behavioral learning loop that evaluates Skill performance in realistic scenarios. |
 | `skill-maintainer` | Translate usage research into auditable Skill improvements. |
 
-## 7. Developing intellectual methods
+## 8. Developing intellectual methods
 
 For shared meanings of Skill identity, family, domain expertise, composition and development, see the [unified Skill System ontology v2](semantic-architecture/skill-system-ontology-v2.md), [64-Skill v1 inventory](semantic-architecture/skill-system-inventory-v1.md) and [operative reconstruction v2](semantic-architecture/skill-system-reconstruction-v2.md). Catalogue visibility is a product-role classification, not intellectual nature. Use [Capability and Skill Design](../skills/using-sensemaking/references/capability-and-skill-design-v1.md) to deepen Skill-system understanding itself, develop a whole competency or reconsider packaging; maintenance and method design remain distinct.
 
