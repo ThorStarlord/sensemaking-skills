@@ -25,6 +25,6 @@ Ensures that the stable domain language and technical contracts of the sensemaki
 - fog, problem frame, unknowns map, weakest boundary, artifact contract, execution mode, approval gate, handoff failure.
 
 ## References
-- [CONTEXT.md](../../CONTEXT.md)
-- [Artifact Contracts](../../skills/workflow-planner/references/artifact-contracts.yaml)
-- [Skill Registry](../../skills/workflow-planner/references/skill-registry.yaml)
+- [CONTEXT.md](https://github.com/ThorStarlord/sensemaking-skills/blob/main/CONTEXT.md)
+- [Artifact Contracts](../workflow-planner/references/artifact-contracts.yaml)
+- [Skill Registry](../workflow-planner/references/skill-registry.yaml)

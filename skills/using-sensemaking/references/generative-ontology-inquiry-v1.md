@@ -48,7 +48,7 @@ continuing arrangement can permit genuine successor agency. Construct the
 actual separating cases, not a permanent taxonomy or inference of authority.
 Use [Strategic Imagination](strategic-imagination-v1.md) when this distinction
 generates a materially different desirable future. See the [successor-capacity
-workpiece](../../../docs/normal-use/2026-12-04-generative-mastery-successor-capacity.md)
+workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-04-generative-mastery-successor-capacity.md)
 for an actual historical question revision and a noncanonical creative
 contrast. Direct reasoning remains appropriate when the distinction adds
 nothing.
@@ -59,6 +59,6 @@ When the difficulty is simultaneous preservation and transformation, use the [pr
 
 For a durable distinction preserve a source-qualified referent, context, meaningful relation, result it enabled, limitations/counterexample, and reconsideration condition. Existing documentation and supported knowledge types can carry this meaning. A new schema needs an actual producer/consumer problem and the existing review/authority path, not conceptual novelty. Do not overwrite historical meanings or treat a candidate interpretation as ratified intent.
 
-For deeper conceptual work, the research models of [Situated Capability and Development](../../../docs/research/situated-capability-and-development-ontology-v1.md) and [Generative Value and Possibility](../../../docs/research/generative-value-and-possibility-ontology-v1.md) distinguish powers, enabling conditions, manifestation, future choice and beneficiary-relative value. These repository research resources are optional; this portable instrument remains usable when they are not installed. The [bounded first application](../../../docs/normal-use/2026-12-04-generative-ontology-inquiry-first-use.md) illustrates selective transport of source provenance, without claiming independent superiority.
+For deeper conceptual work, the research models of [Situated Capability and Development](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/research/situated-capability-and-development-ontology-v1.md) and [Generative Value and Possibility](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/research/generative-value-and-possibility-ontology-v1.md) distinguish powers, enabling conditions, manifestation, future choice and beneficiary-relative value. These repository research resources are optional; this portable instrument remains usable when they are not installed. The [bounded first application](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-04-generative-ontology-inquiry-first-use.md) illustrates selective transport of source provenance, without claiming independent superiority.
 
 See [Generative Method Design](generative-method-design-v1.md), [adaptive composition](adaptive-skill-composition-v1.md), and [developmental trajectory reasoning](developmental-trajectory-reasoning-v1.md) for neighboring operations. Use the active agent's judgment, not this instrument, to select responsibility and action. A useful direct answer is a legitimate completion.

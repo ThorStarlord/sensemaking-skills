@@ -671,6 +671,53 @@ def setup_skills(
         sys.exit(1)
 
 
+@cli.command(name="skill-compat")
+@click.option("--target", type=click.Choice(["agents", "generic", "claude", "codex", "opencode", "custom"]),
+              default="claude", show_default=True, help="Harness root to inspect.")
+@click.option("--scope", type=click.Choice(["user", "project"]), default="user", show_default=True)
+@click.option("--project-root", type=click.Path(exists=True, file_okay=False, path_type=Path), default=None)
+@click.option("--skills-dir", type=click.Path(), default=None, help="Exact root (only with --target=custom).")
+@click.option("--skill", "skills", multiple=True, help="Skill to check (repeatable). Default: using-sensemaking.")
+@click.option("--json", "as_json", is_flag=True, help="Emit JSON.")
+def skill_compat(target, scope, project_root, skills_dir, skills, as_json):
+    """Fail loudly when installed Skills and this CLI come from different revisions.
+
+    Run it before relying on CLI commands named by an installed Skill. A
+    user-scope root is shared by every project on the machine: updating it from
+    one checkout changes the Skills all other projects load. Prefer
+    --scope project for a project that pins its own CLI revision.
+    """
+    from .setup_skills import SkillsSetupError, check_skill_compatibility
+
+    try:
+        report = check_skill_compatibility(
+            target=target, scope=scope, skills_dir=skills_dir, project_root=project_root,
+            skills=tuple(skills) or ("using-sensemaking",),
+        )
+    except SkillsSetupError as exc:
+        raise click.ClickException(str(exc)) from exc
+    if as_json:
+        click.echo(json.dumps(report, indent=2, sort_keys=True))
+    else:
+        for row in report["results"]:
+            click.echo(f"{row['state'].upper()}: {row['skill']} at {row['root']}"
+                       f" (installed from {row['installed_from_commit'] or 'unknown commit'})")
+    if not report["compatible"]:
+        scope_args = (f"--target {target} --scope {scope}"
+                      + (f" --project-root {project_root}" if project_root else "")
+                      + (f" --skills-dir {skills_dir}" if skills_dir else ""))
+        click.echo(
+            "ERROR: installed Skills do not match this CLI ("
+            f"{report['cli_skill_source']}). Skill instructions may name commands this CLI lacks.\n"
+            "Fix one of:\n"
+            f"  1. Reinstall Skills from this CLI:  sensemaking-skills setup-skills {scope_args} --update\n"
+            "  2. Upgrade this CLI to the Skills' revision:  python -m pip install -e <checkout at that commit>\n"
+            "A user-scope root is shared by all projects; use --scope project to isolate one project.",
+            err=True,
+        )
+        sys.exit(1)
+
+
 _CAMPAIGN_VISIBLE_COMMANDS = frozenset({
     "init",
     "ingest",

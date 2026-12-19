@@ -2,7 +2,7 @@
 
 **Use when:** the user asks what Skills are, what a skill system is becoming, how intellectual or developmental phenomena are constituted or transformed, how to create a robust Skill, how to integrate capabilities, whether to create a domain specialization, or how to develop a genuinely new intellectual competency. Also use when sustained work or prospective inquiry reveals a concrete opportunity for a substantial, reusable accomplishment, including beyond an adequate existing competency. Skip for a straightforward patch or ordinary method use.
 
-**Accomplishment:** for an ontological inquiry, develop a consequential shared distinction, explanation or conceptual model of intellectual resources, powers and development; for a capability-design task, construct a defensible capability architecture and a substantive resource or prototype as warranted. Understanding, design and authorized construction are independently valuable outcomes. Do not substitute a flagship competency or an implementation decision for an explicitly requested deeper ontology. This is a compound intellectual inquiry/design resource under the active using-sensemaking controller, not a new Skill ID, mandatory template, router, or permission to modify packages, train models or publish. It works without the framework repository. The framework's [unified Skill System ontology v2](../../../docs/semantic-architecture/skill-system-ontology-v2.md) deepens the v1 shared meaning agreement; the following is its practical portable application.
+**Accomplishment:** for an ontological inquiry, develop a consequential shared distinction, explanation or conceptual model of intellectual resources, powers and development; for a capability-design task, construct a defensible capability architecture and a substantive resource or prototype as warranted. Understanding, design and authorized construction are independently valuable outcomes. Do not substitute a flagship competency or an implementation decision for an explicitly requested deeper ontology. This is a compound intellectual inquiry/design resource under the active using-sensemaking controller, not a new Skill ID, mandatory template, router, or permission to modify packages, train models or publish. It works without the framework repository. The framework's [unified Skill System ontology v2](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/skill-system-ontology-v2.md) deepens the v1 shared meaning agreement; the following is its practical portable application.
 
 ## 1. Identify what is under development
 
@@ -120,8 +120,8 @@ Which new accomplishment is merely conceivable, which is attainable,
 which can be warranted, and which is authorized? Greater depth can reduce
 unjustified assertion or unnecessary process. Preserve valid direct paths
 and consider a strong simpler alternative. The framework's [intellectual
-power chapter](../../../docs/semantic-architecture/skill-system-intellectual-power-v2.md)
-and [worked inquiry](../../../docs/semantic-architecture/skill-system-power-worked-inquiry-v2.md)
+power chapter](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/skill-system-intellectual-power-v2.md)
+and [worked inquiry](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/skill-system-power-worked-inquiry-v2.md)
 are optional detailed source context; the operation above stands alone.
 It is not a maturity score, new evidence-transfer algorithm, requirement
 to create a Skill, or demonstration of independent improvement.
@@ -155,8 +155,8 @@ relation can expose transfer or a limitation. Neither alone proves
 learning. Trace actual revisions and feedback, preserve the relevant
 countercase, and name which capacity or condition has changed.
 
-The [internal nature of intellectual activity](../../../docs/semantic-architecture/skill-system-intellectual-activity-v2.md)
-and [worked inquiry](../../../docs/semantic-architecture/skill-system-intellectual-activity-worked-inquiry-v2.md)
+The [internal nature of intellectual activity](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/skill-system-intellectual-activity-v2.md)
+and [worked inquiry](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/skill-system-intellectual-activity-worked-inquiry-v2.md)
 provide optional deeper source context. Use the corresponding existing
 methods for specific operations where useful; there is no requirement
 to invoke every one. The ontology of these powers may itself be the
@@ -190,9 +190,9 @@ return can preserve the old question without reinstating it. This
 object-centered comparison can develop understanding, a new inquiry,
 or a receiving method without a new runtime or package.
 
-The [productive relations](../../../docs/semantic-architecture/skill-system-intellectual-relations-v2.md),
-[intellectual objects and practice](../../../docs/semantic-architecture/skill-system-intellectual-objects-practice-v2.md),
-and [worked inquiry](../../../docs/semantic-architecture/skill-system-relations-worked-inquiry-v2.md)
+The [productive relations](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/skill-system-intellectual-relations-v2.md),
+[intellectual objects and practice](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/skill-system-intellectual-objects-practice-v2.md),
+and [worked inquiry](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/skill-system-relations-worked-inquiry-v2.md)
 are optional framework context. Do not require a fixed number of
 objects, powers, artifacts, or interactions. A well-organized direct
 answer can realize the same accomplishment.
@@ -228,8 +228,8 @@ existing resource reachable, remove coupling, or enable a different
 class of practice. Only introduce a new package if that delivery
 decision has its own warrant.
 
-The [developed competencies chapter](../../../docs/semantic-architecture/skill-system-developed-competencies-v2.md)
-and [worked practice](../../../docs/semantic-architecture/skill-system-competency-worked-practice-v2.md)
+The [developed competencies chapter](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/skill-system-developed-competencies-v2.md)
+and [worked practice](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/skill-system-competency-worked-practice-v2.md)
 are optional deeper source context, not an install-time dependency
 or qualification gate.
 

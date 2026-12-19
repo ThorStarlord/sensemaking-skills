@@ -23,7 +23,7 @@ semantic, runtime, or user-facing consequence of the reconciliation succeeded.
 
 ## Semantic Reasoning Alignment (Phase 9)
 
-Read [Semantic Reasoning Alignment](./references/semantic-reasoning-alignment.md).
+Read [Semantic Reasoning Alignment](references/semantic-reasoning-alignment.md).
 Preserve this chain:
 
 ```text
@@ -121,8 +121,8 @@ pilot evidence, in the companion `semantic_reasoning_profile`.
 
 ## References
 
-- [Probe Engine: CONTEXT.md](../../CONTEXT.md)
-- [Artifact Contracts: repair_verification_report](../../skills/workflow-planner/references/artifact-contracts.yaml)
-- [Evidence 0019: self-dogfood reconciliation (deferred-items doctrine)](../../experiments/evidence/0019-sensemaking-self-dogfood-reconciliation/EVIDENCE.md)
-- [Semantic Reasoning Alignment](./references/semantic-reasoning-alignment.md)
-- [Shared Reasoning Model](../../docs/semantic-architecture/reasoning-model.md)
+- [Probe Engine: CONTEXT.md](https://github.com/ThorStarlord/sensemaking-skills/blob/main/CONTEXT.md)
+- [Artifact Contracts: repair_verification_report](../workflow-planner/references/artifact-contracts.yaml)
+- [Evidence 0019: self-dogfood reconciliation (deferred-items doctrine)](https://github.com/ThorStarlord/sensemaking-skills/blob/main/experiments/evidence/0019-sensemaking-self-dogfood-reconciliation/EVIDENCE.md)
+- [Semantic Reasoning Alignment](references/semantic-reasoning-alignment.md)
+- [Shared Reasoning Model](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/reasoning-model.md)

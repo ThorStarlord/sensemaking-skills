@@ -363,7 +363,32 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                                 json.loads(previous.read_text(encoding="utf-8")) if previous else None)
         except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
             raise click.ClickException(str(exc)) from exc
+        _warn_pack_rollover(pack)
         click.echo(json.dumps(pack, ensure_ascii=False, indent=2))
+
+    def _warn_pack_rollover(pack: dict) -> None:
+        from .semantic_architecture.continuity import PACK_ROLLOVER_BYTES
+
+        size = len(json.dumps(pack, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+        if size > PACK_ROLLOVER_BYTES:
+            click.echo(
+                f"WARNING: compact pack is {size} bytes, above the {PACK_ROLLOVER_BYTES}-byte rollover"
+                " threshold (claim continuation reads packs up to 512 KiB). Put new records in a new"
+                " pack file (for example forward-stages-2.json) by running continuity-prepare without"
+                " --previous; records may reference IDs in other packs.", err=True)
+
+    @semantic_group.command(name="continuity-compact")
+    @click.option("--pack", "pack_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    def semantic_continuity_compact(pack_path: Path) -> None:
+        """Print a pack with copied edge evidence lists removed; claim IDs and pins are unchanged."""
+        from .semantic_architecture.continuity import compact_pack
+
+        try:
+            pack = compact_pack(json.loads(pack_path.read_text(encoding="utf-8")))
+        except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _warn_pack_rollover(pack)
+        click.echo(json.dumps(pack, ensure_ascii=False, separators=(",", ":")))
 
     @semantic_group.command(name="continuity-render")
     @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
@@ -473,6 +498,20 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             "repository": repository_id, "target_ref": target_ref,
             "output": str(output_path), "semantic_truth_established": False, "action_authorized": False,
         }, output_json=True)
+
+    def _operation_hint(operation: str):
+        @semantic_group.command(name=operation, hidden=True,
+                                context_settings={"ignore_unknown_options": True, "allow_extra_args": True})
+        def _hint() -> None:
+            raise click.UsageError(
+                f"'{operation}' is a knowledge-query operation, not a command. Run:\n"
+                f"  sensemaking-skills semantic knowledge-query --db <index.sqlite> --repository <id> "
+                f"--target-ref <commit> --operation {operation} --complete --json"
+            )
+        return _hint
+
+    for _operation in ("adaptive-context", "continuity-context"):
+        _operation_hint(_operation)
 
     @semantic_group.command(name="owner-brief-render")
     @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))

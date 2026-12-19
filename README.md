@@ -558,6 +558,14 @@ With no `--profile` flag every packaged Skill is installed (70). `--profile entr
 
 Setup preserves drift protection. Copying a Skill into a discovery root is not evidence that a harness observed or natively invoked it.
 
+**Global versus project-local roots.** A `--scope user` root is shared by every project on the machine. Updating it from one checkout changes the Skills that all other projects load, even when those projects run an older CLI. If a project pins its own CLI revision, install with `--scope project --project-root <repo>`. After any CLI or Skill update, check that the two match:
+
+```bash
+sensemaking-skills skill-compat --target claude --scope user
+```
+
+On a mismatch it exits 1 and prints the reinstall command (`setup-skills ... --update`) and the CLI upgrade command. Package versions do not change between development commits, so it compares the installed trees' bytes, not version strings.
+
 ## Campaign schema compatibility
 
 Current Campaign artifacts use **schema version 2**. Historical v1 artifacts are accepted only through deterministic one-way representation migration. Migration does not reinterpret evidence, select work, or grant authority.

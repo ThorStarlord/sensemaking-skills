@@ -74,7 +74,7 @@ that an agent consulted prior knowledge, improved a decision, or earned a new
 permanent lesson. In the absence of adequate evidence, record the limit rather
 than filling a learning quota.
 
-This gives [Sensemaking Continuous Learning](../../../docs/superpowers/specs/2026-11-12-sensemaking-continuous-learning-design.md)
+This gives [Sensemaking Continuous Learning](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/superpowers/specs/2026-11-12-sensemaking-continuous-learning-design.md)
 a default agent-facing consideration within existing Learning/Reconciliation.
 It is guidance, not an automatic recorder, runtime, doctrine editor, or
 demonstration of autonomous capability learning.

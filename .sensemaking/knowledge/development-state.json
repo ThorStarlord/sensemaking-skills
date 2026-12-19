@@ -2467,6 +2467,55 @@
           "previous_state": "devstate:357f9b532b2f5a804a017a61"
         }
       }
+    },
+    {
+      "id": "devstate:dd3a04f6b8839bb7e442477a",
+      "kind": "lifecycle_state",
+      "statement": "Two live Forward/Adaptive cycles ran on Auteur, external target #2. In Cycle 1 (Auteur PR #864, 667572b7) the packaged Forward chain and three fresh-context reviews selected a bounded Studio-to-Project Chapter 1 bridge. In Cycle 2 (Auteur PR #865, 96b8ec46) the bridge was built; an independent review blocked it on real defects, the repair passed a second review, and Adaptive #2 selected verification. Auteur hosted CI was not green: five pre-existing baseline issues were reported.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-19-auteur-live-cycles.md:line:5",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-auteur-live-cycles.md:line:5",
+        "file:.sensemaking/evidence/2026-12-19-auteur-live-cycles.md:line:7",
+        "file:.sensemaking/evidence/2026-12-19-auteur-live-cycles.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "auteur-forward-adaptive-live-cycles",
+          "record_type": "developmental_state",
+          "dimension": "evidence",
+          "stage": "verification",
+          "standing": "observed",
+          "producer": "using-sensemaking / repository-semantic-steward",
+          "consumes": [
+            "stage:b3efc073effc33ae7e4d7501"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-19-auteur-live-cycles.md",
+              "quote": "Auteur PR #864 merged as 667572b734353dc288d954b0b3cc78f5ba614b91",
+              "line": 5,
+              "content_sha256": "ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-19-auteur-live-cycles.md",
+              "quote": "Auteur PR #865 merged as 96b8ec46211d5d658fde9af37175cbb7550d2c9c",
+              "line": 7,
+              "content_sha256": "ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-19-auteur-live-cycles.md",
+              "quote": "The Auteur CI baseline at merge had five pre-existing issues",
+              "line": 9,
+              "content_sha256": "ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c"
+            }
+          ],
+          "effect": "Records that the roadmap's next milestone, real product/feature validation on Auteur, was exercised in two bounded cycles, with review catching real defects there.",
+          "claim_ceiling": "Two agent-run cycles on one external repository, from merged-PR descriptions; no independent beneficiary, comparative-benefit or transfer evidence, and no green-CI claim.",
+          "previous_state": null
+        }
+      }
     }
   ],
   "relations": [
@@ -2478,8 +2527,7 @@
       "epistemic_status": "hypothetical",
       "derivation": "authored",
       "evidence_refs": [
-        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/living-owner-intent.md:line:3",
-        "file:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:7"
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/living-owner-intent.md:line:3"
       ]
     },
     {
@@ -2490,8 +2538,7 @@
       "epistemic_status": "hypothetical",
       "derivation": "authored",
       "evidence_refs": [
-        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/living-owner-intent.md:line:3",
-        "file:.sensemaking/evidence/2026-12-17-continuity-commission.md:line:7"
+        "git:c9291cb46aa8fa8226babecbf461c63e26aad842:docs/living-owner-intent.md:line:3"
       ]
     },
     {
@@ -2502,8 +2549,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:12",
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:30"
+        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:12"
       ]
     },
     {
@@ -2514,8 +2560,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:12",
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:30"
+        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:12"
       ]
     },
     {
@@ -2526,8 +2571,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:12",
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:30"
+        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:12"
       ]
     },
     {
@@ -2538,8 +2582,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:12",
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:30"
+        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:12"
       ]
     },
     {
@@ -2550,8 +2593,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:12",
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:30"
+        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:12"
       ]
     },
     {
@@ -2562,8 +2604,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:12",
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:30"
+        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:12"
       ]
     },
     {
@@ -2586,8 +2627,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:18",
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:24"
+        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:18"
       ]
     },
     {
@@ -2598,8 +2638,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:18",
-        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:24"
+        "file:.sensemaking/evidence/2026-12-17-continuity-implementation.md:line:18"
       ]
     },
     {
@@ -2621,8 +2660,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-17-continuity-verification.txt:line:13",
-        "file:.sensemaking/evidence/2026-12-17-continuity-verification.txt:line:19"
+        "file:.sensemaking/evidence/2026-12-17-continuity-verification.txt:line:13"
       ]
     },
     {
@@ -2633,8 +2671,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-17-continuity-verification.txt:line:13",
-        "file:.sensemaking/evidence/2026-12-17-continuity-verification.txt:line:19"
+        "file:.sensemaking/evidence/2026-12-17-continuity-verification.txt:line:13"
       ]
     },
     {
@@ -2789,8 +2826,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-continuity-query-scaling.md:line:17",
-        "file:.sensemaking/evidence/2026-12-18-continuity-query-scaling.md:line:29"
+        "file:.sensemaking/evidence/2026-12-18-continuity-query-scaling.md:line:17"
       ]
     },
     {
@@ -2835,8 +2871,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:13",
-        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12"
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:13"
       ]
     },
     {
@@ -2847,8 +2882,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:13",
-        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12"
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:13"
       ]
     },
     {
@@ -2859,8 +2893,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:14"
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5"
       ]
     },
     {
@@ -2871,8 +2904,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:14"
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5"
       ]
     },
     {
@@ -2895,9 +2927,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:83",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:87"
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6"
       ]
     },
     {
@@ -2908,9 +2938,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:83",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:87"
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6"
       ]
     },
     {
@@ -2921,9 +2949,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:83",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:87"
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6"
       ]
     },
     {
@@ -2934,9 +2960,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:12",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:14",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:20"
+        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:12"
       ]
     },
     {
@@ -2947,12 +2971,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
-        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
-        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:7",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:83",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:87",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:91"
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5"
       ]
     },
     {
@@ -2963,11 +2982,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6",
-        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:5",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:83",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:87",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:91"
+        "file:.sensemaking/evidence/2026-12-18-forward-pipeline-verification.txt:line:6"
       ]
     },
     {
@@ -2978,9 +2993,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:65",
-        "file:.sensemaking/evidence/2026-12-18-forward-stage-source-excerpts.md:line:14"
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11"
       ]
     },
     {
@@ -2991,9 +3004,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:28"
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8"
       ]
     },
     {
@@ -3017,11 +3028,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-adequacy-assessment/SKILL.md:line:8",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-adequacy-assessment/SKILL.md:line:15",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:tests/test_forward_stage_projection.py:line:241",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273"
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-adequacy-assessment/SKILL.md:line:8"
       ]
     },
     {
@@ -3047,11 +3054,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:tests/test_forward_stage_projection.py:line:241",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:src/sensemaking_skills/semantic_cli.py:line:412",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-architecture-alignment-review/SKILL.md:line:18",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7"
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:tests/test_forward_stage_projection.py:line:241"
       ]
     },
     {
@@ -3077,9 +3080,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/product-strategy.md:line:223",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:89"
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11"
       ]
     },
     {
@@ -3103,16 +3104,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:.sensemaking/knowledge/forward-stages.json:line:96",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:.sensemaking/knowledge/forward-stages.json:line:420",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:STATUS.md:line:8",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:docs/sensemaking-product-realization-roadmap.md:line:201",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/using-sensemaking/SKILL.md:line:8",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:START_HERE.md:line:7",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-construction/SKILL.md:line:12",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-design-adequacy-assessment/SKILL.md:line:8",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:skills/product-architecture-alignment-review/SKILL.md:line:18",
-        "git:7e065deaab87fdf39c900baf7668fa137a642c61:tests/test_forward_stage_projection.py:line:241"
+        "git:7e065deaab87fdf39c900baf7668fa137a642c61:.sensemaking/knowledge/forward-stages.json:line:96"
       ]
     },
     {
@@ -3123,11 +3115,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/SKILL.md:line:8",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:28",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:7",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/SKILL.md:line:8"
       ]
     },
     {
@@ -3153,12 +3141,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:8",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:15",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:8"
       ]
     },
     {
@@ -3185,12 +3168,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_cli.py:line:412",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-architecture-alignment-review/SKILL.md:line:18",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241"
       ]
     },
     {
@@ -3217,10 +3195,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:223",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:109",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11"
       ]
     },
     {
@@ -3245,11 +3220,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/SKILL.md:line:8",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:28",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:7",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/SKILL.md:line:8"
       ]
     },
     {
@@ -3260,11 +3231,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/SKILL.md:line:8",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:28",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:7",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/SKILL.md:line:8"
       ]
     },
     {
@@ -3275,12 +3242,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:8",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:15",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:8"
       ]
     },
     {
@@ -3291,12 +3253,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:8",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:15",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:8"
       ]
     },
     {
@@ -3307,12 +3264,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_cli.py:line:412",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-architecture-alignment-review/SKILL.md:line:18",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241"
       ]
     },
     {
@@ -3323,12 +3275,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_cli.py:line:412",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-architecture-alignment-review/SKILL.md:line:18",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241"
       ]
     },
     {
@@ -3339,10 +3286,6 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:223",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:109",
         "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
       ]
     },
@@ -3369,9 +3312,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:3",
-        "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:53",
-        "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:56"
+        "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:3"
       ]
     },
     {
@@ -3395,13 +3336,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/continuity.py:line:34",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_cli.py:line:442",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/SKILL.md:line:181",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:7"
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28"
       ]
     },
     {
@@ -3412,13 +3347,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/continuity.py:line:34",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_cli.py:line:442",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/SKILL.md:line:181",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:7"
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28"
       ]
     },
     {
@@ -3429,13 +3358,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/continuity.py:line:34",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_cli.py:line:442",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/SKILL.md:line:181",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:7"
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28"
       ]
     },
     {
@@ -3446,13 +3369,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/continuity.py:line:34",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_cli.py:line:442",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/SKILL.md:line:181",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:7"
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28"
       ]
     },
     {
@@ -3480,9 +3397,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:56",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:57",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:83"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:56"
       ]
     },
     {
@@ -3493,9 +3408,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:56",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:57",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:83"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:56"
       ]
     },
     {
@@ -3506,9 +3419,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:56",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:57",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:83"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:56"
       ]
     },
     {
@@ -3519,14 +3430,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/SKILL.md:line:8",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:28",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:7",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10"
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/SKILL.md:line:8"
       ]
     },
     {
@@ -3555,15 +3459,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:8",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:15",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10"
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:8"
       ]
     },
     {
@@ -3593,16 +3489,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_cli.py:line:412",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-architecture-alignment-review/SKILL.md:line:18",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:32"
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241"
       ]
     },
     {
@@ -3633,14 +3520,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/continuity.py:line:34",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_cli.py:line:442",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/SKILL.md:line:181",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:32"
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28"
       ]
     },
     {
@@ -3651,14 +3531,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/continuity.py:line:34",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_cli.py:line:442",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/SKILL.md:line:181",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:32"
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28"
       ]
     },
     {
@@ -3669,14 +3542,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/continuity.py:line:34",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_cli.py:line:442",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/SKILL.md:line:181",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:32"
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28"
       ]
     },
     {
@@ -3705,13 +3571,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:223",
-        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:109",
-        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
-        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:43"
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
       ]
     },
     {
@@ -3739,9 +3599,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:43",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:43"
       ]
     },
     {
@@ -3752,9 +3610,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:43",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:43"
       ]
     },
     {
@@ -3765,9 +3621,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:43",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:43"
       ]
     },
     {
@@ -3778,9 +3632,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:43",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:43"
       ]
     },
     {
@@ -3804,10 +3656,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -3818,10 +3667,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -3832,10 +3678,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -3846,10 +3689,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -3860,10 +3700,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -3874,10 +3711,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -3888,10 +3722,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -3902,10 +3733,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -3916,10 +3744,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -3944,10 +3769,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -3958,10 +3780,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -3972,10 +3791,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -3986,10 +3802,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -4000,10 +3813,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -4014,10 +3824,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -4028,10 +3835,7 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
       ]
     },
     {
@@ -4042,10 +3846,18 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:13",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:54",
-        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:58"
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md:line:11"
+      ]
+    },
+    {
+      "id": "continuity-edge:b75d2757e7db29d8ece6b317",
+      "subject": "devstate:dd3a04f6b8839bb7e442477a",
+      "predicate": "references",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-auteur-live-cycles.md:line:5"
       ]
     }
   ]

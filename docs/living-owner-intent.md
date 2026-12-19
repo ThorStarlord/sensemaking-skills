@@ -30,20 +30,21 @@ the rendering does not include its own enclosing commit ID.
 
 ### cumulative-intellectual-agency-direction
 
-- Record: `intent:60b06dea588ba6a139e4de51`
-- Role: commitment; standing: **recorded\_ratification**
+- Record: `intent:c0dae242587365529357b9e8`
+- Role: commitment; standing: **agent\_inference**
 - Statement: Preserve, communicate, continue and originate new possibilities together through shared concepts, specialist contributions and multiple views; support autonomous intellectual development within the delegated mandate.
-- Owner attribution: Owner's transcribed selections in the commissioning conversation, recorded in the program document; a repository-recorded assertion, not independent authentication.
+- Owner attribution: Agent paraphrase of the owner's option-letter selections (D with A, B and C; C; yes). The owner's words are the letters; the expanded statement is agent-authored, and the program document says the excerpts are not a typed owner-intent update.
 - Producer: owner-intent-reconstruction
-- Revises: none
+- Revises: intent:60b06dea588ba6a139e4de51
 - Consumes: none
 - Pinned sources:
-  - `docs/generative-intellectual-development-and-cumulative-agency.md` line 11, revision `84d43323381b06ac1665be3e7403b246e23872df`
-    (SHA-256: `58e04b1d705dabd8be9935f24911e6605ea4aac514606641c81d626d82a29a7f`)
+  - `docs/generative-intellectual-development-and-cumulative-agency.md` line 11, revision `c5a1284a3435216f7ab0dfd8fd37bea9f543f14f`
+    (SHA-256: `98994c9b04d7a65fff761100b864f2588db95e353b6a5cde1958a3f944ac7d47`)
     — I agree with D incorporating A, B and C for question 1, C for question 2 and yes for question 3.
-  - `docs/generative-intellectual-development-and-cumulative-agency.md` line 15, revision `84d43323381b06ac1665be3e7403b246e23872df`
-    (SHA-256: `58e04b1d705dabd8be9935f24911e6605ea4aac514606641c81d626d82a29a7f`)
-    — I agree with your recommendations. Please add this to the repo documentation.
+  - `docs/generative-intellectual-development-and-cumulative-agency.md` line 17, revision `c5a1284a3435216f7ab0dfd8fd37bea9f543f14f`
+    (SHA-256: `98994c9b04d7a65fff761100b864f2588db95e353b6a5cde1958a3f944ac7d47`)
+    — They do not constitute a new ADR, a typed owner-intent update, independent authentication of a session or permission to change another repository.
+- Recorded question: Does this sentence accurately state what you chose when you answered 'D incorporating A, B and C for question 1, C for question 2 and yes for question 3'? If not, how would you phrase it?
 
 ### generative-agency
 
@@ -288,10 +289,26 @@ the rendering does not include its own enclosing commit ID.
 
 These questions require owner evidence; no answer is inferred here.
 
-No indexed pending questions.
-
+- `intent:c0dae242587365529357b9e8`: Does this sentence accurately state what you chose when you answered 'D incorporating A, B and C for question 1, C for question 2 and yes for question 3'? If not, how would you phrase it?
 
 ## Historical owner-intent records
+
+### cumulative-intellectual-agency-direction
+
+- Record: `intent:60b06dea588ba6a139e4de51`
+- Role: commitment; standing: **recorded\_ratification**
+- Statement: Preserve, communicate, continue and originate new possibilities together through shared concepts, specialist contributions and multiple views; support autonomous intellectual development within the delegated mandate.
+- Owner attribution: Owner's transcribed selections in the commissioning conversation, recorded in the program document; a repository-recorded assertion, not independent authentication.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned sources:
+  - `docs/generative-intellectual-development-and-cumulative-agency.md` line 11, revision `84d43323381b06ac1665be3e7403b246e23872df`
+    (SHA-256: `58e04b1d705dabd8be9935f24911e6605ea4aac514606641c81d626d82a29a7f`)
+    — I agree with D incorporating A, B and C for question 1, C for question 2 and yes for question 3.
+  - `docs/generative-intellectual-development-and-cumulative-agency.md` line 15, revision `84d43323381b06ac1665be3e7403b246e23872df`
+    (SHA-256: `58e04b1d705dabd8be9935f24911e6605ea4aac514606641c81d626d82a29a7f`)
+    — I agree with your recommendations. Please add this to the repo documentation.
 
 ### generative-ecosystem
 

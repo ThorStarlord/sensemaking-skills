@@ -258,8 +258,8 @@ Prompt for `workflow-planner` or another downstream skill.
 ## 15. Extended analysis
 
 **Optional. Non-blocking.** Ratified as ordinary optional contract fields —
-see [ADR 0024](../../../docs/adr/0024-extended-analysis-field-classification.md)
-and [docs/candidate/architecture-decision.md](../../../docs/candidate/architecture-decision.md)
+see [ADR 0024](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/adr/0024-extended-analysis-field-classification.md)
+and [docs/candidate/architecture-decision.md](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/candidate/architecture-decision.md)
 for the classification and rationale. Leave this section absent entirely if
 you have nothing to add here — `validate-brief.py` never requires it, and
 Sections 1-14 above remain the complete, valid brief on their own.

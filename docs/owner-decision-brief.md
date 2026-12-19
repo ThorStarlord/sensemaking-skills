@@ -29,13 +29,19 @@ What each upstream stage actually decided, what it carries forward, what it deli
 
 **Recorded in repository documents as owner-ratified:**
 
-- Preserve, communicate, continue and originate new possibilities together through shared concepts, specialist contributions and multiple views; support autonomous intellectual development within the delegated mandate.
 - Develop generative intellectual agency as a longer-horizon vision, not evidence of realized mastery.
 - Both the domain and the agent’s attributable intellectual capabilities should develop through consequential work.
 - Keep using-sensemaking as the sole public agent-native controller; specialized Skills retain their responsibilities.
 - Prioritize software product development while retaining a domain-general cognitive core.
 - Maintain adequate source-grounded semantic knowledge under explicit knowledge-edit authority in sustained development without imposing exhaustive per-task ceremony.
 - Develop worthwhile endeavors through sustained strategic and cognitive activity within delegated authority.
+
+**Inferred by an agent - awaiting owner confirmation:**
+
+- Preserve, communicate, continue and originate new possibilities together through shared concepts, specialist contributions and multiple views; support autonomous intellectual development within the delegated mandate.
+  - Question for the owner: Does this sentence accurately state what you chose when you answered 'D incorporating A, B and C for question 1, C for question 2 and yes for question 3'? If not, how would you phrase it?
+
+Open owner questions block treating the inferred items above as decided.
 
 ### Stage 2 - Product Definition - What the product is
 
@@ -186,6 +192,7 @@ For every decision fork: the chosen option, then every option that was set aside
   - Not: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
 - **Real-world evidence of success so far (distinct from unit tests):**
   - The Adaptive Stage-Selection Skill Set was exercised prospectively on the live Sensemaking semantic index after PR \#1422 merged at b6c9885a: the complete adaptive-context query returned four active Forward stages, eight deferred or rejected alternatives with reconsider\_when triggers, eleven current developmental states, no pending owner question and no prior adaptive selection. No recorded trigger was observed. The workflow recorded disposition execute toward verification for Auteur (adaptive\_selection adaptive:25b1af85d411c9c6d579c5f2). The current capability state now records both Skill Sets operational and this change supersedes the stale Adaptive records exposed by fresh-context review. This is one internal prospective exercise demonstrating that typed inputs and a source-pinned selection can be produced; it does not establish selection quality, workflow effectiveness, Auteur validation or beneficiary value. _Limit:_ One internal prospective exercise at this revision; not independent evaluation, Auteur validation, efficacy or beneficiary evidence.
+  - Two live Forward/Adaptive cycles ran on Auteur, external target \#2. In Cycle 1 (Auteur PR \#864, 667572b7) the packaged Forward chain and three fresh-context reviews selected a bounded Studio-to-Project Chapter 1 bridge. In Cycle 2 (Auteur PR \#865, 96b8ec46) the bridge was built; an independent review blocked it on real defects, the repair passed a second review, and Adaptive \#2 selected verification. Auteur hosted CI was not green: five pre-existing baseline issues were reported. _Limit:_ Two agent-run cycles on one external repository, from merged-PR descriptions; no independent beneficiary, comparative-benefit or transfer evidence, and no green-CI claim.
   - Auteur, as external target repository \#2, recorded 14 source-pinned owner\_intent records and a proposed-to-verified continuity state from MISSION.md; the packaged Skill and CLI built, queried and projected them with an empty ratification queue. _Limit:_ One external target validation; source-grounded reconstruction and focused native checks, not independent comparative benefit, human authentication or general transfer.
   - Continuity projection now uses an opt-in complete continuity-context query that returns the full continuity record and relation set beyond the generic 250-record envelope. _Limit:_ Source-inspected implementation and a focused 251-record index test; no production-scale, performance or comparative qualification claim.
   - The fixed Forward Logical-Causal Skill Set and the owner-committed Adaptive Stage-Selection Skill Set are both operational at this revision: Stages 1-5 retain their specialist Skills and typed forward\_stage records with derived\_from causal edges and deterministic stage views; the Adaptive Skill Set adds adaptive\_selection records with five typed dispositions, source-pinned evidence and reconsider\_when triggers, a complete adaptive-context query and a deterministic adaptive-render projection, packaged under using-sensemaking with tests. The earlier 'Adaptive stage selection remains out of scope' gap is closed at the mechanism level. The first prospective exercise, its superseding record and the fresh-context review are recorded separately; no effectiveness, Auteur validation, independent qualification or beneficiary value is established. _Limit:_ Mechanism observation at PR \#1422's merge commit, file-pinned implementation/tests and a hosted-check observation; not pinned test output, independent evaluation, production-scale, Adaptive-selection efficacy, Auteur or beneficiary claim.
@@ -193,6 +200,7 @@ For every decision fork: the chosen option, then every option that was set aside
   - The packaged specialist set now includes the Forward Stage 5 Development Strategy Review; setup-skills installs 70 Skills, including all five Forward stage owners, with explicit invocation and no automatic routing. _Limit:_ Packaged inventory and setup check; no native harness load, automatic routing or comparative quality claim.
 - **Downstream build and verification results recorded against this roadmap:**
   - The Adaptive Stage-Selection Skill Set was exercised prospectively on the live Sensemaking semantic index after PR \#1422 merged at b6c9885a: the complete adaptive-context query returned four active Forward stages, eight deferred or rejected alternatives with reconsider\_when triggers, eleven current developmental states, no pending owner question and no prior adaptive selection. No recorded trigger was observed. The workflow recorded disposition execute toward verification for Auteur (adaptive\_selection adaptive:25b1af85d411c9c6d579c5f2). The current capability state now records both Skill Sets operational and this change supersedes the stale Adaptive records exposed by fresh-context review. This is one internal prospective exercise demonstrating that typed inputs and a source-pinned selection can be produced; it does not establish selection quality, workflow effectiveness, Auteur validation or beneficiary value.
+  - Two live Forward/Adaptive cycles ran on Auteur, external target \#2. In Cycle 1 (Auteur PR \#864, 667572b7) the packaged Forward chain and three fresh-context reviews selected a bounded Studio-to-Project Chapter 1 bridge. In Cycle 2 (Auteur PR \#865, 96b8ec46) the bridge was built; an independent review blocked it on real defects, the repair passed a second review, and Adaptive \#2 selected verification. Auteur hosted CI was not green: five pre-existing baseline issues were reported.
 
 <sub>Traceable record: `stage:b3efc073effc33ae7e4d7501` (identity only; read the text above).</sub>
 
@@ -228,4 +236,6 @@ Each line is a plain choice. Saying nothing keeps the current choice.
   - or Swap Option to "Development roadmap sensemaking only" - sensible if: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
   - or Adjust Priority: name a different next milestone or reorder the roadmap; the agent records it as a new roadmap decision.
 
-No owner question is currently pending in the records.
+### Questions waiting for you
+
+- Does this sentence accurately state what you chose when you answered 'D incorporating A, B and C for question 1, C for question 2 and yes for question 3'? If not, how would you phrase it?

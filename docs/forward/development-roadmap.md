@@ -8,7 +8,7 @@ Original authority prevails; source attribution is not independent authenticatio
 and no record, issue or projection grants action authority.
 Missing records mean not assessed, not absent.
 
-Owner-ratification queue: empty.
+Owner-ratification queue: 1 pending question(s); do not treat pending intent as converged.
 
 This view includes the active layer record, its consumed records and context, linked developmental records and retained alternatives.
 Record IDs, original pinned source revisions and content-addressed evidence identify this view's inputs;
@@ -349,6 +349,25 @@ the rendering does not include its own enclosing commit ID.
   - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 48, immutable file at target revision
     (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
     — the decision basis for the next responsibility is otherwise unchanged.
+
+### auteur-forward-adaptive-live-cycles
+
+- Record: `devstate:dd3a04f6b8839bb7e442477a`
+- Developmental state (evidence; verification); standing: **observed**
+- Statement: Two live Forward/Adaptive cycles ran on Auteur, external target \#2. In Cycle 1 (Auteur PR \#864, 667572b7) the packaged Forward chain and three fresh-context reviews selected a bounded Studio-to-Project Chapter 1 bridge. In Cycle 2 (Auteur PR \#865, 96b8ec46) the bridge was built; an independent review blocked it on real defects, the repair passed a second review, and Adaptive \#2 selected verification. Auteur hosted CI was not green: five pre-existing baseline issues were reported.
+- Effect: Records that the roadmap's next milestone, real product/feature validation on Auteur, was exercised in two bounded cycles, with review catching real defects there.
+- Claim ceiling: Two agent-run cycles on one external repository, from merged-PR descriptions; no independent beneficiary, comparative-benefit or transfer evidence, and no green-CI claim.
+- Consumes: stage:b3efc073effc33ae7e4d7501
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-19-auteur-live-cycles.md` line 5, immutable file at target revision
+    (SHA-256: `ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c`)
+    — Auteur PR \#864 merged as 667572b734353dc288d954b0b3cc78f5ba614b91
+  - `.sensemaking/evidence/2026-12-19-auteur-live-cycles.md` line 7, immutable file at target revision
+    (SHA-256: `ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c`)
+    — Auteur PR \#865 merged as 96b8ec46211d5d658fde9af37175cbb7550d2c9c
+  - `.sensemaking/evidence/2026-12-19-auteur-live-cycles.md` line 9, immutable file at target revision
+    (SHA-256: `ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c`)
+    — The Auteur CI baseline at merge had five pre-existing issues
 
 ### development-roadmap-established
 

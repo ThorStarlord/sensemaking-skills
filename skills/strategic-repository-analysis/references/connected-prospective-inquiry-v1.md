@@ -150,7 +150,7 @@ The relevant distinction is whether the replacement actually has the
 required role, not whether its identifier happens to refer to the same
 prediction. A valid later assessment must still be able to supersede the
 earlier one. See the source-bound
-[assessment-identity workpiece](../../../docs/normal-use/2026-12-02-consequence-depth-assessment-identity.md)
+[assessment-identity workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-02-consequence-depth-assessment-identity.md)
 for the concrete transformation and its limits. This operation is useful
 when interpretation travels across boundaries; it is not a mandatory
 architecture review for a simple consequence question.

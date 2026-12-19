@@ -405,3 +405,48 @@ def test_setup_skills_installs_the_adaptive_contract(tmp_path):
         target / "using-sensemaking" / "SKILL.md"
     ).read_text(encoding="utf-8")
     assert (target / "repository-semantic-steward" / "references" / "continuity.md").is_file()
+
+
+def test_adaptive_selection_successor_may_rename_object(repo, tmp_path):
+    """A Series-era identity need not stick to a Studio-era selection (Auteur #7)."""
+    ref = git(repo, "rev-parse", "HEAD")
+    owner = prepare_pack(repo, ref, [
+        intent("owner-purpose", "purpose", "Develop durable product understanding.",
+               "Owner purpose: durable product understanding."),
+    ])
+    owner_id = owner["claims"][0]["id"]
+    first = prepare_pack(repo, ref, [
+        selection("series-authority-disclosure", "execute", "construction",
+                  "Adaptive execute evidence: architecture and alignment support a bounded construction step.",
+                  [owner_id]),
+    ])
+    first_id = first["claims"][0]["id"]
+    second = prepare_pack(repo, ref, [
+        selection("studio-next-responsibility", "advance-forward", "product-definition",
+                  "Adaptive advance evidence: the guided design holds and the next stage is ready.",
+                  [owner_id], previous_state=first_id),
+    ], previous=first)
+    second_id = second["claims"][-1]["id"]
+    write_pack(repo, "owner-intent.json", owner)
+    write_pack(repo, "adaptive-selections.json", second)
+    commit(repo)
+    ref = git(repo, "rev-parse", "HEAD")
+    db = tmp_path / "index.sqlite"
+    store_snapshot(db, build_knowledge_snapshot(repo, repository=REPOSITORY, target_ref=ref), source_root=repo)
+    payload = query_knowledge(
+        db, repository=REPOSITORY, target_ref=ref, operation="adaptive-context", limit=250, complete=True,
+    )
+    current = payload["adaptive"]["current_selections"]
+    assert [item["object_id"] for item in current] == ["studio-next-responsibility"]
+    assert current[0]["previous_state"] == first_id
+    relations = {(r["subject"], r["predicate"], r["object"]) for r in payload["relations"]}
+    assert (second_id, "supersedes", first_id) in relations
+
+
+def test_adaptive_context_is_a_query_operation_hint():
+    from click.testing import CliRunner
+    from sensemaking_skills.cli import cli
+
+    result = CliRunner().invoke(cli, ["semantic", "adaptive-context"])
+    assert result.exit_code == 2
+    assert "--operation adaptive-context --complete" in result.output

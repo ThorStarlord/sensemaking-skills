@@ -55,6 +55,7 @@ the rendering does not include its own enclosing commit ID.
 ### Current developmental states
 
 - `devstate:dd2d13ae5077958369a74668` — evidence/observed at verification: The Adaptive Stage-Selection Skill Set was exercised prospectively on the live Sensemaking semantic index after PR \#1422 merged at b6c9885a: the complete adaptive-context query returned four active Forward stages, eight deferred or rejected alternatives with reconsider\_when triggers, eleven current developmental states, no pending owner question and no prior adaptive selection. No recorded trigger was observed. The workflow recorded disposition execute toward verification for Auteur (adaptive\_selection adaptive:25b1af85d411c9c6d579c5f2). The current capability state now records both Skill Sets operational and this change supersedes the stale Adaptive records exposed by fresh-context review. This is one internal prospective exercise demonstrating that typed inputs and a source-pinned selection can be produced; it does not establish selection quality, workflow effectiveness, Auteur validation or beneficiary value.
+- `devstate:dd3a04f6b8839bb7e442477a` — evidence/observed at verification: Two live Forward/Adaptive cycles ran on Auteur, external target \#2. In Cycle 1 (Auteur PR \#864, 667572b7) the packaged Forward chain and three fresh-context reviews selected a bounded Studio-to-Project Chapter 1 bridge. In Cycle 2 (Auteur PR \#865, 96b8ec46) the bridge was built; an independent review blocked it on real defects, the repair passed a second review, and Adaptive \#2 selected verification. Auteur hosted CI was not green: five pre-existing baseline issues were reported.
 - `devstate:4d730236f7c925a6251978c8` — evidence/verified at verification: Auteur, as external target repository \#2, recorded 14 source-pinned owner\_intent records and a proposed-to-verified continuity state from MISSION.md; the packaged Skill and CLI built, queried and projected them with an empty ratification queue.
 - `devstate:b3d469c3de20f90bea6835bf` — risk/verified at verification: Continuity projection now uses an opt-in complete continuity-context query that returns the full continuity record and relation set beyond the generic 250-record envelope.
 - `devstate:b65a9e868636165c069919e7` — capability/reviewed at review: The Forward development roadmap is established at this revision for the next bounded sequence after the Adaptive Stage-Selection Skill Set was built and exercised: perform real product/feature validation on Auteur as external target \#2. The fixed Forward chain and the Adaptive selector are two complementary competencies under one controller. Auteur validation has not been performed; beneficiary value, independent confirmation and broader qualification remain open.
@@ -97,7 +98,7 @@ the rendering does not include its own enclosing commit ID.
 
 ### Pending owner questions
 
-No indexed pending owner question.
+- `intent:c0dae242587365529357b9e8`: Does this sentence accurately state what you chose when you answered 'D incorporating A, B and C for question 1, C for question 2 and yes for question 3'? If not, how would you phrase it?
 
 ## Historical adaptive selections
 

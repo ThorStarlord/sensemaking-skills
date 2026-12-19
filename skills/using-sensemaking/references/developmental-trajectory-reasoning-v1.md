@@ -1,6 +1,6 @@
 # Developmental Trajectory Reasoning (DTR) v1
 
-**Role:** first-class intellectual capability within the existing using-sensemaking controller and Long-Horizon Adaptive Strategic Development. DTR discovers, understands, evaluates, cultivates and adapts possible developmental trajectories through which present actions transform the conditions for future value creation. It is not a planner, roadmap, separate ontology runtime, fixed workflow or permission grant. Its [explicit conceptual ontology](../../../docs/semantic-architecture/developmental-trajectory-reasoning-ontology.md) defines the semantic roles and relationship boundaries within the existing layered ontology; this portable method remains usable without the framework docs.
+**Role:** first-class intellectual capability within the existing using-sensemaking controller and Long-Horizon Adaptive Strategic Development. DTR discovers, understands, evaluates, cultivates and adapts possible developmental trajectories through which present actions transform the conditions for future value creation. It is not a planner, roadmap, separate ontology runtime, fixed workflow or permission grant. Its [explicit conceptual ontology](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/developmental-trajectory-reasoning-ontology.md) defines the semantic roles and relationship boundaries within the existing layered ontology; this portable method remains usable without the framework docs.
 
 ## When it changes a decision
 
@@ -158,7 +158,7 @@ service state rather than extend the historical record or introduce a
 second world-state authority. A genuinely enduring new choice outside
 all existing authorities would warrant a different inquiry. Reopen the
 question, not automatically the earlier mechanism. See the optional
-[worked source-grounded example](../../../docs/normal-use/2026-12-11-civic-capability-inheritance.md).
+[worked source-grounded example](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-11-civic-capability-inheritance.md).
 
 ## Retain a useful landscape with existing surfaces
 
@@ -240,7 +240,7 @@ intended beneficiary activity worthwhile or realized. Do not treat all
 later opportunities as newly enabled by the latest construction.
 
 Use the actual prior/current condition and the direct or substitutable
-route to discriminate. In [Sensemaking's cumulative developmental consultation](../../../docs/normal-use/2026-12-11-consequence-centered-development.md),
+route to discriminate. In [Sensemaking's cumulative developmental consultation](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-11-consequence-centered-development.md),
 direct source reading could support critique of earlier JSON arguments
 before explicit historical JSON capture existed. The latter changes access
 for a constrained recipient who needs those exact originals; it does not

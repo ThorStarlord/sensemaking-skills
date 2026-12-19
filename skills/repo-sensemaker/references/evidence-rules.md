@@ -77,5 +77,5 @@ If unsure, default to **investigative** — a downstream skill can transform inv
 
 - [Repository Sensemaking Brief Template](repo-analysis-template.md) — Section 7 (Evidence)
 - [Semantic reasoning alignment](semantic-reasoning-alignment.md) — Phase 9 observation/claim/currentness discipline
-- [Reasoning Model](../../../docs/semantic-architecture/reasoning-model.md) — repository-wide semantic lifecycle
+- [Reasoning Model](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/reasoning-model.md) — repository-wide semantic lifecycle
 - [Artifact Contracts: repository_sensemaking_brief](../../workflow-planner/references/artifact-contracts.yaml) — Consumer requirements

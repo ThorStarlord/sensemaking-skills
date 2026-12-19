@@ -205,3 +205,5 @@ Under G2/G3/G4 and P8, the [reflexive design and alignment workpiece](normal-use
 ## Generative intellectual development and cumulative agency (2026-12-19)
 
 Open direction under ADR 0038. [Develop specialist expertise through consequential practice](generative-intellectual-development-and-cumulative-agency.md) and use receiving evidence to improve it. The recovery mechanism in PR #1424 is an initial contribution. The [practice-resource record](normal-use/2026-12-19-generative-intellectual-development-practice.md) now provides developed-practice references for the six Forward specialists, shared transformation expertise and heterogeneous continuity guidance. Broader competency, later-agent benefit and transfer remain open.
+
+**2026-12-19 — Auteur live cycles:** two Forward/Adaptive cycles ran on Auteur ([note](normal-use/2026-12-19-auteur-live-validation-cycles.md); Auteur PRs #864 `667572b7` and #865 `96b8ec46`), and the friction they exposed was fixed here. Current Forward state remains the generated [owner decision brief](owner-decision-brief.md) and [Forward views](forward/development-roadmap.md); this narrative keeps no parallel roadmap.

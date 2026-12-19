@@ -1221,3 +1221,48 @@ def setup_skills(
         scope=scope,
         project_root=project_root,
     )
+
+
+def check_skill_compatibility(
+    *,
+    target: str,
+    scope: str,
+    skills_dir: str | None,
+    project_root: str | Path | None,
+    skills: Tuple[str, ...] = ("using-sensemaking",),
+) -> dict:
+    """Compare installed Skill trees with the Skill source of the running CLI.
+
+    Package versions do not change between development commits, so the check
+    compares tree digests: an installed Skill whose bytes differ from the
+    running CLI's own copy was produced by a different CLI revision, and its
+    instructions may call commands or flags this CLI does not have (or the
+    reverse). Nothing is modified.
+    """
+    source_dir = get_package_skills_dir()
+    results = []
+    for label, root in _resolve_destinations(
+        target=target, scope=scope, skills_dir=skills_dir, project_root=project_root,
+    ):
+        entries, problem = load_install_record(root)
+        for name in skills:
+            installed = root / name
+            entry = entries.get(name, {})
+            if not installed.is_dir() or _is_link_like(installed):
+                state = "missing"
+            else:
+                theirs = _skill_tree_fingerprint(installed)
+                ours = _skill_tree_fingerprint(source_dir / name)
+                state = "compatible" if theirs and theirs == ours else "skewed"
+            results.append({
+                "destination": label, "root": str(root), "skill": name, "state": state,
+                "installed_from_commit": entry.get("source_commit"),
+                "installed_package_version": entry.get("package_version"),
+                "install_record_problem": problem,
+            })
+    return {
+        "cli_package_version": __version__,
+        "cli_skill_source": str(source_dir),
+        "results": results,
+        "compatible": all(r["state"] == "compatible" for r in results),
+    }
