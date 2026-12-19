@@ -439,6 +439,41 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             "output": str(output_path), "semantic_truth_established": False, "action_authorized": False,
         }, output_json=True)
 
+    @semantic_group.command(name="adaptive-render")
+    @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--repository", "repository_id", required=True)
+    @click.option("--target-ref", required=True, help="Exact indexed Git revision")
+    @click.option("--output", "output_path", required=True, type=click.Path(dir_okay=False, path_type=Path))
+    @click.option("--check", is_flag=True, help="Refuse missing or different output; never write")
+    def semantic_adaptive_render(
+        db_path: Path, repository_id: str, target_ref: str, output_path: Path, check: bool,
+    ) -> None:
+        """Render or check a Markdown view of Adaptive selections and selection inputs."""
+        from .semantic_architecture.adaptive_selection import project_adaptive_view
+
+        try:
+            if (output_path.suffix.lower() != ".md" or output_path.is_symlink()
+                    or (output_path.exists() and not output_path.is_file())):
+                raise ValueError("projection output must be a regular Markdown file")
+            parts = output_path.resolve().parts
+            if any(parts[i:i + 2] == (".sensemaking", "knowledge") for i in range(len(parts) - 1)):
+                raise ValueError("projection output must not be inside reviewed knowledge")
+            rendered = project_adaptive_view(
+                db_path, repository=repository_id, target_ref=target_ref,
+            ).encode("utf-8")
+            if check:
+                if not output_path.is_file() or output_path.read_bytes() != rendered:
+                    raise ValueError("adaptive selection projection is missing or out of date")
+            else:
+                output_path.write_bytes(rendered)
+        except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit({
+            "code": "SEMANTIC_ADAPTIVE_PROJECTION_CURRENT" if check else "SEMANTIC_ADAPTIVE_PROJECTION_RENDERED",
+            "repository": repository_id, "target_ref": target_ref,
+            "output": str(output_path), "semantic_truth_established": False, "action_authorized": False,
+        }, output_json=True)
+
     @semantic_group.command(name="knowledge-query")
     @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
     @click.option("--repository", "repository_id", required=True)
@@ -446,7 +481,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--operation", required=True,
                   type=click.Choice(["snapshot", "search", "explain", "impact", "why", "contradictions", "history", "changes",
                                      "workspace-impact", "rules-for", "term", "orientation-summary", "product-outline",
-                                     "possibility-ecology", "context-for", "continuity-context"]))
+                                     "possibility-ecology", "context-for", "continuity-context", "adaptive-context"]))
     @click.option("--subject", default=None,
                   help="Exact claim id; literal search text (search); one repository-relative "
                        "file path (rules-for, context-for); literal term (term); goal, "
@@ -472,7 +507,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Include goal-linked possible futures in product-outline only")
     @click.option("--limit", type=click.IntRange(1, 250), default=50)
     @click.option("--complete", is_flag=True,
-                  help="For continuity-context only: return every continuity record without the 250-record envelope bound")
+                  help="For continuity-context and adaptive-context: return every continuity record without the 250-record envelope bound")
     @click.option("--depth", type=click.IntRange(0, 4), default=2)
     @click.option("--json", "output_json", is_flag=True)
     def semantic_knowledge_query(
@@ -490,8 +525,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         try:
             if include_candidates and operation != "product-outline":
                 raise ValueError("--include-candidates is supported only for product-outline")
-            if complete and operation != "continuity-context":
-                raise ValueError("--complete is supported only for continuity-context")
+            if complete and operation not in {"continuity-context", "adaptive-context"}:
+                raise ValueError("--complete is supported only for continuity-context and adaptive-context")
             if path_subjects:
                 if include_lesson_context:
                     raise ValueError("--include-lesson-context cannot be used with multi-path context")

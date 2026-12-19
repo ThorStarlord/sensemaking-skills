@@ -31,6 +31,14 @@ STAGES = {"understanding", "design", "build", "verification", "review", "reconci
 STATE_STANDING = {"proposed", "observed", "verified", "reviewed", "blocked", "unassessed"}
 FORWARD_STAGES = {"product-definition", "product-design", "product-architecture", "development-roadmap"}
 FORWARD_STANDING = {"active", "deferred", "rejected"}
+ADAPTIVE_DISPOSITIONS = {
+    "advance-forward", "execute", "reconsider-alternative", "return-upstream", "owner-question",
+}
+ADAPTIVE_TARGETS = {
+    "owner-intent", "product-definition", "product-design", "product-architecture",
+    "development-roadmap", "construction", "verification",
+}
+ADAPTIVE_STANDING = {"selected"}
 SHA = re.compile(r"[0-9a-f]{40}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 IDENTITY = re.compile(r"[a-z][a-z0-9-]{1,70}")
@@ -112,6 +120,9 @@ def validate_profile(kind, status, authority, attrs, refs, identifier):
     elif p.get("record_type") == "forward_stage":
         specific = {"stage", "effect", "claim_ceiling", "previous_state",
                     "alternative_to", "reconsider_when"}
+    elif p.get("record_type") == "adaptive_selection":
+        specific = {"disposition", "target", "alternative_ref", "effect", "claim_ceiling",
+                    "previous_state", "reconsider_when"}
     else:
         raise ValueError(f"unknown continuity record type: {identifier}")
     if set(p) != common | specific:
@@ -179,6 +190,28 @@ def validate_profile(kind, status, authority, attrs, refs, identifier):
                     or (p["previous_state"] is not None and not _nonempty(p["previous_state"]))
                     or p["alternative_to"] not in p["consumes"]):
                 raise ValueError(f"invalid forward stage alternative: {identifier}")
+    elif p["record_type"] == "adaptive_selection":
+        forward_targets = {"product-definition", "product-design",
+                           "product-architecture", "development-roadmap"}
+        disposition = p["disposition"]
+        target = p["target"]
+        if (kind != "decision" or status != "declared" or authority != "delegated"
+                or p["standing"] not in ADAPTIVE_STANDING
+                or disposition not in ADAPTIVE_DISPOSITIONS
+                or target not in ADAPTIVE_TARGETS
+                or not _nonempty(p["effect"]) or not _nonempty(p["claim_ceiling"])
+                or not _nonempty(p["reconsider_when"]) or not p["consumes"]
+                or (p["previous_state"] is not None and not _nonempty(p["previous_state"]))
+                or (disposition == "advance-forward" and target not in forward_targets)
+                or (disposition == "return-upstream"
+                    and target not in {"product-definition", "product-design", "product-architecture"})
+                or (disposition == "execute" and target not in {"construction", "verification"})
+                or (disposition == "reconsider-alternative" and target not in forward_targets)
+                or (disposition == "reconsider-alternative"
+                    and (not _nonempty(p["alternative_ref"])
+                         or p["alternative_ref"] not in p["consumes"]))
+                or (disposition != "reconsider-alternative" and p["alternative_ref"] is not None)):
+            raise ValueError(f"invalid adaptive selection: {identifier}")
     else:
         raise ValueError(f"unknown continuity record type: {identifier}")
 
@@ -300,7 +333,8 @@ def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = N
             for source in profile["sources"]
         ]
         # Identity includes meaning, provenance, standing, producer and predecessors.
-        prefix = {"owner_intent": "intent", "forward_stage": "stage"}.get(profile["record_type"], "devstate")
+        prefix = {"owner_intent": "intent", "forward_stage": "stage",
+                  "adaptive_selection": "adaptive"}.get(profile["record_type"], "devstate")
         identifier = stable_id(prefix, json.dumps(profile, sort_keys=True), statement)
         if profile["record_type"] == "owner_intent":
             kind = INTENT_KINDS[profile["role"]]
@@ -310,6 +344,8 @@ def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = N
                 kind, status, authority = "decision", "declared", "delegated"
             else:
                 kind, status, authority = "alternative", "hypothetical", "hypothesis"
+        elif profile["record_type"] == "adaptive_selection":
+            kind, status, authority = "decision", "declared", "delegated"
         else:
             kind = "lifecycle_state"
             status = "observed" if profile["standing"] in {"observed", "verified", "reviewed"} else "hypothetical"

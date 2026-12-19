@@ -48,6 +48,8 @@ def _label(claim: dict) -> str:
         return "Owner intent"
     if profile["record_type"] == "developmental_state":
         return f"Developmental state ({profile['dimension']}; {profile['stage']})"
+    if profile["record_type"] == "adaptive_selection":
+        return f"Adaptive selection ({profile['disposition']} -> {profile['target']})"
     return f"Forward stage: {profile['stage']}"
 
 
@@ -60,6 +62,8 @@ def _rank(claim: dict) -> tuple:
     if profile["record_type"] == "developmental_state":
         dimension_rank = {"adequacy": 3, "architecture": 4}.get(profile["dimension"], 6)
         return (dimension_rank, 1, profile["object_id"], claim["id"])
+    if profile["record_type"] == "adaptive_selection":
+        return (8, 2, profile["object_id"], claim["id"])
     return (9, 2, claim["id"], claim["id"])
 
 
