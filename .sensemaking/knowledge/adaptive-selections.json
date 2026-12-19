@@ -1,0 +1,507 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "adaptive:5e05fbf114650de4109deed8",
+      "kind": "decision",
+      "statement": "Prospective adaptive selection after the owner-committed Adaptive Stage-Selection Skill Set was built and this exercise was run: all four Forward stages are current and active, the current architecture, design and adequacy/alignment findings remain current, no deferred alternative's reconsider_when condition is observed, and no owner question is pending or needed. The owner's current direct statement sets the next milestone priority as real product/feature validation on Auteur after building and exercising Adaptive. The warranted next responsibility is therefore verification: validate the integrated product and Forward chain on Auteur as external target #2. This selection authorizes no other work, claims no effectiveness and does not itself validate Auteur.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:76",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:75"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "next-warranted-responsibility",
+          "record_type": "adaptive_selection",
+          "standing": "selected",
+          "disposition": "execute",
+          "target": "verification",
+          "alternative_ref": null,
+          "producer": "using-sensemaking",
+          "consumes": [
+            "intent:dfa2d49fcab5c57e92c74b95",
+            "intent:7174d90c5934d13681be3244",
+            "intent:b8fb9060eeb1ee295921ba7d",
+            "stage:0040a69c580c299d4f6b0689",
+            "stage:0d71f3efaa0c38da5b3086e4",
+            "stage:1cffda7467a9ba1e52eeb0bc",
+            "stage:e9520ae3c746946efda8c958",
+            "devstate:66fbf6f4e8fb191a3c3fd295",
+            "devstate:cc234e7595a4d4b6cd099a87",
+            "devstate:46b7cdce7900eeeb269b0a34"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on `Auteur`.",
+              "line": 13,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "The Adaptive Stage-Selection Skill Set (inspecting real `devstate`, evidence, and `reconsider_when` conditions to choose which development stage responsibility is warranted now).",
+              "line": 11,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "revision": "b6c9885a41cbec4e1021ded2619ff967016d9a8c",
+              "path": "skills/using-sensemaking/references/adaptive-stage-selection-v1.md",
+              "quote": "## Dispositions",
+              "line": 28,
+              "sha256": "53c2722ae4dc6e288ce9a7a6ac08fa0b9f69cd77a55510cad608735f6ff21c76"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md",
+              "quote": "the warranted next responsibility is **execute / verification**:",
+              "line": 76,
+              "content_sha256": "68e0a715e0ad325dc92abf339ec1d19f460a84f64720c9baffbd37e32a4ec825"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md",
+              "quote": "With the build complete and this exercise",
+              "line": 75,
+              "content_sha256": "68e0a715e0ad325dc92abf339ec1d19f460a84f64720c9baffbd37e32a4ec825"
+            }
+          ],
+          "effect": "Records the first prospective Adaptive decision: execute verification on Auteur as the next warranted responsibility.",
+          "claim_ceiling": "Declared delegated selection over the complete typed inputs at the recorded revision; not owner ratification, implementation authorization, effectiveness or beneficiary evidence.",
+          "previous_state": null,
+          "reconsider_when": "Reconsider when Auteur validation evidence is returned or blocked, when any persisted alternative's reconsider_when condition is met, when an owner intent changes the next milestone, or when new build/usage evidence contradicts the current architecture or adequacy findings."
+        }
+      }
+    },
+    {
+      "id": "adaptive:25b1af85d411c9c6d579c5f2",
+      "kind": "decision",
+      "statement": "Prospective adaptive selection after the owner-committed Adaptive Stage-Selection Skill Set was built and this exercise was run: all four Forward stages are current and active, the current architecture, design and adequacy/alignment findings remain current, no deferred alternative's reconsider_when condition is observed, and no owner question is pending or needed. The owner's current direct statement sets the next milestone priority as real product/feature validation on Auteur after building and exercising Adaptive. The warranted next responsibility is therefore verification: validate the integrated product and Forward chain on Auteur as external target #2. This selection authorizes no more than that verification, claims no effectiveness and does not itself validate Auteur.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "next-warranted-responsibility",
+          "record_type": "adaptive_selection",
+          "standing": "selected",
+          "disposition": "execute",
+          "target": "verification",
+          "alternative_ref": null,
+          "producer": "using-sensemaking",
+          "consumes": [
+            "intent:dfa2d49fcab5c57e92c74b95",
+            "intent:7174d90c5934d13681be3244",
+            "intent:b8fb9060eeb1ee295921ba7d",
+            "stage:0040a69c580c299d4f6b0689",
+            "stage:cfc758118da710bdfcec5c53",
+            "stage:8fdc561ba8f3d09b808cefb1",
+            "stage:b3efc073effc33ae7e4d7501",
+            "devstate:916049fe3ccbb920b1bdf5e1",
+            "devstate:e30f0288a1d294f0baedda39",
+            "devstate:44906f67feff09ecf188cd62",
+            "devstate:9df7ba4f32c5b4e140df71bb"
+          ],
+          "effect": "Records the first prospective Adaptive decision: execute verification on Auteur as the next warranted responsibility.",
+          "claim_ceiling": "Declared delegated selection over the complete typed inputs at the recorded revision; not owner ratification, implementation authorization, effectiveness or beneficiary evidence.",
+          "previous_state": "adaptive:5e05fbf114650de4109deed8",
+          "reconsider_when": "Reconsider when Auteur validation evidence is returned or blocked, when any persisted alternative's reconsider_when condition is met, when an owner intent changes the next milestone, or when new build/usage evidence contradicts the current architecture or adequacy findings.",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on `Auteur`.",
+              "line": 13,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "The Adaptive Stage-Selection Skill Set (inspecting real `devstate`, evidence, and `reconsider_when` conditions to choose which development stage responsibility is warranted now).",
+              "line": 11,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "revision": "b6c9885a41cbec4e1021ded2619ff967016d9a8c",
+              "path": "skills/using-sensemaking/references/adaptive-stage-selection-v1.md",
+              "quote": "## Dispositions",
+              "line": 28,
+              "sha256": "53c2722ae4dc6e288ce9a7a6ac08fa0b9f69cd77a55510cad608735f6ff21c76"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md",
+              "quote": "The selection authorizes no more than",
+              "line": 10,
+              "content_sha256": "41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md",
+              "quote": "the decision basis for the next responsibility is otherwise unchanged.",
+              "line": 48,
+              "content_sha256": "41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md",
+              "quote": "No recorded trigger was observed.",
+              "line": 46,
+              "content_sha256": "41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:ee55ff29eb94dc20a37c83d1",
+      "subject": "adaptive:5e05fbf114650de4109deed8",
+      "predicate": "references",
+      "object": "intent:dfa2d49fcab5c57e92c74b95",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:76",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:75"
+      ]
+    },
+    {
+      "id": "continuity-edge:7e683ce349f78879bcf2bb93",
+      "subject": "adaptive:5e05fbf114650de4109deed8",
+      "predicate": "references",
+      "object": "intent:7174d90c5934d13681be3244",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:76",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:75"
+      ]
+    },
+    {
+      "id": "continuity-edge:1e8fdbe851e8b8a0452aadf5",
+      "subject": "adaptive:5e05fbf114650de4109deed8",
+      "predicate": "references",
+      "object": "intent:b8fb9060eeb1ee295921ba7d",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:76",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:75"
+      ]
+    },
+    {
+      "id": "continuity-edge:deb981e694ef83f728ec00b2",
+      "subject": "adaptive:5e05fbf114650de4109deed8",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:76",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:75"
+      ]
+    },
+    {
+      "id": "continuity-edge:be070cbe09a6c237ba2e5ca1",
+      "subject": "adaptive:5e05fbf114650de4109deed8",
+      "predicate": "references",
+      "object": "stage:0d71f3efaa0c38da5b3086e4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:76",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:75"
+      ]
+    },
+    {
+      "id": "continuity-edge:84f8ea1b14b53bc5e3bfef78",
+      "subject": "adaptive:5e05fbf114650de4109deed8",
+      "predicate": "references",
+      "object": "stage:1cffda7467a9ba1e52eeb0bc",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:76",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:75"
+      ]
+    },
+    {
+      "id": "continuity-edge:30675bec2ea26a49f93738e8",
+      "subject": "adaptive:5e05fbf114650de4109deed8",
+      "predicate": "references",
+      "object": "stage:e9520ae3c746946efda8c958",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:76",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:75"
+      ]
+    },
+    {
+      "id": "continuity-edge:c1c8614139d0563aba2aabcb",
+      "subject": "adaptive:5e05fbf114650de4109deed8",
+      "predicate": "references",
+      "object": "devstate:66fbf6f4e8fb191a3c3fd295",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:76",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:75"
+      ]
+    },
+    {
+      "id": "continuity-edge:98932e94ee4b11046d439da2",
+      "subject": "adaptive:5e05fbf114650de4109deed8",
+      "predicate": "references",
+      "object": "devstate:cc234e7595a4d4b6cd099a87",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:76",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:75"
+      ]
+    },
+    {
+      "id": "continuity-edge:ce1da45c222e6fb39965e894",
+      "subject": "adaptive:5e05fbf114650de4109deed8",
+      "predicate": "references",
+      "object": "devstate:46b7cdce7900eeeb269b0a34",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:76",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:75"
+      ]
+    },
+    {
+      "id": "continuity-edge:1330babea540b5eaa05f2470",
+      "subject": "adaptive:25b1af85d411c9c6d579c5f2",
+      "predicate": "references",
+      "object": "intent:dfa2d49fcab5c57e92c74b95",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:6221b1f511156a12a8abce52",
+      "subject": "adaptive:25b1af85d411c9c6d579c5f2",
+      "predicate": "references",
+      "object": "intent:7174d90c5934d13681be3244",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:082ee6e22abe0acb22f89093",
+      "subject": "adaptive:25b1af85d411c9c6d579c5f2",
+      "predicate": "references",
+      "object": "intent:b8fb9060eeb1ee295921ba7d",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:ba9ffbcae51be68a8481dbd2",
+      "subject": "adaptive:25b1af85d411c9c6d579c5f2",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:a13300cc891fb878796c35a2",
+      "subject": "adaptive:25b1af85d411c9c6d579c5f2",
+      "predicate": "references",
+      "object": "stage:cfc758118da710bdfcec5c53",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:199263705dceb564e177dfc8",
+      "subject": "adaptive:25b1af85d411c9c6d579c5f2",
+      "predicate": "references",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:77e428744f50d2794653e293",
+      "subject": "adaptive:25b1af85d411c9c6d579c5f2",
+      "predicate": "references",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:f4fccb9b94b7e5e5eac2e388",
+      "subject": "adaptive:25b1af85d411c9c6d579c5f2",
+      "predicate": "references",
+      "object": "devstate:916049fe3ccbb920b1bdf5e1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:0418e0b11f1033bdc3e1282a",
+      "subject": "adaptive:25b1af85d411c9c6d579c5f2",
+      "predicate": "references",
+      "object": "devstate:e30f0288a1d294f0baedda39",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:42a71de5b7ad140e302f1e85",
+      "subject": "adaptive:25b1af85d411c9c6d579c5f2",
+      "predicate": "references",
+      "object": "devstate:44906f67feff09ecf188cd62",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:ba8c333054d313752cb9b6eb",
+      "subject": "adaptive:25b1af85d411c9c6d579c5f2",
+      "predicate": "references",
+      "object": "devstate:9df7ba4f32c5b4e140df71bb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:7d0cefe2e21390c52525ff2c",
+      "subject": "adaptive:25b1af85d411c9c6d579c5f2",
+      "predicate": "supersedes",
+      "object": "adaptive:5e05fbf114650de4109deed8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:10",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:48",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46"
+      ]
+    }
+  ]
+}

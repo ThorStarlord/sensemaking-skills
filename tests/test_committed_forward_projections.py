@@ -7,6 +7,7 @@ from pathlib import Path
 
 from sensemaking_skills.semantic_architecture.continuity import verify_pins
 from sensemaking_skills.semantic_architecture.continuity_projection import render_owner_intent
+from sensemaking_skills.semantic_architecture.adaptive_selection import render_adaptive_view
 from sensemaking_skills.semantic_architecture.forward_projection import render_forward_view
 from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
 from sensemaking_skills.semantic_architecture.knowledge_store import query_knowledge, store_snapshot
@@ -40,6 +41,27 @@ def test_committed_forward_chain_and_projections(tmp_path):
         expected = (ROOT / "docs/forward" / f"{stage}.md").read_text(encoding="utf-8")
         assert render_forward_view(payload, stage) == expected
     assert render_owner_intent(payload) == (ROOT / "docs/living-owner-intent.md").read_text(encoding="utf-8")
+
+    adaptive = query_knowledge(
+        db, repository=REPOSITORY, target_ref=ref,
+        operation="adaptive-context", limit=250, complete=True,
+    )
+    assert adaptive["truncated"] is False
+    assert render_adaptive_view(adaptive) == (
+        ROOT / "docs/adaptive-stage-selection.md"
+    ).read_text(encoding="utf-8")
+    adaptive_current = set(adaptive["continuity"]["current_ids"])
+    selections = [
+        claim for claim in adaptive["claims"]
+        if claim["id"] in adaptive_current
+        and claim["attributes"].get("continuity_v1", {}).get("record_type") == "adaptive_selection"
+    ]
+    assert any(
+        claim["attributes"]["continuity_v1"]["object_id"] == "next-warranted-responsibility"
+        and claim["attributes"]["continuity_v1"]["disposition"] == "execute"
+        and claim["attributes"]["continuity_v1"]["target"] == "verification"
+        for claim in selections
+    )
 
     current = set(payload["continuity"]["current_ids"])
     reviews = [

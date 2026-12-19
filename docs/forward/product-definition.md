@@ -242,15 +242,6 @@ the rendering does not include its own enclosing commit ID.
 - Previous state: devstate:c210a56ed4c5f4981ad90b7b
 - Consumes: devstate:c210a56ed4c5f4981ad90b7b
 
-### forward-skill-set
-
-- Record: `devstate:4eb3c9addd74ebc1e5d5ee57`
-- Developmental state (capability; verification); standing: **verified**
-- Statement: The fixed Forward Logical-Causal Skill Set is operational at this revision: Stages 1-5 have responsible Skills, continuity\_v1 supports forward\_stage records with derived\_from causal edges and deferred/rejected alternatives, and forward-render generates deterministic stage views. Adaptive stage selection remains out of scope.
-- Effect: The controller can execute the fixed forward contract with typed cross-stage provenance and deterministic views; it cannot yet choose or adapt stage order.
-- Claim ceiling: Source-inspected schema, CLI, tests and packaging at this revision; no independent comparison, production-scale or Adaptive selection claim.
-- Consumes: intent:46586757da01e125aa8d75c0, intent:379b3d86205081fa985890d7, intent:23716c1f1673209c96d64755
-
 ### intent-projection
 
 - Record: `devstate:3d38dcea1db7eb55731d8648`
@@ -265,12 +256,12 @@ the rendering does not include its own enclosing commit ID.
 
 ### product-definition-established
 
-- Record: `devstate:740b6c0eaf5d3cce596d079d`
+- Record: `devstate:916049fe3ccbb920b1bdf5e1`
 - Developmental state (capability; review); standing: **reviewed**
-- Statement: The product definition is established at this revision as the integrated system of portable Skills working together with the ontology-grounded typed semantic store and continuity projections, comprising two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set and the intended Adaptive Stage-Selection Skill Set. A Skill-only or no-CLI mode is a graceful fallback. The Adaptive Stage-Selection Skill Set is not yet constructed; no implementation, qualification or beneficiary-benefit claim is made.
+- Statement: The product definition is established at this revision as the integrated system of portable Skills working together with the ontology-grounded typed semantic store and continuity projections, comprising two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set and the Adaptive Stage-Selection Skill Set. A Skill-only or no-CLI mode is a graceful fallback. The Adaptive Stage-Selection Skill Set is now realized at the mechanism level, with adaptive\_selection records, an adaptive-context query and an adaptive-render projection; the first prospective exercise is recorded separately. No implementation qualification or beneficiary-benefit claim is made.
 - Effect: Carries the corrected integrated-product definition into the design stage and preserves the prior definition as history.
 - Claim ceiling: Definition-stage state at this revision; not implementation, qualification or benefit claim.
-- Previous state: devstate:e02d53f3beaee14c392ae6b8
+- Previous state: devstate:740b6c0eaf5d3cce596d079d
 - Consumes: stage:0040a69c580c299d4f6b0689
 - Pinned sources:
   - `skills/using-sensemaking/SKILL.md` line 8, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
@@ -288,6 +279,15 @@ the rendering does not include its own enclosing commit ID.
   - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 9, immutable file at target revision
     (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
     — The system explicitly comprises two complementary competencies under the single public controller (\`using-sensemaking\`):
+  - `skills/using-sensemaking/references/adaptive-stage-selection-v1.md` line 28, revision `b6c9885a41cbec4e1021ded2619ff967016d9a8c`
+    (SHA-256: `53c2722ae4dc6e288ce9a7a6ac08fa0b9f69cd77a55510cad608735f6ff21c76`)
+    — \#\# Dispositions
+  - `tests/test_adaptive_stage_selection.py` line 255, revision `b6c9885a41cbec4e1021ded2619ff967016d9a8c`
+    (SHA-256: `2c8960d3e2155b0dc6754f6e05d0ec655d41dcdbe3fc919fe841944fcf46e366`)
+    — def test\_adaptive\_context\_exposes\_all\_dispositions\_and\_inputs(repo, tmp\_path):
+  - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 10, immutable file at target revision
+    (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
+    — The selection authorizes no more than
 
 ## Deferred or rejected alternatives
 

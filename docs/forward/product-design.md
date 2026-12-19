@@ -18,13 +18,13 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-product-design
 
-- Record: `stage:0d71f3efaa0c38da5b3086e4`
+- Record: `stage:cfc758118da710bdfcec5c53`
 - Forward stage: product-design; standing: **active**
 - Statement: A maintainer or coding agent explicitly commissioning the Forward sequence can inspect a compact source-pinned chain and see what the product is, what design and architecture were chosen, which alternatives remain live and what would reopen them, and what the next bounded step is. The product is experienced as an integrated system: the portable Skills work together with the typed semantic store and its deterministic continuity projections, and a target without a CLI or index still uses the Skills directly as a graceful fallback. A later agent can recover the same chain without the conversation, inspect original sources, and correct or stop a stage. Ordinary repository work remains direct source reading and lightweight guidance; the Forward chain is used only for an explicit commission. The experience must also hold for a changed case: a target without a CLI or index uses the portable Skills directly; pending owner intent remains visible rather than settled; a missing source or failed review blocks or qualifies the relevant claim; and a returned or rejected stage leaves its typed alternative and reconsideration trigger intact. The second complementary competency, the Adaptive Stage-Selection Skill Set, uses the same typed records, evidence and reconsider\_when conditions to choose which development stage responsibility is warranted now: continue a Forward stage, execute or verify construction, reconsider a deferred alternative, return upstream, or ask the owner a plain-language question. Stage records remain agent-delegated decisions; the owner can inspect and correct them, but this design does not encode a per-stage owner-ratification gate.
 - Effect: Defines the intended integrated owner/agent experience, ordinary practice, changed cases, two complementary Skill Sets, delegated correction boundary and review requirement.
 - Claim ceiling: Design choice; no adequacy, implementation, owner-ratification or comparative benefit claim.
-- Previous state: stage:a2ec04a66081b9bd5f3b4263
-- Consumes: stage:0040a69c580c299d4f6b0689, devstate:740b6c0eaf5d3cce596d079d
+- Previous state: stage:0d71f3efaa0c38da5b3086e4
+- Consumes: stage:0040a69c580c299d4f6b0689, devstate:916049fe3ccbb920b1bdf5e1
 - Pinned sources:
   - `skills/product-design-construction/SKILL.md` line 8, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
     (SHA-256: `18bf970600064aa85af36fcdb57466af99d4057284c5b0bb3afa53d09e035a5a`)
@@ -246,15 +246,6 @@ the rendering does not include its own enclosing commit ID.
 - Previous state: devstate:c210a56ed4c5f4981ad90b7b
 - Consumes: devstate:c210a56ed4c5f4981ad90b7b
 
-### forward-skill-set
-
-- Record: `devstate:4eb3c9addd74ebc1e5d5ee57`
-- Developmental state (capability; verification); standing: **verified**
-- Statement: The fixed Forward Logical-Causal Skill Set is operational at this revision: Stages 1-5 have responsible Skills, continuity\_v1 supports forward\_stage records with derived\_from causal edges and deferred/rejected alternatives, and forward-render generates deterministic stage views. Adaptive stage selection remains out of scope.
-- Effect: The controller can execute the fixed forward contract with typed cross-stage provenance and deterministic views; it cannot yet choose or adapt stage order.
-- Claim ceiling: Source-inspected schema, CLI, tests and packaging at this revision; no independent comparison, production-scale or Adaptive selection claim.
-- Consumes: intent:46586757da01e125aa8d75c0, intent:379b3d86205081fa985890d7, intent:23716c1f1673209c96d64755
-
 ### intent-projection
 
 - Record: `devstate:3d38dcea1db7eb55731d8648`
@@ -267,25 +258,25 @@ the rendering does not include its own enclosing commit ID.
 
 ### product-definition-established
 
-- Record: `devstate:740b6c0eaf5d3cce596d079d`
+- Record: `devstate:916049fe3ccbb920b1bdf5e1`
 - Developmental state (capability; review); standing: **reviewed**
-- Statement: The product definition is established at this revision as the integrated system of portable Skills working together with the ontology-grounded typed semantic store and continuity projections, comprising two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set and the intended Adaptive Stage-Selection Skill Set. A Skill-only or no-CLI mode is a graceful fallback. The Adaptive Stage-Selection Skill Set is not yet constructed; no implementation, qualification or beneficiary-benefit claim is made.
+- Statement: The product definition is established at this revision as the integrated system of portable Skills working together with the ontology-grounded typed semantic store and continuity projections, comprising two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set and the Adaptive Stage-Selection Skill Set. A Skill-only or no-CLI mode is a graceful fallback. The Adaptive Stage-Selection Skill Set is now realized at the mechanism level, with adaptive\_selection records, an adaptive-context query and an adaptive-render projection; the first prospective exercise is recorded separately. No implementation qualification or beneficiary-benefit claim is made.
 - Effect: Carries the corrected integrated-product definition into the design stage and preserves the prior definition as history.
 - Claim ceiling: Definition-stage state at this revision; not implementation, qualification or benefit claim.
-- Previous state: devstate:e02d53f3beaee14c392ae6b8
+- Previous state: devstate:740b6c0eaf5d3cce596d079d
 - Consumes: stage:0040a69c580c299d4f6b0689
 
 ## Linked developmental records
 
 ### product-design-adequacy
 
-- Record: `devstate:66fbf6f4e8fb191a3c3fd295`
+- Record: `devstate:e30f0288a1d294f0baedda39`
 - Developmental state (adequacy; review); standing: **reviewed**
-- Statement: The revised Forward design is adequate only for a bounded mechanism proof: the actual Sensemaking chain exists, consumes the required typed records and renders deterministically. The prior revision was independently reviewed and this revision's fresh-context review is recorded separately; the synthetic tests establish schema and rendering behavior, not beneficiary value. A chain can render fully while remaining ceremony for its owner; the two-part experience with a working Adaptive Stage-Selection Skill Set, the CLI-less Forward path, return or failure cases and independent beneficiary benefit remain unassessed. The design is not adequate for claiming general product experience or qualification.
+- Statement: The revised Forward design is adequate only for a bounded mechanism proof: the actual Sensemaking chain exists, consumes the required typed records and renders deterministically, and the Adaptive Stage-Selection Skill Set now exists at the mechanism level with adaptive\_selection records, an adaptive-context query and an adaptive-render projection. The prior revision was independently reviewed and this revision's fresh-context review is recorded separately; the synthetic and focused tests establish schema, rendering and validation behavior, not beneficiary value. A chain can render fully while remaining ceremony for its owner; the two-part experience with a working Adaptive selector in real use, the CLI-less Forward path, return or failure cases and independent beneficiary benefit remain unassessed. The design is not adequate for claiming general product experience or qualification.
 - Effect: Narrows the adequacy claim to the evidence actually available and keeps beneficiary-experience and transfer gaps open.
 - Claim ceiling: Bounded mechanism adequacy at this revision; no beneficiary-experience, transfer or benefit claim.
-- Previous state: devstate:7b8e266d3e2f8f383b241155
-- Consumes: stage:0d71f3efaa0c38da5b3086e4
+- Previous state: devstate:66fbf6f4e8fb191a3c3fd295
+- Consumes: stage:cfc758118da710bdfcec5c53
 - Pinned sources:
   - `skills/product-design-adequacy-assessment/SKILL.md` line 8, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
     (SHA-256: `cb6caacf7603b0f4cacce20472a0d32aa55c0176818ad6d8fdc147d880c209a6`)
@@ -305,20 +296,29 @@ the rendering does not include its own enclosing commit ID.
   - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 9, immutable file at target revision
     (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
     — The system explicitly comprises two complementary competencies under the single public controller (\`using-sensemaking\`):
+  - `skills/using-sensemaking/references/adaptive-stage-selection-v1.md` line 28, revision `b6c9885a41cbec4e1021ded2619ff967016d9a8c`
+    (SHA-256: `53c2722ae4dc6e288ce9a7a6ac08fa0b9f69cd77a55510cad608735f6ff21c76`)
+    — \#\# Dispositions
+  - `tests/test_adaptive_stage_selection.py` line 255, revision `b6c9885a41cbec4e1021ded2619ff967016d9a8c`
+    (SHA-256: `2c8960d3e2155b0dc6754f6e05d0ec655d41dcdbe3fc919fe841944fcf46e366`)
+    — def test\_adaptive\_context\_exposes\_all\_dispositions\_and\_inputs(repo, tmp\_path):
+  - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 10, immutable file at target revision
+    (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
+    — The selection authorizes no more than
 
 ## Deferred or rejected alternatives
 
 ### product-design-adaptive-first
 
-- Record: `stage:2f81c06126599947fae341ee`
+- Record: `stage:2fa9261b1405d7dd1b94d575`
 - Forward stage: product-design; standing: **deferred**
 - Statement: Let the Adaptive Stage-Selection Skill Set replace the fixed Forward sequence and determine stage entry, order and reentry dynamically.
 - Effect: Would make stage entry and order a live decision rather than a fixed sequence.
 - Claim ceiling: Deferred alternative; not the active design.
-- Previous state: stage:d01b217e4aff7625432ae54d
-- Alternative to: stage:0d71f3efaa0c38da5b3086e4
+- Previous state: stage:2f81c06126599947fae341ee
+- Alternative to: stage:cfc758118da710bdfcec5c53
 - Reconsider when: An owner-confirmed commission cannot start at Owner Intent or needs to return to an earlier stage, and the fixed Forward sequence cannot represent that need.
-- Consumes: stage:0d71f3efaa0c38da5b3086e4, stage:0040a69c580c299d4f6b0689, devstate:740b6c0eaf5d3cce596d079d
+- Consumes: stage:cfc758118da710bdfcec5c53, stage:0040a69c580c299d4f6b0689, devstate:916049fe3ccbb920b1bdf5e1
 - Pinned sources:
   - `skills/using-sensemaking/references/forward-logical-causal-v1.md` line 109, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
     (SHA-256: `a8ab4a4a7c191c8a17ccffdaf76bba2476a440028ad2fc01e03d9f2282ffa7d7`)
@@ -326,15 +326,15 @@ the rendering does not include its own enclosing commit ID.
 
 ### product-design-prose-handoffs
 
-- Record: `stage:0da349b707d25d4bd8fcd8fd`
+- Record: `stage:bddb12bf366b1ab9805cdf46`
 - Forward stage: product-design; standing: **deferred**
 - Statement: For a one-off Forward commission, use direct source reading and a lightweight written recommendation without typed stage records, reserving typed continuity for results that must be reused across sessions.
 - Effect: Preserves the strong ordinary/simpler mode for a one-off commission.
 - Claim ceiling: Deferred alternative; not the active design.
-- Previous state: stage:640309f86adf989d4e6d7afb
-- Alternative to: stage:0d71f3efaa0c38da5b3086e4
+- Previous state: stage:0da349b707d25d4bd8fcd8fd
+- Alternative to: stage:cfc758118da710bdfcec5c53
 - Reconsider when: The owner commissions a Forward pass whose result is used once and does not need durable cross-session provenance.
-- Consumes: stage:0d71f3efaa0c38da5b3086e4, stage:0040a69c580c299d4f6b0689, devstate:740b6c0eaf5d3cce596d079d
+- Consumes: stage:cfc758118da710bdfcec5c53, stage:0040a69c580c299d4f6b0689, devstate:916049fe3ccbb920b1bdf5e1
 - Pinned sources:
   - `skills/product-design-construction/SKILL.md` line 12, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
     (SHA-256: `18bf970600064aa85af36fcdb57466af99d4057284c5b0bb3afa53d09e035a5a`)

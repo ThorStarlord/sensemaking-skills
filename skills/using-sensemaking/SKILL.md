@@ -173,7 +173,7 @@ source-pinned `forward_stage` records, and render its own deterministic view
 with `semantic forward-render --stage ... --check`. Non-selected alternatives
 stay in the store with their reconsideration triggers. The owner-committed
 Adaptive Stage-Selection Skill Set is the second complementary competency under
-the same controller: it will inspect real `devstate`, evidence and persisted
+the same controller: it inspects real `devstate`, evidence and persisted
 `reconsider_when` conditions to choose which development stage responsibility is
 warranted now (continue Forward, build or verify, reconsider a deferred
 alternative, return upstream, or ask the owner a plain-language question). When
@@ -181,9 +181,9 @@ the owner asks which responsibility is warranted now, or the current state
 suggests reentry, load [Adaptive Stage-Selection](references/adaptive-stage-selection-v1.md)
 and query `adaptive-context --complete`; persist the selection as a typed
 `adaptive_selection` record and project it with `semantic adaptive-render --check`.
-The owner has set building and exercising this Skill Set as the next milestone
-priority. Selecting a disposition authorizes no implementation and claims no
-benefit.
+The Skill Set is built and has been exercised prospectively; the owner's next
+milestone is real product/feature validation on `Auteur`. Selecting a
+disposition authorizes no implementation and claims no benefit.
 
 Before a Forward stage is treated as converged for handoff, or the full chain is
 used as the current roadmap, run the [Fresh-context substantive review](references/fresh-context-substantive-review-v1.md)
