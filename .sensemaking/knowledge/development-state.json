@@ -1638,6 +1638,55 @@
           "previous_state": "devstate:93a897f7c76aff202980b069"
         }
       }
+    },
+    {
+      "id": "devstate:90e7dd926a51ab5901e75ed2",
+      "kind": "lifecycle_state",
+      "statement": "Fresh-context adversarial and architectural review, paired with Steward source checks, of the owner-directed correction chain at commit 335c590 found four blocking issues: an older direct-owner preference to keep parallel competencies exploratory conflicted with the new two-part commitment; the public Forward and using-sensemaking text still described Adaptive selection as an unprioritized later capability; the adequacy finding and Stage 4 claimed independent review for a revision that had not been reviewed; and Stage 5 cited the Auteur operational note rather than the owner-commitment evidence for its authority. The producer remediated each by superseding the affected records, updating the Skill and contract text and specifying where an Owner Confirmation item is recorded. The reviewer re-read the changes and found the blocking findings resolved. Residual limits remain: Forward value to its beneficiary is not demonstrated, the Adaptive Stage-Selection Skill Set does not yet exist, no Auteur Forward validation has been performed, and the reviewer is not a human or independent qualification authority.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:3",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:3",
+        "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:53",
+        "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:56"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "forward-fresh-context-substantive-review",
+          "record_type": "developmental_state",
+          "dimension": "evidence",
+          "stage": "review",
+          "standing": "reviewed",
+          "producer": "adversarial-review / architectural-review",
+          "consumes": [
+            "stage:e9520ae3c746946efda8c958"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-fresh-context-review.md",
+              "quote": "a fresh-context reviewer that did not produce the reviewed stages",
+              "line": 3,
+              "content_sha256": "9117c67e52c22315ee3871cdd91e42ce86d3d05cfb87fa8ef2bd795a79418541"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-fresh-context-review.md",
+              "quote": "The reviewer re-read the changed records and Skill text and found each blocking",
+              "line": 53,
+              "content_sha256": "9117c67e52c22315ee3871cdd91e42ce86d3d05cfb87fa8ef2bd795a79418541"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-forward-fresh-context-review.md",
+              "quote": "Residual limits remain: the value of the Forward",
+              "line": 56,
+              "content_sha256": "9117c67e52c22315ee3871cdd91e42ce86d3d05cfb87fa8ef2bd795a79418541"
+            }
+          ],
+          "effect": "Records the current fresh-context substantive review outcome and its remediation for this revision.",
+          "claim_ceiling": "Review record at this revision; not approval, owner ratification, implementation authorization or semantic truth.",
+          "previous_state": "devstate:5bf2d420f1a2ed59acc175f5"
+        }
+      }
     }
   ],
   "relations": [
@@ -2530,6 +2579,32 @@
         "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:223",
         "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:109",
         "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:13da910f20f1a3f1ff447c60",
+      "subject": "devstate:90e7dd926a51ab5901e75ed2",
+      "predicate": "references",
+      "object": "stage:e9520ae3c746946efda8c958",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:3",
+        "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:53",
+        "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:56"
+      ]
+    },
+    {
+      "id": "continuity-edge:410ebfbd6dfef52cf8b9aa98",
+      "subject": "devstate:5bf2d420f1a2ed59acc175f5",
+      "predicate": "transitions_to",
+      "object": "devstate:90e7dd926a51ab5901e75ed2",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:3",
+        "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:53",
+        "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:56"
       ]
     }
   ]
