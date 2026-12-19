@@ -587,6 +587,123 @@
           "ratification_question": null
         }
       }
+    },
+    {
+      "id": "intent:b8fb9060eeb1ee295921ba7d",
+      "kind": "decision",
+      "statement": "The intended Sensemaking Skills product is the integrated system of portable Skills working together with the ontology-grounded typed semantic knowledge store and its continuity projections. A Skill-only or no-CLI mode is a graceful fallback for a repository that has not adopted the store, not a demotion of the semantic continuity system to an optional supporting surface.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:7",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:7",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "integrated-product",
+          "record_type": "owner_intent",
+          "role": "commitment",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "sensemaking-skills's intended product is the integrated system of portable Skills working together with the ontology-grounded typed semantic knowledge store and continuity projections.",
+              "line": 7,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "A Skill-only / no-CLI mode is a graceful fallback when a repository hasn't adopted the store",
+              "line": 7,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "not a demotion of the semantic continuity system to an \"optional supporting surface.\"",
+              "line": 7,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            }
+          ],
+          "revises": null,
+          "owner_attribution": "Direct owner statement in the current development directive, recorded from the owner's message by the acting agent; not independent authentication.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:7174d90c5934d13681be3244",
+      "kind": "decision",
+      "statement": "The system explicitly comprises two complementary competencies under the single public controller using-sensemaking: the Forward Logical-Causal Skill Set (1 Owner Intent, 2 Product Definition, 3 Product Design, 4 Product Architecture, 5 Development Roadmap) and the Adaptive Stage-Selection Skill Set, which inspects devstate, evidence and reconsider_when conditions to choose which development stage responsibility is warranted now.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "two-part-skill-architecture",
+          "record_type": "owner_intent",
+          "role": "commitment",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "Two-Part Skill Architecture:** The system explicitly comprises two complementary competencies under the single public controller (`using-sensemaking`):",
+              "line": 9,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "The Adaptive Stage-Selection Skill Set (inspecting real `devstate`, evidence, and `reconsider_when` conditions to choose which development stage responsibility is warranted now).",
+              "line": 11,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            }
+          ],
+          "revises": null,
+          "owner_attribution": "Direct owner statement in the current development directive, recorded from the owner's message by the acting agent; not independent authentication.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:dfa2d49fcab5c57e92c74b95",
+      "kind": "goal",
+      "statement": "Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on Auteur.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "adaptive-next-milestone",
+          "record_type": "owner_intent",
+          "role": "goal",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on `Auteur`.",
+              "line": 13,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            }
+          ],
+          "revises": null,
+          "owner_attribution": "Direct owner statement in the current development directive, recorded from the owner's message by the acting agent; not independent authentication.",
+          "ratification_question": null
+        }
+      }
     }
   ],
   "relations": [
