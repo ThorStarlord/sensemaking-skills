@@ -117,6 +117,16 @@ rewrite Product Definition or Development Roadmap and merge that rewrite to
   Product Identity, Major Roadmap Direction or the owner's stated intent may be
   remediated and recorded under the normal gate.
 
+Record the Owner Confirmation item in plain language in the fresh-context review
+record and, while it is open, as a source-pinned `developmental_state` record
+with `standing: blocked` that consumes the challenged active stage, or as an
+`owner_intent` record with `standing: unresolved` and a `ratification_question`.
+Keep the challenged stage provisional rather than converged. The owner's answer
+is recorded as a new `owner_intent` record with the owner-supplied source and
+the matching standing. The item, the answer and the resulting revision live in
+`.sensemaking/knowledge/`; a `.sensemaking/evidence/` file may hold the owner's
+words.
+
 The independent critic remains separate from Forward producers. This rule adds
 an owner-facing confirmation step; it does not create a second controller or
 grant the reviewer authority to approve, block or merge ordinary work.

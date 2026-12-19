@@ -1357,6 +1357,287 @@
           "previous_state": "devstate:b0cd79e672c16a1d540de62c"
         }
       }
+    },
+    {
+      "id": "devstate:740b6c0eaf5d3cce596d079d",
+      "kind": "lifecycle_state",
+      "statement": "The product definition is established at this revision as the integrated system of portable Skills working together with the ontology-grounded typed semantic store and continuity projections, comprising two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set and the intended Adaptive Stage-Selection Skill Set. A Skill-only or no-CLI mode is a graceful fallback. The Adaptive Stage-Selection Skill Set is not yet constructed; no implementation, qualification or beneficiary-benefit claim is made.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/SKILL.md:line:8",
+      "evidence_refs": [
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/SKILL.md:line:8",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:7",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-definition-established",
+          "record_type": "developmental_state",
+          "dimension": "capability",
+          "stage": "review",
+          "standing": "reviewed",
+          "producer": "domain-understanding-development",
+          "consumes": [
+            "stage:0040a69c580c299d4f6b0689"
+          ],
+          "sources": [
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "skills/using-sensemaking/SKILL.md",
+              "quote": "It needs no `CONTEXT.md`, index or CLI",
+              "line": 8,
+              "sha256": "49ef3f41af0828be9343d6f73e6e693698ec9b3be4a1c3d669498053911b7f8f"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "START_HERE.md",
+              "quote": "You do not need to install Python, a CLI, a Skill profile, or a Campaign",
+              "line": 7,
+              "sha256": "861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "docs/product-strategy.md",
+              "quote": "Sensemaking's **owner-ratified defining purpose** is **Long-Horizon Adaptive Strategic Development**",
+              "line": 28,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "sensemaking-skills's intended product is the integrated system of portable Skills working together with the ontology-grounded typed semantic knowledge store and continuity projections.",
+              "line": 7,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "The system explicitly comprises two complementary competencies under the single public controller (`using-sensemaking`):",
+              "line": 9,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            }
+          ],
+          "effect": "Carries the corrected integrated-product definition into the design stage and preserves the prior definition as history.",
+          "claim_ceiling": "Definition-stage state at this revision; not implementation, qualification or benefit claim.",
+          "previous_state": "devstate:e02d53f3beaee14c392ae6b8"
+        }
+      }
+    },
+    {
+      "id": "devstate:66fbf6f4e8fb191a3c3fd295",
+      "kind": "lifecycle_state",
+      "statement": "The revised Forward design is adequate only for a bounded mechanism proof: the actual Sensemaking chain exists, consumes the required typed records and renders deterministically. The prior revision was independently reviewed and this revision's fresh-context review is recorded separately; the synthetic tests establish schema and rendering behavior, not beneficiary value. A chain can render fully while remaining ceremony for its owner; the two-part experience with a working Adaptive Stage-Selection Skill Set, the CLI-less Forward path, return or failure cases and independent beneficiary benefit remain unassessed. The design is not adequate for claiming general product experience or qualification.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:8",
+      "evidence_refs": [
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:8",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:15",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-design-adequacy",
+          "record_type": "developmental_state",
+          "dimension": "adequacy",
+          "stage": "review",
+          "standing": "reviewed",
+          "producer": "product-design-adequacy-assessment",
+          "consumes": [
+            "stage:0d71f3efaa0c38da5b3086e4"
+          ],
+          "sources": [
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "skills/product-design-adequacy-assessment/SKILL.md",
+              "quote": "The primary object is the intended design, not the code or the correctness of its implementation.",
+              "line": 8,
+              "sha256": "cb6caacf7603b0f4cacce20472a0d32aa55c0176818ad6d8fdc147d880c209a6"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "skills/product-design-adequacy-assessment/SKILL.md",
+              "quote": "could a product satisfy every listed feature yet disappoint the owner?",
+              "line": 15,
+              "sha256": "cb6caacf7603b0f4cacce20472a0d32aa55c0176818ad6d8fdc147d880c209a6"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "tests/test_forward_stage_projection.py",
+              "quote": "def test_forward_stage_projection_and_cli(",
+              "line": 241,
+              "sha256": "83f5a9fd9aefc81f760e2466852fd1326ccc5959d3919082d603b6c5b92a9426"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "src/sensemaking_skills/semantic_architecture/continuity.py",
+              "quote": "FORWARD_STAGES = {\"product-definition\", \"product-design\", \"product-architecture\", \"development-roadmap\"}",
+              "line": 32,
+              "sha256": "f2c32366fdc975df07ec755d570fb41009fd7448ceea95454a5c25db01cd05fd"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "src/sensemaking_skills/semantic_architecture/forward_projection.py",
+              "quote": "def project_forward_view(db_path: Path, *, repository: str, target_ref: str, view: str) -> str:",
+              "line": 273,
+              "sha256": "7f72931c1f6bc84e2fc812a034a8f582dae8610985f5ce8e1e79ff7ad8dad64b"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "The system explicitly comprises two complementary competencies under the single public controller (`using-sensemaking`):",
+              "line": 9,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            }
+          ],
+          "effect": "Narrows the adequacy claim to the evidence actually available and keeps beneficiary-experience and transfer gaps open.",
+          "claim_ceiling": "Bounded mechanism adequacy at this revision; no beneficiary-experience, transfer or benefit claim.",
+          "previous_state": "devstate:7b8e266d3e2f8f383b241155"
+        }
+      }
+    },
+    {
+      "id": "devstate:cc234e7595a4d4b6cd099a87",
+      "kind": "lifecycle_state",
+      "statement": "The implemented mechanisms correspond to the revised architecture for the Forward sequence: the schema, CLI commands, projection modules, tests and packaged Skills exist; the actual Sensemaking chain is recorded; the local semantic store and its projections are part of the integrated product, while direct JSON/file reading and source inspection remain available. The Adaptive Stage-Selection Skill Set is described by the owner commitment and design but is not implemented at this revision. This is not evidence of beneficiary experience, automatic routing or independent benefit. Independent review found the earlier claims overstated and they were narrowed.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
+      "evidence_refs": [
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-architecture-alignment-review/SKILL.md:line:18",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-architecture-alignment",
+          "record_type": "developmental_state",
+          "dimension": "architecture",
+          "stage": "review",
+          "standing": "reviewed",
+          "producer": "product-architecture-alignment-review",
+          "consumes": [
+            "stage:1cffda7467a9ba1e52eeb0bc"
+          ],
+          "sources": [
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "tests/test_forward_stage_projection.py",
+              "quote": "def test_forward_stage_projection_and_cli(",
+              "line": 241,
+              "sha256": "83f5a9fd9aefc81f760e2466852fd1326ccc5959d3919082d603b6c5b92a9426"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "src/sensemaking_skills/semantic_architecture/forward_projection.py",
+              "quote": "def project_forward_view(db_path: Path, *, repository: str, target_ref: str, view: str) -> str:",
+              "line": 273,
+              "sha256": "7f72931c1f6bc84e2fc812a034a8f582dae8610985f5ce8e1e79ff7ad8dad64b"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "src/sensemaking_skills/semantic_cli.py",
+              "quote": "def semantic_forward_render(",
+              "line": 412,
+              "sha256": "6e976efc48ca495d8087601209bc83a0fdc60fc4ab8bfc99198ff47b7dd3b348"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "skills/product-architecture-alignment-review/SKILL.md",
+              "quote": "successful schema validation or generic green CI does not establish a beneficiary experience.",
+              "line": 18,
+              "sha256": "281698068ec7387f6fd1c3b3d95265ab549b191e72a438008d1dfbc0660abcca"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "START_HERE.md",
+              "quote": "You do not need to install Python, a CLI, a Skill profile, or a Campaign",
+              "line": 7,
+              "sha256": "861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "The system explicitly comprises two complementary competencies under the single public controller (`using-sensemaking`):",
+              "line": 9,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            }
+          ],
+          "effect": "Records code-to-architecture correspondence and the limits exposed by independent review; keeps the Adaptive Skill Set declared but unimplemented.",
+          "claim_ceiling": "Source-inspected code and focused-test alignment at this revision; independent review is recorded separately; no independent benefit, release qualification or semantic truth.",
+          "previous_state": "devstate:f635e938bb5d28c95d2e5b85"
+        }
+      }
+    },
+    {
+      "id": "devstate:955babcb0a1546fa06f8c1b8",
+      "kind": "lifecycle_state",
+      "statement": "The Forward development roadmap is established for a bounded, owner-ratified next sequence: build and exercise the Adaptive Stage-Selection Skill Set, then perform real product/feature validation on Auteur as external target #2. The fixed Forward chain and the Adaptive selector are two complementary competencies under one controller. The Adaptive Skill Set is not yet constructed and Auteur validation has not been performed; beneficiary value, independent confirmation and broader qualification remain open.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:223",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:109",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "development-roadmap-established",
+          "record_type": "developmental_state",
+          "dimension": "capability",
+          "stage": "review",
+          "standing": "reviewed",
+          "producer": "development-strategy-review",
+          "consumes": [
+            "stage:e9520ae3c746946efda8c958"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on `Auteur`.",
+              "line": 13,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "Auteur as external target repository #2",
+              "line": 11,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "docs/product-strategy.md",
+              "quote": "Directly exercised logical-causal specialists may coexist with the public adaptive controller; no second public controller, deterministic router",
+              "line": 223,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "skills/using-sensemaking/references/forward-logical-causal-v1.md",
+              "quote": "Stage-Selection Skill Set may choose stage entry, reentry, skip or return, but it",
+              "line": 109,
+              "sha256": "a8ab4a4a7c191c8a17ccffdaf76bba2476a440028ad2fc01e03d9f2282ffa7d7"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on `Auteur`.",
+              "line": 13,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            }
+          ],
+          "effect": "Carries the owner-ratified roadmap into the typed state and preserves the earlier roadmap as history.",
+          "claim_ceiling": "Roadmap state at this revision; no completion, calendar commitment, implementation authorization or qualification claim.",
+          "previous_state": "devstate:93a897f7c76aff202980b069"
+        }
+      }
     }
   ],
   "relations": [
@@ -2121,6 +2402,130 @@
       "epistemic_status": "observed",
       "derivation": "authored",
       "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:223",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:109",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:5a90de38cff31e0f33e1582d",
+      "subject": "devstate:740b6c0eaf5d3cce596d079d",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/SKILL.md:line:8",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:7",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:02b41474818d861ff41b1fe2",
+      "subject": "devstate:e02d53f3beaee14c392ae6b8",
+      "predicate": "transitions_to",
+      "object": "devstate:740b6c0eaf5d3cce596d079d",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/SKILL.md:line:8",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:28",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:7",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:2de01656f3f77fd814e00b35",
+      "subject": "devstate:66fbf6f4e8fb191a3c3fd295",
+      "predicate": "references",
+      "object": "stage:0d71f3efaa0c38da5b3086e4",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:8",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:15",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:fcc35b83f5c029611c81d3a4",
+      "subject": "devstate:7b8e266d3e2f8f383b241155",
+      "predicate": "transitions_to",
+      "object": "devstate:66fbf6f4e8fb191a3c3fd295",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:8",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-design-adequacy-assessment/SKILL.md:line:15",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/continuity.py:line:32",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:d578ebbfafecce2f02cbcec8",
+      "subject": "devstate:cc234e7595a4d4b6cd099a87",
+      "predicate": "references",
+      "object": "stage:1cffda7467a9ba1e52eeb0bc",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-architecture-alignment-review/SKILL.md:line:18",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:fb784f086ccf41aed7a0cd21",
+      "subject": "devstate:f635e938bb5d28c95d2e5b85",
+      "predicate": "transitions_to",
+      "object": "devstate:cc234e7595a4d4b6cd099a87",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:tests/test_forward_stage_projection.py:line:241",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_architecture/forward_projection.py:line:273",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:src/sensemaking_skills/semantic_cli.py:line:412",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/product-architecture-alignment-review/SKILL.md:line:18",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:START_HERE.md:line:7",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:21cce10f0faf8f8617cee44b",
+      "subject": "devstate:955babcb0a1546fa06f8c1b8",
+      "predicate": "references",
+      "object": "stage:e9520ae3c746946efda8c958",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:223",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:109",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:75306e8e26f43851cef10dad",
+      "subject": "devstate:93a897f7c76aff202980b069",
+      "predicate": "transitions_to",
+      "object": "devstate:955babcb0a1546fa06f8c1b8",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
         "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
         "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:223",
         "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:109",

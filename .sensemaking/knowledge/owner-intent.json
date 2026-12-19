@@ -704,6 +704,52 @@
           "ratification_question": null
         }
       }
+    },
+    {
+      "id": "intent:bf459a4a44bd70dbb5c726a7",
+      "kind": "decision",
+      "statement": "The two complementary competencies of the product, the Forward Logical-Causal Skill Set and the Adaptive Stage-Selection Skill Set, are an explicit owner commitment under the single using-sensemaking controller, not merely exploratory or lightweight ambitions; the owner has set building and exercising the Adaptive Stage-Selection Skill Set as the next milestone priority.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "parallel-competencies",
+          "record_type": "owner_intent",
+          "role": "commitment",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "The system explicitly comprises two complementary competencies under the single public controller (`using-sensemaking`):",
+              "line": 9,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "The Adaptive Stage-Selection Skill Set (inspecting real `devstate`, evidence, and `reconsider_when` conditions to choose which development stage responsibility is warranted now).",
+              "line": 11,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on `Auteur`.",
+              "line": 13,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            }
+          ],
+          "revises": "intent:95ff86bda5e5b8375933636b",
+          "owner_attribution": "Direct owner statement in the current development directive, recorded from the owner's message by the acting agent; not independent authentication.",
+          "ratification_question": null
+        }
+      }
     }
   ],
   "relations": [
@@ -760,6 +806,19 @@
       "derivation": "authored",
       "evidence_refs": [
         "file:.sensemaking/evidence/2026-12-18-owner-delegation.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:b89dd94980f985273c5ef90d",
+      "subject": "intent:bf459a4a44bd70dbb5c726a7",
+      "predicate": "supersedes",
+      "object": "intent:95ff86bda5e5b8375933636b",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:11",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
       ]
     }
   ]
