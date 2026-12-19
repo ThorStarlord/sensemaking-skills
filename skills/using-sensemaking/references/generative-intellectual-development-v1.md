@@ -50,18 +50,16 @@ specialist can explain, construct or judge.
 
 ## Developing the receiving specialist
 
-A general guide is not a developed specialist practice. Each Forward specialist
-has its own substantive expertise resource:
+A general guide is not a developed specialist practice. The Forward specialists
+for owner intent, domain understanding, product design, design adequacy,
+architecture alignment and development strategy each have a substantive practice
+reference. The [program direction](../../../docs/generative-intellectual-development-and-cumulative-agency.md#practice-resources-and-the-current-exercise)
+links them. Use the relevant specialist's developed practice when the work
+requires constructing a better conception rather than applying a known rule.
+The Forward resources are installed with the full Skill profile; this shared
+reference remains usable without them.
 
-- [Owner intent](../../owner-intent-reconstruction/references/intent-development-expertise.md)
-- [Domain understanding](../../domain-understanding-development/references/domain-explanation-expertise.md)
-- [Product design](../../product-design-construction/references/product-design-expertise.md)
-- [Design adequacy](../../product-design-adequacy-assessment/references/design-adequacy-expertise.md)
-- [Architecture alignment](../../product-architecture-alignment-review/references/architecture-alignment-expertise.md)
-- [Development strategy](../../development-strategy-review/references/generative-strategy-expertise.md)
-
-Use these when the work requires constructing a better conception, not when a
-known rule already settles the case. Use
+Use
 [Intellectual Transformation Expertise](intellectual-transformation-expertise-v1.md)
 for the nine transformation operations and
 [Heterogeneous Intellectual Continuity](heterogeneous-intellectual-continuity-v1.md)
