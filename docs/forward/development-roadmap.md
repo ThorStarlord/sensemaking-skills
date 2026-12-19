@@ -343,6 +343,26 @@ the rendering does not include its own enclosing commit ID.
     (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
     — Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on \`Auteur\`.
 
+### forward-fresh-context-substantive-review
+
+- Record: `devstate:90e7dd926a51ab5901e75ed2`
+- Developmental state (evidence; review); standing: **reviewed**
+- Statement: Fresh-context adversarial and architectural review, paired with Steward source checks, of the owner-directed correction chain at commit 335c590 found four blocking issues: an older direct-owner preference to keep parallel competencies exploratory conflicted with the new two-part commitment; the public Forward and using-sensemaking text still described Adaptive selection as an unprioritized later capability; the adequacy finding and Stage 4 claimed independent review for a revision that had not been reviewed; and Stage 5 cited the Auteur operational note rather than the owner-commitment evidence for its authority. The producer remediated each by superseding the affected records, updating the Skill and contract text and specifying where an Owner Confirmation item is recorded. The reviewer re-read the changes and found the blocking findings resolved. Residual limits remain: Forward value to its beneficiary is not demonstrated, the Adaptive Stage-Selection Skill Set does not yet exist, no Auteur Forward validation has been performed, and the reviewer is not a human or independent qualification authority.
+- Effect: Records the current fresh-context substantive review outcome and its remediation for this revision.
+- Claim ceiling: Review record at this revision; not approval, owner ratification, implementation authorization or semantic truth.
+- Previous state: devstate:5bf2d420f1a2ed59acc175f5
+- Consumes: stage:e9520ae3c746946efda8c958
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md` line 3, immutable file at target revision
+    (SHA-256: `9117c67e52c22315ee3871cdd91e42ce86d3d05cfb87fa8ef2bd795a79418541`)
+    — a fresh-context reviewer that did not produce the reviewed stages
+  - `.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md` line 53, immutable file at target revision
+    (SHA-256: `9117c67e52c22315ee3871cdd91e42ce86d3d05cfb87fa8ef2bd795a79418541`)
+    — The reviewer re-read the changed records and Skill text and found each blocking
+  - `.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md` line 56, immutable file at target revision
+    (SHA-256: `9117c67e52c22315ee3871cdd91e42ce86d3d05cfb87fa8ef2bd795a79418541`)
+    — Residual limits remain: the value of the Forward
+
 ## Deferred or rejected alternatives
 
 ### development-roadmap-adaptive-first
