@@ -105,9 +105,14 @@ own enclosing commit ID and is deterministic from indexed records. A complete
 
 ## Adaptive boundary
 
-This v1 fixes the Forward order and the stage records. A later Adaptive
-Stage-Selection Skill Set may choose stage entry, reentry, skip or return, but it
-must use these same typed records, causal edges, findings and projections. No
-automatic routing, scoring or hidden controller is introduced here. Whether or
-when to build that capability is an owner product choice; the Forward contract
-does not imply it is the next priority.
+This v1 fixes the Forward order and the stage records. The owner-committed
+Adaptive Stage-Selection Skill Set is the second complementary competency under
+the single `using-sensemaking` controller: it inspects the same typed records,
+evidence, open findings and persisted `reconsider_when` conditions to choose
+which development stage responsibility is warranted now (continue Forward,
+build or verify construction, reconsider a deferred alternative, return
+upstream, or ask the owner a plain-language question). It introduces no
+automatic routing, scoring or hidden controller. The owner has set building and
+exercising that capability as the next milestone priority after the owner-intent
+correction; this contract defines the boundary, not implementation authority or
+a claim that the capability exists.

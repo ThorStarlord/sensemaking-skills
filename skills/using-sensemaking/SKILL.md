@@ -171,9 +171,14 @@ Development Roadmap (`development-strategy-review`). Each stage must consume the
 previous stage's exact active typed record from the indexed store, retain
 source-pinned `forward_stage` records, and render its own deterministic view
 with `semantic forward-render --stage ... --check`. Non-selected alternatives
-stay in the store with their reconsideration triggers. Adaptive stage selection
-is a separate later capability; it may choose stages through this same store and
-contract but is not implemented here.
+stay in the store with their reconsideration triggers. The owner-committed
+Adaptive Stage-Selection Skill Set is the second complementary competency under
+the same controller: it will inspect real `devstate`, evidence and persisted
+`reconsider_when` conditions to choose which development stage responsibility is
+warranted now (continue Forward, build or verify, reconsider a deferred
+alternative, return upstream, or ask the owner a plain-language question). It is
+not implemented at this revision; the owner has set building and exercising it as
+the next milestone priority after the owner-intent correction.
 
 Before a Forward stage is treated as converged for handoff, or the full chain is
 used as the current roadmap, run the [Fresh-context substantive review](references/fresh-context-substantive-review-v1.md)
@@ -181,5 +186,7 @@ gate in a context that did not produce the stage. Use `adversarial-review` and,
 where architecture is in scope, `architectural-review`, paired with
 `repository-semantic-steward` AUDIT/RELATE. Structural checks alone do not pass
 the gate; a same-context producer review is provisional only. Record the review
-as a source-pinned developmental state and remediate material findings. This
-adds no Skill ID, stage or second controller.
+as a source-pinned developmental state and remediate material findings. If a
+review challenges Product Identity or Major Roadmap Direction or finds an apparent
+Owner Intent mismatch, raise a plain-language Owner Confirmation item before any
+merge. This adds no Skill ID, stage or second controller.

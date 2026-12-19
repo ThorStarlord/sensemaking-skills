@@ -1,5 +1,9 @@
 # Forward fresh-context substantive review (2026-12-18)
 
+<!-- doc-status: historical -->
+
+> **Historical.** This essay records the review of the PR #1420 chain. The current source-pinned review outcomes are typed records in [development-state.json](../../.sensemaking/knowledge/development-state.json); the current chain and owner intent are the generated [Forward views](../../docs/forward/development-roadmap.md) and [living owner intent](../../docs/living-owner-intent.md). Do not act on the record IDs or open choices named here as current state.
+
 **Review target:** `main` at `7e065deaab87fdf39c900baf7668fa137a642c61`, especially the artifacts introduced by PR #1418 and PR #1419.
 
 **Reviewer context:** a separate fresh-context reviewer that did not author the Forward chain, using the perspectives in `adversarial-review` and `architectural-review`, paired with `repository-semantic-steward` source and relation checks. The reviewer was a separate agent, not an independent human. The gate is defined in [Fresh-Context Substantive Review](../../skills/using-sensemaking/references/fresh-context-substantive-review-v1.md) and uses no new Skill ID.
