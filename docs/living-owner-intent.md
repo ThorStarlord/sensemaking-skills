@@ -14,6 +14,20 @@ the rendering does not include its own enclosing commit ID.
 
 ## Current owner intent
 
+### adaptive-next-milestone
+
+- Record: `intent:dfa2d49fcab5c57e92c74b95`
+- Role: goal; standing: **direct\_owner\_statement**
+- Statement: Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on Auteur.
+- Owner attribution: Direct owner statement in the current development directive, recorded from the owner's message by the acting agent; not independent authentication.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 13, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on \`Auteur\`.
+
 ### generative-agency
 
 - Record: `intent:407e6a246e09399bffc05d90`
@@ -55,6 +69,26 @@ the rendering does not include its own enclosing commit ID.
   - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 13, immutable file at target revision
     (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
     — Preserve consequential rejected/deferred alternatives and their reconsideration conditions in the knowledge store.
+
+### integrated-product
+
+- Record: `intent:b8fb9060eeb1ee295921ba7d`
+- Role: commitment; standing: **direct\_owner\_statement**
+- Statement: The intended Sensemaking Skills product is the integrated system of portable Skills working together with the ontology-grounded typed semantic knowledge store and its continuity projections. A Skill-only or no-CLI mode is a graceful fallback for a repository that has not adopted the store, not a demotion of the semantic continuity system to an optional supporting surface.
+- Owner attribution: Direct owner statement in the current development directive, recorded from the owner's message by the acting agent; not independent authentication.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 7, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — sensemaking-skills's intended product is the integrated system of portable Skills working together with the ontology-grounded typed semantic knowledge store and continuity projections.
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 7, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — A Skill-only / no-CLI mode is a graceful fallback when a repository hasn't adopted the store
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 7, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — not a demotion of the semantic continuity system to an "optional supporting surface."
 
 ### parallel-competencies
 
@@ -181,6 +215,23 @@ the rendering does not include its own enclosing commit ID.
   - `docs/adr/0038-long-horizon-adaptive-strategic-development.md` line 19, revision `c9291cb46aa8fa8226babecbf461c63e26aad842`
     (SHA-256: `abf500cbb88da380e7dbd600ffb39e165078a8999f3994d960268acbb127dd3b`)
     — Long-Horizon Adaptive Strategic Development is the sustained development of a product or other worthwhile endeavor through persistent understanding, prospective discovery, reflective strategic judgment, adaptive intellectual activity and learning from consequential experience.
+
+### two-part-skill-architecture
+
+- Record: `intent:7174d90c5934d13681be3244`
+- Role: commitment; standing: **direct\_owner\_statement**
+- Statement: The system explicitly comprises two complementary competencies under the single public controller using-sensemaking: the Forward Logical-Causal Skill Set (1 Owner Intent, 2 Product Definition, 3 Product Design, 4 Product Architecture, 5 Development Roadmap) and the Adaptive Stage-Selection Skill Set, which inspects devstate, evidence and reconsider\_when conditions to choose which development stage responsibility is warranted now.
+- Owner attribution: Direct owner statement in the current development directive, recorded from the owner's message by the acting agent; not independent authentication.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 9, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — Two-Part Skill Architecture:\*\* The system explicitly comprises two complementary competencies under the single public controller (\`using-sensemaking\`):
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 11, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — The Adaptive Stage-Selection Skill Set (inspecting real \`devstate\`, evidence, and \`reconsider\_when\` conditions to choose which development stage responsibility is warranted now).
 
 ### typed-projection
 

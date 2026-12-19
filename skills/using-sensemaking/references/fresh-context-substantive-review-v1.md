@@ -97,6 +97,30 @@ These checks are necessary, not sufficient.
    single authority with thin pointers where the owner has authorized that
    correction.
 
+## Pre-merge product boundary
+
+If a fresh-context review challenges **Product Identity (Stage 2)** or
+**Major Roadmap Direction (Stage 5)**, or finds an apparent mismatch with
+Owner Intent, the reviewer and producer MUST raise a plain-language
+**Owner Confirmation** item *before* any merge. They must not unilaterally
+rewrite Product Definition or Development Roadmap and merge that rewrite to
+`main` first.
+
+- The Owner Confirmation item states in plain language what governs now, what
+  the review challenges, the concrete consequence of each choice and the
+  evidence the owner can inspect. It is a product/intent question, never a
+  schema, JSON, naming or other clerical detail.
+- Until the owner answers, the chain may be retained, narrowed, marked
+  provisional or corrected only in non-product respects. The product or
+  roadmap finding stays open rather than being treated as settled by a rewrite.
+- A finding that changes only evidence, scope, wording or date without changing
+  Product Identity, Major Roadmap Direction or the owner's stated intent may be
+  remediated and recorded under the normal gate.
+
+The independent critic remains separate from Forward producers. This rule adds
+an owner-facing confirmation step; it does not create a second controller or
+grant the reviewer authority to approve, block or merge ordinary work.
+
 ## Record the gate
 
 Record a current `developmental_state` with `dimension` `evidence` or
@@ -105,6 +129,13 @@ naming the actual critic role(s), for example `adversarial-review /
 architectural-review`. It consumes the reviewed active stage record; a chain-level
 review consumes the active Stage 5 record and reviews Stages 2-5. State the
 findings, what was remediated, what remains open and the claim ceiling.
+
+The authoritative review output is that source-pinned typed record in
+`.sensemaking/knowledge/`, read through its deterministic projections. Future
+fresh-context substantive reviews are persisted there rather than accumulated
+as standalone manual essays in `docs/normal-use/`. A human-readable note in
+`docs/normal-use/` may summarise or link the typed record, but it is not the
+record and adds no authority.
 
 Fix material findings by superseding affected records, preserving
 `previous_state` / `supersedes` history, adding original-source pins, correcting
