@@ -2,15 +2,14 @@
   "schema_version": 2,
   "claims": [
     {
-      "id": "devstate:e81422f9f0f1b85dd2e2545f",
+      "id": "devstate:e177b6a2a82e7cadf54a5c00",
       "kind": "lifecycle_state",
       "statement": "Let a returning specialist recover a development together with its precise inputs even when the general landscape exceeds a query limit.",
       "epistemic_status": "hypothetical",
       "authority_kind": "hypothesis",
-      "authority_ref": "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/focused-possibility-evolution.json:line:5",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:7",
       "evidence_refs": [
-        "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/focused-possibility-evolution.json:line:5",
-        "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/detached-possibility-stewardship.json:line:5"
+        "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:7"
       ],
       "attributes": {
         "continuity_v1": {
@@ -23,18 +22,10 @@
           "consumes": [],
           "sources": [
             {
-              "revision": "82ee4b921507bd6c8534dd88721d66a3fc15f332",
-              "path": ".sensemaking/knowledge/focused-possibility-evolution.json",
-              "quote": "\"id\": \"poss:focused-possibility-evolution\"",
-              "line": 5,
-              "sha256": "3c879ee3f5d0dd9cc20da87716642c1efd1f5154312752ea22e4bc228b18e7b7"
-            },
-            {
-              "revision": "82ee4b921507bd6c8534dd88721d66a3fc15f332",
-              "path": ".sensemaking/knowledge/detached-possibility-stewardship.json",
-              "quote": "\"id\": \"poss:detached-possibility-stewardship\"",
-              "line": 5,
-              "sha256": "52ce2b98700a34d4a5ce1765808b4ec3ea438a030d12524b2609d1ad9d910c9f"
+              "path": ".sensemaking/evidence/2026-12-19-generative-recovery.md",
+              "quote": "preserve exact inputs",
+              "line": 7,
+              "content_sha256": "35b66c83cad85c75209773ee1f211f681e98bfb518c869a0af4bb505de03c4a0"
             }
           ],
           "previous_state": null,
@@ -52,31 +43,93 @@
           }
         }
       }
+    },
+    {
+      "id": "devstate:0bc02c94ad3cba620c0c1165",
+      "kind": "lifecycle_state",
+      "statement": "For each returned proposal, distinguish declared inputs from input records actually delivered. Let the recipient recover each missing record by exact ID at the same revision without promoting a draft.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:14",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:14"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "developmental_state",
+          "object_id": "returning-agent-recovery",
+          "dimension": "possibility",
+          "stage": "design",
+          "standing": "proposed",
+          "producer": "product-design-adequacy-assessment",
+          "previous_state": "devstate:e177b6a2a82e7cadf54a5c00",
+          "consumes": [],
+          "effect": "A recipient can tell whether both reasons for a combination are inspectable even when both edges fit but only one parent record fits.",
+          "claim_ceiling": "Proposed retrieval contract only. Complete direct inputs imply neither full ancestry nor review or acceptance.",
+          "development": {
+            "operation": "refine",
+            "origins": [
+              "devstate:e177b6a2a82e7cadf54a5c00"
+            ],
+            "recipient": "product-architecture-alignment-review",
+            "change": "Compute missing direct input IDs from declared origins minus delivered claim IDs for each visible proposal. Keep global truncation separate. Check exact-ID recovery with the same snapshot and a limit of one.",
+            "revisit_when": "An edge appears without its input record, or unrelated truncation obscures a fully delivered proposal."
+          },
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-19-generative-recovery.md",
+              "quote": "only one of two parent claims",
+              "line": 14,
+              "content_sha256": "35b66c83cad85c75209773ee1f211f681e98bfb518c869a0af4bb505de03c4a0"
+            }
+          ]
+        }
+      }
     }
   ],
   "relations": [
     {
-      "id": "continuity-edge:4d2f89cd39476abc4738ed42",
-      "subject": "devstate:e81422f9f0f1b85dd2e2545f",
+      "id": "continuity-edge:22677f7b84f29953d14ac977",
+      "subject": "devstate:e177b6a2a82e7cadf54a5c00",
       "predicate": "derived_from",
       "object": "poss:focused-possibility-evolution",
       "epistemic_status": "hypothetical",
       "derivation": "authored",
       "evidence_refs": [
-        "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/focused-possibility-evolution.json:line:5",
-        "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/detached-possibility-stewardship.json:line:5"
+        "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:7"
       ]
     },
     {
-      "id": "continuity-edge:44768fd0053f4f542c64869e",
-      "subject": "devstate:e81422f9f0f1b85dd2e2545f",
+      "id": "continuity-edge:d199e53a1e0414e041b79113",
+      "subject": "devstate:e177b6a2a82e7cadf54a5c00",
       "predicate": "derived_from",
       "object": "poss:detached-possibility-stewardship",
       "epistemic_status": "hypothetical",
       "derivation": "authored",
       "evidence_refs": [
-        "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/focused-possibility-evolution.json:line:5",
-        "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/detached-possibility-stewardship.json:line:5"
+        "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:338c79ec718abb4a7708d4f2",
+      "subject": "devstate:0bc02c94ad3cba620c0c1165",
+      "predicate": "derived_from",
+      "object": "devstate:e177b6a2a82e7cadf54a5c00",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:14"
+      ]
+    },
+    {
+      "id": "continuity-edge:1593bb9d71f5aa12da096bb3",
+      "subject": "devstate:e177b6a2a82e7cadf54a5c00",
+      "predicate": "transitions_to",
+      "object": "devstate:0bc02c94ad3cba620c0c1165",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:14"
       ]
     }
   ]

@@ -194,3 +194,10 @@ records. Pending intent may not be removed or edited in normal proposal
 maintenance; closing it needs new direct human evidence, not reclassification
 of the same source. The human-source attribution itself still needs human
 verification; mechanical checks cannot authenticate the speaker.
+
+## Optional intellectual origins
+
+For proposed possibility states see [generative continuity](../../using-sensemaking/references/generative-continuity.md).
+Preparation emits a derived_from edge per origin. Full snapshot validation
+checks target types and cycles. A partial preflight may know only external
+identities. Rebuild and query the committed index before relying on the links.

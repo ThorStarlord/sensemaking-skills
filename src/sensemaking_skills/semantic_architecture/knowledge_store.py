@@ -838,7 +838,7 @@ def query_knowledge(
         elif operation == "development-context":
             from .continuity import development_context
             found_claims, found_relations, extra["development"] = development_context(
-                claims, relations, subject,
+                claims, relations, subject, limit,
             )
         elif operation == "continuity-context":
             from .continuity import select_context

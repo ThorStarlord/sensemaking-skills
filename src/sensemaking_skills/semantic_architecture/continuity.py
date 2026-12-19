@@ -5,6 +5,7 @@ standing and links, and returns the retained records. No authority is inferred.
 """
 from __future__ import annotations
 
+from graphlib import CycleError, TopologicalSorter
 import hashlib
 import json
 import re
@@ -127,7 +128,7 @@ def _validate_development(profile, identifier):
         raise ValueError(f"invalid development origins: {identifier}")
 
 
-def development_context(claims, relations, subject):
+def development_context(claims, relations, subject, limit):
     """One hop around an exact origin or all contributions for one recipient."""
     steps = {key: c["attributes"].get(PROFILE, {}).get("development")
              for key, c in claims.items()}
@@ -146,8 +147,14 @@ def development_context(claims, relations, subject):
     ids = focus + sorted(selected - set(focus)) + sorted(origins - selected - set(focus))
     edges = [r for r in relations if r["predicate"] == "derived_from"
              and r["subject"] in selected and r["object"] in steps[r["subject"]]["origins"]]
+    historical = {c["attributes"].get(PROFILE, {}).get("previous_state")
+                  for c in claims.values()}
+    delivered = set(ids[:limit])
+    missing = {key: [origin for origin in steps[key]["origins"] if origin not in delivered]
+               for key in ids[:limit] if key in steps}
     return [claims[key] for key in ids], edges, {
         "subject": subject, "contributions": len(selected), "action_authorized": False,
+        "historical_ids": sorted(delivered & historical), "missing_inputs": missing,
         "scope": "Authored developments and their direct inputs only. No ranking or selection.",
     }
 
@@ -382,9 +389,7 @@ def validate_links(claims, relations, existence_only_ids):
                 seen.add(node)
                 node = predecessors[node]
 
-
     # Only declared intellectual origins participate, never decision/feedback edges.
-    from graphlib import TopologicalSorter, CycleError
     try:
         tuple(TopologicalSorter(parents).static_order())
     except CycleError as exc:

@@ -74,3 +74,7 @@ Emit consequential developmental_state records with stage `review`, dimension
 claim ceiling, exact consumed IDs and previous_state where a state changed.
 Use the Steward's proposal/index lifecycle and preserve the single controller.
 Neither a review finding nor inferred intent is owner ratification.
+
+## Continuing an idea
+
+When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `development-strategy-review`. Revisit an overlooked trajectory when its premise changes. Give the receiving specialist a discriminating experiment and the condition for abandoning it. No idea quota or extra write authority follows.
