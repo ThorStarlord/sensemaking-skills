@@ -9,6 +9,7 @@ from sensemaking_skills.semantic_architecture.continuity import verify_pins
 from sensemaking_skills.semantic_architecture.continuity_projection import render_owner_intent
 from sensemaking_skills.semantic_architecture.adaptive_selection import render_adaptive_view
 from sensemaking_skills.semantic_architecture.forward_projection import render_forward_view
+from sensemaking_skills.semantic_architecture.owner_brief import render_owner_brief
 from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
 from sensemaking_skills.semantic_architecture.knowledge_store import query_knowledge, store_snapshot
 
@@ -41,6 +42,7 @@ def test_committed_forward_chain_and_projections(tmp_path):
         expected = (ROOT / "docs/forward" / f"{stage}.md").read_text(encoding="utf-8")
         assert render_forward_view(payload, stage) == expected
     assert render_owner_intent(payload) == (ROOT / "docs/living-owner-intent.md").read_text(encoding="utf-8")
+    assert render_owner_brief(payload) == (ROOT / "docs/owner-decision-brief.md").read_text(encoding="utf-8")
 
     adaptive = query_knowledge(
         db, repository=REPOSITORY, target_ref=ref,

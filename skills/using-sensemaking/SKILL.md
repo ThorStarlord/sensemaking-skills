@@ -185,6 +185,16 @@ The Skill Set is built and has been exercised prospectively; the owner's next
 milestone is real product/feature validation on `Auteur`. Selecting a
 disposition authorizes no implementation and claims no benefit.
 
+**Owner Decision & Roadmap Brief.** When a Forward run, a Stage 5 roadmap update
+or a major Adaptive pivot completes, regenerate `docs/owner-decision-brief.md`
+with `semantic owner-brief-render` and pass `--check` at the committed revision.
+Present the brief's readable content (stage choices, every explored option with
+its tradeoff and revisit condition, the roadmap, critic objections and choice
+points) directly in the PR description or final response, not only as a link,
+record count or commit SHA. If product identity, design direction or roadmap
+priority changed without a prior explicit owner selection, present those options
+and tradeoffs to the owner before merging. See [Forward sequence](references/forward-logical-causal-v1.md#owner-decision-brief).
+
 Before a Forward stage is treated as converged for handoff, or the full chain is
 used as the current roadmap, run the [Fresh-context substantive review](references/fresh-context-substantive-review-v1.md)
 gate in a context that did not produce the stage. Use `adversarial-review` and,

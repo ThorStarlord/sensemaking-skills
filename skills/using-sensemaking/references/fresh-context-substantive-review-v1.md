@@ -62,7 +62,10 @@ or a green validator.
 - `knowledge-build` at the exact committed revision; `knowledge-query
   continuity-context --complete` with `truncated=false` and the
   owner-ratification queue reported.
-- `forward-render --check` for each stage. Do not hand-edit generated views.
+- `forward-render --check` for each stage and `owner-brief-render --check` for
+  `docs/owner-decision-brief.md`. Do not hand-edit generated views. The review
+  outcome appears in the brief's critic section; present that section to the
+  owner with the review result.
 - Exactly one current active `forward_stage` per stage; `references` and
   `derived_from` edges for every forward-stage consumption; each next stage
   consumes the previous active record and every current finding for it.

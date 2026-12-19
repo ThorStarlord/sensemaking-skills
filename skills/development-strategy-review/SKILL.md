@@ -75,6 +75,13 @@ claim ceiling, exact consumed IDs and previous_state where a state changed.
 Use the Steward's proposal/index lifecycle and preserve the single controller.
 Neither a review finding nor inferred intent is owner ratification.
 
+As the Forward Stage 5 owner, after you change the roadmap record, regenerate
+`docs/owner-decision-brief.md` with `semantic owner-brief-render --check`. Give
+the owner the brief's roadmap, explored options and choice points in the PR or
+final response. If roadmap priority changed without a prior explicit owner
+selection, present the options before merging. The full rule is in the
+`using-sensemaking` Forward sequence reference, "Owner decision brief".
+
 ## Developed practice
 
 When a changed premise requires constructing or reconstructing a trajectory,

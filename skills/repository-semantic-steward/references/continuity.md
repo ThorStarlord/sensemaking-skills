@@ -177,6 +177,8 @@ sensemaking-skills semantic knowledge-query --repository "$ID" --db "$DB" \
   --target-ref "$COMMITTED_REF" --operation adaptive-context --complete --json
 sensemaking-skills semantic adaptive-render --repository "$ID" --db "$DB" \
   --target-ref "$COMMITTED_REF" --output docs/adaptive-stage-selection.md --check
+sensemaking-skills semantic owner-brief-render --repository "$ID" --db "$DB" \
+  --target-ref "$COMMITTED_REF" --output docs/owner-decision-brief.md --check
 ```
 
 `adaptive-context` is the complete-query input for Adaptive Stage Selection:
