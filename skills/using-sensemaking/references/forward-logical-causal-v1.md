@@ -103,6 +103,34 @@ fails if the projection is missing or different. The generated view omits its
 own enclosing commit ID and is deterministic from indexed records. A complete
 `continuity-context` query is required; do not project from a truncated result.
 
+## Owner decision brief
+
+The stage views are audit surfaces. The owner reads
+`docs/owner-decision-brief.md`, a fifth deterministic projection of the same
+records:
+
+```bash
+sensemaking-skills semantic owner-brief-render --db "$DB" --repository "$ID" \
+  --target-ref "$NEW_REF" --output docs/owner-decision-brief.md --check
+```
+
+It has four sections: upstream stage choices (Stages 1-4), all explored options
+with what each gives, why the chosen option wins and when to revisit, the Stage 5
+roadmap with non-goals and real-world evidence, and critic objections with
+Keep / Swap Option / Adjust Priority choice points. When a Forward run or a
+Stage 5 update completes:
+
+1. Render it and pass `--check` at the committed revision.
+2. Paste its readable sections into the PR description or final response. A
+   link, a count such as "6 alternatives recorded" or a commit SHA is not a
+   presentation.
+3. If product identity, design direction or roadmap priority changed without a
+   prior explicit owner selection, present the options and tradeoffs to the
+   owner before merging.
+
+Where the brief reports "not recorded", the record lacks that content. Fix the
+record through the Steward lifecycle, not by editing the brief.
+
 ## Adaptive boundary
 
 This v1 fixes the Forward order and the stage records. The owner-committed

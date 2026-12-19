@@ -474,6 +474,41 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             "output": str(output_path), "semantic_truth_established": False, "action_authorized": False,
         }, output_json=True)
 
+    @semantic_group.command(name="owner-brief-render")
+    @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--repository", "repository_id", required=True)
+    @click.option("--target-ref", required=True, help="Exact indexed Git revision")
+    @click.option("--output", "output_path", required=True, type=click.Path(dir_okay=False, path_type=Path))
+    @click.option("--check", is_flag=True, help="Refuse missing or different output; never write")
+    def semantic_owner_brief_render(
+        db_path: Path, repository_id: str, target_ref: str, output_path: Path, check: bool,
+    ) -> None:
+        """Render or check the human-facing Owner Decision & Roadmap Brief."""
+        from .semantic_architecture.owner_brief import project_owner_brief
+
+        try:
+            if (output_path.suffix.lower() != ".md" or output_path.is_symlink()
+                    or (output_path.exists() and not output_path.is_file())):
+                raise ValueError("projection output must be a regular Markdown file")
+            parts = output_path.resolve().parts
+            if any(parts[i:i + 2] == (".sensemaking", "knowledge") for i in range(len(parts) - 1)):
+                raise ValueError("projection output must not be inside reviewed knowledge")
+            rendered = project_owner_brief(
+                db_path, repository=repository_id, target_ref=target_ref,
+            ).encode("utf-8")
+            if check:
+                if not output_path.is_file() or output_path.read_bytes() != rendered:
+                    raise ValueError("owner decision brief is missing or out of date")
+            else:
+                output_path.write_bytes(rendered)
+        except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit({
+            "code": "SEMANTIC_OWNER_BRIEF_CURRENT" if check else "SEMANTIC_OWNER_BRIEF_RENDERED",
+            "repository": repository_id, "target_ref": target_ref,
+            "output": str(output_path), "semantic_truth_established": False, "action_authorized": False,
+        }, output_json=True)
+
     @semantic_group.command(name="knowledge-query")
     @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
     @click.option("--repository", "repository_id", required=True)

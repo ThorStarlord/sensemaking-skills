@@ -105,3 +105,10 @@ the resulting revision and check again. No automatic routing, scoring or hidden
 controller is introduced. A selection is a declared delegated judgment, not
 semantic truth, owner ratification, implementation authority or evidence of
 beneficiary value.
+
+After a major pivot (`return-upstream`, `reconsider-alternative`, or a change of
+the next milestone), also regenerate and `--check` the
+[owner decision brief](forward-logical-causal-v1.md#owner-decision-brief) and
+present its options and choice points in the PR or final response. Present
+them to the owner before merging when the pivot changes product identity, design
+direction or roadmap priority without a prior explicit owner selection.
