@@ -1,0 +1,127 @@
+# Adaptive stage selection
+
+Repository: **ThorStarlord/sensemaking-skills**
+
+Generated from exact indexed typed continuity records. Do not edit this view.
+The agent interprets these inputs under the Adaptive Stage-Selection contract;
+this view selects no disposition, scores no readiness and routes no work.
+Original authority prevails; source attribution is not independent authentication,
+and no record, selection or projection grants action authority or implementation.
+Missing records mean not assessed, not absent.
+
+Record IDs, original pinned source revisions and content-addressed evidence identify this view's inputs;
+the rendering does not include its own enclosing commit ID.
+
+## Current adaptive selections
+
+### next-warranted-responsibility
+
+- Record: `adaptive:25b1af85d411c9c6d579c5f2`
+- Disposition: **execute**; target: **verification**; standing: **selected**
+- Statement: Prospective adaptive selection after the owner-committed Adaptive Stage-Selection Skill Set was built and this exercise was run: all four Forward stages are current and active, the current architecture, design and adequacy/alignment findings remain current, no deferred alternative's reconsider\_when condition is observed, and no owner question is pending or needed. The owner's current direct statement sets the next milestone priority as real product/feature validation on Auteur after building and exercising Adaptive. The warranted next responsibility is therefore verification: validate the integrated product and Forward chain on Auteur as external target \#2. This selection authorizes no more than that verification, claims no effectiveness and does not itself validate Auteur.
+- Alternative: none
+- Consumes: intent:dfa2d49fcab5c57e92c74b95, intent:7174d90c5934d13681be3244, intent:b8fb9060eeb1ee295921ba7d, stage:0040a69c580c299d4f6b0689, stage:cfc758118da710bdfcec5c53, stage:8fdc561ba8f3d09b808cefb1, stage:b3efc073effc33ae7e4d7501, devstate:916049fe3ccbb920b1bdf5e1, devstate:e30f0288a1d294f0baedda39, devstate:44906f67feff09ecf188cd62, devstate:9df7ba4f32c5b4e140df71bb
+- Reconsider when: Reconsider when Auteur validation evidence is returned or blocked, when any persisted alternative's reconsider\_when condition is met, when an owner intent changes the next milestone, or when new build/usage evidence contradicts the current architecture or adequacy findings.
+- Previous: adaptive:5e05fbf114650de4109deed8
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 13, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on \`Auteur\`.
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 11, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — The Adaptive Stage-Selection Skill Set (inspecting real \`devstate\`, evidence, and \`reconsider\_when\` conditions to choose which development stage responsibility is warranted now).
+  - `skills/using-sensemaking/references/adaptive-stage-selection-v1.md` line 28, revision `b6c9885a41cbec4e1021ded2619ff967016d9a8c`
+    (SHA-256: `53c2722ae4dc6e288ce9a7a6ac08fa0b9f69cd77a55510cad608735f6ff21c76`)
+    — \#\# Dispositions
+  - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 10, immutable file at target revision
+    (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
+    — The selection authorizes no more than
+  - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 48, immutable file at target revision
+    (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
+    — the decision basis for the next responsibility is otherwise unchanged.
+  - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 46, immutable file at target revision
+    (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
+    — No recorded trigger was observed.
+
+## Selection inputs
+
+### Active Forward stages
+
+- **product-definition** `stage:0040a69c580c299d4f6b0689`: Sensemaking Skills serves owners and coding agents undertaking sustained software work. Its intended product is the integrated system of the portable \`using-sensemaking\` controller and its specialist Skills working together with the ontology-grounded typed semantic knowledge store and its continuity projections: Skills author and consume source-pinned typed records, the local semantic CLI indexes them, and deterministic Markdown views project them. A Skill-only or no-CLI mode is a graceful fallback for a repository that has not adopted the store, not a demotion of the continuity system to an optional supporting surface. The system explicitly comprises two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set (Owner Intent, Product Definition, Product Design, Product Architecture, Development Roadmap) and the Adaptive Stage-Selection Skill Set, which inspects devstate, evidence and reconsider\_when conditions to choose which development stage responsibility is warranted now. The domain is software-first with a retained domain-general cognitive core. The product is not an automatic planner, automatic router, second controller, qualification authority or guarantee of semantic truth.
+- **product-design** `stage:cfc758118da710bdfcec5c53`: A maintainer or coding agent explicitly commissioning the Forward sequence can inspect a compact source-pinned chain and see what the product is, what design and architecture were chosen, which alternatives remain live and what would reopen them, and what the next bounded step is. The product is experienced as an integrated system: the portable Skills work together with the typed semantic store and its deterministic continuity projections, and a target without a CLI or index still uses the Skills directly as a graceful fallback. A later agent can recover the same chain without the conversation, inspect original sources, and correct or stop a stage. Ordinary repository work remains direct source reading and lightweight guidance; the Forward chain is used only for an explicit commission. The experience must also hold for a changed case: a target without a CLI or index uses the portable Skills directly; pending owner intent remains visible rather than settled; a missing source or failed review blocks or qualifies the relevant claim; and a returned or rejected stage leaves its typed alternative and reconsideration trigger intact. The second complementary competency, the Adaptive Stage-Selection Skill Set, uses the same typed records, evidence and reconsider\_when conditions to choose which development stage responsibility is warranted now: continue a Forward stage, execute or verify construction, reconsider a deferred alternative, return upstream, or ask the owner a plain-language question. Stage records remain agent-delegated decisions; the owner can inspect and correct them, but this design does not encode a per-stage owner-ratification gate.
+- **product-architecture** `stage:8fdc561ba8f3d09b808cefb1`: The product is realized as portable Skill text working together with the typed semantic store and its deterministic projections. \`using-sensemaking\` remains the single controller and contract; stage Skills under \`skills/\` produce typed records; authored JSON packs carry source-pinned owner\_intent, forward\_stage, developmental\_state and adaptive\_selection records; the local semantic CLI provides preparation, validation, indexing, query and deterministic render/check operations, including the complete adaptive-context query and the adaptive-render projection; generated docs under \`docs/forward/\`, \`docs/living-owner-intent.md\` and \`docs/adaptive-stage-selection.md\` are projections only. A Skill-only, file-only or no-CLI mode remains a supported fallback to the same contract; it is not the whole product. The Adaptive Stage-Selection Skill Set is realized under the same controller and typed store as a routing contract and typed selection records, without a second controller or automatic router. Direct JSON/file reading and source inspection remain available without the CLI. No second controller, automatic router or isolated per-stage store is introduced.
+- **development-roadmap** `stage:b3efc073effc33ae7e4d7501`: The Adaptive Stage-Selection Skill Set is built, packaged and has been exercised prospectively on this repository; the next bounded priority is real product/feature validation on Auteur as external target \#2, using the recorded Auteur operational note and its owner-intent and continuity state; that note is agent-authored evidence and requires independent confirmation before it is treated as verified external evidence. The fixed Forward Logical-Causal Skill Set remains the fixed sequence and is not replaced by Adaptive selection; both remain under the single using-sensemaking controller. Broader external use and comparative qualification follow only after those capabilities are real. Open gaps: neither Skill Set has been independently shown to improve beneficiary work; the Adaptive selection's own quality and efficacy remain unassessed; Auteur has no source-pinned Forward chain in this repository; production-scale and comparative qualification remain unassessed.
+
+### Current developmental states
+
+- `devstate:dd2d13ae5077958369a74668` — evidence/observed at verification: The Adaptive Stage-Selection Skill Set was exercised prospectively on the live Sensemaking semantic index after PR \#1422 merged at b6c9885a: the complete adaptive-context query returned four active Forward stages, eight deferred or rejected alternatives with reconsider\_when triggers, eleven current developmental states, no pending owner question and no prior adaptive selection. No recorded trigger was observed. The workflow recorded disposition execute toward verification for Auteur (adaptive\_selection adaptive:25b1af85d411c9c6d579c5f2). The current capability state now records both Skill Sets operational and this change supersedes the stale Adaptive records exposed by fresh-context review. This is one internal prospective exercise demonstrating that typed inputs and a source-pinned selection can be produced; it does not establish selection quality, workflow effectiveness, Auteur validation or beneficiary value.
+- `devstate:4d730236f7c925a6251978c8` — evidence/verified at verification: Auteur, as external target repository \#2, recorded 14 source-pinned owner\_intent records and a proposed-to-verified continuity state from MISSION.md; the packaged Skill and CLI built, queried and projected them with an empty ratification queue.
+- `devstate:b3d469c3de20f90bea6835bf` — risk/verified at verification: Continuity projection now uses an opt-in complete continuity-context query that returns the full continuity record and relation set beyond the generic 250-record envelope.
+- `devstate:b65a9e868636165c069919e7` — capability/reviewed at review: The Forward development roadmap is established at this revision for the next bounded sequence after the Adaptive Stage-Selection Skill Set was built and exercised: perform real product/feature validation on Auteur as external target \#2. The fixed Forward chain and the Adaptive selector are two complementary competencies under one controller. Auteur validation has not been performed; beneficiary value, independent confirmation and broader qualification remain open.
+- `devstate:90e7dd926a51ab5901e75ed2` — evidence/reviewed at review: Fresh-context adversarial and architectural review, paired with Steward source checks, of the owner-directed correction chain at commit 335c590 found four blocking issues: an older direct-owner preference to keep parallel competencies exploratory conflicted with the new two-part commitment; the public Forward and using-sensemaking text still described Adaptive selection as an unprioritized later capability; the adequacy finding and Stage 4 claimed independent review for a revision that had not been reviewed; and Stage 5 cited the Auteur operational note rather than the owner-commitment evidence for its authority. The producer remediated each by superseding the affected records, updating the Skill and contract text and specifying where an Owner Confirmation item is recorded. The reviewer re-read the changes and found the blocking findings resolved. Residual limits remain: Forward value to its beneficiary is not demonstrated, the Adaptive Stage-Selection Skill Set does not yet exist, no Auteur Forward validation has been performed, and the reviewer is not a human or independent qualification authority.
+- `devstate:9df7ba4f32c5b4e140df71bb` — capability/observed at verification: The fixed Forward Logical-Causal Skill Set and the owner-committed Adaptive Stage-Selection Skill Set are both operational at this revision: Stages 1-5 retain their specialist Skills and typed forward\_stage records with derived\_from causal edges and deterministic stage views; the Adaptive Skill Set adds adaptive\_selection records with five typed dispositions, source-pinned evidence and reconsider\_when triggers, a complete adaptive-context query and a deterministic adaptive-render projection, packaged under using-sensemaking with tests. The earlier 'Adaptive stage selection remains out of scope' gap is closed at the mechanism level. The first prospective exercise, its superseding record and the fresh-context review are recorded separately; no effectiveness, Auteur validation, independent qualification or beneficiary value is established.
+- `devstate:3d38dcea1db7eb55731d8648` — capability/reviewed at review: Owner review confirmed six recorded owner-intent ratifications; the generated living owner-intent view remains a projection of indexed typed records.
+- `devstate:c8c6c9c88256c323fa9693bf` — architecture/verified at verification: Continuity pins now distinguish durable historical commit pins from content-addressed evidence file pins verified at the target committed tree; PR evidence survives shallow clones while historical citations still require their commits.
+- `devstate:44906f67feff09ecf188cd62` — architecture/reviewed at review: The implemented mechanisms correspond to the revised architecture for the Forward and Adaptive sequences: the schema, CLI commands including adaptive-context and adaptive-render, projection modules, tests and packaged Skills exist; the actual Sensemaking chain is recorded; the local semantic store and its projections are part of the integrated product, while direct JSON/file reading and source inspection remain available. The Adaptive Stage-Selection Skill Set is now implemented at the mechanism level. This is not evidence of beneficiary experience, automatic routing or independent benefit. Independent review found the earlier claims overstated and they were narrowed; the current fresh-context review is recorded separately.
+- `devstate:916049fe3ccbb920b1bdf5e1` — capability/reviewed at review: The product definition is established at this revision as the integrated system of portable Skills working together with the ontology-grounded typed semantic store and continuity projections, comprising two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set and the Adaptive Stage-Selection Skill Set. A Skill-only or no-CLI mode is a graceful fallback. The Adaptive Stage-Selection Skill Set is now realized at the mechanism level, with adaptive\_selection records, an adaptive-context query and an adaptive-render projection; the first prospective exercise is recorded separately. No implementation qualification or beneficiary-benefit claim is made.
+- `devstate:e30f0288a1d294f0baedda39` — adequacy/reviewed at review: The revised Forward design is adequate only for a bounded mechanism proof: the actual Sensemaking chain exists, consumes the required typed records and renders deterministically, and the Adaptive Stage-Selection Skill Set now exists at the mechanism level with adaptive\_selection records, an adaptive-context query and an adaptive-render projection. The prior revision was independently reviewed and this revision's fresh-context review is recorded separately; the synthetic and focused tests establish schema, rendering and validation behavior, not beneficiary value. A chain can render fully while remaining ceremony for its owner; the two-part experience with a working Adaptive selector in real use, the CLI-less Forward path, return or failure cases and independent beneficiary benefit remain unassessed. The design is not adequate for claiming general product experience or qualification.
+- `devstate:9b9c167147b92ce93f15eaab` — architecture/verified at verification: The packaged specialist set now includes the Forward Stage 5 Development Strategy Review; setup-skills installs 70 Skills, including all five Forward stage owners, with explicit invocation and no automatic routing.
+
+### Deferred or rejected alternatives
+
+- `stage:1fd707e49cb2ab5dfad9ab0c` — product-definition/deferred: Define the product as the portable Skills alone, usable from original repository sources without installation, an index or a CLI, and treat the local semantic CLI, typed continuity store and projections as an optional supporting surface for configured repositories.
+  - Targets: stage:0040a69c580c299d4f6b0689
+  - Reconsider when: The owner reverses the integrated-product commitment, or evidence shows the semantic store harms Skill portability or repository adoption.
+- `stage:2fa9261b1405d7dd1b94d575` — product-design/deferred: Let the Adaptive Stage-Selection Skill Set replace the fixed Forward sequence and determine stage entry, order and reentry dynamically.
+  - Targets: stage:cfc758118da710bdfcec5c53
+  - Reconsider when: An owner-confirmed commission cannot start at Owner Intent or needs to return to an earlier stage, and the fixed Forward sequence cannot represent that need.
+- `stage:bddb12bf366b1ab9805cdf46` — product-design/deferred: For a one-off Forward commission, use direct source reading and a lightweight written recommendation without typed stage records, reserving typed continuity for results that must be reused across sessions.
+  - Targets: stage:cfc758118da710bdfcec5c53
+  - Reconsider when: The owner commissions a Forward pass whose result is used once and does not need durable cross-session provenance.
+- `stage:1fb2fc3037f3c4e895cd02b6` — product-architecture/deferred: Realize Forward stages with direct JSON/file evidence and source inspection, without the local SQLite index or CLI; projections remain optional derived helpers.
+  - Targets: stage:8fdc561ba8f3d09b808cefb1
+  - Reconsider when: A target cannot install the CLI or the index cost exceeds its benefit for a small repository.
+- `stage:5d265ba215f7dedac6cca5d8` — product-architecture/rejected: Give each Forward stage its own independent store and controller instead of one shared typed continuity store under the single public controller.
+  - Targets: stage:8fdc561ba8f3d09b808cefb1
+  - Reconsider when: A target or tenant isolation boundary forbids a shared typed store or the single controller.
+- `stage:e3f69c5d9837bb0593224be4` — product-architecture/deferred: Add a separate workflow/routing runtime while keeping using-sensemaking as the public entrypoint; that runtime would execute and select stages automatically.
+  - Targets: stage:8fdc561ba8f3d09b808cefb1
+  - Reconsider when: A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary.
+- `stage:d7e2071ea1782d1cd9664c88` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
+  - Targets: stage:b3efc073effc33ae7e4d7501
+  - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
+- `stage:c9aadb0164f19bf5c036a167` — development-roadmap/rejected: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
+  - Targets: stage:b3efc073effc33ae7e4d7501
+  - Reconsider when: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
+
+### Pending owner questions
+
+No indexed pending owner question.
+
+## Historical adaptive selections
+
+### next-warranted-responsibility
+
+- Record: `adaptive:5e05fbf114650de4109deed8`
+- Disposition: **execute**; target: **verification**; standing: **selected**
+- Statement: Prospective adaptive selection after the owner-committed Adaptive Stage-Selection Skill Set was built and this exercise was run: all four Forward stages are current and active, the current architecture, design and adequacy/alignment findings remain current, no deferred alternative's reconsider\_when condition is observed, and no owner question is pending or needed. The owner's current direct statement sets the next milestone priority as real product/feature validation on Auteur after building and exercising Adaptive. The warranted next responsibility is therefore verification: validate the integrated product and Forward chain on Auteur as external target \#2. This selection authorizes no other work, claims no effectiveness and does not itself validate Auteur.
+- Alternative: none
+- Consumes: intent:dfa2d49fcab5c57e92c74b95, intent:7174d90c5934d13681be3244, intent:b8fb9060eeb1ee295921ba7d, stage:0040a69c580c299d4f6b0689, stage:0d71f3efaa0c38da5b3086e4, stage:1cffda7467a9ba1e52eeb0bc, stage:e9520ae3c746946efda8c958, devstate:66fbf6f4e8fb191a3c3fd295, devstate:cc234e7595a4d4b6cd099a87, devstate:46b7cdce7900eeeb269b0a34
+- Reconsider when: Reconsider when Auteur validation evidence is returned or blocked, when any persisted alternative's reconsider\_when condition is met, when an owner intent changes the next milestone, or when new build/usage evidence contradicts the current architecture or adequacy findings.
+- Previous: none
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 13, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on \`Auteur\`.
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 11, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — The Adaptive Stage-Selection Skill Set (inspecting real \`devstate\`, evidence, and \`reconsider\_when\` conditions to choose which development stage responsibility is warranted now).
+  - `skills/using-sensemaking/references/adaptive-stage-selection-v1.md` line 28, revision `b6c9885a41cbec4e1021ded2619ff967016d9a8c`
+    (SHA-256: `53c2722ae4dc6e288ce9a7a6ac08fa0b9f69cd77a55510cad608735f6ff21c76`)
+    — \#\# Dispositions
+  - `.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md` line 76, immutable file at target revision
+    (SHA-256: `68e0a715e0ad325dc92abf339ec1d19f460a84f64720c9baffbd37e32a4ec825`)
+    — the warranted next responsibility is \*\*execute / verification\*\*:
+  - `.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md` line 75, immutable file at target revision
+    (SHA-256: `68e0a715e0ad325dc92abf339ec1d19f460a84f64720c9baffbd37e32a4ec825`)
+    — With the build complete and this exercise
