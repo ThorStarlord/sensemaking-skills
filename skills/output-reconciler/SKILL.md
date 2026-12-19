@@ -27,7 +27,7 @@ it is not a universal semantic truth label.
 
 ## Semantic Reasoning Alignment (Phase 9)
 
-Read [Semantic Reasoning Alignment](./references/semantic-reasoning-alignment.md).
+Read [Semantic Reasoning Alignment](references/semantic-reasoning-alignment.md).
 Preserve:
 
 ```text
@@ -150,9 +150,9 @@ the companion `semantic_reasoning_profile` for cross-Skill pilot comparison.
 
 ## References
 
-- [Evidence 0020: read-the-output pattern](../../experiments/evidence/0020-read-the-output-pattern/EVIDENCE.md)
-- [Evidence 0018: auteur docs-contract-reconciliation analysis](../../experiments/evidence/0018-auteur-docs-contract-reconciliation-analysis/EVIDENCE.md)
-- [Evidence Rules: repo-sensemaker](../../skills/repo-sensemaker/references/evidence-rules.md)
-- [Artifact Contracts: reconciliation_report](../../skills/workflow-planner/references/artifact-contracts.yaml)
-- [Semantic Reasoning Alignment](./references/semantic-reasoning-alignment.md)
-- [Shared Reasoning Model](../../docs/semantic-architecture/reasoning-model.md)
+- [Evidence 0020: read-the-output pattern](https://github.com/ThorStarlord/sensemaking-skills/blob/main/experiments/evidence/0020-read-the-output-pattern/EVIDENCE.md)
+- [Evidence 0018: auteur docs-contract-reconciliation analysis](https://github.com/ThorStarlord/sensemaking-skills/blob/main/experiments/evidence/0018-auteur-docs-contract-reconciliation-analysis/EVIDENCE.md)
+- [Evidence Rules: repo-sensemaker](../repo-sensemaker/references/evidence-rules.md)
+- [Artifact Contracts: reconciliation_report](../workflow-planner/references/artifact-contracts.yaml)
+- [Semantic Reasoning Alignment](references/semantic-reasoning-alignment.md)
+- [Shared Reasoning Model](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/reasoning-model.md)

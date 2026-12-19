@@ -5,9 +5,9 @@ description: Use to understand a repository (product, domain, architecture), kee
 
 # Using Sensemaking: Adaptive Reasoning Controller
 
-You own the control loop. This Skill is the single entrypoint ([ADR 0034](../../docs/adr/0034-ontology-first-adaptive-sensemaking.md)); it invokes nothing and no artifact field dispatches a Skill. It needs no `CONTEXT.md`, index or CLI; framework docs (`../../CONTEXT.md`, [crosswalk](../../docs/semantic-architecture/cognitive-orientation-crosswalk-v1.md)) are optional provenance.
+You own the control loop. This Skill is the single entrypoint ([ADR 0034](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/adr/0034-ontology-first-adaptive-sensemaking.md)); it invokes nothing and no artifact field dispatches a Skill. It needs no `CONTEXT.md`, index or CLI; framework docs (`../../CONTEXT.md`, [crosswalk](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/cognitive-orientation-crosswalk-v1.md)) are optional provenance.
 
-**AMS** (Adaptive Metareasoning System) is this controller's regulation: orient to purpose, check that question and method fit, allocate the next effort. It is not a Skill, runtime or router ([ADR 0036](../../docs/adr/0036-adaptive-metareasoning-system.md)). **Sensemaking Continuous Learning (SCL)** separately owns experience retention and recall; it informs, never dictates, and is not the strategic loop.
+**AMS** (Adaptive Metareasoning System) is this controller's regulation: orient to purpose, check that question and method fit, allocate the next effort. It is not a Skill, runtime or router ([ADR 0036](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/adr/0036-adaptive-metareasoning-system.md)). **Sensemaking Continuous Learning (SCL)** separately owns experience retention and recall; it informs, never dictates, and is not the strategic loop.
 
 ## Core rules
 
@@ -149,6 +149,11 @@ Specialists: [Divergent Exploration](../divergent-exploration/SKILL.md), [Depth 
 - `references/priority-framing-v1.md` value basis; `references/intellectual-method-portfolio-v1.md` better method; `references/decision-observability-v1.md` transparency; `references/adaptive-skill-composition-v1.md` composition; `references/developmental-trajectory-reasoning-v1.md` future paths; `references/experiment-economy-v1.md` experiment; `references/inquiry-policy-v0.md` what to learn; `references/warrant-choice-policy-v0.md` competing targets; `references/learning-reconciliation-policy-v0.md` evidence returned; `references/exploration-policy-v0.md` search stuck; `references/adaptive-guidance-v0.md` rigor; `references/adaptive-policy-coordinator-v0.md` several policies; `references/practical-agent-architecture-v0.md` delegation; `references/golden-paths-v1.md` recurring; `references/policy-details-v1.md` verbatim.
 
 ## Continuous semantic documentation (commissioned sustained work)
+Before relying on a `sensemaking-skills semantic` command named here, run
+`sensemaking-skills skill-compat` for the root that loaded this Skill. If it
+reports `SKEWED` or `MISSING`, do not run newer instructions against an older
+CLI: report the upgrade or reinstall command it prints. Without a CLI, use
+the Skill-only fallback.
 When the owner commissions continuous intent/state maintenance, select the
 Steward's [continuity contract](../repository-semantic-steward/references/continuity.md)
 at entry. Recover typed owner intent and current developmental state before

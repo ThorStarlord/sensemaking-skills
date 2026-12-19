@@ -112,7 +112,7 @@ Co-occurrence is not a mechanism, and no selected-scene result establishes
 global coverage or runtime reachability. This principle specializes to the
 receiving domain; it is not a universal graph or an obligatory report.
 
-The [actual receiving workpiece](../../../docs/normal-use/2026-12-04-generative-intellectual-composition-scene-resource-uses.md)
+The [actual receiving workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-04-generative-intellectual-composition-scene-resource-uses.md)
 shows the question changing the constructed source projection and the
 conditional method revision. A direct source read can be the stronger
 alternative; an authored revision is not independent learning evidence.
@@ -260,7 +260,7 @@ purpose; retain transferable learning without turning a local result into
 mandatory shared policy. An unavailable independent executor is not solved
 by inventing an independent outcome or by multiplying packages.
 
-See the [actual question-continuity workpiece](../../../docs/normal-use/2026-12-04-generative-intellectual-agency-question-continuity.md) for
+See the [actual question-continuity workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-04-generative-intellectual-agency-question-continuity.md) for
 historical separating cases and the bounded receiving projection. This is
 an optional operation under existing AMS, Learning / Reconciliation and
 receipt contracts, not a new controller or evidence of independent
@@ -306,7 +306,7 @@ not just bytes, clicks, number of methods or generated artifacts. A
 function-preserving transformation is not automatically more economical or
 more valuable; return counterevidence and revise or reject it.
 
-See the [decision-ready delegation workpiece](../../../docs/normal-use/2026-12-04-generative-intellectual-mastery-decision-ready-delegation.md)
+See the [decision-ready delegation workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-04-generative-intellectual-mastery-decision-ready-delegation.md)
 for an actual source contrast, rejected premise, alternative futures,
 concrete receiving design and historical delivery countercase. This is
 same-agent method construction and application, not independent learning or
@@ -334,7 +334,7 @@ with byte fingerprints can benefit from rechecking an existing predicate.
 A persistent mismatch at the final observation warrants refusal, but a
 transient mutation or unsupported configuration may remain unobserved.
 The new operation does not prove atomic integrity or independent agent
-learning. See the [actual construction and countercases](../../../docs/normal-use/2026-12-04-generative-mastery-experience-driven-agency.md).
+learning. See the [actual construction and countercases](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-04-generative-mastery-experience-driven-agency.md).
 Use the existing method trial only when its genuine authority and
 predecision requirements are met; ordinary useful construction remains
 valid without an anchored trial.

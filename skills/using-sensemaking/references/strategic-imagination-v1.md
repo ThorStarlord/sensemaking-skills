@@ -151,7 +151,7 @@ A completed candidate may be useful even without any new UI or later dispatch.
 
 Use [function-preserving substitution](generative-method-design-v1.md#3d-function-preserving-substitution--develop-value-not-just-efficiency)
 where the preserved outcome and alternative arrangement require deeper work.
-The [decision-ready delegation workpiece](../../../docs/normal-use/2026-12-04-generative-intellectual-mastery-decision-ready-delegation.md)
+The [decision-ready delegation workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-04-generative-intellectual-mastery-decision-ready-delegation.md)
 contains the source-grounded design and a credible simpler alternative.
 Treat the intended value as conditional until an actual receiving decision;
 do not claim measured savings or create a new strategic gate.
@@ -176,7 +176,7 @@ more valuable. Conversely continued authorized support can be valuable
 where the task remains unfinished. Do not invent a requirement to relinquish
 authority or a universal test of independence.
 
-The [successor-capacity workpiece](../../../docs/normal-use/2026-12-04-generative-mastery-successor-capacity.md)
+The [successor-capacity workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-04-generative-mastery-successor-capacity.md)
 holds a conditional narrative victory and lawful sunset fixed while
 constructing two materially different ordinary mornings. It generates a
 new creative end and a specific prior handover opportunity, not an accepted

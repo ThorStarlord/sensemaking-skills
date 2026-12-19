@@ -45,7 +45,7 @@ Evaluates proposed architectural responses against principal-engineer judgment: 
 
 ## Semantic Reasoning Alignment (Phase 9)
 
-This Skill participates in the shared Sensemaking Reasoning Model through the architectural-review lens. Read [Semantic Reasoning Alignment](./references/semantic-reasoning-alignment.md) when evaluating a decision-changing proposal.
+This Skill participates in the shared Sensemaking Reasoning Model through the architectural-review lens. Read [Semantic Reasoning Alignment](references/semantic-reasoning-alignment.md) when evaluating a decision-changing proposal.
 
 The minimum discipline is:
 
@@ -108,11 +108,11 @@ Use epistemic labels only where they clarify material reasoning; do not turn the
 - [Artifact Contract](../workflow-planner/references/artifact-contracts.yaml): `architectural_review_recommendation`
 - Historical workflow registry identity: `architectural-review-planning-workflow` is compatibility-only provenance, not the current invocation path.
 - [Skill Registry](../workflow-planner/references/skill-registry.yaml): `architectural-review`
-- [Design Document](../../docs/skill-design-architectural-review.md): Full specification
-- [Template](./references/architectural-review-template.md): Artifact template
-- [Trigger Policy](./references/architectural-review-trigger-policy.md): When to invoke this skill
-- [Semantic Reasoning Alignment](./references/semantic-reasoning-alignment.md): Phase 9 evidence/claim/architecture boundary
-- [Shared Reasoning Model](../../docs/semantic-architecture/reasoning-model.md): Repository-wide semantic lifecycle
+- [Design Document](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/skill-design-architectural-review.md): Full specification
+- [Template](references/architectural-review-template.md): Artifact template
+- [Trigger Policy](references/architectural-review-trigger-policy.md): When to invoke this skill
+- [Semantic Reasoning Alignment](references/semantic-reasoning-alignment.md): Phase 9 evidence/claim/architecture boundary
+- [Shared Reasoning Model](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/reasoning-model.md): Repository-wide semantic lifecycle
 
 ---
 

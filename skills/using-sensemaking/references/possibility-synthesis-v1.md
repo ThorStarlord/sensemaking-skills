@@ -181,7 +181,7 @@ supersede a prediction or authorize admission. The ordinary admitted-origin
 path remains unchanged.
 
 A concrete source-bearing example is the
-[December 9 value-reframing episode](../../../artifacts/history/2026-12-09-provisional-value-reframing-episode.json).
+[December 9 value-reframing episode](https://github.com/ThorStarlord/sensemaking-skills/blob/main/artifacts/history/2026-12-09-provisional-value-reframing-episode.json).
 With the pinned original sources available in a compatible checkout, stage
 the episode and run:
 
@@ -202,7 +202,7 @@ If the named source has subsequently been admitted, use its admitted identity
 instead of the detached-origin operation; do not recreate an admitted claim.
 For the example, the earlier condition-origin design and its original prediction
 are retained, not restated as a second design. See the source exercise in the
-[opportunity-formation workpiece](../../../docs/normal-use/2026-12-09-generative-opportunity-formation.md#6-provisional-value-reframing--separate-accomplishment-from-enabling-evidence).
+[opportunity-formation workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-09-generative-opportunity-formation.md#6-provisional-value-reframing--separate-accomplishment-from-enabling-evidence).
 Use direct reasoning or hand-authored drafts when they better serve the actual
 developmental decision.
 

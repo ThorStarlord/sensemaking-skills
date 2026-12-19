@@ -1,6 +1,6 @@
 # Continuous Semantic Documentation and Intellectual Continuity (v1)
 
-**Use when:** sustained repository development, consequential intellectual work, or transfer between Skills/agents depends on preserving and developing substantive understanding. This is a documentary operating profile of the existing [long-horizon lifecycle](long-horizon-strategic-development-v1.md), not a new controller, required artifact schema, mandatory workflow or permission grant. The framework conception is in [Continuous Semantic Documentation](../../../docs/continuous-semantic-documentation-and-intellectual-continuity.md) when framework sources are available; this portable reference is sufficient to apply the profile.
+**Use when:** sustained repository development, consequential intellectual work, or transfer between Skills/agents depends on preserving and developing substantive understanding. This is a documentary operating profile of the existing [long-horizon lifecycle](long-horizon-strategic-development-v1.md), not a new controller, required artifact schema, mandatory workflow or permission grant. The framework conception is in [Continuous Semantic Documentation](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/continuous-semantic-documentation-and-intellectual-continuity.md) when framework sources are available; this portable reference is sufficient to apply the profile.
 
 ## Preserve intellectual materials, not merely status
 

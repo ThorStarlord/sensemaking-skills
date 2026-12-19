@@ -51,7 +51,7 @@ than an invented diagnosis. A simple direct inquiry remains sufficient when
 the richer comparison would not change judgment.
 
 Optional receiving workpiece: [Integrated generative intelligence and BASE
-evidence](../../../docs/normal-use/2026-12-04-generative-intelligence-baseline-composition.md). This is source-grounded construction, not
+evidence](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-04-generative-intelligence-baseline-composition.md). This is source-grounded construction, not
 a claim of independent cognitive improvement or a mandatory composition
 protocol.
 
@@ -61,7 +61,7 @@ When the domain under inquiry is a Skill System itself, [Capability and Skill De
 
 Return the appropriate substantive product: a domain understanding, new conceptual distinction, explanatory model, conditional design, discriminating research question, or actionable source-scoped recommendation within authority. Work it out, with source references and plausible countercases. Do not require a graph, template, ontology artifact, new runtime types or all instruments. Preserve prior meanings and consequential reasons for revision if later work needs them, using existing source-linked knowledge and review authority. An authored model is not proof of cognitive capability acquisition; a source-grounded application is not independent comparative evidence.
 
-Neighboring references: [Generative Ontology Inquiry](generative-ontology-inquiry-v1.md), [Ontology-first entry](ontology-first-entry-v1.md), [Generative Understanding](generative-understanding-v1.md), [Generative Method Design](generative-method-design-v1.md). Optional repository worked resource: [Elwha restoration](../../../docs/research/ontological-generation-elwha-restoration-v1.md) and [Cognitive ontology and conceptual evolution](../../../docs/research/cognitive-ontology-and-conceptual-evolution-v1.md). These optional research links are not installation prerequisites.
+Neighboring references: [Generative Ontology Inquiry](generative-ontology-inquiry-v1.md), [Ontology-first entry](ontology-first-entry-v1.md), [Generative Understanding](generative-understanding-v1.md), [Generative Method Design](generative-method-design-v1.md). Optional repository worked resource: [Elwha restoration](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/research/ontological-generation-elwha-restoration-v1.md) and [Cognitive ontology and conceptual evolution](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/research/cognitive-ontology-and-conceptual-evolution-v1.md). These optional research links are not installation prerequisites.
 
 ## Descriptive and prospective models in product development
 

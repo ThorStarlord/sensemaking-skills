@@ -345,7 +345,7 @@ conflict without establishing actual terrain. Separately, a declaration
 that admits an explicit timeout keyword can still ignore its value.
 An exact call-shape comparison does not answer value forwarding, but a
 direct source trace can answer the narrow question without expanding
-the tool. [The Passing Place workpiece](../../../docs/normal-use/2026-12-02-generative-intellectual-composition-the-passing-place.md)
+the tool. [The Passing Place workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-02-generative-intellectual-composition-the-passing-place.md)
 develops the creative and actual engineering contrasts. This is a
 conditional application-developed move, not a required extra inquiry,
 new procedure, proof of independent improvement, or reason to alter the
@@ -518,7 +518,7 @@ source and proposed knowledge can vary together. Compare each concrete
 configuration using its own evidence; don't force proposals to share a
 knowledge representation or let one supply the other's missing evidence.
 Use this move only when the separation changes the beneficiary's actual
-construction or decision. See [paired developmental intervention contrast](../../../docs/semantic-architecture/persistent-knowledge-cli.md#paired-developmental-intervention-contrast)
+construction or decision. See [paired developmental intervention contrast](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/persistent-knowledge-cli.md#paired-developmental-intervention-contrast)
 for the repository implementation (ordinary direct comparison also works).
 
 **Transform the result:** the identified binding relation must change

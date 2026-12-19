@@ -42,7 +42,7 @@ A meaningful source-grounded explanation identifies which condition actually gov
 - Compare the governing specification, actual predicate or transition, and receiving effect. Trace a true case, a false case and an independently changed condition; derive predictions before accepting a broad explanation. An exact function check supports that function, not a browser journey or an agent's competence. Where executable evidence is unavailable, return the conditional source explanation.
 - Use the result to revise the intellectual object. If the mechanism conflates independent conditions, distinguish the required behavior from the chosen realization. If the claim is true only on one path, scope it, instead of inventing a global problem.
 
-A worked historical contrast is the graph-viewer premise eligibility predicate: the earlier expression tested anchored kind names against a concatenation of kind and ID, while the unanchored words could match the ID of an observation. A sample whose IDs happen to contain "assumption" conceals both failures. The repaired predicate tests kind independently. Separately, the indexed edge-role producer emits conservative defaults, while the curated renderer accepts attributed roles; validator acceptance does not establish their truth. This makes an explanation about the actual beneficiary's possible action more powerful than a feature description. See the [real worked inquiry](../../../docs/normal-use/2026-12-10-intellectual-practice-discrimination.md) when the full source repository is available. The method is usable without that historical document.
+A worked historical contrast is the graph-viewer premise eligibility predicate: the earlier expression tested anchored kind names against a concatenation of kind and ID, while the unanchored words could match the ID of an observation. A sample whose IDs happen to contain "assumption" conceals both failures. The repaired predicate tests kind independently. Separately, the indexed edge-role producer emits conservative defaults, while the curated renderer accepts attributed roles; validator acceptance does not establish their truth. This makes an explanation about the actual beneficiary's possible action more powerful than a feature description. See the [real worked inquiry](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-10-intellectual-practice-discrimination.md) when the full source repository is available. The method is usable without that historical document.
 
 ## 3. Develop possibilities from understanding, not merely alongside it
 
@@ -93,7 +93,7 @@ new conception or a separate critique artifact. A useful counterexample
 can develop an existing intellectual object without refuting its sound
 local claims.
 
-The [actual Sensemaking self-development case](../../../docs/normal-use/2026-12-11-critical-development-of-sensemaking.md)
+The [actual Sensemaking self-development case](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-11-critical-development-of-sensemaking.md)
 develops this distinction from two original design arguments and a
 concrete owner correction: a valuable Atlas candidate plus a Sensemaking
 method improvement did not constitute the requested development of

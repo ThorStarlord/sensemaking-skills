@@ -104,6 +104,6 @@ or a change in understanding that left a sound decision intact. A record that
 merely repeats the conclusion does not develop that practice.
 
 Use the existing [continuity execution contract](../../repository-semantic-steward/references/continuity.md)
-for typed records and the [relations and epistemics](../../../docs/semantic-architecture/relations-and-epistemics.md)
+for typed records and the [relations and epistemics](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/relations-and-epistemics.md)
 reference for the conceptual vocabulary. No new ontology, controller or
 automatic relation inference follows.

@@ -134,7 +134,7 @@ Exercise a real source case with that property omitted; preserve the
 binding and explicitly distinguish no recognized authored expression from
 an unsupported expression or unassessed scene. Recheck a legacy explicit
 query and never infer an effective default from the absent row. See the
-repository's [December 8 workpiece](../../../docs/normal-use/2026-12-08-capability-realization-assessment.md)
+repository's [December 8 workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-08-capability-realization-assessment.md)
 when available. The portable operation does not require this repository.
 
 ## Reasoning-method review

@@ -84,7 +84,7 @@ schema compliance, or a perfect representation before action.
 
 ## Two responsibilities, one skill
 
-This skill has two responsibilities. They stay conceptually separate (see [docs/candidate/architecture-decision.md](../../docs/candidate/architecture-decision.md), Decision 1) but live in one file, not two, because one of them is structurally incapable of running outside conversation:
+This skill has two responsibilities. They stay conceptually separate (see [docs/candidate/architecture-decision.md](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/candidate/architecture-decision.md), Decision 1) but live in one file, not two, because one of them is structurally incapable of running outside conversation:
 
 - **Diagnose** (below, through "Runtime-owned artifact skeleton") — produces the brief. Runs identically whether invoked by a human or by `workflow-runtime.py`'s automated per-step execution. This is the whole of what this skill did before this section existed.
 - **Interact** (final section of this file) — reads the brief and decides whether to ask one clarifying question before recommending. **Only runs in direct conversational invocation.** The automated runtime path has no chat channel mid-run — its deliverable is the artifact, full stop — so this responsibility cannot execute there even in principle. Giving it a separate, independently-routable Skill file would misrepresent when it can run at all; keeping it as a clearly-labeled section of the same file keeps that constraint visible where an implementer will actually see it.
@@ -276,13 +276,13 @@ Every response must follow the [Repository Sensemaking Brief](references/repo-an
 4. **Clarification policy**: Ask no questions when repository evidence is sufficient. When unresolved owner intent would materially change the recommendation, ask a neutral, high-information clarification that gathers intent rather than advocating one option. Resolve empirical uncertainty through probes rather than asking the owner to guess. This policy applies regardless of execution mode, but *how* it's carried out differs: in conversational invocation, apply it directly — see "Interact" below, which is this policy's full worked-out procedure (uncertainty classification, the neutral-clarification discipline, the one-question default). In automated runtime execution there is no owner to ask (see Execution Protocol step 8) — the equivalent signal is `escalation_recommended: true`, optionally sharpened by Section 15's `uncertainty`/`owner_intent_state` fields, which is what a later conversational consumer (a human, or this skill re-invoked conversationally) uses to actually ask.
 
 ## References
-- [Canonical Vocabulary Registry](../../docs/canonical-vocabulary.yaml) — Authoritative fog type definitions and routing field enums
+- [Canonical Vocabulary Registry](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/canonical-vocabulary.yaml) — Authoritative fog type definitions and routing field enums
 - [Repo Analysis Template](references/repo-analysis-template.md)
 - [Weakness Types](references/weakness-types.md)
 - [Evidence Rules](references/evidence-rules.md)
 - [UI Fog Signals Registry](references/ui-fog-signals.md)
 - [Connector-native exact-SHA probe](references/connector-native-probe.md)
-- [Architecture decision record](../../docs/candidate/architecture-decision.md) — why Diagnose/Interact are one skill, not two
+- [Architecture decision record](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/candidate/architecture-decision.md) — why Diagnose/Interact are one skill, not two
 
 ## Execution Protocol
 
@@ -369,7 +369,7 @@ produce yourself.
 
 This section is the conversational-mode procedure for **Boundary Rule 4's clarification policy** — the policy itself is stated once, above, and applies in both execution modes; what follows is how to actually carry it out when a chat channel exists. Don't let this section's wording drift from Boundary Rule 3's — if you're revising one, revise both.
 
-This skill's job, in this mode: given real (or agent-selected) owner uncertainty, produce a useful recommendation with the least owner burden possible, while never inventing an owner preference it doesn't have. This procedure is evidenced by a real-use validation experiment (see `docs/prototypes/real-use-experiment-2026-08-09/` on `prototype/repo-sensemaker-vnext`, PR #164) that ran it twice under genuine context isolation and found it independently avoided a real design failure mode (bundling an evidence-resolved fact with an evidence-supported-but-unauthorized recommendation) both times — see [docs/candidate/architecture-decision.md](../../docs/candidate/architecture-decision.md) for why the underlying *behavior* is treated as evidenced even though the packaging it originally shipped in (a separate Skill) was not. Independently, canonical `main`'s Boundary Rule 4 (PR #165, merged without knowledge of this branch) codifies the same "ask only if evidence-insufficient and decision-changing, resolve empirical uncertainty via probes" policy at the Diagnose level — real, if indirect, corroboration that this behavior is worth having, from a source that never saw #164's evidence.
+This skill's job, in this mode: given real (or agent-selected) owner uncertainty, produce a useful recommendation with the least owner burden possible, while never inventing an owner preference it doesn't have. This procedure is evidenced by a real-use validation experiment (see `docs/prototypes/real-use-experiment-2026-08-09/` on `prototype/repo-sensemaker-vnext`, PR #164) that ran it twice under genuine context isolation and found it independently avoided a real design failure mode (bundling an evidence-resolved fact with an evidence-supported-but-unauthorized recommendation) both times — see [docs/candidate/architecture-decision.md](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/candidate/architecture-decision.md) for why the underlying *behavior* is treated as evidenced even though the packaging it originally shipped in (a separate Skill) was not. Independently, canonical `main`'s Boundary Rule 4 (PR #165, merged without knowledge of this branch) codifies the same "ask only if evidence-insufficient and decision-changing, resolve empirical uncertainty via probes" policy at the Diagnose level — real, if indirect, corroboration that this behavior is worth having, from a source that never saw #164's evidence.
 
 ### Interaction workflow
 

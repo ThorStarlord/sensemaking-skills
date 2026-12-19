@@ -15,7 +15,7 @@
 ## 3. Proposed Edits
 - **Do Not Edit**: [Comma-separated list of files to protect, if recommendation is not skill_edit]
 
-### [Target Skill or File](path/to/file)
+### Target Skill or File: `path/to/file`
 - **Edit Type**: [instruction_edit | template_edit | validator_edit | registry_edit | fixture_edit | none]
 - **Risk Level**: [low | medium | high | none]
 - **Logic Change**: [Briefly describe the change]

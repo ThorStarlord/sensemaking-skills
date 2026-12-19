@@ -238,7 +238,7 @@ may be a compact entry with selectively read references. File length and
 invocation counts do not measure intellectual power. Preserve named-method
 access and standalone stop boundaries. Develop composition when useful
 results transform one another, not because method names are adjacent.
-See [independently useful compound capabilities](../../../docs/skill-system-intellectual-development.md#independently-useful-compound-capabilities).
+See [independently useful compound capabilities](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/skill-system-intellectual-development.md#independently-useful-compound-capabilities).
 
 The portfolio is a repertoire of available intellectual resources,
 not a demonstrated competency inventory. For a requested developed

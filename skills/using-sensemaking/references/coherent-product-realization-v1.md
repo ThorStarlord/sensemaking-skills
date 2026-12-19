@@ -6,7 +6,7 @@
 
 Develop a conception of the intended whole and an adaptive route to realize it. Product states, transitions and coordinated work should compose toward beneficiary accomplishments. A categorized backlog is not sufficient. A bounded complete product can retain open evolutionary opportunities.
 
-Use [goal fitness](../../strategic-repository-analysis/references/goal-fitness-and-completion-v1.md), [DTR](developmental-trajectory-reasoning-v1.md), [integrated experiences](integrated-capability-experiences-v1.md) and [long-horizon development](long-horizon-strategic-development-v1.md) as warranted. The framework [ontology](../../../docs/semantic-architecture/product-realization-ontology-v1.md) is optional provenance.
+Use [goal fitness](../../strategic-repository-analysis/references/goal-fitness-and-completion-v1.md), [DTR](developmental-trajectory-reasoning-v1.md), [integrated experiences](integrated-capability-experiences-v1.md) and [long-horizon development](long-horizon-strategic-development-v1.md) as warranted. The framework [ontology](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/semantic-architecture/product-realization-ontology-v1.md) is optional provenance.
 
 When a bounded software-product route is contested, use [Adaptive Developmental Strategy Reasoning](adaptive-development-strategy-v1.md) to compare and compose approaches before committing to developmental architecture. A stable target does not imply a predictive lifecycle; revise means as evidence changes.
 
@@ -51,7 +51,7 @@ mandatory stages or new artifacts.
 
 A user asks to finish an agent-assisted development product. Source shows specialist Skills, recoverable installation, semantic memory and strategic continuation. A feature roadmap ("add Skills, improve memory, extend orchestration") does not specify accomplishment. A delivery-first route might deliver perfect packages but leave the intended work unrealized. An integration-first route defines a bounded software accomplishment: the recipient reaches relevant source, makes a source-grounded decision, builds a useful vertical and later recovers relevant knowledge to re-warrant remaining work. Delivery and method depth advance where real work needs them. Distinguish a guidance fix, actual delivery, productive use and improved later judgment.
 
-See the framework's actual self-development [target model](../../../docs/sensemaking-product-realization-model.md), [architecture](../../../docs/sensemaking-developmental-architecture.md) and [roadmap](../../../docs/sensemaking-product-realization-roadmap.md) if available. They are a concrete intellectual result, not universal stages or proof of independent superiority. On a target without the framework checkout use its own governing sources.
+See the framework's actual self-development [target model](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/sensemaking-product-realization-model.md), [architecture](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/sensemaking-developmental-architecture.md) and [roadmap](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/sensemaking-product-realization-roadmap.md) if available. They are a concrete intellectual result, not universal stages or proof of independent superiority. On a target without the framework checkout use its own governing sources.
 
 ## Reassessment and closure
 
@@ -95,6 +95,6 @@ demand different architectures, green implementation checks for the
 former can conceal a deficient conception. Compare the intended
 experience and its condition before choosing a realization path. A
 productive synthesis is conditional, not a compulsory hybrid stage.
-The actual [December 8 workpiece](../../../docs/normal-use/2026-12-08-generative-situated-product-expertise.md)
+The actual [December 8 workpiece](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-08-generative-situated-product-expertise.md)
 exercises these two authored proposals in detached candidate packs;
 no canonical knowledge admission or comparative performance claim.

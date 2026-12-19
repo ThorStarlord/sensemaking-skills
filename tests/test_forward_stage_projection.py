@@ -396,3 +396,42 @@ def test_forward_alternative_successor_supersedes_previous_alternative(repo, tmp
     rendered = render_forward_view(payload, "product-definition")
     assert "Revised definition." in rendered
     assert "product-definition-history" in rendered
+
+
+def test_downstream_build_state_does_not_block_forward_handoff(repo, tmp_path):
+    """Build/verify records citing a stage are not unresolved findings (Auteur #11)."""
+    built = build_forward_chain(repo, tmp_path)
+    ref = built["ref"]
+    (repo / "authority.md").write_text(
+        (repo / "authority.md").read_text(encoding="utf-8")
+        + "Build result: the definition was exercised in construction.\n", encoding="utf-8")
+    ref = commit(repo)
+    downstream = state("definition-build", "capability", "build-loop",
+                       "The product definition was exercised in construction.",
+                       "Build result: the definition was exercised in construction.",
+                       [built["definition"]])
+    downstream["stage"] = "build"
+    path = repo / ".sensemaking/knowledge/development-state.json"
+    pack = prepare_pack(repo, ref, [downstream], previous=json.loads(path.read_text(encoding="utf-8")))
+    write_pack(repo, "development-state.json", pack)
+    ref = commit(repo)
+    db = tmp_path / "downstream.sqlite"
+    store_snapshot(db, build_knowledge_snapshot(repo, repository=REPOSITORY, target_ref=ref), source_root=repo)
+    payload = query_knowledge(db, repository=REPOSITORY, target_ref=ref,
+                              operation="continuity-context", limit=250, complete=True)
+    for view in FORWARD_VIEWS:
+        render_forward_view(payload, view)  # must not demand supersession
+    # A review-stage finding against the same stage still has to be consumed.
+    review = state("definition-review", "capability", "domain-review",
+                   "The product definition was exercised in construction.",
+                   "Build result: the definition was exercised in construction.",
+                   [built["definition"]])
+    pack = prepare_pack(repo, ref, [review], previous=pack)
+    write_pack(repo, "development-state.json", pack)
+    ref = commit(repo)
+    db2 = tmp_path / "review.sqlite"
+    store_snapshot(db2, build_knowledge_snapshot(repo, repository=REPOSITORY, target_ref=ref), source_root=repo)
+    payload = query_knowledge(db2, repository=REPOSITORY, target_ref=ref,
+                              operation="continuity-context", limit=250, complete=True)
+    with pytest.raises(ValueError, match="must consume all current findings"):
+        render_forward_view(payload, "product-design")

@@ -343,7 +343,11 @@ def validate_links(claims, relations, existence_only_ids):
                 raise ValueError(f"continuity predecessor edge missing: {c.id}")
             if previous not in existence_only_ids:
                 pred = by_id[previous].attributes.get(PROFILE, {})
-                if (pred.get("record_type") != p["record_type"] or pred.get("object_id") != p["object_id"]
+                # An Adaptive selection may rename its object when the selected
+                # responsibility changes; supersedes/previous_state keep lineage.
+                renamable = p["record_type"] == "adaptive_selection"
+                if (pred.get("record_type") != p["record_type"]
+                        or (pred.get("object_id") != p["object_id"] and not renamable)
                         or pred.get("dimension") != p.get("dimension")
                         or (p["record_type"] == "forward_stage" and pred.get("stage") != p.get("stage"))):
                     raise ValueError(f"continuity predecessor object mismatch: {c.id}")
@@ -467,7 +471,31 @@ def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = N
         for subject, predicate, obj in links:
             pack["relations"].append({"id": stable_id("continuity-edge", subject, predicate, obj),
                                      "subject": subject, "predicate": predicate, "object": obj,
-                                     "epistemic_status": status, "derivation": "authored", "evidence_refs": refs})
+                                     "epistemic_status": status, "derivation": "authored",
+                                     "evidence_refs": [claim["authority_ref"]]})
+    return compact_pack(pack)
+
+
+PACK_ROLLOVER_BYTES = 448 * 1024
+
+
+def compact_pack(pack: dict) -> dict:
+    """Drop evidence lists that relations copied from their subject claim.
+
+    Earlier continuity packs repeated every subject claim's full evidence list
+    on each of its edges, which made edges most of a pack's bytes. The claim
+    keeps the full pinned sources that verify_pins checks; an edge cites the
+    claim's authority reference. Edges with their own distinct evidence, and
+    edges whose subject is in another pack, are left unchanged. Relation and
+    claim identities do not depend on evidence lists, so nothing is renamed.
+    """
+    claims = {claim["id"]: claim for claim in pack["claims"]}
+    for relation in pack["relations"]:
+        subject = claims.get(relation["subject"])
+        if (subject is not None and PROFILE in subject.get("attributes", {})
+                and len(relation["evidence_refs"]) > 1
+                and relation["evidence_refs"] == subject["evidence_refs"]):
+            relation["evidence_refs"] = [subject["authority_ref"]]
     return pack
 
 

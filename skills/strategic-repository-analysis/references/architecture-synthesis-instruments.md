@@ -140,4 +140,4 @@ removal or a precise next construction. Reconsider the proposal when
 a concrete counterexample changes the required relationship. Preserve
 source, authority and evidence limits; do not confuse proposed coherence,
 mechanical evidence, observed behavior and independent value. See the
-[worked applications](../../../docs/normal-use/2026-12-02-generative-architecture-synthesis.md).
+[worked applications](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/normal-use/2026-12-02-generative-architecture-synthesis.md).

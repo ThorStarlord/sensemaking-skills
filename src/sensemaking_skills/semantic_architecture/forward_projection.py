@@ -146,6 +146,20 @@ def _linked_findings(
     return sorted(rows, key=_rank)
 
 
+DOWNSTREAM_STAGES = {"build", "verification"}
+
+
+def _handoff_findings(current: dict[str, dict], record_id: str) -> list[dict]:
+    """Findings the next Forward stage must consume.
+
+    Build and verification records that cite a Forward stage report downstream
+    work against it; they are not unresolved upstream findings, so they must
+    not force the next stage to consume them or to be superseded.
+    """
+    return [claim for claim in _linked_findings(current, record_id)
+            if _profile(claim)["stage"] not in DOWNSTREAM_STAGES]
+
+
 def _ancestors(claims: dict[str, dict], active: dict) -> list[dict]:
     seen: set[str] = set()
     pending = list(_profile(active)["consumes"])
@@ -186,7 +200,7 @@ def render_forward_view(payload: dict, view: str) -> str:
         previous = _active(current, "product-definition")
         if previous["id"] not in active_profile["consumes"]:
             raise ValueError("product-design must consume the active product-definition record")
-        for finding in _linked_findings(current, previous["id"]):
+        for finding in _handoff_findings(current, previous["id"]):
             if finding["id"] not in active_profile["consumes"]:
                 raise ValueError("product-design must consume all current findings for the product-definition stage")
         if not _linked_findings(
@@ -198,7 +212,7 @@ def render_forward_view(payload: dict, view: str) -> str:
         previous = _active(current, "product-design")
         if previous["id"] not in active_profile["consumes"]:
             raise ValueError("product-architecture must consume the active product-design record")
-        for finding in _linked_findings(current, previous["id"]):
+        for finding in _handoff_findings(current, previous["id"]):
             if finding["id"] not in active_profile["consumes"]:
                 raise ValueError("product-architecture must consume all current findings for the product-design stage")
         if not _linked_findings(
@@ -215,7 +229,7 @@ def render_forward_view(payload: dict, view: str) -> str:
         previous = _active(current, "product-architecture")
         if previous["id"] not in active_profile["consumes"]:
             raise ValueError("development-roadmap must consume the active product-architecture record")
-        for finding in _linked_findings(current, previous["id"]):
+        for finding in _handoff_findings(current, previous["id"]):
             if finding["id"] not in active_profile["consumes"]:
                 raise ValueError("development-roadmap must consume all current findings for the product-architecture stage")
         if not _linked_findings(

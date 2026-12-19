@@ -126,14 +126,14 @@ Every response must follow the [Workflow Orchestration Plan](references/workflow
 - **Path Normalization**: All artifact paths in the plan MUST use relative paths. Never use absolute `file:///` links.
 
 ## References
-- [Canonical Vocabulary Registry](../../docs/canonical-vocabulary.yaml) — Authoritative fog types, catalog workflow IDs, and routing field definitions
+- [Canonical Vocabulary Registry](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/canonical-vocabulary.yaml) — Authoritative fog types, catalog workflow IDs, and routing field definitions
 - [Workflow Orchestration Template](references/workflow-orchestration-template.md)
 - [Skill Registry](references/skill-registry.yaml)
 - [Workflow Registry](references/workflow-registry.yaml) — durable workflow catalog
 - [Workflow Liveness](references/workflow-liveness.yaml) — current active vs compatibility-only eligibility (ADR 0027)
 - [Artifact Contracts](references/artifact-contracts.yaml)
 - [Execution Modes](references/execution-modes.md)
-- [ADR 0027](../../docs/adr/0027-workflow-registry-liveness.md)
+- [ADR 0027](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/adr/0027-workflow-registry-liveness.md)
 
 ## Execution Protocol
 
