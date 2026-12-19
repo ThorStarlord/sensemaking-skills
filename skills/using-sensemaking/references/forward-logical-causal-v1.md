@@ -112,7 +112,7 @@ evidence, open findings and persisted `reconsider_when` conditions to choose
 which development stage responsibility is warranted now (continue Forward,
 build or verify construction, reconsider a deferred alternative, return
 upstream, or ask the owner a plain-language question). It introduces no
-automatic routing, scoring or hidden controller. The owner has set building and
-exercising that capability as the next milestone priority after the owner-intent
-correction; this contract defines the boundary, not implementation authority or
-a claim that the capability exists.
+automatic routing, scoring or hidden controller. Its contract, dispositions and
+typed records are specified in [Adaptive Stage-Selection](adaptive-stage-selection-v1.md).
+This contract defines the boundary, not implementation authority or a claim of
+beneficiary benefit.

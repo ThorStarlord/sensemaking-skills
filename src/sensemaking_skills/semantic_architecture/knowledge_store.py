@@ -578,11 +578,11 @@ def query_knowledge(
     _validate_query_bounds(limit, depth)
     valid = {"search", "explain", "impact", "why", "contradictions", "history", "changes", "snapshot",
              "workspace-impact", "rules-for", "term", "orientation-summary", "product-outline",
-             "possibility-ecology", "context-for", "continuity-context"}
+             "possibility-ecology", "context-for", "continuity-context", "adaptive-context"}
     if operation not in valid:
         raise ValueError(f"unsupported semantic knowledge query: {operation}")
-    if complete and operation != "continuity-context":
-        raise ValueError("complete is supported only for continuity-context")
+    if complete and operation not in {"continuity-context", "adaptive-context"}:
+        raise ValueError("complete is supported only for continuity-context and adaptive-context")
     if operation in {"explain", "impact", "why", "history"} and not subject:
         raise ValueError(f"{operation} requires a claim identifier")
     if operation == "rules-for" and not subject:
@@ -840,6 +840,13 @@ def query_knowledge(
             if subject is not None:
                 raise ValueError("continuity-context does not accept a subject")
             found_claims, found_relations, extra["continuity"] = select_context(claims, relations)
+        elif operation == "adaptive-context":
+            from .adaptive_selection import adaptive_inputs
+            from .continuity import select_context
+            if subject is not None:
+                raise ValueError("adaptive-context does not accept a subject")
+            found_claims, found_relations, extra["continuity"] = select_context(claims, relations)
+            extra["adaptive"] = adaptive_inputs(found_claims, extra["continuity"])
         elif operation == "orientation-summary":
             extra["orientation"] = orientation_summary(claims, relations)
         elif operation == "possibility-ecology":
@@ -863,8 +870,8 @@ def query_knowledge(
             )
 
         envelope_limit = limit
-        if complete and operation == "continuity-context":
-            # Continuity projection needs the complete typed record set. The
+        if complete and operation in {"continuity-context", "adaptive-context"}:
+            # Continuity projections need the complete typed record set. The
             # generic 250-record envelope remains the default for ordinary
             # queries; this opt-in path returns exactly the profile's records
             # and reports no omission.

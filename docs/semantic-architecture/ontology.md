@@ -591,8 +591,11 @@ supersedes, and actual consumption uses references. Forward stage records add
 derived_from edges for upstream stage consumption and typed alternative_to /
 reconsider_when fields for deferred or rejected choices. Semantic claims carry
 their source/authority ceilings; the graph does not establish owner
-authentication, authority or causality. The native continuity-context query
-projects current IDs and the ratification queue; deterministic forward-render
-projects the active stage, causal predecessors, findings and retained
-alternatives. See the
-[operational profile contract](../../skills/repository-semantic-steward/references/continuity.md).
+authentication, authority or causality. Adaptive selection records add one typed
+disposition/target judgment over the same current records, with reconsideration
+triggers and predecessor links. The native continuity-context query projects
+current IDs and the ratification queue; deterministic forward-render projects
+the active stage, causal predecessors, findings and retained alternatives.
+adaptive-context summarizes the current stage-selection inputs, and
+deterministic adaptive-render projects the selections beside those inputs. See
+the [operational profile contract](../../skills/repository-semantic-steward/references/continuity.md).

@@ -47,10 +47,23 @@ Forward-stage alternatives may carry `previous_state` to supersede an earlier
 alternative of the same object identity and stage when the active record or the
 alternative itself is revised; the successor must target the new active record.
 
+## Producer: adaptive selections
+The [Adaptive Stage-Selection Skill Set](../../using-sensemaking/references/adaptive-stage-selection-v1.md)
+records which stage responsibility is warranted now, using the same typed
+records and evidence. An `adaptive_selection` record stores one disposition
+(`advance-forward`, `execute`, `reconsider-alternative`, `return-upstream` or
+`owner-question`), its `target`, the exact `consumes` IDs that grounded it,
+`alternative_ref` for a reconsidered alternative, an explicit
+`reconsider_when`, `effect`, `claim_ceiling` and `previous_state`. It emits
+`references` edges for `consumes` and uses `previous_state` to supersede an
+earlier selection. It selects no automatic routing, score or implementation
+authority. Record resulting developmental changes as separate state
+transitions.
+
 ## Mechanics (run at the target repository)
 The agent supplies a JSON array of interpreted findings. Each has
 `object_id` (stable kebab-case concept identity), `record_type`
-(`owner_intent`, `developmental_state` or `forward_stage`), `statement`, `producer`
+(`owner_intent`, `developmental_state`, `forward_stage` or `adaptive_selection`), `statement`, `producer`
 (actual Skill), `standing`, `sources` (array of
 `{"path":"repo/path","quote":"unique literal excerpt"}` at target-ref;
 sources under `.sensemaking/evidence/` become immutable file pins, while other
@@ -77,6 +90,14 @@ of the same object identity and stage. Forward-stage consumption emits both
 `references` and `derived_from` edges. An active record must not have an empty
 `consumes` list. A stage has at most one active record; alternatives may only
 target the current active record of the same stage.
+Adaptive selection adds `disposition` (advance-forward, execute,
+reconsider-alternative, return-upstream, owner-question), `target`
+(owner-intent, product-definition, product-design, product-architecture,
+development-roadmap, construction, verification), `alternative_ref` (the
+deferred or rejected alternative for reconsider-alternative; null otherwise and
+present in `consumes`), `effect`, `claim_ceiling`, `previous_state` and
+`reconsider_when` (mandatory). `consumes` must be nonempty. Its standing is
+`selected` and it emits `references` edges only.
 
 ```bash
 sensemaking-skills semantic continuity-prepare --repo . --target-ref "$REF" \
@@ -145,6 +166,20 @@ sensemaking-skills semantic forward-render --repository "$ID" --db "$DB" \
 `product-architecture` and `development-roadmap`. It projects the active stage
 record, its causal predecessors, linked findings and retained alternatives.
 The same deterministic record and source-pin rules apply.
+
+```bash
+sensemaking-skills semantic knowledge-query --repository "$ID" --db "$DB" \
+  --target-ref "$COMMITTED_REF" --operation adaptive-context --complete --json
+sensemaking-skills semantic adaptive-render --repository "$ID" --db "$DB" \
+  --target-ref "$COMMITTED_REF" --output docs/adaptive-stage-selection.md --check
+```
+
+`adaptive-context` is the complete-query input for Adaptive Stage Selection:
+current active stages, current developmental states, deferred or rejected
+alternatives with `reconsider_when`, pending owner questions and current
+selections. It deterministically summarizes those records; it chooses no
+disposition. `adaptive-render` projects the current and historical selections
+beside the same inputs, using the same record and source-pin rules.
 
 The view omits the enclosing commit identity to avoid self-reference; commit
 the generated view, rebuild the index for that resulting revision and check
