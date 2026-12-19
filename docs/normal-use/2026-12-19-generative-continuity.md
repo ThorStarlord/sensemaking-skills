@@ -1,5 +1,12 @@
 # What a returning specialist actually received
 
+**Corrected scope.** This exercise demonstrated bounded input recovery.
+The ten-responsibility program remains open. See the [owner decisions,
+worked example and remaining work](../generative-intellectual-development-and-cumulative-agency.md).
+The initial proposal anticipated the missing-parent failure. The subsequent
+contribution supplied a concrete remedy. The evidence note summarizes the
+separate review without preserving an independently inspectable session.
+
 ## Governing purpose and choice
 
 [ADR 0038](../adr/0038-long-horizon-adaptive-strategic-development.md)
