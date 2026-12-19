@@ -60,6 +60,11 @@ earlier selection. It selects no automatic routing, score or implementation
 authority. Record resulting developmental changes as separate state
 transitions.
 
+Continuity records may live in more than one authored pack under
+`.sensemaking/knowledge/`; a pack approaching the ordinary 512 KiB bound may
+continue in a new pack. Currentness is determined by the typed predecessor
+edges (`previous_state`/`revises`), not by pack location.
+
 ## Mechanics (run at the target repository)
 The agent supplies a JSON array of interpreted findings. Each has
 `object_id` (stable kebab-case concept identity), `record_type`
