@@ -28,6 +28,23 @@ the rendering does not include its own enclosing commit ID.
     (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
     — Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on \`Auteur\`.
 
+### cumulative-intellectual-agency-direction
+
+- Record: `intent:60b06dea588ba6a139e4de51`
+- Role: commitment; standing: **recorded\_ratification**
+- Statement: Preserve, communicate, continue and originate new possibilities together through shared concepts, specialist contributions and multiple views; support autonomous intellectual development within the delegated mandate.
+- Owner attribution: Owner's transcribed selections in the commissioning conversation, recorded in the program document; a repository-recorded assertion, not independent authentication.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned sources:
+  - `docs/generative-intellectual-development-and-cumulative-agency.md` line 11, revision `84d43323381b06ac1665be3e7403b246e23872df`
+    (SHA-256: `58e04b1d705dabd8be9935f24911e6605ea4aac514606641c81d626d82a29a7f`)
+    — I agree with D incorporating A, B and C for question 1, C for question 2 and yes for question 3.
+  - `docs/generative-intellectual-development-and-cumulative-agency.md` line 15, revision `84d43323381b06ac1665be3e7403b246e23872df`
+    (SHA-256: `58e04b1d705dabd8be9935f24911e6605ea4aac514606641c81d626d82a29a7f`)
+    — I agree with your recommendations. Please add this to the repo documentation.
+
 ### generative-agency
 
 - Record: `intent:407e6a246e09399bffc05d90`
@@ -55,6 +72,20 @@ the rendering does not include its own enclosing commit ID.
   - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 11, immutable file at target revision
     (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
     — Keep speculative/theoretical ambitions (like Generative Ecosystem / parallel-competencies) exploratory or lightweight rather than heavy mandatory commitments unless strictly needed.
+
+### generative-intellectual-development
+
+- Record: `intent:b0b018a6612a8c608374d4a9`
+- Role: commission; standing: **direct\_owner\_statement**
+- Statement: Implement the complete Generative Intellectual Development and Cumulative Agency program, choosing owner decisions when necessary.
+- Owner attribution: Direct owner message in the current development session, retained in the pinned evidence file; not independent authentication.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-19-owner-generative-intellectual-development.md` line 7, immutable file at target revision
+    (SHA-256: `b9929c167a93bc39c4e9514942011f2668660831b5b62409badb0cca58fb4ec3`)
+    — Please implement the complete Generative Intellectual Development and Cumulative
 
 ### inheritance-scope
 

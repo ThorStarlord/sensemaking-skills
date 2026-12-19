@@ -70,3 +70,7 @@ section 4 and the existing original possibility identities. Coverage,
 evaluation, selection, implementation and semantic acceptance are distinct
 responsibilities. No automatic deduplication, schema, ranking, new
 artifact requirement or downstream authority follows.
+
+## Continuing an idea
+
+When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `possibility-consolidation`. Check whether apparently similar contributions diverge in a concrete case. Preserve original identities when developing a conditional synthesis. No idea quota or extra write authority follows.

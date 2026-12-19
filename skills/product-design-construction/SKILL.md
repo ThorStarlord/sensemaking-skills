@@ -75,3 +75,14 @@ Emit consequential developmental_state records with stage `design`, dimension
 claim ceiling, exact consumed IDs and previous_state where a state changed.
 Use the Steward's proposal/index lifecycle and preserve the single controller.
 Neither a review finding nor inferred intent is owner ratification.
+
+## Developed practice
+
+When the design must discriminate a consequential architecture choice rather
+than list capabilities, read [product design expertise](references/product-design-expertise.md).
+It develops beneficiary episodes, operative relations, meaningful variations
+and success-without-outcome cases. No construction approval follows.
+
+## Continuing an idea
+
+When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `product-design-construction`. Combine or vary prior possibilities into an experience. Show what a beneficiary can now do and give adequacy review a case where the benefit might disappear. No idea quota or extra write authority follows.

@@ -105,3 +105,7 @@ If the user grants a wider development mission, return the landscape to the
 active agent for separate selection and construction. No particular model,
 CLI, knowledge graph, or installed host is necessary to reason. Read the
 relevant source when available; disclose what you could not inspect.
+
+## Continuing an idea
+
+When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `divergent-exploration`. Try changing the assumption shared by recovered contributions. Return new expressions with their parent differences. Leave recording and selection to separately authorized activity. No idea quota or extra write authority follows.

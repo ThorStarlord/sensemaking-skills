@@ -1,0 +1,136 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "devstate:e177b6a2a82e7cadf54a5c00",
+      "kind": "lifecycle_state",
+      "statement": "Let a returning specialist recover a development together with its precise inputs even when the general landscape exceeds a query limit.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "returning-agent-recovery",
+          "record_type": "developmental_state",
+          "dimension": "possibility",
+          "stage": "design",
+          "standing": "proposed",
+          "producer": "product-design-construction",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-19-generative-recovery.md",
+              "quote": "preserve exact inputs",
+              "line": 7,
+              "content_sha256": "35b66c83cad85c75209773ee1f211f681e98bfb518c869a0af4bb505de03c4a0"
+            }
+          ],
+          "previous_state": null,
+          "effect": "A specialist can inspect why an earlier idea mattered without assuming that a partial view contains every parent.",
+          "claim_ceiling": "Proposed retrieval experience only. Detached drafts remain outside reviewed knowledge.",
+          "development": {
+            "origins": [
+              "poss:focused-possibility-evolution",
+              "poss:detached-possibility-stewardship"
+            ],
+            "operation": "combine",
+            "change": "Combine focus preservation with separation of exploratory and committed work. Preserve the relationship between a proposal and all its inputs when a response is too small.",
+            "recipient": "product-design-adequacy-assessment",
+            "revisit_when": "A bounded retrieval splits a combination from one of its inputs."
+          }
+        }
+      }
+    },
+    {
+      "id": "devstate:0bc02c94ad3cba620c0c1165",
+      "kind": "lifecycle_state",
+      "statement": "For each returned proposal, distinguish declared inputs from input records actually delivered. Let the recipient recover each missing record by exact ID at the same revision without promoting a draft.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:14",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:14"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "developmental_state",
+          "object_id": "returning-agent-recovery",
+          "dimension": "possibility",
+          "stage": "design",
+          "standing": "proposed",
+          "producer": "product-design-adequacy-assessment",
+          "previous_state": "devstate:e177b6a2a82e7cadf54a5c00",
+          "consumes": [],
+          "effect": "A recipient can tell whether both reasons for a combination are inspectable even when both edges fit but only one parent record fits.",
+          "claim_ceiling": "Proposed retrieval contract only. Complete direct inputs imply neither full ancestry nor review or acceptance.",
+          "development": {
+            "operation": "refine",
+            "origins": [
+              "devstate:e177b6a2a82e7cadf54a5c00"
+            ],
+            "recipient": "product-architecture-alignment-review",
+            "change": "Compute missing direct input IDs from declared origins minus delivered claim IDs for each visible proposal. Keep global truncation separate. Check exact-ID recovery with the same snapshot and a limit of one.",
+            "revisit_when": "An edge appears without its input record, or unrelated truncation obscures a fully delivered proposal."
+          },
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-19-generative-recovery.md",
+              "quote": "only one of two parent claims",
+              "line": 14,
+              "content_sha256": "35b66c83cad85c75209773ee1f211f681e98bfb518c869a0af4bb505de03c4a0"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:22677f7b84f29953d14ac977",
+      "subject": "devstate:e177b6a2a82e7cadf54a5c00",
+      "predicate": "derived_from",
+      "object": "poss:focused-possibility-evolution",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:d199e53a1e0414e041b79113",
+      "subject": "devstate:e177b6a2a82e7cadf54a5c00",
+      "predicate": "derived_from",
+      "object": "poss:detached-possibility-stewardship",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:338c79ec718abb4a7708d4f2",
+      "subject": "devstate:0bc02c94ad3cba620c0c1165",
+      "predicate": "derived_from",
+      "object": "devstate:e177b6a2a82e7cadf54a5c00",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:14"
+      ]
+    },
+    {
+      "id": "continuity-edge:1593bb9d71f5aa12da096bb3",
+      "subject": "devstate:e177b6a2a82e7cadf54a5c00",
+      "predicate": "transitions_to",
+      "object": "devstate:0bc02c94ad3cba620c0c1165",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-generative-recovery.md:line:14"
+      ]
+    }
+  ]
+}

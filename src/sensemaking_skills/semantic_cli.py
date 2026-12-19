@@ -481,7 +481,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--operation", required=True,
                   type=click.Choice(["snapshot", "search", "explain", "impact", "why", "contradictions", "history", "changes",
                                      "workspace-impact", "rules-for", "term", "orientation-summary", "product-outline",
-                                     "possibility-ecology", "context-for", "continuity-context", "adaptive-context"]))
+                                     "possibility-ecology", "context-for", "development-context", "continuity-context", "adaptive-context"]))
     @click.option("--subject", default=None,
                   help="Exact claim id; literal search text (search); one repository-relative "
                        "file path (rules-for, context-for); literal term (term); goal, "

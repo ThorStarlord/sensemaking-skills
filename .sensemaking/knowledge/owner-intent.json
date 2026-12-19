@@ -750,6 +750,79 @@
           "ratification_question": null
         }
       }
+    },
+    {
+      "id": "intent:b0b018a6612a8c608374d4a9",
+      "kind": "goal",
+      "statement": "Implement the complete Generative Intellectual Development and Cumulative Agency program, choosing owner decisions when necessary.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-19-owner-generative-intellectual-development.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-generative-intellectual-development.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "generative-intellectual-development",
+          "record_type": "owner_intent",
+          "role": "commission",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-19-owner-generative-intellectual-development.md",
+              "quote": "Please implement the complete Generative Intellectual Development and Cumulative",
+              "line": 7,
+              "content_sha256": "b9929c167a93bc39c4e9514942011f2668660831b5b62409badb0cca58fb4ec3"
+            }
+          ],
+          "revises": null,
+          "owner_attribution": "Direct owner message in the current development session, retained in the pinned evidence file; not independent authentication.",
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:60b06dea588ba6a139e4de51",
+      "kind": "decision",
+      "statement": "Preserve, communicate, continue and originate new possibilities together through shared concepts, specialist contributions and multiple views; support autonomous intellectual development within the delegated mandate.",
+      "epistemic_status": "declared",
+      "authority_kind": "document",
+      "authority_ref": "git:84d43323381b06ac1665be3e7403b246e23872df:docs/generative-intellectual-development-and-cumulative-agency.md:line:11",
+      "evidence_refs": [
+        "git:84d43323381b06ac1665be3e7403b246e23872df:docs/generative-intellectual-development-and-cumulative-agency.md:line:11",
+        "git:84d43323381b06ac1665be3e7403b246e23872df:docs/generative-intellectual-development-and-cumulative-agency.md:line:15"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "cumulative-intellectual-agency-direction",
+          "record_type": "owner_intent",
+          "role": "commitment",
+          "standing": "recorded_ratification",
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "sources": [
+            {
+              "revision": "84d43323381b06ac1665be3e7403b246e23872df",
+              "path": "docs/generative-intellectual-development-and-cumulative-agency.md",
+              "quote": "I agree with D incorporating A, B and C for question 1, C for question 2 and yes for question 3.",
+              "line": 11,
+              "sha256": "58e04b1d705dabd8be9935f24911e6605ea4aac514606641c81d626d82a29a7f"
+            },
+            {
+              "revision": "84d43323381b06ac1665be3e7403b246e23872df",
+              "path": "docs/generative-intellectual-development-and-cumulative-agency.md",
+              "quote": "I agree with your recommendations. Please add this to the repo documentation.",
+              "line": 15,
+              "sha256": "58e04b1d705dabd8be9935f24911e6605ea4aac514606641c81d626d82a29a7f"
+            }
+          ],
+          "revises": null,
+          "owner_attribution": "Owner's transcribed selections in the commissioning conversation, recorded in the program document; a repository-recorded assertion, not independent authentication.",
+          "ratification_question": null
+        }
+      }
     }
   ],
   "relations": [

@@ -537,3 +537,9 @@ and exact source pins. Verification emits separately warranted evidence state;
 RECONCILE compares prior state and new evidence, retains typed transitions and
 regenerates the owner-intent view; it never self-ratifies intent. Only
 consequential changes need records; distinguish unassessed from no change.
+
+When prior ideas or construction discoveries open a materially different
+beneficiary outcome, use [generative continuity](generative-continuity.md)
+to recover and challenge the originals. Preserve derivation separately from
+the decision. Revisit the opportunity during reconciliation when evidence
+changes. Apply the same knowledge-edit and execution boundaries above.
