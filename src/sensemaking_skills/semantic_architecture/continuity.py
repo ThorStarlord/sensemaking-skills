@@ -129,7 +129,7 @@ def _validate_development(profile, identifier):
 
 
 def development_context(claims, relations, subject, limit):
-    """One hop around an exact origin or all contributions for one recipient."""
+    """Contributions for a recipient, plus direct origins and version history."""
     steps = {key: c["attributes"].get(PROFILE, {}).get("development")
              for key, c in claims.items()}
     steps = {key: step for key, step in steps.items() if step}
@@ -144,7 +144,19 @@ def development_context(claims, relations, subject, limit):
     else:
         raise ValueError("expected indexed possibility, development or recipient:<skill>")
     origins = {origin for key in selected for origin in steps[key]["origins"]}
-    ids = focus + sorted(selected - set(focus)) + sorted(origins - selected - set(focus))
+    previous = {key: c["attributes"].get(PROFILE, {}).get("previous_state")
+                for key, c in claims.items()}
+    history = []
+    seen = set(focus) | selected | origins
+    frontier = sorted(seen)
+    while frontier:
+        prior = previous.get(frontier.pop())
+        if prior and prior not in seen and prior in claims:
+            seen.add(prior)
+            history.append(prior)
+            frontier.append(prior)
+    ids = (focus + sorted(selected - set(focus)) + sorted(history)
+           + sorted(origins - selected - set(focus) - set(history)))
     edges = [r for r in relations if r["predicate"] == "derived_from"
              and r["subject"] in selected and r["object"] in steps[r["subject"]]["origins"]]
     historical = {c["attributes"].get(PROFILE, {}).get("previous_state")
@@ -155,7 +167,7 @@ def development_context(claims, relations, subject, limit):
     return [claims[key] for key in ids], edges, {
         "subject": subject, "contributions": len(selected), "action_authorized": False,
         "historical_ids": sorted(delivered & historical), "missing_inputs": missing,
-        "scope": "Authored developments and their direct inputs only. No ranking or selection.",
+        "scope": "Authored developments, their direct inputs and version predecessors only. No ranking or selection.",
     }
 
 

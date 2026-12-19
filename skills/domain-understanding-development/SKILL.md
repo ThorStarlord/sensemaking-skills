@@ -77,6 +77,14 @@ claim ceiling, exact consumed IDs and previous_state where a state changed.
 Use the Steward's proposal/index lifecycle and preserve the single controller.
 Neither a review finding nor inferred intent is owner ratification.
 
+## Developed practice
+
+When an inventory or existing expertise does not explain the consequential
+variation, read [domain explanation expertise](references/domain-explanation-expertise.md).
+It develops mechanisms, contrastive cases, rival explanations and the
+conditions under which an explanation changes design. No additional empirical
+claim follows.
+
 ## Continuing an idea
 
 When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `domain-understanding-development`. Use a counterexample to revise an explanation. Derive what the new mechanism could make possible and pass its falsifier to design. No idea quota or extra write authority follows.

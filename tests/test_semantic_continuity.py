@@ -4,7 +4,7 @@ import subprocess
 
 import pytest
 
-from sensemaking_skills.semantic_architecture.continuity import prepare_pack
+from sensemaking_skills.semantic_architecture.continuity import development_context, prepare_pack
 from sensemaking_skills.semantic_architecture.continuity_projection import project_owner_intent
 from sensemaking_skills.semantic_architecture.knowledge import KnowledgeClaim, KnowledgeSnapshot, read_authored_claim
 from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
@@ -257,6 +257,38 @@ def test_development_refuses_invalid_proposals(repo, change):
     finding.update(dimension="possibility", development={**step, **change})
     with pytest.raises(ValueError, match="development"):
         prepare_pack(repo, git(repo, "rev-parse", "HEAD"), [finding])
+
+
+def test_development_context_includes_version_predecessors():
+    root = {"id": "poss:root", "kind": "opportunity",
+            "attributes": {"concept": "ProductPossibility"}}
+    previous = {"id": "devstate:previous", "kind": "lifecycle_state",
+                "attributes": {"continuity_v1": {
+                    "record_type": "developmental_state", "standing": "proposed",
+                    "dimension": "possibility", "previous_state": None}}}
+    current = {"id": "devstate:current", "kind": "lifecycle_state",
+               "attributes": {"continuity_v1": {
+                   "record_type": "developmental_state", "standing": "proposed",
+                   "dimension": "possibility", "previous_state": "devstate:previous",
+                   "development": {"origins": ["poss:root"], "operation": "refine",
+                                   "change": "Preserve the prior version", "recipient": "review",
+                                   "revisit_when": "A source changes"}}}}
+    claims = {claim["id"]: claim for claim in (root, previous, current)}
+    relations = [
+        {"predicate": "derived_from", "subject": "devstate:current", "object": "poss:root"},
+        {"predicate": "transitions_to", "subject": "devstate:previous",
+         "object": "devstate:current"},
+    ]
+
+    found, _, extra = development_context(claims, relations, "devstate:current", 10)
+    assert [claim["id"] for claim in found] == ["devstate:current", "devstate:previous", "poss:root"]
+    assert extra["historical_ids"] == ["devstate:previous"]
+    assert extra["missing_inputs"] == {"devstate:current": []}
+
+    bounded, _, bounded_extra = development_context(claims, relations, "devstate:current", 2)
+    assert [claim["id"] for claim in bounded[:2]] == ["devstate:current", "devstate:previous"]
+    assert bounded_extra["historical_ids"] == ["devstate:previous"]
+    assert bounded_extra["missing_inputs"] == {"devstate:current": ["poss:root"]}
 
 
 def test_development_cannot_promote_or_derive_from_intent(repo):

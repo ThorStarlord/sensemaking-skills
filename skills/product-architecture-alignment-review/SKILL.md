@@ -58,6 +58,13 @@ claim ceiling, exact consumed IDs and previous_state where a state changed.
 Use the Steward's proposal/index lifecycle and preserve the single controller.
 Neither a review finding nor inferred intent is owner ratification.
 
+## Developed practice
+
+When technical success, an enabling mechanism or a changed case could change
+the intended experience, read [architecture alignment expertise](references/architecture-alignment-expertise.md).
+It develops decision-bearing traces, independent variability and the simplest
+enabling arrangement. No change authority follows.
+
 ## Continuing an idea
 
 When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `product-architecture-alignment-review`. Trace an enabling arrangement back to a new experience it makes feasible. Return that possibility to design with a constraint that would break it. No idea quota or extra write authority follows.

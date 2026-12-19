@@ -9,6 +9,17 @@ Realize and check a warranted improvement within authority. Preserve an
 out-of-scope opportunity separately if valuable. Stop when no consequential
 difference remains. Routine work needs no idea record.
 
+## Where the development expertise lives
+
+This reference covers recovery, provenance and admission. For the intellectual
+work of developing an idea, use [Generative Intellectual Development and
+Cumulative Agency](generative-intellectual-development-v1.md). Use
+[Intellectual Transformation Expertise](intellectual-transformation-expertise-v1.md)
+for the nine operation names and
+[Heterogeneous Intellectual Continuity](heterogeneous-intellectual-continuity-v1.md)
+when different kinds of material must be preserved without collapsing their
+authority.
+
 ## Read before writing
 
 Use the [continuity contract](../../repository-semantic-steward/references/continuity.md)
@@ -61,7 +72,8 @@ independent branch. Never upgrade authority by derivation. Preserve the
 original proposal when recording observations or commitments separately.
 
 Read `development.historical_ids` before reusing a returned version.
-The view includes earlier contributions so they can be reconsidered.
+The view includes earlier version predecessors when returned; follow exact
+IDs for any omitted predecessor.
 For each visible contribution, `development.missing_inputs` lists declared
 direct parents absent from the response. Requery each missing ID as the
 subject at the same revision. A returned edge alone cannot supply the

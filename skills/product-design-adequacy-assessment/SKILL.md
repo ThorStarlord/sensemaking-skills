@@ -51,6 +51,13 @@ claim ceiling, exact consumed IDs and previous_state where a state changed.
 Use the Steward's proposal/index lifecycle and preserve the single controller.
 Neither a review finding nor inferred intent is owner ratification.
 
+## Developed practice
+
+When a design could be implemented correctly yet fail its beneficiary, read
+[design adequacy expertise](references/design-adequacy-expertise.md). It develops
+success-without-outcome cases, the boundary between design defects and evidence
+gaps, and concrete repairs. No release or approval gate follows.
+
 ## Continuing an idea
 
 When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `product-design-adequacy-assessment`. Try the proposed experience under a condition that could defeat it. Develop a repaired experience and give architecture the discriminating case, including the cost of the repair. No idea quota or extra write authority follows.

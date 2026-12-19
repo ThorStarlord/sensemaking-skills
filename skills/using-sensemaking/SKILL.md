@@ -199,3 +199,5 @@ merge. This adds no Skill ID, stage or second controller.
 When accumulated ideas could change the accomplishment, use
 [generative continuity](references/generative-continuity.md) during inquiry,
 construction or return. A specialist can open new directions at any stage.
+For sustained development of the specialist's own intellectual capability, use
+[generative intellectual development](references/generative-intellectual-development-v1.md).
