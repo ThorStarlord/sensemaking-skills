@@ -1687,6 +1687,143 @@
           "previous_state": "devstate:5bf2d420f1a2ed59acc175f5"
         }
       }
+    },
+    {
+      "id": "devstate:46b7cdce7900eeeb269b0a34",
+      "kind": "lifecycle_state",
+      "statement": "The fixed Forward Logical-Causal Skill Set and the owner-committed Adaptive Stage-Selection Skill Set are both operational at this revision: Stages 1-5 retain their specialist Skills and typed forward_stage records with derived_from causal edges and deterministic stage views; the Adaptive Skill Set adds adaptive_selection records with five typed dispositions, source-pinned evidence and reconsider_when triggers, a complete adaptive-context query and a deterministic adaptive-render projection, packaged under using-sensemaking with tests. The earlier 'Adaptive stage selection remains out of scope' gap is closed at the mechanism level. The first prospective Adaptive exercise and fresh-context review are recorded separately; no effectiveness, Auteur validation, independent qualification or beneficiary value is established.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+      "evidence_refs": [
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/continuity.py:line:34",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_cli.py:line:442",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/SKILL.md:line:181",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "forward-skill-set",
+          "record_type": "developmental_state",
+          "dimension": "capability",
+          "stage": "verification",
+          "standing": "verified",
+          "producer": "repository-semantic-steward / using-sensemaking",
+          "consumes": [
+            "intent:7174d90c5934d13681be3244",
+            "intent:46586757da01e125aa8d75c0",
+            "stage:1cffda7467a9ba1e52eeb0bc",
+            "stage:e9520ae3c746946efda8c958"
+          ],
+          "sources": [
+            {
+              "revision": "b6c9885a41cbec4e1021ded2619ff967016d9a8c",
+              "path": "skills/using-sensemaking/references/adaptive-stage-selection-v1.md",
+              "quote": "## Dispositions",
+              "line": 28,
+              "sha256": "53c2722ae4dc6e288ce9a7a6ac08fa0b9f69cd77a55510cad608735f6ff21c76"
+            },
+            {
+              "revision": "b6c9885a41cbec4e1021ded2619ff967016d9a8c",
+              "path": "tests/test_adaptive_stage_selection.py",
+              "quote": "def test_adaptive_context_exposes_all_dispositions_and_inputs(repo, tmp_path):",
+              "line": 255,
+              "sha256": "2c8960d3e2155b0dc6754f6e05d0ec655d41dcdbe3fc919fe841944fcf46e366"
+            },
+            {
+              "revision": "b6c9885a41cbec4e1021ded2619ff967016d9a8c",
+              "path": "src/sensemaking_skills/semantic_architecture/adaptive_selection.py",
+              "quote": "def adaptive_inputs(records: list, context: dict) -> dict:",
+              "line": 28,
+              "sha256": "2a1f6785f118ff694d108380d8e805e1d0a518186a51cd9220c3bb24afe91a59"
+            },
+            {
+              "revision": "b6c9885a41cbec4e1021ded2619ff967016d9a8c",
+              "path": "src/sensemaking_skills/semantic_architecture/continuity.py",
+              "quote": "ADAPTIVE_DISPOSITIONS = {",
+              "line": 34,
+              "sha256": "69bd0a7f790809fee2e37cc543fdc94d184a41b63957fc6530a0be7009d075e7"
+            },
+            {
+              "revision": "b6c9885a41cbec4e1021ded2619ff967016d9a8c",
+              "path": "src/sensemaking_skills/semantic_cli.py",
+              "quote": "@semantic_group.command(name=\"adaptive-render\")",
+              "line": 442,
+              "sha256": "dfbf2a6f62afeb28158a66faa9fdf73eea01a7bce051656b630781d8a820fa69"
+            },
+            {
+              "revision": "b6c9885a41cbec4e1021ded2619ff967016d9a8c",
+              "path": "skills/using-sensemaking/SKILL.md",
+              "quote": "references/adaptive-stage-selection-v1.md",
+              "line": 181,
+              "sha256": "a14a53de0a3795775e6d91723a7b43cc883939279fe477a13b8ed6a42301693b"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md",
+              "quote": "Hosted validation checks for PR #1422 passed before the merge.",
+              "line": 7,
+              "content_sha256": "68e0a715e0ad325dc92abf339ec1d19f460a84f64720c9baffbd37e32a4ec825"
+            }
+          ],
+          "effect": "The controller can operate both the Forward and Adaptive contracts with typed provenance and deterministic views; prospective exercise, external validation and independent evaluation remain ahead.",
+          "claim_ceiling": "Mechanism verification at PR #1422's merge commit, focused tests and hosted checks; no independent evaluation, production-scale, Adaptive-selection efficacy, Auteur or beneficiary claim.",
+          "previous_state": "devstate:4eb3c9addd74ebc1e5d5ee57"
+        }
+      }
+    },
+    {
+      "id": "devstate:40d7e7be5f5c47f7921085cb",
+      "kind": "lifecycle_state",
+      "statement": "The Adaptive Stage-Selection Skill Set was exercised prospectively on the live Sensemaking semantic index after PR #1422 merged at b6c9885a: the complete adaptive-context query returned four active Forward stages, eight deferred or rejected alternatives with reconsider_when triggers, eleven current developmental states, no pending owner question and no prior adaptive selection. No recorded trigger was observed. The workflow recorded disposition execute toward verification for Auteur (adaptive_selection adaptive:5e05fbf114650de4109deed8). The current capability state now records both Skill Sets operational. This is one internal prospective exercise demonstrating that the typed inputs and a source-pinned selection can be produced; it does not establish selection quality, workflow effectiveness, Auteur validation or beneficiary value.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:56",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:56",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:57",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:83"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "adaptive-stage-selection-prospective-exercise",
+          "record_type": "developmental_state",
+          "dimension": "evidence",
+          "stage": "verification",
+          "standing": "observed",
+          "producer": "using-sensemaking",
+          "consumes": [
+            "adaptive:5e05fbf114650de4109deed8",
+            "devstate:46b7cdce7900eeeb269b0a34",
+            "stage:e9520ae3c746946efda8c958"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md",
+              "quote": "Current adaptive selections: none.",
+              "line": 56,
+              "content_sha256": "68e0a715e0ad325dc92abf339ec1d19f460a84f64720c9baffbd37e32a4ec825"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md",
+              "quote": "No observed evidence at this revision satisfies any recorded reconsideration",
+              "line": 57,
+              "content_sha256": "68e0a715e0ad325dc92abf339ec1d19f460a84f64720c9baffbd37e32a4ec825"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md",
+              "quote": "demonstrates that the typed inputs can be retrieved and a source-pinned selection",
+              "line": 83,
+              "content_sha256": "68e0a715e0ad325dc92abf339ec1d19f460a84f64720c9baffbd37e32a4ec825"
+            }
+          ],
+          "effect": "Records the first prospective Adaptive exercise and its observed outcome in the typed state.",
+          "claim_ceiling": "One internal prospective exercise at this revision; not independent evaluation, Auteur validation, efficacy or beneficiary evidence.",
+          "previous_state": null
+        }
+      }
     }
   ],
   "relations": [
@@ -2605,6 +2742,130 @@
         "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:3",
         "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:53",
         "file:.sensemaking/evidence/2026-12-18-forward-fresh-context-review.md:line:56"
+      ]
+    },
+    {
+      "id": "continuity-edge:ad3b3cd57b32258a20e26b8d",
+      "subject": "devstate:46b7cdce7900eeeb269b0a34",
+      "predicate": "references",
+      "object": "intent:7174d90c5934d13681be3244",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/continuity.py:line:34",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_cli.py:line:442",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/SKILL.md:line:181",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:35bf18ab64b24cb925ae36c0",
+      "subject": "devstate:46b7cdce7900eeeb269b0a34",
+      "predicate": "references",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/continuity.py:line:34",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_cli.py:line:442",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/SKILL.md:line:181",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:52ee8932788726c5d04daad6",
+      "subject": "devstate:46b7cdce7900eeeb269b0a34",
+      "predicate": "references",
+      "object": "stage:1cffda7467a9ba1e52eeb0bc",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/continuity.py:line:34",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_cli.py:line:442",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/SKILL.md:line:181",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:70678fbd0370ced2d64c7181",
+      "subject": "devstate:46b7cdce7900eeeb269b0a34",
+      "predicate": "references",
+      "object": "stage:e9520ae3c746946efda8c958",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/continuity.py:line:34",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_cli.py:line:442",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/SKILL.md:line:181",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:e06ee44dcb193604bb4113bc",
+      "subject": "devstate:4eb3c9addd74ebc1e5d5ee57",
+      "predicate": "transitions_to",
+      "object": "devstate:46b7cdce7900eeeb269b0a34",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/adaptive_selection.py:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_architecture/continuity.py:line:34",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:src/sensemaking_skills/semantic_cli.py:line:442",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/SKILL.md:line:181",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:f5a329e55884f8071dc465ec",
+      "subject": "devstate:40d7e7be5f5c47f7921085cb",
+      "predicate": "references",
+      "object": "adaptive:5e05fbf114650de4109deed8",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:56",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:57",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:83"
+      ]
+    },
+    {
+      "id": "continuity-edge:aa643c770272324e325afa9e",
+      "subject": "devstate:40d7e7be5f5c47f7921085cb",
+      "predicate": "references",
+      "object": "devstate:46b7cdce7900eeeb269b0a34",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:56",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:57",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:83"
+      ]
+    },
+    {
+      "id": "continuity-edge:8e2111f26c009e86c1449e52",
+      "subject": "devstate:40d7e7be5f5c47f7921085cb",
+      "predicate": "references",
+      "object": "stage:e9520ae3c746946efda8c958",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:56",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:57",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md:line:83"
       ]
     }
   ]
