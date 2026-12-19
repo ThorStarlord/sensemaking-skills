@@ -41,3 +41,7 @@ agent_inference, suspected_drift and unresolved standing. Run continuity-prepare
 proposal-check, and the reviewed Git/index lifecycle. Return exact IDs and the
 human ratification queue. The Skill may recommend revisions but cannot ratify
 them; new owner responses must be independently sourced.
+
+## Continuing an idea
+
+When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `owner-intent-reconstruction`. Develop a rival interpretation of the aspiration and identify an experience that separates it from the current means. Keep inferred intent in the pending queue. Only the resulting product possibility can enter this exchange. No idea quota or extra write authority follows.

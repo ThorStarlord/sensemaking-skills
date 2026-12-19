@@ -76,3 +76,7 @@ Emit consequential developmental_state records with stage `understanding`, dimen
 claim ceiling, exact consumed IDs and previous_state where a state changed.
 Use the Steward's proposal/index lifecycle and preserve the single controller.
 Neither a review finding nor inferred intent is owner ratification.
+
+## Continuing an idea
+
+When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `domain-understanding-development`. Use a counterexample to revise an explanation. Derive what the new mechanism could make possible and pass its falsifier to design. No idea quota or extra write authority follows.

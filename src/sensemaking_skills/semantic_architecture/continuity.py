@@ -5,6 +5,7 @@ standing and links, and returns the retained records. No authority is inferred.
 """
 from __future__ import annotations
 
+from graphlib import CycleError, TopologicalSorter
 import hashlib
 import json
 import re
@@ -106,6 +107,62 @@ def evidence_ref(pin):
     return f"file:{pin['path']}:line:{pin['line']}"
 
 
+TRANSFORMATIONS = {
+    "refine", "generalize", "specialize", "combine", "decompose",
+    "recontextualize", "reinterpret", "revive", "supersede",
+}
+
+
+def _validate_development(profile, identifier):
+    step = profile["development"]
+    fields = {"origins", "operation", "change", "recipient", "revisit_when"}
+    if (profile["standing"] != "proposed" or profile["dimension"] != "possibility"
+            or not isinstance(step, dict) or set(step) != fields
+            or not all(_nonempty(step[k]) for k in fields - {"origins"})
+            or step["operation"] not in TRANSFORMATIONS):
+        raise ValueError(f"invalid proposed development: {identifier}")
+    origins = step["origins"]
+    if (not isinstance(origins, list) or not origins or not all(map(_nonempty, origins))
+            or identifier in origins or len(set(origins)) != len(origins)
+            or (step["operation"] == "combine" and len(origins) < 2)):
+        raise ValueError(f"invalid development origins: {identifier}")
+
+
+def development_context(claims, relations, subject, limit):
+    """One hop around an exact origin or all contributions for one recipient."""
+    steps = {key: c["attributes"].get(PROFILE, {}).get("development")
+             for key, c in claims.items()}
+    steps = {key: step for key, step in steps.items() if step}
+    if not subject:
+        raise ValueError("development-context requires a claim ID or recipient:<skill>")
+    if subject.startswith("recipient:") and subject[10:]:
+        selected = {key for key, step in steps.items() if step["recipient"] == subject[10:]}
+        focus = []
+    elif subject in claims and (subject in steps or _product_possibility(claims[subject])):
+        selected = {key for key, step in steps.items() if subject in step["origins"] or key == subject}
+        focus = [subject]
+    else:
+        raise ValueError("expected indexed possibility, development or recipient:<skill>")
+    origins = {origin for key in selected for origin in steps[key]["origins"]}
+    ids = focus + sorted(selected - set(focus)) + sorted(origins - selected - set(focus))
+    edges = [r for r in relations if r["predicate"] == "derived_from"
+             and r["subject"] in selected and r["object"] in steps[r["subject"]]["origins"]]
+    historical = {c["attributes"].get(PROFILE, {}).get("previous_state")
+                  for c in claims.values()}
+    delivered = set(ids[:limit])
+    missing = {key: [origin for origin in steps[key]["origins"] if origin not in delivered]
+               for key in ids[:limit] if key in steps}
+    return [claims[key] for key in ids], edges, {
+        "subject": subject, "contributions": len(selected), "action_authorized": False,
+        "historical_ids": sorted(delivered & historical), "missing_inputs": missing,
+        "scope": "Authored developments and their direct inputs only. No ranking or selection.",
+    }
+
+
+def _product_possibility(claim):
+    return claim["kind"] == "opportunity" and claim["attributes"].get("concept") == "ProductPossibility"
+
+
 def validate_profile(kind, status, authority, attrs, refs, identifier):
     if PROFILE not in attrs:
         return
@@ -117,6 +174,9 @@ def validate_profile(kind, status, authority, attrs, refs, identifier):
         specific = {"role", "ratification_question", "owner_attribution", "revises"}
     elif p.get("record_type") == "developmental_state":
         specific = {"dimension", "stage", "effect", "claim_ceiling", "previous_state"}
+        if "development" in p:
+            specific.add("development")
+            _validate_development(p, identifier)
     elif p.get("record_type") == "forward_stage":
         specific = {"stage", "effect", "claim_ceiling", "previous_state",
                     "alternative_to", "reconsider_when"}
@@ -238,10 +298,24 @@ def verify_pins(root, profile, target_ref=None):
 def validate_links(claims, relations, existence_only_ids):
     by_id = {c.id: c for c in claims}
     triples = {(r.subject, r.predicate, r.object) for r in relations}
+    parents = {}
     for c in claims:
         p = c.attributes.get(PROFILE)
         if not p or c.id in existence_only_ids:
             continue
+        if "development" in p:
+            parents[c.id] = p["development"]["origins"]
+            for origin in parents[c.id]:
+                if (c.id, "derived_from", origin) not in triples:
+                    raise ValueError(f"missing development edge: {c.id}")
+                if origin in existence_only_ids:
+                    continue  # Partial pack preflight cannot inspect external targets.
+                target = by_id.get(origin)
+                if target is None or not (
+                    _product_possibility({"kind": target.kind, "attributes": target.attributes})
+                    or target.attributes.get(PROFILE, {}).get("development")
+                ):
+                    raise ValueError(f"invalid development origin: {origin}")
         for consumed in p["consumes"]:
             if (c.id, "references", consumed) not in triples:
                 raise ValueError(f"continuity consumption missing references edge: {c.id}")
@@ -315,6 +389,12 @@ def validate_links(claims, relations, existence_only_ids):
                 seen.add(node)
                 node = predecessors[node]
 
+    # Only declared intellectual origins participate, never decision/feedback edges.
+    try:
+        tuple(TopologicalSorter(parents).static_order())
+    except CycleError as exc:
+        raise ValueError("cyclic development origins") from exc
+
 
 def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = None) -> dict:
     from .knowledge import read_authored_claim, stable_id
@@ -361,6 +441,8 @@ def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = N
             raise ValueError("continuity record identity collision")
         pack["claims"].append(claim)
         links = [(identifier, "references", c) for c in profile["consumes"]]
+        links.extend((identifier, "derived_from", origin)
+                     for origin in profile.get("development", {}).get("origins", []))
         if profile["record_type"] == "forward_stage":
             links.extend((identifier, "derived_from", c) for c in profile["consumes"])
         if profile.get("previous_state"):

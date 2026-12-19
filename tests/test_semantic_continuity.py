@@ -243,3 +243,32 @@ def test_complete_continuity_context_scales_beyond_the_generic_limit(tmp_path):
             db, repository=repository, target_ref=revision,
             operation="snapshot", complete=True,
         )
+
+
+@pytest.mark.parametrize("change", [
+    {"operation": "approve"}, {"operation": "combine"},
+    {"recipient": " "}, {"revisit_when": ""}, {"origins": []},
+    {"origins": ["poss:a", "poss:a"]}, {"authority": "owner"},
+])
+def test_development_refuses_invalid_proposals(repo, change):
+    step = dict(origins=["poss:a"], operation="refine", change="Distinguish inputs",
+                recipient="review", revisit_when="A source disappears")
+    finding = state("proposed", "# no implementation yet")
+    finding.update(dimension="possibility", development={**step, **change})
+    with pytest.raises(ValueError, match="development"):
+        prepare_pack(repo, git(repo, "rev-parse", "HEAD"), [finding])
+
+
+def test_development_cannot_promote_or_derive_from_intent(repo):
+    ref = git(repo, "rev-parse", "HEAD")
+    pack = prepare_pack(repo, ref, [intent()])
+    finding = state("observed", "# no implementation yet")
+    finding.update(dimension="possibility", development=dict(
+        origins=[pack["claims"][0]["id"]], operation="refine", change="Apply a preference",
+        recipient="review", revisit_when="Owner confirms"))
+    with pytest.raises(ValueError, match="development"):
+        prepare_pack(repo, ref, [finding], pack)
+    finding["standing"] = "proposed"
+    write_pack(repo, "invalid.json", prepare_pack(repo, ref, [finding], pack))
+    with pytest.raises(ValueError, match="development origin"):
+        build_knowledge_snapshot(repo, repository="test/target", target_ref=commit(repo))

@@ -76,3 +76,31 @@ def test_committed_forward_chain_and_projections(tmp_path):
         and "architectural-review" in claim["attributes"]["continuity_v1"]["producer"]
         for claim in reviews
     )
+
+    # The specialist must distinguish a returned edge from an inspectable parent.
+    from click.testing import CliRunner
+    from sensemaking_skills.cli import cli
+
+    def recover(subject, limit):
+        result = CliRunner().invoke(cli, [
+            "semantic", "knowledge-query", "--db", str(db), "--repository", REPOSITORY,
+            "--target-ref", ref, "--operation", "development-context",
+            "--subject", subject, "--limit", str(limit), "--json",
+        ])
+        assert result.exit_code == 0, result.output
+        return json.loads(result.output)
+
+    recipient = "recipient:product-design-adequacy-assessment"
+    partial = recover(recipient, 2)
+    assert partial["truncated"] and len(partial["relations"]) == 2
+    proposal = partial["claims"][0]["id"]
+    missing = partial["development"]["missing_inputs"][proposal]
+    assert missing == ["poss:focused-possibility-evolution"]
+    assert recover(missing[0], 1)["claims"][0]["id"] == missing[0]
+    full = recover(recipient, 3)
+    assert not full["truncated"] and not full["action_authorized"]
+    assert full["development"]["missing_inputs"][proposal] == []
+    successor = recover("recipient:product-architecture-alignment-review", 2)
+    assert proposal in {c["id"] for c in successor["claims"]}
+    assert successor["claims"][0]["attributes"]["continuity_v1"]["development"]["origins"] == [proposal]
+    assert recover("recipient:no-such-recipient", 2)["claims"] == []
