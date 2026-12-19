@@ -18,13 +18,13 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-product-definition
 
-- Record: `stage:184576d6edccc6138ca32faf`
+- Record: `stage:0040a69c580c299d4f6b0689`
 - Forward stage: product-definition; standing: **active**
 - Statement: Sensemaking Skills serves owners and coding agents undertaking sustained software work. Its intended product is the integrated system of the portable \`using-sensemaking\` controller and its specialist Skills working together with the ontology-grounded typed semantic knowledge store and its continuity projections: Skills author and consume source-pinned typed records, the local semantic CLI indexes them, and deterministic Markdown views project them. A Skill-only or no-CLI mode is a graceful fallback for a repository that has not adopted the store, not a demotion of the continuity system to an optional supporting surface. The system explicitly comprises two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set (Owner Intent, Product Definition, Product Design, Product Architecture, Development Roadmap) and the Adaptive Stage-Selection Skill Set, which inspects devstate, evidence and reconsider\_when conditions to choose which development stage responsibility is warranted now. The domain is software-first with a retained domain-general cognitive core. The product is not an automatic planner, automatic router, second controller, qualification authority or guarantee of semantic truth.
 - Effect: Defines the integrated Skills-plus-store product, its two complementary Skill Sets under one controller, and the non-authority boundary for design.
 - Claim ceiling: Product definition at this revision; not a market, design, implementation, qualification or owner-ratification claim.
-- Previous state: stage:f5be164de9f9946d46dbc6dd
-- Consumes: intent:0b53bdebd47d011f0e4e0a52, intent:23716c1f1673209c96d64755, intent:2ef4435bd0dfa2f109cb2ede, intent:379b3d86205081fa985890d7, intent:3e9f0ab169b5fac1b1740ced, intent:407e6a246e09399bffc05d90, intent:46586757da01e125aa8d75c0, intent:4a1e983b9348dc976e1055d6, intent:7a3437049ed8a84ad2f70888, intent:95ff86bda5e5b8375933636b, intent:a2bd4f32219cfc83ee13d866, intent:a47d851a938dc585c2af2f18, intent:eae8cbda45fff817b4937692, devstate:3d38dcea1db7eb55731d8648, devstate:4d730236f7c925a6251978c8, devstate:9b9c167147b92ce93f15eaab, devstate:4eb3c9addd74ebc1e5d5ee57, devstate:b3d469c3de20f90bea6835bf, devstate:c8c6c9c88256c323fa9693bf, intent:b8fb9060eeb1ee295921ba7d, intent:7174d90c5934d13681be3244, intent:dfa2d49fcab5c57e92c74b95
+- Previous state: stage:184576d6edccc6138ca32faf
+- Consumes: intent:0b53bdebd47d011f0e4e0a52, intent:23716c1f1673209c96d64755, intent:2ef4435bd0dfa2f109cb2ede, intent:379b3d86205081fa985890d7, intent:3e9f0ab169b5fac1b1740ced, intent:407e6a246e09399bffc05d90, intent:46586757da01e125aa8d75c0, intent:4a1e983b9348dc976e1055d6, intent:7a3437049ed8a84ad2f70888, intent:bf459a4a44bd70dbb5c726a7, intent:a2bd4f32219cfc83ee13d866, intent:a47d851a938dc585c2af2f18, intent:eae8cbda45fff817b4937692, devstate:3d38dcea1db7eb55731d8648, devstate:4d730236f7c925a6251978c8, devstate:9b9c167147b92ce93f15eaab, devstate:4eb3c9addd74ebc1e5d5ee57, devstate:b3d469c3de20f90bea6835bf, devstate:c8c6c9c88256c323fa9693bf, intent:b8fb9060eeb1ee295921ba7d, intent:7174d90c5934d13681be3244, intent:dfa2d49fcab5c57e92c74b95
 - Pinned sources:
   - `skills/using-sensemaking/SKILL.md` line 8, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
     (SHA-256: `49ef3f41af0828be9343d6f73e6e693698ec9b3be4a1c3d669498053911b7f8f`)
@@ -106,11 +106,11 @@ the rendering does not include its own enclosing commit ID.
 
 ### parallel-competencies
 
-- Record: `intent:95ff86bda5e5b8375933636b`
+- Record: `intent:bf459a4a44bd70dbb5c726a7`
 - Owner intent; standing: **direct\_owner\_statement**
-- Statement: Keep parallel-competencies exploratory or lightweight rather than a heavy mandatory commitment unless strictly needed.
-- Role: preference
-- Owner attribution: Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.
+- Statement: The two complementary competencies of the product, the Forward Logical-Causal Skill Set and the Adaptive Stage-Selection Skill Set, are an explicit owner commitment under the single using-sensemaking controller, not merely exploratory or lightweight ambitions; the owner has set building and exercising the Adaptive Stage-Selection Skill Set as the next milestone priority.
+- Role: commitment
+- Owner attribution: Direct owner statement in the current development directive, recorded from the owner's message by the acting agent; not independent authentication.
 - Consumes: none
 
 ### reciprocal-development
@@ -265,13 +265,13 @@ the rendering does not include its own enclosing commit ID.
 
 ### product-definition-established
 
-- Record: `devstate:e02d53f3beaee14c392ae6b8`
+- Record: `devstate:740b6c0eaf5d3cce596d079d`
 - Developmental state (capability; review); standing: **reviewed**
 - Statement: The product definition is established at this revision as the integrated system of portable Skills working together with the ontology-grounded typed semantic store and continuity projections, comprising two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set and the intended Adaptive Stage-Selection Skill Set. A Skill-only or no-CLI mode is a graceful fallback. The Adaptive Stage-Selection Skill Set is not yet constructed; no implementation, qualification or beneficiary-benefit claim is made.
 - Effect: Carries the corrected integrated-product definition into the design stage and preserves the prior definition as history.
 - Claim ceiling: Definition-stage state at this revision; not implementation, qualification or benefit claim.
-- Previous state: devstate:0144b6b86d06dba5cb7d88ae
-- Consumes: stage:184576d6edccc6138ca32faf
+- Previous state: devstate:e02d53f3beaee14c392ae6b8
+- Consumes: stage:0040a69c580c299d4f6b0689
 - Pinned sources:
   - `skills/using-sensemaking/SKILL.md` line 8, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
     (SHA-256: `49ef3f41af0828be9343d6f73e6e693698ec9b3be4a1c3d669498053911b7f8f`)
@@ -293,14 +293,15 @@ the rendering does not include its own enclosing commit ID.
 
 ### product-definition-skill-only
 
-- Record: `stage:4d9be0250047342fa23cce83`
+- Record: `stage:1fd707e49cb2ab5dfad9ab0c`
 - Forward stage: product-definition; standing: **deferred**
 - Statement: Define the product as the portable Skills alone, usable from original repository sources without installation, an index or a CLI, and treat the local semantic CLI, typed continuity store and projections as an optional supporting surface for configured repositories.
 - Effect: Keeps the Skill-only or no-CLI fallback as a named, retained alternative specification rather than the product definition.
 - Claim ceiling: Deferred alternative; not the active product definition.
-- Alternative to: stage:184576d6edccc6138ca32faf
+- Previous state: stage:4d9be0250047342fa23cce83
+- Alternative to: stage:0040a69c580c299d4f6b0689
 - Reconsider when: The owner reverses the integrated-product commitment, or evidence shows the semantic store harms Skill portability or repository adoption.
-- Consumes: stage:184576d6edccc6138ca32faf
+- Consumes: stage:0040a69c580c299d4f6b0689
 - Pinned sources:
   - `skills/using-sensemaking/SKILL.md` line 8, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
     (SHA-256: `49ef3f41af0828be9343d6f73e6e693698ec9b3be4a1c3d669498053911b7f8f`)

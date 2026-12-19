@@ -92,17 +92,23 @@ the rendering does not include its own enclosing commit ID.
 
 ### parallel-competencies
 
-- Record: `intent:95ff86bda5e5b8375933636b`
-- Role: preference; standing: **direct\_owner\_statement**
-- Statement: Keep parallel-competencies exploratory or lightweight rather than a heavy mandatory commitment unless strictly needed.
-- Owner attribution: Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.
-- Producer: owner-intent-reconstruction / repository-semantic-steward
-- Revises: intent:9d31da504aa4b4d47f67e49d
+- Record: `intent:bf459a4a44bd70dbb5c726a7`
+- Role: commitment; standing: **direct\_owner\_statement**
+- Statement: The two complementary competencies of the product, the Forward Logical-Causal Skill Set and the Adaptive Stage-Selection Skill Set, are an explicit owner commitment under the single using-sensemaking controller, not merely exploratory or lightweight ambitions; the owner has set building and exercising the Adaptive Stage-Selection Skill Set as the next milestone priority.
+- Owner attribution: Direct owner statement in the current development directive, recorded from the owner's message by the acting agent; not independent authentication.
+- Producer: owner-intent-reconstruction
+- Revises: intent:95ff86bda5e5b8375933636b
 - Consumes: none
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 11, immutable file at target revision
-    (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
-    — Keep speculative/theoretical ambitions (like Generative Ecosystem / parallel-competencies) exploratory or lightweight rather than heavy mandatory commitments unless strictly needed.
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 9, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — The system explicitly comprises two complementary competencies under the single public controller (\`using-sensemaking\`):
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 11, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — The Adaptive Stage-Selection Skill Set (inspecting real \`devstate\`, evidence, and \`reconsider\_when\` conditions to choose which development stage responsibility is warranted now).
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 13, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on \`Auteur\`.
 
 ### reciprocal-development
 
@@ -285,6 +291,20 @@ No indexed pending questions.
     (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
     — preserve original understanding, evidence, commitments and accountability; vary revisable questions, designs and criteria where doing so serves the authorized endeavor.
 - Recorded question: Is retaining consequential rejected alternatives and unresolved possibilities an intended durable preference, or a delegated implementation choice?
+
+### parallel-competencies
+
+- Record: `intent:95ff86bda5e5b8375933636b`
+- Role: preference; standing: **direct\_owner\_statement**
+- Statement: Keep parallel-competencies exploratory or lightweight rather than a heavy mandatory commitment unless strictly needed.
+- Owner attribution: Direct owner guidance received on 2026-12-18, which explicitly delegated the five remaining continuity questions as implementation and ADR-reconciliation details; recorded without claiming independent authentication.
+- Producer: owner-intent-reconstruction / repository-semantic-steward
+- Revises: intent:9d31da504aa4b4d47f67e49d
+- Consumes: none
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-18-owner-delegation.md` line 11, immutable file at target revision
+    (SHA-256: `3be655f8d9951cdddf8960de26c6614fa69582eaf71b9bc79d040873da2fca86`)
+    — Keep speculative/theoretical ambitions (like Generative Ecosystem / parallel-competencies) exploratory or lightweight rather than heavy mandatory commitments unless strictly needed.
 
 ### parallel-competencies
 
