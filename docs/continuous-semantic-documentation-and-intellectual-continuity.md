@@ -100,4 +100,4 @@ The adequacy criterion is intellectual continuity of the evolving endeavor: a la
 
 ## Continuing intellectual work across sessions (2026-12-19)
 
-Preserve the distinction that made an idea productive, the circumstances that could defeat it and the consequence a receiving activity can investigate. [Generative intellectual development and cumulative agency](generative-intellectual-development-and-cumulative-agency.md) distinguishes that work from recording ancestry and describes the current limits of typed origins.
+Preserve the distinction that made an idea productive, the circumstances that could defeat it and the consequence a receiving activity can investigate. [Generative intellectual development and cumulative agency](generative-intellectual-development-and-cumulative-agency.md) distinguishes that work from recording ancestry and describes the current limits of typed origins. The [practice-resource record](normal-use/2026-12-19-generative-intellectual-development-practice.md) develops the specialist practice and the historical-predecessor visibility repair.
