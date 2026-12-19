@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "devstate:e81422f9f0f1b85dd2e2545f",
+      "kind": "lifecycle_state",
+      "statement": "Let a returning specialist recover a development together with its precise inputs even when the general landscape exceeds a query limit.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/focused-possibility-evolution.json:line:5",
+      "evidence_refs": [
+        "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/focused-possibility-evolution.json:line:5",
+        "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/detached-possibility-stewardship.json:line:5"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "returning-agent-recovery",
+          "record_type": "developmental_state",
+          "dimension": "possibility",
+          "stage": "design",
+          "standing": "proposed",
+          "producer": "product-design-construction",
+          "consumes": [],
+          "sources": [
+            {
+              "revision": "82ee4b921507bd6c8534dd88721d66a3fc15f332",
+              "path": ".sensemaking/knowledge/focused-possibility-evolution.json",
+              "quote": "\"id\": \"poss:focused-possibility-evolution\"",
+              "line": 5,
+              "sha256": "3c879ee3f5d0dd9cc20da87716642c1efd1f5154312752ea22e4bc228b18e7b7"
+            },
+            {
+              "revision": "82ee4b921507bd6c8534dd88721d66a3fc15f332",
+              "path": ".sensemaking/knowledge/detached-possibility-stewardship.json",
+              "quote": "\"id\": \"poss:detached-possibility-stewardship\"",
+              "line": 5,
+              "sha256": "52ce2b98700a34d4a5ce1765808b4ec3ea438a030d12524b2609d1ad9d910c9f"
+            }
+          ],
+          "previous_state": null,
+          "effect": "A specialist can inspect why an earlier idea mattered without assuming that a partial view contains every parent.",
+          "claim_ceiling": "Proposed retrieval experience only. Detached drafts remain outside reviewed knowledge.",
+          "development": {
+            "origins": [
+              "poss:focused-possibility-evolution",
+              "poss:detached-possibility-stewardship"
+            ],
+            "operation": "combine",
+            "change": "Combine focus preservation with separation of exploratory and committed work. Preserve the relationship between a proposal and all its inputs when a response is too small.",
+            "recipient": "product-design-adequacy-assessment",
+            "revisit_when": "A bounded retrieval splits a combination from one of its inputs."
+          }
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:4d2f89cd39476abc4738ed42",
+      "subject": "devstate:e81422f9f0f1b85dd2e2545f",
+      "predicate": "derived_from",
+      "object": "poss:focused-possibility-evolution",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/focused-possibility-evolution.json:line:5",
+        "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/detached-possibility-stewardship.json:line:5"
+      ]
+    },
+    {
+      "id": "continuity-edge:44768fd0053f4f542c64869e",
+      "subject": "devstate:e81422f9f0f1b85dd2e2545f",
+      "predicate": "derived_from",
+      "object": "poss:detached-possibility-stewardship",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/focused-possibility-evolution.json:line:5",
+        "git:82ee4b921507bd6c8534dd88721d66a3fc15f332:.sensemaking/knowledge/detached-possibility-stewardship.json:line:5"
+      ]
+    }
+  ]
+}

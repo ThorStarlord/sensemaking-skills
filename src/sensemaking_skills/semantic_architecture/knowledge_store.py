@@ -578,7 +578,7 @@ def query_knowledge(
     _validate_query_bounds(limit, depth)
     valid = {"search", "explain", "impact", "why", "contradictions", "history", "changes", "snapshot",
              "workspace-impact", "rules-for", "term", "orientation-summary", "product-outline",
-             "possibility-ecology", "context-for", "continuity-context", "adaptive-context"}
+             "possibility-ecology", "context-for", "development-context", "continuity-context", "adaptive-context"}
     if operation not in valid:
         raise ValueError(f"unsupported semantic knowledge query: {operation}")
     if complete and operation not in {"continuity-context", "adaptive-context"}:
@@ -835,6 +835,11 @@ def query_knowledge(
             found_relations = [r for r in relations if r["predicate"] in {"synonym_of", "distinct_from"}
                                and r["subject"] in term_ids and r["object"] in term_ids]
             extra_truncated = extra["term"]["truncated"]
+        elif operation == "development-context":
+            from .continuity import development_context
+            found_claims, found_relations, extra["development"] = development_context(
+                claims, relations, subject,
+            )
         elif operation == "continuity-context":
             from .continuity import select_context
             if subject is not None:
