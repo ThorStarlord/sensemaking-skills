@@ -326,6 +326,240 @@
           }
         }
       }
+    },
+    {
+      "id": "adaptive:bdadf50f537805b4b3895bb3",
+      "kind": "decision",
+      "statement": "Pause new continuity schema and run an empirical outcome trial: an agent without Sensemaking history runs Stage 1-5 and one Adaptive selection on Auteur's next feature from the installed Skills alone, and the owner rates the brief.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:46",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:46",
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:28",
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:44"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "next-warranted-responsibility",
+          "record_type": "adaptive_selection",
+          "standing": "selected",
+          "disposition": "execute",
+          "target": "verification",
+          "alternative_ref": null,
+          "producer": "using-sensemaking / development-strategy-review",
+          "consumes": [
+            "stage:67f556aaa28cd207a9a81748",
+            "stage:5250be246e03fbc468586a16",
+            "stage:0040a69c580c299d4f6b0689"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md",
+              "quote": "J2. The next cycle should stop adding continuity schema",
+              "line": 46,
+              "content_sha256": "345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md",
+              "quote": "C6. Recorded real-outcome data: zero observations",
+              "line": 28,
+              "content_sha256": "345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md",
+              "quote": "J1. Verdict: mixed.",
+              "line": 44,
+              "content_sha256": "345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e"
+            }
+          ],
+          "effect": "Turns the next cycle into outcome evidence rather than more Sensemaking machinery.",
+          "claim_ceiling": "Delegated selection; not implementation authority, owner ratification or evidence that the trial will succeed.",
+          "previous_state": "adaptive:6a25c0b7e9d23e13507cd3e8",
+          "reconsider_when": "Reconsider when the cold-start trial completes (then record its outcome observations), when it fails because record-shape complexity rather than guidance blocks the agent (then return upstream to Product Architecture), or when the owner names a different milestone.",
+          "rationale": {
+            "intent_fit": "Serves the owner's cumulative-agency intent and the request to account honestly for Auteur and for when to run cold-start trials.",
+            "definition_fit": "Tests the Product Definition's core claim on a real external repository with someone who did not build the system.",
+            "prerequisites": "Verified: setup-skills and skill-compat run on Auteur (C4); the diagnostics and completion roadmap contracts exist in code at this revision.",
+            "comparison": "Beats more construction because zero outcome observations exist (C6) and schema accretion is a hard-gains pattern (C1)."
+          },
+          "diagnostics": {
+            "reality_check": {
+              "verdict": "mixed",
+              "evidence": [
+                "Recent construction PRs #1422, #1425, #1426 and #1429, and this change, all add fields or rendering at the continuity record boundary (C1).",
+                "Every Auteur friction item was a Sensemaking tooling defect, not an Auteur feature outcome (C2).",
+                "The Stage 2 enrichment cascade in Auteur PR #867 forced re-authored downstream reviews until this change (C3)."
+              ]
+            },
+            "outcome_evidence": {
+              "code_verification": "Unit tests, deterministic --check renders and hosted CI show that records validate and views render (C7).",
+              "real_outcome_data": "None from an independent user, beneficiary or external evaluator; the Auteur cycles are agent-authored by system-aware agents and not independently confirmed (C5, C6).",
+              "real_outcome_observations": 0
+            },
+            "assumption_audit": [
+              {
+                "subject": "stage:67f556aaa28cd207a9a81748",
+                "check": "assumption",
+                "status": "strained",
+                "evidence": "The roadmap names Auteur feature validation, but the cycles so far measured Sensemaking tooling defects, not Auteur feature outcomes (C2, C5)."
+              },
+              {
+                "subject": "stage:8fdc561ba8f3d09b808cefb1",
+                "check": "assumption",
+                "status": "strained",
+                "evidence": "One continuity record boundary keeps absorbing optional fields and special cases (C1); this change also had to add enrichment aliasing to stop a cascade (C3)."
+              },
+              {
+                "subject": "stage:cfc758118da710bdfcec5c53",
+                "check": "assumption",
+                "status": "held",
+                "evidence": "An inspectable source-pinned chain was used on Auteur twice and on this repository; the design's inspectability claim is not contradicted by any record."
+              },
+              {
+                "subject": "stage:0040a69c580c299d4f6b0689",
+                "check": "assumption",
+                "status": "unverified",
+                "evidence": "The integrated-system definition holds in code, but whether it serves anyone beyond its builders has zero outcome observations (C6)."
+              },
+              {
+                "subject": "stage:94c17bc2eddcbe9c028e202e",
+                "check": "reconsider_when",
+                "status": "fired",
+                "evidence": "The owner redirected for missing reasoning: this request asks for completion horizons, adapter-debt checks and diagnostic Adaptive reasoning the brief lacked (C9)."
+              },
+              {
+                "subject": "stage:9e082b30f86ca13aee5427bf",
+                "check": "reconsider_when",
+                "status": "held",
+                "evidence": "Auteur upgraded to f126a72a with skill-compat COMPATIBLE in one pull request; no setup stall is recorded (C4)."
+              },
+              {
+                "subject": "stage:5250be246e03fbc468586a16",
+                "check": "reconsider_when",
+                "status": "strained",
+                "evidence": "Installed-link friction shows the installed tree lacked references the cycles used (C10), and the owner asked when to run cold-start trials (owner request)."
+              },
+              {
+                "subject": "stage:d7e2071ea1782d1cd9664c88",
+                "check": "reconsider_when",
+                "status": "held",
+                "evidence": "The owner did not reverse the sequence; the 2026-12-19 resolution continued Auteur validation after the Adaptive exercise."
+              },
+              {
+                "subject": "stage:c9aadb0164f19bf5c036a167",
+                "check": "reconsider_when",
+                "status": "held",
+                "evidence": "Auteur installs and runs the packaged Skills (C4), and external reuse is not deprioritized."
+              },
+              {
+                "subject": "stage:e3f69c5d9837bb0593224be4",
+                "check": "reconsider_when",
+                "status": "held",
+                "evidence": "The single agent controller ran both Auteur cycles; no multi-session orchestration need or runtime authorization is recorded (C12)."
+              },
+              {
+                "subject": "stage:1fb2fc3037f3c4e895cd02b6",
+                "check": "reconsider_when",
+                "status": "held",
+                "evidence": "Auteur installed and ran the CLI and index; no target has failed to install it (C12)."
+              },
+              {
+                "subject": "stage:5d265ba215f7dedac6cca5d8",
+                "check": "reconsider_when",
+                "status": "held",
+                "evidence": "No tenant or isolation boundary forbidding a shared typed store has been recorded on any target (C12)."
+              },
+              {
+                "subject": "stage:9e8439ac521aca80c551c234",
+                "check": "reconsider_when",
+                "status": "strained",
+                "evidence": "ADR 0037 ratified domain-general cognitive development as the purpose while engineering stays repository-first (C8); no non-software commission exists yet."
+              },
+              {
+                "subject": "stage:346fe9fc1eff2286b76368d6",
+                "check": "reconsider_when",
+                "status": "unverified",
+                "evidence": "No adopter has used the store without the Skills, so the trigger cannot be observed yet (C11)."
+              },
+              {
+                "subject": "stage:db6876f188b239a500462bb9",
+                "check": "reconsider_when",
+                "status": "strained",
+                "evidence": "The owner's latest requests centre on the plain-English owner brief (C9), but they also ask for agent-side forcing, so owner-first is not yet shown."
+              },
+              {
+                "subject": "stage:1fd707e49cb2ab5dfad9ab0c",
+                "check": "reconsider_when",
+                "status": "held",
+                "evidence": "The owner has not reversed the integrated-product commitment and no evidence shows the store harms Skill portability."
+              },
+              {
+                "subject": "stage:2fa9261b1405d7dd1b94d575",
+                "check": "reconsider_when",
+                "status": "held",
+                "evidence": "Every recorded commission started at Owner Intent; the fixed sequence represented all returns so far."
+              },
+              {
+                "subject": "stage:bddb12bf366b1ab9805cdf46",
+                "check": "reconsider_when",
+                "status": "unverified",
+                "evidence": "No one-off Forward commission has been requested, so the trigger is not observable (C11)."
+              }
+            ],
+            "competing_moves": [
+              {
+                "disposition": "execute",
+                "target": "verification",
+                "move": "Pause schema work and run the cold-start Auteur trial with an owner rating of the brief.",
+                "rationale": {
+                  "intent_fit": "Answers the owner's request to say when to run cold-start or empirical trials: now.",
+                  "definition_fit": "Tests whether the integrated product serves someone who did not build it.",
+                  "prerequisites": "Needs no new code; setup-skills and skill-compat already work on Auteur (C4).",
+                  "comparison": "Wins: it is the only move that produces real outcome observations, of which there are zero (C6)."
+                }
+              },
+              {
+                "disposition": "execute",
+                "target": "construction",
+                "move": "Continue Auteur Cycle 3 with system-aware agents and keep fixing friction as it appears.",
+                "rationale": {
+                  "intent_fit": "Continues the owner-selected Auteur pivot with low cost per cycle.",
+                  "definition_fit": "Exercises the full chain across another feature.",
+                  "prerequisites": "Auteur state and install exist (C4); its CI baseline is not green, so review must judge outcomes.",
+                  "comparison": "Lost: every friction item so far was tooling (C2) and the agents know the system (C5), so it adds robustness, not outcome evidence."
+                }
+              },
+              {
+                "disposition": "return-upstream",
+                "target": "product-architecture",
+                "move": "Stop adding fields and consolidate the continuity profile into a versioned schema first.",
+                "rationale": {
+                  "intent_fit": "Protects author control and portability by stabilizing the record contract.",
+                  "definition_fit": "Strengthens the store half of the integrated product.",
+                  "prerequisites": "Needs a migration for f126a72a and ad5a9370 packs including Auteur's; feasible but unproven.",
+                  "comparison": "Lost for now: without trial evidence the consolidation would guess which fields matter; it is the guardrail's pivot."
+                }
+              },
+              {
+                "disposition": "reconsider-alternative",
+                "target": "development-roadmap",
+                "move": "Formally adopt the deferred cold-start roadmap alternative as the active Stage 5 record.",
+                "rationale": {
+                  "intent_fit": "Would record the owner-visible roadmap change explicitly.",
+                  "definition_fit": "Same product test as the selected move.",
+                  "prerequisites": "Its trigger is strained, not fired (C10), so adoption is not yet warranted by its own condition.",
+                  "comparison": "Lost: the selected trajectory already gates on the trial inside the current roadmap, so a roadmap swap adds a record without a decision."
+                }
+              }
+            ],
+            "guardrail": {
+              "condition": "The next cycle needs another optional field on the continuity_v1 profile, or the cold-start agent cannot reach a Stage 1 record from the installed Skills alone.",
+              "response": "Stop coding and return upstream to Product Architecture to consolidate the record schema before any further feature cycle."
+            }
+          }
+        }
+      }
     }
   ],
   "relations": [
@@ -723,6 +957,50 @@
       "derivation": "authored",
       "evidence_refs": [
         "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:6ba4ff1cb67c95c7560c7e66",
+      "subject": "adaptive:bdadf50f537805b4b3895bb3",
+      "predicate": "references",
+      "object": "stage:67f556aaa28cd207a9a81748",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:df905c63d58eb59620d5c34a",
+      "subject": "adaptive:bdadf50f537805b4b3895bb3",
+      "predicate": "references",
+      "object": "stage:5250be246e03fbc468586a16",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:c46fa79a73774f33ba6eea63",
+      "subject": "adaptive:bdadf50f537805b4b3895bb3",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:46"
+      ]
+    },
+    {
+      "id": "continuity-edge:060486af2b2dfc5ee55e58f4",
+      "subject": "adaptive:bdadf50f537805b4b3895bb3",
+      "predicate": "supersedes",
+      "object": "adaptive:6a25c0b7e9d23e13507cd3e8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:46"
       ]
     }
   ]
