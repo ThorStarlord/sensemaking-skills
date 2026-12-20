@@ -158,6 +158,52 @@
           ]
         }
       }
+    },
+    {
+      "id": "adaptive:be0fa5352dd8005d4c52ca8f",
+      "kind": "decision",
+      "statement": "Post-Auteur Adaptive pivot, selected by the owner: two live Forward/Adaptive cycles on Auteur returned evidence, which triggered the previous selection's reconsideration condition. The owner chose to continue multi-feature validation in Auteur. Verification on external target #2 therefore remains the warranted responsibility, widened from a single bounded feature to several features. All four Forward stages stay active and unchanged, and no deferred alternative's reopening condition is observed.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7",
+        "file:.sensemaking/evidence/2026-12-19-auteur-live-cycles.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "next-warranted-responsibility",
+          "record_type": "adaptive_selection",
+          "standing": "selected",
+          "disposition": "execute",
+          "target": "verification",
+          "alternative_ref": null,
+          "producer": "using-sensemaking",
+          "consumes": [
+            "stage:b3efc073effc33ae7e4d7501",
+            "devstate:dd3a04f6b8839bb7e442477a",
+            "intent:dfa2d49fcab5c57e92c74b95"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md",
+              "quote": "continue multi-feature validation in Auteur",
+              "line": 7,
+              "content_sha256": "61ac248ea79dc52229b2b5b4d68c7beae932b75c023b0fe9018372ce835b7628"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-19-auteur-live-cycles.md",
+              "quote": "Auteur PR #865 merged as 96b8ec46211d5d658fde9af37175cbb7550d2c9c",
+              "line": 7,
+              "content_sha256": "ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c"
+            }
+          ],
+          "effect": "Keeps verification on Auteur as the next responsibility and extends it to several features instead of one bounded bridge.",
+          "claim_ceiling": "Owner-directed delegated selection at this revision; not implementation authority, not a benefit or transfer claim, and not a change to the Forward roadmap record.",
+          "previous_state": "adaptive:25b1af85d411c9c6d579c5f2",
+          "reconsider_when": "Reconsider when the multi-feature Auteur cycles return evidence that contradicts the current design or architecture findings, when Auteur cannot run the packaged Skills, when any deferred alternative's reopening condition is met, or when the owner names a different next milestone."
+        }
+      }
     }
   ],
   "relations": [
@@ -401,6 +447,50 @@
       "derivation": "authored",
       "evidence_refs": [
         "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:689b61ab04f5cfe6aafc9bb3",
+      "subject": "adaptive:be0fa5352dd8005d4c52ca8f",
+      "predicate": "references",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:c202609c81c1929f75be07e6",
+      "subject": "adaptive:be0fa5352dd8005d4c52ca8f",
+      "predicate": "references",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:729f7e19ccd0af7e3d908f82",
+      "subject": "adaptive:be0fa5352dd8005d4c52ca8f",
+      "predicate": "references",
+      "object": "intent:dfa2d49fcab5c57e92c74b95",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:3919772b0ac1d66d8d5d8c2b",
+      "subject": "adaptive:be0fa5352dd8005d4c52ca8f",
+      "predicate": "supersedes",
+      "object": "adaptive:25b1af85d411c9c6d579c5f2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
       ]
     }
   ]

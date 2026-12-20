@@ -16,32 +16,20 @@ the rendering does not include its own enclosing commit ID.
 
 ### next-warranted-responsibility
 
-- Record: `adaptive:25b1af85d411c9c6d579c5f2`
+- Record: `adaptive:be0fa5352dd8005d4c52ca8f`
 - Disposition: **execute**; target: **verification**; standing: **selected**
-- Statement: Prospective adaptive selection after the owner-committed Adaptive Stage-Selection Skill Set was built and this exercise was run: all four Forward stages are current and active, the current architecture, design and adequacy/alignment findings remain current, no deferred alternative's reconsider\_when condition is observed, and no owner question is pending or needed. The owner's current direct statement sets the next milestone priority as real product/feature validation on Auteur after building and exercising Adaptive. The warranted next responsibility is therefore verification: validate the integrated product and Forward chain on Auteur as external target \#2. This selection authorizes no more than that verification, claims no effectiveness and does not itself validate Auteur.
+- Statement: Post-Auteur Adaptive pivot, selected by the owner: two live Forward/Adaptive cycles on Auteur returned evidence, which triggered the previous selection's reconsideration condition. The owner chose to continue multi-feature validation in Auteur. Verification on external target \#2 therefore remains the warranted responsibility, widened from a single bounded feature to several features. All four Forward stages stay active and unchanged, and no deferred alternative's reopening condition is observed.
 - Alternative: none
-- Consumes: intent:dfa2d49fcab5c57e92c74b95, intent:7174d90c5934d13681be3244, intent:b8fb9060eeb1ee295921ba7d, stage:0040a69c580c299d4f6b0689, stage:cfc758118da710bdfcec5c53, stage:8fdc561ba8f3d09b808cefb1, stage:b3efc073effc33ae7e4d7501, devstate:916049fe3ccbb920b1bdf5e1, devstate:e30f0288a1d294f0baedda39, devstate:44906f67feff09ecf188cd62, devstate:9df7ba4f32c5b4e140df71bb
-- Reconsider when: Reconsider when Auteur validation evidence is returned or blocked, when any persisted alternative's reconsider\_when condition is met, when an owner intent changes the next milestone, or when new build/usage evidence contradicts the current architecture or adequacy findings.
-- Previous: adaptive:5e05fbf114650de4109deed8
+- Consumes: stage:b3efc073effc33ae7e4d7501, devstate:dd3a04f6b8839bb7e442477a, intent:dfa2d49fcab5c57e92c74b95
+- Reconsider when: Reconsider when the multi-feature Auteur cycles return evidence that contradicts the current design or architecture findings, when Auteur cannot run the packaged Skills, when any deferred alternative's reopening condition is met, or when the owner names a different next milestone.
+- Previous: adaptive:25b1af85d411c9c6d579c5f2
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 13, immutable file at target revision
-    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
-    — Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on \`Auteur\`.
-  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 11, immutable file at target revision
-    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
-    — The Adaptive Stage-Selection Skill Set (inspecting real \`devstate\`, evidence, and \`reconsider\_when\` conditions to choose which development stage responsibility is warranted now).
-  - `skills/using-sensemaking/references/adaptive-stage-selection-v1.md` line 28, revision `b6c9885a41cbec4e1021ded2619ff967016d9a8c`
-    (SHA-256: `53c2722ae4dc6e288ce9a7a6ac08fa0b9f69cd77a55510cad608735f6ff21c76`)
-    — \#\# Dispositions
-  - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 10, immutable file at target revision
-    (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
-    — The selection authorizes no more than
-  - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 48, immutable file at target revision
-    (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
-    — the decision basis for the next responsibility is otherwise unchanged.
-  - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 46, immutable file at target revision
-    (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
-    — No recorded trigger was observed.
+  - `.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md` line 7, immutable file at target revision
+    (SHA-256: `61ac248ea79dc52229b2b5b4d68c7beae932b75c023b0fe9018372ce835b7628`)
+    — continue multi-feature validation in Auteur
+  - `.sensemaking/evidence/2026-12-19-auteur-live-cycles.md` line 7, immutable file at target revision
+    (SHA-256: `ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c`)
+    — Auteur PR \#865 merged as 96b8ec46211d5d658fde9af37175cbb7550d2c9c
 
 ## Selection inputs
 
@@ -98,9 +86,38 @@ the rendering does not include its own enclosing commit ID.
 
 ### Pending owner questions
 
-- `intent:c0dae242587365529357b9e8`: Does this sentence accurately state what you chose when you answered 'D incorporating A, B and C for question 1, C for question 2 and yes for question 3'? If not, how would you phrase it?
+No indexed pending owner question.
 
 ## Historical adaptive selections
+
+### next-warranted-responsibility
+
+- Record: `adaptive:25b1af85d411c9c6d579c5f2`
+- Disposition: **execute**; target: **verification**; standing: **selected**
+- Statement: Prospective adaptive selection after the owner-committed Adaptive Stage-Selection Skill Set was built and this exercise was run: all four Forward stages are current and active, the current architecture, design and adequacy/alignment findings remain current, no deferred alternative's reconsider\_when condition is observed, and no owner question is pending or needed. The owner's current direct statement sets the next milestone priority as real product/feature validation on Auteur after building and exercising Adaptive. The warranted next responsibility is therefore verification: validate the integrated product and Forward chain on Auteur as external target \#2. This selection authorizes no more than that verification, claims no effectiveness and does not itself validate Auteur.
+- Alternative: none
+- Consumes: intent:dfa2d49fcab5c57e92c74b95, intent:7174d90c5934d13681be3244, intent:b8fb9060eeb1ee295921ba7d, stage:0040a69c580c299d4f6b0689, stage:cfc758118da710bdfcec5c53, stage:8fdc561ba8f3d09b808cefb1, stage:b3efc073effc33ae7e4d7501, devstate:916049fe3ccbb920b1bdf5e1, devstate:e30f0288a1d294f0baedda39, devstate:44906f67feff09ecf188cd62, devstate:9df7ba4f32c5b4e140df71bb
+- Reconsider when: Reconsider when Auteur validation evidence is returned or blocked, when any persisted alternative's reconsider\_when condition is met, when an owner intent changes the next milestone, or when new build/usage evidence contradicts the current architecture or adequacy findings.
+- Previous: adaptive:5e05fbf114650de4109deed8
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 13, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on \`Auteur\`.
+  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 11, immutable file at target revision
+    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
+    — The Adaptive Stage-Selection Skill Set (inspecting real \`devstate\`, evidence, and \`reconsider\_when\` conditions to choose which development stage responsibility is warranted now).
+  - `skills/using-sensemaking/references/adaptive-stage-selection-v1.md` line 28, revision `b6c9885a41cbec4e1021ded2619ff967016d9a8c`
+    (SHA-256: `53c2722ae4dc6e288ce9a7a6ac08fa0b9f69cd77a55510cad608735f6ff21c76`)
+    — \#\# Dispositions
+  - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 10, immutable file at target revision
+    (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
+    — The selection authorizes no more than
+  - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 48, immutable file at target revision
+    (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
+    — the decision basis for the next responsibility is otherwise unchanged.
+  - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 46, immutable file at target revision
+    (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
+    — No recorded trigger was observed.
 
 ### next-warranted-responsibility
 
