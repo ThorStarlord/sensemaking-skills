@@ -678,6 +678,500 @@
           ]
         }
       }
+    },
+    {
+      "id": "stage:8c086abf8710ca4daeba77d2",
+      "kind": "alternative",
+      "statement": "Define the product as a decision companion for the human owner of a long-running software project. The owner is the primary beneficiary and reads plain-language briefs of choices, options and roadmap. Coding agents and Skills are the machinery that keeps those briefs current.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-definition-owner-decision-companion",
+          "record_type": "forward_stage",
+          "stage": "product-definition",
+          "standing": "deferred",
+          "producer": "domain-understanding-development / divergent-exploration",
+          "consumes": [
+            "stage:0040a69c580c299d4f6b0689",
+            "intent:0b53bdebd47d011f0e4e0a52",
+            "intent:46586757da01e125aa8d75c0",
+            "intent:b8fb9060eeb1ee295921ba7d"
+          ],
+          "sources": [
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_architecture/owner_brief.py",
+              "quote": "Deterministic human-facing Owner Decision & Roadmap Brief.",
+              "line": 1,
+              "sha256": "86dcc5168d96fd326559b868885ab84c2684e51bd66bae0b33bacfa1a325abfb"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"setup-skills\")",
+              "line": 540,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            }
+          ],
+          "effect": "Puts the human owner, not the coding agent, at the centre of the product.",
+          "claim_ceiling": "Deferred candidate definition from Stage 2 divergent exploration; not the active definition and not owner-ratified.",
+          "previous_state": null,
+          "alternative_to": "stage:0040a69c580c299d4f6b0689",
+          "reconsider_when": "Owners report reading and acting on the owner brief more often than agents use the Skills, or an owner asks for owner-facing features (approval, redirect, history) ahead of agent capability.",
+          "rationale": {
+            "intent_fit": "It serves the owner's wish to see and correct decisions, which Markdown projections and the new brief already support. It strains the ratified intent that using-sensemaking is the sole public agent-native controller: this definition makes the agent controller an implementation detail rather than the product's public face.",
+            "definition_fit": "It differs in target beneficiary. The active definition serves owners and coding agents together, with the agent as the operator; this candidate makes the owner the primary user and the agent secondary.",
+            "prerequisites": "Verified in code: owner_brief.py exists as a deterministic projection, but there is no owner-facing input path. Approving, redirecting or ratifying still requires an agent to write typed records. Making the owner primary would need an owner-side action surface that does not exist.",
+            "comparison": "It loses now because almost all built capability (70 Skills, the semantic CLI, continuity records) is agent-operated, and owner intent names the agent controller as the public entrypoint. Adopting it would mean redefining the product around a surface that is one module today."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:9e8439ac521aca80c551c234",
+      "kind": "alternative",
+      "statement": "Define the product as a domain-general cognitive-development system. Software repositories become one domain among several (research, writing, strategy), with the same controller, records and stage logic applied to any long-horizon endeavour.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:84e1b0b33c78ba61b3127043568c784d27a48fce:docs/adr/0037-domain-general-cognitive-development.md:line:12",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:docs/adr/0037-domain-general-cognitive-development.md:line:12",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/godot_scene.py:line:1"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-definition-domain-general-cognition",
+          "record_type": "forward_stage",
+          "stage": "product-definition",
+          "standing": "deferred",
+          "producer": "domain-understanding-development / divergent-exploration",
+          "consumes": [
+            "stage:0040a69c580c299d4f6b0689",
+            "intent:0b53bdebd47d011f0e4e0a52",
+            "intent:46586757da01e125aa8d75c0",
+            "intent:b8fb9060eeb1ee295921ba7d"
+          ],
+          "sources": [
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "docs/adr/0037-domain-general-cognitive-development.md",
+              "quote": "chose the domain-general cognitive-development thesis",
+              "line": 12,
+              "sha256": "683cac448b9f4bbf2bdbd2cbaf66e9bdc4739902dc94a6608ac1505b3017f11a"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_architecture/godot_scene.py",
+              "quote": "Bounded Godot 4 text-scene composition, not an engine or full parser.",
+              "line": 1,
+              "sha256": "fc43f6abf066b4cc8b5791a2cb11f9da3f4d4cead98561cb3ab855e223c4d12e"
+            }
+          ],
+          "effect": "Makes domain generality, not software, the product identity.",
+          "claim_ceiling": "Deferred candidate definition from Stage 2 divergent exploration; not the active definition and not owner-ratified.",
+          "previous_state": null,
+          "alternative_to": "stage:0040a69c580c299d4f6b0689",
+          "reconsider_when": "The owner reprioritizes away from software-first, or a non-software endeavour is commissioned and the current records and stages serve it without software-specific changes.",
+          "rationale": {
+            "intent_fit": "It matches ADR 0037, where the owner chose the domain-general cognitive-development thesis as the product purpose. It strains the ratified intent to prioritize software product development while retaining a domain-general cognitive core.",
+            "definition_fit": "It differs in product identity and operating boundary. The active definition is software-first and keeps domain generality as a retained core; this candidate makes domain generality the identity and software one application.",
+            "prerequisites": "Verified in code: the store, stage names and CLI are software-shaped (Git commit pins, repository paths, and specialised parsers such as the bounded Godot scene reader). The continuity profile has no non-repository source type. A domain-general identity would need non-Git evidence pins and domain-neutral stage vocabulary that do not exist.",
+            "comparison": "It loses because the owner explicitly put software first while keeping the general core, and the active definition already reconciles ADR 0037 with that priority. Choosing this candidate would promise generality the code cannot deliver yet. It is the strongest rival, and the one to reopen first if the priority changes."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:346fe9fc1eff2286b76368d6",
+      "kind": "alternative",
+      "statement": "Define the product as repository-knowledge infrastructure: the semantic CLI and typed store, offered to any agent framework as a library and command set. The Skills become optional examples rather than part of the product.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py:line:1"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-definition-store-first-infrastructure",
+          "record_type": "forward_stage",
+          "stage": "product-definition",
+          "standing": "deferred",
+          "producer": "domain-understanding-development / divergent-exploration",
+          "consumes": [
+            "stage:0040a69c580c299d4f6b0689",
+            "intent:0b53bdebd47d011f0e4e0a52",
+            "intent:46586757da01e125aa8d75c0",
+            "intent:b8fb9060eeb1ee295921ba7d"
+          ],
+          "sources": [
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_cli.py",
+              "quote": "@semantic_group.command(name=\"knowledge-build\")",
+              "line": 173,
+              "sha256": "8bf5af3c067cc9cf9c35f7e656993274bc03412500133737d0a7b792e1b541cb"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+              "quote": "Read-only, source-pinned repository orientation and structural knowledge.",
+              "line": 1,
+              "sha256": "62df690390d9899dabb976d9ebe61c5e14b00b4d25be6e7afeb4017b0bb21deb"
+            }
+          ],
+          "effect": "Makes the store and CLI the product boundary; the Skills become optional.",
+          "claim_ceiling": "Deferred candidate definition from Stage 2 divergent exploration; not the active definition and not owner-ratified.",
+          "previous_state": null,
+          "alternative_to": "stage:0040a69c580c299d4f6b0689",
+          "reconsider_when": "External adopters use knowledge-build, queries and renders without installing the Skills, or another agent framework asks to embed the store.",
+          "rationale": {
+            "intent_fit": "It fits the owner intent that typed records are primary and Markdown is a projection. It contradicts the owner-stated integrated product, where Skills and store work together, and removes the single using-sensemaking controller from the product boundary.",
+            "definition_fit": "It differs in core operating boundary. It is the mirror of the deferred Skill-only candidate: the active definition integrates both, Skill-only drops the store, and this candidate drops the Skills.",
+            "prerequisites": "Verified in code: the CLI and store are substantial and usable on their own (knowledge-build, continuity queries, read-only repository bootstrap), so the boundary is technically feasible. But the reasoning that produces records lives in Skill text, and the store would ship with no producer.",
+            "comparison": "It loses because the store's value comes from Skill-authored records. Without the Skills there is nothing worth indexing, and the owner has rejected demoting either half of the integrated product."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:76c1f14ff4d8e16cad54f639",
+      "kind": "alternative",
+      "statement": "Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:674"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "development-path-cold-start-third-repository",
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "standing": "deferred",
+          "producer": "development-strategy-review / divergent-exploration",
+          "consumes": [
+            "stage:b3efc073effc33ae7e4d7501",
+            "stage:8fdc561ba8f3d09b808cefb1",
+            "stage:0040a69c580c299d4f6b0689",
+            "devstate:dd3a04f6b8839bb7e442477a"
+          ],
+          "sources": [
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"setup-skills\")",
+              "line": 540,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"skill-compat\")",
+              "line": 674,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            }
+          ],
+          "effect": "Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.",
+          "claim_ceiling": "Deferred development path from divergent exploration; not the active roadmap and not authorized work.",
+          "previous_state": null,
+          "alternative_to": "stage:b3efc073effc33ae7e4d7501",
+          "reconsider_when": "A multi-feature Auteur cycle succeeds but the agent leaned on prior Sensemaking context, or the owner wants transfer evidence before more Auteur depth.",
+          "rationale": {
+            "intent_fit": "It serves the owner's goal of real external validation and the generative-agency vision that later agents can carry work forward. It does not contradict the owner's choice of Auteur; it reorders it.",
+            "definition_fit": "It directly tests the Product Definition's claim to serve owners and coding agents in sustained work generally, not only the agent that built it. It challenges the framing that Auteur depth is the binding uncertainty.",
+            "prerequisites": "Verified in code: setup-skills installs dependency-closed profiles and skill-compat detects Skill/CLI skew, so a cold install is mechanically possible. Risk: no third repository is commissioned, and choosing one is owner-reserved.",
+            "comparison": "It loses to multi-feature Auteur for now, because the owner explicitly selected Auteur and Auteur already has typed state to build on. It is the best next path once Auteur shows repeatable success."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:94c17bc2eddcbe9c028e202e",
+      "kind": "alternative",
+      "statement": "Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "development-path-owner-brief-in-use",
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "standing": "deferred",
+          "producer": "development-strategy-review / divergent-exploration",
+          "consumes": [
+            "stage:b3efc073effc33ae7e4d7501",
+            "stage:8fdc561ba8f3d09b808cefb1",
+            "stage:0040a69c580c299d4f6b0689",
+            "devstate:dd3a04f6b8839bb7e442477a"
+          ],
+          "sources": [
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_architecture/owner_brief.py",
+              "quote": "Deterministic human-facing Owner Decision & Roadmap Brief.",
+              "line": 1,
+              "sha256": "86dcc5168d96fd326559b868885ab84c2684e51bd66bae0b33bacfa1a325abfb"
+            }
+          ],
+          "effect": "Prioritizes the owner-experience lever over agent capability.",
+          "claim_ceiling": "Deferred development path from divergent exploration; not the active roadmap and not authorized work.",
+          "previous_state": null,
+          "alternative_to": "stage:b3efc073effc33ae7e4d7501",
+          "reconsider_when": "The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.",
+          "rationale": {
+            "intent_fit": "It serves the owner intent that decisions stay visible and correctable in plain language. It respects the single controller and changes no authority.",
+            "definition_fit": "It advances the design promise that an owner can see what was chosen and what would reopen it. It strains nothing in the definition but tests only the owner half of the beneficiary pair.",
+            "prerequisites": "Verified in code: owner_brief.py renders deterministically from records and now includes rationale. There is no owner input path, so feedback must still flow through the agent. Risk: one owner is a single-subject observation.",
+            "comparison": "It loses as a standalone path because it can run inside the Auteur cycles at no extra cost. Every Auteur PR already presents the brief, so separating it adds ceremony without new evidence."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:9a128fc8c434e87f7b464472",
+      "kind": "alternative",
+      "statement": "Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py:line:1"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "development-path-one-command-adoption",
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "standing": "deferred",
+          "producer": "development-strategy-review / divergent-exploration",
+          "consumes": [
+            "stage:b3efc073effc33ae7e4d7501",
+            "stage:8fdc561ba8f3d09b808cefb1",
+            "stage:0040a69c580c299d4f6b0689",
+            "devstate:dd3a04f6b8839bb7e442477a"
+          ],
+          "sources": [
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"setup-skills\")",
+              "line": 540,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_cli.py",
+              "quote": "@semantic_group.command(name=\"knowledge-build\")",
+              "line": 173,
+              "sha256": "8bf5af3c067cc9cf9c35f7e656993274bc03412500133737d0a7b792e1b541cb"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+              "quote": "Read-only, source-pinned repository orientation and structural knowledge.",
+              "line": 1,
+              "sha256": "62df690390d9899dabb976d9ebe61c5e14b00b4d25be6e7afeb4017b0bb21deb"
+            }
+          ],
+          "effect": "Treats adoption friction, not missing validation, as the bottleneck.",
+          "claim_ceiling": "Deferred development path from divergent exploration; not the active roadmap and not authorized work.",
+          "previous_state": null,
+          "alternative_to": "stage:b3efc073effc33ae7e4d7501",
+          "reconsider_when": "A new target abandons setup, or setup steps dominate a validation cycle's effort or friction log.",
+          "rationale": {
+            "intent_fit": "It serves stewardship without exhaustive per-task ceremony and makes external reuse cheaper. It does not change owner-ratified scope.",
+            "definition_fit": "It advances the integrated Skills-plus-store definition by making the store half cheap to adopt. It strains the definition's no-automatic-planner boundary if the command starts choosing stages.",
+            "prerequisites": "Verified in code: setup-skills, knowledge-build and the read-only repository bootstrap exist as separate commands; there is no single command chaining them. The Auteur friction items were version skew and links, now fixed, not setup length.",
+            "comparison": "It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:9e082b30f86ca13aee5427bf",
+      "kind": "alternative",
+      "statement": "Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py:line:1"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "development-path-one-command-adoption",
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "standing": "deferred",
+          "producer": "development-strategy-review / divergent-exploration",
+          "consumes": [
+            "stage:b3efc073effc33ae7e4d7501",
+            "stage:8fdc561ba8f3d09b808cefb1",
+            "stage:0040a69c580c299d4f6b0689",
+            "devstate:dd3a04f6b8839bb7e442477a"
+          ],
+          "sources": [
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"setup-skills\")",
+              "line": 540,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_cli.py",
+              "quote": "@semantic_group.command(name=\"knowledge-build\")",
+              "line": 173,
+              "sha256": "8bf5af3c067cc9cf9c35f7e656993274bc03412500133737d0a7b792e1b541cb"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+              "quote": "Read-only, source-pinned repository orientation and structural knowledge.",
+              "line": 1,
+              "sha256": "62df690390d9899dabb976d9ebe61c5e14b00b4d25be6e7afeb4017b0bb21deb"
+            }
+          ],
+          "effect": "Treats adoption friction, not missing validation, as the bottleneck.",
+          "claim_ceiling": "Deferred development path from divergent exploration; not the active roadmap and not authorized work.",
+          "previous_state": "stage:9a128fc8c434e87f7b464472",
+          "alternative_to": "stage:b3efc073effc33ae7e4d7501",
+          "reconsider_when": "A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.",
+          "rationale": {
+            "intent_fit": "It serves stewardship without exhaustive per-task ceremony and makes external reuse cheaper. It does not change owner-ratified scope.",
+            "definition_fit": "It advances the integrated Skills-plus-store definition by making the store half cheap to adopt. It strains the definition's no-automatic-planner boundary if the command starts choosing stages.",
+            "prerequisites": "Verified in code: setup-skills, knowledge-build and the read-only repository bootstrap are separate commands, and no single command chains them. Per the agent-authored Auteur evidence (not code), the friction there was version skew and broken links, both fixed in sensemaking-skills; setup length was not reported.",
+            "comparison": "It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:5250be246e03fbc468586a16",
+      "kind": "alternative",
+      "statement": "Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:674"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "development-path-cold-start-third-repository",
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "standing": "deferred",
+          "producer": "development-strategy-review / divergent-exploration",
+          "consumes": [
+            "stage:b3efc073effc33ae7e4d7501",
+            "stage:8fdc561ba8f3d09b808cefb1",
+            "stage:0040a69c580c299d4f6b0689",
+            "devstate:dd3a04f6b8839bb7e442477a"
+          ],
+          "sources": [
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"setup-skills\")",
+              "line": 540,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"skill-compat\")",
+              "line": 674,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            }
+          ],
+          "effect": "Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.",
+          "claim_ceiling": "Deferred development path from divergent exploration; not the active roadmap and not authorized work.",
+          "previous_state": "stage:76c1f14ff4d8e16cad54f639",
+          "alternative_to": "stage:b3efc073effc33ae7e4d7501",
+          "reconsider_when": "A multi-feature Auteur cycle's PR or review cites Sensemaking-internal docs or history that an installed Skill tree does not contain, or the owner asks for transfer evidence before more Auteur depth.",
+          "rationale": {
+            "intent_fit": "It serves the owner's goal of real external validation and the generative-agency vision that later agents can carry work forward. It does not contradict the owner's choice of Auteur; it reorders it.",
+            "definition_fit": "It directly tests the Product Definition's claim to serve owners and coding agents in sustained work generally, not only the agent that built it. It challenges the framing that Auteur depth is the binding uncertainty.",
+            "prerequisites": "Verified in code: setup-skills installs dependency-closed profiles and skill-compat detects Skill/CLI skew, so a cold install is mechanically possible. Risk: no third repository is commissioned, and choosing one is owner-reserved.",
+            "comparison": "It loses to multi-feature Auteur for now, because the owner explicitly selected Auteur and Auteur already has typed state to build on. It is the best next path once Auteur shows repeatable success."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:db6876f188b239a500462bb9",
+      "kind": "alternative",
+      "statement": "Define the product as a decision companion for the human owner of a long-running software project. The owner is the primary beneficiary and reads plain-language briefs of choices, options and roadmap. Coding agents and Skills are the machinery that keeps those briefs current.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "product-definition-owner-decision-companion",
+          "record_type": "forward_stage",
+          "stage": "product-definition",
+          "standing": "deferred",
+          "producer": "domain-understanding-development / divergent-exploration",
+          "consumes": [
+            "stage:0040a69c580c299d4f6b0689",
+            "intent:0b53bdebd47d011f0e4e0a52",
+            "intent:46586757da01e125aa8d75c0",
+            "intent:b8fb9060eeb1ee295921ba7d"
+          ],
+          "sources": [
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_architecture/owner_brief.py",
+              "quote": "Deterministic human-facing Owner Decision & Roadmap Brief.",
+              "line": 1,
+              "sha256": "86dcc5168d96fd326559b868885ab84c2684e51bd66bae0b33bacfa1a325abfb"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"setup-skills\")",
+              "line": 540,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            }
+          ],
+          "effect": "Puts the human owner, not the coding agent, at the centre of the product.",
+          "claim_ceiling": "Deferred candidate definition from Stage 2 divergent exploration; not the active definition and not owner-ratified.",
+          "previous_state": "stage:8c086abf8710ca4daeba77d2",
+          "alternative_to": "stage:0040a69c580c299d4f6b0689",
+          "reconsider_when": "Owners report reading and acting on the owner brief more often than agents use the Skills, or an owner asks for owner-facing features (approval, redirect, history) ahead of agent capability.",
+          "rationale": {
+            "intent_fit": "It serves the owner's wish to see and correct decisions, which Markdown projections and the new brief already support. It strains the ratified intent that using-sensemaking is the sole public agent-native controller: this definition makes the agent controller an implementation detail rather than the product's public face.",
+            "definition_fit": "It differs in target beneficiary. The active definition serves owners and coding agents together, with the agent as the operator; this candidate makes the owner the primary user and the agent secondary.",
+            "prerequisites": "Verified in code: owner_brief.py exists as a deterministic projection, but there is no owner-facing input path. Approving, redirecting or ratifying still requires an agent to write typed records. Making the owner primary would need an owner-side action surface that does not exist.",
+            "comparison": "It loses now because almost all built capability (the packaged Skills, the semantic CLI and continuity records) is agent-operated, and owner intent names the agent controller as the public entrypoint. Adopting it would mean redefining the product around a surface that is one module today."
+          }
+        }
+      }
     }
   ],
   "relations": [
@@ -1757,6 +2251,831 @@
       "derivation": "authored",
       "evidence_refs": [
         "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11"
+      ]
+    },
+    {
+      "id": "continuity-edge:f1d8a706f4d0786a4ba5061e",
+      "subject": "stage:8c086abf8710ca4daeba77d2",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:f31368339e5e7e1916d44222",
+      "subject": "stage:8c086abf8710ca4daeba77d2",
+      "predicate": "references",
+      "object": "intent:0b53bdebd47d011f0e4e0a52",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:91e822fcff6094c72be40eb9",
+      "subject": "stage:8c086abf8710ca4daeba77d2",
+      "predicate": "references",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:bc73f06c6518820b560f6728",
+      "subject": "stage:8c086abf8710ca4daeba77d2",
+      "predicate": "references",
+      "object": "intent:b8fb9060eeb1ee295921ba7d",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:4cf2abbdec610fe19b682a3b",
+      "subject": "stage:8c086abf8710ca4daeba77d2",
+      "predicate": "derived_from",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:4461f546a945c1e6c18c68c5",
+      "subject": "stage:8c086abf8710ca4daeba77d2",
+      "predicate": "derived_from",
+      "object": "intent:0b53bdebd47d011f0e4e0a52",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:e612414c887d60cc5c77162c",
+      "subject": "stage:8c086abf8710ca4daeba77d2",
+      "predicate": "derived_from",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:f929b0e9c228200199d3d038",
+      "subject": "stage:8c086abf8710ca4daeba77d2",
+      "predicate": "derived_from",
+      "object": "intent:b8fb9060eeb1ee295921ba7d",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:b39ea337f9b57a2d41f0698b",
+      "subject": "stage:9e8439ac521aca80c551c234",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:docs/adr/0037-domain-general-cognitive-development.md:line:12"
+      ]
+    },
+    {
+      "id": "continuity-edge:4e115e8349b7fc7b2e070fef",
+      "subject": "stage:9e8439ac521aca80c551c234",
+      "predicate": "references",
+      "object": "intent:0b53bdebd47d011f0e4e0a52",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:docs/adr/0037-domain-general-cognitive-development.md:line:12"
+      ]
+    },
+    {
+      "id": "continuity-edge:a74ea69ae26d01ec58f289dc",
+      "subject": "stage:9e8439ac521aca80c551c234",
+      "predicate": "references",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:docs/adr/0037-domain-general-cognitive-development.md:line:12"
+      ]
+    },
+    {
+      "id": "continuity-edge:217daf4e0456db08201ce584",
+      "subject": "stage:9e8439ac521aca80c551c234",
+      "predicate": "references",
+      "object": "intent:b8fb9060eeb1ee295921ba7d",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:docs/adr/0037-domain-general-cognitive-development.md:line:12"
+      ]
+    },
+    {
+      "id": "continuity-edge:e5a91b39d37fc883c9a007bc",
+      "subject": "stage:9e8439ac521aca80c551c234",
+      "predicate": "derived_from",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:docs/adr/0037-domain-general-cognitive-development.md:line:12"
+      ]
+    },
+    {
+      "id": "continuity-edge:c7c27c73cc85ed419c379787",
+      "subject": "stage:9e8439ac521aca80c551c234",
+      "predicate": "derived_from",
+      "object": "intent:0b53bdebd47d011f0e4e0a52",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:docs/adr/0037-domain-general-cognitive-development.md:line:12"
+      ]
+    },
+    {
+      "id": "continuity-edge:406dff8d987019a5809f5379",
+      "subject": "stage:9e8439ac521aca80c551c234",
+      "predicate": "derived_from",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:docs/adr/0037-domain-general-cognitive-development.md:line:12"
+      ]
+    },
+    {
+      "id": "continuity-edge:07468d3f90ded134a529f781",
+      "subject": "stage:9e8439ac521aca80c551c234",
+      "predicate": "derived_from",
+      "object": "intent:b8fb9060eeb1ee295921ba7d",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:docs/adr/0037-domain-general-cognitive-development.md:line:12"
+      ]
+    },
+    {
+      "id": "continuity-edge:c70bd1d4e1bd1afaddde4e90",
+      "subject": "stage:346fe9fc1eff2286b76368d6",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173"
+      ]
+    },
+    {
+      "id": "continuity-edge:9694a87b06436590219d1465",
+      "subject": "stage:346fe9fc1eff2286b76368d6",
+      "predicate": "references",
+      "object": "intent:0b53bdebd47d011f0e4e0a52",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173"
+      ]
+    },
+    {
+      "id": "continuity-edge:9e2d371e0a718b2e8086dd10",
+      "subject": "stage:346fe9fc1eff2286b76368d6",
+      "predicate": "references",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173"
+      ]
+    },
+    {
+      "id": "continuity-edge:cb3cc9b99e8de7c549ee1a73",
+      "subject": "stage:346fe9fc1eff2286b76368d6",
+      "predicate": "references",
+      "object": "intent:b8fb9060eeb1ee295921ba7d",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173"
+      ]
+    },
+    {
+      "id": "continuity-edge:f7058565d588e046889ad3e2",
+      "subject": "stage:346fe9fc1eff2286b76368d6",
+      "predicate": "derived_from",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173"
+      ]
+    },
+    {
+      "id": "continuity-edge:e54b6b51ff16407d393e516a",
+      "subject": "stage:346fe9fc1eff2286b76368d6",
+      "predicate": "derived_from",
+      "object": "intent:0b53bdebd47d011f0e4e0a52",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173"
+      ]
+    },
+    {
+      "id": "continuity-edge:8a5bf3fa958622c9892ba938",
+      "subject": "stage:346fe9fc1eff2286b76368d6",
+      "predicate": "derived_from",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173"
+      ]
+    },
+    {
+      "id": "continuity-edge:113307b097f35c42b7ecd1bd",
+      "subject": "stage:346fe9fc1eff2286b76368d6",
+      "predicate": "derived_from",
+      "object": "intent:b8fb9060eeb1ee295921ba7d",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173"
+      ]
+    },
+    {
+      "id": "continuity-edge:619f81ab1b290f54684e35cb",
+      "subject": "stage:76c1f14ff4d8e16cad54f639",
+      "predicate": "references",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:c9b3b90dcb2c0955821cabe8",
+      "subject": "stage:76c1f14ff4d8e16cad54f639",
+      "predicate": "references",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:a57c3c2875cd7f73c474a7f6",
+      "subject": "stage:76c1f14ff4d8e16cad54f639",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:094664d25e9575446e958f5e",
+      "subject": "stage:76c1f14ff4d8e16cad54f639",
+      "predicate": "references",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:1b056139c515b86f93b4c882",
+      "subject": "stage:76c1f14ff4d8e16cad54f639",
+      "predicate": "derived_from",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:85dc2b723b56570e4429cf1f",
+      "subject": "stage:76c1f14ff4d8e16cad54f639",
+      "predicate": "derived_from",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:9fe2a691c772bb038c8ba69a",
+      "subject": "stage:76c1f14ff4d8e16cad54f639",
+      "predicate": "derived_from",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:c2520023d7d0a5a8501f3410",
+      "subject": "stage:76c1f14ff4d8e16cad54f639",
+      "predicate": "derived_from",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:5df2eb835af6a2735f073bd3",
+      "subject": "stage:94c17bc2eddcbe9c028e202e",
+      "predicate": "references",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:22cf560787500c6e0a3a4d7a",
+      "subject": "stage:94c17bc2eddcbe9c028e202e",
+      "predicate": "references",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:2edacfd4a223ec4f1835f3f6",
+      "subject": "stage:94c17bc2eddcbe9c028e202e",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:c20734261dc797d56dd7df9e",
+      "subject": "stage:94c17bc2eddcbe9c028e202e",
+      "predicate": "references",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:356392c57743fe395758e1b6",
+      "subject": "stage:94c17bc2eddcbe9c028e202e",
+      "predicate": "derived_from",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:c9f38a19f411c6cb0aef479d",
+      "subject": "stage:94c17bc2eddcbe9c028e202e",
+      "predicate": "derived_from",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:0ca5b9babd7a659e2d7b1603",
+      "subject": "stage:94c17bc2eddcbe9c028e202e",
+      "predicate": "derived_from",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:c352ab413cb40363f5104bb7",
+      "subject": "stage:94c17bc2eddcbe9c028e202e",
+      "predicate": "derived_from",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:d2302dddd012e7fa055684dc",
+      "subject": "stage:9a128fc8c434e87f7b464472",
+      "predicate": "references",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:e710d2afeeeca765b435e773",
+      "subject": "stage:9a128fc8c434e87f7b464472",
+      "predicate": "references",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:f9d7db2fe52b6263712595cb",
+      "subject": "stage:9a128fc8c434e87f7b464472",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:e313e425427e6f53ffd2e8ce",
+      "subject": "stage:9a128fc8c434e87f7b464472",
+      "predicate": "references",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:839d5c29aa2b463c22ad6086",
+      "subject": "stage:9a128fc8c434e87f7b464472",
+      "predicate": "derived_from",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:027c40fd697c0f99a5fe899e",
+      "subject": "stage:9a128fc8c434e87f7b464472",
+      "predicate": "derived_from",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:ccd8f56317145a3f73c73cfa",
+      "subject": "stage:9a128fc8c434e87f7b464472",
+      "predicate": "derived_from",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:99bd2628c26540f317c4c087",
+      "subject": "stage:9a128fc8c434e87f7b464472",
+      "predicate": "derived_from",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:eac6eae1d49fd7b6b9df38f7",
+      "subject": "stage:9e082b30f86ca13aee5427bf",
+      "predicate": "references",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:99697662f4e97daf1f2db78c",
+      "subject": "stage:9e082b30f86ca13aee5427bf",
+      "predicate": "references",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:7788596cd5d17867024f18c3",
+      "subject": "stage:9e082b30f86ca13aee5427bf",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:f4a5d9280fba9831f832a8f6",
+      "subject": "stage:9e082b30f86ca13aee5427bf",
+      "predicate": "references",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:6814de9339dd2ae1ac653995",
+      "subject": "stage:9e082b30f86ca13aee5427bf",
+      "predicate": "derived_from",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:3a93ff0e74f9e69ca964a98d",
+      "subject": "stage:9e082b30f86ca13aee5427bf",
+      "predicate": "derived_from",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:af6f043134c0e4865d112773",
+      "subject": "stage:9e082b30f86ca13aee5427bf",
+      "predicate": "derived_from",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:5ad2795809dd99158d18d9b8",
+      "subject": "stage:9e082b30f86ca13aee5427bf",
+      "predicate": "derived_from",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:12ee4b5e740110bbf3a9a865",
+      "subject": "stage:9e082b30f86ca13aee5427bf",
+      "predicate": "supersedes",
+      "object": "stage:9a128fc8c434e87f7b464472",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:e4e4c43095b1f60cdd1d6a94",
+      "subject": "stage:5250be246e03fbc468586a16",
+      "predicate": "references",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:1f7e3f171521cf7c1f3c5854",
+      "subject": "stage:5250be246e03fbc468586a16",
+      "predicate": "references",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:92ead5eb9ecd8307775c0971",
+      "subject": "stage:5250be246e03fbc468586a16",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:2112277cbd862a2f49baabe4",
+      "subject": "stage:5250be246e03fbc468586a16",
+      "predicate": "references",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:e3d9d00c823991b55577a499",
+      "subject": "stage:5250be246e03fbc468586a16",
+      "predicate": "derived_from",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:b44cd1f4be7a1b9dcc8743f9",
+      "subject": "stage:5250be246e03fbc468586a16",
+      "predicate": "derived_from",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:7b40ce3f8b49ff3fabaa73e0",
+      "subject": "stage:5250be246e03fbc468586a16",
+      "predicate": "derived_from",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:da272549fc7d62b082bec78a",
+      "subject": "stage:5250be246e03fbc468586a16",
+      "predicate": "derived_from",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:a693ad463d6fdd0badfcadcc",
+      "subject": "stage:5250be246e03fbc468586a16",
+      "predicate": "supersedes",
+      "object": "stage:76c1f14ff4d8e16cad54f639",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540"
+      ]
+    },
+    {
+      "id": "continuity-edge:2101e68efdcc928e38d92dba",
+      "subject": "stage:db6876f188b239a500462bb9",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:f92844fd409b7f19a08bb4bb",
+      "subject": "stage:db6876f188b239a500462bb9",
+      "predicate": "references",
+      "object": "intent:0b53bdebd47d011f0e4e0a52",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:3aaa29835a06fd1406e12f13",
+      "subject": "stage:db6876f188b239a500462bb9",
+      "predicate": "references",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:52d07bf8124fb548d7c8faba",
+      "subject": "stage:db6876f188b239a500462bb9",
+      "predicate": "references",
+      "object": "intent:b8fb9060eeb1ee295921ba7d",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:16962d4b5f1e77b2a36466d7",
+      "subject": "stage:db6876f188b239a500462bb9",
+      "predicate": "derived_from",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:69350bac745e8f7c7c9c3183",
+      "subject": "stage:db6876f188b239a500462bb9",
+      "predicate": "derived_from",
+      "object": "intent:0b53bdebd47d011f0e4e0a52",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:e75a24f6cd9ce6d8b572bc6e",
+      "subject": "stage:db6876f188b239a500462bb9",
+      "predicate": "derived_from",
+      "object": "intent:46586757da01e125aa8d75c0",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:6929af71440a56502324bfc1",
+      "subject": "stage:db6876f188b239a500462bb9",
+      "predicate": "derived_from",
+      "object": "intent:b8fb9060eeb1ee295921ba7d",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:610038cbd11bf953b6c01a15",
+      "subject": "stage:db6876f188b239a500462bb9",
+      "predicate": "supersedes",
+      "object": "stage:8c086abf8710ca4daeba77d2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
       ]
     }
   ]

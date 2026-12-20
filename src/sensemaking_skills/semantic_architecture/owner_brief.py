@@ -62,6 +62,21 @@ def _bullet(label: str, value: str | None) -> str:
     return f"- **{label}:** {_text(value) if value else _NOT_RECORDED}"
 
 
+def _reasoning(claim: dict, *, chosen: bool) -> list[str]:
+    """Plain-language rationale, when the record carries one (newer records)."""
+    rationale = _p(claim).get("rationale")
+    if not rationale:
+        return []
+    definition = _p(claim).get("stage") == "product-definition"
+    return [
+        _bullet("Fit with owner intent", rationale["intent_fit"]),
+        _bullet("How this definition differs (identity, beneficiary or boundary)" if definition
+                else "Fit with the Product Definition", rationale["definition_fit"]),
+        _bullet("Verified codebase prerequisites and risks", rationale["prerequisites"]),
+        _bullet("Why it wins" if chosen else "Why it lost", rationale["comparison"]),
+    ]
+
+
 def _current(payload: dict) -> dict[str, dict]:
     if payload.get("operation") != "continuity-context" or payload.get("truncated") is not False:
         raise ValueError("owner brief requires a complete continuity-context query")
@@ -86,6 +101,21 @@ def _forward(current: dict, stage: str, standings: set[str]) -> list[dict]:
 
 def _findings(current: dict, record_id: str) -> list[dict]:
     return [c for c in _of(current, "developmental_state") if record_id in _p(c)["consumes"]]
+
+
+def _divergence_note(current: dict, definition: dict) -> str:
+    alternatives = [a for a in _forward(current, "product-definition", {"deferred", "rejected"})
+                    if _p(a)["alternative_to"] == definition["id"]]
+    reasoned = [a for a in alternatives if _p(a).get("rationale")]
+    if len(reasoned) >= 2:
+        return ("- **Divergent exploration:** the chosen definition was compared with distinct"
+                " candidate definitions, each argued below in section 2.")
+    if not alternatives:
+        return ("- **Divergent exploration gap:** no alternative Product Definition is recorded. The"
+                " Stage 2 contract asks for two or three genuinely distinct candidates.")
+    return ("- **Divergent exploration gap:** fewer than two alternative definitions carry a full"
+            " argued comparison. The Stage 2 contract asks for two or three distinct candidates,"
+            " each evaluated against owner intent and the codebase.")
 
 
 def _section_upstream(current: dict, queue: list) -> list[str]:
@@ -120,6 +150,9 @@ def _section_upstream(current: dict, queue: list) -> list[str]:
             _bullet("What it carries forward", _p(claim)["effect"]),
             _bullet("What it does not establish (governing assumption)", _p(claim)["claim_ceiling"]),
         ])
+        lines.extend(_reasoning(claim, chosen=True))
+        if stage == "product-definition":
+            lines.append(_divergence_note(current, claim))
         gaps = [f for f in _findings(current, claim["id"]) if _p(f)["standing"] in _OPEN_STATE]
         if gaps:
             lines.append("- **Open gaps:**")
@@ -148,6 +181,7 @@ def _section_options(current: dict) -> list[str]:
             _bullet("What it is", chosen["statement"]),
             _bullet("What you gain", _p(chosen)["effect"]),
             _bullet("What it leaves unproven", _p(chosen)["claim_ceiling"]),
+            *_reasoning(chosen, chosen=True),
             "",
         ])
         if not alternatives:
@@ -158,7 +192,8 @@ def _section_options(current: dict) -> list[str]:
                 f"**{_STANDING_WORDS[_p(alt)['standing']]}: {_text(_name(alt))}**", "",
                 _bullet("What it is", alt["statement"]),
                 _bullet("What it would give you", _p(alt)["effect"]),
-                _bullet("Why the chosen option currently wins", _p(alt)["claim_ceiling"]),
+                _bullet("Current standing", _p(alt)["claim_ceiling"]),
+                *_reasoning(alt, chosen=False),
                 _bullet("Revisit when", _p(alt)["reconsider_when"]),
                 "",
             ])
@@ -216,6 +251,30 @@ def _section_roadmap(current: dict) -> list[str]:
     else:
         lines.append("  - None yet. Success has not been demonstrated on the milestone itself.")
     lines.extend(["", _trace(roadmap), ""])
+    lines.extend(_recommendation(current, roadmap))
+    return lines
+
+
+def _recommendation(current: dict, roadmap: dict) -> list[str]:
+    lines = ["### The #1 recommendation right now", ""]
+    reasoned = [c for c in _of(current, "adaptive_selection") if _p(c).get("rationale")]
+    source = reasoned[0] if reasoned else (roadmap if _p(roadmap).get("rationale") else None)
+    if source is None:
+        return lines + ["No reasoned recommendation is recorded. The records name a next step but do"
+                        " not argue it against owner intent, the Product Definition and the codebase;"
+                        " treat that as a gap.", ""]
+    rationale = _p(source)["rationale"]
+    lines.extend([
+        _bullet("Recommendation", source["statement"]),
+        _bullet("Why it serves owner intent", rationale["intent_fit"]),
+        _bullet("How it advances the Product Definition", rationale["definition_fit"]),
+        _bullet("What the codebase requires first, and the risks", rationale["prerequisites"]),
+        _bullet("Why it beats the other paths", rationale["comparison"]),
+        _bullet("What would change this recommendation", _p(source).get("reconsider_when")),
+        "",
+        "Approve it, or redirect by choosing any path in section 2.",
+        "", _trace(source), "",
+    ])
     return lines
 
 

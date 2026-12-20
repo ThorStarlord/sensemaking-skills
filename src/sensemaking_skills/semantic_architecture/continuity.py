@@ -46,6 +46,24 @@ IDENTITY = re.compile(r"[a-z][a-z0-9-]{1,70}")
 COMMIT_PIN_FIELDS = {"revision", "path", "quote", "line", "sha256"}
 FILE_PIN_FIELDS = {"path", "quote", "line", "content_sha256"}
 EVIDENCE_PREFIX = ".sensemaking/evidence/"
+# Optional plain-language reasoning for a Forward option or Adaptive selection.
+# Absent in packs written before it existed; when present every part is required.
+RATIONALE_FIELDS = {
+    "intent_fit",      # how the option advances or strains current Owner Intent
+    "definition_fit",  # how it advances or strains the Product Definition (Stage 2: how it differs)
+    "prerequisites",   # verified codebase prerequisites, dependencies and risks
+    "comparison",      # why it wins, or why it lost and what reopens it
+}
+RATIONALE_OPTIONAL = {"forward_stage", "adaptive_selection"}
+
+
+def _validate_rationale(profile, identifier):
+    if "rationale" not in profile:
+        return
+    rationale = profile["rationale"]
+    if (not isinstance(rationale, dict) or set(rationale) != RATIONALE_FIELDS
+            or not all(_nonempty(rationale[k]) for k in RATIONALE_FIELDS)):
+        raise ValueError(f"invalid continuity rationale: {identifier}")
 
 
 def _pin_digest(pin):
@@ -197,8 +215,10 @@ def validate_profile(kind, status, authority, attrs, refs, identifier):
                     "previous_state", "reconsider_when"}
     else:
         raise ValueError(f"unknown continuity record type: {identifier}")
-    if set(p) != common | specific:
+    optional = {"rationale"} if p.get("record_type") in RATIONALE_OPTIONAL else set()
+    if not (common | specific) <= set(p) <= common | specific | optional:
         raise ValueError(f"invalid continuity fields: {identifier}")
+    _validate_rationale(p, identifier)
     if not isinstance(p["object_id"], str) or not IDENTITY.fullmatch(p["object_id"]):
         raise ValueError(f"invalid continuity object identity: {identifier}")
     if not _nonempty(p["producer"]) or not isinstance(p["consumes"], list) or any(
@@ -446,6 +466,11 @@ def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = N
             kind = "lifecycle_state"
             status = "observed" if profile["standing"] in {"observed", "verified", "reviewed"} else "hypothetical"
             authority = "document" if status == "observed" else "hypothesis"
+        if (profile["record_type"] == "forward_stage" and profile["stage"] == "product-definition"
+                and profile["standing"] in {"deferred", "rejected"} and "rationale" not in profile):
+            raise ValueError("a new Product Definition alternative needs a rationale: how it differs in"
+                             " identity, beneficiary or boundary, its fit with Owner Intent, verified"
+                             " prerequisites, and why it lost and what reopens it")
         refs = [evidence_ref(pin) for pin in profile["sources"]]
         claim = {"id": identifier, "kind": kind, "statement": statement, "epistemic_status": status,
                  "authority_kind": authority, "authority_ref": refs[0], "evidence_refs": refs,

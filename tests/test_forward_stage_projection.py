@@ -74,8 +74,9 @@ def finding(object_id, role, statement, quote):
 
 
 def forward(object_id, stage, standing, producer, statement, quote, consumes, *,
-            effect, claim_ceiling, alternative_to=None, reconsider_when=None, previous_state=None):
-    return {
+            effect, claim_ceiling, alternative_to=None, reconsider_when=None, previous_state=None,
+            rationale=None):
+    record = {
         "object_id": object_id,
         "record_type": "forward_stage",
         "stage": stage,
@@ -90,6 +91,17 @@ def forward(object_id, stage, standing, producer, statement, quote, consumes, *,
         "alternative_to": alternative_to,
         "reconsider_when": reconsider_when,
     }
+    if rationale is not None:
+        record["rationale"] = rationale
+    return record
+
+
+RATIONALE = {
+    "intent_fit": "Serves the owner purpose of durable understanding but drops author control.",
+    "definition_fit": "Differs in beneficiary: one-off readers instead of maintainers.",
+    "prerequisites": "Needs no store; authority.md is the only verified source.",
+    "comparison": "Loses because reuse across sessions matters; reopen for a one-off commission.",
+}
 
 
 def state(object_id, dimension, producer, statement, quote, consumes):
@@ -356,7 +368,8 @@ def test_forward_alternative_successor_supersedes_previous_alternative(repo, tmp
                 [first_active], effect="A prose-only definition alternative.",
                 claim_ceiling="Deferred alternative; not the active definition.",
                 alternative_to=first_active,
-                reconsider_when="The owner commissions a one-off definition with no durable reuse."),
+                reconsider_when="The owner commissions a one-off definition with no durable reuse.",
+                rationale=RATIONALE),
     ], previous=forward_pack)
     first_alternative = forward_pack["claims"][-1]["id"]
     forward_pack = prepare_pack(repo, ref, [
@@ -376,7 +389,7 @@ def test_forward_alternative_successor_supersedes_previous_alternative(repo, tmp
                 claim_ceiling="Deferred alternative; not the active definition.",
                 alternative_to=second_active,
                 reconsider_when="The owner retires typed continuity for this stage.",
-                previous_state=first_alternative),
+                previous_state=first_alternative, rationale=RATIONALE),
     ], previous=forward_pack)
     second_alternative = forward_pack["claims"][-1]["id"]
     write_pack(repo, "owner-intent.json", owner)

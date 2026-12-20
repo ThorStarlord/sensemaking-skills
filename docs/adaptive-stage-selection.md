@@ -16,20 +16,23 @@ the rendering does not include its own enclosing commit ID.
 
 ### next-warranted-responsibility
 
-- Record: `adaptive:be0fa5352dd8005d4c52ca8f`
+- Record: `adaptive:6a25c0b7e9d23e13507cd3e8`
 - Disposition: **execute**; target: **verification**; standing: **selected**
-- Statement: Post-Auteur Adaptive pivot, selected by the owner: two live Forward/Adaptive cycles on Auteur returned evidence, which triggered the previous selection's reconsideration condition. The owner chose to continue multi-feature validation in Auteur. Verification on external target \#2 therefore remains the warranted responsibility, widened from a single bounded feature to several features. All four Forward stages stay active and unchanged, and no deferred alternative's reopening condition is observed.
+- Statement: Continue multi-feature validation in Auteur. Run the next Forward/Adaptive cycles on several Auteur features, not one bounded bridge, with the owner brief presented at each decision point.
 - Alternative: none
-- Consumes: stage:b3efc073effc33ae7e4d7501, devstate:dd3a04f6b8839bb7e442477a, intent:dfa2d49fcab5c57e92c74b95
-- Reconsider when: Reconsider when the multi-feature Auteur cycles return evidence that contradicts the current design or architecture findings, when Auteur cannot run the packaged Skills, when any deferred alternative's reopening condition is met, or when the owner names a different next milestone.
-- Previous: adaptive:25b1af85d411c9c6d579c5f2
+- Consumes: stage:b3efc073effc33ae7e4d7501, devstate:dd3a04f6b8839bb7e442477a, intent:dfa2d49fcab5c57e92c74b95, stage:0040a69c580c299d4f6b0689
+- Reconsider when: Reconsider when a multi-feature Auteur cycle fails for product rather than environment reasons; when two consecutive Auteur cycles' friction logs record no new defect item (then switch to the cold-start third-repository path); when any deferred path's condition is observed; or when the owner names a different milestone.
+- Previous: adaptive:3be7395cdf270239451fdc82
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md` line 7, immutable file at target revision
     (SHA-256: `61ac248ea79dc52229b2b5b4d68c7beae932b75c023b0fe9018372ce835b7628`)
     — continue multi-feature validation in Auteur
-  - `.sensemaking/evidence/2026-12-19-auteur-live-cycles.md` line 7, immutable file at target revision
+  - `.sensemaking/evidence/2026-12-19-auteur-live-cycles.md` line 9, immutable file at target revision
     (SHA-256: `ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c`)
-    — Auteur PR \#865 merged as 96b8ec46211d5d658fde9af37175cbb7550d2c9c
+    — The Auteur CI baseline at merge had five pre-existing issues
+  - `src/sensemaking_skills/cli.py` line 674, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d`)
+    — @cli.command(name="skill-compat")
 
 ## Selection inputs
 
@@ -56,12 +59,22 @@ the rendering does not include its own enclosing commit ID.
 - `devstate:e30f0288a1d294f0baedda39` — adequacy/reviewed at review: The revised Forward design is adequate only for a bounded mechanism proof: the actual Sensemaking chain exists, consumes the required typed records and renders deterministically, and the Adaptive Stage-Selection Skill Set now exists at the mechanism level with adaptive\_selection records, an adaptive-context query and an adaptive-render projection. The prior revision was independently reviewed and this revision's fresh-context review is recorded separately; the synthetic and focused tests establish schema, rendering and validation behavior, not beneficiary value. A chain can render fully while remaining ceremony for its owner; the two-part experience with a working Adaptive selector in real use, the CLI-less Forward path, return or failure cases and independent beneficiary benefit remain unassessed. The design is not adequate for claiming general product experience or qualification.
 - `devstate:0bc02c94ad3cba620c0c1165` — possibility/proposed at design: For each returned proposal, distinguish declared inputs from input records actually delivered. Let the recipient recover each missing record by exact ID at the same revision without promoting a draft.
 - `devstate:9b9c167147b92ce93f15eaab` — architecture/verified at verification: The packaged specialist set now includes the Forward Stage 5 Development Strategy Review; setup-skills installs 70 Skills, including all five Forward stage owners, with explicit invocation and no automatic routing.
+- `devstate:0b71594829087319f02b7a2a` — evidence/reviewed at review: Fresh-context adversarial and architectural review of the Stage 2 divergent Product Definition candidates, the divergent development paths and the reasoned \#1 recommendation. Verdict: sound with findings. The candidates are genuinely distinct, none is materially better than the active definition, and Owner Confirmation is not required. Code prerequisites were confirmed. The producer remediated four findings: a mislabelled brief heading, Auteur evidence labelled as code verification, two unobservable reconsideration triggers, and an unchecked Skill count.
 
 ### Deferred or rejected alternatives
 
+- `stage:9e8439ac521aca80c551c234` — product-definition/deferred: Define the product as a domain-general cognitive-development system. Software repositories become one domain among several (research, writing, strategy), with the same controller, records and stage logic applied to any long-horizon endeavour.
+  - Targets: stage:0040a69c580c299d4f6b0689
+  - Reconsider when: The owner reprioritizes away from software-first, or a non-software endeavour is commissioned and the current records and stages serve it without software-specific changes.
+- `stage:db6876f188b239a500462bb9` — product-definition/deferred: Define the product as a decision companion for the human owner of a long-running software project. The owner is the primary beneficiary and reads plain-language briefs of choices, options and roadmap. Coding agents and Skills are the machinery that keeps those briefs current.
+  - Targets: stage:0040a69c580c299d4f6b0689
+  - Reconsider when: Owners report reading and acting on the owner brief more often than agents use the Skills, or an owner asks for owner-facing features (approval, redirect, history) ahead of agent capability.
 - `stage:1fd707e49cb2ab5dfad9ab0c` — product-definition/deferred: Define the product as the portable Skills alone, usable from original repository sources without installation, an index or a CLI, and treat the local semantic CLI, typed continuity store and projections as an optional supporting surface for configured repositories.
   - Targets: stage:0040a69c580c299d4f6b0689
   - Reconsider when: The owner reverses the integrated-product commitment, or evidence shows the semantic store harms Skill portability or repository adoption.
+- `stage:346fe9fc1eff2286b76368d6` — product-definition/deferred: Define the product as repository-knowledge infrastructure: the semantic CLI and typed store, offered to any agent framework as a library and command set. The Skills become optional examples rather than part of the product.
+  - Targets: stage:0040a69c580c299d4f6b0689
+  - Reconsider when: External adopters use knowledge-build, queries and renders without installing the Skills, or another agent framework asks to embed the store.
 - `stage:2fa9261b1405d7dd1b94d575` — product-design/deferred: Let the Adaptive Stage-Selection Skill Set replace the fixed Forward sequence and determine stage entry, order and reentry dynamically.
   - Targets: stage:cfc758118da710bdfcec5c53
   - Reconsider when: An owner-confirmed commission cannot start at Owner Intent or needs to return to an earlier stage, and the fixed Forward sequence cannot represent that need.
@@ -77,6 +90,15 @@ the rendering does not include its own enclosing commit ID.
 - `stage:e3f69c5d9837bb0593224be4` — product-architecture/deferred: Add a separate workflow/routing runtime while keeping using-sensemaking as the public entrypoint; that runtime would execute and select stages automatically.
   - Targets: stage:8fdc561ba8f3d09b808cefb1
   - Reconsider when: A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary.
+- `stage:5250be246e03fbc468586a16` — development-roadmap/deferred: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
+  - Targets: stage:b3efc073effc33ae7e4d7501
+  - Reconsider when: A multi-feature Auteur cycle's PR or review cites Sensemaking-internal docs or history that an installed Skill tree does not contain, or the owner asks for transfer evidence before more Auteur depth.
+- `stage:9e082b30f86ca13aee5427bf` — development-roadmap/deferred: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
+  - Targets: stage:b3efc073effc33ae7e4d7501
+  - Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
+- `stage:94c17bc2eddcbe9c028e202e` — development-roadmap/deferred: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
+  - Targets: stage:b3efc073effc33ae7e4d7501
+  - Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
 - `stage:d7e2071ea1782d1cd9664c88` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
   - Targets: stage:b3efc073effc33ae7e4d7501
   - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
@@ -121,6 +143,26 @@ No indexed pending owner question.
 
 ### next-warranted-responsibility
 
+- Record: `adaptive:3be7395cdf270239451fdc82`
+- Disposition: **execute**; target: **verification**; standing: **selected**
+- Statement: Continue multi-feature validation in Auteur. Run the next Forward/Adaptive cycles on several Auteur features, not one bounded bridge, with the owner brief presented at each decision point.
+- Alternative: none
+- Consumes: stage:b3efc073effc33ae7e4d7501, devstate:dd3a04f6b8839bb7e442477a, intent:dfa2d49fcab5c57e92c74b95, stage:0040a69c580c299d4f6b0689
+- Reconsider when: Reconsider when a multi-feature Auteur cycle fails for product rather than environment reasons, when Auteur depth stops producing new friction (then switch to the cold-start third-repository path), when any deferred path's condition is observed, or when the owner names a different milestone.
+- Previous: adaptive:be0fa5352dd8005d4c52ca8f
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md` line 7, immutable file at target revision
+    (SHA-256: `61ac248ea79dc52229b2b5b4d68c7beae932b75c023b0fe9018372ce835b7628`)
+    — continue multi-feature validation in Auteur
+  - `.sensemaking/evidence/2026-12-19-auteur-live-cycles.md` line 9, immutable file at target revision
+    (SHA-256: `ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c`)
+    — The Auteur CI baseline at merge had five pre-existing issues
+  - `src/sensemaking_skills/cli.py` line 674, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d`)
+    — @cli.command(name="skill-compat")
+
+### next-warranted-responsibility
+
 - Record: `adaptive:5e05fbf114650de4109deed8`
 - Disposition: **execute**; target: **verification**; standing: **selected**
 - Statement: Prospective adaptive selection after the owner-committed Adaptive Stage-Selection Skill Set was built and this exercise was run: all four Forward stages are current and active, the current architecture, design and adequacy/alignment findings remain current, no deferred alternative's reconsider\_when condition is observed, and no owner question is pending or needed. The owner's current direct statement sets the next milestone priority as real product/feature validation on Auteur after building and exercising Adaptive. The warranted next responsibility is therefore verification: validate the integrated product and Forward chain on Auteur as external target \#2. This selection authorizes no other work, claims no effectiveness and does not itself validate Auteur.
@@ -144,3 +186,20 @@ No indexed pending owner question.
   - `.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md` line 75, immutable file at target revision
     (SHA-256: `68e0a715e0ad325dc92abf339ec1d19f460a84f64720c9baffbd37e32a4ec825`)
     — With the build complete and this exercise
+
+### next-warranted-responsibility
+
+- Record: `adaptive:be0fa5352dd8005d4c52ca8f`
+- Disposition: **execute**; target: **verification**; standing: **selected**
+- Statement: Post-Auteur Adaptive pivot, selected by the owner: two live Forward/Adaptive cycles on Auteur returned evidence, which triggered the previous selection's reconsideration condition. The owner chose to continue multi-feature validation in Auteur. Verification on external target \#2 therefore remains the warranted responsibility, widened from a single bounded feature to several features. All four Forward stages stay active and unchanged, and no deferred alternative's reopening condition is observed.
+- Alternative: none
+- Consumes: stage:b3efc073effc33ae7e4d7501, devstate:dd3a04f6b8839bb7e442477a, intent:dfa2d49fcab5c57e92c74b95
+- Reconsider when: Reconsider when the multi-feature Auteur cycles return evidence that contradicts the current design or architecture findings, when Auteur cannot run the packaged Skills, when any deferred alternative's reopening condition is met, or when the owner names a different next milestone.
+- Previous: adaptive:25b1af85d411c9c6d579c5f2
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md` line 7, immutable file at target revision
+    (SHA-256: `61ac248ea79dc52229b2b5b4d68c7beae932b75c023b0fe9018372ce835b7628`)
+    — continue multi-feature validation in Auteur
+  - `.sensemaking/evidence/2026-12-19-auteur-live-cycles.md` line 7, immutable file at target revision
+    (SHA-256: `ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c`)
+    — Auteur PR \#865 merged as 96b8ec46211d5d658fde9af37175cbb7550d2c9c

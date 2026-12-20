@@ -291,6 +291,43 @@ the rendering does not include its own enclosing commit ID.
 
 ## Deferred or rejected alternatives
 
+### product-definition-domain-general-cognition
+
+- Record: `stage:9e8439ac521aca80c551c234`
+- Forward stage: product-definition; standing: **deferred**
+- Statement: Define the product as a domain-general cognitive-development system. Software repositories become one domain among several (research, writing, strategy), with the same controller, records and stage logic applied to any long-horizon endeavour.
+- Effect: Makes domain generality, not software, the product identity.
+- Claim ceiling: Deferred candidate definition from Stage 2 divergent exploration; not the active definition and not owner-ratified.
+- Alternative to: stage:0040a69c580c299d4f6b0689
+- Reconsider when: The owner reprioritizes away from software-first, or a non-software endeavour is commissioned and the current records and stages serve it without software-specific changes.
+- Consumes: stage:0040a69c580c299d4f6b0689, intent:0b53bdebd47d011f0e4e0a52, intent:46586757da01e125aa8d75c0, intent:b8fb9060eeb1ee295921ba7d
+- Pinned sources:
+  - `docs/adr/0037-domain-general-cognitive-development.md` line 12, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `683cac448b9f4bbf2bdbd2cbaf66e9bdc4739902dc94a6608ac1505b3017f11a`)
+    — chose the domain-general cognitive-development thesis
+  - `src/sensemaking_skills/semantic_architecture/godot_scene.py` line 1, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `fc43f6abf066b4cc8b5791a2cb11f9da3f4d4cead98561cb3ab855e223c4d12e`)
+    — Bounded Godot 4 text-scene composition, not an engine or full parser.
+
+### product-definition-owner-decision-companion
+
+- Record: `stage:db6876f188b239a500462bb9`
+- Forward stage: product-definition; standing: **deferred**
+- Statement: Define the product as a decision companion for the human owner of a long-running software project. The owner is the primary beneficiary and reads plain-language briefs of choices, options and roadmap. Coding agents and Skills are the machinery that keeps those briefs current.
+- Effect: Puts the human owner, not the coding agent, at the centre of the product.
+- Claim ceiling: Deferred candidate definition from Stage 2 divergent exploration; not the active definition and not owner-ratified.
+- Previous state: stage:8c086abf8710ca4daeba77d2
+- Alternative to: stage:0040a69c580c299d4f6b0689
+- Reconsider when: Owners report reading and acting on the owner brief more often than agents use the Skills, or an owner asks for owner-facing features (approval, redirect, history) ahead of agent capability.
+- Consumes: stage:0040a69c580c299d4f6b0689, intent:0b53bdebd47d011f0e4e0a52, intent:46586757da01e125aa8d75c0, intent:b8fb9060eeb1ee295921ba7d
+- Pinned sources:
+  - `src/sensemaking_skills/semantic_architecture/owner_brief.py` line 1, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `86dcc5168d96fd326559b868885ab84c2684e51bd66bae0b33bacfa1a325abfb`)
+    — Deterministic human-facing Owner Decision \& Roadmap Brief.
+  - `src/sensemaking_skills/cli.py` line 540, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d`)
+    — @cli.command(name="setup-skills")
+
 ### product-definition-skill-only
 
 - Record: `stage:1fd707e49cb2ab5dfad9ab0c`
@@ -309,3 +346,21 @@ the rendering does not include its own enclosing commit ID.
   - `START_HERE.md` line 7, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
     (SHA-256: `861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f`)
     — You do not need to install Python, a CLI, a Skill profile, or a Campaign
+
+### product-definition-store-first-infrastructure
+
+- Record: `stage:346fe9fc1eff2286b76368d6`
+- Forward stage: product-definition; standing: **deferred**
+- Statement: Define the product as repository-knowledge infrastructure: the semantic CLI and typed store, offered to any agent framework as a library and command set. The Skills become optional examples rather than part of the product.
+- Effect: Makes the store and CLI the product boundary; the Skills become optional.
+- Claim ceiling: Deferred candidate definition from Stage 2 divergent exploration; not the active definition and not owner-ratified.
+- Alternative to: stage:0040a69c580c299d4f6b0689
+- Reconsider when: External adopters use knowledge-build, queries and renders without installing the Skills, or another agent framework asks to embed the store.
+- Consumes: stage:0040a69c580c299d4f6b0689, intent:0b53bdebd47d011f0e4e0a52, intent:46586757da01e125aa8d75c0, intent:b8fb9060eeb1ee295921ba7d
+- Pinned sources:
+  - `src/sensemaking_skills/semantic_cli.py` line 173, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `8bf5af3c067cc9cf9c35f7e656993274bc03412500133737d0a7b792e1b541cb`)
+    — @semantic\_group.command(name="knowledge-build")
+  - `src/sensemaking_skills/semantic_architecture/repository_bootstrap.py` line 1, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `62df690390d9899dabb976d9ebe61c5e14b00b4d25be6e7afeb4017b0bb21deb`)
+    — Read-only, source-pinned repository orientation and structural knowledge.
