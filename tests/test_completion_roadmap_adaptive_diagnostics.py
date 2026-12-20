@@ -290,3 +290,18 @@ def test_legacy_records_render_with_forcing_gaps(repo, tmp_path):  # noqa: F811
     payload = build_forward_chain(repo, tmp_path)["payload"]
     assert "predates the multi-horizon completion contract" in render_forward_view(payload, "development-roadmap")
     assert "predates the multi-horizon completion contract" in render_owner_brief(payload)
+
+
+def test_rewriting_existing_reasoning_is_substantive(repo, tmp_path):  # noqa: F811
+    built = build_forward_chain(repo, tmp_path)
+    forward = packs(repo)["forward-stages.json"]
+    definition = claim_by_id(repo, built["definition"])
+    forward = prepare_pack(repo, built["ref"], [successor(definition, repo, rationale=rationale("First"))],
+                           previous=forward)
+    enriched = forward["claims"][-1]
+    forward = prepare_pack(repo, built["ref"], [successor(enriched, repo, rationale=rationale("Reversed"))],
+                           previous=forward)
+    write_pack(repo, "forward-stages.json", forward)
+    payload, _, _ = index(repo, tmp_path, "rewritten")
+    with pytest.raises(ValueError, match="must consume the active product-definition"):
+        render_forward_view(payload, "product-design")
