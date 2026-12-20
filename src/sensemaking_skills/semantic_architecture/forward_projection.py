@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from .continuity import PROFILE, SHA
+from .continuity import PROFILE, SHA, enrichment_aliases
 from .knowledge_store import query_knowledge
 
 FORWARD_VIEWS = {
@@ -130,13 +130,14 @@ def _active(current: dict[str, dict], stage: str) -> dict:
 
 
 def _linked_findings(
-    current: dict[str, dict], record_id: str, dimension: str | None = None,
+    current: dict[str, dict], record_id, dimension: str | None = None,
     producer: str | None = None,
 ) -> list[dict]:
+    ids = {record_id} if isinstance(record_id, str) else set(record_id)
     rows = []
     for claim in current.values():
         profile = _profile(claim)
-        if profile["record_type"] != "developmental_state" or record_id not in profile["consumes"]:
+        if profile["record_type"] != "developmental_state" or not ids & set(profile["consumes"]):
             continue
         if dimension is not None and profile["dimension"] != dimension:
             continue
@@ -149,7 +150,7 @@ def _linked_findings(
 DOWNSTREAM_STAGES = {"build", "verification"}
 
 
-def _handoff_findings(current: dict[str, dict], record_id: str) -> list[dict]:
+def _handoff_findings(current: dict[str, dict], record_id) -> list[dict]:
     """Findings the next Forward stage must consume.
 
     Build and verification records that cite a Forward stage report downstream
@@ -172,6 +173,51 @@ def _ancestors(claims: dict[str, dict], active: dict) -> list[dict]:
     return sorted((claims[identifier] for identifier in seen), key=_rank)
 
 
+HORIZON_TITLES = {
+    "horizon-1": "Horizon 1 - immediate core",
+    "horizon-2": "Horizon 2 - empirical adequacy and user validation",
+    "completion": "Completion horizon - a genuinely complete, usable product",
+}
+ROADMAP_GAP = ("This roadmap record predates the multi-horizon completion contract: it names a"
+               " next step but records no horizons to a complete product, no compared multi-step"
+               " trajectories and no architectural-ceiling / throwaway-adapter check. Treat that"
+               " as an open gap; the next Stage 5 revision must add them.")
+
+
+def completion_roadmap_lines(profile: dict, heading: str = "##") -> list[str]:
+    """Plain-language multi-horizon roadmap, or the gap for an older record."""
+    lines = [f"{heading} Multi-horizon completion roadmap", ""]
+    roadmap = profile.get("completion_roadmap")
+    if not roadmap:
+        return lines + [ROADMAP_GAP, ""]
+    for horizon in roadmap["horizons"]:
+        lines.extend([
+            f"**{HORIZON_TITLES[horizon['horizon']]}**", "",
+            f"- Outcome: {_text(horizon['outcome'])}",
+            "- Steps:",
+            *[f"  {n}. {_text(step)}" for n, step in enumerate(horizon["steps"], 1)],
+            f"- How it builds toward completion: {_text(horizon['builds_toward'])}", "",
+        ])
+    lines.extend([f"{heading}# Trajectories to completion compared", ""])
+    for trajectory in roadmap["trajectories"]:
+        chosen = trajectory["name"] == roadmap["selected_trajectory"]
+        rationale, ceiling = trajectory["rationale"], trajectory["ceiling"]
+        lines.extend([
+            f"**{'Selected' if chosen else 'Not selected'}: {_text(trajectory['name'])}**", "",
+            "- Steps:",
+            *[f"  {n}. {_text(step)}" for n, step in enumerate(trajectory["steps"], 1)],
+            f"- Fit with owner intent: {_text(rationale['intent_fit'])}",
+            f"- Fit with the Product Definition: {_text(rationale['definition_fit'])}",
+            f"- Verified codebase prerequisites and risks: {_text(rationale['prerequisites'])}",
+            f"- {'Why it wins' if chosen else 'Why it lost'}: {_text(rationale['comparison'])}",
+            f"- Throwaway-adapter / hard-gains risk: {_text(ceiling['adapter_debt_risk'])}",
+            f"- What gets harder in Horizons 2-3 if taken now: {_text(ceiling['harder_later'])}",
+            f"- Condition that forces pivoting to the foundational refactor: {_text(ceiling['pivot_condition'])}",
+            "",
+        ])
+    return lines
+
+
 def render_forward_view(payload: dict, view: str) -> str:
     """Project one Forward stage from a complete continuity-context response."""
     if view not in FORWARD_VIEWS:
@@ -189,6 +235,25 @@ def render_forward_view(payload: dict, view: str) -> str:
     title, stage = FORWARD_VIEWS[view]
     active = _active(current, stage)
     active_profile = _profile(active)
+    lineage = {i: (c["statement"], _profile(c)) for i, c in by_id.items()}
+    consumed = set(active_profile["consumes"])
+
+    def upstream(previous_stage):
+        """The active upstream record, matched through enrichment-only successors.
+
+        A downstream record that consumed a predecessor which was later only
+        enriched (rationale or reasoning added, decision unchanged) stays valid;
+        it must consume the findings against the version it actually consumed.
+        """
+        previous = _active(current, previous_stage)
+        versions = enrichment_aliases(lineage, previous["id"]) & consumed
+        if not versions:
+            raise ValueError(f"{stage} must consume the active {previous_stage} record")
+        for finding in _handoff_findings(current, versions):
+            if finding["id"] not in consumed:
+                raise ValueError(f"{stage} must consume all current findings for the {previous_stage} stage")
+        return enrichment_aliases(lineage, previous["id"])
+
     if stage == "product-definition":
         owner_ids = {
             identifier for identifier, claim in current.items()
@@ -197,43 +262,28 @@ def render_forward_view(payload: dict, view: str) -> str:
         if not any(identifier in owner_ids for identifier in active_profile["consumes"]):
             raise ValueError("product-definition must consume at least one current owner-intent record")
     elif stage == "product-design":
-        previous = _active(current, "product-definition")
-        if previous["id"] not in active_profile["consumes"]:
-            raise ValueError("product-design must consume the active product-definition record")
-        for finding in _handoff_findings(current, previous["id"]):
-            if finding["id"] not in active_profile["consumes"]:
-                raise ValueError("product-design must consume all current findings for the product-definition stage")
+        upstream("product-definition")
         if not _linked_findings(
-            current, active["id"], dimension="adequacy",
+            current, enrichment_aliases(lineage, active["id"]), dimension="adequacy",
             producer="product-design-adequacy-assessment",
         ):
             raise ValueError("product-design view requires an adequacy finding")
     elif stage == "product-architecture":
-        previous = _active(current, "product-design")
-        if previous["id"] not in active_profile["consumes"]:
-            raise ValueError("product-architecture must consume the active product-design record")
-        for finding in _handoff_findings(current, previous["id"]):
-            if finding["id"] not in active_profile["consumes"]:
-                raise ValueError("product-architecture must consume all current findings for the product-design stage")
+        design = upstream("product-design")
         if not _linked_findings(
-            current, previous["id"], dimension="adequacy",
+            current, design, dimension="adequacy",
             producer="product-design-adequacy-assessment",
         ):
             raise ValueError("product-architecture view requires linked adequacy findings")
         if not _linked_findings(
-            current, active["id"], dimension="architecture",
+            current, enrichment_aliases(lineage, active["id"]), dimension="architecture",
             producer="product-architecture-alignment-review",
         ):
             raise ValueError("product-architecture view requires an alignment finding")
     elif stage == "development-roadmap":
-        previous = _active(current, "product-architecture")
-        if previous["id"] not in active_profile["consumes"]:
-            raise ValueError("development-roadmap must consume the active product-architecture record")
-        for finding in _handoff_findings(current, previous["id"]):
-            if finding["id"] not in active_profile["consumes"]:
-                raise ValueError("development-roadmap must consume all current findings for the product-architecture stage")
+        architecture = upstream("product-architecture")
         if not _linked_findings(
-            current, previous["id"], dimension="architecture",
+            current, architecture, dimension="architecture",
             producer="product-architecture-alignment-review",
         ):
             raise ValueError("development-roadmap view requires linked architecture-alignment findings")
@@ -245,10 +295,11 @@ def render_forward_view(payload: dict, view: str) -> str:
         and _profile(claim)["standing"] in {"deferred", "rejected"}
     ]
     alternatives.sort(key=_rank)
+    active_versions = enrichment_aliases(lineage, active["id"])
     for alternative in alternatives:
-        if _profile(alternative)["alternative_to"] != active["id"]:
+        if _profile(alternative)["alternative_to"] not in active_versions:
             raise ValueError("forward stage alternative is not linked to the active record")
-    findings = _linked_findings(current, active["id"])
+    findings = _linked_findings(current, active_versions)
     predecessors = _ancestors(current, active)
     queue = payload["continuity"]["owner_ratification_queue"]
 
@@ -270,6 +321,8 @@ def render_forward_view(payload: dict, view: str) -> str:
         f"## Active {stage} record", "",
     ]
     lines.extend(_record_lines(active))
+    if stage == "development-roadmap":
+        lines.extend(completion_roadmap_lines(active_profile))
     lines.extend(["## Consumed records and context", ""])
     if not predecessors:
         lines.extend(["No indexed causal predecessors.", ""])

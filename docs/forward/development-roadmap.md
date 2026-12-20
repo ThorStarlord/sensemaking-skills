@@ -18,12 +18,12 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-development-roadmap
 
-- Record: `stage:b3efc073effc33ae7e4d7501`
+- Record: `stage:67f556aaa28cd207a9a81748`
 - Forward stage: development-roadmap; standing: **active**
 - Statement: The Adaptive Stage-Selection Skill Set is built, packaged and has been exercised prospectively on this repository; the next bounded priority is real product/feature validation on Auteur as external target \#2, using the recorded Auteur operational note and its owner-intent and continuity state; that note is agent-authored evidence and requires independent confirmation before it is treated as verified external evidence. The fixed Forward Logical-Causal Skill Set remains the fixed sequence and is not replaced by Adaptive selection; both remain under the single using-sensemaking controller. Broader external use and comparative qualification follow only after those capabilities are real. Open gaps: neither Skill Set has been independently shown to improve beneficiary work; the Adaptive selection's own quality and efficacy remain unassessed; Auteur has no source-pinned Forward chain in this repository; production-scale and comparative qualification remain unassessed.
 - Effect: Sets the next bounded sequence after building and exercising the Adaptive Stage-Selection Skill Set: real product/feature validation on Auteur; keeps claim ceilings open.
 - Claim ceiling: Roadmap at this revision after building and exercising the Adaptive Stage-Selection Skill Set; real Auteur validation is not yet performed; no calendar, implementation or qualification authority.
-- Previous state: stage:e9520ae3c746946efda8c958
+- Previous state: stage:b3efc073effc33ae7e4d7501
 - Consumes: stage:8fdc561ba8f3d09b808cefb1, devstate:44906f67feff09ecf188cd62, devstate:916049fe3ccbb920b1bdf5e1, devstate:e30f0288a1d294f0baedda39, devstate:3d38dcea1db7eb55731d8648, devstate:4d730236f7c925a6251978c8, devstate:9b9c167147b92ce93f15eaab, devstate:b3d469c3de20f90bea6835bf, devstate:c8c6c9c88256c323fa9693bf, devstate:9df7ba4f32c5b4e140df71bb
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 13, immutable file at target revision
@@ -62,6 +62,86 @@ the rendering does not include its own enclosing commit ID.
   - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 43, immutable file at target revision
     (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
     — returned 97 continuity claims and 631
+  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md` line 26, immutable file at target revision
+    (SHA-256: `345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e`)
+    — C5. The Auteur cycles were run by coding agents
+  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md` line 28, immutable file at target revision
+    (SHA-256: `345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e`)
+    — C6. Recorded real-outcome data: zero observations
+  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md` line 46, immutable file at target revision
+    (SHA-256: `345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e`)
+    — J2. The next cycle should stop adding continuity schema
+
+## Multi-horizon completion roadmap
+
+**Horizon 1 - immediate core**
+
+- Outcome: The Forward chain, Adaptive diagnostics and owner brief run end to end on Auteur's next feature and on sensemaking-skills itself, without re-authoring downstream stages after enrichment.
+- Steps:
+  1. Merge the completion-roadmap, diagnostic and enrichment-safe handoff contracts and exercise them on this repository.
+  2. Run Auteur Cycle 3 (later-Chapter Studio handoff) with the upgraded Stage 5 and Adaptive records.
+- How it builds toward completion: Gives Horizon 2 a working chain whose output can be judged by people and agents who did not build it.
+
+**Horizon 2 - empirical adequacy and user validation**
+
+- Outcome: Real outcome evidence: an agent without Sensemaking history completes Stage 1-5 and an Adaptive selection from the installed Skills alone, and the owner rates whether the brief made a decision faster or better.
+- Steps:
+  1. Run a cold-start trial on Auteur's next feature with a fresh agent given only setup-skills output and the CLI.
+  2. Record the owner's rating of the brief and every point where the trial needed maintainer help as outcome observations.
+  3. Repeat on a third repository that has no Sensemaking state.
+- How it builds toward completion: Replaces code-only verification with outcome data, which is what decides whether the product is usable by anyone but its builders.
+
+**Completion horizon - a genuinely complete, usable product**
+
+- Outcome: Owners and coding agents on unrelated repositories install the Skills, get a usable Forward and Adaptive chain and an owner brief that improves their decisions, without maintainer help, on a stable versioned record schema.
+- Steps:
+  1. Consolidate the continuity record profile into one versioned schema once outcome trials show which fields carry decisions.
+  2. Close release qualification for 1.0 with outcome evidence from at least two independent repositories.
+- How it builds toward completion: This is the complete, usable product the Product Definition promises: integrated Skills and store that serve sustained software work.
+
+### Trajectories to completion compared
+
+**Selected: trial-gate-first**
+
+- Steps:
+  1. Freeze new continuity schema after this change.
+  2. Run the cold-start Auteur trial and the owner brief rating.
+  3. Build only what the trial shows is missing, then consolidate the schema.
+- Fit with owner intent: Serves the owner's cumulative-agency intent by testing whether the system helps someone other than its builders before more machinery is added.
+- Fit with the Product Definition: Directly tests the Product Definition's claim that the integrated Skills and store serve sustained software work on another repository.
+- Verified codebase prerequisites and risks: Needs only what exists: setup-skills, skill-compat COMPATIBLE on Auteur (C4) and the new diagnostics; no new code is required to start.
+- Why it wins: Wins because zero real outcome observations exist (C6) while schema keeps growing (C1); it turns the next cycle into evidence instead of another field.
+- Throwaway-adapter / hard-gains risk: Low: it adds no adapter; the risk is that the trial exposes setup gaps that tempt one-off patches at the installed-link boundary.
+- What gets harder in Horizons 2-3 if taken now: Delaying construction makes the schema consolidation wait one cycle, but it will then be driven by observed use rather than guesses.
+- Condition that forces pivoting to the foundational refactor: Pivot to schema-seam-first if the trial agent fails because of record-shape complexity rather than missing guidance.
+
+**Not selected: auteur-depth-then-refactor**
+
+- Steps:
+  1. Keep running Auteur feature cycles with system-aware agents.
+  2. Fix each friction item in sensemaking-skills as it appears.
+  3. Plan a schema refactor after several more cycles.
+- Fit with owner intent: Continues the owner's selected Auteur pivot and its existing state, so each cycle is cheap.
+- Fit with the Product Definition: Exercises the full chain on a real external repository across several features.
+- Verified codebase prerequisites and risks: Auteur already holds typed records and an upgraded install (C4); its CI baseline is not green, so outcomes must be judged by review.
+- Why it lost: Lost because every recorded friction item so far was a tooling defect (C2) and the agents already know the system (C5), so more depth adds robustness but not outcome evidence.
+- Throwaway-adapter / hard-gains risk: High: each Auteur friction item has been fixed by another field or special case at the continuity record boundary (C1), a hard-gains pattern.
+- What gets harder in Horizons 2-3 if taken now: Horizon 2 and completion get harder: the schema grows unversioned, and a cold-start agent faces more fields to learn.
+- Condition that forces pivoting to the foundational refactor: Pivot to the foundational refactor when a cycle needs a second new optional field on the continuity profile or a third special case in handoff validation.
+
+**Not selected: schema-seam-first**
+
+- Steps:
+  1. Consolidate the continuity profile into a versioned record schema with explicit migration.
+  2. Re-render Auteur and this repository on the new schema.
+  3. Then run outcome trials.
+- Fit with owner intent: Protects long-term author control and portability by stabilizing the record contract before wider use.
+- Fit with the Product Definition: Strengthens the store half of the integrated product so projections stay reliable across repositories.
+- Verified codebase prerequisites and risks: Needs a migration for existing f126a72a and ad5a9370 packs, including Auteur's, and new tests; nothing in code prevents it.
+- Why it lost: Lost because without outcome evidence the consolidation would guess which fields carry decisions; it is the named pivot when complexity blocks a trial.
+- Throwaway-adapter / hard-gains risk: Low adapter debt, but high risk of a premature abstraction designed without observed use.
+- What gets harder in Horizons 2-3 if taken now: Spends Horizon 1 on internals, so Horizon 2 evidence arrives at least one cycle later.
+- Condition that forces pivoting to the foundational refactor: Adopt it when trial evidence shows record-shape complexity, not guidance, blocks a cold-start agent.
 
 ## Consumed records and context
 
@@ -423,6 +503,22 @@ the rendering does not include its own enclosing commit ID.
   - `.sensemaking/evidence/2026-12-18-adaptive-prospective-review.md` line 58, immutable file at target revision
     (SHA-256: `439587fb37150b888040890ebe0056e501d00f3cdbdab7ec0b7b403b727e3bc9`)
     — The re-review found no new material issue.
+
+### multi-horizon-adaptive-fresh-review
+
+- Record: `devstate:4f01ff47224ec814bc5bb2fc`
+- Developmental state (evidence; review); standing: **reviewed**
+- Statement: Fresh-context substantive review of the Stage 5 multi-horizon completion roadmap and the diagnostic Adaptive selection: PASS\_WITH\_FINDINGS; the material enrichment-rule finding and two minor findings were resolved before merge.
+- Effect: The roadmap and selection may be used as current, with the review limits stated.
+- Claim ceiling: Same-model prompt-scoped review that sampled records and ran no tests; not independent human review, owner ratification or outcome evidence.
+- Consumes: stage:67f556aaa28cd207a9a81748, adaptive:bdadf50f537805b4b3895bb3
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-review.md` line 8, immutable file at target revision
+    (SHA-256: `7987d0258adcc33ef076494be82d973a7a6dae6766c4e22fb30428ccb72e2594`)
+    — Verdict: PASS\_WITH\_FINDINGS.
+  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-review.md` line 10, immutable file at target revision
+    (SHA-256: `7987d0258adcc33ef076494be82d973a7a6dae6766c4e22fb30428ccb72e2594`)
+    — Resolution: enrichment is now additive only
 
 ### stage2-divergence-fresh-context-review
 

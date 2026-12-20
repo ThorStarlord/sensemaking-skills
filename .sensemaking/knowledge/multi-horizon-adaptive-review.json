@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "devstate:4f01ff47224ec814bc5bb2fc",
+      "kind": "lifecycle_state",
+      "statement": "Fresh-context substantive review of the Stage 5 multi-horizon completion roadmap and the diagnostic Adaptive selection: PASS_WITH_FINDINGS; the material enrichment-rule finding and two minor findings were resolved before merge.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-review.md:line:8",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-review.md:line:8",
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-review.md:line:10"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "multi-horizon-adaptive-fresh-review",
+          "record_type": "developmental_state",
+          "dimension": "evidence",
+          "stage": "review",
+          "standing": "reviewed",
+          "producer": "fresh-context-substantive-review / adversarial-review / architectural-review",
+          "consumes": [
+            "stage:67f556aaa28cd207a9a81748",
+            "adaptive:bdadf50f537805b4b3895bb3"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-review.md",
+              "quote": "Verdict: PASS_WITH_FINDINGS.",
+              "line": 8,
+              "content_sha256": "7987d0258adcc33ef076494be82d973a7a6dae6766c4e22fb30428ccb72e2594"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-review.md",
+              "quote": "Resolution: enrichment is now additive only",
+              "line": 10,
+              "content_sha256": "7987d0258adcc33ef076494be82d973a7a6dae6766c4e22fb30428ccb72e2594"
+            }
+          ],
+          "effect": "The roadmap and selection may be used as current, with the review limits stated.",
+          "claim_ceiling": "Same-model prompt-scoped review that sampled records and ran no tests; not independent human review, owner ratification or outcome evidence.",
+          "previous_state": null
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:3dddad4eda7d0aa46681996e",
+      "subject": "devstate:4f01ff47224ec814bc5bb2fc",
+      "predicate": "references",
+      "object": "stage:67f556aaa28cd207a9a81748",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-review.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:32de24868e046ec25e6becae",
+      "subject": "devstate:4f01ff47224ec814bc5bb2fc",
+      "predicate": "references",
+      "object": "adaptive:bdadf50f537805b4b3895bb3",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-review.md:line:8"
+      ]
+    }
+  ]
+}

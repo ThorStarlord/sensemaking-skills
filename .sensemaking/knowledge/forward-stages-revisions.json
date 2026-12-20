@@ -1172,6 +1172,245 @@
           }
         }
       }
+    },
+    {
+      "id": "stage:67f556aaa28cd207a9a81748",
+      "kind": "decision",
+      "statement": "The Adaptive Stage-Selection Skill Set is built, packaged and has been exercised prospectively on this repository; the next bounded priority is real product/feature validation on Auteur as external target #2, using the recorded Auteur operational note and its owner-intent and continuity state; that note is agent-authored evidence and requires independent confirmation before it is treated as verified external evidence. The fixed Forward Logical-Causal Skill Set remains the fixed sequence and is not replaced by Adaptive selection; both remain under the single using-sensemaking controller. Broader external use and comparative qualification follow only after those capabilities are real. Open gaps: neither Skill Set has been independently shown to improve beneficiary work; the Adaptive selection's own quality and efficacy remain unassessed; Auteur has no source-pinned Forward chain in this repository; production-scale and comparative qualification remain unassessed.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:223",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:109",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:43",
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:26",
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:28",
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:46"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "sensemaking-development-roadmap",
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "standing": "active",
+          "producer": "development-strategy-review",
+          "consumes": [
+            "stage:8fdc561ba8f3d09b808cefb1",
+            "devstate:44906f67feff09ecf188cd62",
+            "devstate:916049fe3ccbb920b1bdf5e1",
+            "devstate:e30f0288a1d294f0baedda39",
+            "devstate:3d38dcea1db7eb55731d8648",
+            "devstate:4d730236f7c925a6251978c8",
+            "devstate:9b9c167147b92ce93f15eaab",
+            "devstate:b3d469c3de20f90bea6835bf",
+            "devstate:c8c6c9c88256c323fa9693bf",
+            "devstate:9df7ba4f32c5b4e140df71bb"
+          ],
+          "effect": "Sets the next bounded sequence after building and exercising the Adaptive Stage-Selection Skill Set: real product/feature validation on Auteur; keeps claim ceilings open.",
+          "claim_ceiling": "Roadmap at this revision after building and exercising the Adaptive Stage-Selection Skill Set; real Auteur validation is not yet performed; no calendar, implementation or qualification authority.",
+          "previous_state": "stage:b3efc073effc33ae7e4d7501",
+          "alternative_to": null,
+          "reconsider_when": null,
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on `Auteur`.",
+              "line": 13,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "The system explicitly comprises two complementary competencies under the single public controller (`using-sensemaking`):",
+              "line": 9,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "Auteur as external target repository #2",
+              "line": 11,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "PR https://github.com/ThorStarlord/auteur/pull/863 merged as 1aea7da2f2af6c3115f53f356480c927f0a47ade.",
+              "line": 12,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "docs/product-strategy.md",
+              "quote": "Directly exercised logical-causal specialists may coexist with the public adaptive controller; no second public controller, deterministic router",
+              "line": 223,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "skills/using-sensemaking/references/forward-logical-causal-v1.md",
+              "quote": "Stage-Selection Skill Set may choose stage entry, reentry, skip or return, but it",
+              "line": 109,
+              "sha256": "a8ab4a4a7c191c8a17ccffdaf76bba2476a440028ad2fc01e03d9f2282ffa7d7"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "The system explicitly comprises two complementary competencies under the single public controller (`using-sensemaking`):",
+              "line": 9,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on `Auteur`.",
+              "line": 13,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "revision": "b6c9885a41cbec4e1021ded2619ff967016d9a8c",
+              "path": "skills/using-sensemaking/references/adaptive-stage-selection-v1.md",
+              "quote": "## Dispositions",
+              "line": 28,
+              "sha256": "53c2722ae4dc6e288ce9a7a6ac08fa0b9f69cd77a55510cad608735f6ff21c76"
+            },
+            {
+              "revision": "b6c9885a41cbec4e1021ded2619ff967016d9a8c",
+              "path": "tests/test_adaptive_stage_selection.py",
+              "quote": "def test_adaptive_context_exposes_all_dispositions_and_inputs(repo, tmp_path):",
+              "line": 255,
+              "sha256": "2c8960d3e2155b0dc6754f6e05d0ec655d41dcdbe3fc919fe841944fcf46e366"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md",
+              "quote": "No recorded trigger was observed.",
+              "line": 46,
+              "content_sha256": "41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md",
+              "quote": "returned 97 continuity claims and 631",
+              "line": 43,
+              "content_sha256": "41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md",
+              "quote": "C5. The Auteur cycles were run by coding agents",
+              "line": 26,
+              "content_sha256": "345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md",
+              "quote": "C6. Recorded real-outcome data: zero observations",
+              "line": 28,
+              "content_sha256": "345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md",
+              "quote": "J2. The next cycle should stop adding continuity schema",
+              "line": 46,
+              "content_sha256": "345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e"
+            }
+          ],
+          "completion_roadmap": {
+            "horizons": [
+              {
+                "horizon": "horizon-1",
+                "outcome": "The Forward chain, Adaptive diagnostics and owner brief run end to end on Auteur's next feature and on sensemaking-skills itself, without re-authoring downstream stages after enrichment.",
+                "steps": [
+                  "Merge the completion-roadmap, diagnostic and enrichment-safe handoff contracts and exercise them on this repository.",
+                  "Run Auteur Cycle 3 (later-Chapter Studio handoff) with the upgraded Stage 5 and Adaptive records."
+                ],
+                "builds_toward": "Gives Horizon 2 a working chain whose output can be judged by people and agents who did not build it."
+              },
+              {
+                "horizon": "horizon-2",
+                "outcome": "Real outcome evidence: an agent without Sensemaking history completes Stage 1-5 and an Adaptive selection from the installed Skills alone, and the owner rates whether the brief made a decision faster or better.",
+                "steps": [
+                  "Run a cold-start trial on Auteur's next feature with a fresh agent given only setup-skills output and the CLI.",
+                  "Record the owner's rating of the brief and every point where the trial needed maintainer help as outcome observations.",
+                  "Repeat on a third repository that has no Sensemaking state."
+                ],
+                "builds_toward": "Replaces code-only verification with outcome data, which is what decides whether the product is usable by anyone but its builders."
+              },
+              {
+                "horizon": "completion",
+                "outcome": "Owners and coding agents on unrelated repositories install the Skills, get a usable Forward and Adaptive chain and an owner brief that improves their decisions, without maintainer help, on a stable versioned record schema.",
+                "steps": [
+                  "Consolidate the continuity record profile into one versioned schema once outcome trials show which fields carry decisions.",
+                  "Close release qualification for 1.0 with outcome evidence from at least two independent repositories."
+                ],
+                "builds_toward": "This is the complete, usable product the Product Definition promises: integrated Skills and store that serve sustained software work."
+              }
+            ],
+            "trajectories": [
+              {
+                "name": "trial-gate-first",
+                "steps": [
+                  "Freeze new continuity schema after this change.",
+                  "Run the cold-start Auteur trial and the owner brief rating.",
+                  "Build only what the trial shows is missing, then consolidate the schema."
+                ],
+                "rationale": {
+                  "intent_fit": "Serves the owner's cumulative-agency intent by testing whether the system helps someone other than its builders before more machinery is added.",
+                  "definition_fit": "Directly tests the Product Definition's claim that the integrated Skills and store serve sustained software work on another repository.",
+                  "prerequisites": "Needs only what exists: setup-skills, skill-compat COMPATIBLE on Auteur (C4) and the new diagnostics; no new code is required to start.",
+                  "comparison": "Wins because zero real outcome observations exist (C6) while schema keeps growing (C1); it turns the next cycle into evidence instead of another field."
+                },
+                "ceiling": {
+                  "adapter_debt_risk": "Low: it adds no adapter; the risk is that the trial exposes setup gaps that tempt one-off patches at the installed-link boundary.",
+                  "harder_later": "Delaying construction makes the schema consolidation wait one cycle, but it will then be driven by observed use rather than guesses.",
+                  "pivot_condition": "Pivot to schema-seam-first if the trial agent fails because of record-shape complexity rather than missing guidance."
+                }
+              },
+              {
+                "name": "auteur-depth-then-refactor",
+                "steps": [
+                  "Keep running Auteur feature cycles with system-aware agents.",
+                  "Fix each friction item in sensemaking-skills as it appears.",
+                  "Plan a schema refactor after several more cycles."
+                ],
+                "rationale": {
+                  "intent_fit": "Continues the owner's selected Auteur pivot and its existing state, so each cycle is cheap.",
+                  "definition_fit": "Exercises the full chain on a real external repository across several features.",
+                  "prerequisites": "Auteur already holds typed records and an upgraded install (C4); its CI baseline is not green, so outcomes must be judged by review.",
+                  "comparison": "Lost because every recorded friction item so far was a tooling defect (C2) and the agents already know the system (C5), so more depth adds robustness but not outcome evidence."
+                },
+                "ceiling": {
+                  "adapter_debt_risk": "High: each Auteur friction item has been fixed by another field or special case at the continuity record boundary (C1), a hard-gains pattern.",
+                  "harder_later": "Horizon 2 and completion get harder: the schema grows unversioned, and a cold-start agent faces more fields to learn.",
+                  "pivot_condition": "Pivot to the foundational refactor when a cycle needs a second new optional field on the continuity profile or a third special case in handoff validation."
+                }
+              },
+              {
+                "name": "schema-seam-first",
+                "steps": [
+                  "Consolidate the continuity profile into a versioned record schema with explicit migration.",
+                  "Re-render Auteur and this repository on the new schema.",
+                  "Then run outcome trials."
+                ],
+                "rationale": {
+                  "intent_fit": "Protects long-term author control and portability by stabilizing the record contract before wider use.",
+                  "definition_fit": "Strengthens the store half of the integrated product so projections stay reliable across repositories.",
+                  "prerequisites": "Needs a migration for existing f126a72a and ad5a9370 packs, including Auteur's, and new tests; nothing in code prevents it.",
+                  "comparison": "Lost because without outcome evidence the consolidation would guess which fields carry decisions; it is the named pivot when complexity blocks a trial."
+                },
+                "ceiling": {
+                  "adapter_debt_risk": "Low adapter debt, but high risk of a premature abstraction designed without observed use.",
+                  "harder_later": "Spends Horizon 1 on internals, so Horizon 2 evidence arrives at least one cycle later.",
+                  "pivot_condition": "Adopt it when trial evidence shows record-shape complexity, not guidance, blocks a cold-start agent."
+                }
+              }
+            ],
+            "selected_trajectory": "trial-gate-first"
+          }
+        }
+      }
     }
   ],
   "relations": [
@@ -3076,6 +3315,237 @@
       "derivation": "authored",
       "evidence_refs": [
         "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ]
+    },
+    {
+      "id": "continuity-edge:a5d8b152dcdfadfdc957ac05",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "references",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:a56ee104e9d0d478d110bc96",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "references",
+      "object": "devstate:44906f67feff09ecf188cd62",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:4376938182724bc92a60079d",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "references",
+      "object": "devstate:916049fe3ccbb920b1bdf5e1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:35c0ac5862edf4f8661c7837",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "references",
+      "object": "devstate:e30f0288a1d294f0baedda39",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:8d6a004aa32902c589c1a469",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "references",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:1db95c91b6ae9c8c4bc2e484",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "references",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:22bddda9907cc634b1ffe3f4",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "references",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:422e2f77c1c98558993ee863",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "references",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:8cd5e6c857330f23bd9d2822",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "references",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:0e3c570b80f082f0b88e6d46",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "references",
+      "object": "devstate:9df7ba4f32c5b4e140df71bb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:69363ef71e96b85fc1352cc9",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "derived_from",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:087dadeddc7c74a969cffdc7",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "derived_from",
+      "object": "devstate:44906f67feff09ecf188cd62",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:3abb020a5321a76f84357df7",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "derived_from",
+      "object": "devstate:916049fe3ccbb920b1bdf5e1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:1e6839e7feeffec923c3578f",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "derived_from",
+      "object": "devstate:e30f0288a1d294f0baedda39",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:6fe90baebeda2a4956d8729b",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "derived_from",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:a9bf47acfed471a06bbbc79f",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "derived_from",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:309a510b1ce6a3a39a857986",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "derived_from",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:458482dadd296e19ba60919a",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "derived_from",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:31b949958874b5062e586070",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "derived_from",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:ce5dd7cae9f1a56b6b843332",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "derived_from",
+      "object": "devstate:9df7ba4f32c5b4e140df71bb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:5619754e8b15e19c68ab0bc2",
+      "subject": "stage:67f556aaa28cd207a9a81748",
+      "predicate": "supersedes",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13"
       ]
     }
   ]

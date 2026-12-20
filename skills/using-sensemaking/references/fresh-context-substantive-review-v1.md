@@ -104,6 +104,14 @@ These checks are necessary, not sufficient.
    extraction? Do next-path recommendations carry a grounded rationale for
    every path and an argued #1 recommendation, or a thin menu? Check that each
    `prerequisites` claim matches the cited code.
+7. **Completion and ceiling.** Do the Stage 5 horizons reach a complete, usable
+   product, with Horizon 2 gated on real outcome evidence? Are the compared
+   trajectories genuinely different, and is each `ceiling` honest about
+   throwaway adapters and the pivot condition?
+8. **Adaptive diagnostics.** Does the hard-gains verdict match the recent code?
+   Is code verification kept apart from real outcome data, and is a zero count
+   faced? Does every audit status match its evidence, and would a different
+   competing move be stronger? Is the guardrail observable?
 
 ## Pre-merge product boundary
 
