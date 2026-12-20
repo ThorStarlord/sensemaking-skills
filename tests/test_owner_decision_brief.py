@@ -133,11 +133,15 @@ def test_rationale_validation_and_stage2_requirement(repo):  # noqa: F811
         prepare_pack(repo, ref, [_definition_alternative("d", "stage:x", "Other.", broken)])
 
 
-@pytest.mark.parametrize("old", ["ad5a93701cb3da3af221153f67e586275006d396",
-                                 "f126a72a"])
-def test_brief_renders_repository_packs_from_before_rationale(tmp_path, old):
+def test_brief_renders_repository_packs_from_before_rationale(tmp_path):
     """Packs at ad5a9370 (no rationale) and f126a72a (before Stage 5 horizons and
-    Adaptive diagnostics) still index and render, with the gaps surfaced."""
+    Adaptive diagnostics) still index and render, with the gaps surfaced.
+    Run sequentially: concurrent worktree adds on one repository race."""
+    for old in ("ad5a93701cb3da3af221153f67e586275006d396", "f126a72a"):
+        _render_old_packs(tmp_path / old[:8], old)
+
+
+def _render_old_packs(tmp_path, old):
     import subprocess
     from pathlib import Path
 
@@ -150,6 +154,7 @@ def test_brief_renders_repository_packs_from_before_rationale(tmp_path, old):
                            capture_output=True, text=True)
     if found.returncode:
         pytest.skip("history not available in this clone")
+    tmp_path.mkdir(parents=True)
     old = found.stdout.strip()
     db = tmp_path / "old.sqlite"
     repository = "ThorStarlord/sensemaking-skills"
