@@ -424,7 +424,82 @@ the rendering does not include its own enclosing commit ID.
     (SHA-256: `439587fb37150b888040890ebe0056e501d00f3cdbdab7ec0b7b403b727e3bc9`)
     — The re-review found no new material issue.
 
+### stage2-divergence-fresh-context-review
+
+- Record: `devstate:0b71594829087319f02b7a2a`
+- Developmental state (evidence; review); standing: **reviewed**
+- Statement: Fresh-context adversarial and architectural review of the Stage 2 divergent Product Definition candidates, the divergent development paths and the reasoned \#1 recommendation. Verdict: sound with findings. The candidates are genuinely distinct, none is materially better than the active definition, and Owner Confirmation is not required. Code prerequisites were confirmed. The producer remediated four findings: a mislabelled brief heading, Auteur evidence labelled as code verification, two unobservable reconsideration triggers, and an unchecked Skill count.
+- Effect: Records the independent review of the divergence pass and its remediation.
+- Claim ceiling: One read-only fresh-context review; not approval, owner ratification or semantic truth.
+- Consumes: stage:b3efc073effc33ae7e4d7501, adaptive:6a25c0b7e9d23e13507cd3e8
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-19-stage2-divergence-review.md` line 5, immutable file at target revision
+    (SHA-256: `befd12a475f8dce3bcee802199788c4630d42bbb7aebc614f3759488b1f5130c`)
+    — Verdict: SOUND\_WITH\_FINDINGS.
+  - `.sensemaking/evidence/2026-12-19-stage2-divergence-review.md` line 5, immutable file at target revision
+    (SHA-256: `befd12a475f8dce3bcee802199788c4630d42bbb7aebc614f3759488b1f5130c`)
+    — Owner Confirmation is not required to merge
+  - `.sensemaking/evidence/2026-12-19-stage2-divergence-review.md` line 11, immutable file at target revision
+    (SHA-256: `befd12a475f8dce3bcee802199788c4630d42bbb7aebc614f3759488b1f5130c`)
+    — Findings remediated by the producer
+
 ## Deferred or rejected alternatives
+
+### development-path-cold-start-third-repository
+
+- Record: `stage:5250be246e03fbc468586a16`
+- Forward stage: development-roadmap; standing: **deferred**
+- Statement: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
+- Effect: Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.
+- Claim ceiling: Deferred development path from divergent exploration; not the active roadmap and not authorized work.
+- Previous state: stage:76c1f14ff4d8e16cad54f639
+- Alternative to: stage:b3efc073effc33ae7e4d7501
+- Reconsider when: A multi-feature Auteur cycle's PR or review cites Sensemaking-internal docs or history that an installed Skill tree does not contain, or the owner asks for transfer evidence before more Auteur depth.
+- Consumes: stage:b3efc073effc33ae7e4d7501, stage:8fdc561ba8f3d09b808cefb1, stage:0040a69c580c299d4f6b0689, devstate:dd3a04f6b8839bb7e442477a
+- Pinned sources:
+  - `src/sensemaking_skills/cli.py` line 540, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d`)
+    — @cli.command(name="setup-skills")
+  - `src/sensemaking_skills/cli.py` line 674, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d`)
+    — @cli.command(name="skill-compat")
+
+### development-path-one-command-adoption
+
+- Record: `stage:9e082b30f86ca13aee5427bf`
+- Forward stage: development-roadmap; standing: **deferred**
+- Statement: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
+- Effect: Treats adoption friction, not missing validation, as the bottleneck.
+- Claim ceiling: Deferred development path from divergent exploration; not the active roadmap and not authorized work.
+- Previous state: stage:9a128fc8c434e87f7b464472
+- Alternative to: stage:b3efc073effc33ae7e4d7501
+- Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
+- Consumes: stage:b3efc073effc33ae7e4d7501, stage:8fdc561ba8f3d09b808cefb1, stage:0040a69c580c299d4f6b0689, devstate:dd3a04f6b8839bb7e442477a
+- Pinned sources:
+  - `src/sensemaking_skills/cli.py` line 540, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d`)
+    — @cli.command(name="setup-skills")
+  - `src/sensemaking_skills/semantic_cli.py` line 173, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `8bf5af3c067cc9cf9c35f7e656993274bc03412500133737d0a7b792e1b541cb`)
+    — @semantic\_group.command(name="knowledge-build")
+  - `src/sensemaking_skills/semantic_architecture/repository_bootstrap.py` line 1, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `62df690390d9899dabb976d9ebe61c5e14b00b4d25be6e7afeb4017b0bb21deb`)
+    — Read-only, source-pinned repository orientation and structural knowledge.
+
+### development-path-owner-brief-in-use
+
+- Record: `stage:94c17bc2eddcbe9c028e202e`
+- Forward stage: development-roadmap; standing: **deferred**
+- Statement: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
+- Effect: Prioritizes the owner-experience lever over agent capability.
+- Claim ceiling: Deferred development path from divergent exploration; not the active roadmap and not authorized work.
+- Alternative to: stage:b3efc073effc33ae7e4d7501
+- Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
+- Consumes: stage:b3efc073effc33ae7e4d7501, stage:8fdc561ba8f3d09b808cefb1, stage:0040a69c580c299d4f6b0689, devstate:dd3a04f6b8839bb7e442477a
+- Pinned sources:
+  - `src/sensemaking_skills/semantic_architecture/owner_brief.py` line 1, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
+    (SHA-256: `86dcc5168d96fd326559b868885ab84c2684e51bd66bae0b33bacfa1a325abfb`)
+    — Deterministic human-facing Owner Decision \& Roadmap Brief.
 
 ### development-roadmap-adaptive-first
 

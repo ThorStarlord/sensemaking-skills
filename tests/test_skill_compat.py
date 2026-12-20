@@ -8,11 +8,15 @@ from click.testing import CliRunner
 from sensemaking_skills.cli import cli
 
 
-def test_skill_compat_detects_revision_skew(tmp_path):
+import pytest
+
+
+@pytest.mark.parametrize("profile", ["entrypoint", "full"])
+def test_skill_compat_detects_revision_skew(tmp_path, profile):
     root = tmp_path / "skills"
     runner = CliRunner()
     setup = runner.invoke(cli, ["setup-skills", "--target", "custom", "--skills-dir", str(root),
-                                "--profile", "entrypoint"])
+                                "--profile", profile])
     assert setup.exit_code == 0, setup.output
     args = ["skill-compat", "--target", "custom", "--skills-dir", str(root), "--json"]
     ok = runner.invoke(cli, args)

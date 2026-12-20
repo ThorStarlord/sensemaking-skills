@@ -204,6 +204,128 @@
           "reconsider_when": "Reconsider when the multi-feature Auteur cycles return evidence that contradicts the current design or architecture findings, when Auteur cannot run the packaged Skills, when any deferred alternative's reopening condition is met, or when the owner names a different next milestone."
         }
       }
+    },
+    {
+      "id": "adaptive:3be7395cdf270239451fdc82",
+      "kind": "decision",
+      "statement": "Continue multi-feature validation in Auteur. Run the next Forward/Adaptive cycles on several Auteur features, not one bounded bridge, with the owner brief presented at each decision point.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7",
+        "file:.sensemaking/evidence/2026-12-19-auteur-live-cycles.md:line:9",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:674"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "next-warranted-responsibility",
+          "record_type": "adaptive_selection",
+          "standing": "selected",
+          "disposition": "execute",
+          "target": "verification",
+          "alternative_ref": null,
+          "producer": "using-sensemaking / development-strategy-review",
+          "consumes": [
+            "stage:b3efc073effc33ae7e4d7501",
+            "devstate:dd3a04f6b8839bb7e442477a",
+            "intent:dfa2d49fcab5c57e92c74b95",
+            "stage:0040a69c580c299d4f6b0689"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md",
+              "quote": "continue multi-feature validation in Auteur",
+              "line": 7,
+              "content_sha256": "61ac248ea79dc52229b2b5b4d68c7beae932b75c023b0fe9018372ce835b7628"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-19-auteur-live-cycles.md",
+              "quote": "The Auteur CI baseline at merge had five pre-existing issues",
+              "line": 9,
+              "content_sha256": "ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"skill-compat\")",
+              "line": 674,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            }
+          ],
+          "effect": "Restates the owner-selected verification responsibility with a grounded rationale and an explicit comparison against the divergent paths.",
+          "claim_ceiling": "Owner-directed delegated selection; not implementation authority, benefit or transfer evidence.",
+          "previous_state": "adaptive:be0fa5352dd8005d4c52ca8f",
+          "reconsider_when": "Reconsider when a multi-feature Auteur cycle fails for product rather than environment reasons, when Auteur depth stops producing new friction (then switch to the cold-start third-repository path), when any deferred path's condition is observed, or when the owner names a different milestone.",
+          "rationale": {
+            "intent_fit": "The owner directly chose to continue multi-feature validation in Auteur, and the ratified milestone order was Adaptive selection, then real Auteur validation. This continues that order rather than inventing a new one.",
+            "definition_fit": "It exercises the whole Product Definition on a real external repository: integrated Skills and store, both competencies under one controller, and an owner reading projections. Multiple features test whether the chain sustains work across several decisions, which one bounded bridge could not.",
+            "prerequisites": "Verified in code and evidence: Auteur already has typed owner intent, Forward stages and Adaptive history; skill-compat now catches the CLI/Skill skew Auteur hit; pack compaction removes the size pressure. Remaining risk: Auteur's CI baseline had five pre-existing issues, so green CI there is not available as evidence and outcomes must be judged on reviewed behaviour.",
+            "comparison": "It beats the cold-start path because the owner selected Auteur and its existing state makes each cycle cheaper and more informative now. It beats the owner-brief path because that runs inside these cycles anyway. It beats one-command adoption because the evidence shows no setup-length bottleneck. Its weakness is that it keeps testing with an agent that knows the system, which is why the cold-start path is the named successor."
+          }
+        }
+      }
+    },
+    {
+      "id": "adaptive:6a25c0b7e9d23e13507cd3e8",
+      "kind": "decision",
+      "statement": "Continue multi-feature validation in Auteur. Run the next Forward/Adaptive cycles on several Auteur features, not one bounded bridge, with the owner brief presented at each decision point.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7",
+        "file:.sensemaking/evidence/2026-12-19-auteur-live-cycles.md:line:9",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:674"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "next-warranted-responsibility",
+          "record_type": "adaptive_selection",
+          "standing": "selected",
+          "disposition": "execute",
+          "target": "verification",
+          "alternative_ref": null,
+          "producer": "using-sensemaking / development-strategy-review",
+          "consumes": [
+            "stage:b3efc073effc33ae7e4d7501",
+            "devstate:dd3a04f6b8839bb7e442477a",
+            "intent:dfa2d49fcab5c57e92c74b95",
+            "stage:0040a69c580c299d4f6b0689"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md",
+              "quote": "continue multi-feature validation in Auteur",
+              "line": 7,
+              "content_sha256": "61ac248ea79dc52229b2b5b4d68c7beae932b75c023b0fe9018372ce835b7628"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-19-auteur-live-cycles.md",
+              "quote": "The Auteur CI baseline at merge had five pre-existing issues",
+              "line": 9,
+              "content_sha256": "ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"skill-compat\")",
+              "line": 674,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            }
+          ],
+          "effect": "Restates the owner-selected verification responsibility with a grounded rationale and an explicit comparison against the divergent paths.",
+          "claim_ceiling": "Owner-directed delegated selection; not implementation authority, benefit or transfer evidence.",
+          "previous_state": "adaptive:3be7395cdf270239451fdc82",
+          "reconsider_when": "Reconsider when a multi-feature Auteur cycle fails for product rather than environment reasons; when two consecutive Auteur cycles' friction logs record no new defect item (then switch to the cold-start third-repository path); when any deferred path's condition is observed; or when the owner names a different milestone.",
+          "rationale": {
+            "intent_fit": "The owner directly chose to continue multi-feature validation in Auteur, and the ratified milestone order was Adaptive selection, then real Auteur validation. This continues that order rather than inventing a new one.",
+            "definition_fit": "It exercises the whole Product Definition on a real external repository: integrated Skills and store, both competencies under one controller, and an owner reading projections. Multiple features test whether the chain sustains work across several decisions, which one bounded bridge could not.",
+            "prerequisites": "Verified in code: skill-compat now detects installed-Skill versus CLI skew, and continuity edges are compacted on write. Per the agent-authored Auteur evidence (not independently confirmed), Auteur already holds typed owner intent, Forward stages and Adaptive history, and its CI baseline had five pre-existing issues, so green CI there is not available as evidence and outcomes must be judged on reviewed behaviour.",
+            "comparison": "It beats the cold-start path because the owner selected Auteur and its existing state makes each cycle cheaper and more informative now. It beats the owner-brief path because that runs inside these cycles anyway. It beats one-command adoption because the evidence shows no setup-length bottleneck. Its weakness is that it keeps testing with an agent that knows the system, which is why the cold-start path is the named successor."
+          }
+        }
+      }
     }
   ],
   "relations": [
@@ -487,6 +609,116 @@
       "subject": "adaptive:be0fa5352dd8005d4c52ca8f",
       "predicate": "supersedes",
       "object": "adaptive:25b1af85d411c9c6d579c5f2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:5edb5912bba201296883da12",
+      "subject": "adaptive:3be7395cdf270239451fdc82",
+      "predicate": "references",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:dfb504f331d54ca046e41326",
+      "subject": "adaptive:3be7395cdf270239451fdc82",
+      "predicate": "references",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:deab525538807dba1967412b",
+      "subject": "adaptive:3be7395cdf270239451fdc82",
+      "predicate": "references",
+      "object": "intent:dfa2d49fcab5c57e92c74b95",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:4c05427019f3c4b31b08d678",
+      "subject": "adaptive:3be7395cdf270239451fdc82",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:9f79ea6e58edd86446673bd6",
+      "subject": "adaptive:3be7395cdf270239451fdc82",
+      "predicate": "supersedes",
+      "object": "adaptive:be0fa5352dd8005d4c52ca8f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:d9137e2005ae6ab128f81cb6",
+      "subject": "adaptive:6a25c0b7e9d23e13507cd3e8",
+      "predicate": "references",
+      "object": "stage:b3efc073effc33ae7e4d7501",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:92ca8109c4e51a76fca4e197",
+      "subject": "adaptive:6a25c0b7e9d23e13507cd3e8",
+      "predicate": "references",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:c672f70d25d76c0e155794f5",
+      "subject": "adaptive:6a25c0b7e9d23e13507cd3e8",
+      "predicate": "references",
+      "object": "intent:dfa2d49fcab5c57e92c74b95",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:079ab9980582c0669002d268",
+      "subject": "adaptive:6a25c0b7e9d23e13507cd3e8",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:0b544be18ff07c210d332612",
+      "subject": "adaptive:6a25c0b7e9d23e13507cd3e8",
+      "predicate": "supersedes",
+      "object": "adaptive:3be7395cdf270239451fdc82",
       "epistemic_status": "declared",
       "derivation": "authored",
       "evidence_refs": [
