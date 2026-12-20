@@ -640,6 +640,22 @@ def validate_links(claims, relations, existence_only_ids):
         raise ValueError("cyclic development origins") from exc
 
 
+def _repin(root, ref, source):
+    """Pin a cited source; a complete historical commit pin is re-verified and kept.
+
+    Keeping it lets an enrichment re-cite its predecessor's original sources
+    at their durable revisions instead of re-pinning them to a new commit.
+    """
+    if set(source) == COMMIT_PIN_FIELDS:
+        current = pin_source(root, source["revision"], source["path"], source["quote"])
+        if current != source:
+            raise ValueError("continuity source pin mismatch: " + evidence_ref(source))
+        return current
+    if source["path"].startswith(EVIDENCE_PREFIX):
+        return pin_file_source(root, ref, source["path"], source["quote"])
+    return pin_source(root, ref, source["path"], source["quote"])
+
+
 def _current_profiles(claims):
     profiles = {c["id"]: c.get("attributes", {}).get(PROFILE) for c in claims}
     profiles = {i: p for i, p in profiles.items() if isinstance(p, dict)}
@@ -666,12 +682,7 @@ def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = N
     for finding in findings:
         profile = dict(finding)
         statement = profile.pop("statement")
-        profile["sources"] = [
-            pin_file_source(root, ref, source["path"], source["quote"])
-            if source["path"].startswith(EVIDENCE_PREFIX)
-            else pin_source(root, ref, source["path"], source["quote"])
-            for source in profile["sources"]
-        ]
+        profile["sources"] = [_repin(root, ref, source) for source in profile["sources"]]
         # Identity includes meaning, provenance, standing, producer and predecessors.
         prefix = {"owner_intent": "intent", "forward_stage": "stage",
                   "adaptive_selection": "adaptive"}.get(profile["record_type"], "devstate")
