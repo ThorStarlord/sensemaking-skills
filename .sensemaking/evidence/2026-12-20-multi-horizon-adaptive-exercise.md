@@ -21,7 +21,7 @@ C2. Every friction item reported by the two Auteur live cycles was a defect in S
 
 C3. Auteur PR #867 added rationale to an existing Stage 2 record; before this change the successor record changed identity and Stages 3-4 had to consume the new identity, so enrichment forced re-authored downstream reviews.
 
-C4. Auteur PR #867 recorded an upgrade to f126a72a with skill-compat COMPATIBLE in one pull request; no setup stall is recorded for Auteur.
+C4. Auteur PR #867 recorded an upgrade to f126a72a with skill-compat COMPATIBLE in one pull request; no setup stall is recorded for Auteur, although earlier cycles hit installed-link friction (C10), so setup was not friction-free.
 
 C5. The Auteur cycles were run by coding agents that already held Sensemaking history and repository context; no agent without that history has run Stage 1-5 from the installed Skills alone.
 

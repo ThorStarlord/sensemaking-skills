@@ -68,7 +68,7 @@ AUDIT_CHECKS = {"assumption", "reconsider_when"}
 AUDIT_STATUS = {"held", "strained", "broken", "fired", "unverified"}
 DIAGNOSTIC_FIELDS = {"reality_check", "outcome_evidence", "assumption_audit",
                      "competing_moves", "guardrail"}
-# A successor that changes only these fields (and adds sources) is an
+# A successor that only adds these fields where absent (and adds sources) is an
 # enrichment of the same decision, not a new decision: downstream records that
 # consumed its predecessor remain valid (see enrichment_aliases).
 ENRICHMENT_FIELDS = {"rationale", "completion_roadmap", "diagnostics", "previous_state", "sources"}
@@ -213,13 +213,21 @@ def require_audit_coverage(diagnostics, context_records, identifier):
 
 
 def is_enrichment(prev_statement, prev_profile, statement, profile):
-    """True when a successor keeps the decision and only adds reasoning/sources."""
+    """True when a successor keeps the decision and only adds reasoning/sources.
+
+    Additive only: a reasoning field may be added where the predecessor had
+    none, never rewritten. Rewriting a rationale, completion roadmap or
+    diagnostics can reverse the reasoning, so it is a substantive change.
+    """
     if statement != prev_statement or not isinstance(prev_profile, dict):
         return False
     def core(p):
         return {k: v for k, v in p.items() if k not in ENRICHMENT_FIELDS}
     if core(prev_profile) != core(profile):
         return False
+    for field in ENRICHMENT_FIELDS - {"previous_state", "sources"}:
+        if field in prev_profile and prev_profile[field] != profile.get(field):
+            return False
     old = {(s["path"], s["quote"]) for s in prev_profile.get("sources", [])}
     new = {(s["path"], s["quote"]) for s in profile.get("sources", [])}
     return old <= new
