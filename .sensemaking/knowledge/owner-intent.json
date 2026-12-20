@@ -864,6 +864,38 @@
           "ratification_question": "Does this sentence accurately state what you chose when you answered 'D incorporating A, B and C for question 1, C for question 2 and yes for question 3'? If not, how would you phrase it?"
         }
       }
+    },
+    {
+      "id": "intent:7d9001d13b201c219de418d9",
+      "kind": "goal",
+      "statement": "Treat the cumulative intellectual agency paraphrase (preserve, communicate, continue and originate possibilities together; autonomous development within mandate) as exploratory, non-binding background, not an active owner commitment.",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:5",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:5"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "object_id": "cumulative-intellectual-agency-direction",
+          "record_type": "owner_intent",
+          "role": "preference",
+          "standing": "direct_owner_statement",
+          "producer": "owner-intent-reconstruction",
+          "consumes": [],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md",
+              "quote": "downgrade/keep it as exploratory non-binding background rather than an active owner commitment",
+              "line": 5,
+              "content_sha256": "61ac248ea79dc52229b2b5b4d68c7beae932b75c023b0fe9018372ce835b7628"
+            }
+          ],
+          "revises": "intent:c0dae242587365529357b9e8",
+          "owner_attribution": "Direct owner message in the development session, transcribed in the pinned evidence file; not independent authentication.",
+          "ratification_question": null
+        }
+      }
     }
   ],
   "relations": [
@@ -942,6 +974,17 @@
       "derivation": "authored",
       "evidence_refs": [
         "git:c5a1284a3435216f7ab0dfd8fd37bea9f543f14f:docs/generative-intellectual-development-and-cumulative-agency.md:line:11"
+      ]
+    },
+    {
+      "id": "continuity-edge:23dc523910dc2cdcfbe5fafa",
+      "subject": "intent:7d9001d13b201c219de418d9",
+      "predicate": "supersedes",
+      "object": "intent:c0dae242587365529357b9e8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-19-owner-resolution-and-auteur-pivot.md:line:5"
       ]
     }
   ]
