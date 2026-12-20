@@ -359,8 +359,15 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         from .semantic_architecture.continuity import prepare_pack
 
         try:
+            context = []
+            for pack_file in sorted((repo_root / ".sensemaking" / "knowledge").glob("*.json")):
+                try:
+                    context.extend(json.loads(pack_file.read_text(encoding="utf-8")).get("claims", []))
+                except (ValueError, AttributeError):
+                    continue  # not an authored pack; the knowledge build reports it
             pack = prepare_pack(repo_root, target_ref, json.loads(findings.read_text(encoding="utf-8")),
-                                json.loads(previous.read_text(encoding="utf-8")) if previous else None)
+                                json.loads(previous.read_text(encoding="utf-8")) if previous else None,
+                                context=context)
         except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
             raise click.ClickException(str(exc)) from exc
         _warn_pack_rollover(pack)

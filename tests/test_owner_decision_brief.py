@@ -104,7 +104,8 @@ def test_stage2_divergence_and_reasoned_recommendation_render(repo, tmp_path):  
         "effect": "Selects construction.", "claim_ceiling": "Selection only.", "previous_state": None,
         "reconsider_when": "If a live target needs a different stage.", "rationale": _rationale("Selector"),
     }
-    write_pack(repo, "adaptive-selections.json", prepare_pack(repo, built["ref"], [selection]))
+    write_pack(repo, "adaptive-selections.json",
+               prepare_pack(repo, built["ref"], [selection], require_forcing=False))
     ref = commit(repo)
     db = tmp_path / "reasoned.sqlite"
     store_snapshot(db, build_knowledge_snapshot(repo, repository=REPOSITORY, target_ref=ref), source_root=repo)
@@ -132,18 +133,24 @@ def test_rationale_validation_and_stage2_requirement(repo):  # noqa: F811
         prepare_pack(repo, ref, [_definition_alternative("d", "stage:x", "Other.", broken)])
 
 
-def test_brief_renders_repository_packs_from_before_rationale(tmp_path):
-    """Packs at ad5a9370 (no rationale field) still index and render."""
+@pytest.mark.parametrize("old", ["ad5a93701cb3da3af221153f67e586275006d396",
+                                 "f126a72a"])
+def test_brief_renders_repository_packs_from_before_rationale(tmp_path, old):
+    """Packs at ad5a9370 (no rationale) and f126a72a (before Stage 5 horizons and
+    Adaptive diagnostics) still index and render, with the gaps surfaced."""
     import subprocess
     from pathlib import Path
 
+    from sensemaking_skills.semantic_architecture.adaptive_selection import render_adaptive_view
     from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
     from sensemaking_skills.semantic_architecture.knowledge_store import query_knowledge, store_snapshot
 
     root = Path(__file__).resolve().parents[1]
-    old = "ad5a93701cb3da3af221153f67e586275006d396"
-    if subprocess.run(["git", "-C", str(root), "cat-file", "-e", old + "^{commit}"]).returncode:
+    found = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "-q", old + "^{commit}"],
+                           capture_output=True, text=True)
+    if found.returncode:
         pytest.skip("history not available in this clone")
+    old = found.stdout.strip()
     db = tmp_path / "old.sqlite"
     repository = "ThorStarlord/sensemaking-skills"
     checkout = tmp_path / "old-checkout"
@@ -156,4 +163,8 @@ def test_brief_renders_repository_packs_from_before_rationale(tmp_path):
     text = render_owner_brief(query_knowledge(db, repository=repository, target_ref=old,
                                               operation="continuity-context", limit=250, complete=True))
     assert "## 2. All explored options" in text
-    assert "No reasoned recommendation is recorded" in text
+    assert "predates the multi-horizon completion contract" in text
+    assert "predates the diagnostic contract" in text
+    view = render_adaptive_view(query_knowledge(db, repository=repository, target_ref=old,
+                                                operation="adaptive-context", limit=250, complete=True))
+    assert "predates the diagnostic contract" in view

@@ -9,7 +9,7 @@ import pytest
 from click.testing import CliRunner
 
 from sensemaking_skills.cli import cli
-from sensemaking_skills.semantic_architecture.continuity import prepare_pack
+from sensemaking_skills.semantic_architecture.continuity import prepare_pack as _prepare_pack
 from sensemaking_skills.semantic_architecture.continuity_projection import render_owner_intent
 from sensemaking_skills.semantic_architecture.forward_projection import (
     FORWARD_VIEWS,
@@ -17,6 +17,12 @@ from sensemaking_skills.semantic_architecture.forward_projection import (
 )
 from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
 from sensemaking_skills.semantic_architecture.knowledge_store import query_knowledge, store_snapshot
+
+
+def prepare_pack(*args, **kwargs):
+    """Legacy fixtures: packs prepared before the Stage 5 / Adaptive forcing contracts."""
+    kwargs.setdefault("require_forcing", False)
+    return _prepare_pack(*args, **kwargs)
 
 REPOSITORY = "test/target"
 

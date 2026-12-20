@@ -96,6 +96,10 @@ When you propose next development paths, do not recycle leftover backlog items:
    then give the owner the full comparison to approve or redirect. A two-line
    pros/cons menu or "you pick" is not a recommendation.
 
+A new Stage 5 record also needs the multi-horizon `completion_roadmap` (horizons
+to a complete product, compared trajectories with a ceiling check); see the
+Forward sequence reference, "Stage 5 completion roadmap".
+
 Persist non-selected paths as deferred `development-roadmap` alternatives. Put
 the recommendation's rationale on the Stage 5 record or the current Adaptive
 selection.

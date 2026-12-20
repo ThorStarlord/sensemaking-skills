@@ -55,6 +55,202 @@ RATIONALE_FIELDS = {
     "comparison",      # why it wins, or why it lost and what reopens it
 }
 RATIONALE_OPTIONAL = {"forward_stage", "adaptive_selection"}
+# Stage 5 multi-horizon completion roadmap and Adaptive diagnostic sections.
+# Optional when reading (older packs lack them); required by prepare_pack for a
+# newly prepared active Development Roadmap or Adaptive selection.
+HORIZONS = ("horizon-1", "horizon-2", "completion")
+HORIZON_FIELDS = {"horizon", "outcome", "steps", "builds_toward"}
+CEILING_FIELDS = {"adapter_debt_risk", "harder_later", "pivot_condition"}
+TRAJECTORY_FIELDS = {"name", "steps", "rationale", "ceiling"}
+ROADMAP_FIELDS = {"horizons", "trajectories", "selected_trajectory"}
+REALITY_VERDICTS = {"compounding", "hard-gains", "mixed"}
+AUDIT_CHECKS = {"assumption", "reconsider_when"}
+AUDIT_STATUS = {"held", "strained", "broken", "fired", "unverified"}
+DIAGNOSTIC_FIELDS = {"reality_check", "outcome_evidence", "assumption_audit",
+                     "competing_moves", "guardrail"}
+# A successor that changes only these fields (and adds sources) is an
+# enrichment of the same decision, not a new decision: downstream records that
+# consumed its predecessor remain valid (see enrichment_aliases).
+ENRICHMENT_FIELDS = {"rationale", "completion_roadmap", "diagnostics", "previous_state", "sources"}
+VAGUE = {"tbd", "todo", "open", "none", "n/a", "na", "unknown", "later", "same", "nothing",
+         "none observed", "not applicable", "see above", "-", "various", "etc"}
+MIN_SUBSTANTIVE = 20
+
+
+def _substantive(value):
+    """Concrete prose: present, not a placeholder, and long enough to say something."""
+    return (_nonempty(value) and value.strip().lower().rstrip(".") not in VAGUE
+            and len(value.strip()) >= MIN_SUBSTANTIVE)
+
+
+def _rationale_ok(rationale):
+    return (isinstance(rationale, dict) and set(rationale) == RATIONALE_FIELDS
+            and all(_substantive(rationale[k]) for k in RATIONALE_FIELDS))
+
+
+def _steps_ok(steps, minimum):
+    return (isinstance(steps, list) and len(steps) >= minimum
+            and all(_substantive(step) for step in steps)
+            and len(set(steps)) == len(steps))
+
+
+def validate_completion_roadmap(roadmap, identifier):
+    """Stage 5: horizons to a complete product plus 2-3 multi-step trajectories."""
+    def fail(why):
+        raise ValueError(f"invalid Stage 5 completion roadmap ({why}): {identifier}")
+    if not isinstance(roadmap, dict) or set(roadmap) != ROADMAP_FIELDS:
+        fail("needs horizons, trajectories and selected_trajectory")
+    horizons = roadmap["horizons"]
+    if (not isinstance(horizons, list)
+            or [h.get("horizon") if isinstance(h, dict) else None for h in horizons] != list(HORIZONS)):
+        fail("horizons must be exactly horizon-1, horizon-2 and completion, in order")
+    for horizon in horizons:
+        if (set(horizon) != HORIZON_FIELDS or not _substantive(horizon["outcome"])
+                or not _substantive(horizon["builds_toward"]) or not _steps_ok(horizon["steps"], 1)):
+            fail(f"horizon {horizon.get('horizon')} needs a concrete outcome, steps and how it"
+                 " builds toward completion")
+    trajectories = roadmap["trajectories"]
+    if not isinstance(trajectories, list) or not 2 <= len(trajectories) <= 3:
+        fail("compare two or three distinct multi-step trajectories to completion")
+    names = []
+    for trajectory in trajectories:
+        if not isinstance(trajectory, dict) or set(trajectory) != TRAJECTORY_FIELDS:
+            fail("each trajectory needs name, steps, rationale and ceiling")
+        if not isinstance(trajectory["name"], str) or not IDENTITY.fullmatch(trajectory["name"]):
+            fail("trajectory name must be a lowercase identity")
+        if not _steps_ok(trajectory["steps"], 2):
+            fail(f"trajectory {trajectory['name']} needs at least two concrete steps")
+        if not _rationale_ok(trajectory["rationale"]):
+            fail(f"trajectory {trajectory['name']} needs a full four-part rationale")
+        ceiling = trajectory["ceiling"]
+        if (not isinstance(ceiling, dict) or set(ceiling) != CEILING_FIELDS
+                or not all(_substantive(ceiling[k]) for k in CEILING_FIELDS)):
+            fail(f"trajectory {trajectory['name']} needs an architectural-ceiling check: adapter-debt"
+                 " risk, what gets harder in later horizons, and the pivot condition")
+        names.append(trajectory["name"])
+    if len(set(names)) != len(names):
+        fail("trajectory names must be distinct")
+    if len({json.dumps(t["steps"]) for t in trajectories}) != len(trajectories):
+        fail("trajectories must differ in their steps")
+    if roadmap["selected_trajectory"] not in names:
+        fail("selected_trajectory must name a compared trajectory")
+
+
+def validate_diagnostics(diagnostics, profile, identifier):
+    """Adaptive: the five forcing diagnostic sections."""
+    def fail(why):
+        raise ValueError(f"invalid Adaptive diagnostics ({why}): {identifier}")
+    if not isinstance(diagnostics, dict) or set(diagnostics) != DIAGNOSTIC_FIELDS:
+        fail("needs reality_check, outcome_evidence, assumption_audit, competing_moves and guardrail")
+    reality = diagnostics["reality_check"]
+    if (not isinstance(reality, dict) or set(reality) != {"verdict", "evidence"}
+            or reality["verdict"] not in REALITY_VERDICTS or not _steps_ok(reality["evidence"], 1)):
+        fail("reality and hard-gains health check needs a verdict (compounding, hard-gains or mixed)"
+             " and concrete code or state evidence")
+    outcome = diagnostics["outcome_evidence"]
+    if (not isinstance(outcome, dict)
+            or set(outcome) != {"code_verification", "real_outcome_data", "real_outcome_observations"}
+            or not _substantive(outcome["code_verification"])
+            or not _substantive(outcome["real_outcome_data"])
+            or type(outcome["real_outcome_observations"]) is not int
+            or outcome["real_outcome_observations"] < 0):
+        fail("empirical outcome evidence audit must separate code/unit-test verification from real"
+             " user, beneficiary or external-evaluator outcome data and count the real observations")
+    audit = diagnostics["assumption_audit"]
+    if not isinstance(audit, list) or not audit:
+        fail("upstream assumption and reconsider_when audit is empty")
+    seen = set()
+    for item in audit:
+        if (not isinstance(item, dict) or set(item) != {"subject", "check", "status", "evidence"}
+                or not _nonempty(item["subject"]) or item["check"] not in AUDIT_CHECKS
+                or item["status"] not in AUDIT_STATUS or not _substantive(item["evidence"])):
+            fail("each audit entry needs subject, check (assumption or reconsider_when), status"
+                 " (held, strained, broken, fired or unverified) and concrete evidence")
+        key = (item["subject"], item["check"])
+        if key in seen:
+            fail(f"duplicate audit entry for {item['subject']}")
+        seen.add(key)
+    moves = diagnostics["competing_moves"]
+    if not isinstance(moves, list) or len(moves) < 2:
+        fail("evaluate at least two genuinely distinct stage moves")
+    pairs = []
+    for move in moves:
+        if (not isinstance(move, dict) or set(move) != {"disposition", "target", "move", "rationale"}
+                or move["disposition"] not in ADAPTIVE_DISPOSITIONS
+                or move["target"] not in ADAPTIVE_TARGETS or not _substantive(move["move"])
+                or not _rationale_ok(move["rationale"])):
+            fail("each competing move needs a disposition, target, plain description and full"
+                 " four-part rationale")
+        pairs.append((move["disposition"], move["target"]))
+    if len(set(pairs)) != len(pairs) or len({d for d, _ in pairs}) < 2:
+        fail("competing moves must be distinct and span at least two dispositions")
+    if pairs[0] != (profile["disposition"], profile["target"]):
+        fail("the first competing move is the #1 move and must equal the selected disposition"
+             " and target")
+    guardrail = diagnostics["guardrail"]
+    if (not isinstance(guardrail, dict) or set(guardrail) != {"condition", "response"}
+            or not _substantive(guardrail["condition"]) or not _substantive(guardrail["response"])):
+        fail("next-cycle stop/pivot guardrail needs an observable condition and the response")
+
+
+def require_audit_coverage(diagnostics, context_records, identifier):
+    """Refuse an audit that omits an active upstream stage or deferred trigger.
+
+    ``context_records`` maps current record ID -> continuity profile.
+    """
+    covered = {(i["subject"], i["check"]) for i in diagnostics["assumption_audit"]}
+    missing = []
+    for record_id, profile in sorted(context_records.items()):
+        if profile.get("record_type") != "forward_stage":
+            continue
+        check = "assumption" if profile["standing"] == "active" else "reconsider_when"
+        if (record_id, check) not in covered:
+            missing.append(f"{record_id} ({check})")
+    if missing:
+        raise ValueError("Adaptive assumption audit omits active upstream assumptions or"
+                         " deferred-alternative reconsider_when triggers: " + ", ".join(missing)
+                         + f": {identifier}")
+
+
+def is_enrichment(prev_statement, prev_profile, statement, profile):
+    """True when a successor keeps the decision and only adds reasoning/sources."""
+    if statement != prev_statement or not isinstance(prev_profile, dict):
+        return False
+    def core(p):
+        return {k: v for k, v in p.items() if k not in ENRICHMENT_FIELDS}
+    if core(prev_profile) != core(profile):
+        return False
+    old = {(s["path"], s["quote"]) for s in prev_profile.get("sources", [])}
+    new = {(s["path"], s["quote"]) for s in profile.get("sources", [])}
+    return old <= new
+
+
+def enrichment_aliases(records, record_id):
+    """IDs a record stands for: itself plus predecessors it only enriched.
+
+    ``records`` maps ID -> (statement, profile).
+    """
+    aliases = {record_id}
+    node = record_id
+    while node in records:
+        statement, profile = records[node]
+        previous = profile.get("previous_state")
+        if not previous or previous in aliases or previous not in records:
+            break
+        if not is_enrichment(*records[previous], statement, profile):
+            break
+        aliases.add(previous)
+        node = previous
+    return aliases
+
+
+def enrichment_head(records, record_id):
+    """Follow enrichment-only successors from ``record_id`` to the newest one."""
+    successors = {p.get("previous_state"): i for i, (_, p) in records.items() if p.get("previous_state")}
+    node = record_id
+    while node in successors and node in enrichment_aliases(records, successors[node]):
+        node = successors[node]
+    return node
 
 
 def _validate_rationale(profile, identifier):
@@ -216,9 +412,17 @@ def validate_profile(kind, status, authority, attrs, refs, identifier):
     else:
         raise ValueError(f"unknown continuity record type: {identifier}")
     optional = {"rationale"} if p.get("record_type") in RATIONALE_OPTIONAL else set()
+    if p.get("record_type") == "forward_stage" and p.get("stage") == "development-roadmap":
+        optional.add("completion_roadmap")
+    if p.get("record_type") == "adaptive_selection":
+        optional.add("diagnostics")
     if not (common | specific) <= set(p) <= common | specific | optional:
         raise ValueError(f"invalid continuity fields: {identifier}")
     _validate_rationale(p, identifier)
+    if "completion_roadmap" in p:
+        validate_completion_roadmap(p["completion_roadmap"], identifier)
+    if "diagnostics" in p:
+        validate_diagnostics(p["diagnostics"], p, identifier)
     if not isinstance(p["object_id"], str) or not IDENTITY.fullmatch(p["object_id"]):
         raise ValueError(f"invalid continuity object identity: {identifier}")
     if not _nonempty(p["producer"]) or not isinstance(p["consumes"], list) or any(
@@ -402,6 +606,10 @@ def validate_links(claims, relations, existence_only_ids):
                     or p.get("standing") not in {"deferred", "rejected"}):
                 continue
             target = p.get("alternative_to")
+            if target in old:
+                lineage = {x.id: (x.statement, x.attributes.get(PROFILE, {})) for x in claims
+                           if PROFILE in x.attributes}
+                target = enrichment_head(lineage, target)
             target_claim = by_id.get(target)
             if target_claim is None:
                 raise ValueError(f"forward stage alternative target missing: {c.id}")
@@ -432,7 +640,23 @@ def validate_links(claims, relations, existence_only_ids):
         raise ValueError("cyclic development origins") from exc
 
 
-def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = None) -> dict:
+def _current_profiles(claims):
+    profiles = {c["id"]: c.get("attributes", {}).get(PROFILE) for c in claims}
+    profiles = {i: p for i, p in profiles.items() if isinstance(p, dict)}
+    old = {p.get(f) for p in profiles.values() for f in ("previous_state", "revises") if p.get(f)}
+    return {i: p for i, p in profiles.items() if i not in old}
+
+
+def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = None,
+                 context: list | None = None, *, require_forcing: bool = True) -> dict:
+    """Compile findings into an authored pack.
+
+    ``context`` optionally lists claims from the repository's other packs, so an
+    Adaptive assumption audit is checked against every current upstream record.
+    ``require_forcing=False`` reproduces packs prepared before the Stage 5
+    completion and Adaptive diagnostic contracts (backward-compatibility
+    fixtures only); the CLI always requires them.
+    """
     from .knowledge import read_authored_claim, stable_id
     pack = json.loads(json.dumps(previous)) if previous is not None else {"schema_version": 2, "claims": [], "relations": []}
     if set(pack) != {"schema_version", "claims", "relations"} or pack["schema_version"] != 2:
@@ -471,6 +695,24 @@ def prepare_pack(root: Path, ref: str, findings: list, previous: dict | None = N
             raise ValueError("a new Product Definition alternative needs a rationale: how it differs in"
                              " identity, beneficiary or boundary, its fit with Owner Intent, verified"
                              " prerequisites, and why it lost and what reopens it")
+        if (require_forcing and profile["record_type"] == "forward_stage"
+                and profile["stage"] == "development-roadmap"
+                and profile["standing"] == "active" and "completion_roadmap" not in profile):
+            raise ValueError("a new Stage 5 Development Roadmap needs a completion_roadmap: horizon-1,"
+                             " horizon-2 and completion horizons to a usable product, and two or three"
+                             " multi-step trajectories each with a four-part rationale and an"
+                             " architectural-ceiling / throwaway-adapter check")
+        if profile["record_type"] == "adaptive_selection" and (require_forcing or "diagnostics" in profile):
+            if "diagnostics" not in profile:
+                raise ValueError("a new Adaptive selection needs diagnostics: reality/hard-gains check,"
+                                 " empirical outcome evidence audit, upstream assumption and"
+                                 " reconsider_when audit, competing stage moves and a next-cycle"
+                                 " stop/pivot guardrail")
+            known = {c["id"]: c for c in (context or [])}
+            known.update({c["id"]: c for c in pack["claims"]})
+            validate_diagnostics(profile["diagnostics"], profile, statement)
+            require_audit_coverage(profile["diagnostics"], _current_profiles(list(known.values())),
+                                   profile["object_id"])
         refs = [evidence_ref(pin) for pin in profile["sources"]]
         claim = {"id": identifier, "kind": kind, "statement": statement, "epistemic_status": status,
                  "authority_kind": authority, "authority_ref": refs[0], "evidence_refs": refs,

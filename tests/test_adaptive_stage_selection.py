@@ -15,11 +15,17 @@ from sensemaking_skills.semantic_architecture.adaptive_selection import (
 )
 from sensemaking_skills.semantic_architecture.continuity import (
     PROFILE,
-    prepare_pack,
+    prepare_pack as _prepare_pack,
     verify_pins,
 )
 from sensemaking_skills.semantic_architecture.knowledge_sources import build_knowledge_snapshot
 from sensemaking_skills.semantic_architecture.knowledge_store import query_knowledge, store_snapshot
+
+
+def prepare_pack(*args, **kwargs):
+    """Legacy fixtures: packs prepared before the Stage 5 / Adaptive forcing contracts."""
+    kwargs.setdefault("require_forcing", False)
+    return _prepare_pack(*args, **kwargs)
 
 REPOSITORY = "test/target"
 ROOT = Path(__file__).resolve().parents[1]

@@ -51,6 +51,15 @@ with the same object identity and stage. An alternative may also carry
 `previous_state` to supersede an earlier alternative of the same object identity
 and stage; its successor must target the current active record.
 
+**Enrichment is not a new decision.** A successor that keeps the statement and
+every other field and only adds or changes `rationale`, `completion_roadmap` or
+`diagnostics` (or adds sources) enriches its predecessor. Downstream records that
+consumed the predecessor stay valid; their alternatives stay linked; and a
+downstream stage must consume only the findings against the version it actually
+consumed. Do not re-author Stages 3-5 or invent downstream reviews after adding
+reasoning to Stage 2. Any other change is substantive and requires the normal
+downstream revision.
+
 ## Fresh-context substantive review
 
 Before a stage is treated as converged for handoff, or the full chain is used as
@@ -100,6 +109,29 @@ and rationale for Owner Confirmation under the
 Packs written before the field existed remain valid, and the owner brief marks
 their missing reasoning as a gap.
 
+## Stage 5 completion roadmap
+
+A newly prepared active `development-roadmap` record must carry
+`completion_roadmap`; `continuity-prepare` refuses it otherwise, or when an entry
+is a placeholder or too thin to say something:
+
+- `horizons`: exactly `horizon-1` (immediate core), `horizon-2` (empirical
+  adequacy: real user or evaluator validation) and `completion` (what a
+  genuinely complete, usable product requires), in order. Each has `outcome`,
+  `steps` and `builds_toward` (how it leads to completion).
+- `trajectories`: two or three genuinely distinct multi-step paths to completion
+  (for example fast adapter probe then planned refactor, foundational seam first,
+  or empirical trial gate first). Each has a `name`, at least two `steps`, a full
+  four-part `rationale`, and a `ceiling` check: `adapter_debt_risk` (does the
+  near-term path pile throwaway adapters onto a brittle boundary?),
+  `harder_later` (what Horizons 2-3 lose if the shortcut is taken now) and
+  `pivot_condition` (the observable condition that forces the foundational
+  refactor).
+- `selected_trajectory`: the compared trajectory the record commits to.
+
+"Next PR = X, everything else open" is not a roadmap. Older records without the
+field stay readable; views and the owner brief mark the gap.
+
 ## Targeted divergence
 
 Before converging Product Design, Product Architecture or Development Roadmap,
@@ -148,10 +180,11 @@ sensemaking-skills semantic owner-brief-render --db "$DB" --repository "$ID" \
 ```
 
 It shows the rationale of every option that has one, a Stage 2 divergence check,
-and the reasoned #1 recommendation. It has four sections: upstream stage choices (Stages 1-4), all explored options
+and the reasoned #1 recommendation. It has five sections: upstream stage choices (Stages 1-4), all explored options
 with what each gives, why the chosen option wins and when to revisit, the Stage 5
-roadmap with non-goals and real-world evidence, and critic objections with
-Keep / Swap Option / Adjust Priority choice points. When a Forward run or a
+roadmap with non-goals, real-world evidence and the multi-horizon completion
+roadmap, critic objections with Keep / Swap Option / Adjust Priority choice
+points, and the Adaptive Assessment & Stage-Routing Brief. When a Forward run or a
 Stage 5 update completes:
 
 1. Render it and pass `--check` at the committed revision.

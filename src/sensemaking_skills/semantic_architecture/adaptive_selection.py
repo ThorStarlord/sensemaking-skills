@@ -124,6 +124,66 @@ def _pins(profile):
     return lines
 
 
+VERDICT_WORDS = {
+    "compounding": "Compounding - recent cycles build toward product completion.",
+    "hard-gains": "Hard gains - recent cycles show local-maximum or adapter-debt symptoms.",
+    "mixed": "Mixed - some cycles compound, others pile on local or throwaway work.",
+}
+STATUS_WORDS = {
+    "held": "held", "strained": "strained", "broken": "BROKEN", "fired": "FIRED",
+    "unverified": "unverified",
+}
+DIAGNOSTICS_GAP = ("This selection predates the diagnostic contract: it records no hard-gains"
+                   " health check, no empirical outcome audit, no upstream assumption and"
+                   " reconsider_when audit, no compared stage moves and no stop/pivot guardrail."
+                   " Treat the routing as unexamined; the next Adaptive selection must add them.")
+
+
+def adaptive_brief_lines(profile: dict, heading: str = "####") -> list[str]:
+    """Plain-English Adaptive Assessment & Stage-Routing Brief for one selection."""
+    diagnostics = profile.get("diagnostics")
+    lines = [f"{heading} Adaptive Assessment & Stage-Routing Brief", ""]
+    if not diagnostics:
+        return lines + [DIAGNOSTICS_GAP, ""]
+    reality = diagnostics["reality_check"]
+    outcome = diagnostics["outcome_evidence"]
+    count = outcome["real_outcome_observations"]
+    lines.extend([
+        "**1. Reality and hard-gains health check**", "",
+        f"- Verdict: {VERDICT_WORDS[reality['verdict']]}",
+        *[f"- Evidence: {_text(item)}" for item in reality["evidence"]], "",
+        "**2. Empirical outcome evidence audit**", "",
+        f"- Code and unit-test verification (not outcome evidence): {_text(outcome['code_verification'])}",
+        f"- Real user, beneficiary or external-evaluator outcome data: {_text(outcome['real_outcome_data'])}",
+        (f"- Real outcome observations recorded: {count}." if count else
+         "- WARNING: zero real user or outcome observations across recent build cycles."
+         " Passing tests do not show that the product works for anyone."), "",
+        "**3. Upstream assumption and reconsider_when audit**", "",
+    ])
+    for item in diagnostics["assumption_audit"]:
+        kind = "upstream assumption" if item["check"] == "assumption" else "revisit trigger"
+        lines.append(f"- {_code(item['subject'])} ({kind}): **{STATUS_WORDS[item['status']]}** -"
+                     f" {_text(item['evidence'])}")
+    lines.extend(["", "**4. Competing stage moves**", ""])
+    for rank, move in enumerate(diagnostics["competing_moves"], 1):
+        rationale = move["rationale"]
+        label = "#1 selected" if rank == 1 else f"Alternative {rank}"
+        lines.extend([
+            f"- **{label}: {_text(move['disposition'])} -> {_text(move['target'])}** - {_text(move['move'])}",
+            f"  - Fit with owner intent: {_text(rationale['intent_fit'])}",
+            f"  - Fit with the Product Definition: {_text(rationale['definition_fit'])}",
+            f"  - Verified codebase prerequisites and risks: {_text(rationale['prerequisites'])}",
+            f"  - {'Why it wins' if rank == 1 else 'Why it lost'}: {_text(rationale['comparison'])}",
+        ])
+    guardrail = diagnostics["guardrail"]
+    lines.extend([
+        "", "**5. Next-cycle stop / pivot guardrail**", "",
+        f"- Stop when: {_text(guardrail['condition'])}",
+        f"- Then: {_text(guardrail['response'])}", "",
+    ])
+    return lines
+
+
 def render_adaptive_view(payload: dict) -> str:
     """Render the current Adaptive routing records and their typed inputs."""
     if payload.get("operation") != "adaptive-context" or payload.get("truncated") is not False:
@@ -170,6 +230,8 @@ def render_adaptive_view(payload: dict) -> str:
                 *_pins(profile),
                 "",
             ])
+            if claim["id"] in current:
+                lines.extend(adaptive_brief_lines(profile))
 
     selections = [claim for claim in records
                   if claim["attributes"][PROFILE]["record_type"] == "adaptive_selection"]

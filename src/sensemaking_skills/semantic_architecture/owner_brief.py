@@ -12,8 +12,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .continuity import PENDING, PROFILE, SHA
-from .forward_projection import _text
+from .adaptive_selection import adaptive_brief_lines
+from .continuity import PENDING, PROFILE, SHA, enrichment_aliases
+from .forward_projection import _text, completion_roadmap_lines
 from .knowledge_store import query_knowledge
 
 STAGE_TITLES = (
@@ -83,6 +84,8 @@ def _current(payload: dict) -> dict[str, dict]:
     by_id = {claim["id"]: claim for claim in payload["claims"]}
     if len(by_id) != len(payload["claims"]):
         raise ValueError("duplicate indexed continuity claim identity")
+    _LINEAGE.clear()
+    _LINEAGE.update({i: (c["statement"], _p(c)) for i, c in by_id.items()})
     ids = set(payload["continuity"]["current_ids"])
     if not ids <= by_id.keys():
         raise ValueError("continuity context omits current records")
@@ -99,13 +102,21 @@ def _forward(current: dict, stage: str, standings: set[str]) -> list[dict]:
             if _p(c)["stage"] == stage and _p(c)["standing"] in standings]
 
 
+_LINEAGE: dict = {}
+
+
+def _versions(record_id: str) -> set[str]:
+    return enrichment_aliases(_LINEAGE, record_id) if _LINEAGE else {record_id}
+
+
 def _findings(current: dict, record_id: str) -> list[dict]:
-    return [c for c in _of(current, "developmental_state") if record_id in _p(c)["consumes"]]
+    ids = _versions(record_id)
+    return [c for c in _of(current, "developmental_state") if ids & set(_p(c)["consumes"])]
 
 
 def _divergence_note(current: dict, definition: dict) -> str:
     alternatives = [a for a in _forward(current, "product-definition", {"deferred", "rejected"})
-                    if _p(a)["alternative_to"] == definition["id"]]
+                    if _p(a)["alternative_to"] in _versions(definition["id"])]
     reasoned = [a for a in alternatives if _p(a).get("rationale")]
     if len(reasoned) >= 2:
         return ("- **Divergent exploration:** the chosen definition was compared with distinct"
@@ -231,7 +242,8 @@ def _section_roadmap(current: dict) -> list[str]:
         _bullet("Next milestone", roadmap["statement"]),
         _bullet("What it unlocks", _p(roadmap)["effect"]),
         "- **Depends on:** " + ("; ".join(_text(_name(c)) for c in upstream
-                                          if c["id"] in _p(roadmap)["consumes"]) or _NOT_RECORDED),
+                                          if _versions(c["id"]) & set(_p(roadmap)["consumes"]))
+                                or _NOT_RECORDED),
         "- **Explicit non-goals:**",
     ])
     lines.append(f"  - {_text(_p(roadmap)['claim_ceiling'])}")
@@ -251,6 +263,7 @@ def _section_roadmap(current: dict) -> list[str]:
     else:
         lines.append("  - None yet. Success has not been demonstrated on the milestone itself.")
     lines.extend(["", _trace(roadmap), ""])
+    lines.extend(completion_roadmap_lines(_p(roadmap), heading="###"))
     lines.extend(_recommendation(current, roadmap))
     return lines
 
@@ -313,6 +326,26 @@ def _section_critic(current: dict, queue: list) -> list[str]:
     return lines
 
 
+def _section_adaptive(current: dict) -> list[str]:
+    lines = ["## 5. Adaptive Assessment & Stage-Routing Brief", "",
+             "Whether the recent work is compounding toward a complete product, what real"
+             " outcome evidence exists, which upstream assumptions and revisit triggers hold, the"
+             " stage moves compared, and the condition that stops the next cycle.", ""]
+    selections = _of(current, "adaptive_selection")
+    if not selections:
+        return lines + ["No current Adaptive selection is recorded.", ""]
+    for claim in selections:
+        profile = _p(claim)
+        lines.extend([
+            f"**Selected: {_text(_DISPOSITION_WORDS[profile['disposition']])}"
+            f" (target: {_text(profile['target'])})**", "",
+            _bullet("Selection", claim["statement"]), "",
+        ])
+        lines.extend(adaptive_brief_lines(profile, heading="###")[2:])
+        lines.extend([_trace(claim), ""])
+    return lines
+
+
 def render_owner_brief(payload: dict) -> str:
     current = _current(payload)
     queue = payload["continuity"]["owner_ratification_queue"]
@@ -328,6 +361,7 @@ def render_owner_brief(payload: dict) -> str:
     lines += _section_options(current)
     lines += _section_roadmap(current)
     lines += _section_critic(current, queue)
+    lines += [""] + _section_adaptive(current)
     return "\n".join(lines).rstrip() + "\n"
 
 

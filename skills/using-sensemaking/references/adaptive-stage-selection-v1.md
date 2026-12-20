@@ -86,6 +86,38 @@ verified, and says why it beats the paths considered. Persist the materially
 different paths as deferred `development-roadmap` alternatives with their own
 rationale. The owner brief presents the recommendation with the full comparison.
 
+## Diagnostic sections (required)
+
+A newly prepared selection must carry `diagnostics`. `continuity-prepare` fails
+closed, naming the missing section, when any part is absent, a placeholder
+("none observed", "TBD") or too thin:
+
+1. `reality_check`: `verdict` (`compounding`, `hard-gains` or `mixed`) and
+   `evidence` from real code or state. Ask whether recent cycles compound toward
+   completion or pile adapters onto a brittle boundary (a local maximum).
+2. `outcome_evidence`: `code_verification` (tests, renders, CI) kept apart from
+   `real_outcome_data` (real users, beneficiaries or external evaluators), and
+   `real_outcome_observations`, an integer count. Zero is reported as a warning,
+   never hidden behind passing tests.
+3. `assumption_audit`: one entry per current `forward_stage` record:
+   `check: assumption` for each active stage, `check: reconsider_when` for each
+   deferred or rejected alternative, with `status` (`held`, `strained`,
+   `broken`, `fired`, `unverified`) and concrete `evidence`. The CLI checks
+   coverage against every pack in `.sensemaking/knowledge/` and refuses an audit
+   that omits one.
+4. `competing_moves`: at least two distinct moves spanning at least two
+   dispositions, each with `disposition`, `target`, `move` and a four-part
+   `rationale`. Test more code (`execute`) against stopping to fix
+   Architecture, Design or Roadmap (`return-upstream`), reopening an alternative,
+   pausing for an empirical outcome trial (`execute` -> `verification`),
+   advancing or asking the owner. The first move is the #1 move and must equal
+   the record's `disposition` and `target`.
+5. `guardrail`: an observable `condition` in the next cycle and the `response`
+   (stop coding, return upstream or switch trajectory).
+
+Heavy forcing belongs at Stage 5, Adaptive selection and milestone checkpoints,
+not on routine build commits.
+
 ## Record and projection
 
 Persist the selection as a source-pinned `adaptive_selection` record in
@@ -111,7 +143,8 @@ sensemaking-skills semantic adaptive-render --repository "$ID" --db "$DB" \
 ```
 
 The generated view states the current and historical selections beside the
-inputs. It omits its own enclosing commit ID; commit it, rebuild the index for
+inputs, with an Adaptive Assessment & Stage-Routing Brief for each current
+selection (or the gap, for a selection recorded before the diagnostics existed). It omits its own enclosing commit ID; commit it, rebuild the index for
 the resulting revision and check again. No automatic routing, scoring or hidden
 controller is introduced. A selection is a declared delegated judgment, not
 semantic truth, owner ratification, implementation authority or evidence of
