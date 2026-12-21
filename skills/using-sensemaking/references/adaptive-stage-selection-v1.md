@@ -75,6 +75,19 @@ selection that changes product direction uses the existing
 record that review as a separate source-pinned `developmental_state` consuming
 the selection record, and do not claim review without a separate reviewer.
 
+### Realize the selected move
+
+Apply [developmental realization](developmental-realization-v1.md).
+When construction and inquiry interact, select the first warranted target
+and explain the dependency and follow-through. Use execute/construction for
+a useful build, execute/verification for a warranted trial or check when
+the current design holds. For exploratory reframing choose the stage whose
+understanding must change. Preserve the existing dispositions. Show why a
+cheaper source is insufficient for any trial, how contrasting observations
+change the next responsibility and which guardrail stops the cycle.
+Reassess the underlying goal after the selected action. Zero observations
+limit conclusions and warrant considering a trial, never automatic execution.
+
 ## Reasoned recommendation
 
 A selection is the controller's #1 recommendation. Before recording it, use

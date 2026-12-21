@@ -70,6 +70,15 @@ experimental quality
 11. Define analysis method, evidence capture, owner/authority dependencies, and the maximum claim the planned evidence could support.
 12. Return canonical `experiment_plan schema_version: "2"` and control. Do not execute the experiment.
 
+## Return to development
+
+For a sustained commission return the plan to the active agent with the
+developmental responsibility that survives each result, including an
+inconclusive observation. Distinguish disposable arrangements from production
+candidates and describe removal or promotion conditions. The plan grants
+no execution authority. Use [developmental realization](../using-sensemaking/references/developmental-realization-v1.md)
+when the experiment depends on construction.
+
 ## Boundary
 
 ```text

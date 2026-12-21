@@ -104,6 +104,15 @@ Persist non-selected paths as deferred `development-roadmap` alternatives. Put
 the recommendation's rationale on the Stage 5 record or the current Adaptive
 selection.
 
+### Review the immediate handoff
+
+Use [developmental realization](../using-sensemaking/references/developmental-realization-v1.md).
+Try starting the first move from the proposed sources. Repair the first
+missing implementation dependency or unobservable experimental result.
+Test whether a failed trial and a working implementation with poor outcomes
+would lead to sensible, potentially different actions. Require no new
+section when the actual work already supplies the needed detail.
+
 ## Developed practice
 
 When a changed premise requires constructing or reconstructing a trajectory,
@@ -113,4 +122,4 @@ justified stopping. No strategy selection or commitment authority follows.
 
 ## Continuing an idea
 
-When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `development-strategy-review`. Revisit an overlooked trajectory when its premise changes. Give the receiving specialist a discriminating experiment and the condition for abandoning it. No idea quota or extra write authority follows.
+When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `development-strategy-review`. Revisit an overlooked trajectory when its premise changes. Identify the least costly sufficient evidence. When a trial is warranted, give the receiving specialist a discriminating comparison and its stop condition. No idea quota or extra write authority follows.
