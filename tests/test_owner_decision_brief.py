@@ -173,3 +173,38 @@ def _render_old_packs(tmp_path, old):
     view = render_adaptive_view(query_knowledge(db, repository=repository, target_ref=old,
                                                 operation="adaptive-context", limit=250, complete=True))
     assert "predates the diagnostic contract" in view
+
+
+def test_verification_does_not_imply_benefit(repo, tmp_path):  # noqa: F811
+    payload = build_forward_chain(repo, tmp_path)["payload"]
+    active = payload["continuity"]["current_ids"]
+    roadmap = next(c["id"] for c in payload["claims"] if c["id"] in active
+                   and c["attributes"]["continuity_v1"].get("stage") == "development-roadmap"
+                   and c["attributes"]["continuity_v1"]["standing"] == "active")
+
+    def add(key, statement, limit, linked):
+        payload["claims"].append({
+            "id": key, "statement": statement,
+            "attributes": {"continuity_v1": {
+                "object_id": key, "record_type": "developmental_state",
+                "stage": "verification", "standing": "observed",
+                "consumes": [roadmap] if linked else [], "claim_ceiling": limit,
+            }},
+        })
+        active.append(key)
+
+    empty = render_owner_brief(payload)
+    assert "Real-world evidence of success" not in empty
+    assert "No current Adaptive selection" in empty
+    add("devstate:checks", "All checks passed.", "Index only.", True)
+    checks = render_owner_brief(payload)
+    assert "Passing checks alone cannot establish user benefit." in checks
+    assert "All checks passed. _Limit:_ Index only." in checks
+    add("devstate:adverse", "The editor chose the wrong draft.", "One session.", False)
+    add("devstate:benefit", "The editor recovered the draft.", "One recovery.", True)
+    mixed = render_owner_brief(payload)
+    assert "The editor recovered the draft. _Limit:_ One recovery." in mixed
+    assert "The editor chose the wrong draft. _Limit:_ One session." in mixed
+    assert "All checks passed." in mixed
+    assert "Real-world evidence of success" not in mixed
+    assert render_owner_brief(payload) == mixed

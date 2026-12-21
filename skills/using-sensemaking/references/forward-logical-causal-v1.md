@@ -132,6 +132,18 @@ is a placeholder or too thin to say something:
 "Next PR = X, everything else open" is not a roadmap. Older records without the
 field stay readable; views and the owner brief mark the gap.
 
+### From Stage 5 to action
+
+Before releasing a roadmap, apply [developmental realization](developmental-realization-v1.md).
+Make the selected immediate step executable under its stated prerequisites.
+Include or point to the concrete implementation change and acceptance
+check when building, the warranted comparison and decision effects when
+experimenting, and their order when both apply. For a probe identify
+what observation would redirect work. Use existing steps and rationale
+and link to a receiving plan when detail would obscure the owner brief.
+Preserve the three horizons. Give later investments the conditions under
+which to elaborate them. Review this substance even when validation passes.
+
 ## Targeted divergence
 
 Before converging Product Design, Product Architecture or Development Roadmap,
@@ -182,7 +194,7 @@ sensemaking-skills semantic owner-brief-render --db "$DB" --repository "$ID" \
 It shows the rationale of every option that has one, a Stage 2 divergence check,
 and the reasoned #1 recommendation. It has five sections: upstream stage choices (Stages 1-4), all explored options
 with what each gives, why the chosen option wins and when to revisit, the Stage 5
-roadmap with non-goals, real-world evidence and the multi-horizon completion
+roadmap with non-goals, verification results and limits, and the multi-horizon completion
 roadmap, critic objections with Keep / Swap Option / Adjust Priority choice
 points, and the Adaptive Assessment & Stage-Routing Brief. When a Forward run or a
 Stage 5 update completes:

@@ -250,7 +250,11 @@ def _section_roadmap(current: dict) -> list[str]:
     lines.extend(f"  - Not: {_text(c['statement'])}" for c in rejected)
     evidence = [c for c in _of(current, "developmental_state")
                 if _p(c)["stage"] == "verification" and _p(c)["standing"] in {"observed", "verified"}]
-    lines.append("- **Real-world evidence of success so far (distinct from unit tests):**")
+    lines.extend([
+        "- **Verification results and limits across the project**",
+        "  Passing checks alone cannot establish user benefit. See section 5 for "
+        "outcome observations when recorded.",
+    ])
     if evidence:
         lines.extend(f"  - {_text(c['statement'])} _Limit:_ {_text(_p(c)['claim_ceiling'])}"
                      for c in evidence)

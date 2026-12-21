@@ -966,3 +966,5 @@ The operative instrument reconstructs an actual accomplishment, contrasts preser
 ## 21. Generative intellectual development and cumulative agency (2026-12-19)
 
 [The development direction and worked contrast](generative-intellectual-development-and-cumulative-agency.md) connect specialist expertise, cumulative inquiry and beneficiary outcomes. A governing choice can remain sound while the explanation behind it changes what to build or observe. PR #1424 established initial recovery infrastructure. The [practice-resource record](normal-use/2026-12-19-generative-intellectual-development-practice.md) now develops the shared program guidance, transformation expertise, heterogeneous continuity guidance and a substantive practice reference for each Forward specialist. The resources remain authored expertise; independent fresh-agent use, longitudinal retention and transfer are still open.
+
+See [Development, experiments and agent discretion](developmental-realization.md) for how a later agent carries an idea into a working change and evaluates its consequences.

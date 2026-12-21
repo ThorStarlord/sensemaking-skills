@@ -56,6 +56,12 @@ source-qualified plan of a creative candidate within an existing
 game surface and a real delivery plan for repository Skills.
 The examples are not implementation authority for those targets.
 
+For sustained development use
+[developmental realization](../using-sensemaking/references/developmental-realization-v1.md)
+to distinguish retained changes from temporary instruments. Identify what
+a useful build can settle and what remains an empirical question. Leave
+the receiver an actionable first change without freezing distant details.
+
 ## Return a usable trajectory
 
 Describe the intended outcome, receiving components and interactions,

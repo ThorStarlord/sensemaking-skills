@@ -311,6 +311,12 @@ Stop when any of these is true:
 - the next action requires authority not granted by the current user/repository;
 - no further decision-changing evidence or action is warranted.
 
+When a developmental move becomes executable use
+[developmental realization](../using-sensemaking/references/developmental-realization-v1.md).
+At re-entry compare actual effects with the original objective. Retire a
+failed means, preserve learning and continue other authorized work. Never
+close a delivery commission on the strength of an experiment alone.
+
 ## 3. Continue autonomously without prompt-by-prompt ceremony
 
 When the user has delegated ordinary repository-answerable continuation, do not

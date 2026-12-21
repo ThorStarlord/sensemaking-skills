@@ -20,6 +20,38 @@ For instance, constructing a multi-perspective narrative experience might reveal
 
 Do not substitute a new design instrument or its successful test for the beneficiary accomplishment it is meant to enable. Reconcile actual value, newly opened possibilities and attributable intellectual development separately, using the existing lifecycle and evidence standards. No additional Skill, phase, required artifact, authority grant or empirical capability follows from this principle.
 
+## Development, experiments and discretion
+
+Development owns the change in the endeavor. Implementation realizes a
+mechanism. An experiment arranges a comparison for learning. Verification
+checks a claim. Evaluation judges fitness for purpose. Keep their success
+conditions distinct even when one construction serves several purposes.
+
+Apply [developmental realization](developmental-realization-v1.md) as the
+operational contract for the immediate move. Preserve constraints and
+require an observable accomplishment. Prescribe the means only where
+authority, reproducibility or a consequential dependency requires them.
+Exercise judgment over methods, sequencing and depth elsewhere.
+
+### Implementation detail
+
+For imminent construction trace actual behavior to its owner and consumers,
+explain the proposed change and its dependencies, then give the acceptance
+check and a failure case. Use implementation-planning for consequential
+decomposition when installed. Carry out authorized work through the
+construction loop. A roadmap without actionable near-term reasoning is
+unfinished even when every horizon validates.
+
+### Experiment detail
+
+When evidence could redirect development, explain why existing evidence
+or an ordinary build cannot settle the question before designing a trial.
+Use the experiment economy and design contracts. Identify the comparison,
+observable outcome, limits, result-dependent actions and what happens to
+the experimental construction. If open exploration is more appropriate,
+pursue a concrete contrast without inventing a formal experiment.
+After the result, reassess the original objective and continue within scope.
+
 ## Five dimensions of continuity
 
 | Dimension | Decision-time question |

@@ -33,6 +33,12 @@ When the requested outcome is coherent completion/realization of an evolving pro
 
 Scale the process to the task: a repair needs no ontology. There is no scoring and no automatic routing. **Named methods** are responsibilities, not Skill IDs: keep target, question, result and stop; do not expand a bounded inquiry. Explanation: observation is not cause. Selection: candidate warrant is not preference is not a scoped decision; `NO_SELECTION` is valid.
 
+For a long-horizon plan, implementation or empirical inquiry, apply
+[developmental realization](references/developmental-realization-v1.md)
+at the next consequential handoff. A selected path must leave the receiver
+able to act, observe and redirect. For a build commission continue through
+realization. For planning only stop with an actionable handoff.
+
 ## 1. Goal, scope and authority
 
 Identify the goal, the scope and the approvals, then open the session receipt (section 7).
