@@ -29,6 +29,12 @@ def test_owner_brief_sections_options_and_cli(repo, tmp_path):  # noqa: F811
     assert "Defer adaptive selection until later." in text
     assert 'Swap Option to "Product design manual"' in text
     assert "Adjust Priority" in text
+    options = text.split("## 2. All explored", 1)[1].split("### Adaptive stage", 1)[0]
+    for claim in built["payload"]["claims"]:
+        profile = claim["attributes"]["continuity_v1"]
+        if profile["record_type"] == "forward_stage" and claim["id"] in built["payload"]["continuity"]["current_ids"]:
+            block = options.split(claim["statement"], 1)[1].split("<sub>", 1)[1].split("</sub>", 1)[0]
+            assert claim["id"] in block
     # No bare counts of persisted alternatives.
     assert not re.search(r"\d+ alternatives? (recorded|persisted)", text)
     # Record identities only appear as explained trace lines.

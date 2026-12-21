@@ -16,14 +16,17 @@ the rendering does not include its own enclosing commit ID.
 
 ### next-warranted-responsibility
 
-- Record: `adaptive:bdadf50f537805b4b3895bb3`
+- Record: `adaptive:667fca3876e627e56e84cca2`
 - Disposition: **execute**; target: **verification**; standing: **selected**
-- Statement: Pause new continuity schema and run an empirical outcome trial: an agent without Sensemaking history runs Stage 1-5 and one Adaptive selection on Auteur's next feature from the installed Skills alone, and the owner rates the brief.
+- Statement: Pause schema growth. Check compatibility, then compare an uncoached Auteur feature handoff with ordinary decision notes. Obtain the owner rating separately.
 - Alternative: none
-- Consumes: stage:67f556aaa28cd207a9a81748, stage:5250be246e03fbc468586a16, stage:0040a69c580c299d4f6b0689
-- Reconsider when: Reconsider when the cold-start trial completes (then record its outcome observations), when it fails because record-shape complexity rather than guidance blocks the agent (then return upstream to Product Architecture), or when the owner names a different milestone.
-- Previous: adaptive:6a25c0b7e9d23e13507cd3e8
+- Consumes: stage:8b19457c41a18238a40eee6c, stage:f6d626226dd616ddb43957b4, stage:0040a69c580c299d4f6b0689, devstate:3199ca1f384351d3df9bc9f8, devstate:211beee61299abc5243a51ef
+- Reconsider when: Reassess after the trial, even on success. Record outcomes and help, revisit the method if notes match it more cheaply, and reopen priorities if the owner changes milestones.
+- Previous: adaptive:bdadf50f537805b4b3895bb3
 - Pinned sources:
+  - `.sensemaking/evidence/2026-12-21-forward-decision-recovery.md` line 36, immutable file at target revision
+    (SHA-256: `9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4`)
+    — Pause feature work at either stop trigger.
   - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md` line 46, immutable file at target revision
     (SHA-256: `345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e`)
     — J2. The next cycle should stop adding continuity schema
@@ -39,27 +42,26 @@ the rendering does not include its own enclosing commit ID.
 **1. Reality and hard-gains health check**
 
 - Verdict: Mixed - some cycles compound, others pile on local or throwaway work.
-- Evidence: Recent construction PRs \#1422, \#1425, \#1426 and \#1429, and this change, all add fields or rendering at the continuity record boundary (C1).
-- Evidence: Every Auteur friction item was a Sensemaking tooling defect, not an Auteur feature outcome (C2).
-- Evidence: The Stage 2 enrichment cascade in Auteur PR \#867 forced re-authored downstream reviews until this change (C3).
+- Evidence: Recent work exposed both a record compatibility issue and a presentation defect. Installation and link fixes did not all change schema.
+- Evidence: The separate eight-run comparison favored one source-only proposal. The small reading pair supports a concrete recovery route, without establishing owner benefit.
 
 **2. Empirical outcome evidence audit**
 
 - Code and unit-test verification (not outcome evidence): Unit tests, deterministic --check renders and hosted CI show that records validate and views render (C7).
-- Real user, beneficiary or external-evaluator outcome data: None from an independent user, beneficiary or external evaluator; the Auteur cycles are agent-authored by system-aware agents and not independently confirmed (C5, C6).
+- Real user, beneficiary or external-evaluator outcome data: Internal agents recovered decisions and identified stale evidence. No independent owner rating or externally verified feature benefit in these exercises.
 - WARNING: zero real user or outcome observations across recent build cycles. Passing tests do not show that the product works for anyone.
 
 **3. Upstream assumption and reconsider_when audit**
 
-- `stage:67f556aaa28cd207a9a81748` (upstream assumption): **strained** - The roadmap names Auteur feature validation, but the cycles so far measured Sensemaking tooling defects, not Auteur feature outcomes (C2, C5).
-- `stage:8fdc561ba8f3d09b808cefb1` (upstream assumption): **strained** - One continuity record boundary keeps absorbing optional fields and special cases (C1); this change also had to add enrichment aliasing to stop a cascade (C3).
+- `stage:8b19457c41a18238a40eee6c` (upstream assumption): **strained** - The owner still prioritizes Auteur. Current target compatibility and owner benefit await direct verification.
+- `stage:8fdc561ba8f3d09b808cefb1` (upstream assumption): **strained** - One store supports the new projection without extra fields. Older validators reject newer profiles, so interoperability remains a constraint.
 - `stage:cfc758118da710bdfcec5c53` (upstream assumption): **held** - An inspectable source-pinned chain was used on Auteur twice and on this repository; the design's inspectability claim is not contradicted by any record.
 - `stage:0040a69c580c299d4f6b0689` (upstream assumption): **unverified** - The integrated-system definition holds in code, but whether it serves anyone beyond its builders has zero outcome observations (C6).
-- `stage:94c17bc2eddcbe9c028e202e` (revisit trigger): **FIRED** - The owner redirected for missing reasoning: this request asks for completion horizons, adapter-debt checks and diagnostic Adaptive reasoning the brief lacked (C9).
-- `stage:9e082b30f86ca13aee5427bf` (revisit trigger): **held** - Auteur upgraded to f126a72a with skill-compat COMPATIBLE in one pull request; no setup stall is recorded (C4).
-- `stage:5250be246e03fbc468586a16` (revisit trigger): **strained** - Installed-link friction shows the installed tree lacked references the cycles used (C10), and the owner asked when to run cold-start trials (owner request).
-- `stage:d7e2071ea1782d1cd9664c88` (revisit trigger): **held** - The owner did not reverse the sequence; the 2026-12-19 resolution continued Auteur validation after the Adaptive exercise.
-- `stage:c9aadb0164f19bf5c036a167` (revisit trigger): **held** - Auteur installs and runs the packaged Skills (C4), and external reuse is not deprioritized.
+- `stage:6c2002e3f1222d4c8d01ce7a` (revisit trigger): **FIRED** - The owner redirected for missing reasoning: this request asks for completion horizons, adapter-debt checks and diagnostic Adaptive reasoning the brief lacked (C9).
+- `stage:2cc74049dbc43ed23a3aa077` (revisit trigger): **held** - Auteur upgraded to f126a72a with skill-compat COMPATIBLE in one pull request; no setup stall is recorded (C4).
+- `stage:f6d626226dd616ddb43957b4` (revisit trigger): **strained** - Installed-link friction shows the installed tree lacked references the cycles used (C10), and the owner asked when to run cold-start trials (owner request).
+- `stage:4e11e54af0f23efbdeebdd89` (revisit trigger): **held** - The owner did not reverse the sequence; the 2026-12-19 resolution continued Auteur validation after the Adaptive exercise.
+- `stage:3dd17d2e972c41e5825b3406` (revisit trigger): **held** - Auteur installs and runs the packaged Skills (C4), and external reuse is not deprioritized.
 - `stage:e3f69c5d9837bb0593224be4` (revisit trigger): **held** - The single agent controller ran both Auteur cycles; no multi-session orchestration need or runtime authorization is recorded (C12).
 - `stage:1fb2fc3037f3c4e895cd02b6` (revisit trigger): **held** - Auteur installed and ran the CLI and index; no target has failed to install it (C12).
 - `stage:5d265ba215f7dedac6cca5d8` (revisit trigger): **held** - No tenant or isolation boundary forbidding a shared typed store has been recorded on any target (C12).
@@ -72,31 +74,31 @@ the rendering does not include its own enclosing commit ID.
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> verification** - Pause schema work and run the cold-start Auteur trial with an owner rating of the brief.
-  - Fit with owner intent: Answers the owner's request to say when to run cold-start or empirical trials: now.
+- **#1 selected: execute -> verification** - Verify the installed toolchain, then compare the Auteur cold start with plain notes and ask the owner to rate the decision.
+  - Fit with owner intent: Serves the owner-selected Auteur validation priority.
   - Fit with the Product Definition: Tests whether the integrated product serves someone who did not build it.
-  - Verified codebase prerequisites and risks: Needs no new code; setup-skills and skill-compat already work on Auteur (C4).
-  - Why it wins: Wins: it is the only move that produces real outcome observations, of which there are zero (C6).
+  - Verified codebase prerequisites and risks: The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt.
+  - Why it wins: An uncoached comparison tests independent use. More work by experienced agents cannot settle that question.
 - **Alternative 2: execute -> construction** - Continue Auteur Cycle 3 with system-aware agents and keep fixing friction as it appears.
   - Fit with owner intent: Continues the owner-selected Auteur pivot with low cost per cycle.
   - Fit with the Product Definition: Exercises the full chain across another feature.
-  - Verified codebase prerequisites and risks: Auteur state and install exist (C4); its CI baseline is not green, so review must judge outcomes.
+  - Verified codebase prerequisites and risks: The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt.
   - Why it lost: Lost: every friction item so far was tooling (C2) and the agents know the system (C5), so it adds robustness, not outcome evidence.
 - **Alternative 3: return-upstream -> product-architecture** - Stop adding fields and consolidate the continuity profile into a versioned schema first.
   - Fit with owner intent: Protects author control and portability by stabilizing the record contract.
   - Fit with the Product Definition: Strengthens the store half of the integrated product.
   - Verified codebase prerequisites and risks: Needs a migration for f126a72a and ad5a9370 packs including Auteur's; feasible but unproven.
-  - Why it lost: Lost for now: without trial evidence the consolidation would guess which fields matter; it is the guardrail's pivot.
-- **Alternative 4: reconsider-alternative -> development-roadmap** - Formally adopt the deferred cold-start roadmap alternative as the active Stage 5 record.
-  - Fit with owner intent: Would record the owner-visible roadmap change explicitly.
-  - Fit with the Product Definition: Same product test as the selected move.
-  - Verified codebase prerequisites and risks: Its trigger is strained, not fired (C10), so adoption is not yet warranted by its own condition.
-  - Why it lost: Lost: the selected trajectory already gates on the trial inside the current roadmap, so a roadmap swap adds a record without a decision.
+  - Why it lost: Consolidate only after diagnosis identifies record complexity as the blocker. A setup failure alone cannot establish that.
+- **Alternative 4: reconsider-alternative -> development-roadmap** - Move the cold start to a third unfamiliar repository before more Auteur features.
+  - Fit with owner intent: Serves the broader transfer goal but changes the sequence of the owner-selected Auteur work.
+  - Fit with the Product Definition: Tests transfer across repositories as well as independence from coaching on the existing target.
+  - Verified codebase prerequisites and risks: No third repository is commissioned for this trial. Confirm its scope and compatibility first.
+  - Why it lost: This would delay the requested Auteur validation. Revisit after repeatable success on Auteur or an explicit priority change.
 
 **5. Next-cycle stop / pivot guardrail**
 
 - Stop when: The next cycle needs another optional field on the continuity\_v1 profile, or the cold-start agent cannot reach a Stage 1 record from the installed Skills alone.
-- Then: Stop coding and return upstream to Product Architecture to consolidate the record schema before any further feature cycle.
+- Then: Stop coding and return to Product Architecture for diagnosis. Rule out version skew, missing guidance and authority limits before consolidating the schema. Repair the demonstrated cause and repeat with a fresh receiver.
 
 ## Selection inputs
 
@@ -105,7 +107,7 @@ the rendering does not include its own enclosing commit ID.
 - **product-definition** `stage:0040a69c580c299d4f6b0689`: Sensemaking Skills serves owners and coding agents undertaking sustained software work. Its intended product is the integrated system of the portable \`using-sensemaking\` controller and its specialist Skills working together with the ontology-grounded typed semantic knowledge store and its continuity projections: Skills author and consume source-pinned typed records, the local semantic CLI indexes them, and deterministic Markdown views project them. A Skill-only or no-CLI mode is a graceful fallback for a repository that has not adopted the store, not a demotion of the continuity system to an optional supporting surface. The system explicitly comprises two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set (Owner Intent, Product Definition, Product Design, Product Architecture, Development Roadmap) and the Adaptive Stage-Selection Skill Set, which inspects devstate, evidence and reconsider\_when conditions to choose which development stage responsibility is warranted now. The domain is software-first with a retained domain-general cognitive core. The product is not an automatic planner, automatic router, second controller, qualification authority or guarantee of semantic truth.
 - **product-design** `stage:cfc758118da710bdfcec5c53`: A maintainer or coding agent explicitly commissioning the Forward sequence can inspect a compact source-pinned chain and see what the product is, what design and architecture were chosen, which alternatives remain live and what would reopen them, and what the next bounded step is. The product is experienced as an integrated system: the portable Skills work together with the typed semantic store and its deterministic continuity projections, and a target without a CLI or index still uses the Skills directly as a graceful fallback. A later agent can recover the same chain without the conversation, inspect original sources, and correct or stop a stage. Ordinary repository work remains direct source reading and lightweight guidance; the Forward chain is used only for an explicit commission. The experience must also hold for a changed case: a target without a CLI or index uses the portable Skills directly; pending owner intent remains visible rather than settled; a missing source or failed review blocks or qualifies the relevant claim; and a returned or rejected stage leaves its typed alternative and reconsideration trigger intact. The second complementary competency, the Adaptive Stage-Selection Skill Set, uses the same typed records, evidence and reconsider\_when conditions to choose which development stage responsibility is warranted now: continue a Forward stage, execute or verify construction, reconsider a deferred alternative, return upstream, or ask the owner a plain-language question. Stage records remain agent-delegated decisions; the owner can inspect and correct them, but this design does not encode a per-stage owner-ratification gate.
 - **product-architecture** `stage:8fdc561ba8f3d09b808cefb1`: The product is realized as portable Skill text working together with the typed semantic store and its deterministic projections. \`using-sensemaking\` remains the single controller and contract; stage Skills under \`skills/\` produce typed records; authored JSON packs carry source-pinned owner\_intent, forward\_stage, developmental\_state and adaptive\_selection records; the local semantic CLI provides preparation, validation, indexing, query and deterministic render/check operations, including the complete adaptive-context query and the adaptive-render projection; generated docs under \`docs/forward/\`, \`docs/living-owner-intent.md\` and \`docs/adaptive-stage-selection.md\` are projections only. A Skill-only, file-only or no-CLI mode remains a supported fallback to the same contract; it is not the whole product. The Adaptive Stage-Selection Skill Set is realized under the same controller and typed store as a routing contract and typed selection records, without a second controller or automatic router. Direct JSON/file reading and source inspection remain available without the CLI. No second controller, automatic router or isolated per-stage store is introduced.
-- **development-roadmap** `stage:67f556aaa28cd207a9a81748`: The Adaptive Stage-Selection Skill Set is built, packaged and has been exercised prospectively on this repository; the next bounded priority is real product/feature validation on Auteur as external target \#2, using the recorded Auteur operational note and its owner-intent and continuity state; that note is agent-authored evidence and requires independent confirmation before it is treated as verified external evidence. The fixed Forward Logical-Causal Skill Set remains the fixed sequence and is not replaced by Adaptive selection; both remain under the single using-sensemaking controller. Broader external use and comparative qualification follow only after those capabilities are real. Open gaps: neither Skill Set has been independently shown to improve beneficiary work; the Adaptive selection's own quality and efficacy remain unassessed; Auteur has no source-pinned Forward chain in this repository; production-scale and comparative qualification remain unassessed.
+- **development-roadmap** `stage:8b19457c41a18238a40eee6c`: The Adaptive Stage-Selection Skill Set is built, packaged and has been exercised prospectively on this repository; the next bounded priority is real product/feature validation on Auteur as external target \#2, using the recorded Auteur operational note and its owner-intent and continuity state; that note is agent-authored evidence and requires independent confirmation before it is treated as verified external evidence. The fixed Forward Logical-Causal Skill Set remains the fixed sequence and is not replaced by Adaptive selection; both remain under the single using-sensemaking controller. Broader external use and comparative qualification follow only after those capabilities are real. Open gaps: neither Skill Set has been independently shown to improve beneficiary work; the Adaptive selection's own quality and efficacy remain unassessed; Auteur has no source-pinned Forward chain in this repository; production-scale and comparative qualification remain unassessed.
 
 ### Current developmental states
 
@@ -113,8 +115,11 @@ the rendering does not include its own enclosing commit ID.
 - `devstate:dd3a04f6b8839bb7e442477a` — evidence/observed at verification: Two live Forward/Adaptive cycles ran on Auteur, external target \#2. In Cycle 1 (Auteur PR \#864, 667572b7) the packaged Forward chain and three fresh-context reviews selected a bounded Studio-to-Project Chapter 1 bridge. In Cycle 2 (Auteur PR \#865, 96b8ec46) the bridge was built; an independent review blocked it on real defects, the repair passed a second review, and Adaptive \#2 selected verification. Auteur hosted CI was not green: five pre-existing baseline issues were reported.
 - `devstate:4d730236f7c925a6251978c8` — evidence/verified at verification: Auteur, as external target repository \#2, recorded 14 source-pinned owner\_intent records and a proposed-to-verified continuity state from MISSION.md; the packaged Skill and CLI built, queried and projected them with an empty ratification queue.
 - `devstate:b3d469c3de20f90bea6835bf` — risk/verified at verification: Continuity projection now uses an opt-in complete continuity-context query that returns the full continuity record and relation set beyond the generic 250-record envelope.
+- `devstate:211beee61299abc5243a51ef` — evidence/observed at verification: An earlier reader missed the optional-field stop and repeated generic categories. The revised brief reader recovered three concrete competitors and both stop triggers.
+- `devstate:c7d318aacbfdd677dc595310` — evidence/reviewed at review: Independent review retained the integrated product and Auteur priority. It distinguished a third-repository transfer trial from an Auteur cold start and challenged zero-cost feedback and premature consolidation.
 - `devstate:b65a9e868636165c069919e7` — capability/reviewed at review: The Forward development roadmap is established at this revision for the next bounded sequence after the Adaptive Stage-Selection Skill Set was built and exercised: perform real product/feature validation on Auteur as external target \#2. The fixed Forward chain and the Adaptive selector are two complementary competencies under one controller. Auteur validation has not been performed; beneficiary value, independent confirmation and broader qualification remain open.
 - `devstate:28f1a9d69cf461efebfdafa7` — evidence/reviewed at review: Fresh-context adversarial and architectural review, paired with Steward source checks, of the corrected Forward chain and the first prospective Adaptive Stage-Selection exercise at commit cfdef112. The reviewer confirmed the Adaptive disposition execute/verification toward Auteur validation as substantively grounded and found no Owner Confirmation required. It found and the producer remediated blocking issues: stale current records describing Adaptive as absent were superseded through the Forward stages and findings; the capability record was corrected to observed standing with a consistent effect and claim ceiling; the Adaptive projection and committed-projection test were added, and SKILL.md corrected; the erroneous 'authorizes more than' evidence sentence was corrected in a new evidence file. At re-review the reviewer confirmed every prior blocking finding resolved, verified all 97 source pins across the 17 new records and their reference, derived\_from, transitions\_to and supersedes edges, and found no new material issue. Residual limits: this is one internal prospective exercise; selection quality, efficacy, Forward benefit, Auteur validation, longitudinal return and qualification remain unassessed; hosted CI checks are an external observation; the Auteur note is agent-authored evidence; the reviewer is a separate agent context, not a human or independent qualification authority.
+- `devstate:3199ca1f384351d3df9bc9f8` — evidence/reviewed at review: Stages 2–5 retain the integrated product and Auteur priority. The recorded installation predates the new profiles. Installation fixes also contradict the claim that every friction item added a schema exception.
 - `devstate:9df7ba4f32c5b4e140df71bb` — capability/observed at verification: The fixed Forward Logical-Causal Skill Set and the owner-committed Adaptive Stage-Selection Skill Set are both operational at this revision: Stages 1-5 retain their specialist Skills and typed forward\_stage records with derived\_from causal edges and deterministic stage views; the Adaptive Skill Set adds adaptive\_selection records with five typed dispositions, source-pinned evidence and reconsider\_when triggers, a complete adaptive-context query and a deterministic adaptive-render projection, packaged under using-sensemaking with tests. The earlier 'Adaptive stage selection remains out of scope' gap is closed at the mechanism level. The first prospective exercise, its superseding record and the fresh-context review are recorded separately; no effectiveness, Auteur validation, independent qualification or beneficiary value is established.
 - `devstate:3d38dcea1db7eb55731d8648` — capability/reviewed at review: Owner review confirmed six recorded owner-intent ratifications; the generated living owner-intent view remains a projection of indexed typed records.
 - `devstate:4f01ff47224ec814bc5bb2fc` — evidence/reviewed at review: Fresh-context substantive review of the Stage 5 multi-horizon completion roadmap and the diagnostic Adaptive selection: PASS\_WITH\_FINDINGS; the material enrichment-rule finding and two minor findings were resolved before merge.
@@ -155,20 +160,20 @@ the rendering does not include its own enclosing commit ID.
 - `stage:e3f69c5d9837bb0593224be4` — product-architecture/deferred: Add a separate workflow/routing runtime while keeping using-sensemaking as the public entrypoint; that runtime would execute and select stages automatically.
   - Targets: stage:8fdc561ba8f3d09b808cefb1
   - Reconsider when: A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary.
-- `stage:5250be246e03fbc468586a16` — development-roadmap/deferred: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
-  - Targets: stage:b3efc073effc33ae7e4d7501
+- `stage:f6d626226dd616ddb43957b4` — development-roadmap/deferred: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
+  - Targets: stage:8b19457c41a18238a40eee6c
   - Reconsider when: A multi-feature Auteur cycle's PR or review cites Sensemaking-internal docs or history that an installed Skill tree does not contain, or the owner asks for transfer evidence before more Auteur depth.
-- `stage:9e082b30f86ca13aee5427bf` — development-roadmap/deferred: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
-  - Targets: stage:b3efc073effc33ae7e4d7501
+- `stage:2cc74049dbc43ed23a3aa077` — development-roadmap/deferred: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
+  - Targets: stage:8b19457c41a18238a40eee6c
   - Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
-- `stage:94c17bc2eddcbe9c028e202e` — development-roadmap/deferred: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
-  - Targets: stage:b3efc073effc33ae7e4d7501
+- `stage:6c2002e3f1222d4c8d01ce7a` — development-roadmap/deferred: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
+  - Targets: stage:8b19457c41a18238a40eee6c
   - Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
-- `stage:d7e2071ea1782d1cd9664c88` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
-  - Targets: stage:b3efc073effc33ae7e4d7501
+- `stage:4e11e54af0f23efbdeebdd89` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
+  - Targets: stage:8b19457c41a18238a40eee6c
   - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
-- `stage:c9aadb0164f19bf5c036a167` — development-roadmap/rejected: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
-  - Targets: stage:b3efc073effc33ae7e4d7501
+- `stage:3dd17d2e972c41e5825b3406` — development-roadmap/rejected: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
+  - Targets: stage:8b19457c41a18238a40eee6c
   - Reconsider when: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
 ### Pending owner questions
@@ -271,6 +276,26 @@ No indexed pending owner question.
   - `src/sensemaking_skills/cli.py` line 674, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
     (SHA-256: `59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d`)
     — @cli.command(name="skill-compat")
+
+### next-warranted-responsibility
+
+- Record: `adaptive:bdadf50f537805b4b3895bb3`
+- Disposition: **execute**; target: **verification**; standing: **selected**
+- Statement: Pause new continuity schema and run an empirical outcome trial: an agent without Sensemaking history runs Stage 1-5 and one Adaptive selection on Auteur's next feature from the installed Skills alone, and the owner rates the brief.
+- Alternative: none
+- Consumes: stage:67f556aaa28cd207a9a81748, stage:5250be246e03fbc468586a16, stage:0040a69c580c299d4f6b0689
+- Reconsider when: Reconsider when the cold-start trial completes (then record its outcome observations), when it fails because record-shape complexity rather than guidance blocks the agent (then return upstream to Product Architecture), or when the owner names a different milestone.
+- Previous: adaptive:6a25c0b7e9d23e13507cd3e8
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md` line 46, immutable file at target revision
+    (SHA-256: `345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e`)
+    — J2. The next cycle should stop adding continuity schema
+  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md` line 28, immutable file at target revision
+    (SHA-256: `345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e`)
+    — C6. Recorded real-outcome data: zero observations
+  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md` line 44, immutable file at target revision
+    (SHA-256: `345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e`)
+    — J1. Verdict: mixed.
 
 ### next-warranted-responsibility
 

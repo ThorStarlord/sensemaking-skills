@@ -191,7 +191,14 @@ sensemaking-skills semantic owner-brief-render --db "$DB" --repository "$ID" \
   --target-ref "$NEW_REF" --output docs/owner-decision-brief.md --check
 ```
 
-It shows the rationale of every option that has one, a Stage 2 divergence check,
+When an Adaptive selection exists, lead with the recorded recommendation,
+its evidence limits and the condition for reconsidering it. Test the handoff
+against a changed case. If the next step succeeds without triggering a stop,
+can the receiver still identify what to revisit? Keep actual competing moves
+distinct even when their dispositions match. Trace each option to its own
+record. A recommendation is neither owner ratification nor permission to act.
+
+The full brief shows the rationale of every option that has one, a Stage 2 divergence check,
 and the reasoned #1 recommendation. It has five sections: upstream stage choices (Stages 1-4), all explored options
 with what each gives, why the chosen option wins and when to revisit, the Stage 5
 roadmap with non-goals, verification results and limits, and the multi-horizon completion
