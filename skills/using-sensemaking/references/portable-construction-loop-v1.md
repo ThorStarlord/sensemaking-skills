@@ -461,6 +461,10 @@ established by this projection.
 
 ## 4. RECONCILE: keep only knowledge that improves later decisions
 
+Reconcile the actual environment too. Verify the receiving revision and any
+live service. Retire owned scratch safely or identify the remaining dependency
+using [environment stewardship](development-environment-stewardship.md).
+
 - Distinguish implementation, review, validation, observed correctness,
   genuine user benefit and authoritative closure; one does not prove another.
 - When current work changes a **non-derivable, consequential** decision,

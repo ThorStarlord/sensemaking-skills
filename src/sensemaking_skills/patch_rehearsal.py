@@ -12,6 +12,7 @@ import hashlib
 import os
 import re
 import subprocess
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Callable
 
@@ -54,7 +55,7 @@ from .semantic_architecture.source_access import (
     validate_workspace_ref as _validate_ref_text,
 )
 from .workspace_knowledge import (
-    _read_rehearsal_claim_records, _repository_label, run_workspace_query, run_workspace_review_context,
+    _cache_paths, _read_rehearsal_claim_records, _repository_label, run_workspace_query, run_workspace_review_context,
 )
 
 _MAX_PATCH_BYTES = 256 * 1024
@@ -71,6 +72,24 @@ _LIMITS = (
     "The temporary worktree and derived cache are disposable, not a security sandbox. No target code or tests are executed.",
     "No change is applied to the active checkout and no decision, action or publication is authorized.",
 )
+
+
+@contextmanager
+def _rehearsal_checkout(root: Path, sha: str, disposable: set[str]):
+    """Own the BASE database for this rehearsal, leaving unrelated siblings intact."""
+    with temporary_commit_checkout(root, sha, disposable_paths=disposable) as checkout:
+        index = checkout.parent / "rehearsal-index"
+        clone, database = _cache_paths(checkout, index, sha)
+        try:
+            yield checkout
+        finally:
+            # Leave any unexpected siblings for the outer context to report.
+            try:
+                database.unlink(missing_ok=True)
+                clone.rmdir()
+                index.rmdir()
+            except OSError:
+                pass
 
 
 def _require_unredirected_git_environment() -> None:
@@ -750,7 +769,7 @@ def _rehearse_knowledge_partition(
     try:
         raw = _staged_text_patch(full_checkout, sha, paths)
         result["partition_patch_sha256"] = hashlib.sha256(raw).hexdigest()
-        with temporary_commit_checkout(root, sha) as checkout:
+        with _rehearsal_checkout(root, sha, set(paths)) as checkout:
             checkout, tracked = verified_tracked_sources(checkout, sha)
             selected, added = _patch_paths(
                 checkout, raw, tracked, sha,
@@ -941,7 +960,8 @@ def rehearse_patch(
     sha = _resolve_commit(root, ref)
     label, label_source = _repository_label(root, None)
     patch = _read_patch(Path(patch_file).expanduser())
-    with temporary_commit_checkout(root, sha) as checkout:
+    disposable: set[str] = set()
+    with _rehearsal_checkout(root, sha, disposable) as checkout:
         checkout, tracked = verified_tracked_sources(checkout, sha)
         paths, added = _patch_paths(
             checkout, patch, tracked, sha, knowledge_proposal=selected_pack,
@@ -992,6 +1012,7 @@ def rehearse_patch(
                 direct_base_inventories = _build_direct_reference_set_on_clean_checkout(
                     checkout, sha, existing_focuses, limit=limit,
                 )
+        disposable.update(paths)
         _apply_git(checkout, patch, *apply_options)
         changes = changed_paths_since_indexed_ref(checkout, sha)
         if changes["paths"] != frozenset(paths) or changes["untracked"]:

@@ -27,7 +27,7 @@ from .committed_source import (
 )
 
 from .worktree_context import (
-    GitReadError, _configured_external_filters, guarded_git_text, inspect_worktree_context,
+    GitReadError, _configured_external_filters, guarded_git_text, hidden_index_flag_paths, inspect_worktree_context,
 )
 
 
@@ -501,9 +501,13 @@ def _filtered_paths(checkout: Path) -> list[str]:
 
 
 @contextmanager
-def temporary_commit_checkout(repo_root: str | Path, target_ref: str) -> Iterator[Path]:
+def temporary_commit_checkout(
+    repo_root: str | Path, target_ref: str, *, disposable_paths: set[str] | None = None,
+) -> Iterator[Path]:
     """Yield a clean detached worktree of target_ref outside repo_root, then remove it.
 
+    Exclusive scratch writers may declare their exact repository-relative outputs
+    before writing. Unexpected changes or failed inspection preserve the checkout.
     The worktree shares the repository's object store, so any local commit can be
     indexed while the active checkout is dirty or at another revision. Only the
     committed tree is checked out; the active working tree is never read. The
@@ -542,37 +546,44 @@ def temporary_commit_checkout(repo_root: str | Path, target_ref: str) -> Iterato
         # The operation's own failure is never replaced by a cleanup failure; the cleanup
         # failure is attached to it as a note. A failed add may still have left a registration
         # and a directory, so removal is always attempted.
-        residue = _release_temporary_checkout(root, checkout, parent)
+        residue = _release_temporary_checkout(root, checkout, parent, target_ref, disposable_paths)
         if residue is not None:
             exc.add_note(f"temporary checkout cleanup also failed: {residue}")
         raise
-    residue = _release_temporary_checkout(root, checkout, parent)
+    residue = _release_temporary_checkout(root, checkout, parent, target_ref, disposable_paths)
     if residue is not None:
         warnings.warn(f"temporary checkout cleanup failed: {residue}", RuntimeWarning, stacklevel=2)
 
 
-def _release_temporary_checkout(root: Path, checkout: Path, parent: Path) -> str | None:
-    """Remove only this operation's temporary worktree and directory; report what remains.
-
-    A failed removal is residue only while Git still lists the checkout as a worktree, so a
-    failed add that left a directory but no registration is not reported. No repository-wide
-    prune runs here, because it could drop other worktrees' entries.
-    Returns None when nothing remains, otherwise a description for the caller to surface.
-    """
-    removal_error: str | None = None
+def _release_temporary_checkout(
+    root: Path, checkout: Path, parent: Path, target_ref: str, disposable_paths: set[str] | None,
+) -> str | None:
+    """Retire our private checkout only. Never bypass Git refusal by deleting its parent."""
     try:
-        _git(root, "worktree", "remove", "--force", str(checkout))
-    except ValueError as exc:
-        removal_error = str(exc)
-    shutil.rmtree(parent, ignore_errors=True)
-    problems: list[str] = []
-    if parent.exists():
-        problems.append(f"temporary directory remains at {parent}")
-    if removal_error is not None and _listed_as_worktree(root, checkout):
-        problems.append(f"git worktree remove failed for {checkout}: {removal_error}")
-        problems.append("worktree metadata may remain; after the directory is gone, "
-                        "'git worktree prune' removes stale entries")
-    return "; ".join(problems) or None
+        if checkout.exists() or _listed_as_worktree(root, checkout):
+            if checkout.is_symlink() or checkout.resolve() != checkout:
+                return f"changed checkout path preserved at {checkout}"
+            if hidden_index_flag_paths(checkout):
+                return f"hidden index entries preserved at {checkout}"
+            head = guarded_git_text(checkout, "rev-parse", "--abbrev-ref", "HEAD").strip()
+            if head != "HEAD" or guarded_git_text(checkout, "rev-parse", "HEAD").strip() != target_ref:
+                return f"changed revision or branch preserved at {checkout}"
+            # Include ignored files. Disable rename detection so each record owns one path.
+            status = guarded_git_text(
+                checkout, "status", "--porcelain=v1", "-z", "--no-renames",
+                "--ignored=matching", "--untracked-files=all", "--ignore-submodules=none",
+            )
+            changed = {entry[3:] for entry in status.split("\0") if entry}
+            if changed - (disposable_paths or set()):
+                return f"unexpected changes preserved at {checkout}"
+            # Only declared patch overlays require force. Git still refuses locked trees.
+            force = ["--force"] if changed else []
+            guarded_git_text(root, "worktree", "remove", *force, str(checkout))
+        (parent / "no-hooks").rmdir()
+        parent.rmdir()
+    except (ValueError, OSError) as exc:
+        return f"inspect {checkout} and its parent before retrying cleanup: {exc}"
+    return None
 
 
 def _listed_as_worktree(root: Path, checkout: Path) -> bool:

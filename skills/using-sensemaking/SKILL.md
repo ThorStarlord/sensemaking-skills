@@ -11,6 +11,10 @@ You own the control loop. This Skill is the single entrypoint ([ADR 0034](https:
 
 ## Core rules
 
+- **Environment:** prefer the existing checkout for sequential work. Before
+  adding isolation or retiring resources, apply [environment stewardship](references/development-environment-stewardship.md).
+  Preserve valuable state and verify cleanup or transfer unresolved ownership.
+
 - **Uncertainty:** resolve the nearest unresolved decision-changing uncertainty first (section 4).
 - **Value:** among warranted, authorized actions prefer the most product value with enough evidence at acceptable cost; assurance bounds action, not value.
 - **Relation:** "no X", "nothing reads Z" are product claims. A graph miss is `ABSENT_FROM_GRAPH`, not absence; a recorded relation or behavior holds only as far as its sources show. Before a recommendation, correction or escalation rests on one, run RELATE ([`relational-reconciliation.md`](../repository-semantic-steward/references/relational-reconciliation.md)); it informs, not decides.

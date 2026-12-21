@@ -68,6 +68,9 @@ other coding-agent harnesses or target repositories.
 
 ## Current operating discipline
 
+Follow [environment stewardship](AGENTS.md#current-construction-orientation)
+for checkout choice, service ownership and cleanup across sessions.
+
 For the present owner-endorsed **Value-Directed Continuous Construction**
 approach, see `docs/value-directed-continuous-construction.md`. Use the current
 product definition and Level-3 compass, combine Architect + Builder judgment,

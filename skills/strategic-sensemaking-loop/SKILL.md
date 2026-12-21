@@ -100,6 +100,11 @@ or a genuine stop boundary is reached.
 
 ## 1. Reconstruct the current episode before invoking another Skill
 
+Recheck any retained checkout, process and data target against the handoff
+before allocating replacements. Retire owned resources when their purpose ends.
+On interruption or transfer, carry only unresolved locations, purpose, owner,
+blocker and next safe action in the existing continuation.
+
 Inspect the smallest sufficient set of current sources:
 
 - the user's current request and explicit authority;

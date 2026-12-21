@@ -22,6 +22,11 @@ Do not substitute a new design instrument or its successful test for the benefic
 
 ## Five dimensions of continuity
 
+Apply [environment stewardship](development-environment-stewardship.md) across
+horizons. Keep the primary workspace usable between increments. Reconsider
+temporary resources on resumption, integration and abandonment. Preserve
+valuable state and transfer the next safe action for any unresolved resource.
+
 | Dimension | Decision-time question |
 | --- | --- |
 | Directional | Does the selected work serve governing purpose and remain worthwhile under changed conditions? |

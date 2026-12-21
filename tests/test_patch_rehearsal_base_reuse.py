@@ -81,7 +81,7 @@ def test_actual_rehearsal_reuses_clean_base_for_unchanged_contract_consumers(tmp
 def test_clean_reuse_refuses_dirty_checkout_and_preserves_standalone_route(tmp_path):
     repo, ref = _base(tmp_path)
     focuses = [("api.py", "first"), ("other.py", "second")]
-    with source_access.temporary_commit_checkout(repo, ref) as checkout:
+    with source_access.temporary_commit_checkout(repo, ref, disposable_paths={"consumer.py"}) as checkout:
         reused = _build_direct_reference_set_on_clean_checkout(checkout, ref, focuses, limit=2)
         (checkout / "consumer.py").write_text("pass\n", encoding="utf-8")
         with pytest.raises(ValueError, match="dirty or untracked worktree"):

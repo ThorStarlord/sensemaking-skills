@@ -45,6 +45,11 @@ External experiment execution remains separately authorized.
 
 ## Efficiency objective
 
+Isolate variables that could invalidate the comparison. Prefer fixtures or
+flags when sufficient. Account for shared caches, ports and writable data,
+the cost of extra environments and their retirement after evidence capture.
+Design authority alone does not authorize starting services or deleting data.
+
 Optimize **decision-relevant information per total experiment cost**, subject to
 sufficient evidentiary rigor. Require **decision discrimination**: material result
 classes should lead to meaningfully different decision effects, or the warrant should

@@ -138,7 +138,7 @@ def construct_knowledge_intervention(
 
     inputs = []
     added = set()
-    with temporary_commit_checkout(root, sha) as checkout:
+    with temporary_commit_checkout(root, sha, disposable_paths=set(paths)) as checkout:
         checkout, tracked = verified_tracked_sources(checkout, sha)
         _check_candidate_filters(checkout, paths)
         # Establish all BASE operands and path safety before writing any bytes.
@@ -191,7 +191,10 @@ def construct_knowledge_intervention(
             if len(packs) > 1 else
             {"knowledge_proposal" if packs[0] in added else "knowledge_update": packs[0]}
         )
-        rehearsal = rehearse_patch(repo=root, ref=sha, patch_file=scratch, limit=limit, **args)
+        try:
+            rehearsal = rehearse_patch(repo=root, ref=sha, patch_file=scratch, limit=limit, **args)
+        finally:
+            scratch.unlink(missing_ok=True)
         actual = {row["path"]: row for row in rehearsal["files"]}
         if (rehearsal["base_ref"] != sha or set(actual) != set(paths)
                 or rehearsal["patch_sha256"] != hashlib.sha256(patch).hexdigest()
@@ -236,7 +239,7 @@ def _verified_component_overlay(
     expected: dict[str, dict], capture: tuple[str, ...] = (),
 ):
     """Re-materialize exact independently rehearsed bytes in a disposable index."""
-    with temporary_commit_checkout(root, sha) as checkout:
+    with temporary_commit_checkout(root, sha, disposable_paths=set(expected)) as checkout:
         checkout, tracked = verified_tracked_sources(checkout, sha)
         options = dict(mode)
         update = options.pop("knowledge_update", None)
