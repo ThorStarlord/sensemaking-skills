@@ -25,9 +25,9 @@ PACK_DIR = ".sensemaking/knowledge/"
 STATUSES = (
     "source_missing",     # a cited path no longer exists
     "anchor_lost",        # the quoted text or cited line no longer appears in the file
-    "source_changed",     # the file changed and the record cites no passage to check
+    "source_changed",     # the file changed and no cited passage settles whether it matters
     "not_assessed",       # at least one citation could not be compared
-    "anchor_intact",      # files changed, but every cited passage is still present
+    "anchor_intact",      # every cited passage is still present; its file may have changed
     "unchanged",          # every cited file has the same bytes
 )
 REREAD_FIRST = STATUSES[:2]
@@ -38,7 +38,7 @@ LIMITS = [
     "and changed evidence does not refute it.",
     "Changes to files a record does not cite are invisible here.",
     "Only claims are checked; citations on relations between records are not.",
-    "Editing or moving a record resets the baseline its plain file citations are compared with.",
+    "Editing, moving or restoring a record resets the baseline its plain file citations are compared with.",
 ]
 
 
@@ -74,16 +74,32 @@ def _records(raw: bytes) -> dict[str, dict]:
     claims = data["claims"] if isinstance(data, dict) and isinstance(data.get("claims"), list) else None
     if claims is None or any(not isinstance(c, dict) or not isinstance(c.get("id"), str) for c in claims):
         raise ValueError("not an authored knowledge pack")
-    return {claim["id"]: claim for claim in claims}
+    records = {claim["id"]: claim for claim in claims}
+    if len(records) != len(claims):
+        raise ValueError("duplicate claim IDs")
+    return records
+
+
+def _profile(claim: dict) -> dict | None:
+    attributes = claim.get("attributes") or {}
+    profile = attributes.get(PROFILE) if isinstance(attributes, dict) else None
+    return profile if isinstance(profile, dict) else None
 
 
 def _superseded(claims: dict[str, dict], relations: list) -> set[str]:
-    old = {r.get("object") for r in relations if isinstance(r, dict) and r.get("predicate") == "supersedes"}
+    old = {r["object"] for r in relations if isinstance(r, dict)
+           and r.get("predicate") == "supersedes" and isinstance(r.get("object"), str)}
     for claim in claims.values():
-        profile = (claim.get("attributes") or {}).get(PROFILE)
-        if isinstance(profile, dict):
-            old |= {profile.get("previous_state"), profile.get("revises")}
-    return old & claims.keys()
+        profile = _profile(claim) or {}
+        old |= {v for v in (profile.get("previous_state"), profile.get("revises")) if isinstance(v, str)}
+    return {identifier for identifier in claims if identifier in old}
+
+
+def _comparable(path: object) -> bool:
+    """A literal repository path Git can look up; a bad one must not abort the whole check."""
+    if not isinstance(path, str) or any(part in ("", ".", "..") for part in path.split("/")):
+        return False
+    return "\\" not in path and not any(ord(ch) < 32 or 0xD800 <= ord(ch) <= 0xDFFF for ch in path)
 
 
 def _squash(text: str) -> str:
@@ -94,11 +110,15 @@ def _citations(claim: dict) -> list[dict]:
     """Every citation as {path, anchor?, revision?, line?}; anchor is text known at authoring."""
     attributes = claim.get("attributes") or {}
     cited: list[dict] = []
+    if not isinstance(attributes, dict):
+        raise TypeError("attributes must be an object")
     profile = attributes.get(PROFILE)
     pinned: set[tuple[str, int]] = set()
     if isinstance(profile, dict):
         for pin in profile.get("sources", []):
-            cited.append({"path": pin["path"], "anchor": pin["quote"]})
+            if not isinstance(pin["quote"], str):
+                raise TypeError("a pinned quote must be text")
+            cited.append({"path": pin["path"], "anchor": pin["quote"], "revision": pin.get("revision")})
             pinned.add((pin["path"], pin["line"]))
     for ref in claim.get("evidence_refs") or []:
         git_ref, line_ref = _GIT_REF.fullmatch(ref), _LINE_REF.fullmatch(ref)
@@ -125,15 +145,19 @@ def _baselines(root: Path, sha: str, packs: list[str]) -> tuple[dict, dict, dict
     """Current records per pack and the commit that last gave each its content.
 
     Follows every parent that already holds an identical record, so merges do not
-    move a baseline. A baseline at the edge of a shallow clone is None (unknown).
+    move a baseline; if branches wrote it separately, the earliest listed wins.
+    A baseline is None (unknown) at the edge of a shallow clone, or where an
+    earlier version of the pack cannot be read.
     """
     shallow = _git(root, "rev-parse", "--is-shallow-repository").strip() != b"false"
     parents: dict[str, list[str]] = {}
-    log = _git(root, "--no-replace-objects", "log", "--parents", "--format=%H %P", sha, "--", PACK_DIR)
+    log = _git(root, "--no-replace-objects", "log", "--no-show-signature", "--topo-order",
+               "--parents", "--format=%H %P", sha, "--", PACK_DIR)
     for line in log.decode("ascii").splitlines():
         commit, *rest = line.split()
         parents[commit] = rest
     head = next(iter(parents), None)
+    order = {commit: index for index, commit in enumerate(parents)}
     listing = _batch(root, [f"{c}:{p}" for c in parents for p in packs], contents=False)
     blob = {key: value[0] for key, value in listing.items() if value and value[1] == "blob"}
     loaded = _batch(root, sorted(set(blob.values())), contents=True)
@@ -154,14 +178,18 @@ def _baselines(root: Path, sha: str, packs: list[str]) -> tuple[dict, dict, dict
             continue
         current[pack] = parsed[oid]
         for identifier, record in parsed[oid].items():
-            commit = head
-            while True:
-                step = next((p for p in parents.get(commit, []) if parsed.get(
-                    blob.get(f"{p}:{pack}", ""), {}).get(identifier) == record), None)
-                if step is None:
-                    break
-                commit = step
-            baseline[pack, identifier] = None if shallow and not parents.get(commit) else commit
+            pending, visited, origins, unknown = [head], {head}, [], False
+            while pending:
+                commit = pending.pop()
+                before = {p: blob.get(f"{p}:{pack}", "") for p in parents.get(commit, [])}
+                same = [p for p, old in before.items() if parsed.get(old, {}).get(identifier) == record]
+                if not same:
+                    origins.append(commit)
+                    unknown |= any(old in invalid for old in before.values())
+                    unknown |= shallow and not before
+                pending += [p for p in same if p not in visited]
+                visited.update(same)
+            baseline[pack, identifier] = None if unknown else max(origins, key=order.__getitem__)
     return current, baseline, unreadable
 
 
@@ -180,10 +208,12 @@ def recheck_evidence(repo: Path, ref: str = "HEAD", *, paths: tuple[str, ...] = 
     if history_has_graft_override(root):
         raise ValueError("evidence recheck needs original history; remove the Git graft override")
     sha = resolve_workspace_commit(root, ref, literal_objects=True)
-    listed = _git(root, "--no-replace-objects", "ls-tree", "-z", "--name-only", sha, "--", PACK_DIR)
+    listed = _git(root, "--no-replace-objects", "ls-tree", "-r", "-z", "--name-only", sha, "--", PACK_DIR)
     packs = [p for p in listed.decode("utf-8", "surrogateescape").split("\0") if p.endswith(".json")]
-    packs = [p for p in packs if "\n" not in p]
+    odd = [p for p in packs if not _comparable(p)]
+    packs = [p for p in packs if _comparable(p)]
     current, baseline, unreadable = _baselines(root, sha, packs) if packs else ({}, {}, {})
+    unreadable.update({ascii(p): "unsupported pack path" for p in odd})
 
     every = {i: r for records in current.values() for i, r in records.items()}
     relations: list = []
@@ -204,13 +234,10 @@ def recheck_evidence(repo: Path, ref: str = "HEAD", *, paths: tuple[str, ...] = 
             if not paths or any(c["path"] in paths for c in cited):
                 rows.append((pack, identifier, record, baseline[pack, identifier], cited))
 
-    def safe(path: str | None) -> bool:
-        return isinstance(path, str) and bool(path) and "\n" not in path and "\0" not in path
-
     wanted: set[str] = set()
     for _, _, _, base, cited in rows:
         for c in cited:
-            if safe(c["path"]):
+            if _comparable(c["path"]):
                 c["old"] = c.get("revision") or base
                 wanted.add(f"{sha}:{c['path']}")
                 if c["old"]:
@@ -222,7 +249,7 @@ def recheck_evidence(repo: Path, ref: str = "HEAD", *, paths: tuple[str, ...] = 
         return entry[0] if entry and entry[1] == "blob" else None
 
     needed = {
-        o for _, _, _, _, cited in rows for c in cited if safe(c["path"]) and ("anchor" in c or "line" in c)
+        o for _, _, _, _, cited in rows for c in cited if _comparable(c["path"]) and ("anchor" in c or "line" in c)
         for o in (oid(sha, c["path"]), oid(c["old"], c["path"])) if o
     }
     text = {o: e[2].decode("utf-8", "replace").replace("\r\n", "\n")
@@ -230,9 +257,11 @@ def recheck_evidence(repo: Path, ref: str = "HEAD", *, paths: tuple[str, ...] = 
 
     def assess(c: dict) -> dict:
         path = c["path"]
-        if not safe(path):
+        if not _comparable(path):
             return {"source": c.get("reference") or ascii(path), "status": "not_assessed",
                     "reason": "not a local file citation"}
+        if (entry := objects.get(f"{sha}:{path}")) and entry[1] != "blob":
+            return {"source": path, "status": "not_assessed", "reason": "not a regular file"}
         row: dict[str, Any] = {"source": path}
         now, old = oid(sha, path), oid(c["old"], path)
         if now is None:
@@ -243,19 +272,30 @@ def recheck_evidence(repo: Path, ref: str = "HEAD", *, paths: tuple[str, ...] = 
                 reason = ("record history is outside this shallow clone" if c["old"] is None
                           else "source or revision unavailable where the record was written")
                 return {**row, "status": "not_assessed", "reason": reason}
+            lines = text[old].split("\n") if "line" in c else []
+            if "line" in c and not 0 < c["line"] <= len(lines):
+                return {**row, "status": "not_assessed", "reason": f"line {c['line']} did not exist"}
             if now == old:
                 return {**row, "status": "unchanged"}
             if "line" in c:
-                lines = text[old].split("\n")
-                line = _squash(lines[c["line"] - 1]) if 0 < c["line"] <= len(lines) else ""
+                line = _squash(lines[c["line"] - 1])
                 # A blank or punctuation-only line identifies nothing; compare the file instead.
                 anchor = line if sum(ch.isalnum() for ch in line) >= 8 else None
             if anchor is None:
                 return {**row, "status": "source_changed"}
-            kept = anchor in {_squash(x) for x in text[now].split("\n")}
+            copies = [_squash(x) for x in text[now].split("\n")].count(anchor)
+            if 0 < copies < [_squash(x) for x in lines].count(anchor):
+                return {**row, "status": "source_changed",
+                        "reason": "one of several identical lines is gone; it may be the cited one"}
+            kept = copies > 0
         else:
             # Re-wrapping a paragraph is not a change to what it says.
-            kept = _squash(anchor) in _squash(text[now])
+            quote, whole = _squash(anchor), _squash(text[now])
+            kept = quote in whole
+            edges = (r"(?<!\w)" if quote[:1].isalnum() else "", r"(?!\w)" if quote[-1:].isalnum() else "")
+            if kept and now != old and not re.search(edges[0] + re.escape(quote) + edges[1], whole):
+                return {**row, "status": "source_changed",
+                        "reason": "the quoted text now appears only inside a longer word or number"}
             if kept and now == old:
                 return {**row, "status": "unchanged"}
         if kept:
@@ -264,6 +304,9 @@ def recheck_evidence(repo: Path, ref: str = "HEAD", *, paths: tuple[str, ...] = 
         nearest = _nearest(anchor, text[now])
         return {**row, "nearest_current_line": nearest} if nearest else row
 
+    cited_paths = {c["path"] for _, _, _, _, cited in rows for c in cited}
+    uncited = [p for p in dict.fromkeys(paths) if p not in cited_paths]
+    in_tree = _batch(root, [f"{sha}:{p}" for p in uncited if _comparable(p)], contents=False)
     totals = dict.fromkeys(STATUSES, 0)
     results = []
     for pack, identifier, record, base, cited in rows:
@@ -278,6 +321,8 @@ def recheck_evidence(repo: Path, ref: str = "HEAD", *, paths: tuple[str, ...] = 
     results.sort(key=lambda r: (STATUSES.index(r["status"]), r["id"]))
     return {
         "code": "KNOWLEDGE_EVIDENCE_RECHECKED", "ref": sha, "paths": list(paths),
+        "paths_cited_by_no_record": {
+            p: "FILE_EXISTS" if in_tree.get(f"{sha}:{p}") else "NOT_FOUND_AT_REF" for p in uncited},
         "records_checked": len(results), "superseded_records_skipped": len(superseded),
         "totals": totals, "records": results, "unreadable": unreadable, "limits": LIMITS,
         "semantic_truth_established": False, "action_authorized": False,
@@ -309,6 +354,9 @@ def render_recheck(payload: dict[str, Any]) -> str:
                 lines.append(f"      now, nearest: {_plain(source['nearest_current_line'], 160)}")
     if payload.get("records_omitted"):
         lines += ["", f"{payload['records_omitted']} more records not listed. {payload['omitted_hint']}"]
+    for path, state in payload["paths_cited_by_no_record"].items():
+        note = "" if state == "FILE_EXISTS" else " (no such path at this revision; check the spelling)"
+        lines.append(f"No current record cites {_plain(path)}{note}")
     for where, reason in payload["unreadable"].items():
         lines.append(f"NOT READ {_plain(where)}: {_plain(reason)}")
     lines += ["", "Reread the source before relying on a listed record. " + " ".join(payload["limits"])]

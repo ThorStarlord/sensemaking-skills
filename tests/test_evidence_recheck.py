@@ -159,6 +159,38 @@ def test_cli_lists_what_to_reread_and_narrows_to_a_path(repo):
     assert len(payload["records"]) == 1 and payload["records_omitted"] == 2
 
 
+def test_never_reports_a_doubtful_passage_as_present(repo):
+    twice = "def f():\n    return default_value\n\ndef g():\n    return default_value\n"
+    quote = claim("observation:quote")
+    quote["attributes"] = {"continuity_v1": {"sources": [{"path": "notes.md", "quote": "limit = 40", "line": 1}]}}
+    odd = claim("observation:odd", "file:../outside.md", "file:app.py:line:999")
+    write_pack(repo, claim("observation:twin", "file:app.py:line:2"), quote, odd)
+    commit(repo, app=twice, **{"notes.md": "limit = 40\n"})
+    assert statuses(repo) == {"observation:twin": "unchanged", "observation:quote": "unchanged",
+                              "observation:odd": "not_assessed"}
+    commit(repo, app=twice.split("\n\n")[1], **{"notes.md": "limit = 400\n"})
+    assert statuses(repo)["observation:twin"] == statuses(repo)["observation:quote"] == "source_changed"
+
+
+def test_unreadable_history_leaves_the_baseline_unknown(repo):
+    good = (repo / PACK).read_text(encoding="utf-8")
+    commit(repo, **{".sensemaking__knowledge__records.json": "<<<<<<< conflict"})
+    commit(repo, app=SOURCE.replace("forty", "ninety"))
+    commit(repo, **{".sensemaking__knowledge__records.json": good})
+    assert statuses(repo)["observation:line"] == "not_assessed"
+
+
+def test_one_malformed_claim_does_not_hide_the_others(repo):
+    pack = json.loads((repo / PACK).read_text(encoding="utf-8"))
+    broken = {**claim("observation:broken"), "attributes": ["x"]}
+    write_pack(repo, *pack["claims"], broken)
+    commit(repo)
+    result = recheck_evidence(repo, paths=("app.py", "./app.py"))
+    assert result["unreadable"] == {f"{PACK}#observation:broken": "citations are malformed"}
+    assert result["records_checked"] == 2
+    assert result["paths_cited_by_no_record"] == {"./app.py": "NOT_FOUND_AT_REF"}
+
+
 def test_repository_without_records(tmp_path):
     git(tmp_path, "init", "-q")
     git(tmp_path, "-c", "user.name=T", "-c", "user.email=t@example.invalid", "commit", "-q", "--allow-empty", "-m", "x")

@@ -4,9 +4,10 @@ Can Sensemaking work out what Sensemaking should become next, better than a
 capable agent without it? In this exercise, **no advantage was visible**. The
 exercise still found a real gap, which is now closed and tested on two products.
 
-The [protocol](protocol.md) was committed before any run. Every output is in
-[`runs/`](runs/): eight development proposals, two blinded reviews and four
-paired uses of the resulting command.
+The [protocol](protocol.md) was committed before any run. [`runs/`](runs/) holds
+the commissions, eight development proposals with process notes, two blinded
+reviews, four paired uses of the resulting command and the code review. Raw
+transcripts, the source of cost and tool-call figures, were not kept.
 
 ## Results
 
@@ -24,9 +25,11 @@ Two runs per arm, Sonnet 5.6, about 0.80 to 1.00 USD each at list price. Two Opu
 | D1 | Whole repository, Adaptive selection | 19 | 8 | 21 | 8 |
 | D2 | Whole repository, Adaptive selection | 24 | 5 | 29 | 4 |
 
-- **No arm met the preregistered bar.** Both reviewers put a source-only run first.
-- **Accumulated records did not visibly help.** C and D mostly ranked in the lower
-  half. Two runs cannot separate anchoring from chance.
+- **The Skills did not beat source alone.** Both reviewers put a source-only run first.
+- **Accumulated records made results worse, by the preregistered rule.** Every B run
+  outscored every C run for both reviewers (26 and 26 against 23 and 25; 27 and 28
+  against 21 and 24). It is the only comparison that met the rule. Two runs per arm
+  cannot say why; anchoring on earlier conclusions is one candidate.
 - **Low generativity.** Seven of eight proposals were variants of one idea, with or
   without the Skills. Only D2 made a different bet: show recorded judgments when a
   file is edited, without the agent asking.
@@ -59,7 +62,9 @@ Reading what it flagged:
   record was not changed here; that needs Auteur authority.
 - **This repository:** one of 11 was contradicted,
   `conseq:persistence-requires-write-authority`, and is corrected in this change.
-  The other ten looked reworded, including the active roadmap record's lost quote.
+  In the other ten the maintainer found rewording or superseded detail, not a
+  contradiction. That includes the active roadmap record, whose quoted sentence
+  was replaced when Adaptive selection was built.
 
 Also fixed: `knowledge-build` spent 168 seconds before refusing a bad `--db`
 path and now refuses first; the audit reports how many records have commit pins it
@@ -77,9 +82,11 @@ beforehand.
 | Before | 2 of 2 | 50, 33 | 0.76, 0.78 |
 | After | 2 of 2 | 16, 21 | 0.44, 0.44 |
 
-Both later agents found and used the command unprompted. **They reached the same
+Both later agents used the command from the entry Skill's guidance; the task did not
+name it. **They reached the same
 answer with less work, not a better answer.** One earlier agent also reported a
-partly outdated second record that the later agents judged sound. The task was
+partly outdated second record that the later agents judged sound, and one later
+agent called its own check of nine records shallower. The task was
 chosen by someone who knew the answer, so this is a first use, not proof of benefit.
 
 ## Limits and deviations
@@ -100,8 +107,8 @@ These are proposals. Nothing here changes the product definition or roadmap.
    repository memory that shows when to doubt itself. Agreement among runs of one
    model is weak evidence. Your December commitment to the two competencies stands.
 2. **Next test.** Keep the Auteur cold-start trial and add a plain-notes arm:
-   Markdown decision notes with `git log`. Seven of eight reports named that as the rival
-   that could replace the store, and nothing here rules it out.
+   Markdown decision notes with `git log`. Seven of eight reports named store-free
+   notes as the strongest rival, and nothing here rules it out.
 3. **Hold back new Forward guidance** until a run shows a specialist being loaded
    and changing a result.
 4. **D2's idea** is worth a small trial if agents keep failing to ask for records.
