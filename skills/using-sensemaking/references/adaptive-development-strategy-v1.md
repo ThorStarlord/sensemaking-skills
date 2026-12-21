@@ -77,6 +77,10 @@ Distinguish observed conditions from assumptions and preferences. No scores, aut
 
 ## 4. Construct a contextual approach
 
+Compare sequential reuse with parallel paths under [environment stewardship](development-environment-stewardship.md).
+Count setup, drift, reconciliation and retirement against time saved. Share
+stable read-only sources when sufficient. Separate genuinely conflicting writers.
+
 When a choice matters, develop materially different routes around the same purpose (including direct work or no change). Compare concrete product-state transition, mechanism, necessary/supportive/substitutable conditions, cost/downside, nearest discriminating observation and future options opened/foreclosed. Prefer substantive differences, not methodology brands. Use [DTR](developmental-trajectory-reasoning-v1.md), [Coherent Product Realization](coherent-product-realization-v1.md), divergence/convergence and architecture synthesis only when they change the result.
 
 Compose by scale: product trajectory, subsystem, delivery cadence, responsibility and practice. A stable product outcome may coexist with evolutionary interaction design, predictive migration invariants and risk-driven feasibility inquiry. Name the shared boundary, integration evidence and permitted variation. Conflicting irreversible and disposable commitments require a revised design, not a hybrid label.

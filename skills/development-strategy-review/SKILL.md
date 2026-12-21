@@ -49,6 +49,11 @@ Use [focused review methods](references/focused-review-methods.md) for an object
 
 ## 3. Judge and improve
 
+Where environment choices matter, compare the value of concurrency with setup,
+integration and owner maintenance costs. Check that the intended checkout or
+service actually received the result and that spare resources were safely
+retired or handed over. A passing test on a stale copy leaves delivery open.
+
 For each material finding cite the exact output passage and supporting or conflicting source, explain its consequence, preserve the strongest sound interpretation, and propose a correction or decisive observation. Distinguish supported judgments, defects, risks/hypotheses, unassessed claims and inapplicable checks. Minor errors can be corrected concisely; material strategic errors deserve substantive reconstruction.
 
 When the strategy or design is inadequate and evidence permits, **produce a usable better strategy**, not just advice to improve it. Preserve the legitimate outcome and protected constraints; reconstruct the missing transition, propose a concrete alternative or revised sequence, explain its mechanism and tradeoffs against the original, name the next bounded responsibility and acceptance/reconsideration conditions. Challenge the proposed improvement with the strongest relevant counterexample. If evidence is insufficient, offer a conditional improvement and name the discriminator instead of inventing certainty. If the original remains strongest, retain it. A review proposal is not a selected implementation or owner approval.

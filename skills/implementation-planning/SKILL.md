@@ -11,6 +11,10 @@ final architecture into an exhaustive task list.
 
 ## Start from the actual receiving world
 
+Locate the checkout and runtime that will receive the change. Reuse compatible
+resources. If isolation is needed, plan the smallest independent state, how to
+integrate it and how to retire it without losing work or persistent data.
+
 Establish the intended experience or effect, the accepted scope,
 current source/revision, ordinary existing alternative and protected
 invariants. Recover what has been selected and what is only proposed.

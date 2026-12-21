@@ -91,6 +91,9 @@ def _refusal(exc: Exception, *, temporary_checkout: bool) -> click.ClickExceptio
     message = str(exc)
     if not temporary_checkout and message.startswith(_TEMPORARY_CHECKOUT_REFUSALS):
         message += _TEMPORARY_CHECKOUT_HINT
+    for note in getattr(exc, "__notes__", ()):
+        if note.startswith("temporary checkout cleanup also failed:"):
+            message += f" ({note})"
     return click.ClickException(message)
 
 

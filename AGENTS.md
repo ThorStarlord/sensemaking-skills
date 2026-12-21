@@ -38,6 +38,13 @@ For explicitly commissioned logical-causal specialist practice in this repositor
 
 ## Current construction orientation
 
+Apply [development environment stewardship](skills/using-sensemaking/references/development-environment-stewardship.md).
+Use ordinary branches in the existing checkout by default. Create additional
+isolation autonomously when concurrent states, preservation or verification
+require it. Own temporary resources through verified retirement or explicit
+handoff. Protect unrelated work, ignored data and running consumers. Never
+infer disposal authority from a successful merge.
+
 For engineering work, the bundled
 [`using-sensemaking` Skill](skills/using-sensemaking/SKILL.md) contains the
 **portable** Architect -> Builder -> Reconcile procedure. Invoke/load it
