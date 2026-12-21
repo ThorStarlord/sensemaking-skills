@@ -191,6 +191,9 @@ def _opening(current: dict, queue: list) -> list[str]:
             lines.extend([
                 _bullet("Recorded recommendation", winner["move"]),
                 _bullet("Recorded reason", winner["rationale"]["comparison"]),
+                _bullet("Outcome observations recorded", str(diagnostic["outcome_evidence"]["real_outcome_observations"])),
+                "- **Immediate alternatives compared for this decision**",
+                *[f"  - {_text(move['move'])}" for move in diagnostic["competing_moves"][1:]],
                 _bullet("Stop when", guard["condition"]),
                 _bullet("Then", guard["response"]),
             ])
@@ -202,7 +205,7 @@ def _opening(current: dict, queue: list) -> list[str]:
         revision = source.get("revision")
         location = f"{source['path']} line {source['line']}" + (f" at {revision}" if revision else "")
         lines.extend([_bullet("First cited source", location), ""])
-    lines.extend(["See section 2 for competing moves, section 4 for objections and section 5 for evidence.", ""])
+    lines.extend(["Section 2 also compares longer-term roadmap options. See section 4 for objections and section 5 for evidence.", ""])
     return lines
 
 

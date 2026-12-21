@@ -278,6 +278,10 @@ def test_detailed_roadmap_and_adaptive_brief_render(repo, tmp_path):  # noqa: F8
     opening, _ = brief.split("## 1. Upstream", 1)
     assert "Build the next selector increment" in opening
     assert "A second adapter is needed" in opening
+    assert "Outcome observations recorded:** 0" in opening
+    assert "Immediate alternatives compared" in opening
+    assert "Pause coding and run an empirical maintainer outcome trial." in opening
+    assert "Stop adding adapters" in opening
     assert "authority.md" in opening
     assert "If a live target needs a different stage." in opening
     assert "Other dispositions considered" not in brief

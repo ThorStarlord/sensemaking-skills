@@ -11,13 +11,18 @@ action authority or establishes semantic truth.
 
 - **Recorded recommendation:** Verify the installed toolchain, then compare the Auteur cold start with plain notes and ask the owner to rate the decision.
 - **Recorded reason:** An uncoached comparison tests independent use. More work by experienced agents cannot settle that question.
+- **Outcome observations recorded:** 0
+- **Immediate alternatives compared for this decision**
+  - Continue Auteur Cycle 3 with system-aware agents and keep fixing friction as it appears.
+  - Stop adding fields and consolidate the continuity profile into a versioned schema first.
+  - Move the cold start to a third unfamiliar repository before more Auteur features.
 - **Stop when:** The next cycle needs another optional field on the continuity\_v1 profile, or the cold-start agent cannot reach a Stage 1 record from the installed Skills alone.
 - **Then:** Stop coding and return to Product Architecture for diagnosis. Rule out version skew, missing guidance and authority limits before consolidating the schema. Repair the demonstrated cause and repeat with a fresh receiver.
 - **Reconsider when:** Reassess after the trial, even on success. Record outcomes and help, revisit the method if notes match it more cheaply, and reopen priorities if the owner changes milestones.
 - **Limit:** Delegated selection; not implementation authority, owner ratification or evidence that the trial will succeed.
 - **First cited source:** .sensemaking/evidence/2026-12-21-forward-decision-recovery.md line 36
 
-See section 2 for competing moves, section 4 for objections and section 5 for evidence.
+Section 2 also compares longer-term roadmap options. See section 4 for objections and section 5 for evidence.
 
 ## 1. Upstream stage choices (Stages 1 -> 4)
 
