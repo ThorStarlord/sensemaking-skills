@@ -1,0 +1,1737 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "devstate:3199ca1f384351d3df9bc9f8",
+      "kind": "lifecycle_state",
+      "statement": "Stages 2–5 retain the integrated product and Auteur priority. The recorded installation predates the new profiles. Installation fixes also contradict the claim that every friction item added a schema exception.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:32",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:32"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "developmental_state",
+          "object_id": "forward-self-application-chain-critique",
+          "dimension": "evidence",
+          "stage": "review",
+          "standing": "reviewed",
+          "producer": "fresh-context-substantive-review / adversarial-review / architectural-review",
+          "consumes": [
+            "stage:67f556aaa28cd207a9a81748",
+            "adaptive:bdadf50f537805b4b3895bb3"
+          ],
+          "previous_state": null,
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "Fresh-context review found that compatibility",
+              "line": 32,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            }
+          ],
+          "effect": "Check a matched toolchain before interpreting any stall. Correct the roadmap risk attribution and distinguish stopping from prescribing a refactor.",
+          "claim_ceiling": "No independent Auteur trial or owner rating."
+        }
+      }
+    },
+    {
+      "id": "devstate:211beee61299abc5243a51ef",
+      "kind": "lifecycle_state",
+      "statement": "An earlier reader missed the optional-field stop and repeated generic categories. The revised brief reader recovered three concrete competitors and both stop triggers.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:30",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:30"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "developmental_state",
+          "object_id": "decision-recovery-receiving-pair",
+          "dimension": "evidence",
+          "stage": "verification",
+          "standing": "observed",
+          "producer": "using-sensemaking",
+          "consumes": [
+            "stage:67f556aaa28cd207a9a81748",
+            "adaptive:bdadf50f537805b4b3895bb3"
+          ],
+          "previous_state": null,
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "With the proposed renderer a fresh reader",
+              "line": 30,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            }
+          ],
+          "effect": "Keep the recorded moves and distinct option traces. The integrated reader also required a cue for reassessment after success.",
+          "claim_ceiling": "One reader per rendering before subsequent changes. No human benefit or causal attribution."
+        }
+      }
+    },
+    {
+      "id": "stage:8b19457c41a18238a40eee6c",
+      "kind": "decision",
+      "statement": "The Adaptive Stage-Selection Skill Set is built, packaged and has been exercised prospectively on this repository; the next bounded priority is real product/feature validation on Auteur as external target #2, using the recorded Auteur operational note and its owner-intent and continuity state; that note is agent-authored evidence and requires independent confirmation before it is treated as verified external evidence. The fixed Forward Logical-Causal Skill Set remains the fixed sequence and is not replaced by Adaptive selection; both remain under the single using-sensemaking controller. Broader external use and comparative qualification follow only after those capabilities are real. Open gaps: neither Skill Set has been independently shown to improve beneficiary work; the Adaptive selection's own quality and efficacy remain unassessed; Auteur has no source-pinned Forward chain in this repository; production-scale and comparative qualification remain unassessed.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:12",
+        "git:084b788ae7ef217a10922ec2544d5b4d73c3294c:docs/product-strategy.md:line:223",
+        "git:9ea27536b02ff340d5adb9cc54c8f08eb7f12924:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:215",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:9",
+        "file:.sensemaking/evidence/2026-12-18-owner-product-commitments.md:line:13",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:skills/using-sensemaking/references/adaptive-stage-selection-v1.md:line:28",
+        "git:b6c9885a41cbec4e1021ded2619ff967016d9a8c:tests/test_adaptive_stage_selection.py:line:255",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:46",
+        "file:.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md:line:43",
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:26",
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:28",
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:46"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_to": null,
+          "claim_ceiling": "Roadmap at this revision after building and exercising the Adaptive Stage-Selection Skill Set; real Auteur validation is not yet performed; no calendar, implementation or qualification authority.",
+          "completion_roadmap": {
+            "horizons": [
+              {
+                "builds_toward": "Gives Horizon 2 a working chain whose output can be judged by people and agents who did not build it.",
+                "horizon": "horizon-1",
+                "outcome": "The Forward chain, Adaptive diagnostics and owner brief run end to end on Auteur's next feature and on sensemaking-skills itself, without re-authoring downstream stages after enrichment.",
+                "steps": [
+                  "The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt.",
+                  "Confirm a live Auteur feature and its acceptance behavior. Preserve an uncoached start, record help and check the feature independently of the agent handoff."
+                ]
+              },
+              {
+                "builds_toward": "Replaces code-only verification with outcome data, which is what decides whether the product is usable by anyone but its builders.",
+                "horizon": "horizon-2",
+                "outcome": "Real outcome evidence: an agent without Sensemaking history completes Stage 1-5 and an Adaptive selection from the installed Skills alone, and the owner rates whether the brief made a decision faster or better.",
+                "steps": [
+                  "Compare fresh starts with the same feature, revision and evidence budget. Give one the installed workflow and another a short decision log with Git history.",
+                  "Present recommendations without arm labels. Record owner rating and corrections, then compare successor choices under unchanged and changed premises, including total upkeep.",
+                  "If the simpler note matches accuracy at lower cost, prefer it for similar work. If evidence is missing keep usefulness open. Repeat independently before broader claims."
+                ]
+              },
+              {
+                "builds_toward": "This is the complete, usable product the Product Definition promises: integrated Skills and store that serve sustained software work.",
+                "horizon": "completion",
+                "outcome": "Owners and coding agents on unrelated repositories install the Skills, get a usable Forward and Adaptive chain and an owner brief that improves their decisions, without maintainer help, on a stable versioned record schema.",
+                "steps": [
+                  "Consolidate only if observed record complexity warrants it. Test migration of existing packs before depending on it.",
+                  "Close release qualification for 1.0 with outcome evidence from at least two independent repositories."
+                ]
+              }
+            ],
+            "selected_trajectory": "trial-gate-first",
+            "trajectories": [
+              {
+                "ceiling": {
+                  "adapter_debt_risk": "Low: it adds no adapter; the risk is that the trial exposes setup gaps that tempt one-off patches at the installed-link boundary.",
+                  "harder_later": "If real record friction exists, waiting delays its repair by a cycle. Stop at the first concrete blocker.",
+                  "pivot_condition": "Pivot to schema-seam-first if the trial agent fails because of record-shape complexity rather than missing guidance."
+                },
+                "name": "trial-gate-first",
+                "rationale": {
+                  "comparison": "Wins because zero real outcome observations exist (C6) while schema keeps growing (C1); it turns the next cycle into evidence instead of another field.",
+                  "definition_fit": "Directly tests the Product Definition's claim that the integrated Skills and store serve sustained software work on another repository.",
+                  "intent_fit": "Tests the owner-selected Auteur direction without assuming the exploratory agency paraphrase was ratified.",
+                  "prerequisites": "The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt."
+                },
+                "steps": [
+                  "The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt.",
+                  "Run the cold-start trial against plain notes. Record the owner rating and feature acceptance separately.",
+                  "Reassess upon completion. Fix the demonstrated blocker before repeating. Consolidate only for demonstrated schema friction."
+                ]
+              },
+              {
+                "ceiling": {
+                  "adapter_debt_risk": "Further profile exceptions could compound debt. Installation link and compatibility fixes occurred outside the profile, so inspect each failure before counting it as schema pressure.",
+                  "harder_later": "Horizon 2 and completion get harder: the schema grows unversioned, and a cold-start agent faces more fields to learn.",
+                  "pivot_condition": "Pivot to the foundational refactor when a cycle needs a second new optional field on the continuity profile or a third special case in handoff validation."
+                },
+                "name": "auteur-depth-then-refactor",
+                "rationale": {
+                  "comparison": "Lost because every recorded friction item so far was a tooling defect (C2) and the agents already know the system (C5), so more depth adds robustness but not outcome evidence.",
+                  "definition_fit": "Exercises the full chain on a real external repository across several features.",
+                  "intent_fit": "Continues the owner's selected Auteur pivot and its existing state, so each cycle is cheap.",
+                  "prerequisites": "The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt."
+                },
+                "steps": [
+                  "Keep running Auteur feature cycles with system-aware agents.",
+                  "Fix each friction item in sensemaking-skills as it appears.",
+                  "Plan a schema refactor after several more cycles."
+                ]
+              },
+              {
+                "ceiling": {
+                  "adapter_debt_risk": "Low adapter debt, but high risk of a premature abstraction designed without observed use.",
+                  "harder_later": "Spends Horizon 1 on internals, so Horizon 2 evidence arrives at least one cycle later.",
+                  "pivot_condition": "Adopt it when trial evidence shows record-shape complexity, not guidance, blocks a cold-start agent."
+                },
+                "name": "schema-seam-first",
+                "rationale": {
+                  "comparison": "Lost because without outcome evidence the consolidation would guess which fields carry decisions; it is the named pivot when complexity blocks a trial.",
+                  "definition_fit": "Strengthens the store half of the integrated product so projections stay reliable across repositories.",
+                  "intent_fit": "Protects long-term author control and portability by stabilizing the record contract before wider use.",
+                  "prerequisites": "Requires representative older packs and a reversible migration exercise. Feasibility remains unverified."
+                },
+                "steps": [
+                  "Consolidate the continuity profile into a versioned record schema with explicit migration.",
+                  "Re-render Auteur and this repository on the new schema.",
+                  "Then run outcome trials."
+                ]
+              }
+            ]
+          },
+          "consumes": [
+            "stage:8fdc561ba8f3d09b808cefb1",
+            "devstate:44906f67feff09ecf188cd62",
+            "devstate:916049fe3ccbb920b1bdf5e1",
+            "devstate:e30f0288a1d294f0baedda39",
+            "devstate:3d38dcea1db7eb55731d8648",
+            "devstate:4d730236f7c925a6251978c8",
+            "devstate:9b9c167147b92ce93f15eaab",
+            "devstate:b3d469c3de20f90bea6835bf",
+            "devstate:c8c6c9c88256c323fa9693bf",
+            "devstate:9df7ba4f32c5b4e140df71bb",
+            "devstate:3199ca1f384351d3df9bc9f8",
+            "devstate:211beee61299abc5243a51ef"
+          ],
+          "effect": "Validate the integrated product on Auteur against ordinary decision notes. Verify compatibility before interpreting the first feature attempt.",
+          "object_id": "sensemaking-development-roadmap",
+          "previous_state": "stage:67f556aaa28cd207a9a81748",
+          "producer": "development-strategy-review",
+          "reconsider_when": null,
+          "record_type": "forward_stage",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "Keep Auteur first.",
+              "line": 24,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on `Auteur`.",
+              "line": 13,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "The system explicitly comprises two complementary competencies under the single public controller (`using-sensemaking`):",
+              "line": 9,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "Auteur as external target repository #2",
+              "line": 11,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "PR https://github.com/ThorStarlord/auteur/pull/863 merged as 1aea7da2f2af6c3115f53f356480c927f0a47ade.",
+              "line": 12,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            },
+            {
+              "revision": "084b788ae7ef217a10922ec2544d5b4d73c3294c",
+              "path": "docs/product-strategy.md",
+              "quote": "Directly exercised logical-causal specialists may coexist with the public adaptive controller; no second public controller, deterministic router",
+              "line": 223,
+              "sha256": "f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f"
+            },
+            {
+              "revision": "9ea27536b02ff340d5adb9cc54c8f08eb7f12924",
+              "path": "skills/using-sensemaking/references/forward-logical-causal-v1.md",
+              "quote": "This v1 fixes the Forward order and the stage records.",
+              "line": 215,
+              "sha256": "5455912b806a917b0d6d747cc823d463e6292c31b2dcbe882486c9e0fca5c7c4"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "The system explicitly comprises two complementary competencies under the single public controller (`using-sensemaking`):",
+              "line": 9,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-owner-product-commitments.md",
+              "quote": "Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on `Auteur`.",
+              "line": 13,
+              "content_sha256": "3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1"
+            },
+            {
+              "revision": "b6c9885a41cbec4e1021ded2619ff967016d9a8c",
+              "path": "skills/using-sensemaking/references/adaptive-stage-selection-v1.md",
+              "quote": "## Dispositions",
+              "line": 28,
+              "sha256": "53c2722ae4dc6e288ce9a7a6ac08fa0b9f69cd77a55510cad608735f6ff21c76"
+            },
+            {
+              "revision": "b6c9885a41cbec4e1021ded2619ff967016d9a8c",
+              "path": "tests/test_adaptive_stage_selection.py",
+              "quote": "def test_adaptive_context_exposes_all_dispositions_and_inputs(repo, tmp_path):",
+              "line": 255,
+              "sha256": "2c8960d3e2155b0dc6754f6e05d0ec655d41dcdbe3fc919fe841944fcf46e366"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md",
+              "quote": "No recorded trigger was observed.",
+              "line": 46,
+              "content_sha256": "41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md",
+              "quote": "returned 97 continuity claims and 631",
+              "line": 43,
+              "content_sha256": "41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md",
+              "quote": "C5. The Auteur cycles were run by coding agents",
+              "line": 26,
+              "content_sha256": "345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md",
+              "quote": "C6. Recorded real-outcome data: zero observations",
+              "line": 28,
+              "content_sha256": "345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md",
+              "quote": "J2. The next cycle should stop adding continuity schema",
+              "line": 46,
+              "content_sha256": "345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e"
+            }
+          ],
+          "stage": "development-roadmap",
+          "standing": "active"
+        }
+      }
+    },
+    {
+      "id": "stage:f6d626226dd616ddb43957b4",
+      "kind": "alternative",
+      "statement": "Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:674"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_to": "stage:8b19457c41a18238a40eee6c",
+          "claim_ceiling": "Deferred development path from divergent exploration; not the active roadmap and not authorized work.",
+          "consumes": [
+            "stage:8b19457c41a18238a40eee6c",
+            "stage:8fdc561ba8f3d09b808cefb1",
+            "stage:0040a69c580c299d4f6b0689",
+            "devstate:dd3a04f6b8839bb7e442477a"
+          ],
+          "effect": "Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.",
+          "object_id": "development-path-cold-start-third-repository",
+          "previous_state": "stage:5250be246e03fbc468586a16",
+          "producer": "development-strategy-review / divergent-exploration",
+          "rationale": {
+            "comparison": "It loses to multi-feature Auteur for now, because the owner explicitly selected Auteur and Auteur already has typed state to build on. It is the best next path once Auteur shows repeatable success.",
+            "definition_fit": "It directly tests the Product Definition's claim to serve owners and coding agents in sustained work generally, not only the agent that built it. It challenges the framing that Auteur depth is the binding uncertainty.",
+            "intent_fit": "It serves the owner's goal of real external validation and the generative-agency vision that later agents can carry work forward. It does not contradict the owner's choice of Auteur; it reorders it.",
+            "prerequisites": "Needs a commissioned third repository and a verified installed toolchain. A Skill tree match alone cannot establish record compatibility."
+          },
+          "reconsider_when": "A multi-feature Auteur cycle's PR or review cites Sensemaking-internal docs or history that an installed Skill tree does not contain, or the owner asks for transfer evidence before more Auteur depth.",
+          "record_type": "forward_stage",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "Retain ordinary notes as a live comparator.",
+              "line": 24,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"setup-skills\")",
+              "line": 540,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"skill-compat\")",
+              "line": 674,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            }
+          ],
+          "stage": "development-roadmap",
+          "standing": "deferred"
+        }
+      }
+    },
+    {
+      "id": "stage:6c2002e3f1222d4c8d01ce7a",
+      "kind": "alternative",
+      "statement": "Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_to": "stage:8b19457c41a18238a40eee6c",
+          "claim_ceiling": "Deferred development path from divergent exploration; not the active roadmap and not authorized work.",
+          "consumes": [
+            "stage:8b19457c41a18238a40eee6c",
+            "stage:8fdc561ba8f3d09b808cefb1",
+            "stage:0040a69c580c299d4f6b0689",
+            "devstate:dd3a04f6b8839bb7e442477a"
+          ],
+          "effect": "Prioritizes the owner-experience lever over agent capability.",
+          "object_id": "development-path-owner-brief-in-use",
+          "previous_state": "stage:94c17bc2eddcbe9c028e202e",
+          "producer": "development-strategy-review / divergent-exploration",
+          "rationale": {
+            "comparison": "Collecting a rating during the planned matched trial can share context. Owner availability and time costs are unknown. Reopen a standalone track for recurring decision difficulty.",
+            "definition_fit": "It advances the design promise that an owner can see what was chosen and what would reopen it. It strains nothing in the definition but tests only the owner half of the beneficiary pair.",
+            "intent_fit": "It serves the owner intent that decisions stay visible and correctable in plain language. It respects the single controller and changes no authority.",
+            "prerequisites": "Verified in code: owner_brief.py renders deterministically from records and now includes rationale. There is no owner input path, so feedback must still flow through the agent. Risk: one owner is a single-subject observation."
+          },
+          "reconsider_when": "The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.",
+          "record_type": "forward_stage",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "Retain ordinary notes as a live comparator.",
+              "line": 24,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_architecture/owner_brief.py",
+              "quote": "Deterministic human-facing Owner Decision & Roadmap Brief.",
+              "line": 1,
+              "sha256": "86dcc5168d96fd326559b868885ab84c2684e51bd66bae0b33bacfa1a325abfb"
+            }
+          ],
+          "stage": "development-roadmap",
+          "standing": "deferred"
+        }
+      }
+    },
+    {
+      "id": "stage:2cc74049dbc43ed23a3aa077",
+      "kind": "alternative",
+      "statement": "Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py:line:1"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_to": "stage:8b19457c41a18238a40eee6c",
+          "claim_ceiling": "Deferred development path from divergent exploration; not the active roadmap and not authorized work.",
+          "consumes": [
+            "stage:8b19457c41a18238a40eee6c",
+            "stage:8fdc561ba8f3d09b808cefb1",
+            "stage:0040a69c580c299d4f6b0689",
+            "devstate:dd3a04f6b8839bb7e442477a"
+          ],
+          "effect": "Treats adoption friction, not missing validation, as the bottleneck.",
+          "object_id": "development-path-one-command-adoption",
+          "previous_state": "stage:9e082b30f86ca13aee5427bf",
+          "producer": "development-strategy-review / divergent-exploration",
+          "rationale": {
+            "comparison": "It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show.",
+            "definition_fit": "It advances the integrated Skills-plus-store definition by making the store half cheap to adopt. It strains the definition's no-automatic-planner boundary if the command starts choosing stages.",
+            "intent_fit": "It serves stewardship without exhaustive per-task ceremony and makes external reuse cheaper. It does not change owner-ratified scope.",
+            "prerequisites": "Verified in code: setup-skills, knowledge-build and the read-only repository bootstrap are separate commands, and no single command chains them. Per the agent-authored Auteur evidence (not code), the friction there was version skew and broken links, both fixed in sensemaking-skills; setup length was not reported."
+          },
+          "reconsider_when": "A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.",
+          "record_type": "forward_stage",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "Retain ordinary notes as a live comparator.",
+              "line": 24,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"setup-skills\")",
+              "line": 540,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_cli.py",
+              "quote": "@semantic_group.command(name=\"knowledge-build\")",
+              "line": 173,
+              "sha256": "8bf5af3c067cc9cf9c35f7e656993274bc03412500133737d0a7b792e1b541cb"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+              "quote": "Read-only, source-pinned repository orientation and structural knowledge.",
+              "line": 1,
+              "sha256": "62df690390d9899dabb976d9ebe61c5e14b00b4d25be6e7afeb4017b0bb21deb"
+            }
+          ],
+          "stage": "development-roadmap",
+          "standing": "deferred"
+        }
+      }
+    },
+    {
+      "id": "stage:3dd17d2e972c41e5825b3406",
+      "kind": "alternative",
+      "statement": "Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_to": "stage:8b19457c41a18238a40eee6c",
+          "claim_ceiling": "Rejected alternative; not the active roadmap.",
+          "consumes": [
+            "stage:8b19457c41a18238a40eee6c",
+            "stage:8fdc561ba8f3d09b808cefb1",
+            "devstate:44906f67feff09ecf188cd62"
+          ],
+          "effect": "Would narrow the product to the first repository.",
+          "object_id": "development-roadmap-sensemaking-only",
+          "previous_state": "stage:c9aadb0164f19bf5c036a167",
+          "producer": "development-strategy-review",
+          "reconsider_when": "External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.",
+          "record_type": "forward_stage",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "Retain ordinary notes as a live comparator.",
+              "line": 24,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "Auteur as external target repository #2",
+              "line": 11,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            }
+          ],
+          "stage": "development-roadmap",
+          "standing": "rejected"
+        }
+      }
+    },
+    {
+      "id": "stage:4e11e54af0f23efbdeebdd89",
+      "kind": "alternative",
+      "statement": "Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+        "git:9ea27536b02ff340d5adb9cc54c8f08eb7f12924:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:215"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_to": "stage:8b19457c41a18238a40eee6c",
+          "claim_ceiling": "Deferred alternative; not the active roadmap.",
+          "consumes": [
+            "stage:8b19457c41a18238a40eee6c",
+            "stage:8fdc561ba8f3d09b808cefb1",
+            "devstate:44906f67feff09ecf188cd62"
+          ],
+          "effect": "Would have validated the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set; the owner chose to build the Adaptive Stage-Selection Skill Set first, so this ordering is not current.",
+          "object_id": "development-roadmap-adaptive-first",
+          "previous_state": "stage:d7e2071ea1782d1cd9664c88",
+          "producer": "development-strategy-review",
+          "reconsider_when": "If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.",
+          "record_type": "forward_stage",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "Retain ordinary notes as a live comparator.",
+              "line": 24,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            },
+            {
+              "revision": "9ea27536b02ff340d5adb9cc54c8f08eb7f12924",
+              "path": "skills/using-sensemaking/references/forward-logical-causal-v1.md",
+              "quote": "This v1 fixes the Forward order and the stage records.",
+              "line": 215,
+              "sha256": "5455912b806a917b0d6d747cc823d463e6292c31b2dcbe882486c9e0fca5c7c4"
+            }
+          ],
+          "stage": "development-roadmap",
+          "standing": "rejected"
+        }
+      }
+    },
+    {
+      "id": "adaptive:667fca3876e627e56e84cca2",
+      "kind": "decision",
+      "statement": "Pause schema growth. Check compatibility, then compare an uncoached Auteur feature handoff with ordinary decision notes. Obtain the owner rating separately.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:36",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:36",
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:46",
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:28",
+        "file:.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md:line:44"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_ref": null,
+          "claim_ceiling": "Delegated selection; not implementation authority, owner ratification or evidence that the trial will succeed.",
+          "consumes": [
+            "stage:8b19457c41a18238a40eee6c",
+            "stage:f6d626226dd616ddb43957b4",
+            "stage:0040a69c580c299d4f6b0689",
+            "devstate:3199ca1f384351d3df9bc9f8",
+            "devstate:211beee61299abc5243a51ef"
+          ],
+          "diagnostics": {
+            "assumption_audit": [
+              {
+                "check": "assumption",
+                "evidence": "The owner still prioritizes Auteur. Current target compatibility and owner benefit await direct verification.",
+                "status": "strained",
+                "subject": "stage:8b19457c41a18238a40eee6c"
+              },
+              {
+                "check": "assumption",
+                "evidence": "One store supports the new projection without extra fields. Older validators reject newer profiles, so interoperability remains a constraint.",
+                "status": "strained",
+                "subject": "stage:8fdc561ba8f3d09b808cefb1"
+              },
+              {
+                "check": "assumption",
+                "evidence": "An inspectable source-pinned chain was used on Auteur twice and on this repository; the design's inspectability claim is not contradicted by any record.",
+                "status": "held",
+                "subject": "stage:cfc758118da710bdfcec5c53"
+              },
+              {
+                "check": "assumption",
+                "evidence": "The integrated-system definition holds in code, but whether it serves anyone beyond its builders has zero outcome observations (C6).",
+                "status": "unverified",
+                "subject": "stage:0040a69c580c299d4f6b0689"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The owner redirected for missing reasoning: this request asks for completion horizons, adapter-debt checks and diagnostic Adaptive reasoning the brief lacked (C9).",
+                "status": "fired",
+                "subject": "stage:6c2002e3f1222d4c8d01ce7a"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Auteur upgraded to f126a72a with skill-compat COMPATIBLE in one pull request; no setup stall is recorded (C4).",
+                "status": "held",
+                "subject": "stage:2cc74049dbc43ed23a3aa077"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Installed-link friction shows the installed tree lacked references the cycles used (C10), and the owner asked when to run cold-start trials (owner request).",
+                "status": "strained",
+                "subject": "stage:f6d626226dd616ddb43957b4"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The owner did not reverse the sequence; the 2026-12-19 resolution continued Auteur validation after the Adaptive exercise.",
+                "status": "held",
+                "subject": "stage:4e11e54af0f23efbdeebdd89"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Auteur installs and runs the packaged Skills (C4), and external reuse is not deprioritized.",
+                "status": "held",
+                "subject": "stage:3dd17d2e972c41e5825b3406"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The single agent controller ran both Auteur cycles; no multi-session orchestration need or runtime authorization is recorded (C12).",
+                "status": "held",
+                "subject": "stage:e3f69c5d9837bb0593224be4"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Auteur installed and ran the CLI and index; no target has failed to install it (C12).",
+                "status": "held",
+                "subject": "stage:1fb2fc3037f3c4e895cd02b6"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "No tenant or isolation boundary forbidding a shared typed store has been recorded on any target (C12).",
+                "status": "held",
+                "subject": "stage:5d265ba215f7dedac6cca5d8"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "ADR 0037 ratified domain-general cognitive development as the purpose while engineering stays repository-first (C8); no non-software commission exists yet.",
+                "status": "strained",
+                "subject": "stage:9e8439ac521aca80c551c234"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "No adopter has used the store without the Skills, so the trigger cannot be observed yet (C11).",
+                "status": "unverified",
+                "subject": "stage:346fe9fc1eff2286b76368d6"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The owner's latest requests centre on the plain-English owner brief (C9), but they also ask for agent-side forcing, so owner-first is not yet shown.",
+                "status": "strained",
+                "subject": "stage:db6876f188b239a500462bb9"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The owner has not reversed the integrated-product commitment and no evidence shows the store harms Skill portability.",
+                "status": "held",
+                "subject": "stage:1fd707e49cb2ab5dfad9ab0c"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Every recorded commission started at Owner Intent; the fixed sequence represented all returns so far.",
+                "status": "held",
+                "subject": "stage:2fa9261b1405d7dd1b94d575"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "No one-off Forward commission has been requested, so the trigger is not observable (C11).",
+                "status": "unverified",
+                "subject": "stage:bddb12bf366b1ab9805cdf46"
+              }
+            ],
+            "competing_moves": [
+              {
+                "disposition": "execute",
+                "move": "Verify the installed toolchain, then compare the Auteur cold start with plain notes and ask the owner to rate the decision.",
+                "rationale": {
+                  "comparison": "An uncoached comparison tests independent use. More work by experienced agents cannot settle that question.",
+                  "definition_fit": "Tests whether the integrated product serves someone who did not build it.",
+                  "intent_fit": "Serves the owner-selected Auteur validation priority.",
+                  "prerequisites": "The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt."
+                },
+                "target": "verification"
+              },
+              {
+                "disposition": "execute",
+                "move": "Continue Auteur Cycle 3 with system-aware agents and keep fixing friction as it appears.",
+                "rationale": {
+                  "comparison": "Lost: every friction item so far was tooling (C2) and the agents know the system (C5), so it adds robustness, not outcome evidence.",
+                  "definition_fit": "Exercises the full chain across another feature.",
+                  "intent_fit": "Continues the owner-selected Auteur pivot with low cost per cycle.",
+                  "prerequisites": "The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt."
+                },
+                "target": "construction"
+              },
+              {
+                "disposition": "return-upstream",
+                "move": "Stop adding fields and consolidate the continuity profile into a versioned schema first.",
+                "rationale": {
+                  "comparison": "Consolidate only after diagnosis identifies record complexity as the blocker. A setup failure alone cannot establish that.",
+                  "definition_fit": "Strengthens the store half of the integrated product.",
+                  "intent_fit": "Protects author control and portability by stabilizing the record contract.",
+                  "prerequisites": "Needs a migration for f126a72a and ad5a9370 packs including Auteur's; feasible but unproven."
+                },
+                "target": "product-architecture"
+              },
+              {
+                "disposition": "reconsider-alternative",
+                "move": "Move the cold start to a third unfamiliar repository before more Auteur features.",
+                "rationale": {
+                  "comparison": "This would delay the requested Auteur validation. Revisit after repeatable success on Auteur or an explicit priority change.",
+                  "definition_fit": "Tests transfer across repositories as well as independence from coaching on the existing target.",
+                  "intent_fit": "Serves the broader transfer goal but changes the sequence of the owner-selected Auteur work.",
+                  "prerequisites": "No third repository is commissioned for this trial. Confirm its scope and compatibility first."
+                },
+                "target": "development-roadmap"
+              }
+            ],
+            "guardrail": {
+              "condition": "The next cycle needs another optional field on the continuity_v1 profile, or the cold-start agent cannot reach a Stage 1 record from the installed Skills alone.",
+              "response": "Stop coding and return to Product Architecture for diagnosis. Rule out version skew, missing guidance and authority limits before consolidating the schema. Repair the demonstrated cause and repeat with a fresh receiver."
+            },
+            "outcome_evidence": {
+              "code_verification": "Unit tests, deterministic --check renders and hosted CI show that records validate and views render (C7).",
+              "real_outcome_data": "Internal agents recovered decisions and identified stale evidence. No independent owner rating or externally verified feature benefit in these exercises.",
+              "real_outcome_observations": 0
+            },
+            "reality_check": {
+              "evidence": [
+                "Recent work exposed both a record compatibility issue and a presentation defect. Installation and link fixes did not all change schema.",
+                "The separate eight-run comparison favored one source-only proposal. The small reading pair supports a concrete recovery route, without establishing owner benefit."
+              ],
+              "verdict": "mixed"
+            }
+          },
+          "disposition": "execute",
+          "effect": "Turns the next cycle into outcome evidence rather than more Sensemaking machinery.",
+          "object_id": "next-warranted-responsibility",
+          "previous_state": "adaptive:bdadf50f537805b4b3895bb3",
+          "producer": "using-sensemaking / development-strategy-review",
+          "rationale": {
+            "comparison": "An uncoached comparison tests independent use. More work by experienced agents cannot settle that question.",
+            "definition_fit": "Tests the Product Definition's core claim on a real external repository with someone who did not build the system.",
+            "intent_fit": "Serves the owner-selected Auteur validation priority.",
+            "prerequisites": "The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt."
+          },
+          "reconsider_when": "Reassess after the trial, even on success. Record outcomes and help, revisit the method if notes match it more cheaply, and reopen priorities if the owner changes milestones.",
+          "record_type": "adaptive_selection",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "Pause feature work at either stop trigger.",
+              "line": 36,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md",
+              "quote": "J2. The next cycle should stop adding continuity schema",
+              "line": 46,
+              "content_sha256": "345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md",
+              "quote": "C6. Recorded real-outcome data: zero observations",
+              "line": 28,
+              "content_sha256": "345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md",
+              "quote": "J1. Verdict: mixed.",
+              "line": 44,
+              "content_sha256": "345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e"
+            }
+          ],
+          "standing": "selected",
+          "target": "verification"
+        }
+      }
+    },
+    {
+      "id": "devstate:c7d318aacbfdd677dc595310",
+      "kind": "lifecycle_state",
+      "statement": "Independent review retained the integrated product and Auteur priority. It distinguished a third-repository transfer trial from an Auteur cold start and challenged zero-cost feedback and premature consolidation.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:44",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:44"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "developmental_state",
+          "object_id": "decision-recovery-successor-review",
+          "dimension": "evidence",
+          "stage": "review",
+          "standing": "reviewed",
+          "producer": "adversarial-review / architectural-review / development-strategy-review",
+          "consumes": [
+            "stage:8b19457c41a18238a40eee6c",
+            "adaptive:667fca3876e627e56e84cca2"
+          ],
+          "previous_state": null,
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "A separate reviewer traced the Stage 5",
+              "line": 44,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            }
+          ],
+          "effect": "The revised choices require actual owner time and a diagnosis before consolidation. Reassess even when the trial succeeds.",
+          "claim_ceiling": "Review of the proposal and renderer before final corrections. No human rating, rollout permission or external validation."
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:9999463ce8523d758833b1cc",
+      "subject": "devstate:3199ca1f384351d3df9bc9f8",
+      "predicate": "references",
+      "object": "stage:67f556aaa28cd207a9a81748",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:32"
+      ]
+    },
+    {
+      "id": "continuity-edge:81d6ec608f0da64ae61ce477",
+      "subject": "devstate:3199ca1f384351d3df9bc9f8",
+      "predicate": "references",
+      "object": "adaptive:bdadf50f537805b4b3895bb3",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:32"
+      ]
+    },
+    {
+      "id": "continuity-edge:302cf3f6ea6f801f5f7634f0",
+      "subject": "devstate:211beee61299abc5243a51ef",
+      "predicate": "references",
+      "object": "stage:67f556aaa28cd207a9a81748",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:30"
+      ]
+    },
+    {
+      "id": "continuity-edge:14f2de5a4c23d306e198bc9a",
+      "subject": "devstate:211beee61299abc5243a51ef",
+      "predicate": "references",
+      "object": "adaptive:bdadf50f537805b4b3895bb3",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:30"
+      ]
+    },
+    {
+      "id": "continuity-edge:7942010ce2b5bb31bc9d8878",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "references",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:fe9241fdc96e3cd0fc1c971b",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "references",
+      "object": "devstate:44906f67feff09ecf188cd62",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:7cb331885124778697e0550c",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "references",
+      "object": "devstate:916049fe3ccbb920b1bdf5e1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:f5299d95f7aef609f021acef",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "references",
+      "object": "devstate:e30f0288a1d294f0baedda39",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:def6b7dce6686e5205573ca3",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "references",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:dc2cf11476124dee8fb6742e",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "references",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:8ae95f614fab46d629a2e228",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "references",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:15abfce9263d9caba4304477",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "references",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:77883e04390986c6f410b13c",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "references",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:6399ffe4734c9b635ab57cf0",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "references",
+      "object": "devstate:9df7ba4f32c5b4e140df71bb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:ba5a916a51c7529c755f473d",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "references",
+      "object": "devstate:3199ca1f384351d3df9bc9f8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:ed70553374f8d1af4a8d69ee",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "references",
+      "object": "devstate:211beee61299abc5243a51ef",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:eeb71c5b2ec6d58b171ea7fb",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "derived_from",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:eceb17e85fa0ba7f8fec891e",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "derived_from",
+      "object": "devstate:44906f67feff09ecf188cd62",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:71a34f84ff6091ce79ea41ee",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "derived_from",
+      "object": "devstate:916049fe3ccbb920b1bdf5e1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:e02ca8c5af1e2851f27b2bd4",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "derived_from",
+      "object": "devstate:e30f0288a1d294f0baedda39",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:e895eada4b2e0b38cac76e62",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "derived_from",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:7d2b27039be8b0ffcfdd7c6d",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "derived_from",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:6eaea3310bccb784c163ccf5",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "derived_from",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:3cb10fdcf0ddda7385282b22",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "derived_from",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:1b58405bf44cf984ab7c46f3",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "derived_from",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:a5572ede4b11729defc6b2d0",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "derived_from",
+      "object": "devstate:9df7ba4f32c5b4e140df71bb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:3f9da6f8048cf3d74829eb42",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "derived_from",
+      "object": "devstate:3199ca1f384351d3df9bc9f8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:365db05ddab46e282643c50e",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "derived_from",
+      "object": "devstate:211beee61299abc5243a51ef",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:86def153b646d55bc881b8ac",
+      "subject": "stage:8b19457c41a18238a40eee6c",
+      "predicate": "supersedes",
+      "object": "stage:67f556aaa28cd207a9a81748",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:efe8829317aa2fed4786db95",
+      "subject": "stage:f6d626226dd616ddb43957b4",
+      "predicate": "references",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:b81071edaf150441c53c7cf4",
+      "subject": "stage:f6d626226dd616ddb43957b4",
+      "predicate": "references",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:8145861b10b3ff662c8d02a5",
+      "subject": "stage:f6d626226dd616ddb43957b4",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:4fd8a912ccb3403835f4d51d",
+      "subject": "stage:f6d626226dd616ddb43957b4",
+      "predicate": "references",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:a9427cfc20a0ba9b2da6b663",
+      "subject": "stage:f6d626226dd616ddb43957b4",
+      "predicate": "derived_from",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:46162528fcc8c4325d6f08de",
+      "subject": "stage:f6d626226dd616ddb43957b4",
+      "predicate": "derived_from",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:3414908b567bf082344ae891",
+      "subject": "stage:f6d626226dd616ddb43957b4",
+      "predicate": "derived_from",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:3cb1de863c3ea415ffbc9771",
+      "subject": "stage:f6d626226dd616ddb43957b4",
+      "predicate": "derived_from",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:167c0c58049e7c345ea45e12",
+      "subject": "stage:f6d626226dd616ddb43957b4",
+      "predicate": "supersedes",
+      "object": "stage:5250be246e03fbc468586a16",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:245df3636dd7f2988b1468e7",
+      "subject": "stage:6c2002e3f1222d4c8d01ce7a",
+      "predicate": "references",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:9c9c2926b0249fa73033ecc5",
+      "subject": "stage:6c2002e3f1222d4c8d01ce7a",
+      "predicate": "references",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:a042d8c9be397c280320f2c7",
+      "subject": "stage:6c2002e3f1222d4c8d01ce7a",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:bde281a079b42f88d62177ae",
+      "subject": "stage:6c2002e3f1222d4c8d01ce7a",
+      "predicate": "references",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:d663ac181183278ddb017667",
+      "subject": "stage:6c2002e3f1222d4c8d01ce7a",
+      "predicate": "derived_from",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:b9a37b6ca493f3578cf39fa9",
+      "subject": "stage:6c2002e3f1222d4c8d01ce7a",
+      "predicate": "derived_from",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:6eb9647f1e793ecf894a5331",
+      "subject": "stage:6c2002e3f1222d4c8d01ce7a",
+      "predicate": "derived_from",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:9174513c5a7988ffebfd27fc",
+      "subject": "stage:6c2002e3f1222d4c8d01ce7a",
+      "predicate": "derived_from",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:996a5abcbf8f4033160d5245",
+      "subject": "stage:6c2002e3f1222d4c8d01ce7a",
+      "predicate": "supersedes",
+      "object": "stage:94c17bc2eddcbe9c028e202e",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:b4138be6b553314b3503ef55",
+      "subject": "stage:2cc74049dbc43ed23a3aa077",
+      "predicate": "references",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:d3019b0a2f07deb2e737d0cb",
+      "subject": "stage:2cc74049dbc43ed23a3aa077",
+      "predicate": "references",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:9901ca3a0cb17dd19a5e64b8",
+      "subject": "stage:2cc74049dbc43ed23a3aa077",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:e90ded180e0b8b649ac8549b",
+      "subject": "stage:2cc74049dbc43ed23a3aa077",
+      "predicate": "references",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:0a34350c19e286e11824e986",
+      "subject": "stage:2cc74049dbc43ed23a3aa077",
+      "predicate": "derived_from",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:92979d770bfbde36b7cd92fe",
+      "subject": "stage:2cc74049dbc43ed23a3aa077",
+      "predicate": "derived_from",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:51f9cacb50d626b2bcec9b3a",
+      "subject": "stage:2cc74049dbc43ed23a3aa077",
+      "predicate": "derived_from",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:94936c945e1c95c314c37438",
+      "subject": "stage:2cc74049dbc43ed23a3aa077",
+      "predicate": "derived_from",
+      "object": "devstate:dd3a04f6b8839bb7e442477a",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:35666c2c91de1e6e3564abcd",
+      "subject": "stage:2cc74049dbc43ed23a3aa077",
+      "predicate": "supersedes",
+      "object": "stage:9e082b30f86ca13aee5427bf",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:e38c55d751338d5facde4aac",
+      "subject": "stage:3dd17d2e972c41e5825b3406",
+      "predicate": "references",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:87f4654d8f83bd386adca910",
+      "subject": "stage:3dd17d2e972c41e5825b3406",
+      "predicate": "references",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:ce25a4dccddcfe2b372e8626",
+      "subject": "stage:3dd17d2e972c41e5825b3406",
+      "predicate": "references",
+      "object": "devstate:44906f67feff09ecf188cd62",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:fab584a829442436810b2daa",
+      "subject": "stage:3dd17d2e972c41e5825b3406",
+      "predicate": "derived_from",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:1a1ce46c671ef3cb93542655",
+      "subject": "stage:3dd17d2e972c41e5825b3406",
+      "predicate": "derived_from",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:185193605074d2f0446e519e",
+      "subject": "stage:3dd17d2e972c41e5825b3406",
+      "predicate": "derived_from",
+      "object": "devstate:44906f67feff09ecf188cd62",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:401a13a676bfc129be9c7524",
+      "subject": "stage:3dd17d2e972c41e5825b3406",
+      "predicate": "supersedes",
+      "object": "stage:c9aadb0164f19bf5c036a167",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:133080f5edd08544885ad1ac",
+      "subject": "stage:4e11e54af0f23efbdeebdd89",
+      "predicate": "references",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:9d72ccf5060e3f460c9dd444",
+      "subject": "stage:4e11e54af0f23efbdeebdd89",
+      "predicate": "references",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:f24ce0841b099999d9d74494",
+      "subject": "stage:4e11e54af0f23efbdeebdd89",
+      "predicate": "references",
+      "object": "devstate:44906f67feff09ecf188cd62",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:429b76bcdbc13139ca3b5a1a",
+      "subject": "stage:4e11e54af0f23efbdeebdd89",
+      "predicate": "derived_from",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:5e17d98a673ab1bd4a52d04f",
+      "subject": "stage:4e11e54af0f23efbdeebdd89",
+      "predicate": "derived_from",
+      "object": "stage:8fdc561ba8f3d09b808cefb1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:124ce8f420ef73186020cb10",
+      "subject": "stage:4e11e54af0f23efbdeebdd89",
+      "predicate": "derived_from",
+      "object": "devstate:44906f67feff09ecf188cd62",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:824f5e936742859becd1b20e",
+      "subject": "stage:4e11e54af0f23efbdeebdd89",
+      "predicate": "supersedes",
+      "object": "stage:d7e2071ea1782d1cd9664c88",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:97de0e36f8183c018ad86f62",
+      "subject": "adaptive:667fca3876e627e56e84cca2",
+      "predicate": "references",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:36"
+      ]
+    },
+    {
+      "id": "continuity-edge:3a395385ba073836a6fa00dd",
+      "subject": "adaptive:667fca3876e627e56e84cca2",
+      "predicate": "references",
+      "object": "stage:f6d626226dd616ddb43957b4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:36"
+      ]
+    },
+    {
+      "id": "continuity-edge:6d274cf17ba6edeb3b0c55ac",
+      "subject": "adaptive:667fca3876e627e56e84cca2",
+      "predicate": "references",
+      "object": "stage:0040a69c580c299d4f6b0689",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:36"
+      ]
+    },
+    {
+      "id": "continuity-edge:92565f4e526867224fa107ee",
+      "subject": "adaptive:667fca3876e627e56e84cca2",
+      "predicate": "references",
+      "object": "devstate:3199ca1f384351d3df9bc9f8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:36"
+      ]
+    },
+    {
+      "id": "continuity-edge:e1d0e53bfe92199803103360",
+      "subject": "adaptive:667fca3876e627e56e84cca2",
+      "predicate": "references",
+      "object": "devstate:211beee61299abc5243a51ef",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:36"
+      ]
+    },
+    {
+      "id": "continuity-edge:6f979d5590a0e6857328a956",
+      "subject": "adaptive:667fca3876e627e56e84cca2",
+      "predicate": "supersedes",
+      "object": "adaptive:bdadf50f537805b4b3895bb3",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:36"
+      ]
+    },
+    {
+      "id": "continuity-edge:0f94a487674b03341d348072",
+      "subject": "devstate:c7d318aacbfdd677dc595310",
+      "predicate": "references",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:44"
+      ]
+    },
+    {
+      "id": "continuity-edge:d180f98f959ab1981d6817d4",
+      "subject": "devstate:c7d318aacbfdd677dc595310",
+      "predicate": "references",
+      "object": "adaptive:667fca3876e627e56e84cca2",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:44"
+      ]
+    }
+  ]
+}

@@ -174,6 +174,38 @@ def _section_upstream(current: dict, queue: list) -> list[str]:
     return lines
 
 
+def _opening(current: dict, queue: list) -> list[str]:
+    """Surface the recorded choice without ranking selections or inferring readiness."""
+    selections = _of(current, "adaptive_selection")
+    if not selections:
+        return []
+    lines = ["**What to decide next**", ""]
+    if queue:
+        lines.extend(["Owner questions remain open. Check section 4 before relying on inferred intent.", ""])
+    for claim in selections:
+        profile = _p(claim)
+        diagnostic = profile.get("diagnostics")
+        if diagnostic:
+            winner = diagnostic["competing_moves"][0]
+            guard = diagnostic["guardrail"]
+            lines.extend([
+                _bullet("Recorded recommendation", winner["move"]),
+                _bullet("Recorded reason", winner["rationale"]["comparison"]),
+                _bullet("Stop when", guard["condition"]),
+                _bullet("Then", guard["response"]),
+            ])
+        else:
+            lines.append(_bullet("Recorded selection", claim["statement"]))
+        lines.append(_bullet("Reconsider when", profile["reconsider_when"]))
+        lines.append(_bullet("Limit", profile["claim_ceiling"]))
+        source = profile["sources"][0]
+        revision = source.get("revision")
+        location = f"{source['path']} line {source['line']}" + (f" at {revision}" if revision else "")
+        lines.extend([_bullet("First cited source", location), ""])
+    lines.extend(["See section 2 for competing moves, section 4 for objections and section 5 for evidence.", ""])
+    return lines
+
+
 def _section_options(current: dict) -> list[str]:
     lines = ["## 2. All explored options (divergent exploration review)", "",
              "For every decision fork: the chosen option, then every option that was set aside, what"
@@ -193,7 +225,7 @@ def _section_options(current: dict) -> list[str]:
             _bullet("What you gain", _p(chosen)["effect"]),
             _bullet("What it leaves unproven", _p(chosen)["claim_ceiling"]),
             *_reasoning(chosen, chosen=True),
-            "",
+            "", _trace(chosen), "",
         ])
         if not alternatives:
             lines.extend(["No alternative was recorded for this fork. A single-option fork was not"
@@ -206,9 +238,8 @@ def _section_options(current: dict) -> list[str]:
                 _bullet("Current standing", _p(alt)["claim_ceiling"]),
                 *_reasoning(alt, chosen=False),
                 _bullet("Revisit when", _p(alt)["reconsider_when"]),
-                "",
+                "", _trace(alt), "",
             ])
-        lines.extend([_trace(chosen), ""])
     selections = _of(current, "adaptive_selection")
     lines.extend(["### Adaptive stage selection - what to do next", ""])
     if not selections:
@@ -220,10 +251,13 @@ def _section_options(current: dict) -> list[str]:
             f" (target: {_text(profile['target'])})**", "",
             _bullet("Reasoning", claim["statement"]),
             _bullet("What it does", profile["effect"]),
-            _bullet("Other dispositions considered",
-                    "; ".join(v for k, v in sorted(_DISPOSITION_WORDS.items())
-                              if k != profile["disposition"])
-                    + ". The selection record states why none of them is warranted now."),
+        ])
+        if diagnostic := profile.get("diagnostics"):
+            for rival in diagnostic["competing_moves"][1:]:
+                lines.append(_bullet("Other move considered", rival["move"]))
+        else:
+            lines.append("- No comparison of competing moves is recorded in the diagnostics.")
+        lines.extend([
             _bullet("Revisit when", profile["reconsider_when"]),
             "", _trace(claim), "",
         ])
@@ -361,6 +395,7 @@ def render_owner_brief(payload: dict) -> str:
         "state something, this brief says so instead of filling the gap. Nothing here grants",
         "action authority or establishes semantic truth.", "",
     ]
+    lines += _opening(current, queue)
     lines += _section_upstream(current, queue)
     lines += _section_options(current)
     lines += _section_roadmap(current)

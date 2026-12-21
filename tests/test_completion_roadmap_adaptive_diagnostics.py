@@ -275,6 +275,23 @@ def test_detailed_roadmap_and_adaptive_brief_render(repo, tmp_path):  # noqa: F8
     assert "Horizon 2 - empirical adequacy and user validation" in roadmap_view
     assert "Condition that forces pivoting to the foundational refactor" in roadmap_view
     brief = render_owner_brief(payload)
+    opening, _ = brief.split("## 1. Upstream", 1)
+    assert "Build the next selector increment" in opening
+    assert "A second adapter is needed" in opening
+    assert "authority.md" in opening
+    assert "If a live target needs a different stage." in opening
+    assert "Other dispositions considered" not in brief
+    fork = brief.split("### Adaptive stage selection", 1)[1].split("## 3.", 1)[0]
+    assert "Pause coding and run an empirical maintainer outcome trial." in fork
+    assert "Stop adding adapters" in fork
+    assert "stop and ask the owner" not in fork
+    legacy = copy.deepcopy(payload)
+    for claim in legacy["claims"]:
+        claim["attributes"][PROFILE].pop("diagnostics", None)
+    old = render_owner_brief(legacy)
+    assert "If a live target needs a different stage." in old.split("## 1. Upstream", 1)[0]
+    assert "No comparison of competing moves is recorded" in old
+    assert "Pause coding and run an empirical maintainer outcome trial." not in old
     for text in ("Completion horizon - a genuinely complete, usable product",
                  "**Selected: seam-first**", "## 5. Adaptive Assessment & Stage-Routing Brief",
                  "zero real user or outcome observations", "**#1 selected: execute -> construction**",
