@@ -103,6 +103,18 @@ def _stored_build_source(snap: sqlite3.Row) -> str | None:
     return value if value in BUILD_SOURCES else None
 
 
+def require_external_index_path(db_path: str | Path, source_root: str | Path) -> Path:
+    """Refuse an unusable index destination; cheap enough to run before a snapshot build."""
+    path = Path(db_path).expanduser().absolute()
+    root = Path(source_root).resolve()
+    resolved = path.resolve()
+    if resolved == root or resolved.is_relative_to(root) or path.is_symlink():
+        raise ValueError("index must live outside the target Git checkout")
+    if resolved.exists() and not resolved.is_file():
+        raise ValueError("semantic knowledge index path is not a regular file")
+    return path
+
+
 def store_snapshot(
     db_path: str | Path, snapshot: KnowledgeSnapshot, *, source_root: str | Path,
     build_source: str | None = None,
@@ -116,13 +128,7 @@ def store_snapshot(
     validate_snapshot(snapshot)
     if build_source is not None and build_source not in BUILD_SOURCES:
         raise ValueError(f"unknown build source: {build_source}")
-    path = Path(db_path).expanduser().absolute()
-    root = Path(source_root).resolve()
-    resolved = path.resolve()
-    if resolved == root or resolved.is_relative_to(root) or path.is_symlink():
-        raise ValueError("index must live outside the target Git checkout")
-    if resolved.exists() and not resolved.is_file():
-        raise ValueError("semantic knowledge index path is not a regular file")
+    path = require_external_index_path(db_path, source_root)
     path.parent.mkdir(parents=True, exist_ok=True)
     try:
         conn = sqlite3.connect(path)
@@ -1216,6 +1222,9 @@ def audit_knowledge_sources(
             "not_assessed": 0,
         }
         results = []
+        # These citations name a historical commit and carry no indexed fingerprint, so an
+        # "unchanged" status above says nothing about them.
+        commit_pinned_records = 0
         totals = {"unchanged_source_bytes": 0, "source_changed": 0,
                   "source_missing_or_unsafe": 0, "not_assessed": 0}
         for kind, item in records:
@@ -1307,12 +1316,15 @@ def audit_knowledge_sources(
                     **({"unassessed_reason": detail["unassessed_reason"]}
                        if "unassessed_reason" in detail else {}),
                 }
+            if any(isinstance(ref, str) and ref.startswith("git:") for ref in item.get("evidence_refs") or ()):
+                commit_pinned_records += 1
             if status != "unchanged_source_bytes":
                 results.append(result_row)
         return {
             "repository": repository, "indexed_ref": indexed_ref,
             "current_ref": current_ref, "record_count": len(records),
             "source_status_counts": totals,
+            "records_with_uncompared_commit_pins": commit_pinned_records,
             # Digest mismatches explained by line endings of an unchanged committed blob; disclosed,
             # not counted as drift.
             "representation_explained_sources": sorted(representation_explained),
@@ -1336,6 +1348,7 @@ def audit_knowledge_sources(
             "truncated": len(results) > limit,
             "explicit_limits": [
                 "This compares cited SOURCE BYTES, not semantic validity or Git ancestry.",
+                "Citations pinned to a commit (git:SHA:path) are NOT compared, whatever a record's status; use semantic knowledge-recheck.",
                 "Unchanged files may contain stale interpretations; unindexed sources are NOT ASSESSED.",
                 "Changed source evidence requires inspection, not automatic invalidation.",
                 "Record-aware pack assessment is additive; it does not erase conservative byte drift.",

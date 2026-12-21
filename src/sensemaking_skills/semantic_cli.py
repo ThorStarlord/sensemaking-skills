@@ -200,7 +200,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     ) -> None:
         """Index source-pinned knowledge while retaining historical revisions."""
         from .semantic_architecture.knowledge_sources import build_knowledge_snapshot
-        from .semantic_architecture.knowledge_store import store_snapshot
+        from .semantic_architecture.knowledge_store import require_external_index_path, store_snapshot
 
         def build(source_root: Path) -> Any:
             return build_knowledge_snapshot(
@@ -217,6 +217,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         # reuse reports STORED_STATEMENT with this path rather than NOT_RECORDED.
         build_source = "temporary_worktree" if temporary_checkout else "active_checkout"
         try:
+            # A build can take minutes; refuse a bad destination before starting one.
+            require_external_index_path(db_path, repo_root)
             if temporary_checkout:
                 with temporary_commit_checkout(repo_root, target_ref) as checkout:
                     snapshot = build(checkout)
@@ -713,6 +715,42 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)
+
+    @semantic_group.command(name="knowledge-recheck")
+    @click.option("--repo", "repo_dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
+                  default=Path("."), show_default=True, help="Any directory inside the Git working tree")
+    @click.option("--ref", default="HEAD", show_default=True, help="Local committed revision to compare with")
+    @click.option("--path", "paths", multiple=True,
+                  help="Only records citing this repository-relative file, in every status (repeatable)")
+    @click.option("--all", "show_all", is_flag=True, help="List every status, not only what to reread first")
+    @click.option("--limit", type=click.IntRange(1, 1000), default=40, show_default=True)
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_knowledge_recheck(
+        repo_dir: Path, ref: str, paths: tuple[str, ...], show_all: bool, limit: int, output_json: bool,
+    ) -> None:
+        """Show which reviewed records cite evidence that has since changed.
+
+        Needs no index and no earlier revision. Lists records whose cited file is gone
+        or whose quoted text or cited line no longer appears; other changes are counted.
+        Reads committed bytes only and changes nothing.
+        """
+        from .semantic_architecture.evidence_recheck import REREAD_FIRST, recheck_evidence, render_recheck
+
+        try:
+            payload = recheck_evidence(repo_dir, ref, paths=paths)
+        except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        records = payload["records"]
+        listed = records if show_all or paths else [r for r in records if r["status"] in REREAD_FIRST]
+        payload["records"] = listed[:limit]
+        payload["records_omitted"] = len(records) - len(payload["records"])
+        payload["omitted_hint"] = "Use --path FILE for the file you are about to change, or --all."
+        if len(listed) > limit:
+            payload["omitted_hint"] += f" --limit cut {len(listed) - limit} from this list."
+        if output_json:
+            _emit(payload, output_json=True)
+        else:
+            click.echo(render_recheck(payload))
 
     @semantic_group.command(name="workspace-query")
     @click.argument("paths", nargs=-1)

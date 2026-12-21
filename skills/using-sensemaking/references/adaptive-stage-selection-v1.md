@@ -21,7 +21,10 @@ records, current `developmental_state` records (including adequacy and alignment
 findings), and every deferred or rejected alternative with its persisted
 `reconsider_when` trigger. Also inspect the owner intent and the actual evidence
 behind each condition; a recorded trigger is a prompt to check reality, not a
-mechanical predicate. Aborting on a truncated result is mandatory. If the store
+mechanical predicate. When the CLI is available, run `semantic knowledge-recheck`
+first: an active or deferred stage it lists rests on text that is no longer in
+the cited source, so reread that source before marking the assumption `held`.
+Aborting on a truncated result is mandatory. If the store
 is unavailable, use the documented direct source reading or no-CLI fallback and
 record that the typed application was not established.
 
