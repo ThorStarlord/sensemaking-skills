@@ -582,7 +582,8 @@ def _release_temporary_checkout(
         (parent / "no-hooks").rmdir()
         parent.rmdir()
     except (ValueError, OSError) as exc:
-        return f"inspect {checkout} and its parent before retrying cleanup: {exc}"
+        reason = exc.detail if isinstance(exc, GitReadError) and exc.detail else str(exc)
+        return f"inspect {checkout} and its parent before retrying cleanup: {reason}"
     return None
 
 

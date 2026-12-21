@@ -9,7 +9,7 @@ import hashlib
 import os
 import re
 import tempfile
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from pathlib import Path
 from typing import Any
 
@@ -194,7 +194,10 @@ def construct_knowledge_intervention(
         try:
             rehearsal = rehearse_patch(repo=root, ref=sha, patch_file=scratch, limit=limit, **args)
         finally:
-            scratch.unlink(missing_ok=True)
+            # The outer checkout context reports any nonempty parent. Preserve
+            # the original rehearsal error if this private file is still busy.
+            with suppress(OSError):
+                scratch.unlink(missing_ok=True)
         actual = {row["path"]: row for row in rehearsal["files"]}
         if (rehearsal["base_ref"] != sha or set(actual) != set(paths)
                 or rehearsal["patch_sha256"] != hashlib.sha256(patch).hexdigest()

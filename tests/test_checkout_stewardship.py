@@ -91,3 +91,41 @@ def test_unknown_sibling_survives_clean_release(source):
             sibling.write_text("keep")
     assert not tree.exists()
     assert sibling.read_text() == "keep"
+
+
+def test_scratch_cleanup_does_not_mask_rehearsal_failure(source, tmp_path, monkeypatch):
+    from pathlib import Path
+
+    from sensemaking_skills import knowledge_intervention as intervention
+
+    root, _ = source
+    dest = root / ".sensemaking/knowledge/change.json"
+    dest.parent.mkdir(parents=True)
+    dest.write_text("{\"old\":true}\n")
+    git(root, "add", ".sensemaking/knowledge/change.json")
+    git(root, "-c", "user.name=test", "-c", "user.email=test@example.org", "commit", "-qm", "pack")
+    ref = git(root, "rev-parse", "HEAD")
+    draft = root / ".sensemaking/proposals/change.json"
+    draft.parent.mkdir(parents=True)
+    draft.write_text("{}\n")
+    unlink = Path.unlink
+    blocked = []
+
+    def deny_scratch(path, *args, **kwargs):
+        if path.name == "intervention.patch":
+            blocked.append(path)
+            raise PermissionError("busy scratch file")
+        return unlink(path, *args, **kwargs)
+
+    def fail(**kwargs):
+        raise ValueError("rehearsal refused")
+
+    monkeypatch.setattr(intervention, "rehearse_patch", fail)
+    monkeypatch.setattr(Path, "unlink", deny_scratch)
+    with pytest.raises(ValueError, match="rehearsal refused") as failure:
+        intervention.construct_knowledge_intervention(
+            repo=root, ref=ref, output_path=tmp_path / "proposal.patch",
+            mappings=(".sensemaking/proposals/change.json#.sensemaking/knowledge/change.json",),
+        )
+    assert blocked[0].exists()
+    assert str(blocked[0].parent) in failure.value.__notes__[0]
