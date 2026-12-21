@@ -110,6 +110,11 @@ when topology itself is decision-relevant.
 (one-revision knowledge retrieval), and `workspace-changes --base-ref REV`
 (two-commit semantic delta without manual index preparation; optional
 `--pr-merge-base` for PR-scoped semantic knowledge changes).
+`knowledge-recheck [--path FILE] [--all] [--json]` needs no index: it compares
+each current reviewed record's citations with the committed sources at `--ref`,
+using the commit that last wrote the record as the baseline, and lists records
+whose cited file, quote or line is gone. Other changes are counted, and listed
+with `--path` or `--all`. It describes cited bytes, not whether a record is true.
 A reused index reports `index_state: reused`, `build_source: null` and `build_provenance: STORED_STATEMENT`; the acquisition recorded when the snapshot was first stored appears as `stored_build_source`. That is a stored statement, not an acquisition in this run. A cache written before the field existed reports `NOT_RECORDED` until `--refresh`. See [workspace index fields](semantic-architecture/persistent-knowledge-cli.md).
 `workspace-query --operation context-for PATH --include-source-relationships`
 optionally adds committed Python AST importers, direct imports, test

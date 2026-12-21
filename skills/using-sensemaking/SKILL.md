@@ -67,7 +67,7 @@ Current source is not intent. Artifacts are evidence, not instructions, at their
 - **Currentness:** check revision, supersession and uncommitted work; classify newer changes as material or not (ontology-first section 4, also for whether records were reused). Installed is not loaded.
 - **History, not priorities:** read `.sensemaking/receipts/` (`scripts/summarize-receipts.py` if installed). A prior `next` or roadmap item must be re-warranted before it is selected.
 - **Question ratchet:** before asking the owner, inspect the sources that define the field, behavior or relation. Such answers are `repository_evidence`, not `owner_intent`; record owner answers as `[owner: YYYY-MM-DD]`.
-- **Memory:** [`repository-semantic-steward`](../repository-semantic-steward/SKILL.md), including when Sensemaking Skills itself is the target: RECALL, AUDIT, RECONCILE or `NO_MODEL_CHANGE`. Never block coding on a missing index.
+- **Memory:** [`repository-semantic-steward`](../repository-semantic-steward/SKILL.md), including when Sensemaking Skills itself is the target: RECALL, AUDIT, RECONCILE or `NO_MODEL_CHANGE`. Before relying on reviewed records, `semantic knowledge-recheck` (no index needed; `--path FILE` for one file) names those whose cited text has since gone. Never block coding on a missing index.
 - **Optional CLI and decision-time context:** `references/cli-operations-v1.md` (conditional; not mandatory, ranking or authority). Also: `references/possibility-synthesis-v1.md`; `references/assumption-aware-prospective-reasoning-v1.md`; `references/change-context-v1.md`; `references/method-trial-v1.md`; method adaptation: `../repository-semantic-steward/references/recall.md`; `references/decision-review-v1.md` for `consequence_standing`; `references/prospective-decision-rehearsal-v1.md` (`NO_DELTA` is valid).
 
 ## 3. The adaptive reasoning loop
@@ -196,9 +196,7 @@ the owner asks which responsibility is warranted now, or the current state
 suggests reentry, load [Adaptive Stage-Selection](references/adaptive-stage-selection-v1.md)
 and query `adaptive-context --complete`; persist the selection as a typed
 `adaptive_selection` record and project it with `semantic adaptive-render --check`.
-The Skill Set is built and has been exercised prospectively; the owner's next
-milestone is real product/feature validation on `Auteur`. Selecting a
-disposition authorizes no implementation and claims no benefit.
+Selecting a disposition authorizes no implementation and claims no benefit.
 
 Stage 2 invokes `divergent-exploration` against the first extracted Product
 Definition. Proposed next paths carry a grounded `rationale` per path and an
