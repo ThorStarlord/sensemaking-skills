@@ -37,6 +37,7 @@ LIMITS = [
     "Statuses describe cited bytes, not truth: unchanged evidence does not confirm a record "
     "and changed evidence does not refute it.",
     "Changes to files a record does not cite are invisible here.",
+    "Only claims are checked; citations on relations between records are not.",
     "Editing or moving a record resets the baseline its plain file citations are compared with.",
 ]
 
@@ -310,5 +311,5 @@ def render_recheck(payload: dict[str, Any]) -> str:
         lines += ["", f"{payload['records_omitted']} more records not listed. {payload['omitted_hint']}"]
     for where, reason in payload["unreadable"].items():
         lines.append(f"NOT READ {_plain(where)}: {_plain(reason)}")
-    lines += ["", "Reread the source before relying on a listed record. " + payload["limits"][0]]
+    lines += ["", "Reread the source before relying on a listed record. " + " ".join(payload["limits"])]
     return "\n".join(lines)

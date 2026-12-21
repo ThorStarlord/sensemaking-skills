@@ -214,13 +214,13 @@
     {
       "id": "conseq:persistence-requires-write-authority",
       "kind": "hypothesis",
-      "statement": "Under default read-only discovery, neither repository-local records nor extended receipts persist anything.",
+      "statement": "Under default read-only discovery, repository-local knowledge records are not persisted, and the required session receipt stays in the working tree unless committing it is authorized.",
       "epistemic_status": "hypothetical",
       "authority_kind": "hypothesis",
       "authority_ref": "artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
       "evidence_refs": [
         "file:artifacts/history/2026-10-28-discovery-memory-prospective-synthesis.md",
-        "file:skills/using-sensemaking/SKILL.md:line:87",
+        "file:skills/using-sensemaking/SKILL.md:line:140",
         "file:skills/using-sensemaking/references/session-receipt-v1.md:line:103"
       ],
       "attributes": {
@@ -243,6 +243,11 @@
             "date": "2026-10-28",
             "assessed_ref": "7858c9eb847cee68449a4153c98f35f016025db7",
             "result": "Built into the guidance: retention is conditioned on knowledge-edit and commit authority (plan PR H). This records how the prediction shaped construction, not an observed effect."
+          },
+          {
+           "date": "2026-12-21",
+           "assessed_ref": "ae6f330bce24b7aca5386b0b668efc0342124d30",
+           "result": "Statement corrected. It said receipts persist nothing, but using-sensemaking requires a working-tree receipt for every session. The records half stands. Found with semantic knowledge-recheck."
           }
         ]
       }
