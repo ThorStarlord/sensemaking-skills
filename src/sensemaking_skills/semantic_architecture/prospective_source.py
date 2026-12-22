@@ -645,12 +645,12 @@ def _build_overlay_call_contract_context(
 
 def build_overlay_call_contract_set(
     before: Mapping[str, bytes | None], after: Mapping[str, bytes],
-    focuses: list[tuple[str, str]], *, limit: int = 25,
+    focuses: list[tuple[str, str]], *, limit: int = 25, allow_single: bool = False,
     invariant_reference_contexts: Mapping[tuple[str, str], Mapping[str, Any]] | None = None,
     unchanged_focus_sources: Mapping[str, bytes] | None = None,
 ) -> dict[str, Any]:
     """Compose changed or byte-verified unchanged declarations with changed callers."""
-    if not 2 <= len(focuses) <= 8 or len(set(focuses)) != len(focuses):
+    if not (1 if allow_single else 2) <= len(focuses) <= 8 or len(set(focuses)) != len(focuses):
         raise ValueError("call-contract set requires 2..8 distinct path#symbol focuses")
     if not 1 <= limit <= _MAX_LIMIT or set(before) != set(after):
         raise ValueError("invalid call-contract set scope or limit")
@@ -708,9 +708,9 @@ def build_overlay_call_contract_set(
         "runtime_binding_established": False,
         "action_authorized": False,
         "limits": [
-            ("One verified patch and committed BASE; 2..8 distinct nominated changed or byte-verified unchanged Python declaration focuses. Unchanged declaration bytes are identical on both sides; other changed-file inventories contain only actual patch paths."
+            ("One verified patch and committed BASE; distinct nominated changed or byte-verified unchanged Python declaration focuses. Unchanged declaration bytes are identical on both sides; other changed-file inventories contain only actual patch paths."
              if invariant else
-             "One verified patch and committed BASE; 2..8 distinct nominated changed Python declarations. Each focus retains its own bounded same-file and other changed-file direct syntactic caller context."),
+             "One verified patch and committed BASE; distinct nominated changed Python declarations. Each focus retains its own bounded same-file and other changed-file direct syntactic caller context."),
             ("Each nominated focus also retains bounded BASE direct-call references verified against unchanged overlay bytes; unavailable inventories and omitted or unverified calls remain disclosed. No package re-exports or transitive calls are resolved."
              if invariant_reference_contexts is not None else
              ("Only explicitly nominated invariant declaration files are read outside the changed-file scope; other unchanged consumers, package re-exports and transitive calls remain outside this assessment."
