@@ -324,6 +324,8 @@ close a delivery commission on the strength of an experiment alone.
 
 ## 3. Continue autonomously without prompt-by-prompt ceremony
 
+Advance the unresolved accomplishment across task boundaries. On prolonged execution or a strategic surprise, use [developmental feedback](../using-sensemaking/references/developmental-feedback.md) before spending more on the same approach.
+
 When the next valuable capability is conjectural, compare its potential,
 reversibility and learning value with familiar work. Under development
 authority, pursue a bounded construction when that comparison warrants it.

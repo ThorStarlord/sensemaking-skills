@@ -11,6 +11,8 @@ You own the control loop. This Skill is the single entrypoint ([ADR 0034](https:
 
 ## Core rules
 
+For sustained work apply [developmental feedback](references/developmental-feedback.md). Reopen the decision responsible for a material discrepancy and verify the resulting change.
+
 For open product futures, use [generative long-horizon development](references/generative-long-horizon-development.md).
 Treat uncertain upside and evidential confidence separately. Carry a promising
 idea into a bounded build when authorized, then let the result change the plan.

@@ -62,6 +62,8 @@ from every episode.
 
 ## Return the developed understanding
 
+Check where a later decision actually used the lesson. Retire advice whose enabling condition failed and keep its reopening condition.
+
 Describe the actual experience, what changed and what did not,
 the supported lesson and its conditions, and any concrete new
 application or proposed method refinement. Separate observed

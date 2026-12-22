@@ -1,0 +1,34 @@
+# Learning during sustained development
+
+Use this inside the existing controller. The agent owns the outcome across tasks. For a routine change, a failing example, repair and rerun can supply all necessary feedback. No extra receipt or meeting is required.
+
+## Plan at the resolution the evidence supports
+
+Keep the vision specific about who gains which power. Strategy explains why one investment might unlock it. The roadmap orders transformations by dependency and identifies evidence that would reverse each bet. A program owns one consequential accomplishment across sessions. Implementation design compares mechanisms and the experiences they afford. Implementation detail names the current inputs, edits, boundaries, rollback and checks.
+
+Work forward and backward. Elaborate the next reversible slice until it can be built. Keep the next horizon conditional on a visible result and later alternatives alive only while plausible. Before decomposing, name a whole experience that all the pieces could pass without delivering. Exercise that experience as soon as possible. At the next decision, derive new work from the gap that remains. Do not ask the owner to decompose a delegated mission.
+
+## Responsibilities and discretion
+
+For consequential work, form an expectation before construction, encounter a consequence outside the representation being changed, compare it with that expectation and let the difference govern what happens next. Explain a decision to stay the course as readily as a reversal. Choose the tools, detail, cadence and form of evidence. No mandatory hypothesis form, numerical rating or fixed number of experiments.
+
+Increase scrutiny when the decision could redirect investment, a surprise contradicts an assumption, a change is costly to reverse or work spans sessions. Preserve a pre-change prediction and credible rival. Before further investment test a failure case or a case where the rival should win. After a surprise check the observation and a competing explanation. Before an interruption leave the smallest reproducible continuation. After an interruption recheck the actual base and the unresolved premise before extending it. For delayed effects name the first observable event, its receiver and the decision it will inform. Keep the longer test alive while independently useful work continues. Label proxies and do not silently convert them to outcomes.
+
+| Signal | What may need to change | Return path |
+|---|---|---|
+| A failing import | Implementation | Repair and repeat the actual invocation |
+| Working code misses a supported case | Capability | Revisit design adequacy and test both paths |
+| A feature works but the user cannot finish | Product | Reconstruct the receiving operation and redesign it |
+| Several local successes leave the main obstacle intact | Strategy | Reopen the roadmap and compare the displaced investment |
+| Every trial selects an easy task | Method | Repeat on a whole mission with comparable resources |
+| The intended benefit itself is disputed | Purpose | Recover owner evidence, distinguish interpretation and respect decision authority |
+
+Follow the affected dependency even when it skips levels. Find the earliest premise that could account for the consequence. Carry the changed claim, evidence, affected downstream choices and still-valid obligations back to its producer. Recompute dependent decisions only. With authority update canonical sources through their lifecycle and regenerate views. Otherwise leave an explicit proposal. Re-exercise the original beneficiary path after correction.
+
+## Internal specialist responsibility for difficult discrepancies
+
+When signals conflict, separate observation error, implementation defect, weak intervention, task ceiling, delayed benefit and an inadequate product theory. Choose the cheapest probe on which the leading explanations predict different outcomes. If no available observation separates them, preserve uncertainty and make a reversible investment. For example, two identical successful solutions may reflect a sufficient note or a task with no strategic choice. Give successors the same unfinished mission and change a governing premise. Compare what each originates, discards and actually finishes. A better explanation alone cannot establish product gain.
+
+At handoff carry the next unresolved outcome, working artifact, observed boundary, displaced rival and reopening condition. Retest on changed evidence. Retire superseded advice from active use while preserving why it once held. Keep transferable practice only when a later action uses it or an important failure would otherwise recur. Stop a fruitless intervention, redirect the remaining responsibility and continue within authority. End when the outcome is met, work is explicitly bounded or further progress depends on unavailable evidence or authority. Never manufacture more tasks to prolong execution.
+
+On a roadmap change, compare what the earlier recommendation consumed with the new active choices. Distinguish deferred rivals from governing inputs. Read the review of an incoming observation before adopting its apparent conclusion. Check whether an earlier obligation still applies even if its source dropped out of the new plan. When the owner brief flags a changed premise, reassess the move and retain any still useful part. A quiet brief covers only recorded direct inputs. Check later owner instructions separately.

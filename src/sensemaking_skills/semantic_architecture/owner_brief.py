@@ -174,6 +174,38 @@ def _section_upstream(current: dict, queue: list) -> list[str]:
     return lines
 
 
+def _changed_inputs(current, claim):
+    """Compare only consumed Forward decisions. Enrichments preserve identity."""
+    changes = []
+    for old in _p(claim)["consumes"]:
+        if not old.startswith("stage:"):
+            continue
+        if old not in _LINEAGE:
+            changes.append(_bullet("Missing input", old))
+            continue
+        _, profile = _LINEAGE[old]
+        if profile["standing"] != "active":
+            continue
+        heads = _forward(current, profile["stage"], {"active"})
+        if len(heads) != 1:
+            changes.append(_bullet("No unique active replacement", old))
+            continue
+        new = heads[0]
+        if old in _versions(new["id"]):
+            continue
+        changes.extend([
+            _bullet("Changed premise", profile["stage"]),
+            _bullet("Current decision", new["statement"]),
+            _bullet("Current limit", _p(new)["claim_ceiling"]),
+            f"  - Compare `{old}` with `{new['id']}`.",
+        ])
+        if roadmap := _p(new).get("completion_roadmap"):
+            steps = roadmap["horizons"][0]["steps"]
+            changes.extend(["**Immediate steps in the revised roadmap**", "",
+                            *[f"- {_text(step)}" for step in steps], ""])
+    return changes
+
+
 def _opening(current: dict, queue: list) -> list[str]:
     """Surface the recorded choice without ranking selections or inferring readiness."""
     selections = _of(current, "adaptive_selection")
@@ -184,6 +216,10 @@ def _opening(current: dict, queue: list) -> list[str]:
         lines.extend(["Owner questions remain open. Check section 4 before relying on inferred intent.", ""])
     for claim in selections:
         profile = _p(claim)
+        changes = _changed_inputs(current, claim)
+        if changes:
+            lines.extend(["**Review changed premises before reusing this selection.**", "",
+                          *changes, "", "Which parts of the prior move still serve the current decision?", ""])
         diagnostic = profile.get("diagnostics")
         if diagnostic:
             winner = diagnostic["competing_moves"][0]
@@ -250,7 +286,8 @@ def _section_options(current: dict) -> list[str]:
     for claim in selections:
         profile = _p(claim)
         lines.extend([
-            f"**Chosen: {_text(_DISPOSITION_WORDS[profile['disposition']])}"
+            ("**Prior selection under changed premises: " if _changed_inputs(current, claim)
+             else "**Chosen: ") + f"{_text(_DISPOSITION_WORDS[profile['disposition']])}"
             f" (target: {_text(profile['target'])})**", "",
             _bullet("Reasoning", claim["statement"]),
             _bullet("What it does", profile["effect"]),
@@ -317,6 +354,9 @@ def _recommendation(current: dict, roadmap: dict) -> list[str]:
         return lines + ["No reasoned recommendation is recorded. The records name a next step but do"
                         " not argue it against owner intent, the Product Definition and the codebase;"
                         " treat that as a gap.", ""]
+    if reasoned and _changed_inputs(current, source):
+        lines = ["### Prior recommendation pending reassessment", "",
+                 "Compare the changed inputs in the opening before adopting this proposal.", ""]
     rationale = _p(source)["rationale"]
     lines.extend([
         _bullet("Recommendation", source["statement"]),
@@ -326,7 +366,9 @@ def _recommendation(current: dict, roadmap: dict) -> list[str]:
         _bullet("Why it beats the other paths", rationale["comparison"]),
         _bullet("What would change this recommendation", _p(source).get("reconsider_when")),
         "",
-        "Approve it, or redirect by choosing any path in section 2.",
+        ("Record which premises still hold and which require a different move."
+         if reasoned and _changed_inputs(current, source)
+         else "Approve it, or redirect by choosing any path in section 2."),
         "", _trace(source), "",
     ])
     return lines
@@ -378,7 +420,8 @@ def _section_adaptive(current: dict) -> list[str]:
     for claim in selections:
         profile = _p(claim)
         lines.extend([
-            f"**Selected: {_text(_DISPOSITION_WORDS[profile['disposition']])}"
+            ("**Prior selection under changed premises: " if _changed_inputs(current, claim)
+             else "**Selected: ") + f"{_text(_DISPOSITION_WORDS[profile['disposition']])}"
             f" (target: {_text(profile['target'])})**", "",
             _bullet("Selection", claim["statement"]), "",
         ])

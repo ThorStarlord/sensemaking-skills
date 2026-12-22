@@ -163,6 +163,8 @@ For a materially open returning mandate, use the [generative developmental inher
 
 ### During and after construction
 
+Apply [developmental feedback](developmental-feedback.md). Before extending a successful slice, exercise what the whole product must enable. Replan the next slice even when that displaces queued tasks.
+
 Choose the intellectual approach through AMS in proportion to the decision. Consider future enablers and opportunity cost, compare material alternatives, and retain the decisive rationale where useful. Build, observe and evaluate a real product outcome when authorized. Consequential new facts, corrected assumptions, invalidated possibilities, new opportunities and method experience feed stewardship/SCL and strategic reconciliation as relevant. A minor change can leave the model unchanged; sustained absence or material staleness across substantial work merits attention even if no local task strictly required an ontology edit. Distinguish a real NO_MODEL_CHANGE from an unassessed or unauthorized knowledge responsibility.
 
 Before finalizing, ensure a future consumer can recover relevant knowledge and unresolved decisions without reconstructing the conversation. Validate the receipt using `sensemaking-skills validate --artifact <file> --target-repo <target-repo>` or `python scripts/validate-receipt.py <file> --target-repo <target-repo>` according to the existing contract and available runtime (check exact command help when needed); record NOT_RUN when inaccessible. Keep final receipts immutable and respect current Git/publish permissions.

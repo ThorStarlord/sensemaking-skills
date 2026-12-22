@@ -77,6 +77,8 @@ experimental quality
 
 ## Return to development
 
+For long missions, compare whole trajectories from a matched start. Give receivers the same changed premise, preserve first attempts and compare actual accomplishments, assistance and cost. Keep delayed outcomes open when early signals arrive.
+
 For a sustained commission return the plan to the active agent with the
 developmental responsibility that survives each result, including an
 inconclusive observation. Distinguish disposable arrangements from production
