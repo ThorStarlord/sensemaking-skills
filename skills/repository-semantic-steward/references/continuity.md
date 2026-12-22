@@ -120,6 +120,9 @@ sensemaking-skills semantic knowledge-query --repository "$ID" --db "$DB" \
   --target-ref "$COMMITTED_REF" --operation continuity-context --limit 250 --json
 ```
 
+To resume work, start with `--operation continuity-context --digest`: current records only, with limits,
+reopening conditions and warnings. Use `--complete` only for rendering or preparing records.
+
 Ordinary `continuity-context` queries remain bounded by the generic envelope
 and report truncation. Pass `--complete` for the full continuity record and
 relation set without that envelope bound; `continuity-render` uses this so a
