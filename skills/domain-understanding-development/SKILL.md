@@ -93,6 +93,8 @@ It develops mechanisms, contrastive cases, rival explanations and the
 conditions under which an explanation changes design. No additional empirical
 claim follows.
 
+Look upstream for someone excluded by the starting assumptions. If their work changes what success means, carry that episode and the incumbent benefit into [product reconception](../using-sensemaking/references/product-reconception.md).
+
 ## Continuing an idea
 
 For open product futures, challenge the first product identity. Develop a rival with a different beneficiary experience and explain what investment it would displace.

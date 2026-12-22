@@ -94,6 +94,12 @@ ORIENT, ASSESS, CHOOSE, COMPOSE, INTERPRET, RECONCILE, CONTINUE or STOP: a loop,
 
 ## 4. Decision-changing uncertainty and warranted action
 
+When success still leaves someone stuck or the outcome itself is in doubt, [reconsider the product](references/product-reconception.md) before routing a feature request. Preserve settled goals when ordinary repair suffices.
+
+For an open first-use request, choose broad orientation only when neither a goal nor a specific concern is supplied. Follow a stated goal even when nothing is wrong. Preserve a concern even when the desired outcome remains unclear. Honor explicit requests for orientation.
+
+**When someone senses a problem but cannot name it**, give them something concrete to correct. Replay one moment from the supplied work. Show what could succeed on its own terms and still leave them stuck. Change one detail and show what they could do differently. Use real outputs where available, distinguishing a rehearsal from observed use. Resolve what the sources settle yourself. If intent still matters, ask which moment they recognize, leaving room for neither. A correction displaces your guess. Follow it back to the work, even if that means abandoning the apparent problem. If you have no episode to inspect, ask where they hesitated. Keep the existing authority boundary.
+
 Ask: *what fact could make the next action wrong?* Investigate until the next action is stable, then act or stop.
 
 ```text
