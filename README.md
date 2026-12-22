@@ -1,5 +1,7 @@
 # Sensemaking Skills
 [Start with a moment that felt wrong](START_HERE.md#something-feels-off) or [try a decision offline](START_HERE.md#try-a-decision-offline).
+[Current long-horizon development brief](docs/development-brief.md)
+
 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
