@@ -525,6 +525,26 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     _operation_hint("adaptive-context", "--complete")
     _operation_hint("continuity-context", "--digest")
 
+    @semantic_group.command(name="decision-replay")
+    @click.option("--repo", required=True, type=click.Path(exists=True, file_okay=False, path_type=Path))
+    @click.option("--repository", required=True)
+    @click.option("--before-db", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--before-ref", required=True)
+    @click.option("--after-db", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    @click.option("--after-ref", required=True)
+    @click.option("--handoff-only", is_flag=True, help="Trace the current move, open questions and evidence across the intervening roadmaps")
+    def semantic_decision_replay(**kwargs):
+        """Compare committed briefs with fixed-renderer replays on two indexed snapshots."""
+        import subprocess
+
+        from .semantic_architecture.decision_replay import replay
+
+        try:
+            result = replay(**kwargs)
+        except (ValueError, OSError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(result, output_json=True)
+
     @semantic_group.command(name="owner-brief-render")
     @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
     @click.option("--repository", "repository_id", required=True)

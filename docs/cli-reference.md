@@ -176,6 +176,31 @@ and marks direct inputs that a later record replaced (`rests_on_replaced`). It a
 Current means not superseded, not still true.
 Follow one record with `--operation explain --subject ID`. Projections need `--complete`, which cannot be combined with `--digest`.
 
+
+### Replay an interrupted decision
+
+Use the digest for present state. When a decision has changed during a pause, compare the committed owner briefs and the same two indexed histories rendered with the installed code. Use a trusted local repository and its own trusted index. Both commits must contain docs/owner-decision-brief.md. The example uses Sensemaking's history and creates a temporary external index. Skip the builds when the exact revisions are already indexed.
+
+```bash
+index_dir=$(mktemp -d)
+db="$index_dir/decisions.sqlite"
+repository=ThorStarlord/sensemaking-skills
+before=$(git rev-parse 3d47419)
+after=$(git rev-parse b4c6262)
+for ref in "$before" "$after"; do
+  sensemaking-skills semantic knowledge-build --repo . --repository "$repository" \
+    --target-ref "$ref" --db "$db" --temporary-checkout || break
+done
+sensemaking-skills semantic decision-replay --repo . --repository "$repository" \
+  --before-db "$db" --before-ref "$before" --after-db "$db" --after-ref "$after"
+```
+
+The result separates differences between the earlier published brief and its replay, differences from changing records under one renderer, and disagreement with the later publication. Each comparison hashes the full text and shows only the opening diff. A changed hash with no opening diff means look further down the brief. Historical output may have been edited or generated incorrectly. The command never runs old renderer code. A single directly superseded selection can be reinstated in memory against the newer premises. Its simulated opening helps check whether blindly retaining it would be misleading.
+
+Append `--handoff-only` to recover the current steps, recorded moves, trigger for reopening, evidence and reviews along the roadmap predecessor path. Try starting at 313c1c8 to cross two transitions. An unchanged roadmap can still have new evidence. An unconnected path cannot support this comparison. Reassess a flagged move using the replacement statements before spending effort. Review historical findings marked `current: false` against today's source. Direct verification links and their immediate reviews are covered. Neither indirect effects nor unrecorded owner instructions are inferred. The result grants no authority. Output may quote private sources.
+
+### Search and related operations
+
 For `knowledge-query` and `workspace-query`, `--operation search --query-text TEXT`
 provides opt-in ranked lexical question matching; it never infers semantic
 relevance. Existing `--subject` literal and `--term` OR search are unchanged.
