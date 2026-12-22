@@ -42,3 +42,5 @@ We kept search and patch extraction, rejected automatic hardcoding, and built a 
 ## Intellectual continuity
 
 A proposed capability belongs to possibility development. The prediction about file order is a hypothesis. Patch fragments are candidate implementations, the failed import a discovery, and imposing a coverage boundary a design decision. The verified replay is evidence about that specific route. Reuse existing source pins and typed development states to connect these objects to the roadmap. Never promote an agent conjecture into owner intent. Keep the failure with the successful example so a future agent can challenge the enabling assumption.
+
+For the broader investment choices and the follow-up Auteur source trial, see [Sustained development across agents](product-futures.md).
