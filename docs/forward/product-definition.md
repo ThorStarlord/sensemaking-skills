@@ -18,44 +18,17 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-product-definition
 
-- Record: `stage:0040a69c580c299d4f6b0689`
+- Record: `stage:f6f9d383846a5efdbab900c4`
 - Forward stage: product-definition; standing: **active**
-- Statement: Sensemaking Skills serves owners and coding agents undertaking sustained software work. Its intended product is the integrated system of the portable \`using-sensemaking\` controller and its specialist Skills working together with the ontology-grounded typed semantic knowledge store and its continuity projections: Skills author and consume source-pinned typed records, the local semantic CLI indexes them, and deterministic Markdown views project them. A Skill-only or no-CLI mode is a graceful fallback for a repository that has not adopted the store, not a demotion of the continuity system to an optional supporting surface. The system explicitly comprises two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set (Owner Intent, Product Definition, Product Design, Product Architecture, Development Roadmap) and the Adaptive Stage-Selection Skill Set, which inspects devstate, evidence and reconsider\_when conditions to choose which development stage responsibility is warranted now. The domain is software-first with a retained domain-general cognitive core. The product is not an automatic planner, automatic router, second controller, qualification authority or guarantee of semantic truth.
-- Effect: Defines the integrated Skills-plus-store product, its two complementary Skill Sets under one controller, and the non-authority boundary for design.
-- Claim ceiling: Product definition at this revision; not a market, design, implementation, qualification or owner-ratification claim.
-- Previous state: stage:184576d6edccc6138ca32faf
-- Consumes: intent:0b53bdebd47d011f0e4e0a52, intent:23716c1f1673209c96d64755, intent:2ef4435bd0dfa2f109cb2ede, intent:379b3d86205081fa985890d7, intent:3e9f0ab169b5fac1b1740ced, intent:407e6a246e09399bffc05d90, intent:46586757da01e125aa8d75c0, intent:4a1e983b9348dc976e1055d6, intent:7a3437049ed8a84ad2f70888, intent:bf459a4a44bd70dbb5c726a7, intent:a2bd4f32219cfc83ee13d866, intent:a47d851a938dc585c2af2f18, intent:eae8cbda45fff817b4937692, devstate:3d38dcea1db7eb55731d8648, devstate:4d730236f7c925a6251978c8, devstate:9b9c167147b92ce93f15eaab, devstate:4eb3c9addd74ebc1e5d5ee57, devstate:b3d469c3de20f90bea6835bf, devstate:c8c6c9c88256c323fa9693bf, intent:b8fb9060eeb1ee295921ba7d, intent:7174d90c5934d13681be3244, intent:dfa2d49fcab5c57e92c74b95
+- Statement: Sustain development across agents through integrated repository understanding, portable reasoning practices and optional local tools. An adviser alone answers why a rule exists. The partner must also know when a successor can safely act on it.
+- Effect: The partner must also know when a successor can safely act on it.
+- Claim ceiling: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
+- Previous state: stage:0040a69c580c299d4f6b0689
+- Consumes: intent:0b53bdebd47d011f0e4e0a52, intent:23716c1f1673209c96d64755, intent:2ef4435bd0dfa2f109cb2ede, intent:379b3d86205081fa985890d7, intent:3e9f0ab169b5fac1b1740ced, intent:407e6a246e09399bffc05d90, intent:46586757da01e125aa8d75c0, intent:4a1e983b9348dc976e1055d6, intent:7a3437049ed8a84ad2f70888, intent:bf459a4a44bd70dbb5c726a7, intent:a2bd4f32219cfc83ee13d866, intent:a47d851a938dc585c2af2f18, intent:eae8cbda45fff817b4937692, devstate:3d38dcea1db7eb55731d8648, devstate:4d730236f7c925a6251978c8, devstate:9b9c167147b92ce93f15eaab, devstate:4eb3c9addd74ebc1e5d5ee57, devstate:b3d469c3de20f90bea6835bf, devstate:c8c6c9c88256c323fa9693bf, intent:b8fb9060eeb1ee295921ba7d, intent:7174d90c5934d13681be3244, intent:dfa2d49fcab5c57e92c74b95, intent:e78186d1101c8c6642107b2d
 - Pinned sources:
-  - `skills/using-sensemaking/SKILL.md` line 8, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `49ef3f41af0828be9343d6f73e6e693698ec9b3be4a1c3d669498053911b7f8f`)
-    — It needs no \`CONTEXT.md\`, index or CLI
-  - `START_HERE.md` line 7, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f`)
-    — You do not need to install Python, a CLI, a Skill profile, or a Campaign
-  - `docs/product-strategy.md` line 28, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
-    — Sensemaking's \*\*owner-ratified defining purpose\*\* is \*\*Long-Horizon Adaptive Strategic Development\*\*
-  - `CONTEXT.md` line 5, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4`)
-    — Software product development is the flagship practical priority.
-  - `CONTEXT.md` line 5, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4`)
-    — Sensemaking remains a domain-general cognitive-development substrate
-  - `CONTEXT.md` line 398, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4`)
-    — The \*\*core CLI/package is local-first\*\*
-  - `skills/using-sensemaking/SKILL.md` line 160, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `49ef3f41af0828be9343d6f73e6e693698ec9b3be4a1c3d669498053911b7f8f`)
-    — The active agent remains the single controller;
-  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 7, immutable file at target revision
-    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
-    — sensemaking-skills's intended product is the integrated system of portable Skills working together with the ontology-grounded typed semantic knowledge store and continuity projections.
-  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 7, immutable file at target revision
-    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
-    — A Skill-only / no-CLI mode is a graceful fallback when a repository hasn't adopted the store
-  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 9, immutable file at target revision
-    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
-    — The system explicitly comprises two complementary competencies under the single public controller (\`using-sensemaking\`):
+  - `.sensemaking/evidence/2026-12-22-partner.md` line 5, immutable file at target revision
+    (SHA-256: `129d03add66b3c2e17e3677fc0c12059651fa987b9f932c025872678750c9348`)
+    — Product definition. Sustain develop
 
 ## Consumed records and context
 
@@ -111,6 +84,15 @@ the rendering does not include its own enclosing commit ID.
 - Statement: The two complementary competencies of the product, the Forward Logical-Causal Skill Set and the Adaptive Stage-Selection Skill Set, are an explicit owner commitment under the single using-sensemaking controller, not merely exploratory or lightweight ambitions; the owner has set building and exercising the Adaptive Stage-Selection Skill Set as the next milestone priority.
 - Role: commitment
 - Owner attribution: Direct owner statement in the current development directive, recorded from the owner's message by the acting agent; not independent authentication.
+- Consumes: none
+
+### partner-commission
+
+- Record: `intent:e78186d1101c8c6642107b2d`
+- Owner intent; standing: **direct\_owner\_statement**
+- Statement: “I agree with D for question 1, C for question 2 and D for question 3. Please implement all 12 tasks in sensemaking-skills. Proceed without my input. Please choose the owner decisions for me when necessary.” Interpretation from the preceding options in docs/product-futures.md. Delegated strategy follows, without attributing technical choices to the owner.
+- Role: goal
+- Owner attribution: Owner selection D/C/D in the December 22 conversation, transcribed by agent.
 - Consumes: none
 
 ### reciprocal-development
@@ -254,53 +236,21 @@ the rendering does not include its own enclosing commit ID.
 
 ## Linked developmental records
 
-### product-definition-established
-
-- Record: `devstate:916049fe3ccbb920b1bdf5e1`
-- Developmental state (capability; review); standing: **reviewed**
-- Statement: The product definition is established at this revision as the integrated system of portable Skills working together with the ontology-grounded typed semantic store and continuity projections, comprising two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set and the Adaptive Stage-Selection Skill Set. A Skill-only or no-CLI mode is a graceful fallback. The Adaptive Stage-Selection Skill Set is now realized at the mechanism level, with adaptive\_selection records, an adaptive-context query and an adaptive-render projection; the first prospective exercise is recorded separately. No implementation qualification or beneficiary-benefit claim is made.
-- Effect: Carries the corrected integrated-product definition into the design stage and preserves the prior definition as history.
-- Claim ceiling: Definition-stage state at this revision; not implementation, qualification or benefit claim.
-- Previous state: devstate:740b6c0eaf5d3cce596d079d
-- Consumes: stage:0040a69c580c299d4f6b0689
-- Pinned sources:
-  - `skills/using-sensemaking/SKILL.md` line 8, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `49ef3f41af0828be9343d6f73e6e693698ec9b3be4a1c3d669498053911b7f8f`)
-    — It needs no \`CONTEXT.md\`, index or CLI
-  - `START_HERE.md` line 7, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f`)
-    — You do not need to install Python, a CLI, a Skill profile, or a Campaign
-  - `docs/product-strategy.md` line 28, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
-    — Sensemaking's \*\*owner-ratified defining purpose\*\* is \*\*Long-Horizon Adaptive Strategic Development\*\*
-  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 7, immutable file at target revision
-    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
-    — sensemaking-skills's intended product is the integrated system of portable Skills working together with the ontology-grounded typed semantic knowledge store and continuity projections.
-  - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 9, immutable file at target revision
-    (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
-    — The system explicitly comprises two complementary competencies under the single public controller (\`using-sensemaking\`):
-  - `skills/using-sensemaking/references/adaptive-stage-selection-v1.md` line 28, revision `b6c9885a41cbec4e1021ded2619ff967016d9a8c`
-    (SHA-256: `53c2722ae4dc6e288ce9a7a6ac08fa0b9f69cd77a55510cad608735f6ff21c76`)
-    — \#\# Dispositions
-  - `tests/test_adaptive_stage_selection.py` line 255, revision `b6c9885a41cbec4e1021ded2619ff967016d9a8c`
-    (SHA-256: `2c8960d3e2155b0dc6754f6e05d0ec655d41dcdbe3fc919fe841944fcf46e366`)
-    — def test\_adaptive\_context\_exposes\_all\_dispositions\_and\_inputs(repo, tmp\_path):
-  - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 10, immutable file at target revision
-    (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
-    — The selection authorizes no more than
+No indexed findings or reviews consume this active record.
 
 ## Deferred or rejected alternatives
 
 ### product-definition-domain-general-cognition
 
-- Record: `stage:9e8439ac521aca80c551c234`
+- Record: `stage:1a952acafa391b9cce67dbae`
 - Forward stage: product-definition; standing: **deferred**
 - Statement: Define the product as a domain-general cognitive-development system. Software repositories become one domain among several (research, writing, strategy), with the same controller, records and stage logic applied to any long-horizon endeavour.
 - Effect: Makes domain generality, not software, the product identity.
 - Claim ceiling: Deferred candidate definition from Stage 2 divergent exploration; not the active definition and not owner-ratified.
-- Alternative to: stage:0040a69c580c299d4f6b0689
+- Previous state: stage:9e8439ac521aca80c551c234
+- Alternative to: stage:f6f9d383846a5efdbab900c4
 - Reconsider when: The owner reprioritizes away from software-first, or a non-software endeavour is commissioned and the current records and stages serve it without software-specific changes.
-- Consumes: stage:0040a69c580c299d4f6b0689, intent:0b53bdebd47d011f0e4e0a52, intent:46586757da01e125aa8d75c0, intent:b8fb9060eeb1ee295921ba7d
+- Consumes: stage:f6f9d383846a5efdbab900c4
 - Pinned sources:
   - `docs/adr/0037-domain-general-cognitive-development.md` line 12, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
     (SHA-256: `683cac448b9f4bbf2bdbd2cbaf66e9bdc4739902dc94a6608ac1505b3017f11a`)
@@ -311,15 +261,15 @@ the rendering does not include its own enclosing commit ID.
 
 ### product-definition-owner-decision-companion
 
-- Record: `stage:db6876f188b239a500462bb9`
+- Record: `stage:12e2a304571ff2938bf146ae`
 - Forward stage: product-definition; standing: **deferred**
 - Statement: Define the product as a decision companion for the human owner of a long-running software project. The owner is the primary beneficiary and reads plain-language briefs of choices, options and roadmap. Coding agents and Skills are the machinery that keeps those briefs current.
 - Effect: Puts the human owner, not the coding agent, at the centre of the product.
 - Claim ceiling: Deferred candidate definition from Stage 2 divergent exploration; not the active definition and not owner-ratified.
-- Previous state: stage:8c086abf8710ca4daeba77d2
-- Alternative to: stage:0040a69c580c299d4f6b0689
+- Previous state: stage:db6876f188b239a500462bb9
+- Alternative to: stage:f6f9d383846a5efdbab900c4
 - Reconsider when: Owners report reading and acting on the owner brief more often than agents use the Skills, or an owner asks for owner-facing features (approval, redirect, history) ahead of agent capability.
-- Consumes: stage:0040a69c580c299d4f6b0689, intent:0b53bdebd47d011f0e4e0a52, intent:46586757da01e125aa8d75c0, intent:b8fb9060eeb1ee295921ba7d
+- Consumes: stage:f6f9d383846a5efdbab900c4
 - Pinned sources:
   - `src/sensemaking_skills/semantic_architecture/owner_brief.py` line 1, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
     (SHA-256: `86dcc5168d96fd326559b868885ab84c2684e51bd66bae0b33bacfa1a325abfb`)
@@ -330,15 +280,15 @@ the rendering does not include its own enclosing commit ID.
 
 ### product-definition-skill-only
 
-- Record: `stage:1fd707e49cb2ab5dfad9ab0c`
+- Record: `stage:ecd01a893e5b41da9ebdb350`
 - Forward stage: product-definition; standing: **deferred**
 - Statement: Define the product as the portable Skills alone, usable from original repository sources without installation, an index or a CLI, and treat the local semantic CLI, typed continuity store and projections as an optional supporting surface for configured repositories.
 - Effect: Keeps the Skill-only or no-CLI fallback as a named, retained alternative specification rather than the product definition.
 - Claim ceiling: Deferred alternative; not the active product definition.
-- Previous state: stage:4d9be0250047342fa23cce83
-- Alternative to: stage:0040a69c580c299d4f6b0689
+- Previous state: stage:1fd707e49cb2ab5dfad9ab0c
+- Alternative to: stage:f6f9d383846a5efdbab900c4
 - Reconsider when: The owner reverses the integrated-product commitment, or evidence shows the semantic store harms Skill portability or repository adoption.
-- Consumes: stage:0040a69c580c299d4f6b0689
+- Consumes: stage:f6f9d383846a5efdbab900c4
 - Pinned sources:
   - `skills/using-sensemaking/SKILL.md` line 8, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
     (SHA-256: `49ef3f41af0828be9343d6f73e6e693698ec9b3be4a1c3d669498053911b7f8f`)
@@ -349,14 +299,15 @@ the rendering does not include its own enclosing commit ID.
 
 ### product-definition-store-first-infrastructure
 
-- Record: `stage:346fe9fc1eff2286b76368d6`
+- Record: `stage:62eba93665cb6872571337cb`
 - Forward stage: product-definition; standing: **deferred**
 - Statement: Define the product as repository-knowledge infrastructure: the semantic CLI and typed store, offered to any agent framework as a library and command set. The Skills become optional examples rather than part of the product.
 - Effect: Makes the store and CLI the product boundary; the Skills become optional.
 - Claim ceiling: Deferred candidate definition from Stage 2 divergent exploration; not the active definition and not owner-ratified.
-- Alternative to: stage:0040a69c580c299d4f6b0689
+- Previous state: stage:346fe9fc1eff2286b76368d6
+- Alternative to: stage:f6f9d383846a5efdbab900c4
 - Reconsider when: External adopters use knowledge-build, queries and renders without installing the Skills, or another agent framework asks to embed the store.
-- Consumes: stage:0040a69c580c299d4f6b0689, intent:0b53bdebd47d011f0e4e0a52, intent:46586757da01e125aa8d75c0, intent:b8fb9060eeb1ee295921ba7d
+- Consumes: stage:f6f9d383846a5efdbab900c4
 - Pinned sources:
   - `src/sensemaking_skills/semantic_cli.py` line 173, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
     (SHA-256: `8bf5af3c067cc9cf9c35f7e656993274bc03412500133737d0a7b792e1b541cb`)

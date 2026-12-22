@@ -39,6 +39,7 @@ What each upstream stage actually decided, what it carries forward, what it deli
 - Preserve consequential rejected/deferred alternatives and their reconsideration conditions in the knowledge store.
 - The intended Sensemaking Skills product is the integrated system of portable Skills working together with the ontology-grounded typed semantic knowledge store and its continuity projections. A Skill-only or no-CLI mode is a graceful fallback for a repository that has not adopted the store, not a demotion of the semantic continuity system to an optional supporting surface.
 - The two complementary competencies of the product, the Forward Logical-Causal Skill Set and the Adaptive Stage-Selection Skill Set, are an explicit owner commitment under the single using-sensemaking controller, not merely exploratory or lightweight ambitions; the owner has set building and exercising the Adaptive Stage-Selection Skill Set as the next milestone priority.
+- “I agree with D for question 1, C for question 2 and D for question 3. Please implement all 12 tasks in sensemaking-skills. Proceed without my input. Please choose the owner decisions for me when necessary.” Interpretation from the preceding options in docs/product-futures.md. Delegated strategy follows, without attributing technical choices to the owner.
 - Keep typed semantic records primary and Markdown deterministically projected, while letting agents read source code directly for normal work.
 - A no-change disposition suffices on no-op tasks; emit full transitions on consequential changes.
 - Repository developmental state is distinct from the history of the owner intent artifact.
@@ -56,31 +57,31 @@ What each upstream stage actually decided, what it carries forward, what it deli
 
 ### Stage 2 - Product Definition - What the product is
 
-- **Decision:** Sensemaking Skills serves owners and coding agents undertaking sustained software work. Its intended product is the integrated system of the portable \`using-sensemaking\` controller and its specialist Skills working together with the ontology-grounded typed semantic knowledge store and its continuity projections: Skills author and consume source-pinned typed records, the local semantic CLI indexes them, and deterministic Markdown views project them. A Skill-only or no-CLI mode is a graceful fallback for a repository that has not adopted the store, not a demotion of the continuity system to an optional supporting surface. The system explicitly comprises two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set (Owner Intent, Product Definition, Product Design, Product Architecture, Development Roadmap) and the Adaptive Stage-Selection Skill Set, which inspects devstate, evidence and reconsider\_when conditions to choose which development stage responsibility is warranted now. The domain is software-first with a retained domain-general cognitive core. The product is not an automatic planner, automatic router, second controller, qualification authority or guarantee of semantic truth.
-- **What it carries forward:** Defines the integrated Skills-plus-store product, its two complementary Skill Sets under one controller, and the non-authority boundary for design.
-- **What it does not establish (governing assumption):** Product definition at this revision; not a market, design, implementation, qualification or owner-ratification claim.
+- **Decision:** Sustain development across agents through integrated repository understanding, portable reasoning practices and optional local tools. An adviser alone answers why a rule exists. The partner must also know when a successor can safely act on it.
+- **What it carries forward:** The partner must also know when a successor can safely act on it.
+- **What it does not establish (governing assumption):** Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 - **Divergent exploration:** the chosen definition was compared with distinct candidate definitions, each argued below in section 2.
 - **Open gaps:** none recorded as proposed, blocked or unassessed for this stage.
 
-<sub>Traceable record: `stage:0040a69c580c299d4f6b0689` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:f6f9d383846a5efdbab900c4` (identity only; read the text above).</sub>
 
 ### Stage 3 - Product Design - How the product should be experienced
 
-- **Decision:** A maintainer or coding agent explicitly commissioning the Forward sequence can inspect a compact source-pinned chain and see what the product is, what design and architecture were chosen, which alternatives remain live and what would reopen them, and what the next bounded step is. The product is experienced as an integrated system: the portable Skills work together with the typed semantic store and its deterministic continuity projections, and a target without a CLI or index still uses the Skills directly as a graceful fallback. A later agent can recover the same chain without the conversation, inspect original sources, and correct or stop a stage. Ordinary repository work remains direct source reading and lightweight guidance; the Forward chain is used only for an explicit commission. The experience must also hold for a changed case: a target without a CLI or index uses the portable Skills directly; pending owner intent remains visible rather than settled; a missing source or failed review blocks or qualifies the relevant claim; and a returned or rejected stage leaves its typed alternative and reconsideration trigger intact. The second complementary competency, the Adaptive Stage-Selection Skill Set, uses the same typed records, evidence and reconsider\_when conditions to choose which development stage responsibility is warranted now: continue a Forward stage, execute or verify construction, reconsider a deferred alternative, return upstream, or ask the owner a plain-language question. Stage records remain agent-delegated decisions; the owner can inspect and correct them, but this design does not encode a per-stage owner-ratification gate.
-- **What it carries forward:** Defines the intended integrated owner/agent experience, ordinary practice, changed cases, two complementary Skill Sets, delegated correction boundary and review requirement.
-- **What it does not establish (governing assumption):** Design choice; no adequacy, implementation, owner-ratification or comparative benefit claim.
+- **Decision:** Resume from the current request. Start with the ordinary note and compare a richer handoff when the next consumer can reject apparently usable work. A workshop comparing rivals is an intervention within continuation.
+- **What it carries forward:** A workshop comparing rivals is an intervention within continuation.
+- **What it does not establish (governing assumption):** Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 - **Open gaps:** none recorded as proposed, blocked or unassessed for this stage.
 
-<sub>Traceable record: `stage:cfc758118da710bdfcec5c53` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:8f05224c49d48db4e0167483` (identity only; read the text above).</sub>
 
 ### Stage 4 - Product Architecture - How the product is built
 
-- **Decision:** The product is realized as portable Skill text working together with the typed semantic store and its deterministic projections. \`using-sensemaking\` remains the single controller and contract; stage Skills under \`skills/\` produce typed records; authored JSON packs carry source-pinned owner\_intent, forward\_stage, developmental\_state and adaptive\_selection records; the local semantic CLI provides preparation, validation, indexing, query and deterministic render/check operations, including the complete adaptive-context query and the adaptive-render projection; generated docs under \`docs/forward/\`, \`docs/living-owner-intent.md\` and \`docs/adaptive-stage-selection.md\` are projections only. A Skill-only, file-only or no-CLI mode remains a supported fallback to the same contract; it is not the whole product. The Adaptive Stage-Selection Skill Set is realized under the same controller and typed store as a routing contract and typed selection records, without a second controller or automatic router. Direct JSON/file reading and source inspection remain available without the CLI. No second controller, automatic router or isolated per-stage store is introduced.
-- **What it carries forward:** Defines the integrated Skills-plus-store realization, the two complementary Skill Sets under one controller, and the non-controller limits.
-- **What it does not establish (governing assumption):** Architecture description at this revision; the prior revision was independently reviewed and this revision's fresh-context review is recorded separately; not release qualification, semantic truth or implementation authority.
+- **Decision:** The controller routes the question to its existing specialist. The product's native consumer judges domain suitability. Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
+- **What it carries forward:** Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
+- **What it does not establish (governing assumption):** Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 - **Open gaps:** none recorded as proposed, blocked or unassessed for this stage.
 
-<sub>Traceable record: `stage:8fdc561ba8f3d09b808cefb1` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:67f247429e70360e619b2cbd` (identity only; read the text above).</sub>
 
 ## 2. All explored options (divergent exploration review)
 
@@ -90,11 +91,11 @@ For every decision fork: the chosen option, then every option that was set aside
 
 **Chosen: Sensemaking product definition**
 
-- **What it is:** Sensemaking Skills serves owners and coding agents undertaking sustained software work. Its intended product is the integrated system of the portable \`using-sensemaking\` controller and its specialist Skills working together with the ontology-grounded typed semantic knowledge store and its continuity projections: Skills author and consume source-pinned typed records, the local semantic CLI indexes them, and deterministic Markdown views project them. A Skill-only or no-CLI mode is a graceful fallback for a repository that has not adopted the store, not a demotion of the continuity system to an optional supporting surface. The system explicitly comprises two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set (Owner Intent, Product Definition, Product Design, Product Architecture, Development Roadmap) and the Adaptive Stage-Selection Skill Set, which inspects devstate, evidence and reconsider\_when conditions to choose which development stage responsibility is warranted now. The domain is software-first with a retained domain-general cognitive core. The product is not an automatic planner, automatic router, second controller, qualification authority or guarantee of semantic truth.
-- **What you gain:** Defines the integrated Skills-plus-store product, its two complementary Skill Sets under one controller, and the non-authority boundary for design.
-- **What it leaves unproven:** Product definition at this revision; not a market, design, implementation, qualification or owner-ratification claim.
+- **What it is:** Sustain development across agents through integrated repository understanding, portable reasoning practices and optional local tools. An adviser alone answers why a rule exists. The partner must also know when a successor can safely act on it.
+- **What you gain:** The partner must also know when a successor can safely act on it.
+- **What it leaves unproven:** Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 
-<sub>Traceable record: `stage:0040a69c580c299d4f6b0689` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:f6f9d383846a5efdbab900c4` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Product definition domain general cognition**
 
@@ -107,7 +108,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** It loses because the owner explicitly put software first while keeping the general core, and the active definition already reconciles ADR 0037 with that priority. Choosing this candidate would promise generality the code cannot deliver yet. It is the strongest rival, and the one to reopen first if the priority changes.
 - **Revisit when:** The owner reprioritizes away from software-first, or a non-software endeavour is commissioned and the current records and stages serve it without software-specific changes.
 
-<sub>Traceable record: `stage:9e8439ac521aca80c551c234` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:1a952acafa391b9cce67dbae` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Product definition owner decision companion**
 
@@ -120,16 +121,20 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** It loses now because almost all built capability (the packaged Skills, the semantic CLI and continuity records) is agent-operated, and owner intent names the agent controller as the public entrypoint. Adopting it would mean redefining the product around a surface that is one module today.
 - **Revisit when:** Owners report reading and acting on the owner brief more often than agents use the Skills, or an owner asks for owner-facing features (approval, redirect, history) ahead of agent capability.
 
-<sub>Traceable record: `stage:db6876f188b239a500462bb9` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:12e2a304571ff2938bf146ae` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Product definition skill only**
 
 - **What it is:** Define the product as the portable Skills alone, usable from original repository sources without installation, an index or a CLI, and treat the local semantic CLI, typed continuity store and projections as an optional supporting surface for configured repositories.
 - **What it would give you:** Keeps the Skill-only or no-CLI fallback as a named, retained alternative specification rather than the product definition.
 - **Current standing:** Deferred alternative; not the active product definition.
+- **Fit with owner intent:** Portable guidance supports agents but loses integrated continuity.
+- **How this definition differs (identity, beneficiary or boundary):** The product boundary ends at instructions and excludes managed recovery.
+- **Verified codebase prerequisites and risks:** The portable reference ran in the native trial with direct source access.
+- **Why it lost:** Retain integrated recovery for longer interruptions. The owner reverses the integrated-product commitment, or evidence shows the semantic store harms Skill portability or repository adoption.
 - **Revisit when:** The owner reverses the integrated-product commitment, or evidence shows the semantic store harms Skill portability or repository adoption.
 
-<sub>Traceable record: `stage:1fd707e49cb2ab5dfad9ab0c` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:ecd01a893e5b41da9ebdb350` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Product definition store first infrastructure**
 
@@ -142,17 +147,17 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** It loses because the store's value comes from Skill-authored records. Without the Skills there is nothing worth indexing, and the owner has rejected demoting either half of the integrated product.
 - **Revisit when:** External adopters use knowledge-build, queries and renders without installing the Skills, or another agent framework asks to embed the store.
 
-<sub>Traceable record: `stage:346fe9fc1eff2286b76368d6` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:62eba93665cb6872571337cb` (identity only; read the text above).</sub>
 
 ### Stage 3 - Product Design - How the product should be experienced
 
 **Chosen: Sensemaking product design**
 
-- **What it is:** A maintainer or coding agent explicitly commissioning the Forward sequence can inspect a compact source-pinned chain and see what the product is, what design and architecture were chosen, which alternatives remain live and what would reopen them, and what the next bounded step is. The product is experienced as an integrated system: the portable Skills work together with the typed semantic store and its deterministic continuity projections, and a target without a CLI or index still uses the Skills directly as a graceful fallback. A later agent can recover the same chain without the conversation, inspect original sources, and correct or stop a stage. Ordinary repository work remains direct source reading and lightweight guidance; the Forward chain is used only for an explicit commission. The experience must also hold for a changed case: a target without a CLI or index uses the portable Skills directly; pending owner intent remains visible rather than settled; a missing source or failed review blocks or qualifies the relevant claim; and a returned or rejected stage leaves its typed alternative and reconsideration trigger intact. The second complementary competency, the Adaptive Stage-Selection Skill Set, uses the same typed records, evidence and reconsider\_when conditions to choose which development stage responsibility is warranted now: continue a Forward stage, execute or verify construction, reconsider a deferred alternative, return upstream, or ask the owner a plain-language question. Stage records remain agent-delegated decisions; the owner can inspect and correct them, but this design does not encode a per-stage owner-ratification gate.
-- **What you gain:** Defines the intended integrated owner/agent experience, ordinary practice, changed cases, two complementary Skill Sets, delegated correction boundary and review requirement.
-- **What it leaves unproven:** Design choice; no adequacy, implementation, owner-ratification or comparative benefit claim.
+- **What it is:** Resume from the current request. Start with the ordinary note and compare a richer handoff when the next consumer can reject apparently usable work. A workshop comparing rivals is an intervention within continuation.
+- **What you gain:** A workshop comparing rivals is an intervention within continuation.
+- **What it leaves unproven:** Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 
-<sub>Traceable record: `stage:cfc758118da710bdfcec5c53` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:8f05224c49d48db4e0167483` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Product design adaptive first**
 
@@ -161,7 +166,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Deferred alternative; not the active design.
 - **Revisit when:** An owner-confirmed commission cannot start at Owner Intent or needs to return to an earlier stage, and the fixed Forward sequence cannot represent that need.
 
-<sub>Traceable record: `stage:2fa9261b1405d7dd1b94d575` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:f0cc2d4bdfcb841ff2fbd808` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Product design prose handoffs**
 
@@ -170,17 +175,17 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Deferred alternative; not the active design.
 - **Revisit when:** The owner commissions a Forward pass whose result is used once and does not need durable cross-session provenance.
 
-<sub>Traceable record: `stage:bddb12bf366b1ab9805cdf46` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:78132c3cf9c81eda05775186` (identity only; read the text above).</sub>
 
 ### Stage 4 - Product Architecture - How the product is built
 
 **Chosen: Sensemaking product architecture**
 
-- **What it is:** The product is realized as portable Skill text working together with the typed semantic store and its deterministic projections. \`using-sensemaking\` remains the single controller and contract; stage Skills under \`skills/\` produce typed records; authored JSON packs carry source-pinned owner\_intent, forward\_stage, developmental\_state and adaptive\_selection records; the local semantic CLI provides preparation, validation, indexing, query and deterministic render/check operations, including the complete adaptive-context query and the adaptive-render projection; generated docs under \`docs/forward/\`, \`docs/living-owner-intent.md\` and \`docs/adaptive-stage-selection.md\` are projections only. A Skill-only, file-only or no-CLI mode remains a supported fallback to the same contract; it is not the whole product. The Adaptive Stage-Selection Skill Set is realized under the same controller and typed store as a routing contract and typed selection records, without a second controller or automatic router. Direct JSON/file reading and source inspection remain available without the CLI. No second controller, automatic router or isolated per-stage store is introduced.
-- **What you gain:** Defines the integrated Skills-plus-store realization, the two complementary Skill Sets under one controller, and the non-controller limits.
-- **What it leaves unproven:** Architecture description at this revision; the prior revision was independently reviewed and this revision's fresh-context review is recorded separately; not release qualification, semantic truth or implementation authority.
+- **What it is:** The controller routes the question to its existing specialist. The product's native consumer judges domain suitability. Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
+- **What you gain:** Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
+- **What it leaves unproven:** Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 
-<sub>Traceable record: `stage:8fdc561ba8f3d09b808cefb1` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:67f247429e70360e619b2cbd` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Product architecture file only**
 
@@ -189,7 +194,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Deferred alternative; not the active architecture.
 - **Revisit when:** A target cannot install the CLI or the index cost exceeds its benefit for a small repository.
 
-<sub>Traceable record: `stage:1fb2fc3037f3c4e895cd02b6` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:5b45dbe3cd43cae48b0749f3` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Product architecture separate stores**
 
@@ -198,7 +203,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Rejected alternative; conflicts with the single-controller and shared typed-store architecture.
 - **Revisit when:** A target or tenant isolation boundary forbids a shared typed store or the single controller.
 
-<sub>Traceable record: `stage:5d265ba215f7dedac6cca5d8` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:b867bb8867912cd1b9a92c02` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Product architecture workflow runtime**
 
@@ -207,17 +212,17 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Deferred alternative; no second controller or automatic router is part of the active architecture.
 - **Revisit when:** A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary.
 
-<sub>Traceable record: `stage:e3f69c5d9837bb0593224be4` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:6ef176b16601d0f8baa749eb` (identity only; read the text above).</sub>
 
 ### Stage 5 - Development Roadmap - What to build next
 
 **Chosen: Sensemaking development roadmap**
 
-- **What it is:** The Adaptive Stage-Selection Skill Set is built, packaged and has been exercised prospectively on this repository; the next bounded priority is real product/feature validation on Auteur as external target \#2, using the recorded Auteur operational note and its owner-intent and continuity state; that note is agent-authored evidence and requires independent confirmation before it is treated as verified external evidence. The fixed Forward Logical-Causal Skill Set remains the fixed sequence and is not replaced by Adaptive selection; both remain under the single using-sensemaking controller. Broader external use and comparative qualification follow only after those capabilities are real. Open gaps: neither Skill Set has been independently shown to improve beneficiary work; the Adaptive selection's own quality and efficacy remain unassessed; Auteur has no source-pinned Forward chain in this repository; production-scale and comparative qualification remain unassessed.
-- **What you gain:** Validate the integrated product on Auteur against ordinary decision notes. Verify compatibility before interpreting the first feature attempt.
-- **What it leaves unproven:** Roadmap at this revision after building and exercising the Adaptive Stage-Selection Skill Set; real Auteur validation is not yet performed; no calendar, implementation or qualification authority.
+- **What it is:** Adopt the partner direction with competing designs and selective reconsideration. Verify an actual interrupted Chapter workflow before investing in persistent monitoring. Retain comparative verification as the next responsibility.
+- **What you gain:** Retain comparative verification as the next responsibility.
+- **What it leaves unproven:** Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 
-<sub>Traceable record: `stage:8b19457c41a18238a40eee6c` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:f9801bcf7268495190b198d5` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path cold start third repository**
 
@@ -230,7 +235,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** It loses to multi-feature Auteur for now, because the owner explicitly selected Auteur and Auteur already has typed state to build on. It is the best next path once Auteur shows repeatable success.
 - **Revisit when:** A multi-feature Auteur cycle's PR or review cites Sensemaking-internal docs or history that an installed Skill tree does not contain, or the owner asks for transfer evidence before more Auteur depth.
 
-<sub>Traceable record: `stage:f6d626226dd616ddb43957b4` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:88065180888aee231354b5d5` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path one command adoption**
 
@@ -243,7 +248,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show.
 - **Revisit when:** A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
 
-<sub>Traceable record: `stage:2cc74049dbc43ed23a3aa077` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:d1a7dfa8095a12a525e5a6aa` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path owner brief in use**
 
@@ -256,7 +261,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** Collecting a rating during the planned matched trial can share context. Owner availability and time costs are unknown. Reopen a standalone track for recurring decision difficulty.
 - **Revisit when:** The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
 
-<sub>Traceable record: `stage:6c2002e3f1222d4c8d01ce7a` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:60facf74eca7103221785ad9` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap adaptive first**
 
@@ -265,7 +270,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Deferred alternative; not the active roadmap.
 - **Revisit when:** If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
 
-<sub>Traceable record: `stage:4e11e54af0f23efbdeebdd89` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:31f7220fb5ae798000017114` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap sensemaking only**
 
@@ -274,7 +279,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Rejected alternative; not the active roadmap.
 - **Revisit when:** External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
-<sub>Traceable record: `stage:3dd17d2e972c41e5825b3406` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:2eba745c50fbbe67d022588f` (identity only; read the text above).</sub>
 
 ### Adaptive stage selection - what to do next
 
@@ -291,11 +296,11 @@ For every decision fork: the chosen option, then every option that was set aside
 
 ## 3. Final development roadmap (Stage 5)
 
-- **Next milestone:** The Adaptive Stage-Selection Skill Set is built, packaged and has been exercised prospectively on this repository; the next bounded priority is real product/feature validation on Auteur as external target \#2, using the recorded Auteur operational note and its owner-intent and continuity state; that note is agent-authored evidence and requires independent confirmation before it is treated as verified external evidence. The fixed Forward Logical-Causal Skill Set remains the fixed sequence and is not replaced by Adaptive selection; both remain under the single using-sensemaking controller. Broader external use and comparative qualification follow only after those capabilities are real. Open gaps: neither Skill Set has been independently shown to improve beneficiary work; the Adaptive selection's own quality and efficacy remain unassessed; Auteur has no source-pinned Forward chain in this repository; production-scale and comparative qualification remain unassessed.
-- **What it unlocks:** Validate the integrated product on Auteur against ordinary decision notes. Verify compatibility before interpreting the first feature attempt.
+- **Next milestone:** Adopt the partner direction with competing designs and selective reconsideration. Verify an actual interrupted Chapter workflow before investing in persistent monitoring. Retain comparative verification as the next responsibility.
+- **What it unlocks:** Retain comparative verification as the next responsibility.
 - **Depends on:** Sensemaking product architecture
 - **Explicit non-goals:**
-  - Roadmap at this revision after building and exercising the Adaptive Stage-Selection Skill Set; real Auteur validation is not yet performed; no calendar, implementation or qualification authority.
+  - Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
   - Not: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
   - Not: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
   - Not: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
@@ -310,13 +315,13 @@ For every decision fork: the chosen option, then every option that was set aside
   - An earlier reader missed the optional-field stop and repeated generic categories. The revised brief reader recovered three concrete competitors and both stop triggers. _Limit:_ One reader per rendering before subsequent changes. No human benefit or causal attribution.
   - The fixed Forward Logical-Causal Skill Set and the owner-committed Adaptive Stage-Selection Skill Set are both operational at this revision: Stages 1-5 retain their specialist Skills and typed forward\_stage records with derived\_from causal edges and deterministic stage views; the Adaptive Skill Set adds adaptive\_selection records with five typed dispositions, source-pinned evidence and reconsider\_when triggers, a complete adaptive-context query and a deterministic adaptive-render projection, packaged under using-sensemaking with tests. The earlier 'Adaptive stage selection remains out of scope' gap is closed at the mechanism level. The first prospective exercise, its superseding record and the fresh-context review are recorded separately; no effectiveness, Auteur validation, independent qualification or beneficiary value is established. _Limit:_ Mechanism observation at PR \#1422's merge commit, file-pinned implementation/tests and a hosted-check observation; not pinned test output, independent evaluation, production-scale, Adaptive-selection efficacy, Auteur or beneficiary claim.
   - Self-application exposed an intermediate missing import. After isolating the helper, rehearsal caught the unexpected allow\_single keyword and both reordered steps passed import and signature probes. _Limit:_ One internal migration and controlled examples. No independent owner rating or comparative efficacy.
+  - See docs/normal-use/partner-trial at this revision. Agent observations on an isolated feature prototype, with no human acceptance, comparative efficacy or deployment claim. _Limit:_ Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
   - Continuity pins now distinguish durable historical commit pins from content-addressed evidence file pins verified at the target committed tree; PR evidence survives shallow clones while historical citations still require their commits. _Limit:_ Focused continuity tests and source inspection; no full-suite, release, or independent qualification claim.
   - The packaged specialist set now includes the Forward Stage 5 Development Strategy Review; setup-skills installs 70 Skills, including all five Forward stage owners, with explicit invocation and no automatic routing. _Limit:_ Packaged inventory and setup check; no native harness load, automatic routing or comparative quality claim.
 - **Downstream build and verification results recorded against this roadmap:**
-  - Patch rehearsal now searches intermediate file mixtures and returns reviewable per-file patches or blockers for nominated Python calls.
-  - Self-application exposed an intermediate missing import. After isolating the helper, rehearsal caught the unexpected allow\_single keyword and both reordered steps passed import and signature probes.
+  - None yet. Success has not been demonstrated on the milestone itself.
 
-<sub>Traceable record: `stage:8b19457c41a18238a40eee6c` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:f9801bcf7268495190b198d5` (identity only; read the text above).</sub>
 
 ### Multi-horizon completion roadmap
 
@@ -325,7 +330,9 @@ For every decision fork: the chosen option, then every option that was set aside
 - Outcome: The Forward chain, Adaptive diagnostics and owner brief run end to end on Auteur's next feature and on sensemaking-skills itself, without re-authoring downstream stages after enrichment.
 - Steps:
   1. The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt.
-  2. Confirm a live Auteur feature and its acceptance behavior. Preserve an uncoached start, record help and check the feature independently of the agent handoff.
+  2. Resume Chapter planning on a paused project. Separate valid exchange, parsed outline and accepted plan. Give both arms the same consumer evidence.
+  3. Confirm a live Auteur feature and its acceptance behavior. Preserve an uncoached start, record help and check the feature independently of the agent handoff.
+  4. Have a successor originate and compare an alternative after interruption, finish the changed feature and verify its effect against ordinary practice.
 - How it builds toward completion: Gives Horizon 2 a working chain whose output can be judged by people and agents who did not build it.
 
 **Horizon 2 - empirical adequacy and user validation**
@@ -339,7 +346,7 @@ For every decision fork: the chosen option, then every option that was set aside
 
 **Completion horizon - a genuinely complete, usable product**
 
-- Outcome: Owners and coding agents on unrelated repositories install the Skills, get a usable Forward and Adaptive chain and an owner brief that improves their decisions, without maintainer help, on a stable versioned record schema.
+- Outcome: Owners and coding agents on unrelated repositories install the Skills, get a usable Forward and Adaptive chain and an owner brief that improves their decisions, without maintainer help, on a stable versioned record schema. A fresh successor must finish a changed feature after a pause, compare a credible alternative and demonstrate the preserved obligation.
 - Steps:
   1. Consolidate only if observed record complexity warrants it. Test migration of existing packs before depending on it.
   2. Close release qualification for 1.0 with outcome evidence from at least two independent repositories.
@@ -356,8 +363,8 @@ For every decision fork: the chosen option, then every option that was set aside
 - Fit with owner intent: Tests the owner-selected Auteur direction without assuming the exploratory agency paraphrase was ratified.
 - Fit with the Product Definition: Directly tests the Product Definition's claim that the integrated Skills and store serve sustained software work on another repository.
 - Verified codebase prerequisites and risks: The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt.
-- Why it wins: Wins because zero real outcome observations exist (C6) while schema keeps growing (C1); it turns the next cycle into evidence instead of another field.
-- Throwaway-adapter / hard-gains risk: Low: it adds no adapter; the risk is that the trial exposes setup gaps that tempt one-off patches at the installed-link boundary.
+- Why it wins: Wins because zero full installed feature trials with independent acceptance exist (C6) while schema keeps growing (C1); it turns the next cycle into evidence instead of another field.
+- Throwaway-adapter / hard-gains risk: Low: the disposable parser bridge must retire on API drift; the risk is that the trial exposes setup gaps that tempt one-off patches at the installed-link boundary.
 - What gets harder in Horizons 2-3 if taken now: If real record friction exists, waiting delays its repair by a cycle. Stop at the first concrete blocker.
 - Condition that forces pivoting to the foundational refactor: Pivot to schema-seam-first if the trial agent fails because of record-shape complexity rather than missing guidance.
 
@@ -407,18 +414,18 @@ Approve it, or redirect by choosing any path in section 2.
 ### What independent review found
 
 - Independent review retained the integrated product and Auteur priority. It distinguished a third-repository transfer trial from an Auteur cold start and challenged zero-cost feedback and premature consolidation. _Limit:_ Review of the proposal and renderer before final corrections. No human rating, rollout permission or external validation.
-- Fresh-context adversarial and architectural review, paired with Steward source checks, of the corrected Forward chain and the first prospective Adaptive Stage-Selection exercise at commit cfdef112. The reviewer confirmed the Adaptive disposition execute/verification toward Auteur validation as substantively grounded and found no Owner Confirmation required. It found and the producer remediated blocking issues: stale current records describing Adaptive as absent were superseded through the Forward stages and findings; the capability record was corrected to observed standing with a consistent effect and claim ceiling; the Adaptive projection and committed-projection test were added, and SKILL.md corrected; the erroneous 'authorizes more than' evidence sentence was corrected in a new evidence file. At re-review the reviewer confirmed every prior blocking finding resolved, verified all 97 source pins across the 17 new records and their reference, derived\_from, transitions\_to and supersedes edges, and found no new material issue. Residual limits: this is one internal prospective exercise; selection quality, efficacy, Forward benefit, Auteur validation, longitudinal return and qualification remain unassessed; hosted CI checks are an external observation; the Auteur note is agent-authored evidence; the reviewer is a separate agent context, not a human or independent qualification authority. _Limit:_ Review record at this revision; not approval, owner ratification, implementation authorization or semantic truth.
+- Independent adversarial and architecture review confirmed the direction and identified a confounded changed-request case and incomplete success criterion. Restore a valid packet first and require a successor to finish changed work. Retire the private bridge on drift. Both native submissions proposed on stable context and refused changed context. Prefer native completion. These are agent observations only. _Limit:_ Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 - Stages 2–5 retain the integrated product and Auteur priority. The recorded installation predates the new profiles. Installation fixes also contradict the claim that every friction item added a schema exception. _Limit:_ No independent Auteur trial or owner rating.
 - Fresh-context substantive review of the Stage 5 multi-horizon completion roadmap and the diagnostic Adaptive selection: PASS\_WITH\_FINDINGS; the material enrichment-rule finding and two minor findings were resolved before merge. _Limit:_ Same-model prompt-scoped review that sampled records and ran no tests; not independent human review, owner ratification or outcome evidence.
-- The implemented mechanisms correspond to the revised architecture for the Forward and Adaptive sequences: the schema, CLI commands including adaptive-context and adaptive-render, projection modules, tests and packaged Skills exist; the actual Sensemaking chain is recorded; the local semantic store and its projections are part of the integrated product, while direct JSON/file reading and source inspection remain available. The Adaptive Stage-Selection Skill Set is now implemented at the mechanism level. This is not evidence of beneficiary experience, automatic routing or independent benefit. Independent review found the earlier claims overstated and they were narrowed; the current fresh-context review is recorded separately. _Limit:_ Source-inspected code and focused-test alignment at this revision; fresh-context review is recorded separately; no independent benefit, release qualification or semantic truth.
+- Auteur host\_agent.py validates identity. beginner/chapter\_planning.py lines 824 and 844 split exchange validation from outline interpretation. Reuse the native parser in the probe. A private import ties it to this snapshot. _Limit:_ Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 - Fresh-context adversarial and architectural review of the Stage 2 divergent Product Definition candidates, the divergent development paths and the reasoned \#1 recommendation. Verdict: sound with findings. The candidates are genuinely distinct, none is materially better than the active definition, and Owner Confirmation is not required. Code prerequisites were confirmed. The producer remediated four findings: a mislabelled brief heading, Auteur evidence labelled as code verification, two unobservable reconsideration triggers, and an unchecked Skill count. _Limit:_ One read-only fresh-context review; not approval, owner ratification or semantic truth.
 
 ### Claims that remain unproven
 
-- Stage 2 - Product Definition: Product definition at this revision; not a market, design, implementation, qualification or owner-ratification claim.
-- Stage 3 - Product Design: Design choice; no adequacy, implementation, owner-ratification or comparative benefit claim.
-- Stage 4 - Product Architecture: Architecture description at this revision; the prior revision was independently reviewed and this revision's fresh-context review is recorded separately; not release qualification, semantic truth or implementation authority.
-- Stage 5 - Development Roadmap: Roadmap at this revision after building and exercising the Adaptive Stage-Selection Skill Set; real Auteur validation is not yet performed; no calendar, implementation or qualification authority.
+- Stage 2 - Product Definition: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
+- Stage 3 - Product Design: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
+- Stage 4 - Product Architecture: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
+- Stage 5 - Development Roadmap: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 
 ### Decisions you can make
 
