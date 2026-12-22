@@ -1,6 +1,24 @@
 # Sensemaking development • 22 December 2026
 
-**Current assessment • comparison finished.** Both successors built something consequential from their predecessor's work. Neither trajectory demonstrated superior creative value. Keep both experimental. The [comparison and reproductions](normal-use/auteur-trajectories/README.md) supersede the pending experiment below. The next decision is whether a writer can sustain a chosen narrative constraint across revision and the following Chapter.
+## Current decision • from a result to a new creation
+
+The two Auteur comparisons have run. See the [current roadmap](forward/development-roadmap.md) and [current selection](adaptive-stage-selection.md). The owner's earlier single-feature direction is historical. This working decision follows the later commission for integrated development. Both candidate branches remain experimental. No additional author access is implied.
+
+**Try the result.** Read [Eight o'clock](normal-use/consequence/story.md). A porter challenges the difference between witnessing a locked door at eight and claiming it stayed locked all night. A returning agent originated that scene after another reader challenged an earlier version. The [rehearsal](normal-use/consequence/README.md) lets someone repeat the process with their own material.
+
+### What changed and why
+
+The ordinary trajectory carried a reversal into later planning. The Sensemaking trajectory carried criticism into revision. Instead of merging two toolbars, ask whether a later creator can develop a consequence of a changed premise while preserving what the original work deliberately left uncertain. A direct revision with a short note is cheaper and remains the first choice for settled edits. A blind reading earns its extra work when two plausible designs make the same promise or a later decision depends on an inference the creator might be supplying from memory.
+
+### Feedback and implementation
+
+- **Recovery.** At c9b9936 all projections matched while an already exercised recommendation remained selected. Across a1234eb to c9b9936, handoff replay now reports six changed evidence paths and reopens that retained decision for review. The typed successors link to the completed comparisons. Two fresh agent receivers, one with an ordinary note and one with the revised records, independently declined a rerun. No superiority established. A warning calls for judgment. It cannot update intent.
+- **Origination.** I expected matched endings to demonstrate the difference was understandable. The first reader matched both but supplied a rival explanation. We changed the evidence instead of optimizing the score. The second reader also matched both yet found an unstated obligation. The resulting story adds that promise and retains the reader's new scene. No later reading of this edit has established improvement.
+- **Next receiving use.** Only with a willing author and authorized disposable copy, preserve the current accepted source and ask which ambiguity should survive. Let the author choose either realization or neither. Interrupt before commitment. Reopen, compare the actual accepted passage and following Chapter request, change the premise and check what the successor revises. Revert the copy on unintended canon changes. If access is absent, stop here. Compare independent paths more broadly only after an observed author judgment. Preserve ordinary practice if it works as well at lower cost.
+
+## Historical comparison at c9b9936
+
+**Comparison finished.** Both successors built something consequential from their predecessor's work. Neither trajectory demonstrated superior creative value. Keep both experimental. The [comparison and reproductions](normal-use/auteur-trajectories/README.md) supersede the pending experiment below. The next decision is whether a writer can sustain a chosen narrative constraint across revision and the following Chapter.
 
 ## Feedback after two cycles
 
@@ -16,7 +34,7 @@
 
 ## Original decision before construction
 
-**Decision.** Test whether a successor can develop a more valuable product when agents choose their own work. The [indexed recommendation](owner-decision-brief.md) to run one predetermined feature was exercised in [#1446](normal-use/auteur-pair/README.md). The owner subsequently commissioned a new trajectory comparison and a living detailed brief. The new commission governs this exercise. ADR 0038 remains in force. Trial design and judgments below are delegated.
+**Decision.** Test whether a successor can develop a more valuable product when agents choose their own work. The [then-indexed recommendation](https://github.com/ThorStarlord/sensemaking-skills/blob/c9b993680bebcfa056869cb97d6076df32a3857f/docs/owner-decision-brief.md) to run one predetermined feature was exercised in [#1446](normal-use/auteur-pair/README.md). The owner subsequently commissioned a new trajectory comparison and a living detailed brief. The new commission governs this exercise. ADR 0038 remains in force. Trial design and judgments below are delegated.
 
 ## Why the unit changed
 

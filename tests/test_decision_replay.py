@@ -123,3 +123,28 @@ def test_obsolete_move_reopens_but_deferred_rival_is_not_a_premise():
     changed, = result["recheck_inputs"]
     assert changed["prior"] == old["id"]
     assert changed["replacements"][0]["id"] == new["id"]
+
+
+def test_changed_evidence_reopens_retained_move(tmp_path, monkeypatch):
+    from sensemaking_skills.semantic_architecture import decision_replay as dr
+
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    path = tmp_path / "docs/development-brief.md"
+    path.parent.mkdir()
+    refs = []
+    for text in ("pending", "comparison finished"):
+        path.write_text(text)
+        subprocess.run(["git", "add", "docs"], cwd=tmp_path, check=True)
+        subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                        "commit", "-qm", text], cwd=tmp_path, check=True)
+        refs.append(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=tmp_path, text=True).strip())
+    monkeypatch.setattr(dr, "_read", lambda *a: ({"continuity": {"current_ids": ["a"]}}, ""))
+    monkeypatch.setattr(dr, "render_owner_brief", lambda p: "")
+    monkeypatch.setattr(dr, "handoff", lambda *a: {"moves": [
+        {"id": name, "status": "no_direct_change_detected"} for name in ("a", "b")]})
+    result = dr.replay(tmp_path, "sample", None, refs[0], None, refs[1], True)["handoff"]
+    assert result["evidence_changes"]["paths"] == ["docs/development-brief.md"]
+    assert [m["status"] for m in result["moves"]] == ["reassess_before_reuse"] * 2
+    assert "order" in result["moves"][1]["evidence_review"]
+    same = dr.replay(tmp_path, "sample", None, refs[1], None, refs[1], True)["handoff"]
+    assert not same["evidence_changes"]["count"]

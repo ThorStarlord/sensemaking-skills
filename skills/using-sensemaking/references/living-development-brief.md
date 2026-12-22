@@ -32,3 +32,9 @@ Choose an output that one cycle claims the next can use. Follow that actual outp
 For example, an agent demonstrated that a writer could save a review. A successor demonstrated that an existing warning could guide revision. Only submitting a specific warning, reopening the work and choosing that same warning tested the connection. Whether it improved the writing still requires separate judgment.
 
 When an old receipt says fail and a later run succeeds, keep the historical result and point directly to the corrected run, code revision and remaining limitation. Explain the status in one current summary so that a successor need not guess which account governs.
+
+## When rival designs make the same promise
+
+Construct the consequential difference in the work. Ask an independent recipient to infer the earlier choice from what happens later and explain where either choice fits. Change a premise and let the recipient carry the result forward. Preserve an ambiguity if it is the intended experience. Check the reason for a match before preferring a path.
+
+When helpful, use `semantic consequence --work WORK.json` to separate a public reader packet from private intent. The JSON object has a question and two to six paths, each with earlier, later and intent strings. Return only the completed return object via `--review ANSWER.json` with the same work. Treat changed inputs as a new trial. Without the tool, shuffle the two lists separately and keep a private key. Record what changed in the resulting work and leave adoption with the authorized consumer.

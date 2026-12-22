@@ -1,5 +1,7 @@
 # Sensemaking Skills
 [Start with a moment that felt wrong](START_HERE.md#something-feels-off) or [try a decision offline](START_HERE.md#try-a-decision-offline).
+[Try a blind reading and see how it changed a story](docs/normal-use/consequence/README.md)
+
 [Current long-horizon development brief](docs/development-brief.md)
 
 

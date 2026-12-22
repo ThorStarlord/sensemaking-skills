@@ -1,0 +1,15 @@
+{
+  "question": "Which earlier encounter best explains Mara's later act? What does her act cost her, and what can you still not infer about the missing money?",
+  "paths": [
+    {
+      "earlier": "When the treasurer went for his coat, Sol slipped Mara the key. 'My brother sleeps behind the accounts room. Leave the latch up for him.' She promised. In the morning, the relief drawer was empty. Before the board met, Sol brought her the night ledger. At eight the porter had checked the door and locked it himself.",
+      "later": "The clerk had written forced entry. Mara struck out both words. 'I broke my promise to the board. The porter did his job.' They took her name off the winter rota. When the reporters came asking who slept behind the accounts room, she took them upstairs to see the empty drawer instead.",
+      "intent": "She owns a breach and protects the lodgers even at the cost of her livelihood. Access alone does not identify the thief."
+    },
+    {
+      "earlier": "The treasurer showed Mara how to read the seal. The wax was whole at dusk. At dawn it was whole again, right down to the tiny crescent from his broken nail. Then Sol lifted it with a breath and pressed it back in place. The relief drawer was empty.",
+      "later": "The chair pushed the photograph back at her. 'If you're so certain, show us.' Mara borrowed his signet, dripped a little wax onto the minutes and handed the sheet to Sol. When it came back the page beneath was different. The impression was perfect. She left her winter badge on the table.",
+      "intent": "She refuses to certify an inference she can no longer defend. Knowing a method does not identify the thief."
+    }
+  ]
+}

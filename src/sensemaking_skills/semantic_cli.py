@@ -525,6 +525,37 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     _operation_hint("adaptive-context", "--complete")
     _operation_hint("continuity-context", "--digest")
 
+    @semantic_group.command(name="consequence")
+    @click.option("--work", required=True, type=click.File("r", encoding="utf-8"))
+    @click.option("--review", type=click.File("r", encoding="utf-8"))
+    def semantic_consequence(work, review):
+        """Shuffle paired works for an independent reader or compare the returned judgments."""
+        from .consequence import rehearse
+
+        def unique(pairs):
+            if len(dict(pairs)) != len(pairs):
+                raise ValueError("duplicate key")
+            return dict(pairs)
+
+        def read(stream):
+            raw = stream.read(262145)
+            if len(raw) > 262144:
+                raise ValueError("input exceeds 262144 characters")
+            return json.loads(raw, object_pairs_hook=unique)
+
+        try:
+            data = read(work)
+            if review is None:
+                result = rehearse(data)
+            else:
+                answer = read(review)
+                if not isinstance(answer, dict):
+                    raise ValueError("expected a review object")
+                result = rehearse(data, answer)
+        except (ValueError, RecursionError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(result, output_json=True)
+
     @semantic_group.command(name="design-lab")
     @click.option("--model", required=True, type=click.File("r", encoding="utf-8"))
     @click.option("--compare-builds", is_flag=True, help="Also minimize distinct operations (up to eight)")

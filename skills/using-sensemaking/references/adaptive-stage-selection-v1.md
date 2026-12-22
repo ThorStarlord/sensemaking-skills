@@ -176,3 +176,9 @@ the next milestone), also regenerate and `--check` the
 present its options and choice points in the PR or final response. Present
 them to the owner before merging when the pivot changes product identity, design
 direction or roadmap priority without a prior explicit owner selection.
+
+## Check for consequences outside the index
+
+Before reusing the selected move, compare its reconsideration condition with the living brief, results of ordinary use and new evidence, including work completed since the last record. With two indexed commits, use `semantic decision-replay --repo . --repository ID --before-db OLD_DB --before-ref OLD_SHA --after-db NEW_DB --after-ref NEW_SHA --handoff-only`. A retained selection crossing changed evidence is flagged for review. Open the relevant files and decide whether the condition actually applies. If truncated, inspect the complete Git diff. With only one revision inspect the original decision and current evidence directly.
+
+A clean replay cannot rule out changed circumstances. It compares committed snapshots under docs/normal-use, docs/development-brief.md and .sensemaking/evidence. Check other product surfaces and owner instructions separately. Preserve historical owner words when retiring an exercised recommendation. Update the affected decision and projections before handing off new priorities.
