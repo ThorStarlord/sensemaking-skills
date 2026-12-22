@@ -1,0 +1,63 @@
+# Sensemaking development • 22 December 2026
+
+**Current assessment • comparison finished.** Both successors built something consequential from their predecessor's work. Neither trajectory demonstrated superior creative value. Keep both experimental. The [comparison and reproductions](normal-use/auteur-trajectories/README.md) supersede the pending experiment below. The next decision is whether a writer can sustain a chosen narrative constraint across revision and the following Chapter.
+
+## Feedback after two cycles
+
+| Expectation | Observed in use | Revised judgment |
+| --- | --- | --- |
+| A distant reversal might disappear from later planning. | Ordinary practice corrected the state of access from granted to revoked and then restored. A writer could subsequently reopen a stale-plan comparison before deciding. | A visible chain from story evidence to a decision can emerge without the prescribed method. |
+| A second reading could inform a creative choice before acceptance. | Sensemaking connected review to the writer, then let the writer select one suggestion for revision. A served Chapter 2 run carried an actual submitted synthetic warning through reload into the editable aim. | The mechanism works in that case. Whether Mara's uncertainty is better preserved in prose remains open. |
+| A living brief could improve successor judgment. | The Sensemaking workers extended an existing experiment document. The successor followed the warning into revision and found a Chapter routing defect. Ordinary practice also developed a predecessor's idea. | Partial uptake. No causal attribution to the brief. Both relied on repository evidence and neither provided a complete comparative account on its own. |
+
+**Strategic revision.** Keep ordinary autonomous development as a credible rival. Retain the brief for legibility and test its effect separately before requiring more structure. The final guidance now asks agents to pass an actual output across the boundary between cycles. This change came after both candidates froze. No additional schema or forced method sequence was introduced.
+
+**Implementation next.** In a disposable book, prepare an earlier reversal and a later draft with ambiguous evidence. Preserve the author's declared uncertainty. Interrupt before committing the revision, then reopen and follow the chosen change through the next Chapter. Compare accepted text and the later request with the source and the writer's intention. Withhold adoption if either route silently changes canon. If the writer repeatedly restores missing context, improve persistence at that exact point. If both preserve it but the writing gains nothing, reconsider the creative goal before building more controls. Human preference and sustained benefit are pending. No new run is scheduled.
+
+## Original decision before construction
+
+**Decision.** Test whether a successor can develop a more valuable product when agents choose their own work. The [indexed recommendation](owner-decision-brief.md) to run one predetermined feature was exercised in [#1446](normal-use/auteur-pair/README.md). The owner subsequently commissioned a new trajectory comparison and a living detailed brief. The new commission governs this exercise. ADR 0038 remains in force. Trial design and judgments below are delegated.
+
+## Why the unit changed
+
+A writer switching chapters during clipboard denial received stale guidance in both builds. Ordinary notes had the stronger immediate fallback. Both teams had been told what to implement. This tested local implementation while excluding the discovery and selection work central to long-horizon agency. An equally plausible explanation for the tie is that the repository already gives competent agents enough direction.
+
+A maintainer returning to Sensemaking should see why the recommendation changed without replaying the conversation. The controller now asks for a living account by default. The loop revisits it after use. The generated owner projection still reports indexed claims. Its new warning distinguishes them from subsequent experience. A new mandatory state schema could improve machine checking but would add a second maintenance burden before we know which decisions suffer. Reopen that architecture if independently maintained accounts repeatedly contradict active evidence.
+
+## Roadmap and implementation at freeze
+
+Now freeze the controller and references. Give two independent agents identical snapshots of Auteur 9c09930 and its mission. Each chooses a beneficiary opportunity, builds and exercises it. A fresh successor per branch inherits only the product and repository evidence, can redirect the work, and must build and test again. Keep changes in experimental branches. Roll back by discarding candidates. No owner projects, provider calls or product adoption.
+
+Next, invest in the specific missed decision or opportunity identified by receiving use. If ordinary practice achieves comparable outcomes with less work, keep it available as the default. Later, seek repeated writer use only for worthwhile candidates. Do not infer sustained creative benefit from automation.
+
+## Feedback loop
+
+Prediction: letting agents choose and revise their own work may expose a benefit in product judgment or continuity. Compare the whole writer activity, value of the choice, architecture and maintenance cost, evidence of successor learning and regressions. At each cycle inspect actual executable behavior. After two cycles compare each product to the base and each other through independent review. Prefer a tie to ranking by document volume. A regression can veto adoption. A proxy preference leaves human value open.
+
+Both arms get the same model, two fresh contexts each, up to 18 shell calls and six minutes per cycle, local dependencies, no coaching. One uses ordinary repository practice without Sensemaking tooling or typed records. The other receives the frozen controller and matching source. This tests independent uptake as well as capability. Effort is approximated by calls and diff size. Stop after the pair.
+
+### Comparison rule fixed before inspecting candidates
+
+Judge each path against the creator's ability to develop and sustain a narrative while retaining authority. First check preservation of source and author control, then whether the new activity can actually be completed, then the creative consequence beyond baseline and resilience on return. A serious integrity defect rules out adoption. Prefer one trajectory only if it advances a more consequential activity with at least comparable evidence and no offsetting loss. Call equivalent outcomes a tie. Call different unrankable benefits or missing demonstrations inconclusive. Shorter code breaks no substantive tie by itself.
+
+Inspect the first and successor diffs separately. Look for a preserved obligation, a discovered limitation and a decision or artifact changed in response. Assess uptake through handoff content and specific reported use. Mere file existence cannot attribute an improvement to the method. Call counts are agent reports. No token telemetry or independent human review is available.
+
+## What the brief had to recover
+
+The [sustained development reference](../skills/using-sensemaking/references/long-horizon-strategic-development-v1.md) already distinguished implementation detail from experiment detail. The [feedback guidance](../skills/using-sensemaking/references/developmental-feedback.md) already required a response to surprises. The missing connection was communication. The indexed projection organized owner choices and stage options, but a new experiment could finish without changing what a returning reader saw first. A longer list of tasks would have preserved that failure.
+
+The [trajectory ontology](semantic-architecture/developmental-trajectory-reasoning-ontology.md) and [realization ontology](semantic-architecture/product-realization-ontology-v1.md) give the following distinctions practical meaning in this decision.
+
+| Intellectual role | Application to Sensemaking | Consequence |
+| --- | --- | --- |
+| Owner purpose and product vision | Enable agents to sustain more valuable development. The owner asked for independently chosen Auteur trajectories. | Respect the author's purpose even when two paths diverge. |
+| Actual state and realization gap | A successor could recover the recorded clipboard plan after both builds failed on delayed denial. | Retrieval alone cannot establish that the plan remains warranted. |
+| Observation and discovery | A fixed feature removed the choice of which activity to develop. | Reopen the experimental unit, preserve local regression evidence. |
+| Idea and causal hypothesis | Communicate why a choice changed. Exposing the failed premise may help the successor redirect effort. | Look for an inherited constraint used or overturned in construction. |
+| Possibility and alternative | A curated, revisable account lets the agent explain a surprise. An indexed projection gives reproducible coverage but depends on refreshed records. | Retain both. Use the account for current reasoning and the projection for attributable decisions. |
+| Proposal and delegated decision | Freeze the method and let separate teams own discovery through adaptation. | Compare consequences without enforcing identical roadmaps. |
+| Transition and enabling condition | A new context must be able to resume from the product and brief alone. | Remove chat history and prohibit coaching. A fresh agent can reject the first implementation. |
+| Path dependence and optionality | Publishing a winner early would make its design the next common baseline. | Preserve independent branches and defer adoption. |
+| Reassessment | An agent can write an excellent brief and still build the wrong experience. | Separate transfer of reasoning from value of the product. |
+
+The living account is maintained by the acting agent. The renderer does not detect stale intent automatically. If the account and typed projection disagree, check the direct owner source and later results and name the conflict before revising either.

@@ -7,6 +7,9 @@ regenerate with `sensemaking-skills semantic owner-brief-render`. Where a record
 state something, this brief says so instead of filling the gap. Nothing here grants
 action authority or establishes semantic truth.
 
+For sustained work, compare this recorded recommendation with the latest living
+development brief and subsequent evidence before acting.
+
 **What to decide next**
 
 - **Recorded recommendation:** Next, compare an uncoached Sensemaking agent with an ordinary decision-notes agent on one Auteur feature, rated by the owner. Do not run it until the owner approves the plan.

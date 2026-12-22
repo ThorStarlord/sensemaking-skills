@@ -16,6 +16,7 @@ from test_forward_stage_projection import REPOSITORY, build_forward_chain, repo 
 def test_owner_brief_sections_options_and_cli(repo, tmp_path):  # noqa: F811
     built = build_forward_chain(repo, tmp_path)
     text = render_owner_brief(built["payload"])
+    assert text.index("latest living") < text.index("## 1. Upstream stage choices")
     for heading in ("## 1. Upstream stage choices (Stages 1 -> 4)",
                     "## 2. All explored options (divergent exploration review)",
                     "## 3. Final development roadmap (Stage 5)",

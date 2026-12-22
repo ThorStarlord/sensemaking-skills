@@ -440,6 +440,8 @@ def render_owner_brief(payload: dict) -> str:
         "regenerate with `sensemaking-skills semantic owner-brief-render`. Where a record does not",
         "state something, this brief says so instead of filling the gap. Nothing here grants",
         "action authority or establishes semantic truth.", "",
+        "For sustained work, compare this recorded recommendation with the latest living",
+        "development brief and subsequent evidence before acting.", "",
     ]
     lines += _opening(current, queue)
     lines += _section_upstream(current, queue)

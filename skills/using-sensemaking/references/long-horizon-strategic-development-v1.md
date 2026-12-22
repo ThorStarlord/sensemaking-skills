@@ -4,6 +4,8 @@
 
 **Load when:** the user delegates sustained product/repository development, a long-horizon outcome, or strategic continuation across responsibilities or sessions. Also load when repeated bounded tasks are part of an explicitly sustained engagement and knowledge maintenance or strategic continuity is materially at risk. For isolated, already-grounded work use the lightest direct path. A terminal mission ends at its authorized outcome or genuine boundary; sustained engagement does not authorize unbounded execution.
 
+**Default deliverable.** Apply the [living brief contract](living-development-brief.md) at entry, after consequential feedback and at handoff. Carry the feedback section into the next decision.
+
 ## What development means
 
 Develop an unrealized future from a concrete episode. Compare its potential with an ordinary approach, then pursue a warranted experiment or build. Internal use can change the product while external validation remains open. See [inventing and testing a product future](generative-long-horizon-development.md).

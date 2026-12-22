@@ -324,6 +324,8 @@ close a delivery commission on the strength of an experiment alone.
 
 ## 3. Continue autonomously without prompt-by-prompt ceremony
 
+On sustained work, resume from the [living brief](../using-sensemaking/references/living-development-brief.md), check the governing evidence and revise the brief after construction. A completed task may leave its promised experience unresolved.
+
 Advance the unresolved accomplishment across task boundaries. On prolonged execution or a strategic surprise, use [developmental feedback](../using-sensemaking/references/developmental-feedback.md) before spending more on the same approach.
 
 When the next valuable capability is conjectural, compare its potential,
