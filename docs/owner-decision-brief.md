@@ -9,18 +9,18 @@ action authority or establishes semantic truth.
 
 **What to decide next**
 
-- **Recorded recommendation:** Verify the next Sensemaking investment through a fresh successor on changed evidence. Compare completed work and opportunity cost before returning to Auteur.
-- **Recorded reason:** Defer the external Auteur cold start because it tests transfer before we know whether either path changes a strategic choice. A product mission allows different ends and means.
+- **Recorded recommendation:** Next, compare an uncoached Sensemaking agent with an ordinary decision-notes agent on one Auteur feature, rated by the owner. Do not run it until the owner approves the plan.
+- **Recorded reason:** Internal comparisons kept tying and cannot test transfer. More self-development would not supply the missing owner rating.
 - **Outcome observations recorded:** 0
 - **Immediate alternatives compared for this decision**
-  - Continue Auteur Cycle 3 with system-aware agents and keep fixing friction as it appears.
+  - Keep comparing sustained Sensemaking self-development and build the next internal improvement first.
   - Stop adding fields and consolidate the continuity profile into a versioned schema first.
   - Move the cold start to a third unfamiliar repository before more Auteur features.
-- **Stop when:** Both trajectories repeatedly optimize local machinery without improving a receiving decision.
-- **Then:** Reopen the product design with a different beneficiary and compare against ordinary practice before extending tooling.
-- **Reconsider when:** Both trajectories repeatedly optimize local machinery without improving a receiving decision.
-- **Limit:** One short paired self-development exercise. No independent owner benefit or lasting advantage established.
-- **First cited source:** .sensemaking/evidence/2026-12-22-trajectories.md line 7
+- **Stop when:** The owner cannot clearly prefer the Sensemaking result, or the single pair reaches its approved cost limit.
+- **Then:** Record the result and stop. Do not rerun the comparison to obtain a win, and ask the owner what should come next.
+- **Reconsider when:** The owner declines the plan or cannot rate the results, or the single comparison finishes.
+- **Limit:** Records an owner priority. It does not authorize the run and predicts no result. One pair cannot establish a general advantage.
+- **First cited source:** .sensemaking/evidence/2026-12-22-owner-decisions.md line 7
 
 Section 2 also compares longer-term roadmap options. See section 4 for objections and section 5 for evidence.
 
@@ -33,6 +33,8 @@ What each upstream stage actually decided, what it carries forward, what it deli
 **Stated directly by the owner:**
 
 - Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on Auteur.
+- Keep ADR 0038, Long-Horizon Adaptive Strategic Development, as the governing product purpose.
+- Make the uncoached Auteur comparison next, limited to one feature. Running it needs separate owner approval.
 - Treat the cumulative intellectual agency paraphrase (preserve, communicate, continue and originate possibilities together; autonomous development within mandate) as exploratory, non-binding background, not an active owner commitment.
 - Keep Generative Ecosystem exploratory or lightweight rather than a heavy mandatory commitment unless strictly needed.
 - Implement the complete Generative Intellectual Development and Cumulative Agency program, choosing owner decisions when necessary.
@@ -285,14 +287,14 @@ For every decision fork: the chosen option, then every option that was set aside
 
 **Chosen: carry out construction or verification work (target: verification)**
 
-- **Reasoning:** Verify the next Sensemaking investment through a fresh successor on changed evidence. Compare completed work and opportunity cost before returning to Auteur.
-- **What it does:** Verify the next Sensemaking investment through a fresh successor on changed evidence. Compare completed work and opportunity cost before returning to Auteur.
-- **Other move considered:** Continue Auteur Cycle 3 with system-aware agents and keep fixing friction as it appears.
+- **Reasoning:** Next, compare an uncoached Sensemaking agent with an ordinary decision-notes agent on one Auteur feature, rated by the owner. Do not run it until the owner approves the plan.
+- **What it does:** Makes one owner-rated Auteur comparison the next responsibility and authorizes planning only.
+- **Other move considered:** Keep comparing sustained Sensemaking self-development and build the next internal improvement first.
 - **Other move considered:** Stop adding fields and consolidate the continuity profile into a versioned schema first.
 - **Other move considered:** Move the cold start to a third unfamiliar repository before more Auteur features.
-- **Revisit when:** Both trajectories repeatedly optimize local machinery without improving a receiving decision.
+- **Revisit when:** The owner declines the plan or cannot rate the results, or the single comparison finishes.
 
-<sub>Traceable record: `adaptive:1a4cafc1ccd85f36068bbcb1` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:4c7cf3d5682f8bb5499a9c29` (identity only; read the text above).</sub>
 
 ## 3. Final development roadmap (Stage 5)
 
@@ -397,16 +399,16 @@ For every decision fork: the chosen option, then every option that was set aside
 
 ### The #1 recommendation right now
 
-- **Recommendation:** Verify the next Sensemaking investment through a fresh successor on changed evidence. Compare completed work and opportunity cost before returning to Auteur.
-- **Why it serves owner intent:** The owner made self-development the principal comparative experiment.
-- **How it advances the Product Definition:** Tests whether a successor can originate and finish a better intervention.
-- **What the codebase requires first, and the risks:** Preserve both first attempts, a fixed base, independent successors and the displaced external alternative.
-- **Why it beats the other paths:** Defer the external Auteur cold start because it tests transfer before we know whether either path changes a strategic choice. A product mission allows different ends and means.
-- **What would change this recommendation:** Both trajectories repeatedly optimize local machinery without improving a receiving decision.
+- **Recommendation:** Next, compare an uncoached Sensemaking agent with an ordinary decision-notes agent on one Auteur feature, rated by the owner. Do not run it until the owner approves the plan.
+- **Why it serves owner intent:** The owner chose the Auteur comparison as the next step on December 22, limited to one feature.
+- **How it advances the Product Definition:** Tests whether the integrated product helps a newcomer more than plain notes on real external work.
+- **What the codebase requires first, and the risks:** The owner must approve the feature, plain-notes rival, rating questions and cost limit before anything runs.
+- **Why it beats the other paths:** Internal comparisons kept tying and cannot test transfer. More self-development would not supply the missing owner rating.
+- **What would change this recommendation:** The owner declines the plan or cannot rate the results, or the single comparison finishes.
 
 Approve it, or redirect by choosing any path in section 2.
 
-<sub>Traceable record: `adaptive:1a4cafc1ccd85f36068bbcb1` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:4c7cf3d5682f8bb5499a9c29` (identity only; read the text above).</sub>
 
 ## 4. Independent critic objections and owner choice points
 
@@ -458,26 +460,26 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **Selected: carry out construction or verification work (target: verification)**
 
-- **Selection:** Verify the next Sensemaking investment through a fresh successor on changed evidence. Compare completed work and opportunity cost before returning to Auteur.
+- **Selection:** Next, compare an uncoached Sensemaking agent with an ordinary decision-notes agent on one Auteur feature, rated by the owner. Do not run it until the owner approves the plan.
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Mixed - some cycles compound, others pile on local or throwaway work.
-- Evidence: Both native Chapter attempts tied on stable and changed project state.
-- Evidence: The prior owner brief recommended an external cold start after the owner changed the principal experiment.
+- Evidence: Both self-tests and the partner trial showed no Sensemaking advantage.
+- Evidence: Two Auteur cycles delivered a feature and review caught real defects, without a rival or owner rating.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): Compare executable first attempts with successors and check the regenerated views against the typed index.
-- Real user, beneficiary or external-evaluator outcome data: Agent pilot only. No independent human acceptance or comparative external advantage.
+- Code and unit-test verification (not outcome evidence): The Auteur bridge was tested and reviewed, but hosted CI was not green when it merged.
+- Real user, beneficiary or external-evaluator outcome data: None. No owner rating or independent beneficiary outcome is recorded.
 - WARNING: zero real user or outcome observations across recent build cycles. Passing tests do not show that the product works for anyone.
 
 **3. Upstream assumption and reconsider_when audit**
 
-- `stage:0d3b2ee4b08a6a03ce5157ab` (upstream assumption): **strained** - The principal comparison changed. External transfer remains open.
-- `stage:67f247429e70360e619b2cbd` (upstream assumption): **strained** - A previous selection can outlive the stage it relied upon. Check dependencies.
-- `stage:8f05224c49d48db4e0167483` (upstream assumption): **strained** - Both native solutions succeeded. Richer handoff did not improve that bounded result.
-- `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **strained** - The development partner must demonstrate a changed accomplishment across interruptions.
+- `stage:0d3b2ee4b08a6a03ce5157ab` (upstream assumption): **strained** - The roadmap still leads with self-development and keeps Auteur for external transfer. The owner has now put one Auteur comparison first.
+- `stage:67f247429e70360e619b2cbd` (upstream assumption): **strained** - Carried over from the prior selection, not reassessed: A previous selection can outlive the stage it relied upon. Check dependencies.
+- `stage:8f05224c49d48db4e0167483` (upstream assumption): **strained** - Carried over from the prior selection, not reassessed: Both native solutions succeeded. Richer handoff did not improve that bounded result.
+- `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **strained** - Carried over from the prior selection, not reassessed: The development partner must demonstrate a changed accomplishment across interruptions.
 - `stage:607dafaaa824036011818680` (revisit trigger): **FIRED** - Historical assessment at the prior selection. The owner redirected for missing reasoning: this request asks for completion horizons, adapter-debt checks and diagnostic Adaptive reasoning the brief lacked (C9).
 - `stage:561accd948d000111fb4825c` (revisit trigger): **held** - Historical assessment at the prior selection. Auteur upgraded to f126a72a with skill-compat COMPATIBLE in one pull request; no setup stall is recorded (C4).
 - `stage:71c5e3d19b4e474d96c2a209` (revisit trigger): **strained** - Historical assessment at the prior selection. Installed-link friction shows the installed tree lacked references the cycles used (C10), and the owner asked when to run cold-start trials (owner request).
@@ -495,16 +497,16 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> verification** - Verify the next Sensemaking investment through a fresh successor on changed evidence. Compare completed work and opportunity cost before returning to Auteur.
-  - Fit with owner intent: The owner made self-development the principal comparative experiment.
-  - Fit with the Product Definition: Tests whether a successor can originate and finish a better intervention.
-  - Verified codebase prerequisites and risks: Preserve both first attempts, a fixed base, independent successors and the displaced external alternative.
-  - Why it wins: Defer the external Auteur cold start because it tests transfer before we know whether either path changes a strategic choice. A product mission allows different ends and means.
-- **Alternative 2: execute -> construction** - Continue Auteur Cycle 3 with system-aware agents and keep fixing friction as it appears.
-  - Fit with owner intent: Retained transfer or infrastructure alternative to the current self-development priority.
-  - Fit with the Product Definition: Exercises the full chain across another feature.
-  - Verified codebase prerequisites and risks: The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt.
-  - Why it lost: Lost: every friction item so far was tooling (C2) and the agents know the system (C5), so it adds robustness, not outcome evidence.
+- **#1 selected: execute -> verification** - Next, compare an uncoached Sensemaking agent with an ordinary decision-notes agent on one Auteur feature, rated by the owner. Do not run it until the owner approves the plan.
+  - Fit with owner intent: The owner chose the Auteur comparison as the next step on December 22, limited to one feature.
+  - Fit with the Product Definition: Tests whether the integrated product helps a newcomer more than plain notes on real external work.
+  - Verified codebase prerequisites and risks: The owner must approve the feature, plain-notes rival, rating questions and cost limit before anything runs.
+  - Why it wins: Internal comparisons kept tying and cannot test transfer. More self-development would not supply the missing owner rating.
+- **Alternative 2: execute -> construction** - Keep comparing sustained Sensemaking self-development and build the next internal improvement first.
+  - Fit with owner intent: This was the owner's earlier December 22 choice of principal experiment, now replaced for the next step.
+  - Fit with the Product Definition: Exercises long-horizon continuity on this repository.
+  - Verified codebase prerequisites and risks: None missing; it could continue at once.
+  - Why it lost: Lost: it cannot test transfer or provide an owner rating of external work. Reopen if the Auteur comparison cannot be rated.
 - **Alternative 3: return-upstream -> product-architecture** - Stop adding fields and consolidate the continuity profile into a versioned schema first.
   - Fit with owner intent: Retained transfer or infrastructure alternative to the current self-development priority.
   - Fit with the Product Definition: Strengthens the store half of the integrated product.
@@ -518,7 +520,7 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: Both trajectories repeatedly optimize local machinery without improving a receiving decision.
-- Then: Reopen the product design with a different beneficiary and compare against ordinary practice before extending tooling.
+- Stop when: The owner cannot clearly prefer the Sensemaking result, or the single pair reaches its approved cost limit.
+- Then: Record the result and stop. Do not rerun the comparison to obtain a win, and ask the owner what should come next.
 
-<sub>Traceable record: `adaptive:1a4cafc1ccd85f36068bbcb1` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:4c7cf3d5682f8bb5499a9c29` (identity only; read the text above).</sub>

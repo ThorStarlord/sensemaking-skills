@@ -28,6 +28,37 @@ the rendering does not include its own enclosing commit ID.
     (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
     — Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on \`Auteur\`.
 
+### adr-0038-standing
+
+- Record: `intent:40f0be3b543a78cce3e2253b`
+- Role: commitment; standing: **direct\_owner\_statement**
+- Statement: Keep ADR 0038, Long-Horizon Adaptive Strategic Development, as the governing product purpose.
+- Owner attribution: Owner reply 'Record both' to the agent's recommendation on December 22, transcribed by agent.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-22-owner-decisions.md` line 5, immutable file at target revision
+    (SHA-256: `eb6da4672cea15d45c11be58f7955e35a379dd448fb800cdb112fc9ab9ad7d51`)
+    — Keep ADR 0038 as the governing product purpose.
+
+### auteur-comparison-next
+
+- Record: `intent:8c07a0ee4cd4150e7b4efdd6`
+- Role: commitment; standing: **direct\_owner\_statement**
+- Statement: Make the uncoached Auteur comparison next, limited to one feature. Running it needs separate owner approval.
+- Owner attribution: Owner reply 'Record both' to the agent's recommendation on December 22, transcribed by agent.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-22-owner-decisions.md` line 7, immutable file at target revision
+    (SHA-256: `eb6da4672cea15d45c11be58f7955e35a379dd448fb800cdb112fc9ab9ad7d51`)
+    — Make the uncoached Auteur comparison next, limited to one feature.
+  - `.sensemaking/evidence/2026-12-22-owner-decisions.md` line 9, immutable file at target revision
+    (SHA-256: `eb6da4672cea15d45c11be58f7955e35a379dd448fb800cdb112fc9ab9ad7d51`)
+    — Running the comparison needs a separate owner approval.
+
 ### cumulative-intellectual-agency-direction
 
 - Record: `intent:7d9001d13b201c219de418d9`
