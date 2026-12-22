@@ -83,6 +83,8 @@ than list capabilities, read [product design expertise](references/product-desig
 It develops beneficiary episodes, operative relations, meaningful variations
 and success-without-outcome cases. No construction approval follows.
 
+If the current outcome assumes away the difficulty, [reconceive the product](../using-sensemaking/references/product-reconception.md). Construct the moment where two different promises lead to different actions and expose the cost of each.
+
 ## Continuing an idea
 
 For open product futures, give competing designs the same consequential task. Build the smallest contrasting experiences that could reverse the choice and let a discovery change the brief.

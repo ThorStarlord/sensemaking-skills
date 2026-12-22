@@ -1,4 +1,4 @@
-# Start with an outcome, not an installation
+# Start with a concern or an outcome
 
 Sensemaking helps an agent develop a product or other worthwhile endeavor through understanding, prospective discovery, strategic judgment, construction when authorized, and learning from consequential work. It is not a coding-agent runtime and does not grant action authority.
 
@@ -8,9 +8,44 @@ You do not need to install Python, a CLI, a Skill profile, or a Campaign to begi
 
 1. Give the agent access to this extracted directory (or a pinned repository revision) and to the actual target repository or other authorized working material. Keep the Sensemaking source and the target distinct, even when they are the same repository.
 2. Point the agent to [skills/using-sensemaking/SKILL.md](skills/using-sensemaking/SKILL.md). It is the one public entrypoint. The agent reads it and the relevant sibling references from this source, not from an assumed installed version.
-3. Give the agent the outcome, scope and authority. Use one of the examples below, or your own request. You do not need to choose a reasoning method in advance.
+3. Give the agent the outcome or a moment that bothered you, along with scope and authority. Use one of the examples below, or your own request. You do not need to choose a reasoning method in advance.
 
 The source distribution contains the canonical `skills/` repertoire, including its local references. Some references to the framework's ontology, historical cases, documentation or scripts outside `skills/` need the full source repository at the same revision. Retrieve decisive missing sources explicitly. Do not assume access, native Skill loading, complete dependency closure, or that a source-only agent can execute an unavailable CLI command.
+
+### Something feels off
+
+If you know what you want to achieve, start there. If you have neither a goal nor a specific concern, ask the agent to orient you to the repository.
+
+You can start with a fragment. Point at the moment you hesitated, even if everything worked.
+
+> Read the supplied `skills/using-sensemaking/SKILL.md`. Something feels off about starting here. Stay read-only. Show me the moment you think I mean and let me correct you.
+
+Try answering this example from Sensemaking itself. Imagine you're about to hand the project to an agent. You haven't named a requirement. Which request would you want the agent to receive?
+
+<details>
+<summary>“Perform a bounded repository orientation and identify the most consequential open question worth pursuing.”</summary>
+
+You can already leave the question blank in a first-use handoff. That asks for a bounded repository orientation and a consequential open question. For direct use, ask for that in conversation. If that was your intent, keep the existing default.
+
+</details>
+
+<details>
+<summary>“Something feels off about starting here. Stay read-only.”</summary>
+
+Give the agent those words. A first-use handoff also carries them when supplied as the question. Omitting them loses the one clue you have. An agent could correctly find a much bigger strategic issue and leave you stuck at the same step.
+
+</details>
+
+<details>
+<summary>Neither. I already handed it over.</summary>
+
+Skip the setup instructions. Show the agent the first line of its reply that made you hesitate, with private details removed. Ask it to trace that line back to your original words and the evidence it used. Where did the meaning change, if anywhere?
+
+</details>
+
+### Try a decision offline
+
+With Python 3.11+ in the source repository, run `python examples/workshop.py`. Choose 1 to judge four real handoffs before revealing recorded behavior, or 2 to compare your own moments. Enter ? for uncertainty. Copy the terminal summary to share it. The script saves nothing. See the [replay](docs/normal-use/design-lab/replay_probe.py).
 
 ### Develop a product autonomously
 
