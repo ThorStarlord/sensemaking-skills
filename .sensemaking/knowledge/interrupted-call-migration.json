@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "devstate:d4e4cf7c18c867f6cda789ec",
+      "kind": "lifecycle_state",
+      "statement": "Patch rehearsal now searches intermediate file mixtures and returns reviewable per-file patches or blockers for nominated Python calls.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-generative-horizon.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-generative-horizon.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "developmental_state",
+          "object_id": "interrupted-call-migration",
+          "dimension": "capability",
+          "stage": "build",
+          "standing": "observed",
+          "producer": "using-sensemaking / strategic-sensemaking-loop",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-generative-horizon.md",
+              "quote": "The combined construction was to extract actual single-file patches",
+              "line": 7,
+              "content_sha256": "e441cad01a9a05d87a2f89f4ed887d1415bde792e8f9456f5135b5a5ac8d1aea"
+            }
+          ],
+          "consumes": [
+            "stage:8b19457c41a18238a40eee6c"
+          ],
+          "effect": "A successor can try a staged implementation or choose an atomic change or temporary bridge.",
+          "claim_ceiling": "Optional internal construction. No runtime guarantee, external demand or release authority.",
+          "previous_state": null
+        }
+      }
+    },
+    {
+      "id": "devstate:53caca704de5185bf251d739",
+      "kind": "lifecycle_state",
+      "statement": "Self-application exposed an intermediate missing import. After isolating the helper, rehearsal caught the unexpected allow_single keyword and both reordered steps passed import and signature probes.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-generative-horizon.md:line:13",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-generative-horizon.md:line:13",
+        "file:.sensemaking/evidence/2026-12-21-generative-horizon.md:line:15"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "developmental_state",
+          "object_id": "interrupted-call-migration-replay",
+          "dimension": "evidence",
+          "stage": "verification",
+          "standing": "observed",
+          "producer": "using-sensemaking / strategic-sensemaking-loop",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-generative-horizon.md",
+              "quote": "Applying the patches in a disposable source archive",
+              "line": 13,
+              "content_sha256": "e441cad01a9a05d87a2f89f4ed887d1415bde792e8f9456f5135b5a5ac8d1aea"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-21-generative-horizon.md",
+              "quote": "The correction refuses steps for changed files",
+              "line": 15,
+              "content_sha256": "e441cad01a9a05d87a2f89f4ed887d1415bde792e8f9456f5135b5a5ac8d1aea"
+            }
+          ],
+          "consumes": [
+            "stage:8b19457c41a18238a40eee6c",
+            "devstate:d4e4cf7c18c867f6cda789ec"
+          ],
+          "effect": "Inspect dependencies outside call shapes and recheck policy and support obligations on resumption. Retain the plain-notes comparison for Auteur.",
+          "claim_ceiling": "One internal migration and controlled examples. No independent owner rating or comparative efficacy.",
+          "previous_state": null
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:9400422824ee0db9696b3480",
+      "subject": "devstate:d4e4cf7c18c867f6cda789ec",
+      "predicate": "references",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-generative-horizon.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:2a0dbfc0e4634d9d79248ed8",
+      "subject": "devstate:53caca704de5185bf251d739",
+      "predicate": "references",
+      "object": "stage:8b19457c41a18238a40eee6c",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-generative-horizon.md:line:13"
+      ]
+    },
+    {
+      "id": "continuity-edge:ace467e4a2737e3794ab5798",
+      "subject": "devstate:53caca704de5185bf251d739",
+      "predicate": "references",
+      "object": "devstate:d4e4cf7c18c867f6cda789ec",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-generative-horizon.md:line:13"
+      ]
+    }
+  ]
+}
