@@ -51,6 +51,12 @@ With Python 3.11+ in the source repository, run `python examples/workshop.py`. C
 
 > Use the supplied `skills/using-sensemaking/SKILL.md` and relevant references on the target repository. Develop the product toward the outcome I describe, not just its backlog. Recover its purpose and actual constraints; originate and compare worthwhile product possibilities; choose a direction with ordinary decisions delegated to you. Where I authorize implementation, construct useful changes, verify them under the target's rules and reassess the remaining difference. Preserve higher-level commitments and report any real authority or environment boundary.
 
+### What you should receive over a long horizon
+
+You can ask for the outcome in ordinary language. The default is a short owner summary with a [detailed living brief](skills/using-sensemaking/references/living-development-brief.md) maintained alongside the work. Read the [Sensemaking example](docs/development-brief.md) to see the difference between an owner's commitment, an agent's hypothesis and a result that changed the plan. For an inline review ask to see the feedback section or the immediate implementation in full.
+
+On return, start with the last decision that could have gone differently. Ask what was expected, what happened, which alternative now looks stronger and what the next agent can actually try. The brief should let you check those answers against the product itself.
+
 ### Understand the product as an accomplishment in its own right
 
 > Use the supplied Sensemaking entrypoint to develop a substantive understanding of the named product. Explain its governing purpose, beneficiary activities, major mechanisms and their relationships from current original sources. Develop a meaningful contrast or countercondition that tests the explanation; identify material unassessed scope. Return the understanding itself rather than a feature list or an obligatory next engineering task. Keep this engagement read-only.

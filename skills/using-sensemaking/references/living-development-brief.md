@@ -24,3 +24,11 @@ After material use, record expectation versus observation, limits, revised under
 ## Test the handoff
 
 Before interruption or completion, leave the next agent a reproducible starting point, the strongest contrary evidence, outstanding risks and what remains delegated. On return, test the inherited bet against current sources before continuing. A successor should be able to explain what changed, perform the next action and say what would reverse it without the original conversation. Repair the missing connection if they cannot. Writing the brief alone never discharges construction or evaluation.
+
+## When successive cycles are individually green
+
+Choose an output that one cycle claims the next can use. Follow that actual output through the receiving interaction. Check what survives interruption before commitment and what remains after commitment. If the second test supplies its own substitute input, identify that seam as untested until exercised. Record which input was simulated and which part of the path actually ran.
+
+For example, an agent demonstrated that a writer could save a review. A successor demonstrated that an existing warning could guide revision. Only submitting a specific warning, reopening the work and choosing that same warning tested the connection. Whether it improved the writing still requires separate judgment.
+
+When an old receipt says fail and a later run succeeds, keep the historical result and point directly to the corrected run, code revision and remaining limitation. Explain the status in one current summary so that a successor need not guess which account governs.
