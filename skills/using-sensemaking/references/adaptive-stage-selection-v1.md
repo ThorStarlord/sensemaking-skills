@@ -80,6 +80,8 @@ the selection record, and do not claim review without a separate reviewer.
 
 ### Realize the selected move
 
+When the result challenges the selected move, compare a rival explanation under [developmental feedback](developmental-feedback.md) and reselect from current evidence.
+
 A lack of external evidence limits claims about transfer. Check whether an independent reversible construction would yield useful learning now. Apply a stop only to the responsibility it governs. See [inventing and testing a product future](generative-long-horizon-development.md).
 
 Apply [developmental realization](developmental-realization-v1.md).

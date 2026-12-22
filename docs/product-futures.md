@@ -70,3 +70,5 @@ Independent adversarial and architecture review reproduced a missed rebinding an
 ## December 22 adoption
 
 D selected the integrated product governed by sustained agency. C selected a balanced investment portfolio. D selected interaction among product identity, capability and feature. The [typed roadmap](forward/development-roadmap.md) now carries this direction. [Subsequent trials](normal-use/partner-trial/README.md) reached native Chapter proposals. Prefer native completion for known workflows. Reopen the adviser when context recovery dominates cost and the workshop when two viable designs disagree about the experience.
+
+[Compare the two self-development trajectories and their consequences](normal-use/trajectory22/README.md).

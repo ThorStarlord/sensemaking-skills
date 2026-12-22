@@ -123,6 +123,23 @@ def test_stage2_divergence_and_reasoned_recommendation_render(repo, tmp_path):  
     assert "### The #1 recommendation right now" in text
     assert "Why it beats the other paths:** Selector lost on reuse." in text
     assert "Divergent exploration gap" not in text
+    payload = query_knowledge(db, repository=REPOSITORY, target_ref=ref,
+                              operation="continuity-context", limit=250, complete=True)
+    old = next(c for c in payload["claims"] if c["id"] == built["roadmap"])
+    new = copy.deepcopy(old)
+    new["id"] = "stage:replacement"
+    new["statement"] = "Resume the changed investment first."
+    new["attributes"]["continuity_v1"]["previous_state"] = old["id"]
+    payload["claims"].append(new)
+    ids = payload["continuity"]["current_ids"]
+    ids.remove(old["id"])
+    ids.append(new["id"])
+    changed = render_owner_brief(payload)
+    assert "Changed premise" in changed
+    assert "Resume the changed investment first." in changed
+    assert "right now" not in changed and "Approve it" not in changed
+    payload["claims"].remove(old)
+    assert "Missing input" in render_owner_brief(payload)
 
 
 def test_rationale_validation_and_stage2_requirement(repo):  # noqa: F811

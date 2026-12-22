@@ -16,89 +16,80 @@ the rendering does not include its own enclosing commit ID.
 
 ### next-warranted-responsibility
 
-- Record: `adaptive:667fca3876e627e56e84cca2`
+- Record: `adaptive:1a4cafc1ccd85f36068bbcb1`
 - Disposition: **execute**; target: **verification**; standing: **selected**
-- Statement: Pause schema growth. Check compatibility, then compare an uncoached Auteur feature handoff with ordinary decision notes. Obtain the owner rating separately.
+- Statement: Verify the next Sensemaking investment through a fresh successor on changed evidence. Compare completed work and opportunity cost before returning to Auteur.
 - Alternative: none
-- Consumes: stage:8b19457c41a18238a40eee6c, stage:f6d626226dd616ddb43957b4, stage:0040a69c580c299d4f6b0689, devstate:3199ca1f384351d3df9bc9f8, devstate:211beee61299abc5243a51ef
-- Reconsider when: Reassess after the trial, even on success. Record outcomes and help, revisit the method if notes match it more cheaply, and reopen priorities if the owner changes milestones.
-- Previous: adaptive:bdadf50f537805b4b3895bb3
+- Consumes: stage:0d3b2ee4b08a6a03ce5157ab, stage:67f247429e70360e619b2cbd, stage:8f05224c49d48db4e0167483, stage:f6f9d383846a5efdbab900c4, stage:607dafaaa824036011818680, stage:561accd948d000111fb4825c, stage:71c5e3d19b4e474d96c2a209, stage:0bc439d359e7e295ec7c05ae, stage:9454befc353f3bbf56f33152, stage:6ef176b16601d0f8baa749eb, stage:5b45dbe3cd43cae48b0749f3, stage:b867bb8867912cd1b9a92c02, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:f0cc2d4bdfcb841ff2fbd808, stage:78132c3cf9c81eda05775186
+- Reconsider when: Both trajectories repeatedly optimize local machinery without improving a receiving decision.
+- Previous: adaptive:667fca3876e627e56e84cca2
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-21-forward-decision-recovery.md` line 36, immutable file at target revision
-    (SHA-256: `9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4`)
-    — Pause feature work at either stop trigger.
-  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md` line 46, immutable file at target revision
-    (SHA-256: `345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e`)
-    — J2. The next cycle should stop adding continuity schema
-  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md` line 28, immutable file at target revision
-    (SHA-256: `345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e`)
-    — C6. Recorded real-outcome data: zero observations
-  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md` line 44, immutable file at target revision
-    (SHA-256: `345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e`)
-    — J1. Verdict: mixed.
+  - `.sensemaking/evidence/2026-12-22-trajectories.md` line 7, immutable file at target revision
+    (SHA-256: `3bb34955d6bdbb7a6077cded4a0a9fcf9fdae2c6d5b5166995ec12088d1b511c`)
+    — Next responsibility
 
 #### Adaptive Assessment & Stage-Routing Brief
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Mixed - some cycles compound, others pile on local or throwaway work.
-- Evidence: Recent work exposed both a record compatibility issue and a presentation defect. Installation and link fixes did not all change schema.
-- Evidence: The separate eight-run comparison favored one source-only proposal. The small reading pair supports a concrete recovery route, without establishing owner benefit.
+- Evidence: Both native Chapter attempts tied on stable and changed project state.
+- Evidence: The prior owner brief recommended an external cold start after the owner changed the principal experiment.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): Unit tests, deterministic --check renders and hosted CI show that records validate and views render (C7).
-- Real user, beneficiary or external-evaluator outcome data: Internal agents recovered decisions and identified stale evidence. No independent owner rating or externally verified feature benefit in these exercises.
+- Code and unit-test verification (not outcome evidence): Compare executable first attempts with successors and check the regenerated views against the typed index.
+- Real user, beneficiary or external-evaluator outcome data: Agent pilot only. No independent human acceptance or comparative external advantage.
 - WARNING: zero real user or outcome observations across recent build cycles. Passing tests do not show that the product works for anyone.
 
 **3. Upstream assumption and reconsider_when audit**
 
-- `stage:8b19457c41a18238a40eee6c` (upstream assumption): **strained** - The owner still prioritizes Auteur. Current target compatibility and owner benefit await direct verification.
-- `stage:8fdc561ba8f3d09b808cefb1` (upstream assumption): **strained** - One store supports the new projection without extra fields. Older validators reject newer profiles, so interoperability remains a constraint.
-- `stage:cfc758118da710bdfcec5c53` (upstream assumption): **held** - An inspectable source-pinned chain was used on Auteur twice and on this repository; the design's inspectability claim is not contradicted by any record.
-- `stage:0040a69c580c299d4f6b0689` (upstream assumption): **unverified** - The integrated-system definition holds in code, but whether it serves anyone beyond its builders has zero outcome observations (C6).
-- `stage:6c2002e3f1222d4c8d01ce7a` (revisit trigger): **FIRED** - The owner redirected for missing reasoning: this request asks for completion horizons, adapter-debt checks and diagnostic Adaptive reasoning the brief lacked (C9).
-- `stage:2cc74049dbc43ed23a3aa077` (revisit trigger): **held** - Auteur upgraded to f126a72a with skill-compat COMPATIBLE in one pull request; no setup stall is recorded (C4).
-- `stage:f6d626226dd616ddb43957b4` (revisit trigger): **strained** - Installed-link friction shows the installed tree lacked references the cycles used (C10), and the owner asked when to run cold-start trials (owner request).
-- `stage:4e11e54af0f23efbdeebdd89` (revisit trigger): **held** - The owner did not reverse the sequence; the 2026-12-19 resolution continued Auteur validation after the Adaptive exercise.
-- `stage:3dd17d2e972c41e5825b3406` (revisit trigger): **held** - Auteur installs and runs the packaged Skills (C4), and external reuse is not deprioritized.
-- `stage:e3f69c5d9837bb0593224be4` (revisit trigger): **held** - The single agent controller ran both Auteur cycles; no multi-session orchestration need or runtime authorization is recorded (C12).
-- `stage:1fb2fc3037f3c4e895cd02b6` (revisit trigger): **held** - Auteur installed and ran the CLI and index; no target has failed to install it (C12).
-- `stage:5d265ba215f7dedac6cca5d8` (revisit trigger): **held** - No tenant or isolation boundary forbidding a shared typed store has been recorded on any target (C12).
-- `stage:9e8439ac521aca80c551c234` (revisit trigger): **strained** - ADR 0037 ratified domain-general cognitive development as the purpose while engineering stays repository-first (C8); no non-software commission exists yet.
-- `stage:346fe9fc1eff2286b76368d6` (revisit trigger): **unverified** - No adopter has used the store without the Skills, so the trigger cannot be observed yet (C11).
-- `stage:db6876f188b239a500462bb9` (revisit trigger): **strained** - The owner's latest requests centre on the plain-English owner brief (C9), but they also ask for agent-side forcing, so owner-first is not yet shown.
-- `stage:1fd707e49cb2ab5dfad9ab0c` (revisit trigger): **held** - The owner has not reversed the integrated-product commitment and no evidence shows the store harms Skill portability.
-- `stage:2fa9261b1405d7dd1b94d575` (revisit trigger): **held** - Every recorded commission started at Owner Intent; the fixed sequence represented all returns so far.
-- `stage:bddb12bf366b1ab9805cdf46` (revisit trigger): **unverified** - No one-off Forward commission has been requested, so the trigger is not observable (C11).
+- `stage:0d3b2ee4b08a6a03ce5157ab` (upstream assumption): **strained** - The principal comparison changed. External transfer remains open.
+- `stage:67f247429e70360e619b2cbd` (upstream assumption): **strained** - A previous selection can outlive the stage it relied upon. Check dependencies.
+- `stage:8f05224c49d48db4e0167483` (upstream assumption): **strained** - Both native solutions succeeded. Richer handoff did not improve that bounded result.
+- `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **strained** - The development partner must demonstrate a changed accomplishment across interruptions.
+- `stage:607dafaaa824036011818680` (revisit trigger): **FIRED** - Historical assessment at the prior selection. The owner redirected for missing reasoning: this request asks for completion horizons, adapter-debt checks and diagnostic Adaptive reasoning the brief lacked (C9).
+- `stage:561accd948d000111fb4825c` (revisit trigger): **held** - Historical assessment at the prior selection. Auteur upgraded to f126a72a with skill-compat COMPATIBLE in one pull request; no setup stall is recorded (C4).
+- `stage:71c5e3d19b4e474d96c2a209` (revisit trigger): **strained** - Historical assessment at the prior selection. Installed-link friction shows the installed tree lacked references the cycles used (C10), and the owner asked when to run cold-start trials (owner request).
+- `stage:0bc439d359e7e295ec7c05ae` (revisit trigger): **held** - Historical assessment at the prior selection. The owner did not reverse the sequence; the 2026-12-19 resolution continued Auteur validation after the Adaptive exercise.
+- `stage:9454befc353f3bbf56f33152` (revisit trigger): **held** - Historical assessment at the prior selection. Auteur installs and runs the packaged Skills (C4), and external reuse is not deprioritized.
+- `stage:6ef176b16601d0f8baa749eb` (revisit trigger): **held** - Historical assessment at the prior selection. The single agent controller ran both Auteur cycles; no multi-session orchestration need or runtime authorization is recorded (C12).
+- `stage:5b45dbe3cd43cae48b0749f3` (revisit trigger): **held** - Historical assessment at the prior selection. Auteur installed and ran the CLI and index; no target has failed to install it (C12).
+- `stage:b867bb8867912cd1b9a92c02` (revisit trigger): **held** - Historical assessment at the prior selection. No tenant or isolation boundary forbidding a shared typed store has been recorded on any target (C12).
+- `stage:1a952acafa391b9cce67dbae` (revisit trigger): **strained** - Historical assessment at the prior selection. ADR 0037 ratified domain-general cognitive development as the purpose while engineering stays repository-first (C8); no non-software commission exists yet.
+- `stage:62eba93665cb6872571337cb` (revisit trigger): **unverified** - Historical assessment at the prior selection. No adopter has used the store without the Skills, so the trigger cannot be observed yet (C11).
+- `stage:12e2a304571ff2938bf146ae` (revisit trigger): **strained** - Historical assessment at the prior selection. The owner's latest requests centre on the plain-English owner brief (C9), but they also ask for agent-side forcing, so owner-first is not yet shown.
+- `stage:ecd01a893e5b41da9ebdb350` (revisit trigger): **held** - Historical assessment at the prior selection. The owner has not reversed the integrated-product commitment and no evidence shows the store harms Skill portability.
+- `stage:f0cc2d4bdfcb841ff2fbd808` (revisit trigger): **held** - Historical assessment at the prior selection. Every recorded commission started at Owner Intent; the fixed sequence represented all returns so far.
+- `stage:78132c3cf9c81eda05775186` (revisit trigger): **unverified** - Historical assessment at the prior selection. No one-off Forward commission has been requested, so the trigger is not observable (C11).
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> verification** - Verify the installed toolchain, then compare the Auteur cold start with plain notes and ask the owner to rate the decision.
-  - Fit with owner intent: Serves the owner-selected Auteur validation priority.
-  - Fit with the Product Definition: Tests whether the integrated product serves someone who did not build it.
-  - Verified codebase prerequisites and risks: The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt.
-  - Why it wins: An uncoached comparison tests independent use. More work by experienced agents cannot settle that question.
+- **#1 selected: execute -> verification** - Verify the next Sensemaking investment through a fresh successor on changed evidence. Compare completed work and opportunity cost before returning to Auteur.
+  - Fit with owner intent: The owner made self-development the principal comparative experiment.
+  - Fit with the Product Definition: Tests whether a successor can originate and finish a better intervention.
+  - Verified codebase prerequisites and risks: Preserve both first attempts, a fixed base, independent successors and the displaced external alternative.
+  - Why it wins: Defer the external Auteur cold start because it tests transfer before we know whether either path changes a strategic choice. A product mission allows different ends and means.
 - **Alternative 2: execute -> construction** - Continue Auteur Cycle 3 with system-aware agents and keep fixing friction as it appears.
-  - Fit with owner intent: Continues the owner-selected Auteur pivot with low cost per cycle.
+  - Fit with owner intent: Retained transfer or infrastructure alternative to the current self-development priority.
   - Fit with the Product Definition: Exercises the full chain across another feature.
   - Verified codebase prerequisites and risks: The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt.
   - Why it lost: Lost: every friction item so far was tooling (C2) and the agents know the system (C5), so it adds robustness, not outcome evidence.
 - **Alternative 3: return-upstream -> product-architecture** - Stop adding fields and consolidate the continuity profile into a versioned schema first.
-  - Fit with owner intent: Protects author control and portability by stabilizing the record contract.
+  - Fit with owner intent: Retained transfer or infrastructure alternative to the current self-development priority.
   - Fit with the Product Definition: Strengthens the store half of the integrated product.
   - Verified codebase prerequisites and risks: Needs a migration for f126a72a and ad5a9370 packs including Auteur's; feasible but unproven.
   - Why it lost: Consolidate only after diagnosis identifies record complexity as the blocker. A setup failure alone cannot establish that.
 - **Alternative 4: reconsider-alternative -> development-roadmap** - Move the cold start to a third unfamiliar repository before more Auteur features.
-  - Fit with owner intent: Serves the broader transfer goal but changes the sequence of the owner-selected Auteur work.
+  - Fit with owner intent: Retained transfer or infrastructure alternative to the current self-development priority.
   - Fit with the Product Definition: Tests transfer across repositories as well as independence from coaching on the existing target.
   - Verified codebase prerequisites and risks: No third repository is commissioned for this trial. Confirm its scope and compatibility first.
-  - Why it lost: This would delay the requested Auteur validation. Revisit after repeatable success on Auteur or an explicit priority change.
+  - Why it lost: Reopen if prior experience in both repositories masks a transfer failure.
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: The next cycle needs another optional field on the continuity\_v1 profile, or the cold-start agent cannot reach a Stage 1 record from the installed Skills alone.
-- Then: Stop coding and return to Product Architecture for diagnosis. Rule out version skew, missing guidance and authority limits before consolidating the schema. Repair the demonstrated cause and repeat with a fresh receiver.
+- Stop when: Both trajectories repeatedly optimize local machinery without improving a receiving decision.
+- Then: Reopen the product design with a different beneficiary and compare against ordinary practice before extending tooling.
 
 ## Selection inputs
 
@@ -107,7 +98,7 @@ the rendering does not include its own enclosing commit ID.
 - **product-definition** `stage:f6f9d383846a5efdbab900c4`: Sustain development across agents through integrated repository understanding, portable reasoning practices and optional local tools. An adviser alone answers why a rule exists. The partner must also know when a successor can safely act on it.
 - **product-design** `stage:8f05224c49d48db4e0167483`: Resume from the current request. Start with the ordinary note and compare a richer handoff when the next consumer can reject apparently usable work. A workshop comparing rivals is an intervention within continuation.
 - **product-architecture** `stage:67f247429e70360e619b2cbd`: The controller routes the question to its existing specialist. The product's native consumer judges domain suitability. Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
-- **development-roadmap** `stage:f9801bcf7268495190b198d5`: Adopt the partner direction with competing designs and selective reconsideration. Verify an actual interrupted Chapter workflow before investing in persistent monitoring. Retain comparative verification as the next responsibility.
+- **development-roadmap** `stage:0d3b2ee4b08a6a03ce5157ab`: Develop Sensemaking through competing sustained product trajectories. Compare what survives interruption and a changed premise. Preserve Auteur for external transfer.
 
 ### Current developmental states
 
@@ -118,7 +109,7 @@ the rendering does not include its own enclosing commit ID.
 - `devstate:211beee61299abc5243a51ef` — evidence/observed at verification: An earlier reader missed the optional-field stop and repeated generic categories. The revised brief reader recovered three concrete competitors and both stop triggers.
 - `devstate:c7d318aacbfdd677dc595310` — evidence/reviewed at review: Independent review retained the integrated product and Auteur priority. It distinguished a third-repository transfer trial from an Auteur cold start and challenged zero-cost feedback and premature consolidation.
 - `devstate:b65a9e868636165c069919e7` — capability/reviewed at review: The Forward development roadmap is established at this revision for the next bounded sequence after the Adaptive Stage-Selection Skill Set was built and exercised: perform real product/feature validation on Auteur as external target \#2. The fixed Forward chain and the Adaptive selector are two complementary competencies under one controller. Auteur validation has not been performed; beneficiary value, independent confirmation and broader qualification remain open.
-- `devstate:1abf11838a407e2b09ba32c0` — evidence/reviewed at review: Independent adversarial and architecture review confirmed the direction and identified a confounded changed-request case and incomplete success criterion. Restore a valid packet first and require a successor to finish changed work. Retire the private bridge on drift. Both native submissions proposed on stable context and refused changed context. Prefer native completion. These are agent observations only.
+- `devstate:6e93ef5a62b9f739515c3bf4` — evidence/reviewed at review: Independent review found stale priority language in a retained alternative and the historical audit. Rebased the comparison on self-development and labeled prior evidence. Preserve external verification and separate source changes from evidence of product value.
 - `devstate:3199ca1f384351d3df9bc9f8` — evidence/reviewed at review: Stages 2–5 retain the integrated product and Auteur priority. The recorded installation predates the new profiles. Installation fixes also contradict the claim that every friction item added a schema exception.
 - `devstate:9df7ba4f32c5b4e140df71bb` — capability/observed at verification: The fixed Forward Logical-Causal Skill Set and the owner-committed Adaptive Stage-Selection Skill Set are both operational at this revision: Stages 1-5 retain their specialist Skills and typed forward\_stage records with derived\_from causal edges and deterministic stage views; the Adaptive Skill Set adds adaptive\_selection records with five typed dispositions, source-pinned evidence and reconsider\_when triggers, a complete adaptive-context query and a deterministic adaptive-render projection, packaged under using-sensemaking with tests. The earlier 'Adaptive stage selection remains out of scope' gap is closed at the mechanism level. The first prospective exercise, its superseding record and the fresh-context review are recorded separately; no effectiveness, Auteur validation, independent qualification or beneficiary value is established.
 - `devstate:3d38dcea1db7eb55731d8648` — capability/reviewed at review: Owner review confirmed six recorded owner-intent ratifications; the generated living owner-intent view remains a projection of indexed typed records.
@@ -163,20 +154,20 @@ the rendering does not include its own enclosing commit ID.
 - `stage:6ef176b16601d0f8baa749eb` — product-architecture/deferred: Add a separate workflow/routing runtime while keeping using-sensemaking as the public entrypoint; that runtime would execute and select stages automatically.
   - Targets: stage:67f247429e70360e619b2cbd
   - Reconsider when: A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary.
-- `stage:88065180888aee231354b5d5` — development-roadmap/deferred: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
-  - Targets: stage:f9801bcf7268495190b198d5
-  - Reconsider when: A multi-feature Auteur cycle's PR or review cites Sensemaking-internal docs or history that an installed Skill tree does not contain, or the owner asks for transfer evidence before more Auteur depth.
-- `stage:d1a7dfa8095a12a525e5a6aa` — development-roadmap/deferred: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
-  - Targets: stage:f9801bcf7268495190b198d5
+- `stage:71c5e3d19b4e474d96c2a209` — development-roadmap/deferred: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
+  - Targets: stage:0d3b2ee4b08a6a03ce5157ab
+  - Reconsider when: When familiarity with both projects obscures whether a successor can work independently.
+- `stage:561accd948d000111fb4825c` — development-roadmap/deferred: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
+  - Targets: stage:0d3b2ee4b08a6a03ce5157ab
   - Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
-- `stage:60facf74eca7103221785ad9` — development-roadmap/deferred: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
-  - Targets: stage:f9801bcf7268495190b198d5
+- `stage:607dafaaa824036011818680` — development-roadmap/deferred: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
+  - Targets: stage:0d3b2ee4b08a6a03ce5157ab
   - Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
-- `stage:31f7220fb5ae798000017114` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
-  - Targets: stage:f9801bcf7268495190b198d5
+- `stage:0bc439d359e7e295ec7c05ae` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
+  - Targets: stage:0d3b2ee4b08a6a03ce5157ab
   - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
-- `stage:2eba745c50fbbe67d022588f` — development-roadmap/rejected: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
-  - Targets: stage:f9801bcf7268495190b198d5
+- `stage:9454befc353f3bbf56f33152` — development-roadmap/rejected: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
+  - Targets: stage:0d3b2ee4b08a6a03ce5157ab
   - Reconsider when: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
 ### Pending owner questions
@@ -259,6 +250,29 @@ No indexed pending owner question.
   - `.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md` line 75, immutable file at target revision
     (SHA-256: `68e0a715e0ad325dc92abf339ec1d19f460a84f64720c9baffbd37e32a4ec825`)
     — With the build complete and this exercise
+
+### next-warranted-responsibility
+
+- Record: `adaptive:667fca3876e627e56e84cca2`
+- Disposition: **execute**; target: **verification**; standing: **selected**
+- Statement: Pause schema growth. Check compatibility, then compare an uncoached Auteur feature handoff with ordinary decision notes. Obtain the owner rating separately.
+- Alternative: none
+- Consumes: stage:8b19457c41a18238a40eee6c, stage:f6d626226dd616ddb43957b4, stage:0040a69c580c299d4f6b0689, devstate:3199ca1f384351d3df9bc9f8, devstate:211beee61299abc5243a51ef
+- Reconsider when: Reassess after the trial, even on success. Record outcomes and help, revisit the method if notes match it more cheaply, and reopen priorities if the owner changes milestones.
+- Previous: adaptive:bdadf50f537805b4b3895bb3
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-21-forward-decision-recovery.md` line 36, immutable file at target revision
+    (SHA-256: `9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4`)
+    — Pause feature work at either stop trigger.
+  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md` line 46, immutable file at target revision
+    (SHA-256: `345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e`)
+    — J2. The next cycle should stop adding continuity schema
+  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md` line 28, immutable file at target revision
+    (SHA-256: `345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e`)
+    — C6. Recorded real-outcome data: zero observations
+  - `.sensemaking/evidence/2026-12-20-multi-horizon-adaptive-exercise.md` line 44, immutable file at target revision
+    (SHA-256: `345f89a3ca76171b4523945b7db52db34c1bce49a2af671c7e2d17146c40cd2e`)
+    — J1. Verdict: mixed.
 
 ### next-warranted-responsibility
 

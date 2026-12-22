@@ -1,0 +1,9 @@
+# Which caller evidence survives the next edit?
+
+From real/ run `PYTHONPATH=src python -B docs/normal-use/trajectory22/east/recheck.py`. Both source operands come from 3d47419. The product functions are imported from src. The experiment leaves the checkout alone.
+
+Redirect the next increment from generating more temporary bridges to an argument-order regression for Sensemaking's own migration planner. The inherited bridge recognized only a standalone one-argument function. Its more useful question here was whether the same named consumer still fulfilled its obligation. In patch_rehearsal.py:1286 the alias find_order takes two adjacent mappings with opposite responsibilities. The five-argument shape cannot distinguish them.
+
+The product observed the changed source as bindable after reversing those arguments. The prototype recovered both changes by matching the product's call coordinates against the current syntax and pairing variable names with declaration parameters. Spacing did not trigger review. Missing call required cohort review. Removing the last argument was caught by the existing product. A separate two-file planner probe with empty patch placeholders and a simulated complete empty unchanged inventory yielded ORDER_FOUND normally and a fingerprint exception on reversal. This downstream safeguard already exists. The new value is locating the cause at source review, before attempting an actual migration. The altered module was never executed.
+
+Keep the narrow regression. Defer a generic role analyzer until a second independent workflow shows a costly missed change. Seek an external case with renamed locals as a false-positive control. A renamed local may preserve meaning and a rebound name can change it. This is a single nominated caller, a simulated edit and a bounded planner probe. No evidence of a present production failure, proof of caller retirement, external adoption or comparative advantage.

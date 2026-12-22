@@ -27,6 +27,8 @@ the sole reviewer of its Forward output.
 
 ## Causal contract
 
+Use [developmental feedback](developmental-feedback.md) in reverse when construction challenges a premise. Return the observed consequence to the earliest affected stage and retest dependent decisions before treating the roadmap as current.
+
 - Stage 2 consumes current `owner_intent` records. Owner Intent is input, not an
   inference target; never invent speculative alternatives for it. If the
   owner-ratification queue is non-empty, keep those questions open and do not
