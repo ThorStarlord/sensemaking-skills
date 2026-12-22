@@ -161,3 +161,101 @@ def project_call_contract_stage(
             "No import resolution, re-exports, callbacks, default-expression binding, semantic behavior, aggregate safety, migration ordering or authorization is inferred.",
         ],
     }
+
+
+def plan_call_migration(contract_set, before, after, unchanged_sources, patches):
+    """Find one path through the subset lattice, retaining a bounded failure witness.
+
+    The outcome of a file mixture depends only on its members. Memoizing each
+    subset bounds the search at 255 nonempty mixtures for eight changed files.
+    """
+    from functools import lru_cache
+
+    paths = tuple(sorted(after))
+    if not 2 <= len(paths) <= 8 or set(patches) != set(paths):
+        raise ValueError("migration planning requires 2..8 distinct modified Python files")
+    reasons = []
+    covered = set()
+    for focus in contract_set["focuses"]:
+        covered.add(focus["path"])
+        ctx = focus["context"]
+        covered.update(call["path"] for group in ctx["call_groups"]
+                       if group["scope"] == "OTHER_CHANGED_FILES" for call in group["calls"])
+        if (any(sig["status"] != "OBSERVED_DECLARATION" for sig in ctx["signatures"].values())
+                or not any(g["scope"] == "OTHER_UNCHANGED_FILES" for g in ctx["call_groups"])
+                or any(g["inventory"] != "REPORTED_INVENTORY" for g in ctx["call_groups"])):
+            reasons.append(f"Incomplete declaration or caller inventory for {focus['path']}#{focus['symbol']}")
+        if not any(g["calls"] for g in ctx["call_groups"] if g["scope"] == "OTHER_CHANGED_FILES"):
+            reasons.append(f"No direct changed caller observed for {focus['path']}#{focus['symbol']}")
+    for path in paths:
+        if path.startswith("tests/") or path not in covered:
+            reasons.append(f"Outside the nominated declaration and direct caller scope: {path}")
+    result = {
+        "status": "INSUFFICIENT_EVIDENCE", "steps": [], "blockers": [], "reasons": reasons,
+        "runtime_binding_established": False, "action_authorized": False,
+        "limits": [
+            "Only nominated declarations and reported direct syntactic calls. Excludes tests/ consumers, dynamic imports, deployed clients and runtime behavior.",
+            "Check other prerequisites, including newly imported helpers, before using any step. Patches include original context and removed lines.",
+            "A matching shape does not preserve policy, defaults or effects. Test every prefix and replan on a changed base.",
+            "A blocked order may need a joint release or a temporary bridge. Remove a bridge only after support obligations expire.",
+        ],
+    }
+
+    @lru_cache(maxsize=255)
+    def inspect(selected):
+        mixture = project_call_contract_stage(
+            contract_set, before, after, tuple(sorted(selected)), unchanged_sources=unchanged_sources,
+        )
+        for status in ("SHAPE_MISMATCH", "NOT_ASSESSED"):
+            for focus in mixture["focuses"]:
+                for call in focus["calls"]:
+                    if call["assessment"]["status"] == status:
+                        return {"declaration": focus["path"], "symbol": focus["symbol"],
+                                "caller_path": call["caller_path"], "line": call["line"],
+                                "assessment": call["assessment"]}
+        return None
+
+    final = inspect(frozenset(paths))
+    if final:
+        if final["assessment"]["status"] == "SHAPE_MISMATCH":
+            result["status"] = "FINAL_MISMATCH"
+        result["blockers"].append({"candidate_paths": list(paths), "witness": final})
+        return result
+
+    if reasons:
+        return result
+
+    unknown = False
+
+    @lru_cache(maxsize=256)
+    def search(selected):
+        nonlocal unknown
+        if len(selected) == len(paths):
+            return ()
+        for path in paths:
+            if path in selected:
+                continue
+            following = selected | {path}
+            failure = inspect(following)
+            if failure:
+                unknown |= failure["assessment"]["status"] == "NOT_ASSESSED"
+                if len(result["blockers"]) < 8:
+                    result["blockers"].append({"candidate_paths": sorted(selected),
+                                               "next_path": path, "witness": failure})
+                continue
+            tail = search(following)
+            if tail is not None:
+                return (path, *tail)
+        return None
+
+    order = search(frozenset())
+    result["mixtures_checked"] = inspect.cache_info().misses
+    result["blocker_examples_limit"] = 8
+    if order:
+        result["status"] = "ORDER_FOUND"
+        result["steps"] = [{"path": path, "patch": patches[path].decode("utf-8"),
+                            "before_sha256": _digest(before[path]), "after_sha256": _digest(after[path])}
+                           for path in order]
+    elif not unknown:
+        result["status"] = "NO_SINGLE_FILE_ORDER"
+    return result
