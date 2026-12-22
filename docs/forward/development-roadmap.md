@@ -18,89 +18,88 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-development-roadmap
 
-- Record: `stage:0d3b2ee4b08a6a03ce5157ab`
+- Record: `stage:49ac534d69081efa4a5a4404`
 - Forward stage: development-roadmap; standing: **active**
-- Statement: Develop Sensemaking through competing sustained product trajectories. Compare what survives interruption and a changed premise. Preserve Auteur for external transfer.
-- Effect: Repeat on a different live investment with comparable budgets and measure completion, reversals and assistance. Keep Auteur as a transfer check.
-- Claim ceiling: One short paired self-development exercise. No independent owner benefit or lasting advantage established.
-- Previous state: stage:f9801bcf7268495190b198d5
+- Statement: Develop an agent’s ability to originate competing ways to honor a creative constraint, carry the author’s choice into later work and revise it when the premise changes. Judge the result in use across cycles.
+- Effect: Follow a chosen revision into accepted prose and the next Chapter request. Keep ordinary development as a live rival.
+- Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
+- Previous state: stage:0d3b2ee4b08a6a03ce5157ab
 - Consumes: stage:67f247429e70360e619b2cbd, devstate:cd5b40ddc7b27f2572c12521, devstate:e57e1a5b2963fc96a473795b, devstate:8abbcd8b42de3e85854c08ad, devstate:3d38dcea1db7eb55731d8648, devstate:4d730236f7c925a6251978c8, devstate:9b9c167147b92ce93f15eaab, devstate:b3d469c3de20f90bea6835bf, devstate:c8c6c9c88256c323fa9693bf, devstate:9df7ba4f32c5b4e140df71bb, devstate:3199ca1f384351d3df9bc9f8, devstate:211beee61299abc5243a51ef
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-22-trajectories.md` line 3, immutable file at target revision
-    (SHA-256: `3bb34955d6bdbb7a6077cded4a0a9fcf9fdae2c6d5b5166995ec12088d1b511c`)
-    — Principal experiment
+  - `docs/development-brief.md` line 15, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f`)
+    — Compare accepted text and the later request with the source and the writer's intention.
+  - `docs/normal-use/auteur-trajectories/README.md` line 7, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — No human or provider sessions ran.
+  - `docs/normal-use/auteur-pair/README.md` line 3, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — No independent human preference was collected.
+  - `docs/normal-use/auteur-pair/README.md` line 20, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — Only Lime selected the visible path automatically on immediate clipboard denial.
+  - `docs/normal-use/auteur-trajectories/README.md` line 33, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — The independent run found one choice, carried the requested change into the editable aim and preserved the working source.
 
 ## Multi-horizon completion roadmap
 
 **Horizon 1 - immediate core**
 
-- Outcome: A successor finishes a changed Sensemaking product investment after interruption and the resulting decision survives a fresh challenge.
+- Outcome: An author can recognize the intended uncertainty in accepted work after a pause and revise it when new evidence arrives.
 - Steps:
-  1. Compare independent product constructions on Sensemaking from a matched base. Preserve the first attempt and its displaced rival.
-  2. Change a decision premise and give successors the unfinished responsibility. Verify the operational consequence and revise the originating decision.
-  3. Repeat on a different live investment with comparable budgets and measure completion, reversals and assistance. Keep Auteur as a transfer check.
-- How it builds toward completion: Use an external workflow to test whether the learning travels beyond the originating repository.
+  1. Build two genuinely different revisions that preserve uncertainty, for example by withholding a fact or by showing conflicting testimony. Keep the source and the rejected possibility available.
+  2. With a willing author in an authorized copy, interrupt and resume the choice. Compare accepted prose and the next request with the author’s intent.
+  3. Change the evidence behind the choice and have a successor use the result. Check what should change and what must stay true.
+- How it builds toward completion: Separate the creative consequence from the mechanics of moving a suggestion.
 
 **Horizon 2 - empirical adequacy and user validation**
 
-- Outcome: Real outcome evidence: an agent without Sensemaking history completes Stage 1-5 and an Adaptive selection from the installed Skills alone, and the owner rates whether the brief made a decision faster or better.
+- Outcome: Independent successors can explain which intervention changed later work and at what cost.
 - Steps:
-  1. Compare fresh starts with the same feature, revision and evidence budget. Give one the installed workflow and another a short decision log with Git history.
-  2. Present recommendations without arm labels. Record owner rating and corrections, then compare successor choices under unchanged and changed premises, including total upkeep.
-  3. If the simpler note matches accuracy at lower cost, prefer it for similar work. If evidence is missing keep usefulness open. Repeat independently before broader claims.
-- How it builds toward completion: Replaces code-only verification with outcome data, which is what decides whether the product is usable by anyone but its builders.
+  1. Enter broader comparison only after observing an author judge the accepted work and its continuation. If unavailable, retain the experimental standing.
+  2. Use ordinary notes, story evidence and repository history to construct alternatives under the same constraint and budget.
+  3. Let a fresh agent resume after the same evidence change. Compare accepted work, lost intent, author corrections and effort.
+  4. Repeat on another authorized task before attributing a general benefit.
+- How it builds toward completion: Identify when the integrated Skills and store earn their upkeep in real projects.
 
 **Completion horizon - a genuinely complete, usable product**
 
 - Outcome: Owners and coding agents on unrelated repositories install the Skills, get a usable Forward and Adaptive chain and an owner brief that improves their decisions, without maintainer help, on a stable versioned record schema. A fresh successor must finish a changed feature after a pause, compare a credible alternative and demonstrate the preserved obligation.
 - Steps:
-  1. Consolidate only if observed record complexity warrants it. Test migration of existing packs before depending on it.
-  2. Close release qualification for 1.0 with outcome evidence from at least two independent repositories.
+  1. Verify that an unfamiliar team can generate alternatives, carry a chosen change through real use and correct it when an assumption fails.
+  2. Consolidate only if observed record complexity warrants it. Test migration of existing packs before depending on it.
+  3. Close release qualification for 1.0 with outcome evidence from at least two independent repositories.
 - How it builds toward completion: This is the complete, usable product the Product Definition promises: integrated Skills and store that serve sustained software work.
 
 ### Trajectories to completion compared
 
-**Selected: self-development**
+**Selected: creative-continuity**
 
 - Steps:
-  1. Compare independent product constructions on Sensemaking from a matched base. Preserve the first attempt and its displaced rival.
-  2. Change a decision premise and give successors the unfinished responsibility. Verify the operational consequence and revise the originating decision.
-  3. Repeat on a different live investment with comparable budgets and measure completion, reversals and assistance. Keep Auteur as a transfer check.
-- Fit with owner intent: The owner made self-development the principal comparative experiment.
-- Fit with the Product Definition: Tests whether a successor can originate and finish a better intervention.
-- Verified codebase prerequisites and risks: Preserve both first attempts, a fixed base, independent successors and the displaced external alternative.
-- Why it wins: Defer the external Auteur cold start because it tests transfer before we know whether either path changes a strategic choice. A product mission allows different ends and means.
-- Throwaway-adapter / hard-gains risk: Local tooling can overfit the current knowledge layout.
-- What gets harder in Horizons 2-3 if taken now: Deferral delays independent evidence from external users.
-- Condition that forces pivoting to the foundational refactor: Move to external comparison if the same local opportunity dominates despite changed goals.
+  1. Build two genuinely different revisions that preserve uncertainty, for example by withholding a fact or by showing conflicting testimony. Keep the source and the rejected possibility available.
+  2. With a willing author in an authorized copy, interrupt and resume the choice. Compare accepted prose and the next request with the author’s intent.
+  3. Change the evidence behind the choice and have a successor use the result. Check what should change and what must stay true.
+- Fit with owner intent: Exercises generative judgment through a consequential creative decision.
+- Fit with the Product Definition: A successor develops a prior choice by using its actual output.
+- Verified codebase prerequisites and risks: The synthetic handoff reached an editable aim. Accepted work needs author access, consent and an isolated copy.
+- Why it wins: Ordinary work recovered reversals. The unresolved question is whether the chosen change survives into writing and remains open to revision.
+- Throwaway-adapter / hard-gains risk: A Chapter-specific warning could hard-code one route to revision.
+- What gets harder in Horizons 2-3 if taken now: Coupling the method to a particular editor could impede transfer.
+- Condition that forces pivoting to the foundational refactor: If the warning survives but the intended ambiguity disappears, revisit the creative alternatives before adding controls.
 
-**Not selected: auteur-depth-then-refactor**
-
-- Steps:
-  1. Keep running Auteur feature cycles with system-aware agents.
-  2. Fix each friction item in sensemaking-skills as it appears.
-  3. Plan a schema refactor after several more cycles.
-- Fit with owner intent: Continues the owner's selected Auteur pivot and its existing state, so each cycle is cheap.
-- Fit with the Product Definition: Exercises the full chain on a real external repository across several features.
-- Verified codebase prerequisites and risks: The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt.
-- Why it lost: Lost because every recorded friction item so far was a tooling defect (C2) and the agents already know the system (C5), so more depth adds robustness but not outcome evidence.
-- Throwaway-adapter / hard-gains risk: Further profile exceptions could compound debt. Installation link and compatibility fixes occurred outside the profile, so inspect each failure before counting it as schema pressure.
-- What gets harder in Horizons 2-3 if taken now: Horizon 2 and completion get harder: the schema grows unversioned, and a cold-start agent faces more fields to learn.
-- Condition that forces pivoting to the foundational refactor: Pivot to the foundational refactor when a cycle needs a second new optional field on the continuity profile or a third special case in handoff validation.
-
-**Not selected: schema-seam-first**
+**Not selected: ordinary-development**
 
 - Steps:
-  1. Consolidate the continuity profile into a versioned record schema with explicit migration.
-  2. Re-render Auteur and this repository on the new schema.
-  3. Then run outcome trials.
-- Fit with owner intent: Protects long-term author control and portability by stabilizing the record contract before wider use.
-- Fit with the Product Definition: Strengthens the store half of the integrated product so projections stay reliable across repositories.
-- Verified codebase prerequisites and risks: Requires representative older packs and a reversible migration exercise. Feasibility remains unverified.
-- Why it lost: Lost because without outcome evidence the consolidation would guess which fields carry decisions; it is the named pivot when complexity blocks a trial.
-- Throwaway-adapter / hard-gains risk: Low adapter debt, but high risk of a premature abstraction designed without observed use.
-- What gets harder in Horizons 2-3 if taken now: Spends Horizon 1 on internals, so Horizon 2 evidence arrives at least one cycle later.
-- Condition that forces pivoting to the foundational refactor: Adopt it when trial evidence shows record-shape complexity, not guidance, blocks a cold-start agent.
+  1. Use ordinary notes, story evidence and repository history to construct alternatives under the same constraint and budget.
+  2. Let a fresh agent resume after the same evidence change. Compare accepted work, lost intent, author corrections and effort.
+- Fit with owner intent: Keeps the author in control at low overhead.
+- Fit with the Product Definition: Tests how far native product evidence can support sustained work.
+- Verified codebase prerequisites and risks: The ordinary successor reopened a stale plan. A fair outcome comparison still needs matched conditions and an author.
+- Why it lost: Prefer ordinary practice where it preserves intent with equal results and less effort. Its ledger success alone cannot decide a prose question.
+- Throwaway-adapter / hard-gains risk: A bespoke decision note for every turn could become a parallel store.
+- What gets harder in Horizons 2-3 if taken now: Implicit choices may be costly to recover after repeated interruptions.
+- Condition that forces pivoting to the foundational refactor: Reopen richer support if authors repeatedly reconstruct the same missing constraint.
 
 ## Consumed records and context
 
@@ -405,33 +404,21 @@ the rendering does not include its own enclosing commit ID.
 
 ## Linked developmental records
 
-### forward-fresh-context-substantive-review
-
-- Record: `devstate:6e93ef5a62b9f739515c3bf4`
-- Developmental state (evidence; review); standing: **reviewed**
-- Statement: Independent review found stale priority language in a retained alternative and the historical audit. Rebased the comparison on self-development and labeled prior evidence. Preserve external verification and separate source changes from evidence of product value.
-- Effect: Use changed premises to retest the selected move before extending it.
-- Claim ceiling: One short paired self-development exercise. No independent owner benefit or lasting advantage established.
-- Previous state: devstate:1abf11838a407e2b09ba32c0
-- Consumes: stage:0d3b2ee4b08a6a03ce5157ab, adaptive:1a4cafc1ccd85f36068bbcb1
-- Pinned sources:
-  - `.sensemaking/evidence/2026-12-22-trajectories.md` line 9, immutable file at target revision
-    (SHA-256: `3bb34955d6bdbb7a6077cded4a0a9fcf9fdae2c6d5b5166995ec12088d1b511c`)
-    — Independent review
+No indexed findings or reviews consume this active record.
 
 ## Deferred or rejected alternatives
 
 ### development-path-cold-start-third-repository
 
-- Record: `stage:71c5e3d19b4e474d96c2a209`
+- Record: `stage:711c624446f73743b2278eda`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
 - Effect: Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.
-- Claim ceiling: One short paired self-development exercise. No independent owner benefit or lasting advantage established.
-- Previous state: stage:88065180888aee231354b5d5
-- Alternative to: stage:0d3b2ee4b08a6a03ce5157ab
+- Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
+- Previous state: stage:71c5e3d19b4e474d96c2a209
+- Alternative to: stage:49ac534d69081efa4a5a4404
 - Reconsider when: When familiarity with both projects obscures whether a successor can work independently.
-- Consumes: stage:0d3b2ee4b08a6a03ce5157ab
+- Consumes: stage:49ac534d69081efa4a5a4404
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-21-forward-decision-recovery.md` line 24, immutable file at target revision
     (SHA-256: `9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4`)
@@ -442,18 +429,33 @@ the rendering does not include its own enclosing commit ID.
   - `src/sensemaking_skills/cli.py` line 674, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
     (SHA-256: `59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d`)
     — @cli.command(name="skill-compat")
+  - `docs/development-brief.md` line 15, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f`)
+    — Compare accepted text and the later request with the source and the writer's intention.
+  - `docs/normal-use/auteur-trajectories/README.md` line 7, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — No human or provider sessions ran.
+  - `docs/normal-use/auteur-pair/README.md` line 3, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — No independent human preference was collected.
+  - `docs/normal-use/auteur-pair/README.md` line 20, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — Only Lime selected the visible path automatically on immediate clipboard denial.
+  - `docs/normal-use/auteur-trajectories/README.md` line 33, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — The independent run found one choice, carried the requested change into the editable aim and preserved the working source.
 
 ### development-path-one-command-adoption
 
-- Record: `stage:561accd948d000111fb4825c`
+- Record: `stage:ce17558e8859e1e91ee4afdc`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
 - Effect: Treats adoption friction, not missing validation, as the bottleneck.
-- Claim ceiling: One short paired self-development exercise. No independent owner benefit or lasting advantage established.
-- Previous state: stage:d1a7dfa8095a12a525e5a6aa
-- Alternative to: stage:0d3b2ee4b08a6a03ce5157ab
+- Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
+- Previous state: stage:561accd948d000111fb4825c
+- Alternative to: stage:49ac534d69081efa4a5a4404
 - Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
-- Consumes: stage:0d3b2ee4b08a6a03ce5157ab
+- Consumes: stage:49ac534d69081efa4a5a4404
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-21-forward-decision-recovery.md` line 24, immutable file at target revision
     (SHA-256: `9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4`)
@@ -467,18 +469,33 @@ the rendering does not include its own enclosing commit ID.
   - `src/sensemaking_skills/semantic_architecture/repository_bootstrap.py` line 1, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
     (SHA-256: `62df690390d9899dabb976d9ebe61c5e14b00b4d25be6e7afeb4017b0bb21deb`)
     — Read-only, source-pinned repository orientation and structural knowledge.
+  - `docs/development-brief.md` line 15, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f`)
+    — Compare accepted text and the later request with the source and the writer's intention.
+  - `docs/normal-use/auteur-trajectories/README.md` line 7, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — No human or provider sessions ran.
+  - `docs/normal-use/auteur-pair/README.md` line 3, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — No independent human preference was collected.
+  - `docs/normal-use/auteur-pair/README.md` line 20, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — Only Lime selected the visible path automatically on immediate clipboard denial.
+  - `docs/normal-use/auteur-trajectories/README.md` line 33, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — The independent run found one choice, carried the requested change into the editable aim and preserved the working source.
 
 ### development-path-owner-brief-in-use
 
-- Record: `stage:607dafaaa824036011818680`
+- Record: `stage:98747da00a639488f315bd35`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
 - Effect: Prioritizes the owner-experience lever over agent capability.
-- Claim ceiling: One short paired self-development exercise. No independent owner benefit or lasting advantage established.
-- Previous state: stage:60facf74eca7103221785ad9
-- Alternative to: stage:0d3b2ee4b08a6a03ce5157ab
+- Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
+- Previous state: stage:607dafaaa824036011818680
+- Alternative to: stage:49ac534d69081efa4a5a4404
 - Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
-- Consumes: stage:0d3b2ee4b08a6a03ce5157ab
+- Consumes: stage:49ac534d69081efa4a5a4404
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-21-forward-decision-recovery.md` line 24, immutable file at target revision
     (SHA-256: `9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4`)
@@ -486,18 +503,33 @@ the rendering does not include its own enclosing commit ID.
   - `src/sensemaking_skills/semantic_architecture/owner_brief.py` line 1, revision `84e1b0b33c78ba61b3127043568c784d27a48fce`
     (SHA-256: `86dcc5168d96fd326559b868885ab84c2684e51bd66bae0b33bacfa1a325abfb`)
     — Deterministic human-facing Owner Decision \& Roadmap Brief.
+  - `docs/development-brief.md` line 15, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f`)
+    — Compare accepted text and the later request with the source and the writer's intention.
+  - `docs/normal-use/auteur-trajectories/README.md` line 7, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — No human or provider sessions ran.
+  - `docs/normal-use/auteur-pair/README.md` line 3, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — No independent human preference was collected.
+  - `docs/normal-use/auteur-pair/README.md` line 20, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — Only Lime selected the visible path automatically on immediate clipboard denial.
+  - `docs/normal-use/auteur-trajectories/README.md` line 33, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — The independent run found one choice, carried the requested change into the editable aim and preserved the working source.
 
 ### development-roadmap-adaptive-first
 
-- Record: `stage:0bc439d359e7e295ec7c05ae`
+- Record: `stage:3c9885c50b591464216c5545`
 - Forward stage: development-roadmap; standing: **rejected**
 - Statement: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
 - Effect: Would have validated the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set; the owner chose to build the Adaptive Stage-Selection Skill Set first, so this ordering is not current.
-- Claim ceiling: One short paired self-development exercise. No independent owner benefit or lasting advantage established.
-- Previous state: stage:31f7220fb5ae798000017114
-- Alternative to: stage:0d3b2ee4b08a6a03ce5157ab
+- Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
+- Previous state: stage:0bc439d359e7e295ec7c05ae
+- Alternative to: stage:49ac534d69081efa4a5a4404
 - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
-- Consumes: stage:0d3b2ee4b08a6a03ce5157ab
+- Consumes: stage:49ac534d69081efa4a5a4404
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-21-forward-decision-recovery.md` line 24, immutable file at target revision
     (SHA-256: `9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4`)
@@ -505,18 +537,33 @@ the rendering does not include its own enclosing commit ID.
   - `skills/using-sensemaking/references/forward-logical-causal-v1.md` line 215, revision `9ea27536b02ff340d5adb9cc54c8f08eb7f12924`
     (SHA-256: `5455912b806a917b0d6d747cc823d463e6292c31b2dcbe882486c9e0fca5c7c4`)
     — This v1 fixes the Forward order and the stage records.
+  - `docs/development-brief.md` line 15, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f`)
+    — Compare accepted text and the later request with the source and the writer's intention.
+  - `docs/normal-use/auteur-trajectories/README.md` line 7, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — No human or provider sessions ran.
+  - `docs/normal-use/auteur-pair/README.md` line 3, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — No independent human preference was collected.
+  - `docs/normal-use/auteur-pair/README.md` line 20, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — Only Lime selected the visible path automatically on immediate clipboard denial.
+  - `docs/normal-use/auteur-trajectories/README.md` line 33, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — The independent run found one choice, carried the requested change into the editable aim and preserved the working source.
 
 ### development-roadmap-sensemaking-only
 
-- Record: `stage:9454befc353f3bbf56f33152`
+- Record: `stage:42f875dc779d6fe361a2df53`
 - Forward stage: development-roadmap; standing: **rejected**
 - Statement: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
 - Effect: Would narrow the product to the first repository.
-- Claim ceiling: One short paired self-development exercise. No independent owner benefit or lasting advantage established.
-- Previous state: stage:2eba745c50fbbe67d022588f
-- Alternative to: stage:0d3b2ee4b08a6a03ce5157ab
+- Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
+- Previous state: stage:9454befc353f3bbf56f33152
+- Alternative to: stage:49ac534d69081efa4a5a4404
 - Reconsider when: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
-- Consumes: stage:0d3b2ee4b08a6a03ce5157ab
+- Consumes: stage:49ac534d69081efa4a5a4404
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-21-forward-decision-recovery.md` line 24, immutable file at target revision
     (SHA-256: `9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4`)
@@ -524,3 +571,18 @@ the rendering does not include its own enclosing commit ID.
   - `.sensemaking/evidence/2026-12-18-continuity-system-operational.txt` line 11, immutable file at target revision
     (SHA-256: `2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f`)
     — Auteur as external target repository \#2
+  - `docs/development-brief.md` line 15, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f`)
+    — Compare accepted text and the later request with the source and the writer's intention.
+  - `docs/normal-use/auteur-trajectories/README.md` line 7, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — No human or provider sessions ran.
+  - `docs/normal-use/auteur-pair/README.md` line 3, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — No independent human preference was collected.
+  - `docs/normal-use/auteur-pair/README.md` line 20, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — Only Lime selected the visible path automatically on immediate clipboard denial.
+  - `docs/normal-use/auteur-trajectories/README.md` line 33, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — The independent run found one choice, carried the requested change into the editable aim and preserved the working source.

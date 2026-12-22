@@ -1,0 +1,1541 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "stage:49ac534d69081efa4a5a4404",
+      "kind": "decision",
+      "statement": "Develop an agent’s ability to originate competing ways to honor a creative constraint, carry the author’s choice into later work and revise it when the premise changes. Judge the result in use across cycles.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:7",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:3",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:20",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:33"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_to": null,
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "completion_roadmap": {
+            "horizons": [
+              {
+                "builds_toward": "Separate the creative consequence from the mechanics of moving a suggestion.",
+                "horizon": "horizon-1",
+                "outcome": "An author can recognize the intended uncertainty in accepted work after a pause and revise it when new evidence arrives.",
+                "steps": [
+                  "Build two genuinely different revisions that preserve uncertainty, for example by withholding a fact or by showing conflicting testimony. Keep the source and the rejected possibility available.",
+                  "With a willing author in an authorized copy, interrupt and resume the choice. Compare accepted prose and the next request with the author’s intent.",
+                  "Change the evidence behind the choice and have a successor use the result. Check what should change and what must stay true."
+                ]
+              },
+              {
+                "builds_toward": "Identify when the integrated Skills and store earn their upkeep in real projects.",
+                "horizon": "horizon-2",
+                "outcome": "Independent successors can explain which intervention changed later work and at what cost.",
+                "steps": [
+                  "Enter broader comparison only after observing an author judge the accepted work and its continuation. If unavailable, retain the experimental standing.",
+                  "Use ordinary notes, story evidence and repository history to construct alternatives under the same constraint and budget.",
+                  "Let a fresh agent resume after the same evidence change. Compare accepted work, lost intent, author corrections and effort.",
+                  "Repeat on another authorized task before attributing a general benefit."
+                ]
+              },
+              {
+                "builds_toward": "This is the complete, usable product the Product Definition promises: integrated Skills and store that serve sustained software work.",
+                "horizon": "completion",
+                "outcome": "Owners and coding agents on unrelated repositories install the Skills, get a usable Forward and Adaptive chain and an owner brief that improves their decisions, without maintainer help, on a stable versioned record schema. A fresh successor must finish a changed feature after a pause, compare a credible alternative and demonstrate the preserved obligation.",
+                "steps": [
+                  "Verify that an unfamiliar team can generate alternatives, carry a chosen change through real use and correct it when an assumption fails.",
+                  "Consolidate only if observed record complexity warrants it. Test migration of existing packs before depending on it.",
+                  "Close release qualification for 1.0 with outcome evidence from at least two independent repositories."
+                ]
+              }
+            ],
+            "selected_trajectory": "creative-continuity",
+            "trajectories": [
+              {
+                "name": "creative-continuity",
+                "steps": [
+                  "Build two genuinely different revisions that preserve uncertainty, for example by withholding a fact or by showing conflicting testimony. Keep the source and the rejected possibility available.",
+                  "With a willing author in an authorized copy, interrupt and resume the choice. Compare accepted prose and the next request with the author’s intent.",
+                  "Change the evidence behind the choice and have a successor use the result. Check what should change and what must stay true."
+                ],
+                "rationale": {
+                  "intent_fit": "Exercises generative judgment through a consequential creative decision.",
+                  "definition_fit": "A successor develops a prior choice by using its actual output.",
+                  "prerequisites": "The synthetic handoff reached an editable aim. Accepted work needs author access, consent and an isolated copy.",
+                  "comparison": "Ordinary work recovered reversals. The unresolved question is whether the chosen change survives into writing and remains open to revision."
+                },
+                "ceiling": {
+                  "adapter_debt_risk": "A Chapter-specific warning could hard-code one route to revision.",
+                  "harder_later": "Coupling the method to a particular editor could impede transfer.",
+                  "pivot_condition": "If the warning survives but the intended ambiguity disappears, revisit the creative alternatives before adding controls."
+                }
+              },
+              {
+                "name": "ordinary-development",
+                "steps": [
+                  "Use ordinary notes, story evidence and repository history to construct alternatives under the same constraint and budget.",
+                  "Let a fresh agent resume after the same evidence change. Compare accepted work, lost intent, author corrections and effort."
+                ],
+                "rationale": {
+                  "intent_fit": "Keeps the author in control at low overhead.",
+                  "definition_fit": "Tests how far native product evidence can support sustained work.",
+                  "prerequisites": "The ordinary successor reopened a stale plan. A fair outcome comparison still needs matched conditions and an author.",
+                  "comparison": "Prefer ordinary practice where it preserves intent with equal results and less effort. Its ledger success alone cannot decide a prose question."
+                },
+                "ceiling": {
+                  "adapter_debt_risk": "A bespoke decision note for every turn could become a parallel store.",
+                  "harder_later": "Implicit choices may be costly to recover after repeated interruptions.",
+                  "pivot_condition": "Reopen richer support if authors repeatedly reconstruct the same missing constraint."
+                }
+              }
+            ]
+          },
+          "consumes": [
+            "stage:67f247429e70360e619b2cbd",
+            "devstate:cd5b40ddc7b27f2572c12521",
+            "devstate:e57e1a5b2963fc96a473795b",
+            "devstate:8abbcd8b42de3e85854c08ad",
+            "devstate:3d38dcea1db7eb55731d8648",
+            "devstate:4d730236f7c925a6251978c8",
+            "devstate:9b9c167147b92ce93f15eaab",
+            "devstate:b3d469c3de20f90bea6835bf",
+            "devstate:c8c6c9c88256c323fa9693bf",
+            "devstate:9df7ba4f32c5b4e140df71bb",
+            "devstate:3199ca1f384351d3df9bc9f8",
+            "devstate:211beee61299abc5243a51ef"
+          ],
+          "effect": "Follow a chosen revision into accepted prose and the next Chapter request. Keep ordinary development as a live rival.",
+          "object_id": "sensemaking-development-roadmap",
+          "previous_state": "stage:0d3b2ee4b08a6a03ce5157ab",
+          "producer": "development-strategy-review",
+          "reconsider_when": null,
+          "record_type": "forward_stage",
+          "sources": [
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/development-brief.md",
+              "quote": "Compare accepted text and the later request with the source and the writer's intention.",
+              "line": 15,
+              "sha256": "8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "No human or provider sessions ran.",
+              "line": 7,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "No independent human preference was collected.",
+              "line": 3,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "Only Lime selected the visible path automatically on immediate clipboard denial.",
+              "line": 20,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "The independent run found one choice, carried the requested change into the editable aim and preserved the working source.",
+              "line": 33,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            }
+          ],
+          "stage": "development-roadmap",
+          "standing": "active"
+        }
+      }
+    },
+    {
+      "id": "stage:711c624446f73743b2278eda",
+      "kind": "alternative",
+      "statement": "Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:674",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:7",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:3",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:20",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:33"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_to": "stage:49ac534d69081efa4a5a4404",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "consumes": [
+            "stage:49ac534d69081efa4a5a4404"
+          ],
+          "effect": "Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.",
+          "object_id": "development-path-cold-start-third-repository",
+          "previous_state": "stage:71c5e3d19b4e474d96c2a209",
+          "producer": "development-strategy-review / divergent-exploration",
+          "rationale": {
+            "comparison": "First compare Sensemaking product investments. Reopen a third target if both self-development and Auteur depend on prior project familiarity.",
+            "definition_fit": "It directly tests the Product Definition's claim to serve owners and coding agents in sustained work generally, not only the agent that built it. It challenges the framing that Auteur depth is the binding uncertainty.",
+            "intent_fit": "Tests transfer after the owner-selected internal comparison.",
+            "prerequisites": "Needs a commissioned third repository and a verified installed toolchain. A Skill tree match alone cannot establish record compatibility."
+          },
+          "reconsider_when": "When familiarity with both projects obscures whether a successor can work independently.",
+          "record_type": "forward_stage",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "Retain ordinary notes as a live comparator.",
+              "line": 24,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"setup-skills\")",
+              "line": 540,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"skill-compat\")",
+              "line": 674,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/development-brief.md",
+              "quote": "Compare accepted text and the later request with the source and the writer's intention.",
+              "line": 15,
+              "sha256": "8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "No human or provider sessions ran.",
+              "line": 7,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "No independent human preference was collected.",
+              "line": 3,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "Only Lime selected the visible path automatically on immediate clipboard denial.",
+              "line": 20,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "The independent run found one choice, carried the requested change into the editable aim and preserved the working source.",
+              "line": 33,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            }
+          ],
+          "stage": "development-roadmap",
+          "standing": "deferred"
+        }
+      }
+    },
+    {
+      "id": "stage:98747da00a639488f315bd35",
+      "kind": "alternative",
+      "statement": "Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/owner_brief.py:line:1",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:7",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:3",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:20",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:33"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_to": "stage:49ac534d69081efa4a5a4404",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "consumes": [
+            "stage:49ac534d69081efa4a5a4404"
+          ],
+          "effect": "Prioritizes the owner-experience lever over agent capability.",
+          "object_id": "development-path-owner-brief-in-use",
+          "previous_state": "stage:607dafaaa824036011818680",
+          "producer": "development-strategy-review / divergent-exploration",
+          "rationale": {
+            "comparison": "Collecting a rating during the planned matched trial can share context. Owner availability and time costs are unknown. Reopen a standalone track for recurring decision difficulty.",
+            "definition_fit": "It advances the design promise that an owner can see what was chosen and what would reopen it. It strains nothing in the definition but tests only the owner half of the beneficiary pair.",
+            "intent_fit": "It serves the owner intent that decisions stay visible and correctable in plain language. It respects the single controller and changes no authority.",
+            "prerequisites": "Verified in code: owner_brief.py renders deterministically from records and now includes rationale. There is no owner input path, so feedback must still flow through the agent. Risk: one owner is a single-subject observation."
+          },
+          "reconsider_when": "The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.",
+          "record_type": "forward_stage",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "Retain ordinary notes as a live comparator.",
+              "line": 24,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_architecture/owner_brief.py",
+              "quote": "Deterministic human-facing Owner Decision & Roadmap Brief.",
+              "line": 1,
+              "sha256": "86dcc5168d96fd326559b868885ab84c2684e51bd66bae0b33bacfa1a325abfb"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/development-brief.md",
+              "quote": "Compare accepted text and the later request with the source and the writer's intention.",
+              "line": 15,
+              "sha256": "8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "No human or provider sessions ran.",
+              "line": 7,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "No independent human preference was collected.",
+              "line": 3,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "Only Lime selected the visible path automatically on immediate clipboard denial.",
+              "line": 20,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "The independent run found one choice, carried the requested change into the editable aim and preserved the working source.",
+              "line": 33,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            }
+          ],
+          "stage": "development-roadmap",
+          "standing": "deferred"
+        }
+      }
+    },
+    {
+      "id": "stage:ce17558e8859e1e91ee4afdc",
+      "kind": "alternative",
+      "statement": "Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/cli.py:line:540",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_cli.py:line:173",
+        "git:84e1b0b33c78ba61b3127043568c784d27a48fce:src/sensemaking_skills/semantic_architecture/repository_bootstrap.py:line:1",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:7",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:3",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:20",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:33"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_to": "stage:49ac534d69081efa4a5a4404",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "consumes": [
+            "stage:49ac534d69081efa4a5a4404"
+          ],
+          "effect": "Treats adoption friction, not missing validation, as the bottleneck.",
+          "object_id": "development-path-one-command-adoption",
+          "previous_state": "stage:561accd948d000111fb4825c",
+          "producer": "development-strategy-review / divergent-exploration",
+          "rationale": {
+            "comparison": "It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show.",
+            "definition_fit": "It advances the integrated Skills-plus-store definition by making the store half cheap to adopt. It strains the definition's no-automatic-planner boundary if the command starts choosing stages.",
+            "intent_fit": "It serves stewardship without exhaustive per-task ceremony and makes external reuse cheaper. It does not change owner-ratified scope.",
+            "prerequisites": "Verified in code: setup-skills, knowledge-build and the read-only repository bootstrap are separate commands, and no single command chains them. Per the agent-authored Auteur evidence (not code), the friction there was version skew and broken links, both fixed in sensemaking-skills; setup length was not reported."
+          },
+          "reconsider_when": "A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.",
+          "record_type": "forward_stage",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "Retain ordinary notes as a live comparator.",
+              "line": 24,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/cli.py",
+              "quote": "@cli.command(name=\"setup-skills\")",
+              "line": 540,
+              "sha256": "59b3206a44d35781e4a098e4632e9221276eb6eadf795eb0b28577357cc1768d"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_cli.py",
+              "quote": "@semantic_group.command(name=\"knowledge-build\")",
+              "line": 173,
+              "sha256": "8bf5af3c067cc9cf9c35f7e656993274bc03412500133737d0a7b792e1b541cb"
+            },
+            {
+              "revision": "84e1b0b33c78ba61b3127043568c784d27a48fce",
+              "path": "src/sensemaking_skills/semantic_architecture/repository_bootstrap.py",
+              "quote": "Read-only, source-pinned repository orientation and structural knowledge.",
+              "line": 1,
+              "sha256": "62df690390d9899dabb976d9ebe61c5e14b00b4d25be6e7afeb4017b0bb21deb"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/development-brief.md",
+              "quote": "Compare accepted text and the later request with the source and the writer's intention.",
+              "line": 15,
+              "sha256": "8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "No human or provider sessions ran.",
+              "line": 7,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "No independent human preference was collected.",
+              "line": 3,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "Only Lime selected the visible path automatically on immediate clipboard denial.",
+              "line": 20,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "The independent run found one choice, carried the requested change into the editable aim and preserved the working source.",
+              "line": 33,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            }
+          ],
+          "stage": "development-roadmap",
+          "standing": "deferred"
+        }
+      }
+    },
+    {
+      "id": "stage:42f875dc779d6fe361a2df53",
+      "kind": "alternative",
+      "statement": "Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+        "file:.sensemaking/evidence/2026-12-18-continuity-system-operational.txt:line:11",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:7",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:3",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:20",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:33"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_to": "stage:49ac534d69081efa4a5a4404",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "consumes": [
+            "stage:49ac534d69081efa4a5a4404"
+          ],
+          "effect": "Would narrow the product to the first repository.",
+          "object_id": "development-roadmap-sensemaking-only",
+          "previous_state": "stage:9454befc353f3bbf56f33152",
+          "producer": "development-strategy-review",
+          "reconsider_when": "External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.",
+          "record_type": "forward_stage",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "Retain ordinary notes as a live comparator.",
+              "line": 24,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-18-continuity-system-operational.txt",
+              "quote": "Auteur as external target repository #2",
+              "line": 11,
+              "content_sha256": "2fd2cae0c2ac7fb5bc2f10a0c2f27c6a7caf024f3fc85ee0e7299b7c7219701f"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/development-brief.md",
+              "quote": "Compare accepted text and the later request with the source and the writer's intention.",
+              "line": 15,
+              "sha256": "8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "No human or provider sessions ran.",
+              "line": 7,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "No independent human preference was collected.",
+              "line": 3,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "Only Lime selected the visible path automatically on immediate clipboard denial.",
+              "line": 20,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "The independent run found one choice, carried the requested change into the editable aim and preserved the working source.",
+              "line": 33,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            }
+          ],
+          "stage": "development-roadmap",
+          "standing": "rejected"
+        }
+      }
+    },
+    {
+      "id": "stage:3c9885c50b591464216c5545",
+      "kind": "alternative",
+      "statement": "Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24",
+        "git:9ea27536b02ff340d5adb9cc54c8f08eb7f12924:skills/using-sensemaking/references/forward-logical-causal-v1.md:line:215",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:7",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:3",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:20",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:33"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_to": "stage:49ac534d69081efa4a5a4404",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "consumes": [
+            "stage:49ac534d69081efa4a5a4404"
+          ],
+          "effect": "Would have validated the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set; the owner chose to build the Adaptive Stage-Selection Skill Set first, so this ordering is not current.",
+          "object_id": "development-roadmap-adaptive-first",
+          "previous_state": "stage:0bc439d359e7e295ec7c05ae",
+          "producer": "development-strategy-review",
+          "reconsider_when": "If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.",
+          "record_type": "forward_stage",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-21-forward-decision-recovery.md",
+              "quote": "Retain ordinary notes as a live comparator.",
+              "line": 24,
+              "content_sha256": "9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4"
+            },
+            {
+              "revision": "9ea27536b02ff340d5adb9cc54c8f08eb7f12924",
+              "path": "skills/using-sensemaking/references/forward-logical-causal-v1.md",
+              "quote": "This v1 fixes the Forward order and the stage records.",
+              "line": 215,
+              "sha256": "5455912b806a917b0d6d747cc823d463e6292c31b2dcbe882486c9e0fca5c7c4"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/development-brief.md",
+              "quote": "Compare accepted text and the later request with the source and the writer's intention.",
+              "line": 15,
+              "sha256": "8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "No human or provider sessions ran.",
+              "line": 7,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "No independent human preference was collected.",
+              "line": 3,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "Only Lime selected the visible path automatically on immediate clipboard denial.",
+              "line": 20,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "The independent run found one choice, carried the requested change into the editable aim and preserved the working source.",
+              "line": 33,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            }
+          ],
+          "stage": "development-roadmap",
+          "standing": "rejected"
+        }
+      }
+    },
+    {
+      "id": "adaptive:3b9428bf2978844ad46e0e6e",
+      "kind": "decision",
+      "statement": "With authorized access to a willing author, verify whether a chosen creative constraint survives interruption in accepted prose and the following Chapter request, then test a changed premise. Keep both routes experimental.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:7",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:3",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-pair/README.md:line:20",
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/normal-use/auteur-trajectories/README.md:line:33"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_ref": null,
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "consumes": [
+            "stage:49ac534d69081efa4a5a4404",
+            "stage:67f247429e70360e619b2cbd",
+            "stage:8f05224c49d48db4e0167483",
+            "stage:f6f9d383846a5efdbab900c4",
+            "stage:98747da00a639488f315bd35",
+            "stage:ce17558e8859e1e91ee4afdc",
+            "stage:711c624446f73743b2278eda",
+            "stage:3c9885c50b591464216c5545",
+            "stage:42f875dc779d6fe361a2df53",
+            "stage:6ef176b16601d0f8baa749eb",
+            "stage:5b45dbe3cd43cae48b0749f3",
+            "stage:b867bb8867912cd1b9a92c02",
+            "stage:1a952acafa391b9cce67dbae",
+            "stage:62eba93665cb6872571337cb",
+            "stage:12e2a304571ff2938bf146ae",
+            "stage:ecd01a893e5b41da9ebdb350",
+            "stage:f0cc2d4bdfcb841ff2fbd808",
+            "stage:78132c3cf9c81eda05775186",
+            "intent:8c07a0ee4cd4150e7b4efdd6",
+            "devstate:6136a87738ec08d584074621"
+          ],
+          "diagnostics": {
+            "assumption_audit": [
+              {
+                "check": "assumption",
+                "evidence": "The two paths reached different editing decisions. Neither proved an accepted creative consequence.",
+                "status": "unverified",
+                "subject": "stage:49ac534d69081efa4a5a4404"
+              },
+              {
+                "check": "assumption",
+                "evidence": "The served application exposed the handoff boundary. No separate runtime was needed.",
+                "status": "held",
+                "subject": "stage:67f247429e70360e619b2cbd"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Ordinary practice recovered reversals and offered the stronger local fallback. Richer support still needs a demonstrated gain.",
+                "status": "held",
+                "subject": "stage:8f05224c49d48db4e0167483"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Both successors extended prior work. Independent author benefit remains unverified.",
+                "status": "unverified",
+                "subject": "stage:f6f9d383846a5efdbab900c4"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A living brief now exists. No owner assessment of its effect on decisions was collected.",
+                "status": "unverified",
+                "subject": "stage:98747da00a639488f315bd35"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The fixed-feature setup was compatible. No setup abandonment was reported.",
+                "status": "held",
+                "subject": "stage:ce17558e8859e1e91ee4afdc"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Both arms had repository evidence. Independence on a third target remains untested.",
+                "status": "unverified",
+                "subject": "stage:711c624446f73743b2278eda"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The later commission exercised independent trajectories without requiring a return to Forward validation first.",
+                "status": "held",
+                "subject": "stage:3c9885c50b591464216c5545"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Auteur supported both comparisons. The record shows no withdrawal from external use.",
+                "status": "held",
+                "subject": "stage:42f875dc779d6fe361a2df53"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.",
+                "status": "held",
+                "subject": "stage:6ef176b16601d0f8baa749eb"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The CLI was available. Its relative cost on small targets remains unknown.",
+                "status": "unverified",
+                "subject": "stage:5b45dbe3cd43cae48b0749f3"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Separate experimental checkouts do not establish a requirement for separate stage stores.",
+                "status": "held",
+                "subject": "stage:b867bb8867912cd1b9a92c02"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The creative activity remains a test of software development in Auteur.",
+                "status": "held",
+                "subject": "stage:1a952acafa391b9cce67dbae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Neither comparison observed independent adoption of the store alone.",
+                "status": "unverified",
+                "subject": "stage:62eba93665cb6872571337cb"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A detailed brief was commissioned alongside agent work. Owner use frequency is unknown.",
+                "status": "unverified",
+                "subject": "stage:12e2a304571ff2938bf146ae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The comparison bundled method and record access. Their separate effects on adoption remain unknown.",
+                "status": "unverified",
+                "subject": "stage:ecd01a893e5b41da9ebdb350"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.",
+                "status": "held",
+                "subject": "stage:f0cc2d4bdfcb841ff2fbd808"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The second agents inherited work from a previous cycle, making continuity material.",
+                "status": "held",
+                "subject": "stage:78132c3cf9c81eda05775186"
+              }
+            ],
+            "competing_moves": [
+              {
+                "disposition": "execute",
+                "target": "verification",
+                "move": "With authorized access to a willing author, verify whether a chosen creative constraint survives interruption in accepted prose and the following Chapter request, then test a changed premise. Keep both routes experimental.",
+                "rationale": {
+                  "intent_fit": "Exercises generative judgment through a consequential creative decision.",
+                  "definition_fit": "A successor develops a prior choice by using its actual output.",
+                  "prerequisites": "The synthetic handoff reached an editable aim. Accepted work needs author access, consent and an isolated copy.",
+                  "comparison": "Ordinary work recovered reversals. The unresolved question is whether the chosen change survives into writing and remains open to revision."
+                }
+              },
+              {
+                "disposition": "reconsider-alternative",
+                "target": "development-roadmap",
+                "move": "Prioritize ordinary development for the next cross-cycle commission.",
+                "rationale": {
+                  "intent_fit": "Keeps the author in control at low overhead.",
+                  "definition_fit": "Tests how far native product evidence can support sustained work.",
+                  "prerequisites": "The ordinary successor reopened a stale plan. A fair outcome comparison still needs matched conditions and an author.",
+                  "comparison": "Prefer ordinary practice where it preserves intent with equal results and less effort. Its ledger success alone cannot decide a prose question."
+                }
+              }
+            ],
+            "guardrail": {
+              "condition": "Access is unavailable, the author rejects both realizations, either route silently changes canon, or the receiving check finishes.",
+              "response": "Stop without adoption. Preserve the source. If context repeatedly disappears, locate the loss. If both routes preserve it without creative benefit, revisit the goal. Record missing human evidence explicitly."
+            },
+            "outcome_evidence": {
+              "code_verification": "Served checks reached the editable aim and stale-plan comparison. Neither establishes preservation in accepted prose.",
+              "real_outcome_data": "No independent author judgment or sustained creative outcome was collected in either comparison.",
+              "real_outcome_observations": 0
+            },
+            "reality_check": {
+              "verdict": "mixed",
+              "evidence": [
+                "The fixed task exposed stale guidance on both paths. Ordinary notes remain credible for local work.",
+                "Both independent trajectories developed inherited work. Ordinary practice recovered reversals and Sensemaking carried a synthetic warning into an editable aim."
+              ]
+            }
+          },
+          "disposition": "execute",
+          "effect": "Check the consequence for the writer before recommending adoption. Without access, leave human value open.",
+          "object_id": "next-warranted-responsibility",
+          "previous_state": "adaptive:4c7cf3d5682f8bb5499a9c29",
+          "producer": "using-sensemaking",
+          "rationale": {
+            "intent_fit": "Exercises generative judgment through a consequential creative decision.",
+            "definition_fit": "A successor develops a prior choice by using its actual output.",
+            "prerequisites": "The synthetic handoff reached an editable aim. Accepted work needs author access, consent and an isolated copy.",
+            "comparison": "Ordinary work recovered reversals. The unresolved question is whether the chosen change survives into writing and remains open to revision."
+          },
+          "reconsider_when": "Access is unavailable, the author rejects both realizations, either route silently changes canon, or the receiving check finishes.",
+          "record_type": "adaptive_selection",
+          "sources": [
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/development-brief.md",
+              "quote": "Compare accepted text and the later request with the source and the writer's intention.",
+              "line": 15,
+              "sha256": "8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "No human or provider sessions ran.",
+              "line": 7,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "No independent human preference was collected.",
+              "line": 3,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-pair/README.md",
+              "quote": "Only Lime selected the visible path automatically on immediate clipboard denial.",
+              "line": 20,
+              "sha256": "31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174"
+            },
+            {
+              "revision": "c9b993680bebcfa056869cb97d6076df32a3857f",
+              "path": "docs/normal-use/auteur-trajectories/README.md",
+              "quote": "The independent run found one choice, carried the requested change into the editable aim and preserved the working source.",
+              "line": 33,
+              "sha256": "e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca"
+            }
+          ],
+          "standing": "selected",
+          "target": "verification"
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:e7a367cc38d86d803a9627a7",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "references",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:3e0ac70f8a206ad2744aceea",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "references",
+      "object": "devstate:cd5b40ddc7b27f2572c12521",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:ba74de5f55d955c9223a8da4",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "references",
+      "object": "devstate:e57e1a5b2963fc96a473795b",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:ffa93aae433b1010cb72ddab",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "references",
+      "object": "devstate:8abbcd8b42de3e85854c08ad",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:843d33019128a6654bcca4b8",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "references",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:0a8a932429a84889e6c596e1",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "references",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:019b3867850691f31bddf01f",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "references",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:606d2f32b9414494376da242",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "references",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:645f2038f32c85d888f3e36f",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "references",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:6b05a6ead0d50dd7c0def328",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "references",
+      "object": "devstate:9df7ba4f32c5b4e140df71bb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:88ee50f9238184020f5e86a4",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "references",
+      "object": "devstate:3199ca1f384351d3df9bc9f8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:a5a4ce770925038e892cee0c",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "references",
+      "object": "devstate:211beee61299abc5243a51ef",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:7a8c79b0126355b626ad5e5d",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "derived_from",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:22553f1e3e6a2f72a436e5c4",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "derived_from",
+      "object": "devstate:cd5b40ddc7b27f2572c12521",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:2d5763022ef25b0448ed34ec",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "derived_from",
+      "object": "devstate:e57e1a5b2963fc96a473795b",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:ea4be831ed4a2eab7088e167",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "derived_from",
+      "object": "devstate:8abbcd8b42de3e85854c08ad",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:3a6383f19089d3b5c9179eb3",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "derived_from",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:42626b1ea2c9729141d5de7d",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "derived_from",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:fa74db24d2ecf785ffc46cdf",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "derived_from",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:27af3c4ca8f3a7bf9e00856e",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "derived_from",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:0b92b3840158b6d418cb81fe",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "derived_from",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:1b05bede2d265c9c348c879e",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "derived_from",
+      "object": "devstate:9df7ba4f32c5b4e140df71bb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:14486694e6c93270523ac2e2",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "derived_from",
+      "object": "devstate:3199ca1f384351d3df9bc9f8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:9758604e1c35daea01ce5dca",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "derived_from",
+      "object": "devstate:211beee61299abc5243a51ef",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:c6c5f6f6acdabbbb57daad13",
+      "subject": "stage:49ac534d69081efa4a5a4404",
+      "predicate": "supersedes",
+      "object": "stage:0d3b2ee4b08a6a03ce5157ab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:ae4e2ed024e5a65e54f5972b",
+      "subject": "stage:711c624446f73743b2278eda",
+      "predicate": "references",
+      "object": "stage:49ac534d69081efa4a5a4404",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:b72d1a17fd3569caee2dbde6",
+      "subject": "stage:711c624446f73743b2278eda",
+      "predicate": "derived_from",
+      "object": "stage:49ac534d69081efa4a5a4404",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:1065425872c45bb364ae84e7",
+      "subject": "stage:711c624446f73743b2278eda",
+      "predicate": "supersedes",
+      "object": "stage:71c5e3d19b4e474d96c2a209",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:e1c80b430e42b86ea8cc5940",
+      "subject": "stage:98747da00a639488f315bd35",
+      "predicate": "references",
+      "object": "stage:49ac534d69081efa4a5a4404",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:978071adb08549c4a85f9634",
+      "subject": "stage:98747da00a639488f315bd35",
+      "predicate": "derived_from",
+      "object": "stage:49ac534d69081efa4a5a4404",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:ab669abc82e211486414bf15",
+      "subject": "stage:98747da00a639488f315bd35",
+      "predicate": "supersedes",
+      "object": "stage:607dafaaa824036011818680",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:6ecfac0caae9c833c7cbca64",
+      "subject": "stage:ce17558e8859e1e91ee4afdc",
+      "predicate": "references",
+      "object": "stage:49ac534d69081efa4a5a4404",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:5b9bdd3a28f8f64203c426f3",
+      "subject": "stage:ce17558e8859e1e91ee4afdc",
+      "predicate": "derived_from",
+      "object": "stage:49ac534d69081efa4a5a4404",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:5427eafaa54c7a234a7f825b",
+      "subject": "stage:ce17558e8859e1e91ee4afdc",
+      "predicate": "supersedes",
+      "object": "stage:561accd948d000111fb4825c",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:d14a189414bb43180262f175",
+      "subject": "stage:42f875dc779d6fe361a2df53",
+      "predicate": "references",
+      "object": "stage:49ac534d69081efa4a5a4404",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:45946befeaf6291860831718",
+      "subject": "stage:42f875dc779d6fe361a2df53",
+      "predicate": "derived_from",
+      "object": "stage:49ac534d69081efa4a5a4404",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:2418a5337fd3a57b4b34c77b",
+      "subject": "stage:42f875dc779d6fe361a2df53",
+      "predicate": "supersedes",
+      "object": "stage:9454befc353f3bbf56f33152",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:0c682dac97d60a6da249db28",
+      "subject": "stage:3c9885c50b591464216c5545",
+      "predicate": "references",
+      "object": "stage:49ac534d69081efa4a5a4404",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:36ef385802a423d51f2aa9eb",
+      "subject": "stage:3c9885c50b591464216c5545",
+      "predicate": "derived_from",
+      "object": "stage:49ac534d69081efa4a5a4404",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:ff5d8ef7ca0777563b25a96a",
+      "subject": "stage:3c9885c50b591464216c5545",
+      "predicate": "supersedes",
+      "object": "stage:0bc439d359e7e295ec7c05ae",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-21-forward-decision-recovery.md:line:24"
+      ]
+    },
+    {
+      "id": "continuity-edge:5cb5a4f033f25dc2b7c20cb9",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:49ac534d69081efa4a5a4404",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:f123e161a2a8e017bb746273",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:37adad43873baf64142e37e9",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:8f05224c49d48db4e0167483",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:88c0869eb7b10431d04aceca",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:420d2f32b7aa473c270cc2c9",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:98747da00a639488f315bd35",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:1e2c40e0a53e65d587b860b5",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:ce17558e8859e1e91ee4afdc",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:aea0387cee041c2072e110c4",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:711c624446f73743b2278eda",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:50d353c0703f52da41e85be2",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:3c9885c50b591464216c5545",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:abf88826312b3c4cf0cad76f",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:42f875dc779d6fe361a2df53",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:9b01b8ecdf99dd62f3248b3e",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:6ef176b16601d0f8baa749eb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:4de0c95e1a2e23ed162bf8c7",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:5b45dbe3cd43cae48b0749f3",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:9f6befcc3ff7eae379aabca3",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:b867bb8867912cd1b9a92c02",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:8f8b03cbf220b2962641551f",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:1a952acafa391b9cce67dbae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:1a066c41e395d83b3bb4ef4b",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:62eba93665cb6872571337cb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:4e42428dc8774df5335db0de",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:12e2a304571ff2938bf146ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:fdbc1d5b75dd400c806c2908",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:ecd01a893e5b41da9ebdb350",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:b25a15ee9821601c81394a2c",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:f0cc2d4bdfcb841ff2fbd808",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:74ef2fdd5c0f58fd6a2975d0",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "stage:78132c3cf9c81eda05775186",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:03cba3716dbc082654261e56",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "intent:8c07a0ee4cd4150e7b4efdd6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:633bbd722da9a88af2eb6590",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "references",
+      "object": "devstate:6136a87738ec08d584074621",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    },
+    {
+      "id": "continuity-edge:8b0b2ceca75a12cf736fed68",
+      "subject": "adaptive:3b9428bf2978844ad46e0e6e",
+      "predicate": "supersedes",
+      "object": "adaptive:4c7cf3d5682f8bb5499a9c29",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:c9b993680bebcfa056869cb97d6076df32a3857f:docs/development-brief.md:line:15"
+      ]
+    }
+  ]
+}

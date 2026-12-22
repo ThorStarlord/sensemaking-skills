@@ -49,9 +49,37 @@ def replay(repo, repository, before_db, before_ref, after_db, after_ref, handoff
     old = render_owner_brief(prior)
     new = render_owner_brief(latest)
     if handoff_only:
+        transfer = handoff(prior, latest)
+        changes = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(repo), "diff", "--no-ext-diff",
+             "--no-renames", "--name-only", "-z", before_ref, after_ref, "--",
+             "docs/development-brief.md", "docs/normal-use", ".sensemaking/evidence"],
+            capture_output=True, timeout=30,
+        )
+        if changes.returncode:
+            raise ValueError("could not compare committed evidence")
+        changed = [path.decode("utf-8", "replace") for path in changes.stdout.split(b"\0") if path]
+        transfer["evidence_changes"] = {
+            "count": len(changed), "paths": changed[:30], "truncated": len(changed) > 30,
+            "scope": "Committed living brief, docs/normal-use and .sensemaking/evidence only",
+        }
+        retained = set(prior["continuity"]["current_ids"])
+        for move in transfer.get("moves", []):
+            if changed and move["id"] not in retained:
+                move["evidence_review"] = (
+                    "Selection and evidence both changed. Check their order and relevance "
+                    "before reuse. Endpoint comparison does not establish which came first."
+                )
+                move["status"] = "reassess_before_reuse"
+            elif changed:
+                move["status"] = "reassess_before_reuse"
+                move["evidence_review"] = (
+                    "Selection retained across changed evidence. Check the reconsideration "
+                    "condition against the changed files. Relevance and completion are unverified."
+                )
         return {"action_authorized": False, "before": before_ref, "after": after_ref,
                 "repository": repository, "record_matches_replay": published == new,
-                "handoff": handoff(prior, latest)}
+                "handoff": transfer}
     return {
         "repository": repository, "before": before_ref, "after": after_ref,
         "historical_record_vs_replay": _difference(recorded, old),

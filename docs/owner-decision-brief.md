@@ -12,18 +12,16 @@ development brief and subsequent evidence before acting.
 
 **What to decide next**
 
-- **Recorded recommendation:** Next, compare an uncoached Sensemaking agent with an ordinary decision-notes agent on one Auteur feature, rated by the owner. Do not run it until the owner approves the plan.
-- **Recorded reason:** Internal comparisons kept tying and cannot test transfer. More self-development would not supply the missing owner rating.
+- **Recorded recommendation:** With authorized access to a willing author, verify whether a chosen creative constraint survives interruption in accepted prose and the following Chapter request, then test a changed premise. Keep both routes experimental.
+- **Recorded reason:** Ordinary work recovered reversals. The unresolved question is whether the chosen change survives into writing and remains open to revision.
 - **Outcome observations recorded:** 0
 - **Immediate alternatives compared for this decision**
-  - Keep comparing sustained Sensemaking self-development and build the next internal improvement first.
-  - Stop adding fields and consolidate the continuity profile into a versioned schema first.
-  - Move the cold start to a third unfamiliar repository before more Auteur features.
-- **Stop when:** The owner cannot clearly prefer the Sensemaking result, or the single pair reaches its approved cost limit.
-- **Then:** Record the result and stop. Do not rerun the comparison to obtain a win, and ask the owner what should come next.
-- **Reconsider when:** The owner declines the plan or cannot rate the results, or the single comparison finishes.
-- **Limit:** Records an owner priority. It does not authorize the run and predicts no result. One pair cannot establish a general advantage.
-- **First cited source:** .sensemaking/evidence/2026-12-22-owner-decisions.md line 7
+  - Prioritize ordinary development for the next cross-cycle commission.
+- **Stop when:** Access is unavailable, the author rejects both realizations, either route silently changes canon, or the receiving check finishes.
+- **Then:** Stop without adoption. Preserve the source. If context repeatedly disappears, locate the loss. If both routes preserve it without creative benefit, revisit the goal. Record missing human evidence explicitly.
+- **Reconsider when:** Access is unavailable, the author rejects both realizations, either route silently changes canon, or the receiving check finishes.
+- **Limit:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
+- **First cited source:** docs/development-brief.md line 15 at c9b993680bebcfa056869cb97d6076df32a3857f
 
 Section 2 also compares longer-term roadmap options. See section 4 for objections and section 5 for evidence.
 
@@ -223,89 +221,87 @@ For every decision fork: the chosen option, then every option that was set aside
 
 **Chosen: Sensemaking development roadmap**
 
-- **What it is:** Develop Sensemaking through competing sustained product trajectories. Compare what survives interruption and a changed premise. Preserve Auteur for external transfer.
-- **What you gain:** Repeat on a different live investment with comparable budgets and measure completion, reversals and assistance. Keep Auteur as a transfer check.
-- **What it leaves unproven:** One short paired self-development exercise. No independent owner benefit or lasting advantage established.
+- **What it is:** Develop an agent’s ability to originate competing ways to honor a creative constraint, carry the author’s choice into later work and revise it when the premise changes. Judge the result in use across cycles.
+- **What you gain:** Follow a chosen revision into accepted prose and the next Chapter request. Keep ordinary development as a live rival.
+- **What it leaves unproven:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 
-<sub>Traceable record: `stage:0d3b2ee4b08a6a03ce5157ab` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:49ac534d69081efa4a5a4404` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path cold start third repository**
 
 - **What it is:** Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
 - **What it would give you:** Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.
-- **Current standing:** One short paired self-development exercise. No independent owner benefit or lasting advantage established.
+- **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Fit with owner intent:** Tests transfer after the owner-selected internal comparison.
 - **Fit with the Product Definition:** It directly tests the Product Definition's claim to serve owners and coding agents in sustained work generally, not only the agent that built it. It challenges the framing that Auteur depth is the binding uncertainty.
 - **Verified codebase prerequisites and risks:** Needs a commissioned third repository and a verified installed toolchain. A Skill tree match alone cannot establish record compatibility.
 - **Why it lost:** First compare Sensemaking product investments. Reopen a third target if both self-development and Auteur depend on prior project familiarity.
 - **Revisit when:** When familiarity with both projects obscures whether a successor can work independently.
 
-<sub>Traceable record: `stage:71c5e3d19b4e474d96c2a209` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:711c624446f73743b2278eda` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path one command adoption**
 
 - **What it is:** Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
 - **What it would give you:** Treats adoption friction, not missing validation, as the bottleneck.
-- **Current standing:** One short paired self-development exercise. No independent owner benefit or lasting advantage established.
+- **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Fit with owner intent:** It serves stewardship without exhaustive per-task ceremony and makes external reuse cheaper. It does not change owner-ratified scope.
 - **Fit with the Product Definition:** It advances the integrated Skills-plus-store definition by making the store half cheap to adopt. It strains the definition's no-automatic-planner boundary if the command starts choosing stages.
 - **Verified codebase prerequisites and risks:** Verified in code: setup-skills, knowledge-build and the read-only repository bootstrap are separate commands, and no single command chains them. Per the agent-authored Auteur evidence (not code), the friction there was version skew and broken links, both fixed in sensemaking-skills; setup length was not reported.
 - **Why it lost:** It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show.
 - **Revisit when:** A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
 
-<sub>Traceable record: `stage:561accd948d000111fb4825c` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:ce17558e8859e1e91ee4afdc` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path owner brief in use**
 
 - **What it is:** Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
 - **What it would give you:** Prioritizes the owner-experience lever over agent capability.
-- **Current standing:** One short paired self-development exercise. No independent owner benefit or lasting advantage established.
+- **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Fit with owner intent:** It serves the owner intent that decisions stay visible and correctable in plain language. It respects the single controller and changes no authority.
 - **Fit with the Product Definition:** It advances the design promise that an owner can see what was chosen and what would reopen it. It strains nothing in the definition but tests only the owner half of the beneficiary pair.
 - **Verified codebase prerequisites and risks:** Verified in code: owner\_brief.py renders deterministically from records and now includes rationale. There is no owner input path, so feedback must still flow through the agent. Risk: one owner is a single-subject observation.
 - **Why it lost:** Collecting a rating during the planned matched trial can share context. Owner availability and time costs are unknown. Reopen a standalone track for recurring decision difficulty.
 - **Revisit when:** The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
 
-<sub>Traceable record: `stage:607dafaaa824036011818680` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:98747da00a639488f315bd35` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap adaptive first**
 
 - **What it is:** Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
 - **What it would give you:** Would have validated the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set; the owner chose to build the Adaptive Stage-Selection Skill Set first, so this ordering is not current.
-- **Current standing:** One short paired self-development exercise. No independent owner benefit or lasting advantage established.
+- **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
 
-<sub>Traceable record: `stage:0bc439d359e7e295ec7c05ae` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:3c9885c50b591464216c5545` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap sensemaking only**
 
 - **What it is:** Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
 - **What it would give you:** Would narrow the product to the first repository.
-- **Current standing:** One short paired self-development exercise. No independent owner benefit or lasting advantage established.
+- **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
-<sub>Traceable record: `stage:9454befc353f3bbf56f33152` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:42f875dc779d6fe361a2df53` (identity only; read the text above).</sub>
 
 ### Adaptive stage selection - what to do next
 
 **Chosen: carry out construction or verification work (target: verification)**
 
-- **Reasoning:** Next, compare an uncoached Sensemaking agent with an ordinary decision-notes agent on one Auteur feature, rated by the owner. Do not run it until the owner approves the plan.
-- **What it does:** Makes one owner-rated Auteur comparison the next responsibility and authorizes planning only.
-- **Other move considered:** Keep comparing sustained Sensemaking self-development and build the next internal improvement first.
-- **Other move considered:** Stop adding fields and consolidate the continuity profile into a versioned schema first.
-- **Other move considered:** Move the cold start to a third unfamiliar repository before more Auteur features.
-- **Revisit when:** The owner declines the plan or cannot rate the results, or the single comparison finishes.
+- **Reasoning:** With authorized access to a willing author, verify whether a chosen creative constraint survives interruption in accepted prose and the following Chapter request, then test a changed premise. Keep both routes experimental.
+- **What it does:** Check the consequence for the writer before recommending adoption. Without access, leave human value open.
+- **Other move considered:** Prioritize ordinary development for the next cross-cycle commission.
+- **Revisit when:** Access is unavailable, the author rejects both realizations, either route silently changes canon, or the receiving check finishes.
 
-<sub>Traceable record: `adaptive:4c7cf3d5682f8bb5499a9c29` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:3b9428bf2978844ad46e0e6e` (identity only; read the text above).</sub>
 
 ## 3. Final development roadmap (Stage 5)
 
-- **Next milestone:** Develop Sensemaking through competing sustained product trajectories. Compare what survives interruption and a changed premise. Preserve Auteur for external transfer.
-- **What it unlocks:** Repeat on a different live investment with comparable budgets and measure completion, reversals and assistance. Keep Auteur as a transfer check.
+- **Next milestone:** Develop an agent’s ability to originate competing ways to honor a creative constraint, carry the author’s choice into later work and revise it when the premise changes. Judge the result in use across cycles.
+- **What it unlocks:** Follow a chosen revision into accepted prose and the next Chapter request. Keep ordinary development as a live rival.
 - **Depends on:** Sensemaking product architecture
 - **Explicit non-goals:**
-  - One short paired self-development exercise. No independent owner benefit or lasting advantage established.
+  - Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
   - Not: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
   - Not: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
   - Not: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
@@ -326,92 +322,79 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Downstream build and verification results recorded against this roadmap:**
   - None yet. Success has not been demonstrated on the milestone itself.
 
-<sub>Traceable record: `stage:0d3b2ee4b08a6a03ce5157ab` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:49ac534d69081efa4a5a4404` (identity only; read the text above).</sub>
 
 ### Multi-horizon completion roadmap
 
 **Horizon 1 - immediate core**
 
-- Outcome: A successor finishes a changed Sensemaking product investment after interruption and the resulting decision survives a fresh challenge.
+- Outcome: An author can recognize the intended uncertainty in accepted work after a pause and revise it when new evidence arrives.
 - Steps:
-  1. Compare independent product constructions on Sensemaking from a matched base. Preserve the first attempt and its displaced rival.
-  2. Change a decision premise and give successors the unfinished responsibility. Verify the operational consequence and revise the originating decision.
-  3. Repeat on a different live investment with comparable budgets and measure completion, reversals and assistance. Keep Auteur as a transfer check.
-- How it builds toward completion: Use an external workflow to test whether the learning travels beyond the originating repository.
+  1. Build two genuinely different revisions that preserve uncertainty, for example by withholding a fact or by showing conflicting testimony. Keep the source and the rejected possibility available.
+  2. With a willing author in an authorized copy, interrupt and resume the choice. Compare accepted prose and the next request with the author’s intent.
+  3. Change the evidence behind the choice and have a successor use the result. Check what should change and what must stay true.
+- How it builds toward completion: Separate the creative consequence from the mechanics of moving a suggestion.
 
 **Horizon 2 - empirical adequacy and user validation**
 
-- Outcome: Real outcome evidence: an agent without Sensemaking history completes Stage 1-5 and an Adaptive selection from the installed Skills alone, and the owner rates whether the brief made a decision faster or better.
+- Outcome: Independent successors can explain which intervention changed later work and at what cost.
 - Steps:
-  1. Compare fresh starts with the same feature, revision and evidence budget. Give one the installed workflow and another a short decision log with Git history.
-  2. Present recommendations without arm labels. Record owner rating and corrections, then compare successor choices under unchanged and changed premises, including total upkeep.
-  3. If the simpler note matches accuracy at lower cost, prefer it for similar work. If evidence is missing keep usefulness open. Repeat independently before broader claims.
-- How it builds toward completion: Replaces code-only verification with outcome data, which is what decides whether the product is usable by anyone but its builders.
+  1. Enter broader comparison only after observing an author judge the accepted work and its continuation. If unavailable, retain the experimental standing.
+  2. Use ordinary notes, story evidence and repository history to construct alternatives under the same constraint and budget.
+  3. Let a fresh agent resume after the same evidence change. Compare accepted work, lost intent, author corrections and effort.
+  4. Repeat on another authorized task before attributing a general benefit.
+- How it builds toward completion: Identify when the integrated Skills and store earn their upkeep in real projects.
 
 **Completion horizon - a genuinely complete, usable product**
 
 - Outcome: Owners and coding agents on unrelated repositories install the Skills, get a usable Forward and Adaptive chain and an owner brief that improves their decisions, without maintainer help, on a stable versioned record schema. A fresh successor must finish a changed feature after a pause, compare a credible alternative and demonstrate the preserved obligation.
 - Steps:
-  1. Consolidate only if observed record complexity warrants it. Test migration of existing packs before depending on it.
-  2. Close release qualification for 1.0 with outcome evidence from at least two independent repositories.
+  1. Verify that an unfamiliar team can generate alternatives, carry a chosen change through real use and correct it when an assumption fails.
+  2. Consolidate only if observed record complexity warrants it. Test migration of existing packs before depending on it.
+  3. Close release qualification for 1.0 with outcome evidence from at least two independent repositories.
 - How it builds toward completion: This is the complete, usable product the Product Definition promises: integrated Skills and store that serve sustained software work.
 
 #### Trajectories to completion compared
 
-**Selected: self-development**
+**Selected: creative-continuity**
 
 - Steps:
-  1. Compare independent product constructions on Sensemaking from a matched base. Preserve the first attempt and its displaced rival.
-  2. Change a decision premise and give successors the unfinished responsibility. Verify the operational consequence and revise the originating decision.
-  3. Repeat on a different live investment with comparable budgets and measure completion, reversals and assistance. Keep Auteur as a transfer check.
-- Fit with owner intent: The owner made self-development the principal comparative experiment.
-- Fit with the Product Definition: Tests whether a successor can originate and finish a better intervention.
-- Verified codebase prerequisites and risks: Preserve both first attempts, a fixed base, independent successors and the displaced external alternative.
-- Why it wins: Defer the external Auteur cold start because it tests transfer before we know whether either path changes a strategic choice. A product mission allows different ends and means.
-- Throwaway-adapter / hard-gains risk: Local tooling can overfit the current knowledge layout.
-- What gets harder in Horizons 2-3 if taken now: Deferral delays independent evidence from external users.
-- Condition that forces pivoting to the foundational refactor: Move to external comparison if the same local opportunity dominates despite changed goals.
+  1. Build two genuinely different revisions that preserve uncertainty, for example by withholding a fact or by showing conflicting testimony. Keep the source and the rejected possibility available.
+  2. With a willing author in an authorized copy, interrupt and resume the choice. Compare accepted prose and the next request with the author’s intent.
+  3. Change the evidence behind the choice and have a successor use the result. Check what should change and what must stay true.
+- Fit with owner intent: Exercises generative judgment through a consequential creative decision.
+- Fit with the Product Definition: A successor develops a prior choice by using its actual output.
+- Verified codebase prerequisites and risks: The synthetic handoff reached an editable aim. Accepted work needs author access, consent and an isolated copy.
+- Why it wins: Ordinary work recovered reversals. The unresolved question is whether the chosen change survives into writing and remains open to revision.
+- Throwaway-adapter / hard-gains risk: A Chapter-specific warning could hard-code one route to revision.
+- What gets harder in Horizons 2-3 if taken now: Coupling the method to a particular editor could impede transfer.
+- Condition that forces pivoting to the foundational refactor: If the warning survives but the intended ambiguity disappears, revisit the creative alternatives before adding controls.
 
-**Not selected: auteur-depth-then-refactor**
-
-- Steps:
-  1. Keep running Auteur feature cycles with system-aware agents.
-  2. Fix each friction item in sensemaking-skills as it appears.
-  3. Plan a schema refactor after several more cycles.
-- Fit with owner intent: Continues the owner's selected Auteur pivot and its existing state, so each cycle is cheap.
-- Fit with the Product Definition: Exercises the full chain on a real external repository across several features.
-- Verified codebase prerequisites and risks: The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt.
-- Why it lost: Lost because every recorded friction item so far was a tooling defect (C2) and the agents already know the system (C5), so more depth adds robustness but not outcome evidence.
-- Throwaway-adapter / hard-gains risk: Further profile exceptions could compound debt. Installation link and compatibility fixes occurred outside the profile, so inspect each failure before counting it as schema pressure.
-- What gets harder in Horizons 2-3 if taken now: Horizon 2 and completion get harder: the schema grows unversioned, and a cold-start agent faces more fields to learn.
-- Condition that forces pivoting to the foundational refactor: Pivot to the foundational refactor when a cycle needs a second new optional field on the continuity profile or a third special case in handoff validation.
-
-**Not selected: schema-seam-first**
+**Not selected: ordinary-development**
 
 - Steps:
-  1. Consolidate the continuity profile into a versioned record schema with explicit migration.
-  2. Re-render Auteur and this repository on the new schema.
-  3. Then run outcome trials.
-- Fit with owner intent: Protects long-term author control and portability by stabilizing the record contract before wider use.
-- Fit with the Product Definition: Strengthens the store half of the integrated product so projections stay reliable across repositories.
-- Verified codebase prerequisites and risks: Requires representative older packs and a reversible migration exercise. Feasibility remains unverified.
-- Why it lost: Lost because without outcome evidence the consolidation would guess which fields carry decisions; it is the named pivot when complexity blocks a trial.
-- Throwaway-adapter / hard-gains risk: Low adapter debt, but high risk of a premature abstraction designed without observed use.
-- What gets harder in Horizons 2-3 if taken now: Spends Horizon 1 on internals, so Horizon 2 evidence arrives at least one cycle later.
-- Condition that forces pivoting to the foundational refactor: Adopt it when trial evidence shows record-shape complexity, not guidance, blocks a cold-start agent.
+  1. Use ordinary notes, story evidence and repository history to construct alternatives under the same constraint and budget.
+  2. Let a fresh agent resume after the same evidence change. Compare accepted work, lost intent, author corrections and effort.
+- Fit with owner intent: Keeps the author in control at low overhead.
+- Fit with the Product Definition: Tests how far native product evidence can support sustained work.
+- Verified codebase prerequisites and risks: The ordinary successor reopened a stale plan. A fair outcome comparison still needs matched conditions and an author.
+- Why it lost: Prefer ordinary practice where it preserves intent with equal results and less effort. Its ledger success alone cannot decide a prose question.
+- Throwaway-adapter / hard-gains risk: A bespoke decision note for every turn could become a parallel store.
+- What gets harder in Horizons 2-3 if taken now: Implicit choices may be costly to recover after repeated interruptions.
+- Condition that forces pivoting to the foundational refactor: Reopen richer support if authors repeatedly reconstruct the same missing constraint.
 
 ### The #1 recommendation right now
 
-- **Recommendation:** Next, compare an uncoached Sensemaking agent with an ordinary decision-notes agent on one Auteur feature, rated by the owner. Do not run it until the owner approves the plan.
-- **Why it serves owner intent:** The owner chose the Auteur comparison as the next step on December 22, limited to one feature.
-- **How it advances the Product Definition:** Tests whether the integrated product helps a newcomer more than plain notes on real external work.
-- **What the codebase requires first, and the risks:** The owner must approve the feature, plain-notes rival, rating questions and cost limit before anything runs.
-- **Why it beats the other paths:** Internal comparisons kept tying and cannot test transfer. More self-development would not supply the missing owner rating.
-- **What would change this recommendation:** The owner declines the plan or cannot rate the results, or the single comparison finishes.
+- **Recommendation:** With authorized access to a willing author, verify whether a chosen creative constraint survives interruption in accepted prose and the following Chapter request, then test a changed premise. Keep both routes experimental.
+- **Why it serves owner intent:** Exercises generative judgment through a consequential creative decision.
+- **How it advances the Product Definition:** A successor develops a prior choice by using its actual output.
+- **What the codebase requires first, and the risks:** The synthetic handoff reached an editable aim. Accepted work needs author access, consent and an isolated copy.
+- **Why it beats the other paths:** Ordinary work recovered reversals. The unresolved question is whether the chosen change survives into writing and remains open to revision.
+- **What would change this recommendation:** Access is unavailable, the author rejects both realizations, either route silently changes canon, or the receiving check finishes.
 
 Approve it, or redirect by choosing any path in section 2.
 
-<sub>Traceable record: `adaptive:4c7cf3d5682f8bb5499a9c29` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:3b9428bf2978844ad46e0e6e` (identity only; read the text above).</sub>
 
 ## 4. Independent critic objections and owner choice points
 
@@ -429,7 +412,7 @@ Approve it, or redirect by choosing any path in section 2.
 - Stage 2 - Product Definition: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 - Stage 3 - Product Design: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 - Stage 4 - Product Architecture: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Stage 5 - Development Roadmap: One short paired self-development exercise. No independent owner benefit or lasting advantage established.
+- Stage 5 - Development Roadmap: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 
 ### Decisions you can make
 
@@ -463,67 +446,57 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **Selected: carry out construction or verification work (target: verification)**
 
-- **Selection:** Next, compare an uncoached Sensemaking agent with an ordinary decision-notes agent on one Auteur feature, rated by the owner. Do not run it until the owner approves the plan.
+- **Selection:** With authorized access to a willing author, verify whether a chosen creative constraint survives interruption in accepted prose and the following Chapter request, then test a changed premise. Keep both routes experimental.
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Mixed - some cycles compound, others pile on local or throwaway work.
-- Evidence: Both self-tests and the partner trial showed no Sensemaking advantage.
-- Evidence: Two Auteur cycles delivered a feature and review caught real defects, without a rival or owner rating.
+- Evidence: The fixed task exposed stale guidance on both paths. Ordinary notes remain credible for local work.
+- Evidence: Both independent trajectories developed inherited work. Ordinary practice recovered reversals and Sensemaking carried a synthetic warning into an editable aim.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): The Auteur bridge was tested and reviewed, but hosted CI was not green when it merged.
-- Real user, beneficiary or external-evaluator outcome data: None. No owner rating or independent beneficiary outcome is recorded.
+- Code and unit-test verification (not outcome evidence): Served checks reached the editable aim and stale-plan comparison. Neither establishes preservation in accepted prose.
+- Real user, beneficiary or external-evaluator outcome data: No independent author judgment or sustained creative outcome was collected in either comparison.
 - WARNING: zero real user or outcome observations across recent build cycles. Passing tests do not show that the product works for anyone.
 
 **3. Upstream assumption and reconsider_when audit**
 
-- `stage:0d3b2ee4b08a6a03ce5157ab` (upstream assumption): **strained** - The roadmap still leads with self-development and keeps Auteur for external transfer. The owner has now put one Auteur comparison first.
-- `stage:67f247429e70360e619b2cbd` (upstream assumption): **strained** - Carried over from the prior selection, not reassessed: A previous selection can outlive the stage it relied upon. Check dependencies.
-- `stage:8f05224c49d48db4e0167483` (upstream assumption): **strained** - Carried over from the prior selection, not reassessed: Both native solutions succeeded. Richer handoff did not improve that bounded result.
-- `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **strained** - Carried over from the prior selection, not reassessed: The development partner must demonstrate a changed accomplishment across interruptions.
-- `stage:607dafaaa824036011818680` (revisit trigger): **FIRED** - Historical assessment at the prior selection. The owner redirected for missing reasoning: this request asks for completion horizons, adapter-debt checks and diagnostic Adaptive reasoning the brief lacked (C9).
-- `stage:561accd948d000111fb4825c` (revisit trigger): **held** - Historical assessment at the prior selection. Auteur upgraded to f126a72a with skill-compat COMPATIBLE in one pull request; no setup stall is recorded (C4).
-- `stage:71c5e3d19b4e474d96c2a209` (revisit trigger): **strained** - Historical assessment at the prior selection. Installed-link friction shows the installed tree lacked references the cycles used (C10), and the owner asked when to run cold-start trials (owner request).
-- `stage:0bc439d359e7e295ec7c05ae` (revisit trigger): **held** - Historical assessment at the prior selection. The owner did not reverse the sequence; the 2026-12-19 resolution continued Auteur validation after the Adaptive exercise.
-- `stage:9454befc353f3bbf56f33152` (revisit trigger): **held** - Historical assessment at the prior selection. Auteur installs and runs the packaged Skills (C4), and external reuse is not deprioritized.
-- `stage:6ef176b16601d0f8baa749eb` (revisit trigger): **held** - Historical assessment at the prior selection. The single agent controller ran both Auteur cycles; no multi-session orchestration need or runtime authorization is recorded (C12).
-- `stage:5b45dbe3cd43cae48b0749f3` (revisit trigger): **held** - Historical assessment at the prior selection. Auteur installed and ran the CLI and index; no target has failed to install it (C12).
-- `stage:b867bb8867912cd1b9a92c02` (revisit trigger): **held** - Historical assessment at the prior selection. No tenant or isolation boundary forbidding a shared typed store has been recorded on any target (C12).
-- `stage:1a952acafa391b9cce67dbae` (revisit trigger): **strained** - Historical assessment at the prior selection. ADR 0037 ratified domain-general cognitive development as the purpose while engineering stays repository-first (C8); no non-software commission exists yet.
-- `stage:62eba93665cb6872571337cb` (revisit trigger): **unverified** - Historical assessment at the prior selection. No adopter has used the store without the Skills, so the trigger cannot be observed yet (C11).
-- `stage:12e2a304571ff2938bf146ae` (revisit trigger): **strained** - Historical assessment at the prior selection. The owner's latest requests centre on the plain-English owner brief (C9), but they also ask for agent-side forcing, so owner-first is not yet shown.
-- `stage:ecd01a893e5b41da9ebdb350` (revisit trigger): **held** - Historical assessment at the prior selection. The owner has not reversed the integrated-product commitment and no evidence shows the store harms Skill portability.
-- `stage:f0cc2d4bdfcb841ff2fbd808` (revisit trigger): **held** - Historical assessment at the prior selection. Every recorded commission started at Owner Intent; the fixed sequence represented all returns so far.
-- `stage:78132c3cf9c81eda05775186` (revisit trigger): **unverified** - Historical assessment at the prior selection. No one-off Forward commission has been requested, so the trigger is not observable (C11).
+- `stage:49ac534d69081efa4a5a4404` (upstream assumption): **unverified** - The two paths reached different editing decisions. Neither proved an accepted creative consequence.
+- `stage:67f247429e70360e619b2cbd` (upstream assumption): **held** - The served application exposed the handoff boundary. No separate runtime was needed.
+- `stage:8f05224c49d48db4e0167483` (upstream assumption): **held** - Ordinary practice recovered reversals and offered the stronger local fallback. Richer support still needs a demonstrated gain.
+- `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both successors extended prior work. Independent author benefit remains unverified.
+- `stage:98747da00a639488f315bd35` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
+- `stage:ce17558e8859e1e91ee4afdc` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
+- `stage:711c624446f73743b2278eda` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
+- `stage:3c9885c50b591464216c5545` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
+- `stage:42f875dc779d6fe361a2df53` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
+- `stage:6ef176b16601d0f8baa749eb` (revisit trigger): **held** - Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.
+- `stage:5b45dbe3cd43cae48b0749f3` (revisit trigger): **unverified** - The CLI was available. Its relative cost on small targets remains unknown.
+- `stage:b867bb8867912cd1b9a92c02` (revisit trigger): **held** - Separate experimental checkouts do not establish a requirement for separate stage stores.
+- `stage:1a952acafa391b9cce67dbae` (revisit trigger): **held** - The creative activity remains a test of software development in Auteur.
+- `stage:62eba93665cb6872571337cb` (revisit trigger): **unverified** - Neither comparison observed independent adoption of the store alone.
+- `stage:12e2a304571ff2938bf146ae` (revisit trigger): **unverified** - A detailed brief was commissioned alongside agent work. Owner use frequency is unknown.
+- `stage:ecd01a893e5b41da9ebdb350` (revisit trigger): **unverified** - The comparison bundled method and record access. Their separate effects on adoption remain unknown.
+- `stage:f0cc2d4bdfcb841ff2fbd808` (revisit trigger): **held** - The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.
+- `stage:78132c3cf9c81eda05775186` (revisit trigger): **held** - The second agents inherited work from a previous cycle, making continuity material.
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> verification** - Next, compare an uncoached Sensemaking agent with an ordinary decision-notes agent on one Auteur feature, rated by the owner. Do not run it until the owner approves the plan.
-  - Fit with owner intent: The owner chose the Auteur comparison as the next step on December 22, limited to one feature.
-  - Fit with the Product Definition: Tests whether the integrated product helps a newcomer more than plain notes on real external work.
-  - Verified codebase prerequisites and risks: The owner must approve the feature, plain-notes rival, rating questions and cost limit before anything runs.
-  - Why it wins: Internal comparisons kept tying and cannot test transfer. More self-development would not supply the missing owner rating.
-- **Alternative 2: execute -> construction** - Keep comparing sustained Sensemaking self-development and build the next internal improvement first.
-  - Fit with owner intent: This was the owner's earlier December 22 choice of principal experiment, now replaced for the next step.
-  - Fit with the Product Definition: Exercises long-horizon continuity on this repository.
-  - Verified codebase prerequisites and risks: None missing; it could continue at once.
-  - Why it lost: Lost: it cannot test transfer or provide an owner rating of external work. Reopen if the Auteur comparison cannot be rated.
-- **Alternative 3: return-upstream -> product-architecture** - Stop adding fields and consolidate the continuity profile into a versioned schema first.
-  - Fit with owner intent: Retained transfer or infrastructure alternative to the current self-development priority.
-  - Fit with the Product Definition: Strengthens the store half of the integrated product.
-  - Verified codebase prerequisites and risks: Needs a migration for f126a72a and ad5a9370 packs including Auteur's; feasible but unproven.
-  - Why it lost: Consolidate only after diagnosis identifies record complexity as the blocker. A setup failure alone cannot establish that.
-- **Alternative 4: reconsider-alternative -> development-roadmap** - Move the cold start to a third unfamiliar repository before more Auteur features.
-  - Fit with owner intent: Retained transfer or infrastructure alternative to the current self-development priority.
-  - Fit with the Product Definition: Tests transfer across repositories as well as independence from coaching on the existing target.
-  - Verified codebase prerequisites and risks: No third repository is commissioned for this trial. Confirm its scope and compatibility first.
-  - Why it lost: Reopen if prior experience in both repositories masks a transfer failure.
+- **#1 selected: execute -> verification** - With authorized access to a willing author, verify whether a chosen creative constraint survives interruption in accepted prose and the following Chapter request, then test a changed premise. Keep both routes experimental.
+  - Fit with owner intent: Exercises generative judgment through a consequential creative decision.
+  - Fit with the Product Definition: A successor develops a prior choice by using its actual output.
+  - Verified codebase prerequisites and risks: The synthetic handoff reached an editable aim. Accepted work needs author access, consent and an isolated copy.
+  - Why it wins: Ordinary work recovered reversals. The unresolved question is whether the chosen change survives into writing and remains open to revision.
+- **Alternative 2: reconsider-alternative -> development-roadmap** - Prioritize ordinary development for the next cross-cycle commission.
+  - Fit with owner intent: Keeps the author in control at low overhead.
+  - Fit with the Product Definition: Tests how far native product evidence can support sustained work.
+  - Verified codebase prerequisites and risks: The ordinary successor reopened a stale plan. A fair outcome comparison still needs matched conditions and an author.
+  - Why it lost: Prefer ordinary practice where it preserves intent with equal results and less effort. Its ledger success alone cannot decide a prose question.
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: The owner cannot clearly prefer the Sensemaking result, or the single pair reaches its approved cost limit.
-- Then: Record the result and stop. Do not rerun the comparison to obtain a win, and ask the owner what should come next.
+- Stop when: Access is unavailable, the author rejects both realizations, either route silently changes canon, or the receiving check finishes.
+- Then: Stop without adoption. Preserve the source. If context repeatedly disappears, locate the loss. If both routes preserve it without creative benefit, revisit the goal. Record missing human evidence explicitly.
 
-<sub>Traceable record: `adaptive:4c7cf3d5682f8bb5499a9c29` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:3b9428bf2978844ad46e0e6e` (identity only; read the text above).</sub>
