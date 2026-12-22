@@ -60,4 +60,6 @@ gaps, and concrete repairs. No release or approval gate follows.
 
 ## Continuing an idea
 
+Try a changed circumstance that would defeat the proposed gain. If the goal survives, originate a repair or a simpler rival and identify what would distinguish them in use.
+
 When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `product-design-adequacy-assessment`. Try the proposed experience under a condition that could defeat it. Develop a repaired experience and give architecture the discriminating case, including the cost of the repair. No idea quota or extra write authority follows.

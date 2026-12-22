@@ -324,6 +324,13 @@ close a delivery commission on the strength of an experiment alone.
 
 ## 3. Continue autonomously without prompt-by-prompt ceremony
 
+When the next valuable capability is conjectural, compare its potential,
+reversibility and learning value with familiar work. Under development
+authority, pursue a bounded construction when that comparison warrants it.
+Resume by testing the decisive premise against the new situation. An
+unavailable external comparison leaves specific claims open while independent
+internal work can proceed. Keep live external commitments visible.
+
 When the user has delegated ordinary repository-answerable continuation, do not
 pause between internal stages merely to request another prompt.
 

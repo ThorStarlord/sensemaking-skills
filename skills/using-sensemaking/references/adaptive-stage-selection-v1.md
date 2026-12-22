@@ -80,6 +80,8 @@ the selection record, and do not claim review without a separate reviewer.
 
 ### Realize the selected move
 
+A lack of external evidence limits claims about transfer. Check whether an independent reversible construction would yield useful learning now. Apply a stop only to the responsibility it governs. See [inventing and testing a product future](generative-long-horizon-development.md).
+
 Apply [developmental realization](developmental-realization-v1.md).
 When construction and inquiry interact, select the first warranted target
 and explain the dependency and follow-through. Use execute/construction for

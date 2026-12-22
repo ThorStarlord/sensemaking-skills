@@ -8,6 +8,8 @@ an automatic router or a hidden controller.
 
 ## Stage contract
 
+When the future is open, let every responsible specialist originate or challenge a possibility. Carry the resulting constraint, mechanism or changed premise into the next decision. Preserve the distinction between an inferred possibility and owner intent. See [inventing and testing a product future](generative-long-horizon-development.md).
+
 | Stage | Responsible Skill(s) | Converged record |
 | --- | --- | --- |
 | 1 Owner Intent | `owner-intent-reconstruction` | current `owner_intent` records |
