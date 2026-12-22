@@ -1,6 +1,7 @@
 # ADR 0038: Long-Horizon Adaptive Strategic Development — Reciprocal Domain and Cognitive Development
 
 **Status:** ACCEPTED — owner-ratified 2026-11-27 in the product-definition discussion and explicit instruction to implement the recommended revision autonomously
+**Confirmed:** 2026-12-22 — the owner kept this ADR as governing ([record](../../.sensemaking/evidence/2026-12-22-owner-decisions.md)); no change to its content or qualification limits
 **Date:** 2026-11-27
 **Level:** 4 — Product Thesis / Strategy Revision
 **Disposition:** REVISE — integrate sustained strategic development and reciprocal cognitive development as the defining purpose; preserve the domain-general ambition of ADR 0037

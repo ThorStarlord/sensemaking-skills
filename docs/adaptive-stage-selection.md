@@ -16,38 +16,41 @@ the rendering does not include its own enclosing commit ID.
 
 ### next-warranted-responsibility
 
-- Record: `adaptive:1a4cafc1ccd85f36068bbcb1`
+- Record: `adaptive:4c7cf3d5682f8bb5499a9c29`
 - Disposition: **execute**; target: **verification**; standing: **selected**
-- Statement: Verify the next Sensemaking investment through a fresh successor on changed evidence. Compare completed work and opportunity cost before returning to Auteur.
+- Statement: Next, compare an uncoached Sensemaking agent with an ordinary decision-notes agent on one Auteur feature, rated by the owner. Do not run it until the owner approves the plan.
 - Alternative: none
-- Consumes: stage:0d3b2ee4b08a6a03ce5157ab, stage:67f247429e70360e619b2cbd, stage:8f05224c49d48db4e0167483, stage:f6f9d383846a5efdbab900c4, stage:607dafaaa824036011818680, stage:561accd948d000111fb4825c, stage:71c5e3d19b4e474d96c2a209, stage:0bc439d359e7e295ec7c05ae, stage:9454befc353f3bbf56f33152, stage:6ef176b16601d0f8baa749eb, stage:5b45dbe3cd43cae48b0749f3, stage:b867bb8867912cd1b9a92c02, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:f0cc2d4bdfcb841ff2fbd808, stage:78132c3cf9c81eda05775186
-- Reconsider when: Both trajectories repeatedly optimize local machinery without improving a receiving decision.
-- Previous: adaptive:667fca3876e627e56e84cca2
+- Consumes: stage:0d3b2ee4b08a6a03ce5157ab, stage:67f247429e70360e619b2cbd, stage:8f05224c49d48db4e0167483, stage:f6f9d383846a5efdbab900c4, stage:607dafaaa824036011818680, stage:561accd948d000111fb4825c, stage:71c5e3d19b4e474d96c2a209, stage:0bc439d359e7e295ec7c05ae, stage:9454befc353f3bbf56f33152, stage:6ef176b16601d0f8baa749eb, stage:5b45dbe3cd43cae48b0749f3, stage:b867bb8867912cd1b9a92c02, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:f0cc2d4bdfcb841ff2fbd808, stage:78132c3cf9c81eda05775186, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
+- Reconsider when: The owner declines the plan or cannot rate the results, or the single comparison finishes.
+- Previous: adaptive:1a4cafc1ccd85f36068bbcb1
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-22-trajectories.md` line 7, immutable file at target revision
-    (SHA-256: `3bb34955d6bdbb7a6077cded4a0a9fcf9fdae2c6d5b5166995ec12088d1b511c`)
-    — Next responsibility
+  - `.sensemaking/evidence/2026-12-22-owner-decisions.md` line 7, immutable file at target revision
+    (SHA-256: `eb6da4672cea15d45c11be58f7955e35a379dd448fb800cdb112fc9ab9ad7d51`)
+    — Make the uncoached Auteur comparison next, limited to one feature.
+  - `.sensemaking/evidence/2026-12-22-owner-decisions.md` line 9, immutable file at target revision
+    (SHA-256: `eb6da4672cea15d45c11be58f7955e35a379dd448fb800cdb112fc9ab9ad7d51`)
+    — Running the comparison needs a separate owner approval.
 
 #### Adaptive Assessment & Stage-Routing Brief
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Mixed - some cycles compound, others pile on local or throwaway work.
-- Evidence: Both native Chapter attempts tied on stable and changed project state.
-- Evidence: The prior owner brief recommended an external cold start after the owner changed the principal experiment.
+- Evidence: Both self-tests and the partner trial showed no Sensemaking advantage.
+- Evidence: Two Auteur cycles delivered a feature and review caught real defects, without a rival or owner rating.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): Compare executable first attempts with successors and check the regenerated views against the typed index.
-- Real user, beneficiary or external-evaluator outcome data: Agent pilot only. No independent human acceptance or comparative external advantage.
+- Code and unit-test verification (not outcome evidence): The Auteur bridge was tested and reviewed, but hosted CI was not green when it merged.
+- Real user, beneficiary or external-evaluator outcome data: None. No owner rating or independent beneficiary outcome is recorded.
 - WARNING: zero real user or outcome observations across recent build cycles. Passing tests do not show that the product works for anyone.
 
 **3. Upstream assumption and reconsider_when audit**
 
-- `stage:0d3b2ee4b08a6a03ce5157ab` (upstream assumption): **strained** - The principal comparison changed. External transfer remains open.
-- `stage:67f247429e70360e619b2cbd` (upstream assumption): **strained** - A previous selection can outlive the stage it relied upon. Check dependencies.
-- `stage:8f05224c49d48db4e0167483` (upstream assumption): **strained** - Both native solutions succeeded. Richer handoff did not improve that bounded result.
-- `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **strained** - The development partner must demonstrate a changed accomplishment across interruptions.
+- `stage:0d3b2ee4b08a6a03ce5157ab` (upstream assumption): **strained** - The roadmap still leads with self-development and keeps Auteur for external transfer. The owner has now put one Auteur comparison first.
+- `stage:67f247429e70360e619b2cbd` (upstream assumption): **strained** - Carried over from the prior selection, not reassessed: A previous selection can outlive the stage it relied upon. Check dependencies.
+- `stage:8f05224c49d48db4e0167483` (upstream assumption): **strained** - Carried over from the prior selection, not reassessed: Both native solutions succeeded. Richer handoff did not improve that bounded result.
+- `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **strained** - Carried over from the prior selection, not reassessed: The development partner must demonstrate a changed accomplishment across interruptions.
 - `stage:607dafaaa824036011818680` (revisit trigger): **FIRED** - Historical assessment at the prior selection. The owner redirected for missing reasoning: this request asks for completion horizons, adapter-debt checks and diagnostic Adaptive reasoning the brief lacked (C9).
 - `stage:561accd948d000111fb4825c` (revisit trigger): **held** - Historical assessment at the prior selection. Auteur upgraded to f126a72a with skill-compat COMPATIBLE in one pull request; no setup stall is recorded (C4).
 - `stage:71c5e3d19b4e474d96c2a209` (revisit trigger): **strained** - Historical assessment at the prior selection. Installed-link friction shows the installed tree lacked references the cycles used (C10), and the owner asked when to run cold-start trials (owner request).
@@ -65,16 +68,16 @@ the rendering does not include its own enclosing commit ID.
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> verification** - Verify the next Sensemaking investment through a fresh successor on changed evidence. Compare completed work and opportunity cost before returning to Auteur.
-  - Fit with owner intent: The owner made self-development the principal comparative experiment.
-  - Fit with the Product Definition: Tests whether a successor can originate and finish a better intervention.
-  - Verified codebase prerequisites and risks: Preserve both first attempts, a fixed base, independent successors and the displaced external alternative.
-  - Why it wins: Defer the external Auteur cold start because it tests transfer before we know whether either path changes a strategic choice. A product mission allows different ends and means.
-- **Alternative 2: execute -> construction** - Continue Auteur Cycle 3 with system-aware agents and keep fixing friction as it appears.
-  - Fit with owner intent: Retained transfer or infrastructure alternative to the current self-development priority.
-  - Fit with the Product Definition: Exercises the full chain across another feature.
-  - Verified codebase prerequisites and risks: The earlier Auteur check at f126a72a predates these profiles. Verify matched installed Skills and CLI, then round-trip current records on an isolated target snapshot before the fresh attempt.
-  - Why it lost: Lost: every friction item so far was tooling (C2) and the agents know the system (C5), so it adds robustness, not outcome evidence.
+- **#1 selected: execute -> verification** - Next, compare an uncoached Sensemaking agent with an ordinary decision-notes agent on one Auteur feature, rated by the owner. Do not run it until the owner approves the plan.
+  - Fit with owner intent: The owner chose the Auteur comparison as the next step on December 22, limited to one feature.
+  - Fit with the Product Definition: Tests whether the integrated product helps a newcomer more than plain notes on real external work.
+  - Verified codebase prerequisites and risks: The owner must approve the feature, plain-notes rival, rating questions and cost limit before anything runs.
+  - Why it wins: Internal comparisons kept tying and cannot test transfer. More self-development would not supply the missing owner rating.
+- **Alternative 2: execute -> construction** - Keep comparing sustained Sensemaking self-development and build the next internal improvement first.
+  - Fit with owner intent: This was the owner's earlier December 22 choice of principal experiment, now replaced for the next step.
+  - Fit with the Product Definition: Exercises long-horizon continuity on this repository.
+  - Verified codebase prerequisites and risks: None missing; it could continue at once.
+  - Why it lost: Lost: it cannot test transfer or provide an owner rating of external work. Reopen if the Auteur comparison cannot be rated.
 - **Alternative 3: return-upstream -> product-architecture** - Stop adding fields and consolidate the continuity profile into a versioned schema first.
   - Fit with owner intent: Retained transfer or infrastructure alternative to the current self-development priority.
   - Fit with the Product Definition: Strengthens the store half of the integrated product.
@@ -88,8 +91,8 @@ the rendering does not include its own enclosing commit ID.
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: Both trajectories repeatedly optimize local machinery without improving a receiving decision.
-- Then: Reopen the product design with a different beneficiary and compare against ordinary practice before extending tooling.
+- Stop when: The owner cannot clearly prefer the Sensemaking result, or the single pair reaches its approved cost limit.
+- Then: Record the result and stop. Do not rerun the comparison to obtain a win, and ask the owner what should come next.
 
 ## Selection inputs
 
@@ -108,7 +111,7 @@ the rendering does not include its own enclosing commit ID.
 - `devstate:b3d469c3de20f90bea6835bf` — risk/verified at verification: Continuity projection now uses an opt-in complete continuity-context query that returns the full continuity record and relation set beyond the generic 250-record envelope.
 - `devstate:211beee61299abc5243a51ef` — evidence/observed at verification: An earlier reader missed the optional-field stop and repeated generic categories. The revised brief reader recovered three concrete competitors and both stop triggers.
 - `devstate:c7d318aacbfdd677dc595310` — evidence/reviewed at review: Independent review retained the integrated product and Auteur priority. It distinguished a third-repository transfer trial from an Auteur cold start and challenged zero-cost feedback and premature consolidation.
-- `devstate:b65a9e868636165c069919e7` — capability/reviewed at review: The Forward development roadmap is established at this revision for the next bounded sequence after the Adaptive Stage-Selection Skill Set was built and exercised: perform real product/feature validation on Auteur as external target \#2. The fixed Forward chain and the Adaptive selector are two complementary competencies under one controller. Auteur validation has not been performed; beneficiary value, independent confirmation and broader qualification remain open.
+- `devstate:6136a87738ec08d584074621` — capability/observed at review: Two agent-run Auteur cycles are complete: PR 864 selected and PR 865 built the Studio-to-Project Chapter 1 bridge. The uncoached comparison of Sensemaking with ordinary decision notes on an Auteur feature, rated by the owner, has not been run.
 - `devstate:6e93ef5a62b9f739515c3bf4` — evidence/reviewed at review: Independent review found stale priority language in a retained alternative and the historical audit. Rebased the comparison on self-development and labeled prior evidence. Preserve external verification and separate source changes from evidence of product value.
 - `devstate:3199ca1f384351d3df9bc9f8` — evidence/reviewed at review: Stages 2–5 retain the integrated product and Auteur priority. The recorded installation predates the new profiles. Installation fixes also contradict the claim that every friction item added a schema exception.
 - `devstate:9df7ba4f32c5b4e140df71bb` — capability/observed at verification: The fixed Forward Logical-Causal Skill Set and the owner-committed Adaptive Stage-Selection Skill Set are both operational at this revision: Stages 1-5 retain their specialist Skills and typed forward\_stage records with derived\_from causal edges and deterministic stage views; the Adaptive Skill Set adds adaptive\_selection records with five typed dispositions, source-pinned evidence and reconsider\_when triggers, a complete adaptive-context query and a deterministic adaptive-render projection, packaged under using-sensemaking with tests. The earlier 'Adaptive stage selection remains out of scope' gap is closed at the mechanism level. The first prospective exercise, its superseding record and the fresh-context review are recorded separately; no effectiveness, Auteur validation, independent qualification or beneficiary value is established.
@@ -175,6 +178,20 @@ the rendering does not include its own enclosing commit ID.
 No indexed pending owner question.
 
 ## Historical adaptive selections
+
+### next-warranted-responsibility
+
+- Record: `adaptive:1a4cafc1ccd85f36068bbcb1`
+- Disposition: **execute**; target: **verification**; standing: **selected**
+- Statement: Verify the next Sensemaking investment through a fresh successor on changed evidence. Compare completed work and opportunity cost before returning to Auteur.
+- Alternative: none
+- Consumes: stage:0d3b2ee4b08a6a03ce5157ab, stage:67f247429e70360e619b2cbd, stage:8f05224c49d48db4e0167483, stage:f6f9d383846a5efdbab900c4, stage:607dafaaa824036011818680, stage:561accd948d000111fb4825c, stage:71c5e3d19b4e474d96c2a209, stage:0bc439d359e7e295ec7c05ae, stage:9454befc353f3bbf56f33152, stage:6ef176b16601d0f8baa749eb, stage:5b45dbe3cd43cae48b0749f3, stage:b867bb8867912cd1b9a92c02, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:f0cc2d4bdfcb841ff2fbd808, stage:78132c3cf9c81eda05775186
+- Reconsider when: Both trajectories repeatedly optimize local machinery without improving a receiving decision.
+- Previous: adaptive:667fca3876e627e56e84cca2
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-22-trajectories.md` line 7, immutable file at target revision
+    (SHA-256: `3bb34955d6bdbb7a6077cded4a0a9fcf9fdae2c6d5b5166995ec12088d1b511c`)
+    — Next responsibility
 
 ### next-warranted-responsibility
 
