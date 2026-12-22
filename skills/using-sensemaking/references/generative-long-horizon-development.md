@@ -84,3 +84,11 @@ implementation supporting both spellings. Test behavior at every step,
 including a still-supported client missing from the repository. A matching
 call shape cannot establish the intended default or authorize retiring a
 bridge. If coordinated deployment suffices, prefer the simpler single change.
+
+## When a successor inherits a changing decision
+
+Recover what the previous choice protected. Before seeing the easiest available implementation, imagine a different product experience that would make the inherited solution unnecessary. Compare the experience, the architecture it requires and the next reversible feature. Re-rank with cost and testability visible. If the winner changes, explain the opportunity cost.
+
+Exercise the cheaper route and the ambitious rival where the difference matters. Change a premise while keeping the goal stable. Inspect the rule and each consequential use. A consumer can bypass an unchanged rule. For Python snapshots in a source checkout, scripts/reconsider.py can show changes in selected functions. Otherwise compare the relevant sources directly. Treat missing coverage as uncertainty. Verify behavior before retiring a restriction.
+
+Feed discoveries in both directions. A local bypass can change what the product must remember. A changed product purpose can make the entire check obsolete. Give the successor the displaced alternative and what would bring it back. Retire a new practice if it repeatedly adds effort without improving decisions.
