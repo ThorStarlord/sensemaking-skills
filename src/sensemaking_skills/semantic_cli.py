@@ -1379,6 +1379,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                   help="Compose BASE verification candidates and candidate guard comparisons for nominated focuses")
     @click.option("--allow-source-additions", is_flag=True,
                   help="Admit contained regular text additions without knowledge co-design")
+    @click.option("--plan-call-migration", is_flag=True,
+                  help="Find a static file order and return per-file patches from a Git diff (1..8 changed declaration focuses)")
     @click.option("--call-contract-stage-path", "call_contract_stage_paths", multiple=True,
                   help="Select candidate bytes for 1..8 changed Python paths in a hypothetical contract-set stage")
     @click.option("--claim-evidence", default=None,
@@ -1397,7 +1399,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         knowledge_update: str | None, source_path: str | None,
         source_symbol: str | None, include_unchanged_consumers: bool,
         include_call_contract: bool, call_contract_focuses: tuple[str, ...],
-        call_contract_stage_paths: tuple[str, ...],
+        call_contract_stage_paths: tuple[str, ...], plan_call_migration: bool,
         include_unchanged_contract_consumers: bool, include_verification_plan: bool,
         allow_source_additions: bool,
         claim_evidence: str | None, claim_set_evidence: tuple[str, ...],
@@ -1422,6 +1424,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 include_call_contract=include_call_contract,
                 call_contract_focuses=call_contract_focuses,
                 call_contract_stage_paths=call_contract_stage_paths,
+                **({"plan_call_migration": True} if plan_call_migration else {}),
                 include_unchanged_contract_consumers=include_unchanged_contract_consumers,
                 include_verification_plan=include_verification_plan,
                 allow_source_additions=allow_source_additions,
