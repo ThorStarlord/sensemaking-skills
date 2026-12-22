@@ -511,19 +511,19 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             "output": str(output_path), "semantic_truth_established": False, "action_authorized": False,
         }, output_json=True)
 
-    def _operation_hint(operation: str):
+    def _operation_hint(operation: str, scope: str):
         @semantic_group.command(name=operation, hidden=True,
                                 context_settings={"ignore_unknown_options": True, "allow_extra_args": True})
         def _hint() -> None:
             raise click.UsageError(
                 f"'{operation}' is a knowledge-query operation, not a command. Run:\n"
                 f"  sensemaking-skills semantic knowledge-query --db <index.sqlite> --repository <id> "
-                f"--target-ref <commit> --operation {operation} --complete --json"
+                f"--target-ref <commit> --operation {operation} {scope} --json"
             )
         return _hint
 
-    for _operation in ("adaptive-context", "continuity-context"):
-        _operation_hint(_operation)
+    _operation_hint("adaptive-context", "--complete")
+    _operation_hint("continuity-context", "--digest")
 
     @semantic_group.command(name="owner-brief-render")
     @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
@@ -594,6 +594,9 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--limit", type=click.IntRange(1, 250), default=50)
     @click.option("--complete", is_flag=True,
                   help="For continuity-context and adaptive-context: return every continuity record without the 250-record envelope bound")
+    @click.option("--digest", is_flag=True,
+                  help="For continuity-context: every current record with its limit, reopening condition and "
+                       "replaced inputs, without history or sources. Start here when resuming work")
     @click.option("--depth", type=click.IntRange(0, 4), default=2)
     @click.option("--json", "output_json", is_flag=True)
     def semantic_knowledge_query(
@@ -603,7 +606,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         search_terms: tuple[str, ...], query_text: str | None, search_kinds: tuple[str, ...],
         include_lesson_context: bool,
         expected_kinds: tuple[str, ...], include_candidates: bool,
-        limit: int, complete: bool, depth: int, output_json: bool,
+        limit: int, complete: bool, digest: bool, depth: int, output_json: bool,
     ) -> None:
         """Read committed semantic records; optionally report active worktree state."""
         from .semantic_architecture.knowledge_store import query_context_paths, query_knowledge
@@ -613,6 +616,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 raise ValueError("--include-candidates is supported only for product-outline")
             if complete and operation not in {"continuity-context", "adaptive-context"}:
                 raise ValueError("--complete is supported only for continuity-context and adaptive-context")
+            if digest and operation != "continuity-context":
+                raise ValueError("--digest is supported only for continuity-context")
             if path_subjects:
                 if include_lesson_context:
                     raise ValueError("--include-lesson-context cannot be used with multi-path context")
@@ -658,7 +663,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 payload = query_knowledge(
                     db_path, repository=repository_id, target_ref=target_ref,
                     operation=operation, subject=subject, base_ref=base_ref,
-                    limit=limit, depth=depth, complete=complete,
+                    limit=limit, depth=depth, complete=complete, digest=digest,
                     search_terms=search_terms, expected_kinds=expected_kinds,
                     query_text=query_text, search_kinds=search_kinds,
                     include_lesson_context=include_lesson_context,

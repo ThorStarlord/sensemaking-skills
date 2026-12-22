@@ -794,3 +794,65 @@ def select_context(claims, relations):
     queue = [{"id": c["id"], "question": c["attributes"][PROFILE]["ratification_question"]}
              for c in records if c["id"] not in historical and c["attributes"][PROFILE]["standing"] in PENDING]
     return records, edges, {"current_ids": sorted(ids - historical), "owner_ratification_queue": queue}
+
+
+_DIGEST_FIELDS = (
+    "object_id", "record_type", "role", "stage", "dimension", "standing", "disposition", "target",
+    "alternative_ref", "alternative_to", "claim_ceiling", "reconsider_when", "ratification_question",
+)
+
+
+def current_digest(records, context):
+    """Current records only, each with its limit, reopening condition and replaced inputs.
+
+    "Current" means no later record supersedes it, not that it is still true. An
+    input counts as replaced when a later record changed it; a successor that only
+    added reasoning keeps its predecessor's standing (see ``enrichment_aliases``).
+    """
+    by_id = {c["id"]: c for c in records}
+    lineage = {i: (c["statement"], c["attributes"][PROFILE]) for i, c in by_id.items()}
+    current = context["current_ids"]
+    aliases = {i: enrichment_aliases(lineage, i) for i in current}
+    standing_ids = {alias: i for i in current for alias in aliases[i]}
+    entries = []
+    for identifier in current:
+        profile = by_id[identifier]["attributes"][PROFILE]
+        entry = {"id": identifier, "statement": by_id[identifier]["statement"],
+                 **{k: profile[k] for k in _DIGEST_FIELDS if profile.get(k)}}
+        # A revision normally cites the record it revises; that is lineage, not a changed input.
+        revised = {lineage[i][1].get(k) for i in aliases[identifier] for k in ("previous_state", "revises")}
+        inputs = [i for i in profile["consumes"] if i not in revised]
+        replaced = [i for i in inputs if i in by_id and i not in standing_ids]
+        missing = [i for i in inputs if i not in by_id]
+        if replaced:
+            entry["rests_on_replaced"] = replaced
+        if missing:
+            entry["rests_on_missing"] = missing
+        if roadmap := profile.get("completion_roadmap"):
+            entry["immediate_steps"] = roadmap["horizons"][0]["steps"]
+        if diagnostics := profile.get("diagnostics"):
+            entry["guardrail"] = diagnostics["guardrail"]
+        entries.append(entry)
+    marked = {e["id"] for e in entries if "rests_on_replaced" in e or "rests_on_missing" in e}
+    by_entry = {e["id"]: e for e in entries}
+    for identifier, entry in by_entry.items():
+        profile = by_id[identifier]["attributes"][PROFILE]
+        if check := [i for i in profile["consumes"] if i in marked and i != identifier]:
+            entry["inputs_to_check"] = check
+        for item in (profile.get("diagnostics") or {}).get("assumption_audit", []):
+            if item["status"] != "held" and item["subject"] in standing_ids:
+                by_entry[standing_ids[item["subject"]]].setdefault("audit_warnings", []).append(
+                    {"check": item["check"], "status": item["status"], "recorded_by": identifier})
+    entries.sort(key=lambda e: (e["record_type"], e.get("stage", ""), e["object_id"], e["id"]))
+    return {
+        "current_records": entries,
+        "superseded_records_omitted": len(by_id) - len(entries),
+        "reading": [
+            "Current means not superseded by another record; it does not mean still true.",
+            "rests_on_replaced names direct inputs that a later record changed. Check whether the "
+            "conclusion still holds; for a past review or observation it may be expected.",
+            "inputs_to_check names current inputs that are themselves marked. Longer chains are not expanded.",
+            "audit_warnings repeats what a current stage selection recorded about a record when it was made.",
+            "Reasoning, sources and history are omitted. Use --operation explain --subject ID for one record.",
+        ],
+    }
