@@ -172,7 +172,8 @@ membership changes. The new projection preserves source pointers and scoped
 route deltas; it is not a feasibility or implementation verdict.
 To resume work from typed continuity records, use `knowledge-query --operation continuity-context --digest`.
 It lists every current record with its limit and reopening condition, counts the superseded records it leaves out,
-and marks direct inputs that a later record replaced (`rests_on_replaced`). Current means not superseded, not still true.
+and marks direct inputs that a later record replaced (`rests_on_replaced`). It also repeats warnings a current stage selection recorded (`audit_warnings`).
+Current means not superseded, not still true.
 Follow one record with `--operation explain --subject ID`. Projections need `--complete`, which cannot be combined with `--digest`.
 
 For `knowledge-query` and `workspace-query`, `--operation search --query-text TEXT`

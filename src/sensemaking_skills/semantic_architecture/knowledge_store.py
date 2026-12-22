@@ -855,7 +855,8 @@ def query_knowledge(
                 raise ValueError("continuity-context does not accept a subject")
             found_claims, found_relations, extra["continuity"] = select_context(claims, relations)
             if digest:
-                extra["digest"] = current_digest(found_claims, extra["continuity"])
+                # Replaces the bare ID list, so a truncated preview starts with statements.
+                extra["digest"] = current_digest(found_claims, extra.pop("continuity"))
                 # The digest covers every current record, so nothing is cut by the limit.
                 found_claims, found_relations = [], []
         elif operation == "adaptive-context":

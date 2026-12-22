@@ -798,7 +798,7 @@ def select_context(claims, relations):
 
 _DIGEST_FIELDS = (
     "object_id", "record_type", "role", "stage", "dimension", "standing", "disposition", "target",
-    "alternative_to", "claim_ceiling", "reconsider_when", "ratification_question",
+    "alternative_ref", "alternative_to", "claim_ceiling", "reconsider_when", "ratification_question",
 )
 
 
@@ -818,13 +818,30 @@ def current_digest(records, context):
         profile = by_id[identifier]["attributes"][PROFILE]
         entry = {"id": identifier, "statement": by_id[identifier]["statement"],
                  **{k: profile[k] for k in _DIGEST_FIELDS if profile.get(k)}}
-        replaced = [i for i in profile["consumes"] if i in by_id and i not in standing_ids]
-        missing = [i for i in profile["consumes"] if i not in by_id]
+        # A revision normally cites the record it revises; that is lineage, not a changed input.
+        inputs = [i for i in dict.fromkeys([*profile["consumes"], *profile.get("origins", [])])
+                  if i not in {profile.get("previous_state"), profile.get("revises")}]
+        replaced = [i for i in inputs if i in by_id and i not in standing_ids]
+        missing = [i for i in inputs if i not in by_id]
         if replaced:
             entry["rests_on_replaced"] = replaced
         if missing:
             entry["rests_on_missing"] = missing
+        if roadmap := profile.get("completion_roadmap"):
+            entry["immediate_steps"] = roadmap["horizons"][0]["steps"]
+        if diagnostics := profile.get("diagnostics"):
+            entry["guardrail"] = diagnostics["guardrail"]
         entries.append(entry)
+    marked = {e["id"] for e in entries if "rests_on_replaced" in e or "rests_on_missing" in e}
+    by_entry = {e["id"]: e for e in entries}
+    for identifier, entry in by_entry.items():
+        profile = by_id[identifier]["attributes"][PROFILE]
+        if check := [i for i in profile["consumes"] if i in marked and i != identifier]:
+            entry["inputs_to_check"] = check
+        for item in (profile.get("diagnostics") or {}).get("assumption_audit", []):
+            if item["status"] != "held" and item["subject"] in by_entry:
+                by_entry[item["subject"]].setdefault("audit_warnings", []).append(
+                    {"check": item["check"], "status": item["status"], "recorded_by": identifier})
     entries.sort(key=lambda e: (e["record_type"], e.get("stage", ""), e["object_id"], e["id"]))
     return {
         "current_records": entries,
@@ -833,6 +850,8 @@ def current_digest(records, context):
             "Current means not superseded by another record; it does not mean still true.",
             "rests_on_replaced names direct inputs that a later record changed. Check whether the "
             "conclusion still holds; for a past review or observation it may be expected.",
+            "inputs_to_check names current inputs that are themselves marked. Longer chains are not expanded.",
+            "audit_warnings repeats what a current stage selection recorded about a record when it was made.",
             "Reasoning, sources and history are omitted. Use --operation explain --subject ID for one record.",
         ],
     }

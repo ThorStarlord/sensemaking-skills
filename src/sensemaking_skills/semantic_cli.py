@@ -511,19 +511,19 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             "output": str(output_path), "semantic_truth_established": False, "action_authorized": False,
         }, output_json=True)
 
-    def _operation_hint(operation: str):
+    def _operation_hint(operation: str, scope: str):
         @semantic_group.command(name=operation, hidden=True,
                                 context_settings={"ignore_unknown_options": True, "allow_extra_args": True})
         def _hint() -> None:
             raise click.UsageError(
                 f"'{operation}' is a knowledge-query operation, not a command. Run:\n"
                 f"  sensemaking-skills semantic knowledge-query --db <index.sqlite> --repository <id> "
-                f"--target-ref <commit> --operation {operation} --complete --json"
+                f"--target-ref <commit> --operation {operation} {scope} --json"
             )
         return _hint
 
-    for _operation in ("adaptive-context", "continuity-context"):
-        _operation_hint(_operation)
+    _operation_hint("adaptive-context", "--complete")
+    _operation_hint("continuity-context", "--digest")
 
     @semantic_group.command(name="owner-brief-render")
     @click.option("--db", "db_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path))
@@ -616,6 +616,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 raise ValueError("--include-candidates is supported only for product-outline")
             if complete and operation not in {"continuity-context", "adaptive-context"}:
                 raise ValueError("--complete is supported only for continuity-context and adaptive-context")
+            if digest and operation != "continuity-context":
+                raise ValueError("--digest is supported only for continuity-context")
             if path_subjects:
                 if include_lesson_context:
                     raise ValueError("--include-lesson-context cannot be used with multi-path context")

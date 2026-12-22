@@ -1,6 +1,10 @@
 """The current-state digest an agent reads when it resumes work."""
-import pytest
+import json
 
+import pytest
+from click.testing import CliRunner
+
+from sensemaking_skills.cli import cli
 from sensemaking_skills.semantic_architecture.continuity import PROFILE, current_digest, select_context
 from sensemaking_skills.semantic_architecture.knowledge import KnowledgeClaim, KnowledgeSnapshot
 from sensemaking_skills.semantic_architecture.knowledge_store import query_knowledge, store_snapshot
@@ -31,8 +35,32 @@ def test_digest_marks_a_design_built_on_a_replaced_definition():
     assert result["superseded_records_omitted"] == 1
     assert entries["design"]["rests_on_replaced"] == ["def1"]
     assert entries["design"]["claim_ceiling"] == "Not owner ratified."
-    # Only the direct link is marked; the reader follows the chain from there.
     assert "rests_on_replaced" not in entries["arch"]
+    assert entries["arch"]["inputs_to_check"] == ["design"]
+
+
+def test_revision_citing_its_own_predecessor_is_not_marked():
+    _, entries = digest(
+        stage("d1", "product-design"),
+        stage("d2", "product-design", previous="d1", consumes=["d1"], statement="Changed"),
+    )
+    assert "rests_on_replaced" not in entries["d2"]
+
+
+def test_recorded_audit_warnings_appear_on_the_record_they_concern():
+    audit = [{"subject": "alt", "check": "reconsider_when", "status": "fired", "evidence": "seen"},
+             {"subject": "design", "check": "assumption", "status": "held", "evidence": "fine"}]
+    guardrail = {"condition": "No reader benefits.", "response": "Stop."}
+    _, entries = digest(
+        stage("design", "product-design"),
+        stage("alt", "product-design", standing="deferred", reconsider_when="A trial favors notes."),
+        stage("sel", "next-step", record_type="adaptive_selection", standing="selected",
+              diagnostics={"assumption_audit": audit, "guardrail": guardrail}),
+    )
+    assert entries["alt"]["audit_warnings"] == [
+        {"check": "reconsider_when", "status": "fired", "recorded_by": "sel"}]
+    assert "audit_warnings" not in entries["design"]
+    assert entries["sel"]["guardrail"] == guardrail
 
 
 def test_added_reasoning_is_not_a_replaced_decision():
@@ -71,6 +99,13 @@ def test_digest_query_is_complete_at_any_limit_and_refuses_other_uses(tmp_path):
     payload = query_knowledge(db, **where, operation="continuity-context", limit=1, digest=True)
     assert len(payload["digest"]["current_records"]) == 3
     assert payload["truncated"] is False and payload["claims"] == []
+    command = ["semantic", "knowledge-query", "--db", str(db), "--repository", "t/t", "--target-ref", ref, "--digest"]
+    shown = CliRunner().invoke(cli, [*command, "--operation", "continuity-context", "--json"])
+    assert shown.exit_code == 0, shown.output
+    assert [e["ratification_question"] for e in json.loads(shown.output)["digest"]["current_records"]] == [
+        "Keep goal 0?", "Keep goal 1?", "Keep goal 2?"]
+    refused = CliRunner().invoke(cli, [*command, "--operation", "context-for", "--path", "a", "--path", "b"])
+    assert refused.exit_code != 0 and "--digest is supported only" in refused.output
     for bad in ({"operation": "adaptive-context"}, {"operation": "continuity-context", "complete": True}):
         with pytest.raises(ValueError, match="digest is supported only"):
             query_knowledge(db, **where, digest=True, **bad)
