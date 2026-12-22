@@ -528,9 +528,16 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @semantic_group.command(name="design-lab")
     @click.option("--model", required=True, type=click.File("r", encoding="utf-8"))
     @click.option("--compare-builds", is_flag=True, help="Also minimize distinct operations (up to eight)")
-    def semantic_design_lab(model, compare_builds):
+    @click.option("--situation", help="Receiving or baseline situation for an intervention")
+    @click.option("--remove", multiple=True, help="Initial fact eligible for removal in a contrast")
+    @click.option("--prepare", help="Earlier situation where production is possible")
+    @click.option("--carry", multiple=True, help="Intermediate artifact eligible for transfer")
+    @click.option("--brief-only", is_flag=True, help="Emit only the contrast task without answers")
+    @click.option("--infer-operation", is_flag=True, help="Derive candidate conditions from demonstrations")
+    def semantic_design_lab(model, compare_builds, situation, remove, prepare, carry, brief_only,
+                            infer_operation):
         """Construct and challenge possible journeys without executing operations."""
-        from .design_lab import explore
+        from .design_lab import explore, infer_operation as infer, intervene
 
         def distinct(pairs):
             result = dict(pairs)
@@ -542,7 +549,22 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             raw = model.read(65537)
             if len(raw) > 65536:
                 raise ValueError("model exceeds 65536 characters")
-            result = explore(json.loads(raw, object_pairs_hook=distinct), compare_builds=compare_builds)
+            data = json.loads(raw, object_pairs_hook=distinct)
+            intervention = situation is not None or remove or prepare is not None or carry or brief_only
+            if infer_operation:
+                if intervention or compare_builds:
+                    raise ValueError("infer operations separately from other modes")
+                result = infer(data)
+            elif intervention:
+                if compare_builds:
+                    raise ValueError("use a separate run for --compare-builds")
+                result = intervene(data, situation, remove=remove, prepare=prepare, carry=carry)
+                if brief_only:
+                    if "brief" not in result:
+                        raise ValueError("no contrast brief available")
+                    result = result["brief"]
+            else:
+                result = explore(data, compare_builds=compare_builds)
         except (ValueError, OSError, RecursionError) as exc:
             raise click.ClickException(str(exc)) from exc
         _emit(result, output_json=True)

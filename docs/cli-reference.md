@@ -181,6 +181,8 @@ Follow one record with `--operation explain --subject ID`. Projections need `--c
 
 `sensemaking-skills semantic design-lab --model FILE --compare-builds` searches authored operations, tries combinations and compares how many different routes or capabilities are needed. Use `--model -` for standard input. The [model guide and executable examples](normal-use/design-lab/README.md) explain costs, budgets, blocked cases and limits.
 
+To invent a separating task, specify `--situation NAME` with repeated `--remove FACT`. For a two-stage proposal use `--situation NAME --prepare EARLIER` with repeated `--carry ARTIFACT`. Use `--infer-operation` separately on labeled demonstrations. See [worked interventions](normal-use/design-lab/README.md#when-the-existing-operations-cannot-solve-the-job).
+
 ### Replay an interrupted decision
 
 Use the digest for present state. When a decision has changed during a pause, compare the committed owner briefs and the same two indexed histories rendered with the installed code. Use a trusted local repository and its own trusted index. Both commits must contain docs/owner-decision-brief.md. The example uses Sensemaking's history and creates a temporary external index. Skip the builds when the exact revisions are already indexed.

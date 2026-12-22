@@ -164,7 +164,7 @@ def _small_build(situations, rules, goal, limit, costs, budgets, designs, rows):
     raise AssertionError("full operation set must reproduce reachable cases")
 
 
-def explore(model, *, limit=MAX_STATES, compare_builds=False):
+def _compile(model):
     if not isinstance(model, dict) or (set(model) - {"budgets"}) != {"goal", "situations", "operations", "designs"}:
         raise ValueError("expected goal, situations, operations and designs")
     goal = _names(model["goal"], "goal")
@@ -192,6 +192,12 @@ def explore(model, *, limit=MAX_STATES, compare_builds=False):
     if len(designs) < 2 or any(not v or not v <= rules.keys() for v in designs.values()):
         raise ValueError("supply at least two designs using known operations")
     combined = frozenset().union(*designs.values())
+    return goal, situations, budgets, costs, {k: rules[k] for k in rules if k in combined}, designs
+
+
+def explore(model, *, limit=MAX_STATES, compare_builds=False):
+    goal, situations, budgets, costs, rules, designs = _compile(model)
+    combined = frozenset(rules)
     groups = [*designs.items(), (None, combined)]
     cases = [(k, (v,)) for k, v in situations.items()]
     if len(cases) > 1:
@@ -215,3 +221,125 @@ def explore(model, *, limit=MAX_STATES, compare_builds=False):
         output["small_build"] = _small_build(situations, pool, goal, limit, costs, budgets,
                                              designs, results)
     return output
+
+
+def _subsets(names):
+    for size in range(1, len(names) + 1):
+        yield from combinations(sorted(names), size)
+
+
+def intervene(model, situation, *, remove=(), prepare=None, carry=(), limit=MAX_STATES):
+    """Perturb a working design or introduce an explicit transfer across two contexts."""
+    goal, worlds, budgets, costs, pool, designs = _compile(model)
+    if situation not in worlds:
+        raise ValueError("unknown situation")
+    state = worlds[situation]
+    budget = budgets.get(situation)
+    flags = {"action_authorized": False, "real_world_verified": False}
+    if prepare is None:
+        changes = _names(list(remove), "remove", 6)
+        if carry or not changes or not changes <= state:
+            raise ValueError("choose one to six initial facts to remove, without carry")
+        rivals = {key: {k: v for k, v in pool.items() if k in names}
+                  for key, names in designs.items()}
+
+        def compare(facts):
+            return {k: _search((facts,), rules, goal, limit, costs, budget)
+                    for k, rules in rivals.items()}
+
+        baseline = compare(state)
+        if any(r["status"] == "limit" for r in baseline.values()):
+            return dict(flags, status="limit", baseline=baseline)
+        eligible = [k for k in rivals if baseline[k]["status"] == "found"]
+        if len(eligible) < 2:
+            return dict(flags, status="need_two_working_designs", baseline=baseline)
+        for missing in _subsets(changes):
+            trial = state.difference(missing)
+            outcomes = compare(trial)
+            statuses = {outcomes[k]["status"] for k in eligible}
+            if "limit" in statuses:
+                return dict(flags, status="limit")
+            if len(statuses) > 1:
+                return dict(flags, status="contrast", removed=list(missing),
+                            baseline=baseline, outcomes=outcomes,
+                            brief={"available": sorted(trial), "goal": sorted(goal),
+                                   "budget": budget})
+        return dict(flags, status="no_contrast", baseline=baseline)
+
+    allowed = _names(list(carry), "carry", 6)
+    if remove or prepare not in worlds or prepare == situation or not allowed:
+        raise ValueError("name distinct preparation and receiving situations and allowed artifacts")
+    produced = frozenset().union(*(r[2] for r in pool.values()))
+    if allowed & (goal | state | worlds[prepare]) or not allowed <= produced:
+        raise ValueError("carry only produced intermediate facts absent from both initial states")
+    baseline = _search((state,), pool, goal, limit, costs, budget)
+    if baseline["status"] != "unreachable_in_model":
+        return dict(flags, status="already_reachable" if baseline["status"] == "found" else "limit",
+                    baseline=baseline)
+    for names in _subsets(allowed):
+        bundle = frozenset(names)
+        first = _search((worlds[prepare],), pool, bundle, limit, costs, budgets.get(prepare))
+        if first["status"] == "limit":
+            return dict(flags, status="limit")
+        if first["status"] != "found":
+            continue
+        last = _search((state | bundle,), pool, goal, limit, costs, budget)
+        if last["status"] == "limit":
+            return dict(flags, status="limit")
+        if last["status"] == "found":
+            return dict(flags, status="proposed_transfer", baseline=baseline,
+                        producer=first, transfer=list(names), receiver=last,
+                        without={k: _search((state | (bundle - {k}),), pool, goal,
+                                            limit, costs, budget) for k in names})
+    return dict(flags, status="no_transfer", baseline=baseline)
+
+
+def infer_operation(data):
+    """Induce rival conjunctive guards. Never install an inferred rule automatically."""
+    if not isinstance(data, dict) or set(data) != {"effect", "success", "failure"}:
+        raise ValueError("inference needs effect, success and failure")
+    effect = _names([data["effect"]], "effect")
+
+    def states(key):
+        rows = data[key]
+        if not isinstance(rows, list) or not 1 <= len(rows) <= 64:
+            raise ValueError(f"{key} needs 1..64 starting states")
+        return [_names(row, key, 10) for row in rows]
+
+    yes, no = states("success"), states("failure")
+    facts = sorted(frozenset().union(*yes, *no))
+    if len(facts) > 10 or effect.intersection(facts):
+        raise ValueError("use up to ten varying facts, excluding the effect")
+    overlap = set(yes) & set(no)
+    if overlap:
+        return {"status": "indistinguishable_outcomes", "operations": [],
+                "action_authorized": False, "real_world_verified": False,
+                "conflicts": [{"facts": sorted(row), "success": yes.index(row),
+                               "failure": no.index(row)} for row in sorted(overlap, key=sorted)]}
+    common = frozenset.intersection(*yes)
+    absent = frozenset(facts) - frozenset.union(*yes)
+    rules = []
+    for terms in _subsets(common | absent):
+        selected = frozenset(terms)
+        if any(previous <= selected for previous in rules):
+            continue
+        if all((common & selected) - row or (absent & selected) & row for row in no):
+            rules.append(selected)
+    result = {"action_authorized": False, "real_world_verified": False,
+              "status": "candidates" if rules else "no_consistent_conjunction",
+              "operations": [{"needs": sorted(common & r), "excludes": sorted(absent & r),
+                              "adds": sorted(effect)} for r in rules]}
+    if len(rules) > 1:
+        # All guards agree on a successful state. Flipping one literal used
+        # by only some guards necessarily separates the hypotheses.
+        choices = []
+        for fact in facts:
+            blocked = [i for i, r in enumerate(rules) if fact in r]
+            if 0 < len(blocked) < len(rules):
+                choices.append((abs(len(rules) - 2 * len(blocked)), fact, blocked))
+        _, fact, blocked = min(choices)
+        base = yes[0]
+        result["probe"] = {"control": sorted(base), "change": fact,
+                           "trial": sorted(base ^ {fact}), "predict_failure": blocked,
+                           "predict_success": [i for i in range(len(rules)) if i not in blocked]}
+    return result

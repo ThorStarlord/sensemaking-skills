@@ -1,0 +1,30 @@
+{
+  "goal": ["rival exercised against a separating case"],
+  "situations": {
+    "maintainer": ["repository", "design lab", "paired workflows", "fresh recipient"],
+    "disconnected successor": ["fresh recipient"],
+    "host available": ["fresh recipient", "live coach"]
+  },
+  "operations": {
+    "derive contrast task": {
+      "needs": ["repository", "paired workflows", "design lab"],
+      "adds": ["answer-free case"]
+    },
+    "request live demonstration": {
+      "needs": ["live coach", "fresh recipient"],
+      "adds": ["rival exercised against a separating case"]
+    },
+    "draft and walk a new solution": {
+      "needs": ["fresh recipient", "answer-free case", "operating rules"],
+      "adds": ["rival exercised against a separating case"]
+    },
+    "extract non-negotiable constraints": {
+      "needs": ["repository"],
+      "adds": ["operating rules"]
+    }
+  },
+  "designs": {
+    "coached": ["request live demonstration"],
+    "local lab": ["derive contrast task", "extract non-negotiable constraints", "draft and walk a new solution"]
+  }
+}
