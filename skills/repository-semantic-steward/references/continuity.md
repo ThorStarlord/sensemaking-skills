@@ -206,3 +206,10 @@ For proposed possibility states see [generative continuity](../../using-sensemak
 Preparation emits a derived_from edge per origin. Full snapshot validation
 checks target types and cycles. A partial preflight may know only external
 identities. Rebuild and query the committed index before relying on the links.
+
+When a changed investment spans revisions and the installed CLI supports it, use
+`semantic decision-replay --repo REPO --repository OWNER/NAME --before-db OLD_DB --before-ref OLD_SHA --after-db NEW_DB --after-ref NEW_SHA --handoff-only`
+with complete indexed snapshots and committed owner briefs. Check replacement
+premises, the relevant receiving review and current source before reusing a
+recommendation. Retain useful obligations even if the original plan was superseded.
+Without this command compare the original records and evidence directly.
