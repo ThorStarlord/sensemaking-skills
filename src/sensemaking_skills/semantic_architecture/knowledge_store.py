@@ -555,6 +555,7 @@ def query_knowledge(
     base_ref: str | None = None, base_db_path: str | Path | None = None,
     limit: int = 50, depth: int = 2,
     complete: bool = False,
+    digest: bool = False,
     search_terms: tuple[str, ...] = (), expected_kinds: tuple[str, ...] = (),
     query_text: str | None = None, search_kinds: tuple[str, ...] = (),
     include_lesson_context: bool = False,
@@ -589,6 +590,8 @@ def query_knowledge(
         raise ValueError(f"unsupported semantic knowledge query: {operation}")
     if complete and operation not in {"continuity-context", "adaptive-context"}:
         raise ValueError("complete is supported only for continuity-context and adaptive-context")
+    if digest and (complete or operation != "continuity-context"):
+        raise ValueError("digest is supported only for continuity-context, without complete")
     if operation in {"explain", "impact", "why", "history"} and not subject:
         raise ValueError(f"{operation} requires a claim identifier")
     if operation == "rules-for" and not subject:
@@ -847,10 +850,14 @@ def query_knowledge(
                 claims, relations, subject, limit,
             )
         elif operation == "continuity-context":
-            from .continuity import select_context
+            from .continuity import current_digest, select_context
             if subject is not None:
                 raise ValueError("continuity-context does not accept a subject")
             found_claims, found_relations, extra["continuity"] = select_context(claims, relations)
+            if digest:
+                extra["digest"] = current_digest(found_claims, extra["continuity"])
+                # The digest covers every current record, so nothing is cut by the limit.
+                found_claims, found_relations = [], []
         elif operation == "adaptive-context":
             from .adaptive_selection import adaptive_inputs
             from .continuity import select_context

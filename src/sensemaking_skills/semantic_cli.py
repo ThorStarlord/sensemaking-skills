@@ -594,6 +594,9 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--limit", type=click.IntRange(1, 250), default=50)
     @click.option("--complete", is_flag=True,
                   help="For continuity-context and adaptive-context: return every continuity record without the 250-record envelope bound")
+    @click.option("--digest", is_flag=True,
+                  help="For continuity-context: every current record with its limit, reopening condition and "
+                       "replaced inputs, without history or sources. Start here when resuming work")
     @click.option("--depth", type=click.IntRange(0, 4), default=2)
     @click.option("--json", "output_json", is_flag=True)
     def semantic_knowledge_query(
@@ -603,7 +606,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         search_terms: tuple[str, ...], query_text: str | None, search_kinds: tuple[str, ...],
         include_lesson_context: bool,
         expected_kinds: tuple[str, ...], include_candidates: bool,
-        limit: int, complete: bool, depth: int, output_json: bool,
+        limit: int, complete: bool, digest: bool, depth: int, output_json: bool,
     ) -> None:
         """Read committed semantic records; optionally report active worktree state."""
         from .semantic_architecture.knowledge_store import query_context_paths, query_knowledge
@@ -658,7 +661,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 payload = query_knowledge(
                     db_path, repository=repository_id, target_ref=target_ref,
                     operation=operation, subject=subject, base_ref=base_ref,
-                    limit=limit, depth=depth, complete=complete,
+                    limit=limit, depth=depth, complete=complete, digest=digest,
                     search_terms=search_terms, expected_kinds=expected_kinds,
                     query_text=query_text, search_kinds=search_kinds,
                     include_lesson_context=include_lesson_context,

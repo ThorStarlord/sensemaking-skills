@@ -794,3 +794,45 @@ def select_context(claims, relations):
     queue = [{"id": c["id"], "question": c["attributes"][PROFILE]["ratification_question"]}
              for c in records if c["id"] not in historical and c["attributes"][PROFILE]["standing"] in PENDING]
     return records, edges, {"current_ids": sorted(ids - historical), "owner_ratification_queue": queue}
+
+
+_DIGEST_FIELDS = (
+    "object_id", "record_type", "role", "stage", "dimension", "standing", "disposition", "target",
+    "alternative_to", "claim_ceiling", "reconsider_when", "ratification_question",
+)
+
+
+def current_digest(records, context):
+    """Current records only, each with its limit, reopening condition and replaced inputs.
+
+    "Current" means no later record supersedes it, not that it is still true. An
+    input counts as replaced when a later record changed it; a successor that only
+    added reasoning keeps its predecessor's standing (see ``enrichment_aliases``).
+    """
+    by_id = {c["id"]: c for c in records}
+    lineage = {i: (c["statement"], c["attributes"][PROFILE]) for i, c in by_id.items()}
+    current = context["current_ids"]
+    standing_ids = set().union(*(enrichment_aliases(lineage, i) for i in current))
+    entries = []
+    for identifier in current:
+        profile = by_id[identifier]["attributes"][PROFILE]
+        entry = {"id": identifier, "statement": by_id[identifier]["statement"],
+                 **{k: profile[k] for k in _DIGEST_FIELDS if profile.get(k)}}
+        replaced = [i for i in profile["consumes"] if i in by_id and i not in standing_ids]
+        missing = [i for i in profile["consumes"] if i not in by_id]
+        if replaced:
+            entry["rests_on_replaced"] = replaced
+        if missing:
+            entry["rests_on_missing"] = missing
+        entries.append(entry)
+    entries.sort(key=lambda e: (e["record_type"], e.get("stage", ""), e["object_id"], e["id"]))
+    return {
+        "current_records": entries,
+        "superseded_records_omitted": len(by_id) - len(entries),
+        "reading": [
+            "Current means not superseded by another record; it does not mean still true.",
+            "rests_on_replaced names direct inputs that a later record changed. Check whether the "
+            "conclusion still holds; for a past review or observation it may be expected.",
+            "Reasoning, sources and history are omitted. Use --operation explain --subject ID for one record.",
+        ],
+    }

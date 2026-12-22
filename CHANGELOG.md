@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0-rc.4] - UNRELEASED
 
+### Added
+- **`semantic knowledge-query --operation continuity-context --digest`** — returns every current continuity record with its claim limit, reopening condition and any input a later record replaced, without history, reasoning or sources. `--complete` output grows with every revision and can exceed what an agent can read.
+
 ### Changed
 - **Projection label and format changes (upgrade diff churn)** — generated continuity views changed labels across recent releases. `Pinned original sources` became `Pinned sources` when immutable evidence-file pins joined commit pins (PR #1420). Pins now render as `revision <sha>` or `immutable file at target revision`. Regenerating an older view rewrites these lines without any change in the records. A new projection, `docs/owner-decision-brief.md` (`semantic owner-brief-render`), adds a human-facing view and does not replace the stage views.
 - **Compact continuity edges** — `continuity-prepare` now writes each edge with its subject claim's authority reference instead of a copy of the claim's full evidence list. The claim keeps the full pinned sources, so `verify_pins` is unchanged. `semantic continuity-compact --pack <file>` migrates an existing pack without renaming any claim or edge. Above 448 KiB `continuity-prepare` and `continuity-compact` warn you to roll over to a new pack file. Existing uncompacted packs still load.
