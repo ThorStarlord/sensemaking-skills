@@ -812,15 +812,16 @@ def current_digest(records, context):
     by_id = {c["id"]: c for c in records}
     lineage = {i: (c["statement"], c["attributes"][PROFILE]) for i, c in by_id.items()}
     current = context["current_ids"]
-    standing_ids = set().union(*(enrichment_aliases(lineage, i) for i in current))
+    aliases = {i: enrichment_aliases(lineage, i) for i in current}
+    standing_ids = {alias: i for i in current for alias in aliases[i]}
     entries = []
     for identifier in current:
         profile = by_id[identifier]["attributes"][PROFILE]
         entry = {"id": identifier, "statement": by_id[identifier]["statement"],
                  **{k: profile[k] for k in _DIGEST_FIELDS if profile.get(k)}}
         # A revision normally cites the record it revises; that is lineage, not a changed input.
-        inputs = [i for i in dict.fromkeys([*profile["consumes"], *profile.get("origins", [])])
-                  if i not in {profile.get("previous_state"), profile.get("revises")}]
+        revised = {lineage[i][1].get(k) for i in aliases[identifier] for k in ("previous_state", "revises")}
+        inputs = [i for i in profile["consumes"] if i not in revised]
         replaced = [i for i in inputs if i in by_id and i not in standing_ids]
         missing = [i for i in inputs if i not in by_id]
         if replaced:
@@ -839,8 +840,8 @@ def current_digest(records, context):
         if check := [i for i in profile["consumes"] if i in marked and i != identifier]:
             entry["inputs_to_check"] = check
         for item in (profile.get("diagnostics") or {}).get("assumption_audit", []):
-            if item["status"] != "held" and item["subject"] in by_entry:
-                by_entry[item["subject"]].setdefault("audit_warnings", []).append(
+            if item["status"] != "held" and item["subject"] in standing_ids:
+                by_entry[standing_ids[item["subject"]]].setdefault("audit_warnings", []).append(
                     {"check": item["check"], "status": item["status"], "recorded_by": identifier})
     entries.sort(key=lambda e: (e["record_type"], e.get("stage", ""), e["object_id"], e["id"]))
     return {

@@ -47,6 +47,21 @@ def test_revision_citing_its_own_predecessor_is_not_marked():
     assert "rests_on_replaced" not in entries["d2"]
 
 
+def test_adding_reasoning_neither_restores_a_false_mark_nor_drops_a_warning():
+    audit = [{"subject": "d2", "check": "assumption", "status": "strained", "evidence": "seen"}]
+    revised = dict(consumes=["d1"], statement="Changed")
+    _, entries = digest(
+        stage("d1", "product-design"),
+        stage("d2", "product-design", previous="d1", **revised),
+        stage("d3", "product-design", previous="d2", rationale={"comparison": "why"}, **revised),
+        stage("sel", "next-step", record_type="adaptive_selection", standing="selected",
+              diagnostics={"assumption_audit": audit, "guardrail": {}}),
+    )
+    assert "rests_on_replaced" not in entries["d3"]
+    assert entries["d3"]["audit_warnings"] == [
+        {"check": "assumption", "status": "strained", "recorded_by": "sel"}]
+
+
 def test_recorded_audit_warnings_appear_on_the_record_they_concern():
     audit = [{"subject": "alt", "check": "reconsider_when", "status": "fired", "evidence": "seen"},
              {"subject": "design", "check": "assumption", "status": "held", "evidence": "fine"}]
