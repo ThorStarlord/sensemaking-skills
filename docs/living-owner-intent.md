@@ -138,6 +138,20 @@ the rendering does not include its own enclosing commit ID.
     (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
     — Build and exercise the Adaptive Stage-Selection Skill Set next, followed by real product/feature validation on \`Auteur\`.
 
+### partner-commission
+
+- Record: `intent:e78186d1101c8c6642107b2d`
+- Role: goal; standing: **direct\_owner\_statement**
+- Statement: “I agree with D for question 1, C for question 2 and D for question 3. Please implement all 12 tasks in sensemaking-skills. Proceed without my input. Please choose the owner decisions for me when necessary.” Interpretation from the preceding options in docs/product-futures.md. Delegated strategy follows, without attributing technical choices to the owner.
+- Owner attribution: Owner selection D/C/D in the December 22 conversation, transcribed by agent.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-22-partner.md` line 3, immutable file at target revision
+    (SHA-256: `129d03add66b3c2e17e3677fc0c12059651fa987b9f932c025872678750c9348`)
+    — Owner message transcribed by agent
+
 ### reciprocal-development
 
 - Record: `intent:a2bd4f32219cfc83ee13d866`

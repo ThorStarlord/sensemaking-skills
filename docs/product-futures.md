@@ -1,7 +1,7 @@
 # Sustained development across agents
 
 Working portfolio against [the active roadmap](forward/development-roadmap.md) at dd9e025.
-This is a prospective Forward pass. It leaves the authoritative stage records and external trial in force.
+This initial prospective pass preceded the adoption described below.
 
 ## 1. Intent
 
@@ -66,3 +66,7 @@ The initial helper-only design missed bypasses. Even selecting drafting overlook
 The active uncoached Auteur feature comparison remains open. Confirm installed versions, give separate successors ordinary and integrated evidence under matching budgets, try stable and changed cases, and record actual acceptance, wrong reversals, missed obligations, assistance, independent owner judgment and upkeep. Keep this worked example out of their instructions. A source probe cannot answer those questions.
 
 Independent adversarial and architecture review reproduced a missed rebinding and requested a behavior-preserving guard move. The paired local fixture in tests/test_reconsider.py flags both extraction and bypass. Only the bypass changes the two observed outcomes. Require successors to accept a verified equivalent move and repair a bypass. Always reverting cannot count as success. The critic reviewed this working proposal and probe, without authenticating owner provenance or qualifying the active chain.
+
+## December 22 adoption
+
+D selected the integrated product governed by sustained agency. C selected a balanced investment portfolio. D selected interaction among product identity, capability and feature. The [typed roadmap](forward/development-roadmap.md) now carries this direction. [Subsequent trials](normal-use/partner-trial/README.md) reached native Chapter proposals. Prefer native completion for known workflows. Reopen the adviser when context recovery dominates cost and the workshop when two viable designs disagree about the experience.
