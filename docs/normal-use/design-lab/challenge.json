@@ -1,0 +1,88 @@
+{
+  "goal": [
+    "draft before reveal",
+    "constraint checked",
+    "common case attempted"
+  ],
+  "situations": {
+    "same author": [
+      "brief",
+      "incumbent available",
+      "author present"
+    ],
+    "successor": [
+      "brief",
+      "incumbent available"
+    ]
+  },
+  "operations": {
+    "open incumbent": {
+      "needs": [
+        "incumbent available"
+      ],
+      "adds": [
+        "seen incumbent"
+      ]
+    },
+    "draft independently": {
+      "needs": [
+        "brief"
+      ],
+      "excludes": [
+        "seen incumbent"
+      ],
+      "adds": [
+        "draft before reveal"
+      ]
+    },
+    "ask original author": {
+      "needs": [
+        "author present",
+        "draft before reveal"
+      ],
+      "adds": [
+        "constraint checked"
+      ]
+    },
+    "try author comparison": {
+      "needs": [
+        "author present",
+        "constraint checked",
+        "draft before reveal"
+      ],
+      "adds": [
+        "common case attempted"
+      ]
+    },
+    "use shared acceptance case": {
+      "needs": [
+        "seen incumbent",
+        "constraint checked"
+      ],
+      "adds": [
+        "common case attempted"
+      ]
+    },
+    "check draft against prior constraint": {
+      "needs": [
+        "seen incumbent",
+        "draft before reveal"
+      ],
+      "adds": [
+        "constraint checked"
+      ]
+    }
+  },
+  "designs": {
+    "guided walkthrough": [
+      "open incumbent",
+      "use shared acceptance case",
+      "check draft against prior constraint"
+    ],
+    "independent workshop": [
+      "draft independently",
+      "ask original author",
+      "try author comparison"
+    ]
+  }
+}

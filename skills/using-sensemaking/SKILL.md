@@ -11,6 +11,8 @@ You own the control loop. This Skill is the single entrypoint ([ADR 0034](https:
 
 ## Core rules
 
+When asked to invent competing product experiences, try a [design exchange](references/design-exchange.md) before ranking the existing options.
+
 For sustained work apply [developmental feedback](references/developmental-feedback.md). Reopen the decision responsible for a material discrepancy and verify the resulting change.
 
 For open product futures, use [generative long-horizon development](references/generative-long-horizon-development.md).
