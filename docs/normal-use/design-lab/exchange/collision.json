@@ -1,0 +1,5 @@
+{
+  "effect": "allow the named passenger",
+  "success": [["unused code", "presented first"]],
+  "failure": [["unused code", "presented first"]]
+}
