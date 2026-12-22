@@ -444,6 +444,35 @@ the rendering does not include its own enclosing commit ID.
     (SHA-256: `9b4f2c03ec79a4f602d930d58877ea9b3d4e21f6b880c8459fc5ce6f470f96c4`)
     — A separate reviewer traced the Stage 5
 
+### interrupted-call-migration
+
+- Record: `devstate:d4e4cf7c18c867f6cda789ec`
+- Developmental state (capability; build); standing: **observed**
+- Statement: Patch rehearsal now searches intermediate file mixtures and returns reviewable per-file patches or blockers for nominated Python calls.
+- Effect: A successor can try a staged implementation or choose an atomic change or temporary bridge.
+- Claim ceiling: Optional internal construction. No runtime guarantee, external demand or release authority.
+- Consumes: stage:8b19457c41a18238a40eee6c
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-21-generative-horizon.md` line 7, immutable file at target revision
+    (SHA-256: `e441cad01a9a05d87a2f89f4ed887d1415bde792e8f9456f5135b5a5ac8d1aea`)
+    — The combined construction was to extract actual single-file patches
+
+### interrupted-call-migration-replay
+
+- Record: `devstate:53caca704de5185bf251d739`
+- Developmental state (evidence; verification); standing: **observed**
+- Statement: Self-application exposed an intermediate missing import. After isolating the helper, rehearsal caught the unexpected allow\_single keyword and both reordered steps passed import and signature probes.
+- Effect: Inspect dependencies outside call shapes and recheck policy and support obligations on resumption. Retain the plain-notes comparison for Auteur.
+- Claim ceiling: One internal migration and controlled examples. No independent owner rating or comparative efficacy.
+- Consumes: stage:8b19457c41a18238a40eee6c, devstate:d4e4cf7c18c867f6cda789ec
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-21-generative-horizon.md` line 13, immutable file at target revision
+    (SHA-256: `e441cad01a9a05d87a2f89f4ed887d1415bde792e8f9456f5135b5a5ac8d1aea`)
+    — Applying the patches in a disposable source archive
+  - `.sensemaking/evidence/2026-12-21-generative-horizon.md` line 15, immutable file at target revision
+    (SHA-256: `e441cad01a9a05d87a2f89f4ed887d1415bde792e8f9456f5135b5a5ac8d1aea`)
+    — The correction refuses steps for changed files
+
 ## Deferred or rejected alternatives
 
 ### development-path-cold-start-third-repository

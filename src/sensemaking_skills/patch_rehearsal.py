@@ -840,6 +840,7 @@ def rehearse_patch(
     include_call_contract: bool = False,
     call_contract_focuses: tuple[str, ...] = (),
     call_contract_stage_paths: tuple[str, ...] = (),
+    plan_call_migration: bool = False,
     include_unchanged_contract_consumers: bool = False,
     include_verification_plan: bool = False,
     allow_source_additions: bool = False,
@@ -875,11 +876,15 @@ def rehearse_patch(
         raise ValueError("--include-unchanged-consumers requires --source-path and --source-symbol")
     if include_call_contract and source_path is None:
         raise ValueError("--include-call-contract requires --source-path and --source-symbol")
+    if plan_call_migration:
+        if not call_contract_focuses or include_verification_plan:
+            raise ValueError("--plan-call-migration needs --call-contract-focus and a separate verification plan")
+        include_unchanged_contract_consumers = True
     contract_focuses: list[tuple[str, str]] = []
     if call_contract_focuses:
         if source_path is not None or include_call_contract or include_unchanged_consumers:
             raise ValueError("--call-contract-focus is separate from single-focus source and consumer options")
-        if not 2 <= len(call_contract_focuses) <= 8 or len(set(call_contract_focuses)) != len(call_contract_focuses):
+        if not (1 if plan_call_migration else 2) <= len(call_contract_focuses) <= 8 or len(set(call_contract_focuses)) != len(call_contract_focuses):
             raise ValueError("--call-contract-focus requires 2..8 distinct path#symbol nominations")
         for nomination in call_contract_focuses:
             path, separator, symbol = nomination.partition("#")
@@ -978,6 +983,19 @@ def rehearse_patch(
         if source_path is not None and source_path not in paths:
             raise ValueError("--source-path must name an actual changed Python file in the patch")
         unchanged_focus_paths = sorted({path for path, _ in contract_focuses if path not in paths})
+        if plan_call_migration:
+            if structural or unchanged_focus_paths or len(paths) < 2 or not all(p.endswith(".py") for p in paths):
+                raise ValueError("migration requires modified Python files and changed declaration focuses")
+            blocks = re.split(rb"(?m)(?=^diff --git )", patch)
+            if blocks[0] or len(blocks) != len(paths) + 1:
+                raise ValueError("migration requires one Git diff block per file")
+            pieces = {}
+            for part in blocks[1:]:
+                part_paths, _ = _patch_paths(checkout, part, tracked, sha)
+                if len(part_paths) != 1:
+                    raise ValueError("ambiguous migration diff block")
+                _apply_git(checkout, part, "--check")
+                pieces[part_paths[0]] = part
         if unchanged_focus_paths and (include_verification_plan or call_contract_stage_paths):
             raise ValueError("verification and contract-stage projections require changed-file contract focuses")
         if unchanged_focus_paths and not any(path.endswith(".py") for path in paths):
@@ -1259,8 +1277,13 @@ def rehearse_patch(
                 candidate_python_sources, contract_focuses, limit=limit,
                 invariant_reference_contexts=invariant_contexts,
                 unchanged_focus_sources=unchanged_focus_sources,
+                allow_single=plan_call_migration,
             ) if contract_focuses else None
         )
+        migration = None
+        if plan_call_migration:
+            from .semantic_architecture.prospective_stage import plan_call_migration as find_order
+            migration = find_order(call_contract_set, before, candidate_python_sources, unchanged_sources, pieces)
         call_contract_stage = (
             project_call_contract_stage(
                 call_contract_set,
@@ -1470,6 +1493,9 @@ def rehearse_patch(
                 **call_contract_set, "base_ref": sha,
                 "patch_sha256": hashlib.sha256(patch).hexdigest(),
             }} if call_contract_set is not None else {}),
+            **({"call_migration": {**migration, "base_ref": sha,
+                                   "patch_sha256": hashlib.sha256(patch).hexdigest()}}
+               if migration is not None else {}),
             **({"candidate_call_contract_stage": {
                 **call_contract_stage, "base_ref": sha,
                 "patch_sha256": hashlib.sha256(patch).hexdigest(),

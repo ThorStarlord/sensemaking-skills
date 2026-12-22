@@ -127,4 +127,6 @@ justified stopping. No strategy selection or commitment authority follows.
 
 ## Continuing an idea
 
+Evaluate unrealized benefit separately from confidence. Challenge a roadmap that defers every ambitious idea for lack of evidence with a bounded move that could supply it. Reconsider after success as well as failure.
+
 When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `development-strategy-review`. Revisit an overlooked trajectory when its premise changes. Identify the least costly sufficient evidence. When a trial is warranted, give the receiving specialist a discriminating comparison and its stop condition. No idea quota or extra write authority follows.

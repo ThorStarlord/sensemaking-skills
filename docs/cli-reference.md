@@ -246,6 +246,34 @@ This single-ref mode does not resolve package-manager membership, versions,
 installation, import/export conditions, actual service composition or runtime
 dependencies. See [package declaration routes](semantic-architecture/persistent-knowledge-cli.md#package-declaration-routes).
 
+To investigate a staggered Python API migration, use a standard Git diff
+of 2–8 modified Python files with one diff block per file.
+
+```bash
+sensemaking-skills semantic patch-rehearsal --repo . --ref HEAD \
+  --patch-file change.patch --call-contract-focus api.py#price \
+  --plan-call-migration --json
+```
+
+Repeat the focus for up to eight changed declarations. This opt-in mode
+includes unchanged direct consumers, requires changed direct caller evidence
+per focus and keeps verification planning separate. No additions or
+knowledge co-design. The result includes patch text (context and removed
+lines too). Treat it as private source. No patch is applied to the active tree.
+
+| call_migration.status | What to do |
+| --- | --- |
+| ORDER_FOUND | Review the first deterministic file order found. Each `steps[].patch` is one UTF-8 Git diff from the input. Verify the base and hashes, inspect non-call dependencies, then test every prefix before landing it. |
+| FINAL_MISMATCH | Inspect the witness in the complete candidate. A different order alone cannot repair that call. |
+| NO_SINGLE_FILE_ORDER | The reported call shapes reject every one-file path. Consider joint deployment or author a compatibility bridge and rehearse both phases. |
+| INSUFFICIENT_EVIDENCE | Inspect reasons and blockers. Narrow the patch, raise a clipped inventory limit within bounds, or use direct inspection. |
+
+Scope is direct syntactic call shapes for nominated declarations. No
+guarantees for behavior, deployed versions, test consumers under `tests/`,
+indirect dispatch or imports outside the analysis. A clean final patch can
+still have an unsafe intermediate state. Rehearse again on a changed base.
+See [the development exercise](generative-long-horizon-development.md).
+
 For an explicit proposed text patch that has not been applied to the active checkout,
 `sensemaking-skills semantic patch-rehearsal --repo . --ref BASE --patch-file FILE --json`
 applies it in a disposable exact-commit worktree and composes the existing

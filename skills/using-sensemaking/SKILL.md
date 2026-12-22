@@ -11,6 +11,10 @@ You own the control loop. This Skill is the single entrypoint ([ADR 0034](https:
 
 ## Core rules
 
+For open product futures, use [generative long-horizon development](references/generative-long-horizon-development.md).
+Treat uncertain upside and evidential confidence separately. Carry a promising
+idea into a bounded build when authorized, then let the result change the plan.
+
 - **Environment:** prefer the existing checkout for sequential work. Before
   adding isolation or retiring resources, apply [environment stewardship](references/development-environment-stewardship.md).
   Preserve valuable state and verify cleanup or transfer unresolved ownership.
