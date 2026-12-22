@@ -1,0 +1,111 @@
+{
+  "goal": [
+    "boarded"
+  ],
+  "situations": {
+    "normal": [
+      "phone",
+      "desk",
+      "network",
+      "ID",
+      "fresh roster",
+      "single gate",
+      "name index"
+    ],
+    "dead battery, late": [
+      "desk",
+      "network",
+      "ID",
+      "fresh roster",
+      "single gate",
+      "name index"
+    ],
+    "also offline": [
+      "ID",
+      "fresh roster",
+      "single gate",
+      "name index"
+    ],
+    "roster stale": [
+      "ID",
+      "single gate",
+      "name index"
+    ],
+    "scanner only offline": [
+      "ID",
+      "fresh roster",
+      "single gate"
+    ]
+  },
+  "operations": {
+    "show mobile ticket": {
+      "needs": [
+        "phone"
+      ],
+      "adds": [
+        "booking reference"
+      ],
+      "cost": 10
+    },
+    "desk reprint": {
+      "needs": [
+        "desk",
+        "ID",
+        "network"
+      ],
+      "adds": [
+        "booking reference"
+      ],
+      "cost": 180
+    },
+    "match ID to manifest": {
+      "needs": [
+        "ID",
+        "name index"
+      ],
+      "adds": [
+        "booking reference"
+      ],
+      "cost": 35
+    },
+    "check live and admit": {
+      "needs": [
+        "network",
+        "booking reference"
+      ],
+      "adds": [
+        "boarded"
+      ],
+      "cost": 5
+    },
+    "mark roster and admit": {
+      "needs": [
+        "single gate",
+        "fresh roster",
+        "booking reference"
+      ],
+      "adds": [
+        "boarded"
+      ],
+      "cost": 15
+    }
+  },
+  "designs": {
+    "ticket scanning": [
+      "show mobile ticket",
+      "desk reprint",
+      "mark roster and admit"
+    ],
+    "online verification": [
+      "match ID to manifest",
+      "check live and admit"
+    ]
+  },
+  "budgets": {
+    "normal": 240,
+    "dead battery, late": 60,
+    "also offline": 60,
+    "roster stale": 60,
+    "scanner only offline": 60
+  }
+}

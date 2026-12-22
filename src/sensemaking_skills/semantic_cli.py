@@ -525,6 +525,28 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     _operation_hint("adaptive-context", "--complete")
     _operation_hint("continuity-context", "--digest")
 
+    @semantic_group.command(name="design-lab")
+    @click.option("--model", required=True, type=click.File("r", encoding="utf-8"))
+    @click.option("--compare-builds", is_flag=True, help="Also minimize distinct operations (up to eight)")
+    def semantic_design_lab(model, compare_builds):
+        """Construct and challenge possible journeys without executing operations."""
+        from .design_lab import explore
+
+        def distinct(pairs):
+            result = dict(pairs)
+            if len(result) != len(pairs):
+                raise ValueError("duplicate model key")
+            return result
+
+        try:
+            raw = model.read(65537)
+            if len(raw) > 65536:
+                raise ValueError("model exceeds 65536 characters")
+            result = explore(json.loads(raw, object_pairs_hook=distinct), compare_builds=compare_builds)
+        except (ValueError, OSError, RecursionError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(result, output_json=True)
+
     @semantic_group.command(name="decision-replay")
     @click.option("--repo", required=True, type=click.Path(exists=True, file_okay=False, path_type=Path))
     @click.option("--repository", required=True)

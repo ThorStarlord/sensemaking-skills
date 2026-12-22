@@ -1,0 +1,18 @@
+{
+  "goal": ["case walked through"],
+  "situations": {
+    "local": ["local runtime", "request", "private"],
+    "remote": ["host available", "request", "private"]
+  },
+  "operations": {
+    "run locally": {"needs": ["local runtime"], "adds": ["case walked through"]},
+    "ask host to run": {"needs": ["host available"], "adds": ["case walked through"]},
+    "extract case": {"needs": ["request"], "adds": ["case"]},
+    "redact case": {"needs": ["case"], "removes": ["private"]},
+    "simulate by hand": {"needs": ["case"], "excludes": ["private"], "adds": ["case walked through"]}
+  },
+  "designs": {
+    "routed": ["run locally", "ask host to run"],
+    "portable": ["extract case", "redact case", "simulate by hand"]
+  }
+}

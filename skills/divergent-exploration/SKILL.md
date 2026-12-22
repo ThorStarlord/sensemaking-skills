@@ -27,6 +27,8 @@ capabilities for the intellectual result.
 
 ## Generate through transformation
 
+If the original author supplies invisible help, try the [design exchange](../using-sensemaking/references/design-exchange.md). Let a receiver attempt the job before explaining the incumbent.
+
 Choose and adapt operations from [Generative Instruments](references/generative-instruments.md)
 when they can open a different possibility. Do not perform them as a
 required sequence. Their inputs and outputs are intellectual objects,
