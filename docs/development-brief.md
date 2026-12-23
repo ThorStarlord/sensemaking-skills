@@ -235,3 +235,83 @@ decision, isolate the contribution and exercise it again. No paid run, external
 repository change, author consent or independent qualification is implied by
 this document. The current draft PR 1450 implements guidance only; this program
 records the remaining work, not its completion.
+
+
+## Approved direction: Living Developmental Responsibility Register
+
+Owner approval, 23 December 2026: adopt the recommended ontology-aware register,
+selective consequential lifecycle history, and maintenance during authorized
+developmental work (D/C/D). This is a design commitment and implementation
+program, not evidence that the register already exists.
+
+The register answers what we committed to accomplish, why, what has been
+realized and what remains warranted. Owner Intent governs purpose; the Living
+Development Brief preserves understanding; Forward roadmap expresses strategy;
+the register tracks commitments; transition history explains their evolution;
+the product changelog records realized product changes. Link rather than copy
+these sources. Inspect existing typed developmental state and transition records
+before extending schemas. Preserve ADR 0038, Steward authority, the single public
+controller and agent-owned semantic judgment. Prefer a current-state Markdown
+projection and append-oriented transition view of existing semantic records
+where adequate; proposed filenames are developmental-responsibilities.md and
+developmental-history.md, not mandated new stores.
+
+Each consequential responsibility needs stable identity, title, parent program,
+origin and authority, intended accomplishment, rationale, priority, lifecycle
+state, dependencies, realization strategy, fulfillment criteria, evidence and
+limits, reconsideration conditions, related responsibilities and transition
+references. Separate authorization, implementation, exercise, evaluation and
+fulfillment. Allow deferred, blocked, reopened, superseded, transformed and
+retired states; retain consequential rejected proposals without implying
+authorization. Transitions identify prior and resulting state, reason, evidence,
+authority and successor links. Do not infer fulfillment from a contract edit,
+green tests alone, or a commit. Preserve negative findings and changed premises.
+
+Initial proposed stable identifiers for the preceding approved program are
+GDA-001 through GDA-015 in its existing numbered order. Their current statuses
+are those recorded above; no status advances merely through registration.
+Recover earlier outstanding commitments from source-linked history, distinguish
+superseded and fulfilled work, and surface uncertainty instead of inventing
+owner decisions. Routine commands, minor edits, transcripts and speculative
+brainstorms belong in their respective sources, not the register.
+
+Strict read-only Forward inspects and proposes without writes. Documentation
+assessment maintains authorized records only; authorized execution reconciles
+actual evidence and transitions; review challenges unsupported claims.
+Forward consults existing responsibilities before originating new ones;
+Adaptive selects warranted work; Build Loop supplies actual realization and
+receiving evidence; Development Strategy Review challenges closure; Steward
+maintains semantic relations; the brief links current and historical views.
+No automatic semantic ratification or background file-change controller.
+
+### Responsibility register implementation program
+
+P0:
+1. Audit existing responsibility, state, transition and projection mechanisms.
+2. Establish responsibility ontology and distinguish possibility from commitment.
+3. Establish stable identities and traceable origin.
+4. Implement lifecycle and evidence-sensitive transitions.
+5. Establish the current-state register.
+6. Establish persistent transition history.
+7. Import and reconcile the fifteen GDA responsibilities.
+8. Recover outstanding commitments from earlier programs without resurrecting
+   obsolete work or inventing authority.
+9. Integrate Forward Long-Horizon Development and its read-only boundary.
+10. Integrate Adaptive selection and reconsideration.
+
+P1:
+11. Integrate Build Loop and actual downstream realization evidence.
+12. Integrate Development Strategy Review and unsupported-closure correction.
+13. Integrate the Living Development Brief without competing authority.
+14. Exercise supersession, transformation, reopening and retirement.
+15. Validate fresh-agent continuation and prevention of repeated or lost work.
+
+Priorities express emphasis, not mandatory sequence. Qualification requires a
+real authorized development cycle, actual transition records, synchronized
+views and a fresh recipient who correctly recovers unfinished work, avoids
+repeating fulfilled work, recognizes changed premises and pursues a warranted
+next responsibility. Compare against ordinary issue tracking or concise notes;
+simplify if equivalent. Test read-only nonmutation, authority separation,
+identity stability and evidence-linked transitions where executable behavior
+is introduced. This documentation update does not implement or qualify the
+register, import records, or change the authoritative Forward selection.
