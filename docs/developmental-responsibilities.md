@@ -27,6 +27,8 @@ Registration does not advance lifecycle status, grant action authority, or estab
 | `GDA-013` | P2 | **proposed** | Cross-project intellectual transfer |
 | `GDA-014` | P2 | **proposed** | Independent adoption |
 | `GDA-015` | P2 | **proposed** | Cumulative developmental agency |
+| `HIST-001` | P1 | **in_progress** | Adaptive Stage-Selection Skill Set milestone and real product validation |
+| `HIST-002` | P2 | **proposed** | 1.0 RC5 release qualification across two independent repositories |
 
 ## P0
 
@@ -212,6 +214,21 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Related responsibilities:** `GDA-001`, `GDA-013`
 - **Transition references:** `TR-004`
 
+### `HIST-001` — Adaptive Stage-Selection Skill Set milestone and real product validation
+
+- **Lifecycle state:** `in_progress`
+- **Parent program:** Recovered pre-Dec-23 owner commitments (owner-intent.json)
+- **Origin & authority:** Direct owner statements intent:dfa2d49fcab5c57e92c74b95 and intent:bf459a4a44bd70dbb5c726a7
+- **Intended accomplishment:** Operate the Adaptive Stage-Selection Skill Set alongside the Forward Logical-Causal Skill Set under using-sensemaking and validate it on real product/feature development.
+- **Rationale:** Explicit owner commitment to parallel Forward and Adaptive competencies; partially realized in code/projections, real external product validation remains open.
+- **Realization strategy:** Integrate the Responsibility Register into Adaptive selection (P0 \#10) and validate on authorized software/creative targets without conflating the two tracks.
+- **Fulfillment criteria:** Adaptive Stage-Selection is exercised on real multi-cycle product development with recorded outcome evidence and preserved reconsideration triggers.
+- **Evidence & limits:** Adaptive selection records and deterministic projections exist and pass unit tests; independent external product/feature validation remains open.
+- **Reconsideration conditions:** Reopen if owner reprioritizes away from parallel Forward/Adaptive competencies or if simpler selection notes perform equivalently.
+- **Dependencies:** `GDA-001`
+- **Related responsibilities:** `GDA-005`, `GDA-009`, `GDA-012`
+- **Transition references:** `TR-005`
+
 ## P2
 
 ### `GDA-013` — Cross-project intellectual transfer
@@ -258,3 +275,18 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Dependencies:** `GDA-008`, `GDA-010`, `GDA-013`, `GDA-014`
 - **Related responsibilities:** none
 - **Transition references:** none
+
+### `HIST-002` — 1.0 RC5 release qualification across two independent repositories
+
+- **Lifecycle state:** `proposed`
+- **Parent program:** Recovered pre-Dec-23 release commitments (README.md, STATUS.md, Stage 5 completion horizon)
+- **Origin & authority:** README.md release target 1.0.0rc5 and Stage 5 completion horizon (stage:9099744ca2fa20ac4e903a7e)
+- **Intended accomplishment:** Complete fresh freeze and 1.0 release qualification with outcome evidence from at least two independent repositories.
+- **Rationale:** Post-RC4 RC5 identity is development-only; release qualification remains an unfulfilled milestone required for 1.0.
+- **Realization strategy:** Complete independent adoption and longitudinal outcome evidence on at least two unrelated repositories, then run fresh release freeze/qualification.
+- **Fulfillment criteria:** Fresh RC5 freeze and qualification evidence recorded across at least two independent repositories with owner release approval.
+- **Evidence & limits:** RC4 was qualified at d2652100 and supplies no qualification to post-RC4 bytes; B4/RC5 not reached.
+- **Reconsideration conditions:** Reopen if owner changes the 1.0 release scope or qualification criteria.
+- **Dependencies:** `GDA-014`, `GDA-015`
+- **Related responsibilities:** `GDA-014`, `GDA-015`
+- **Transition references:** `TR-006`

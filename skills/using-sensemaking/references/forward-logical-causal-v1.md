@@ -234,3 +234,18 @@ automatic routing, scoring or hidden controller. Its contract, dispositions and
 typed records are specified in [Adaptive Stage-Selection](adaptive-stage-selection-v1.md).
 This contract defines the boundary, not implementation authority or a claim of
 beneficiary benefit.
+
+## Living Developmental Responsibility Register and read-only boundary
+
+Before originating new commitments in Stage 5 (`development-roadmap`), consult
+`.sensemaking/register/developmental-responsibilities.json` (and its derived
+views `docs/developmental-responsibilities.md` and `docs/developmental-history.md`)
+when present. Reuse existing stable identifiers, link supersessions or
+reopenings explicitly, and never infer fulfillment from a contract edit, green
+tests alone, or a commit.
+
+In **strict read-only** Forward mode, never write to the register or regenerate
+its views: run `sensemaking-skills semantic responsibility-render --check` (or
+`responsibility-query`) to verify synchronization and inspect open commitments,
+and return any proposed new responsibilities or lifecycle transitions inline.
+

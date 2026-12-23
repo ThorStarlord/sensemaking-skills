@@ -2476,3 +2476,43 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             output_json=output_json,
         )
 
+    @semantic_group.command(name="responsibility-query")
+    @click.option(
+        "--register",
+        "register_path",
+        default=Path(".sensemaking/register/developmental-responsibilities.json"),
+        type=click.Path(exists=True, dir_okay=False, path_type=Path),
+        help="Typed responsibility register JSON file.",
+    )
+    @click.option(
+        "--state",
+        "state_filter",
+        default="",
+        help="Optional comma-separated lifecycle_state filter (e.g. in_progress,blocked,reopened).",
+    )
+    @click.option(
+        "--priority",
+        "priority_filter",
+        default="",
+        help="Optional comma-separated priority filter (P0,P1,P2).",
+    )
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_responsibility_query(
+        register_path: Path,
+        state_filter: str,
+        priority_filter: str,
+        output_json: bool,
+    ) -> None:
+        """Read-only mechanical filter over the Living Developmental Responsibility Register."""
+        from .semantic_architecture.responsibility_register import load_register, query_register
+
+        states = tuple(s.strip() for s in state_filter.split(",") if s.strip())
+        priorities = tuple(p.strip() for p in priority_filter.split(",") if p.strip())
+        try:
+            data = load_register(register_path)
+            payload = query_register(data, states=states, priorities=priorities)
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+
