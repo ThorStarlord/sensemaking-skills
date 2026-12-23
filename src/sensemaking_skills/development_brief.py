@@ -16,6 +16,8 @@ VIEWS = (
     "docs/forward/development-roadmap.md",
     "docs/adaptive-stage-selection.md",
     "docs/owner-decision-brief.md",
+    "docs/developmental-responsibilities.md",
+    "docs/developmental-history.md",
 )
 FIELDS = {
     "intent": "Governing intent and limits",
@@ -62,6 +64,7 @@ def evidence_index(root):
             "docs/normal-use",
             ".sensemaking/evidence",
             ".sensemaking/knowledge",
+            ".sensemaking/register",
         ]
     )
     return "<!-- evidence-index " + hashlib.sha256(entries).hexdigest() + " -->"
@@ -141,7 +144,7 @@ def run(root, mode, proposal=None, expected=None):
         changed.append("malformed or duplicate source entries")
     if old and evidence_index(root) not in old:
         changed.append(
-            "indexed docs/normal-use, .sensemaking/evidence or .sensemaking/knowledge"
+            "indexed docs/normal-use, .sensemaking/evidence, .sensemaking/knowledge or .sensemaking/register"
         )
     for path, digest in pins:
         try:

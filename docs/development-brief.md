@@ -5,31 +5,31 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Preserve the author’s choice about what remains uncertain. The owner selected automatic maintenance for authorized development, explicit documentation-only assessment and strict read-only use, with selective retention to support cumulative invention. The application below is an agent proposal.
+**Governing intent and limits.** Preserve ADR 0038 and the integrated Skills plus typed semantic store commitment. Follow the owner-approved December 23 D/C/D direction: layered living documentation, independent creative and software evidence tracks, and a first-class Living Developmental Responsibility Register (GDA-001 through GDA-015, plus recovered HIST-001 and HIST-002).
 
-**Previously expected.** A second reader could trace which choice led to which ending. We expected the match to settle whether the intended consequence was legible.
+**Previously expected.** The earlier December 22 continuation block pinned the Auteur creative-continuity receiving check (stage:49ac534d69081efa4a5a4404) as the sole next step, leaving authorized software development stalled on unavailable author access.
 
-**Evidence and limits.** Both comparisons ran. Both readers matched the routes but exposed a rival explanation and an unstated obligation. The final edit has no independent author judgment. Structural checks cannot settle reception. In the withdrawal trial a short note also recovered the next decision. A blind agent combined the maintained warning about identification with the note recipient’s signature idea. Inputs differed.
+**Evidence and limits.** PRs #1450, #1451 and #1452 merged with all 8 CI checks green on main (285b5be): Dec 23 owner intent, Stage 5 roadmap (stage:9099744ca2fa20ac4e903a7e) and Adaptive selection (adaptive:4fb23069aa6cd10dcbf0c209) are reconciled, and the typed Responsibility Register (.sensemaking/register/developmental-responsibilities.json) with 17 entries and 6 transitions is live. Zero human author outcome observations exist for GDA-012.
 
-**What changed and why.** Keep the ordinary note for settled work. A public citation rule changed our proposed correction into a withdrawal of endorsement. That might protect the witness while delaying relief. Check the cost with a writer before adding it to the story.
+**What changed and why.** Unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/ and docs/development-brief.md) under development_brief.py so one read-only entry check catches drift across all three. Kept the Auteur creative receiving gate (GDA-012) independently blocked on author access while advancing software-track P1 work.
 
-**Alternative and reopening condition.** Use a direct correction for a settled edit. Reopen blind comparison if plausible continuations make different commitments that the author cannot distinguish in isolation.
+**Alternative and reopening condition.** Collapsing .sensemaking/register/ into continuity_v1 was considered and set aside because the owner confirmed the Responsibility Register is a first-class domain object earning its own store and lifecycle history. Reopen if P1 #15 continuation evaluation shows ordinary concise notes achieve equivalent recovery at lower cost.
 
-**Next use and recovery.** Draft a disposable continuation. With a willing writer, choose the ambiguity to protect, interrupt before committing, reopen the actual passage and inspect the following Chapter request. Restore the copy if it changes canon unintentionally.
+**Next use and recovery.** Supersede the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records via Steward so the persisted Forward chain matches the 3-surface architecture, then integrate Build Loop and Development Strategy Review (P1 #11-#12) and run the P1 #14-#15 lifecycle and continuation exercises.
 
-**Prediction, comparison and reversal.** Give the same clues in both forms across later revisions. Prefer the note if it protects the same intent at lower effort. No author has adopted the withdrawal scene.
+**Prediction, comparison and reversal.** Verify that development_brief and responsibility-render --check both exit 0 on main, and that mutating .sensemaking/register/ or its projections triggers development_brief exit 1. Evaluate actual continuation benefit in P1 #15 against ordinary notes before expanding further.
 
 ### Recheck before continuing
 
-- [.sensemaking/knowledge/creative-continuity.json](../.sensemaking/knowledge/creative-continuity.json) <!-- sha256 fd86d3610d304b365e7b6a7a740b946e917e7a184edcea5a8f6ffc0425e933dd -->
-- [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:3b9428bf2978844ad46e0e6e` <!-- sha256 d881d1dedbf572807d320fcab2c0aacbc50920817ab35fc93e59ef296104e858 -->
-- [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:49ac534d69081efa4a5a4404` <!-- sha256 cc859f6714c57819cb3ee4dbdeb6def2f5c4b76c8d20b0d023714294982c9bc3 -->
-- [docs/normal-use/auteur-trajectories/README.md](normal-use/auteur-trajectories/README.md) <!-- sha256 e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca -->
-- [docs/normal-use/consequence/README.md](normal-use/consequence/README.md) <!-- sha256 fd7fefb2922212a5c99c3feb6904c83c4f9b859f209f6d58c65c3836f41c8005 -->
-- [docs/normal-use/consequence/story.md](normal-use/consequence/story.md) <!-- sha256 bbdf4d7b76ccf8f3d58122ba808fa375963cb218a316d4d0dbd7c18151ddae03 -->
-- [docs/normal-use/consequence/withdrawal.md](normal-use/consequence/withdrawal.md) <!-- sha256 37974f5325330080ae358e20f845039855ecd143ac59b8e3494c357e80201560 -->
-- [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 29f54a8692a16e6eff65052ce4443659a36ec961018c2b6baa48913fd214d6e7 -->
-<!-- evidence-index e49f9ce0c915d2156d0399d3aae4fb112df6f4056f7dfa46971968ecba292489 -->
+- [.sensemaking/evidence/2026-12-23-owner-decisions.md](../.sensemaking/evidence/2026-12-23-owner-decisions.md) <!-- sha256 ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67 -->
+- [.sensemaking/knowledge/owner-decisions-20261223.json](../.sensemaking/knowledge/owner-decisions-20261223.json) <!-- sha256 33071326e733534845258798f9b0d9c7edeb81a305df15c6fb9c0ade79b8cfb7 -->
+- [.sensemaking/register/developmental-responsibilities.json](../.sensemaking/register/developmental-responsibilities.json) <!-- sha256 c49552d34544aabe856ef5c4bb6ec61c118d0de34529dff6fd12ace0ac6be4df -->
+- [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:4fb23069aa6cd10dcbf0c209` <!-- sha256 9dce7419420233f79739350461e90560c3eedbfc17809b7232659b2f007d36ea -->
+- [docs/developmental-history.md](developmental-history.md) <!-- sha256 c1414ae67d99ab9b642581ff51a76560e365b65d0e398a874b687612cdf9f3d6 -->
+- [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 b1bda5c3322680fa24222db6e8f82d93d331f993e2e7850c9da9187780f107f0 -->
+- [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:9099744ca2fa20ac4e903a7e` <!-- sha256 d1039d524c216d0da8c7885a3f5879cd1e87cdee53f323962c0889dff564ccc8 -->
+- [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 6db215b0d29c1a6b82be7d8cec75b7d9adc7dc5765c3914e977f9167be0e3470 -->
+<!-- evidence-index e9e57468fd6e24d06d5746ebe2a40cb7c5568f7ebe563c3d780de5de48af538f -->
 <!-- /sensemaking:continuation -->
 
 ## Current decision • from a result to a new creation
