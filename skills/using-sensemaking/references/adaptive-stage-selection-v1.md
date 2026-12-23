@@ -182,3 +182,15 @@ direction or roadmap priority without a prior explicit owner selection.
 Before reusing the selected move, compare its reconsideration condition with the living brief, results of ordinary use and new evidence, including work completed since the last record. With two indexed commits, use `semantic decision-replay --repo . --repository ID --before-db OLD_DB --before-ref OLD_SHA --after-db NEW_DB --after-ref NEW_SHA --handoff-only`. A retained selection crossing changed evidence is flagged for review. Open the relevant files and decide whether the condition actually applies. If truncated, inspect the complete Git diff. With only one revision inspect the original decision and current evidence directly.
 
 A clean replay cannot rule out changed circumstances. It compares committed snapshots under docs/normal-use, docs/development-brief.md and .sensemaking/evidence. Check other product surfaces and owner instructions separately. Preserve historical owner words when retiring an exercised recommendation. Update the affected decision and projections before handing off new priorities.
+
+## Responsibility register and reconsideration
+
+When `.sensemaking/register/developmental-responsibilities.json` exists, inspect
+open (`authorized`, `in_progress`, `reopened`, `blocked`) responsibilities and
+their `reconsideration_conditions` alongside `devstate` and `forward_stage`
+records before selecting the next move. Use read-only
+`sensemaking-skills semantic responsibility-query --state in_progress,blocked,reopened --json`
+when convenient to avoid repeating fulfilled work or overlooking a blocked or
+reopened commitment. The query returns mechanical filtering only; semantic
+selection and prioritization remain with the active agent.
+

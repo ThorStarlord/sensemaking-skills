@@ -170,6 +170,34 @@ def test_cli_render_and_readonly_check(tmp_path: Path) -> None:
 def test_repo_register_and_projections_in_sync() -> None:
     data = load_register(REPO_REGISTER)
     ids = [r["id"] for r in data["responsibilities"]]
-    assert ids == [f"GDA-{i:03d}" for i in range(1, 16)]
+    assert ids == [f"GDA-{i:03d}" for i in range(1, 16)] + ["HIST-001", "HIST-002"]
     assert REPO_REGISTER_MD.read_text(encoding="utf-8") == render_responsibility_register(data)
     assert REPO_HISTORY_MD.read_text(encoding="utf-8") == render_responsibility_history(data)
+
+
+def test_cli_responsibility_query() -> None:
+    runner = CliRunner()
+    res = runner.invoke(
+        cli,
+        [
+            "semantic", "responsibility-query",
+            "--register", str(REPO_REGISTER),
+            "--state", "in_progress,blocked",
+            "--json",
+        ],
+    )
+    assert res.exit_code == 0, res.output
+    payload = json.loads(res.output)
+    assert payload["code"] == "SEMANTIC_RESPONSIBILITY_QUERIED"
+    assert payload["total_count"] == 17
+    matched_ids = [r["id"] for r in payload["responsibilities"]]
+    assert matched_ids == ["GDA-001", "GDA-002", "GDA-012", "HIST-001"]
+    assert payload["action_authorized"] is False
+    assert payload["semantic_truth_established"] is False
+
+    bad = runner.invoke(
+        cli,
+        ["semantic", "responsibility-query", "--register", str(REPO_REGISTER), "--state", "bogus"],
+    )
+    assert bad.exit_code != 0
+

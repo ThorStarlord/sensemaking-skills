@@ -33,3 +33,17 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** .sensemaking/evidence/2026-12-23-owner-decisions.md line 11; docs/owner-decision-brief.md
 - **Authority:** Owner D/C/D independent-tracks decision
 - **Successor links:** `stage:49ac534d69081efa4a5a4404`
+
+## `TR-005` — `HIST-001` (`initial` -> `in_progress`)
+
+- **Reason:** Recovered outstanding pre-Dec-23 Adaptive Stage-Selection milestone from owner-intent.json without resurrecting already-exercised Auteur pair/trajectory tasks.
+- **Evidence:** docs/living-owner-intent.md (intent:dfa2d49fcab5c57e92c74b95, intent:bf459a4a44bd70dbb5c726a7); docs/adaptive-stage-selection.md
+- **Authority:** P0 \#8 commitment recovery under authorized Scope B / P0 \#8-\#10
+- **Successor links:** `GDA-009`
+
+## `TR-006` — `HIST-002` (`initial` -> `proposed`)
+
+- **Reason:** Recovered outstanding 1.0 RC5 release qualification commitment from README.md, STATUS.md and Stage 5 completion horizon.
+- **Evidence:** README.md lines 18-21; STATUS.md; docs/forward/development-roadmap.md (stage:9099744ca2fa20ac4e903a7e)
+- **Authority:** P0 \#8 commitment recovery; release publication remains separately owner-protected
+- **Successor links:** `GDA-014`, `GDA-015`

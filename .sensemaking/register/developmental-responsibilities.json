@@ -330,6 +330,56 @@
       "reconsideration_conditions": "Revisit thesis if longitudinal cycles show no cumulative advantage over ordinary practice.",
       "related_responsibilities": [],
       "transition_refs": []
+    },
+    {
+      "id": "HIST-001",
+      "title": "Adaptive Stage-Selection Skill Set milestone and real product validation",
+      "parent_program": "Recovered pre-Dec-23 owner commitments (owner-intent.json)",
+      "origin_authority": "Direct owner statements intent:dfa2d49fcab5c57e92c74b95 and intent:bf459a4a44bd70dbb5c726a7",
+      "intended_accomplishment": "Operate the Adaptive Stage-Selection Skill Set alongside the Forward Logical-Causal Skill Set under using-sensemaking and validate it on real product/feature development.",
+      "rationale": "Explicit owner commitment to parallel Forward and Adaptive competencies; partially realized in code/projections, real external product validation remains open.",
+      "priority": "P1",
+      "lifecycle_state": "in_progress",
+      "dependencies": [
+        "GDA-001"
+      ],
+      "realization_strategy": "Integrate the Responsibility Register into Adaptive selection (P0 #10) and validate on authorized software/creative targets without conflating the two tracks.",
+      "fulfillment_criteria": "Adaptive Stage-Selection is exercised on real multi-cycle product development with recorded outcome evidence and preserved reconsideration triggers.",
+      "evidence_and_limits": "Adaptive selection records and deterministic projections exist and pass unit tests; independent external product/feature validation remains open.",
+      "reconsideration_conditions": "Reopen if owner reprioritizes away from parallel Forward/Adaptive competencies or if simpler selection notes perform equivalently.",
+      "related_responsibilities": [
+        "GDA-005",
+        "GDA-009",
+        "GDA-012"
+      ],
+      "transition_refs": [
+        "TR-005"
+      ]
+    },
+    {
+      "id": "HIST-002",
+      "title": "1.0 RC5 release qualification across two independent repositories",
+      "parent_program": "Recovered pre-Dec-23 release commitments (README.md, STATUS.md, Stage 5 completion horizon)",
+      "origin_authority": "README.md release target 1.0.0rc5 and Stage 5 completion horizon (stage:9099744ca2fa20ac4e903a7e)",
+      "intended_accomplishment": "Complete fresh freeze and 1.0 release qualification with outcome evidence from at least two independent repositories.",
+      "rationale": "Post-RC4 RC5 identity is development-only; release qualification remains an unfulfilled milestone required for 1.0.",
+      "priority": "P2",
+      "lifecycle_state": "proposed",
+      "dependencies": [
+        "GDA-014",
+        "GDA-015"
+      ],
+      "realization_strategy": "Complete independent adoption and longitudinal outcome evidence on at least two unrelated repositories, then run fresh release freeze/qualification.",
+      "fulfillment_criteria": "Fresh RC5 freeze and qualification evidence recorded across at least two independent repositories with owner release approval.",
+      "evidence_and_limits": "RC4 was qualified at d2652100 and supplies no qualification to post-RC4 bytes; B4/RC5 not reached.",
+      "reconsideration_conditions": "Reopen if owner changes the 1.0 release scope or qualification criteria.",
+      "related_responsibilities": [
+        "GDA-014",
+        "GDA-015"
+      ],
+      "transition_refs": [
+        "TR-006"
+      ]
     }
   ],
   "transitions": [
@@ -380,6 +430,31 @@
       "authority": "Owner D/C/D independent-tracks decision",
       "successor_links": [
         "stage:49ac534d69081efa4a5a4404"
+      ]
+    },
+    {
+      "id": "TR-005",
+      "responsibility_id": "HIST-001",
+      "prior_state": null,
+      "resulting_state": "in_progress",
+      "reason": "Recovered outstanding pre-Dec-23 Adaptive Stage-Selection milestone from owner-intent.json without resurrecting already-exercised Auteur pair/trajectory tasks.",
+      "evidence": "docs/living-owner-intent.md (intent:dfa2d49fcab5c57e92c74b95, intent:bf459a4a44bd70dbb5c726a7); docs/adaptive-stage-selection.md",
+      "authority": "P0 #8 commitment recovery under authorized Scope B / P0 #8-#10",
+      "successor_links": [
+        "GDA-009"
+      ]
+    },
+    {
+      "id": "TR-006",
+      "responsibility_id": "HIST-002",
+      "prior_state": null,
+      "resulting_state": "proposed",
+      "reason": "Recovered outstanding 1.0 RC5 release qualification commitment from README.md, STATUS.md and Stage 5 completion horizon.",
+      "evidence": "README.md lines 18-21; STATUS.md; docs/forward/development-roadmap.md (stage:9099744ca2fa20ac4e903a7e)",
+      "authority": "P0 #8 commitment recovery; release publication remains separately owner-protected",
+      "successor_links": [
+        "GDA-014",
+        "GDA-015"
       ]
     }
   ]

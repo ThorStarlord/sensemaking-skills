@@ -283,3 +283,43 @@ def render_responsibility_history(data: dict[str, Any]) -> str:
             "",
         ])
     return "\n".join(lines).rstrip() + "\n"
+
+
+def query_register(
+    data: dict[str, Any],
+    *,
+    states: tuple[str, ...] = (),
+    priorities: tuple[str, ...] = (),
+) -> dict[str, Any]:
+    """Read-only mechanical filter over validated register entries; no ranking."""
+    validate_register(data)
+    invalid_states = [s for s in states if s not in LIFECYCLE_STATES]
+    if invalid_states:
+        raise ValueError(f"invalid lifecycle_state filter(s): {invalid_states}")
+    invalid_priorities = [p for p in priorities if p not in PRIORITIES]
+    if invalid_priorities:
+        raise ValueError(f"invalid priority filter(s): {invalid_priorities}")
+
+    state_set = set(states)
+    prio_set = set(priorities)
+    matches = [
+        entry
+        for entry in data["responsibilities"]
+        if (not state_set or entry["lifecycle_state"] in state_set)
+        and (not prio_set or entry["priority"] in prio_set)
+    ]
+    return {
+        "code": "SEMANTIC_RESPONSIBILITY_QUERIED",
+        "repository": data["repository"],
+        "program": data["program"],
+        "total_count": len(data["responsibilities"]),
+        "matched_count": len(matches),
+        "filters": {
+            "states": list(states),
+            "priorities": list(priorities),
+        },
+        "responsibilities": matches,
+        "action_authorized": False,
+        "semantic_truth_established": False,
+    }
+
