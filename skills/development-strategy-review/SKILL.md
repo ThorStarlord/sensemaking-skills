@@ -134,3 +134,7 @@ For open product futures, compare strategic reach before implementation convenie
 Evaluate unrealized benefit separately from confidence. Challenge a roadmap that defers every ambitious idea for lack of evidence with a bounded move that could supply it. Reconsider after success as well as failure.
 
 When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `development-strategy-review`. Revisit an overlooked trajectory when its premise changes. Identify the least costly sufficient evidence. When a trial is warranted, give the receiving specialist a discriminating comparison and its stop condition. No idea quota or extra write authority follows.
+
+## Developmental handoff
+
+Before handing off a roadmap, reconcile actual implementation and later experiments against the active recommendation. Name the retired or transformed work, evidence, strongest contrary interpretation and reopening condition. Return this delta to the controller for its living brief in the authorized mode. A read-only run returns it inline.

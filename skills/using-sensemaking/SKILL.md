@@ -11,6 +11,8 @@ You own the control loop. This Skill is the single entrypoint ([ADR 0034](https:
 
 ## Core rules
 
+Strict read-only stays inline. For documentation-only assessment maintain authorized documentation without product edits. During authorized sustained development reconcile the brief by default at material changes. Follow the [receiving procedure](references/living-development-brief.md#maintain-the-receiving-decision).
+
 When asked to invent competing product experiences, try a [design exchange](references/design-exchange.md) before ranking the existing options.
 
 For substantial long-horizon work, produce and maintain the [living development brief](references/living-development-brief.md) by default. Return the decision summary even when the owner does not ask for detail.

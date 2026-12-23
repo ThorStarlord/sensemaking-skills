@@ -552,3 +552,7 @@ Do not introduce:
 - automatic canonical/status promotion before applicable verification and reconciliation;
 - automatic protected merge/release/deploy authority from autonomy wording;
 - a persisted search tree, frontier score, or deterministic breadth/depth router.
+
+## Developmental handoff
+
+On resumption inspect the living development brief and subsequent evidence before reissuing work. At each consequential change return the prior expectation, actual result, changed responsibility and next discriminating use to the controller. Preserve a useful failed experiment. Respect inline-only and documentation-only commissions.

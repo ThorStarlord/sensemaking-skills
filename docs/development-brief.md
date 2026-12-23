@@ -1,5 +1,37 @@
 # Sensemaking development • 22 December 2026
 
+<!-- sensemaking:continuation -->
+## Resume development
+
+Working assessment. No new authority.
+
+**Governing intent and limits.** Preserve the author’s choice about what remains uncertain. The owner selected automatic maintenance for authorized development, explicit documentation-only assessment and strict read-only use, with selective retention to support cumulative invention. The application below is an agent proposal.
+
+**Previously expected.** A second reader could trace which choice led to which ending. We expected the match to settle whether the intended consequence was legible.
+
+**Evidence and limits.** Both comparisons ran. Both readers matched the routes but exposed a rival explanation and an unstated obligation. The final edit has no independent author judgment. Structural checks cannot settle reception. In the withdrawal trial a short note also recovered the next decision. A blind agent combined the maintained warning about identification with the note recipient’s signature idea. Inputs differed.
+
+**What changed and why.** Keep the ordinary note for settled work. A public citation rule changed our proposed correction into a withdrawal of endorsement. That might protect the witness while delaying relief. Check the cost with a writer before adding it to the story.
+
+**Alternative and reopening condition.** Use a direct correction for a settled edit. Reopen blind comparison if plausible continuations make different commitments that the author cannot distinguish in isolation.
+
+**Next use and recovery.** Draft a disposable continuation. With a willing writer, choose the ambiguity to protect, interrupt before committing, reopen the actual passage and inspect the following Chapter request. Restore the copy if it changes canon unintentionally.
+
+**Prediction, comparison and reversal.** Give the same clues in both forms across later revisions. Prefer the note if it protects the same intent at lower effort. No author has adopted the withdrawal scene.
+
+### Recheck before continuing
+
+- [.sensemaking/knowledge/creative-continuity.json](../.sensemaking/knowledge/creative-continuity.json) <!-- sha256 fd86d3610d304b365e7b6a7a740b946e917e7a184edcea5a8f6ffc0425e933dd -->
+- [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:3b9428bf2978844ad46e0e6e` <!-- sha256 d881d1dedbf572807d320fcab2c0aacbc50920817ab35fc93e59ef296104e858 -->
+- [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:49ac534d69081efa4a5a4404` <!-- sha256 cc859f6714c57819cb3ee4dbdeb6def2f5c4b76c8d20b0d023714294982c9bc3 -->
+- [docs/normal-use/auteur-trajectories/README.md](normal-use/auteur-trajectories/README.md) <!-- sha256 e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca -->
+- [docs/normal-use/consequence/README.md](normal-use/consequence/README.md) <!-- sha256 fd7fefb2922212a5c99c3feb6904c83c4f9b859f209f6d58c65c3836f41c8005 -->
+- [docs/normal-use/consequence/story.md](normal-use/consequence/story.md) <!-- sha256 bbdf4d7b76ccf8f3d58122ba808fa375963cb218a316d4d0dbd7c18151ddae03 -->
+- [docs/normal-use/consequence/withdrawal.md](normal-use/consequence/withdrawal.md) <!-- sha256 37974f5325330080ae358e20f845039855ecd143ac59b8e3494c357e80201560 -->
+- [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 29f54a8692a16e6eff65052ce4443659a36ec961018c2b6baa48913fd214d6e7 -->
+<!-- evidence-index e49f9ce0c915d2156d0399d3aae4fb112df6f4056f7dfa46971968ecba292489 -->
+<!-- /sensemaking:continuation -->
+
 ## Current decision • from a result to a new creation
 
 The two Auteur comparisons have run. See the [current roadmap](forward/development-roadmap.md) and [current selection](adaptive-stage-selection.md). The owner's earlier single-feature direction is historical. This working decision follows the later commission for integrated development. Both candidate branches remain experimental. No additional author access is implied.

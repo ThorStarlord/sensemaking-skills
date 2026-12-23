@@ -219,3 +219,7 @@ BOOTSTRAP/RECONCILE emits separate typed owner-intent and developmental-state
 packs; RECALL consumes the exact indexed continuity context. Verify pins,
 review proposed state transitions, and surface the human Owner Ratification
 Queue; do not ratify or discard pending claims yourself.
+
+## Developmental handoff
+
+When a developmental change affects the living brief, return checked successor IDs, changed evidence and outstanding conflicts to the controller. Refresh its source pins only after affected projections agree. Preserve the difference between a received recommendation and ratified authority. Never treat a brief digest as semantic validation.
