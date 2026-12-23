@@ -1,0 +1,1877 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "stage:707f23b5ebadeb8565f08c5f",
+      "kind": "decision",
+      "statement": "Provide a unified three-surface entry and handoff experience (living brief, typed continuity knowledge, and first-class Responsibility Register) so any returning agent immediately sees brief drift, active strategy and open/blocked commitments while preserving ordinary-note fallback.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5",
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "sensemaking-product-design",
+          "stage": "product-design",
+          "standing": "active",
+          "previous_state": "stage:8f05224c49d48db4e0167483",
+          "effect": "Replaces the Auteur-era Stage 3 design statement with the actual unified Sensemaking continuation experience verified in PR #1453.",
+          "claim_ceiling": "Design conception and mechanical entry-check alignment only; fresh-agent continuation benefit over ordinary notes remains to be evaluated in P1 #15.",
+          "producer": "product-design-construction",
+          "consumes": [
+            "stage:f6f9d383846a5efdbab900c4",
+            "devstate:916049fe3ccbb920b1bdf5e1"
+          ],
+          "alternative_to": null,
+          "reconsider_when": null,
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner confirmed that the Living Developmental Responsibility Register is a genuinely distinct first-class domain object that earns its own store (.sensemaking/register/developmental-responsibilities.json) and append-only lifecycle history, rather than a derived view over developmental_state or forward_stage.",
+              "line": 5,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "PR #1453 unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/, and docs/development-brief.md) under development_brief.py so one read-only entry check catches drift across all three surfaces without introducing a fourth store.",
+              "line": 7,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ],
+          "rationale": {
+            "intent_fit": "Directly realizes the owner's December 23 confirmation of a first-class Responsibility Register and layered living brief.",
+            "definition_fit": "Connects the integrated Skills and typed semantic store into a coherent returning-agent experience.",
+            "prerequisites": "Verified in src/sensemaking_skills/development_brief.py (PR #1453) and responsibility_register.py: all three surfaces have deterministic read-only checks.",
+            "comparison": "Wins over separate per-surface maintenance commands because updating one surface no longer silently leaves another drifting."
+          }
+        }
+      }
+    },
+    {
+      "id": "devstate:2809160424203bb35f99bd99",
+      "kind": "lifecycle_state",
+      "statement": "The unified three-surface entry design closes the observed success-without-outcome gap where register checks passed while docs/development-brief.md drifted (BRIEF_EXIT=1). Fresh-agent continuation benefit over ordinary notes remains unverified until P1 #15.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "developmental_state",
+          "object_id": "sensemaking-product-design-adequacy",
+          "dimension": "adequacy",
+          "stage": "review",
+          "standing": "reviewed",
+          "previous_state": null,
+          "effect": "Confirms Stage 3 design adequacy for guiding Stage 4 three-surface architecture alignment while flagging P1 #15 empirical evaluation as open.",
+          "claim_ceiling": "Design adequacy assessment only; does not establish comparative continuation benefit over ordinary notes.",
+          "producer": "product-design-adequacy-assessment",
+          "consumes": [
+            "stage:707f23b5ebadeb8565f08c5f"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "PR #1453 unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/, and docs/development-brief.md) under development_brief.py so one read-only entry check catches drift across all three surfaces without introducing a fourth store.",
+              "line": 7,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stage:96f915f916fc84a73b1d5b43",
+      "kind": "alternative",
+      "statement": "Let the Adaptive Stage-Selection Skill Set replace the fixed Forward sequence and determine stage entry, order and reentry dynamically.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "product-design-adaptive-first",
+          "stage": "product-design",
+          "standing": "deferred",
+          "effect": "Would make stage entry and order a live decision rather than a fixed sequence.",
+          "claim_ceiling": "Deferred alternative; not the active design.",
+          "producer": "product-design-construction",
+          "previous_state": "stage:f0cc2d4bdfcb841ff2fbd808",
+          "alternative_to": "stage:707f23b5ebadeb8565f08c5f",
+          "reconsider_when": "An owner-confirmed commission cannot start at Owner Intent or needs to return to an earlier stage, and the fixed Forward sequence cannot represent that need.",
+          "consumes": [
+            "stage:707f23b5ebadeb8565f08c5f",
+            "stage:f6f9d383846a5efdbab900c4"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).",
+              "line": 9,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stage:24b357ea99c2c717c9f664af",
+      "kind": "alternative",
+      "statement": "For a one-off Forward commission, use direct source reading and a lightweight written recommendation without typed stage records, reserving typed continuity for results that must be reused across sessions.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "product-design-prose-handoffs",
+          "stage": "product-design",
+          "standing": "deferred",
+          "effect": "Preserves the strong ordinary/simpler mode for a one-off commission.",
+          "claim_ceiling": "Deferred alternative; not the active design.",
+          "producer": "product-design-construction",
+          "previous_state": "stage:78132c3cf9c81eda05775186",
+          "alternative_to": "stage:707f23b5ebadeb8565f08c5f",
+          "reconsider_when": "The owner commissions a Forward pass whose result is used once and does not need durable cross-session provenance.",
+          "consumes": [
+            "stage:707f23b5ebadeb8565f08c5f",
+            "stage:f6f9d383846a5efdbab900c4"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).",
+              "line": 9,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stage:11c85485d166897a789baeb2",
+      "kind": "decision",
+      "statement": "Keep three minimal, non-overlapping continuity stores\u2014.sensemaking/knowledge/ (continuity_v1), .sensemaking/register/ (first-class Responsibility Register), and docs/development-brief.md\u2014aligned by deterministic Markdown projections and one unified read-only handoff check in development_brief.py, without introducing a fourth store or hidden controller.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5",
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "sensemaking-product-architecture",
+          "stage": "product-architecture",
+          "standing": "active",
+          "previous_state": "stage:67f247429e70360e619b2cbd",
+          "effect": "Replaces the Auteur-era Stage 4 architecture statement with the verified three-surface architecture implemented across PRs #1450-#1453.",
+          "claim_ceiling": "Implemented mechanical architecture and read-only checks only; long-horizon maintenance economy remains to be evaluated in P1 #14-#15.",
+          "producer": "product-architecture-alignment-review",
+          "consumes": [
+            "stage:707f23b5ebadeb8565f08c5f",
+            "devstate:2809160424203bb35f99bd99"
+          ],
+          "alternative_to": null,
+          "reconsider_when": null,
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner confirmed that the Living Developmental Responsibility Register is a genuinely distinct first-class domain object that earns its own store (.sensemaking/register/developmental-responsibilities.json) and append-only lifecycle history, rather than a derived view over developmental_state or forward_stage.",
+              "line": 5,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "PR #1453 unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/, and docs/development-brief.md) under development_brief.py so one read-only entry check catches drift across all three surfaces without introducing a fourth store.",
+              "line": 7,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ],
+          "rationale": {
+            "intent_fit": "Honors the owner's decision that the Responsibility Register is a first-class domain object while preserving the single using-sensemaking controller.",
+            "definition_fit": "Realizes the integrated Skills plus typed store boundary cleanly without colliding with schema_version 2 knowledge packs.",
+            "prerequisites": "Verified in src/sensemaking_skills/development_brief.py, semantic_architecture/responsibility_register.py and semantic_cli.py (all 8 CI checks green on PR #1453).",
+            "comparison": "Wins over collapsing the register into continuity_v1 because commitments and lifecycle transitions have distinct validation and history semantics."
+          }
+        }
+      }
+    },
+    {
+      "id": "devstate:90594237f99898a15f9fd088",
+      "kind": "lifecycle_state",
+      "statement": "The three continuity stores (.sensemaking/knowledge/, .sensemaking/register/, docs/development-brief.md) are mechanically aligned under development_brief.py with all 8 CI checks green on PR #1453 (06f70a3), with no fourth store or hidden controller.",
+      "epistemic_status": "observed",
+      "authority_kind": "document",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5",
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "developmental_state",
+          "object_id": "sensemaking-product-architecture-alignment",
+          "dimension": "architecture",
+          "stage": "review",
+          "standing": "reviewed",
+          "previous_state": null,
+          "effect": "Establishes cross-layer architectural alignment for Stage 5 roadmap sequencing while leaving P1 #11-#15 integration and continuation evaluation open.",
+          "claim_ceiling": "Verified mechanical alignment and CI only; does not establish long-horizon maintenance economy or human preference.",
+          "producer": "product-architecture-alignment-review",
+          "consumes": [
+            "stage:11c85485d166897a789baeb2"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner confirmed that the Living Developmental Responsibility Register is a genuinely distinct first-class domain object that earns its own store (.sensemaking/register/developmental-responsibilities.json) and append-only lifecycle history, rather than a derived view over developmental_state or forward_stage.",
+              "line": 5,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "PR #1453 unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/, and docs/development-brief.md) under development_brief.py so one read-only entry check catches drift across all three surfaces without introducing a fourth store.",
+              "line": 7,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stage:94693ba49330f1078fbe389f",
+      "kind": "alternative",
+      "statement": "Add a separate workflow/routing runtime while keeping using-sensemaking as the public entrypoint; that runtime would execute and select stages automatically.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "product-architecture-workflow-runtime",
+          "stage": "product-architecture",
+          "standing": "deferred",
+          "effect": "Would move stage execution and selection into a new runtime.",
+          "claim_ceiling": "Deferred alternative; no second controller or automatic router is part of the active architecture.",
+          "producer": "product-architecture-alignment-review",
+          "previous_state": "stage:6ef176b16601d0f8baa749eb",
+          "alternative_to": "stage:11c85485d166897a789baeb2",
+          "reconsider_when": "A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary.",
+          "consumes": [
+            "stage:11c85485d166897a789baeb2",
+            "stage:707f23b5ebadeb8565f08c5f"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).",
+              "line": 9,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stage:d0698bff1071514138e912e9",
+      "kind": "alternative",
+      "statement": "Give each Forward stage its own independent store and controller instead of one shared typed continuity store under the single public controller.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "product-architecture-separate-stores",
+          "stage": "product-architecture",
+          "standing": "rejected",
+          "effect": "Would isolate stage data but duplicate the continuity store and controller.",
+          "claim_ceiling": "Rejected alternative; conflicts with the single-controller and shared typed-store architecture.",
+          "producer": "product-architecture-alignment-review",
+          "previous_state": "stage:b867bb8867912cd1b9a92c02",
+          "alternative_to": "stage:11c85485d166897a789baeb2",
+          "reconsider_when": "A target or tenant isolation boundary forbids a shared typed store or the single controller.",
+          "consumes": [
+            "stage:11c85485d166897a789baeb2",
+            "stage:707f23b5ebadeb8565f08c5f"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).",
+              "line": 9,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stage:7dbe3e618ef11f092eed442d",
+      "kind": "alternative",
+      "statement": "Realize Forward stages with direct JSON/file evidence and source inspection, without the local SQLite index or CLI; projections remain optional derived helpers.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "product-architecture-file-only",
+          "stage": "product-architecture",
+          "standing": "deferred",
+          "effect": "Keeps a file-only, CLI-optional realization available as a live architectural choice.",
+          "claim_ceiling": "Deferred alternative; not the active architecture.",
+          "producer": "product-architecture-alignment-review",
+          "previous_state": "stage:5b45dbe3cd43cae48b0749f3",
+          "alternative_to": "stage:11c85485d166897a789baeb2",
+          "reconsider_when": "A target cannot install the CLI or the index cost exceeds its benefit for a small repository.",
+          "consumes": [
+            "stage:11c85485d166897a789baeb2",
+            "stage:707f23b5ebadeb8565f08c5f"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).",
+              "line": 9,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stage:088e38578f18be253b5d4500",
+      "kind": "decision",
+      "statement": "Consolidate the unified three-surface architecture (Build Loop and Development Strategy Review integration, P1 #11-#12) and exercise lifecycle transitions and continuation (P1 #14-#15) before expanding into additional machinery, while keeping GDA-012 independently gated on author access.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "sensemaking-development-roadmap",
+          "stage": "development-roadmap",
+          "standing": "active",
+          "previous_state": "stage:9099744ca2fa20ac4e903a7e",
+          "effect": "Advances Stage 5 past the completed P0 #1-#10 and Increment 1 milestones into P1 integration and empirical continuation evaluation.",
+          "claim_ceiling": "Delegated sequencing plan only; no human author preference on GDA-012 or independent comparative superiority is established.",
+          "producer": "development-strategy-review",
+          "consumes": [
+            "stage:11c85485d166897a789baeb2",
+            "devstate:90594237f99898a15f9fd088"
+          ],
+          "alternative_to": null,
+          "reconsider_when": null,
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).",
+              "line": 9,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "PR #1453 unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/, and docs/development-brief.md) under development_brief.py so one read-only entry check catches drift across all three surfaces without introducing a fourth store.",
+              "line": 7,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ],
+          "completion_roadmap": {
+            "horizons": [
+              {
+                "horizon": "horizon-1",
+                "outcome": "Build Loop and Development Strategy Review integrate the Responsibility Register (P1 #11-#12), and lifecycle transitions plus continuation are exercised (P1 #14-#15).",
+                "steps": [
+                  "Connect Build Loop and Development Strategy Review to responsibility IDs and evidence-grounded fulfillment challenges (P1 #11-#12).",
+                  "Exercise superseded, transformed, reopened and retired transitions in tests and real register history (P1 #14).",
+                  "Run a bounded continuation exercise comparing the unified 3-surface entry against ordinary concise notes (P1 #15)."
+                ],
+                "builds_toward": "Turns the implemented register from a mechanically tested store into an exercised and evaluated continuity practice."
+              },
+              {
+                "horizon": "horizon-2",
+                "outcome": "Multi-cycle software trajectories compare Sensemaking against ordinary practice under equivalent information and measure actual effort and outcomes (GDA-004, GDA-005, GDA-011).",
+                "steps": [
+                  "Run equivalent-information continuation and multi-cycle software trajectories on an authorized target.",
+                  "Record effort, reconstruction burden and negative findings; simplify any mechanism that adds no consequential value."
+                ],
+                "builds_toward": "Establishes empirical adequacy and methodological economy across real software development cycles."
+              },
+              {
+                "horizon": "completion",
+                "outcome": "1.0 RC5 release qualification across at least two independent repositories (HIST-002, GDA-014, GDA-015) with GDA-012 evaluated independently when author access is available.",
+                "steps": [
+                  "Verify uncoached adoption on unfamiliar authorized repositories without maintainer help.",
+                  "Close 1.0 RC5 freeze and qualification with outcome evidence from at least two independent repositories."
+                ],
+                "builds_toward": "Delivers the complete integrated Skills and typed semantic continuity product promised by the Product Definition."
+              }
+            ],
+            "trajectories": [
+              {
+                "name": "consolidate-and-exercise-before-expanding",
+                "steps": [
+                  "Integrate Build Loop and Development Strategy Review with the Responsibility Register (P1 #11-#12).",
+                  "Exercise real lifecycle transitions (P1 #14) and run a bounded continuation comparison against ordinary notes (P1 #15).",
+                  "Proceed to multi-cycle external trajectories or simplify based on observed continuation evidence."
+                ],
+                "rationale": {
+                  "intent_fit": "Honors the owner's first-class register decision and preference to test ideas through real construction and evaluation rather than expanding theory.",
+                  "definition_fit": "Validates that the integrated Skills and 3-surface store actually improve returning-agent judgment.",
+                  "prerequisites": "Verified in PR #1453 (06f70a3): development_brief, responsibility-render --check and all 8 CI checks pass on main.",
+                  "comparison": "Wins because it tests the newly unified 3-surface architecture in real use before adding further orchestration or schemas."
+                },
+                "ceiling": {
+                  "adapter_debt_risk": "Low: builds directly on existing Markdown guidance and tested CLI checks without adding a fourth store.",
+                  "harder_later": "Deferring external multi-repo trials slightly delays 1.0 RC5 qualification until internal continuation is proven.",
+                  "pivot_condition": "If P1 #15 continuation evaluation shows ordinary concise notes match the 3-surface entry at lower effort, simplify the register surface."
+                }
+              },
+              {
+                "name": "expand-register-integrations-first",
+                "steps": [
+                  "Build additional automated register hooks and cross-repo index synchronization before exercising P1 #14-#15.",
+                  "Defer empirical continuation comparison until all P1 and P2 tooling is implemented."
+                ],
+                "rationale": {
+                  "intent_fit": "Advances P1 coverage on paper but risks violating GDA-011 methodological economy by building before evaluating.",
+                  "definition_fit": "Adds machinery to the store without verifying that agents benefit from the current three surfaces.",
+                  "prerequisites": "Requires new code and maintenance across multiple surfaces before P1 #15 evidence exists.",
+                  "comparison": "Loses because it compounds maintenance cost before proving the existing unified entry earns its upkeep."
+                },
+                "ceiling": {
+                  "adapter_debt_risk": "High: new hooks built on unexercised assumptions may need to be torn out if continuation tests favor simpler notes.",
+                  "harder_later": "Higher upkeep across every future PR and harder onboarding for unfamiliar repositories.",
+                  "pivot_condition": "Reopen only if P1 #15 demonstrates that missing automation is the specific bottleneck causing continuation failures."
+                }
+              }
+            ],
+            "selected_trajectory": "consolidate-and-exercise-before-expanding"
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:64724622cc06e4210591cfad",
+      "kind": "alternative",
+      "statement": "Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "development-path-cold-start-third-repository",
+          "stage": "development-roadmap",
+          "standing": "deferred",
+          "effect": "Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review / divergent-exploration",
+          "previous_state": "stage:31eaf0278a0bc14eacde3535",
+          "alternative_to": "stage:088e38578f18be253b5d4500",
+          "reconsider_when": "When familiarity with both projects obscures whether a successor can work independently.",
+          "consumes": [
+            "stage:088e38578f18be253b5d4500",
+            "stage:11c85485d166897a789baeb2"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).",
+              "line": 9,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ],
+          "rationale": {
+            "comparison": "First compare Sensemaking product investments. Reopen a third target if both self-development and Auteur depend on prior project familiarity.",
+            "definition_fit": "It directly tests the Product Definition's claim to serve owners and coding agents in sustained work generally, not only the agent that built it. It challenges the framing that Auteur depth is the binding uncertainty.",
+            "intent_fit": "Tests transfer after the owner-selected internal comparison.",
+            "prerequisites": "Needs a commissioned third repository and a verified installed toolchain. A Skill tree match alone cannot establish record compatibility."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:0b8d9a6d60151a0503fd633f",
+      "kind": "alternative",
+      "statement": "Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "development-path-owner-brief-in-use",
+          "stage": "development-roadmap",
+          "standing": "deferred",
+          "effect": "Prioritizes the owner-experience lever over agent capability.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review / divergent-exploration",
+          "previous_state": "stage:a905ecad3f9ce1187f30b7c2",
+          "alternative_to": "stage:088e38578f18be253b5d4500",
+          "reconsider_when": "The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.",
+          "consumes": [
+            "stage:088e38578f18be253b5d4500",
+            "stage:11c85485d166897a789baeb2"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).",
+              "line": 9,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ],
+          "rationale": {
+            "comparison": "Collecting a rating during the planned matched trial can share context. Owner availability and time costs are unknown. Reopen a standalone track for recurring decision difficulty.",
+            "definition_fit": "It advances the design promise that an owner can see what was chosen and what would reopen it. It strains nothing in the definition but tests only the owner half of the beneficiary pair.",
+            "intent_fit": "It serves the owner intent that decisions stay visible and correctable in plain language. It respects the single controller and changes no authority.",
+            "prerequisites": "Verified in code: owner_brief.py renders deterministically from records and now includes rationale. There is no owner input path, so feedback must still flow through the agent. Risk: one owner is a single-subject observation."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:6ec5da1d345379bab9c529f9",
+      "kind": "alternative",
+      "statement": "Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "development-path-one-command-adoption",
+          "stage": "development-roadmap",
+          "standing": "deferred",
+          "effect": "Treats adoption friction, not missing validation, as the bottleneck.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review / divergent-exploration",
+          "previous_state": "stage:a50f6437bbf34bb59265fcb8",
+          "alternative_to": "stage:088e38578f18be253b5d4500",
+          "reconsider_when": "A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.",
+          "consumes": [
+            "stage:088e38578f18be253b5d4500",
+            "stage:11c85485d166897a789baeb2"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).",
+              "line": 9,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ],
+          "rationale": {
+            "comparison": "It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show.",
+            "definition_fit": "It advances the integrated Skills-plus-store definition by making the store half cheap to adopt. It strains the definition's no-automatic-planner boundary if the command starts choosing stages.",
+            "intent_fit": "It serves stewardship without exhaustive per-task ceremony and makes external reuse cheaper. It does not change owner-ratified scope.",
+            "prerequisites": "Verified in code: setup-skills, knowledge-build and the read-only repository bootstrap are separate commands, and no single command chains them. Per the agent-authored Auteur evidence (not code), the friction there was version skew and broken links, both fixed in sensemaking-skills; setup length was not reported."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:2a08c5e0c34a1f86e645740d",
+      "kind": "alternative",
+      "statement": "Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "development-roadmap-sensemaking-only",
+          "stage": "development-roadmap",
+          "standing": "rejected",
+          "effect": "Would narrow the product to the first repository.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review",
+          "previous_state": "stage:063ba88782676739fc9fd690",
+          "alternative_to": "stage:088e38578f18be253b5d4500",
+          "reconsider_when": "External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.",
+          "consumes": [
+            "stage:088e38578f18be253b5d4500",
+            "stage:11c85485d166897a789baeb2"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).",
+              "line": 9,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stage:a1b394174115bb16a07a634c",
+      "kind": "alternative",
+      "statement": "Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "development-roadmap-adaptive-first",
+          "stage": "development-roadmap",
+          "standing": "rejected",
+          "effect": "Would have validated the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set; the owner chose to build the Adaptive Stage-Selection Skill Set first, so this ordering is not current.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review",
+          "previous_state": "stage:2d6c103da90b96e2b5bc30b1",
+          "alternative_to": "stage:088e38578f18be253b5d4500",
+          "reconsider_when": "If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.",
+          "consumes": [
+            "stage:088e38578f18be253b5d4500",
+            "stage:11c85485d166897a789baeb2"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).",
+              "line": 9,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adaptive:22c82942abbcdcc2b8faabb3",
+      "kind": "decision",
+      "statement": "Proceed to Increment 3 (Build Loop and Development Strategy Review integration, P1 #11-#12) followed by Increment 4 (lifecycle transitions and continuation exercise, P1 #14-#15) on the unified three-surface architecture, while keeping GDA-012 independently gated on author access.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9",
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "adaptive_selection",
+          "object_id": "next-warranted-responsibility",
+          "disposition": "execute",
+          "target": "construction",
+          "standing": "selected",
+          "previous_state": "adaptive:4fb23069aa6cd10dcbf0c209",
+          "effect": "Aligns Adaptive selection with the reconciled Stages 3-5 and focuses next execution on P1 integration and empirical continuation evaluation.",
+          "claim_ceiling": "Authorized Increment 2-4 roadmap selection only; no human author preference or comparative superiority established.",
+          "reconsider_when": "P1 #15 continuation evaluation shows ordinary concise notes suffice at lower cost, or authorized Auteur author access becomes immediately available and takes priority.",
+          "producer": "adaptive-stage-selection",
+          "consumes": [
+            "stage:088e38578f18be253b5d4500",
+            "stage:11c85485d166897a789baeb2",
+            "stage:707f23b5ebadeb8565f08c5f",
+            "stage:f6f9d383846a5efdbab900c4",
+            "stage:0b8d9a6d60151a0503fd633f",
+            "stage:6ec5da1d345379bab9c529f9",
+            "stage:64724622cc06e4210591cfad",
+            "stage:a1b394174115bb16a07a634c",
+            "stage:2a08c5e0c34a1f86e645740d",
+            "stage:94693ba49330f1078fbe389f",
+            "stage:7dbe3e618ef11f092eed442d",
+            "stage:d0698bff1071514138e912e9",
+            "stage:1a952acafa391b9cce67dbae",
+            "stage:62eba93665cb6872571337cb",
+            "stage:12e2a304571ff2938bf146ae",
+            "stage:ecd01a893e5b41da9ebdb350",
+            "stage:96f915f916fc84a73b1d5b43",
+            "stage:24b357ea99c2c717c9f664af",
+            "intent:8c07a0ee4cd4150e7b4efdd6",
+            "devstate:6136a87738ec08d584074621"
+          ],
+          "alternative_ref": null,
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).",
+              "line": 9,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-23-three-surface-architecture.md",
+              "quote": "PR #1453 unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/, and docs/development-brief.md) under development_brief.py so one read-only entry check catches drift across all three surfaces without introducing a fourth store.",
+              "line": 7,
+              "content_sha256": "59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9"
+            }
+          ],
+          "rationale": {
+            "intent_fit": "Executes the owner's first-class register decision and Increment 2-4 plan.",
+            "definition_fit": "Connects everyday construction and review to the integrated three-surface continuity system.",
+            "prerequisites": "Verified on main (06f70a3): development_brief exits 0, responsibility-render --check passes, and all 8 CI checks are green.",
+            "comparison": "Wins over premature automation because P1 #11-#12 and P1 #14-#15 directly test whether the register earns its upkeep."
+          },
+          "diagnostics": {
+            "reality_check": {
+              "verdict": "compounding",
+              "evidence": [
+                "PR #1453 unified development_brief.py across all three surfaces and cleared BRIEF_EXIT=1 with all 8 CI checks green.",
+                "Stages 3, 4 and 5 are now reconciled to the actual three-surface architecture rather than Auteur-era placeholders."
+              ]
+            },
+            "outcome_evidence": {
+              "code_verification": "All 8 CI checks pass on main (06f70a3); 22 register and brief tests pass locally.",
+              "real_outcome_data": "Zero human author outcome observations on GDA-012; software-track continuation evaluation (P1 #15) is next.",
+              "real_outcome_observations": 0
+            },
+            "assumption_audit": [
+              {
+                "subject": "stage:088e38578f18be253b5d4500",
+                "check": "assumption",
+                "status": "unverified",
+                "evidence": "Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 #11-#15 integration and continuation evaluation."
+              },
+              {
+                "check": "assumption",
+                "evidence": "Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 #11-#15 integration and continuation evaluation.",
+                "status": "unverified",
+                "subject": "stage:11c85485d166897a789baeb2"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 #11-#15 integration and continuation evaluation.",
+                "status": "unverified",
+                "subject": "stage:707f23b5ebadeb8565f08c5f"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Both successors extended prior work. Independent author benefit remains unverified.",
+                "status": "unverified",
+                "subject": "stage:f6f9d383846a5efdbab900c4"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A living brief now exists. No owner assessment of its effect on decisions was collected.",
+                "status": "unverified",
+                "subject": "stage:0b8d9a6d60151a0503fd633f"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The fixed-feature setup was compatible. No setup abandonment was reported.",
+                "status": "held",
+                "subject": "stage:6ec5da1d345379bab9c529f9"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Both arms had repository evidence. Independence on a third target remains untested.",
+                "status": "unverified",
+                "subject": "stage:64724622cc06e4210591cfad"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The later commission exercised independent trajectories without requiring a return to Forward validation first.",
+                "status": "held",
+                "subject": "stage:a1b394174115bb16a07a634c"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Auteur supported both comparisons. The record shows no withdrawal from external use.",
+                "status": "held",
+                "subject": "stage:2a08c5e0c34a1f86e645740d"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.",
+                "status": "held",
+                "subject": "stage:94693ba49330f1078fbe389f"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The CLI was available. Its relative cost on small targets remains unknown.",
+                "status": "unverified",
+                "subject": "stage:7dbe3e618ef11f092eed442d"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Separate experimental checkouts do not establish a requirement for separate stage stores.",
+                "status": "held",
+                "subject": "stage:d0698bff1071514138e912e9"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The creative activity remains a test of software development in Auteur.",
+                "status": "held",
+                "subject": "stage:1a952acafa391b9cce67dbae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Neither comparison observed independent adoption of the store alone.",
+                "status": "unverified",
+                "subject": "stage:62eba93665cb6872571337cb"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A detailed brief was commissioned alongside agent work. Owner use frequency is unknown.",
+                "status": "unverified",
+                "subject": "stage:12e2a304571ff2938bf146ae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The comparison bundled method and record access. Their separate effects on adoption remain unknown.",
+                "status": "unverified",
+                "subject": "stage:ecd01a893e5b41da9ebdb350"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.",
+                "status": "held",
+                "subject": "stage:96f915f916fc84a73b1d5b43"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The second agents inherited work from a previous cycle, making continuity material.",
+                "status": "held",
+                "subject": "stage:24b357ea99c2c717c9f664af"
+              }
+            ],
+            "competing_moves": [
+              {
+                "disposition": "execute",
+                "target": "construction",
+                "move": "Integrate Build Loop and Development Strategy Review (P1 #11-#12), then run lifecycle and continuation exercises (P1 #14-#15).",
+                "rationale": {
+                  "intent_fit": "Matches owner's first-class register decision and 4-increment plan.",
+                  "definition_fit": "Connects real construction and review to the unified 3-surface entry.",
+                  "prerequisites": "PR #1453 merged with green CI and BRIEF_EXIT=0.",
+                  "comparison": "Wins by closing the loop between building, reviewing and empirical continuation evaluation."
+                }
+              },
+              {
+                "disposition": "reconsider-alternative",
+                "target": "development-roadmap",
+                "move": "Pause software P1 work and wait for authorized Auteur author access for GDA-012.",
+                "rationale": {
+                  "intent_fit": "Contradicts the December 23 independent-tracks decision.",
+                  "definition_fit": "Leaves the newly unified three-surface architecture unexercised.",
+                  "prerequisites": "Author access remains unavailable.",
+                  "comparison": "Loses because it stalls authorized software progress unnecessarily."
+                }
+              }
+            ],
+            "guardrail": {
+              "condition": "P1 #15 continuation evaluation shows ordinary concise notes match the three-surface entry at lower effort, or projections drift again without detection.",
+              "response": "Simplify the register surface or tighten the unified brief check before adding any further integration machinery."
+            }
+          }
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:05a20378f111c8b01fcbd9e1",
+      "subject": "stage:707f23b5ebadeb8565f08c5f",
+      "predicate": "references",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5"
+      ]
+    },
+    {
+      "id": "continuity-edge:fe9be2731a3f6cee1a649108",
+      "subject": "stage:707f23b5ebadeb8565f08c5f",
+      "predicate": "references",
+      "object": "devstate:916049fe3ccbb920b1bdf5e1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5"
+      ]
+    },
+    {
+      "id": "continuity-edge:2e7db4be1fec78f627690094",
+      "subject": "stage:707f23b5ebadeb8565f08c5f",
+      "predicate": "derived_from",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5"
+      ]
+    },
+    {
+      "id": "continuity-edge:4607c8dbb060ca0cf95a3e24",
+      "subject": "stage:707f23b5ebadeb8565f08c5f",
+      "predicate": "derived_from",
+      "object": "devstate:916049fe3ccbb920b1bdf5e1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5"
+      ]
+    },
+    {
+      "id": "continuity-edge:5b5a11a2fcf4532f27810fe4",
+      "subject": "stage:707f23b5ebadeb8565f08c5f",
+      "predicate": "supersedes",
+      "object": "stage:8f05224c49d48db4e0167483",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5"
+      ]
+    },
+    {
+      "id": "continuity-edge:ce1ebdae5d7946b7e2adb3d3",
+      "subject": "devstate:2809160424203bb35f99bd99",
+      "predicate": "references",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:f4cf7306085068e78e69c6e1",
+      "subject": "stage:96f915f916fc84a73b1d5b43",
+      "predicate": "references",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:1f46e29d3cea1fff420f77bc",
+      "subject": "stage:96f915f916fc84a73b1d5b43",
+      "predicate": "references",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:2af025a2777e85d43ebc64b3",
+      "subject": "stage:96f915f916fc84a73b1d5b43",
+      "predicate": "derived_from",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:4c2a8623e5a98183230210c7",
+      "subject": "stage:96f915f916fc84a73b1d5b43",
+      "predicate": "derived_from",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:8cf5d5703244970851396b82",
+      "subject": "stage:96f915f916fc84a73b1d5b43",
+      "predicate": "supersedes",
+      "object": "stage:f0cc2d4bdfcb841ff2fbd808",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:74355f126d93751b091c0d3f",
+      "subject": "stage:24b357ea99c2c717c9f664af",
+      "predicate": "references",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:baa9a6706ed182e9b1c6486f",
+      "subject": "stage:24b357ea99c2c717c9f664af",
+      "predicate": "references",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:6ddd433fdbbc3a2462c563cd",
+      "subject": "stage:24b357ea99c2c717c9f664af",
+      "predicate": "derived_from",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:f08874ba280db094589be2c3",
+      "subject": "stage:24b357ea99c2c717c9f664af",
+      "predicate": "derived_from",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:19184510eee84e25bd1892de",
+      "subject": "stage:24b357ea99c2c717c9f664af",
+      "predicate": "supersedes",
+      "object": "stage:78132c3cf9c81eda05775186",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:7b4f2ff53332cc9a48c7f7c6",
+      "subject": "stage:11c85485d166897a789baeb2",
+      "predicate": "references",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5"
+      ]
+    },
+    {
+      "id": "continuity-edge:ea14018fb000a0c5ee2ffeb4",
+      "subject": "stage:11c85485d166897a789baeb2",
+      "predicate": "references",
+      "object": "devstate:2809160424203bb35f99bd99",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5"
+      ]
+    },
+    {
+      "id": "continuity-edge:9cd5435d09b6f8adc3f272d1",
+      "subject": "stage:11c85485d166897a789baeb2",
+      "predicate": "derived_from",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5"
+      ]
+    },
+    {
+      "id": "continuity-edge:0c7c807469f16d4195fa49af",
+      "subject": "stage:11c85485d166897a789baeb2",
+      "predicate": "derived_from",
+      "object": "devstate:2809160424203bb35f99bd99",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5"
+      ]
+    },
+    {
+      "id": "continuity-edge:590c82a1f3e6513a4a651fd9",
+      "subject": "stage:11c85485d166897a789baeb2",
+      "predicate": "supersedes",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5"
+      ]
+    },
+    {
+      "id": "continuity-edge:740ea1f68af911156815a8e7",
+      "subject": "devstate:90594237f99898a15f9fd088",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "observed",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:5"
+      ]
+    },
+    {
+      "id": "continuity-edge:25df399337e3522bb250b760",
+      "subject": "stage:94693ba49330f1078fbe389f",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:ea6463912b3a8389d15162de",
+      "subject": "stage:94693ba49330f1078fbe389f",
+      "predicate": "references",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:50b3f71d10d8aa4fa567c190",
+      "subject": "stage:94693ba49330f1078fbe389f",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:d6d1cdbce6ab3d342075c88a",
+      "subject": "stage:94693ba49330f1078fbe389f",
+      "predicate": "derived_from",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:f70ac0644ac0839daab9653a",
+      "subject": "stage:94693ba49330f1078fbe389f",
+      "predicate": "supersedes",
+      "object": "stage:6ef176b16601d0f8baa749eb",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:c97099a93cc5a9e5d496a2cf",
+      "subject": "stage:d0698bff1071514138e912e9",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:06f9aa2205a5850e4f66b7ab",
+      "subject": "stage:d0698bff1071514138e912e9",
+      "predicate": "references",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:558cb83a2daec10f92f74e2b",
+      "subject": "stage:d0698bff1071514138e912e9",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:f7ccb76c9e7d355773f5d26a",
+      "subject": "stage:d0698bff1071514138e912e9",
+      "predicate": "derived_from",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:932cb5e8b441ee4b9a8fb182",
+      "subject": "stage:d0698bff1071514138e912e9",
+      "predicate": "supersedes",
+      "object": "stage:b867bb8867912cd1b9a92c02",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:d4dd58685714dcbee90c60d6",
+      "subject": "stage:7dbe3e618ef11f092eed442d",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:6a8be96c60036819de2f358c",
+      "subject": "stage:7dbe3e618ef11f092eed442d",
+      "predicate": "references",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:71309df323f57c4cd35d00e1",
+      "subject": "stage:7dbe3e618ef11f092eed442d",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:531b589893d1ce99447d9fe8",
+      "subject": "stage:7dbe3e618ef11f092eed442d",
+      "predicate": "derived_from",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:43e446daf958793ad694d156",
+      "subject": "stage:7dbe3e618ef11f092eed442d",
+      "predicate": "supersedes",
+      "object": "stage:5b45dbe3cd43cae48b0749f3",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:10c5e1fbb5e002c685f4cd7e",
+      "subject": "stage:088e38578f18be253b5d4500",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:3778815ef2bafc2cfaae42c9",
+      "subject": "stage:088e38578f18be253b5d4500",
+      "predicate": "references",
+      "object": "devstate:90594237f99898a15f9fd088",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:c7a3fc0efd4d9cac99efaaab",
+      "subject": "stage:088e38578f18be253b5d4500",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:db6d4478b002aec148e8880c",
+      "subject": "stage:088e38578f18be253b5d4500",
+      "predicate": "derived_from",
+      "object": "devstate:90594237f99898a15f9fd088",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:219949a5b702462d10bb1f3a",
+      "subject": "stage:088e38578f18be253b5d4500",
+      "predicate": "supersedes",
+      "object": "stage:9099744ca2fa20ac4e903a7e",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:8c55a0c275d7637865ee0581",
+      "subject": "stage:64724622cc06e4210591cfad",
+      "predicate": "references",
+      "object": "stage:088e38578f18be253b5d4500",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:f11d4fe412be7f3802d84c8d",
+      "subject": "stage:64724622cc06e4210591cfad",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:4d8c639142be65d2f7068e17",
+      "subject": "stage:64724622cc06e4210591cfad",
+      "predicate": "derived_from",
+      "object": "stage:088e38578f18be253b5d4500",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:431566fa269a9c8c28048c1e",
+      "subject": "stage:64724622cc06e4210591cfad",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:d4275d62771e9c5f07561f9c",
+      "subject": "stage:64724622cc06e4210591cfad",
+      "predicate": "supersedes",
+      "object": "stage:31eaf0278a0bc14eacde3535",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:81e6b4406e7e7ff73434a1bb",
+      "subject": "stage:0b8d9a6d60151a0503fd633f",
+      "predicate": "references",
+      "object": "stage:088e38578f18be253b5d4500",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:b283a85197d013ba8e1afb76",
+      "subject": "stage:0b8d9a6d60151a0503fd633f",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:1c86aaf6983c1e485d6d804a",
+      "subject": "stage:0b8d9a6d60151a0503fd633f",
+      "predicate": "derived_from",
+      "object": "stage:088e38578f18be253b5d4500",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:bafc7bb93540531b2182a03c",
+      "subject": "stage:0b8d9a6d60151a0503fd633f",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:288c8db252e49673a0942769",
+      "subject": "stage:0b8d9a6d60151a0503fd633f",
+      "predicate": "supersedes",
+      "object": "stage:a905ecad3f9ce1187f30b7c2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:b790139471fc9034d47278b1",
+      "subject": "stage:6ec5da1d345379bab9c529f9",
+      "predicate": "references",
+      "object": "stage:088e38578f18be253b5d4500",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:cef682cefa1770fbc4a97fcc",
+      "subject": "stage:6ec5da1d345379bab9c529f9",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:9f85fca1d09d0a67a66f0d26",
+      "subject": "stage:6ec5da1d345379bab9c529f9",
+      "predicate": "derived_from",
+      "object": "stage:088e38578f18be253b5d4500",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:31cdb86d2096dbe631ce7e72",
+      "subject": "stage:6ec5da1d345379bab9c529f9",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:84dad8141afce40f7247d750",
+      "subject": "stage:6ec5da1d345379bab9c529f9",
+      "predicate": "supersedes",
+      "object": "stage:a50f6437bbf34bb59265fcb8",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:c96a2d087ceeb82de9b600b6",
+      "subject": "stage:2a08c5e0c34a1f86e645740d",
+      "predicate": "references",
+      "object": "stage:088e38578f18be253b5d4500",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:431da05cbbe8dc597f6c0a79",
+      "subject": "stage:2a08c5e0c34a1f86e645740d",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:d6bbbb77c32e8c8bbf662c50",
+      "subject": "stage:2a08c5e0c34a1f86e645740d",
+      "predicate": "derived_from",
+      "object": "stage:088e38578f18be253b5d4500",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:725540a3ed52a76dfbfeba62",
+      "subject": "stage:2a08c5e0c34a1f86e645740d",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:07cedf9691c1c3afef2d5a18",
+      "subject": "stage:2a08c5e0c34a1f86e645740d",
+      "predicate": "supersedes",
+      "object": "stage:063ba88782676739fc9fd690",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:825ead6ce4a8580e86619029",
+      "subject": "stage:a1b394174115bb16a07a634c",
+      "predicate": "references",
+      "object": "stage:088e38578f18be253b5d4500",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:f9337a55297759f73d440eab",
+      "subject": "stage:a1b394174115bb16a07a634c",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:b6ea688aaa6f4aa268d7a74d",
+      "subject": "stage:a1b394174115bb16a07a634c",
+      "predicate": "derived_from",
+      "object": "stage:088e38578f18be253b5d4500",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:dcd0a9c6ee773b21ec08da89",
+      "subject": "stage:a1b394174115bb16a07a634c",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:c15494055811a4a7a0a5a6c3",
+      "subject": "stage:a1b394174115bb16a07a634c",
+      "predicate": "supersedes",
+      "object": "stage:2d6c103da90b96e2b5bc30b1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:06ebeb3ab23957c6eec5e04c",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:088e38578f18be253b5d4500",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:23823bf9ef10023731af8c4c",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:bfcbbf226389c285cd49ff50",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:8fb69552b3bc0b759fe21a1a",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:d57c13b6edd9c90aa56215f6",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:0b8d9a6d60151a0503fd633f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:bde805785b198dbd42775475",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:6ec5da1d345379bab9c529f9",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:d6e085de8876d84c79007039",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:64724622cc06e4210591cfad",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:a96f2adfd4fdc862cfe0b44b",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:a1b394174115bb16a07a634c",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:4a4fd364bb53f9e2389f758a",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:2a08c5e0c34a1f86e645740d",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:323fd46c741b1986e0b42ead",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:94693ba49330f1078fbe389f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:107dad9d95b13ce7522184d0",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:7dbe3e618ef11f092eed442d",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:aeffa7283a283a3c531d3c45",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:d0698bff1071514138e912e9",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:e7f85a651e11e0043a38eaf6",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:1a952acafa391b9cce67dbae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:37f86eb6577b1d79823a2d43",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:62eba93665cb6872571337cb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:11003ba98874484944cdbcd2",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:12e2a304571ff2938bf146ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:fdc3ebe2810fadc5e258db50",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:ecd01a893e5b41da9ebdb350",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:50a613deeee6a49b30558af1",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:96f915f916fc84a73b1d5b43",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:bc7cb2b4befc51abe7692a96",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "stage:24b357ea99c2c717c9f664af",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:315a6958b190d8a8901ab434",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "intent:8c07a0ee4cd4150e7b4efdd6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:d901260d90128c6d356ef0c3",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "references",
+      "object": "devstate:6136a87738ec08d584074621",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:09b11fd5aa7811a6b257af29",
+      "subject": "adaptive:22c82942abbcdcc2b8faabb3",
+      "predicate": "supersedes",
+      "object": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-three-surface-architecture.md:line:9"
+      ]
+    }
+  ]
+}
