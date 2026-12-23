@@ -117,3 +117,26 @@ def test_one_broken_pin_cannot_hide_behind_another(repo, capsys):
     brief.write_text(brief.read_text().replace("<!-- sha256 ", "<!-- broken ", 1))
     assert run(repo, "read-only") == 1
     assert "malformed" in capsys.readouterr().out
+
+
+def test_register_and_projection_drift_reopens_brief(repo, capsys):
+    reg = repo / ".sensemaking/register/developmental-responsibilities.json"
+    reg.parent.mkdir(parents=True)
+    reg.write_text('{"schema_version": 1}\n')
+    proj = repo / "docs/developmental-responsibilities.md"
+    proj.write_text("# Register\n")
+    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+    data = proposal()
+    run(repo, "assessment", data, preview(repo, capsys, data))
+    assert run(repo, "read-only") == 0
+    # Mutating the register projection reopens the brief
+    proj.write_text("# Register updated\n")
+    assert run(repo, "read-only") == 1
+    assert "Reconsider docs/developmental-responsibilities.md" in capsys.readouterr().out
+    # Mutating tracked .sensemaking/register/ also reopens via evidence_index
+    proj.write_text("# Register\n")
+    reg.write_text('{"schema_version": 1, "changed": true}\n')
+    subprocess.run(["git", "-C", str(repo), "add", str(reg)], check=True)
+    assert run(repo, "read-only") == 1
+    assert ".sensemaking/register" in capsys.readouterr().out
+
