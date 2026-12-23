@@ -111,3 +111,207 @@ The [trajectory ontology](semantic-architecture/developmental-trajectory-reasoni
 | Reassessment | An agent can write an excellent brief and still build the wrong experience. | Separate transfer of reasoning from value of the product. |
 
 The living account is maintained by the acting agent. The renderer does not detect stale intent automatically. If the account and typed projection disagree, check the direct owner source and later results and name the conflict before revising either.
+
+
+## Owner-approved development program — 23 December 2026
+
+Generative Developmental Agency and Consequential Intellectual Continuity.
+The owner selected D/C/D: layered living documentation, concurrent independent
+creative and software investigations, and beneficiary accomplishments through
+cumulative intellectual agency as the governing criterion. This is a working
+program, not a regenerated Forward selection. The older creative-only receiving
+direction above remains historical evidence and the creative qualification gate
+remains open. Reconcile the active typed roadmap and Adaptive selection through
+the Steward and independent Forward review before replacing their projections.
+
+### P0 — Establish consequential developmental practice
+
+1. **Reconcile ambition and experimental priorities.** Compare ADR 0038,
+   product strategy, current Forward selection and completed experiments. Separate
+   artistic reception from software-development evidence. Produce reviewed
+   successor records and regenerated views; demonstrate that a returning agent
+   selects warranted software work without claiming the author trial complete.
+   Status: partial; contract changed, records not reconciled.
+2. **Integrate the complete living brief.** Maintain executive decision, domain
+   and product understanding, ontology-linked possibilities, architecture,
+   horizons, implementation, feedback and historical evidence in linked layers.
+   Preserve the managed receiving section and avoid duplicating generated views.
+   Exercise a material change and verify that a successor can recover both the
+   decision and its reasoning. Status: partial; layered contract added.
+3. **Substantive developmental currentness.** Inspect actual product changes,
+   not only fingerprints. Classify a responsibility as confirmed, realized,
+   superseded, invalidated or still open; trace which premise and downstream
+   decision change. Exercise a completed feature, contradictory evidence and
+   unrelated change. A correct no-change judgment is also success. Status: pending.
+4. **Equivalent-information continuation.** Freeze identical source evidence,
+   warnings and prior decisions for ordinary and Sensemaking arms. Vary the
+   method and organization, not access to clues. Introduce a changed premise
+   after interruption; compare recovery, actual next construction and effort.
+   Record contamination and missing telemetry. Status: contract extended.
+5. **Substantial software-development trajectories.** Use the actual long-horizon
+   development of OhMyGame through DeepSeek Harness as the principal proposed
+   exercise, subject to target authority and available execution. Give each arm
+   the same broad creator outcome, baseline and comparable resources, not a
+   predetermined feature. Follow multiple cycles of discovery, implementation,
+   native use and fresh-agent continuation. Keep candidate branches separate.
+   Status: pending; no external mutation or run in this PR.
+6. **Competing product futures through construction.** Develop materially
+   different beneficiary experiences and mechanisms, not merely feature order.
+   For example compare better playtest controls with a creator-facing ability
+   to understand consequences of narrative revisions. Construct discriminating
+   slices and observe real creator tasks before choosing. Status: pending.
+
+### P1 — Turn continuity into intellectual development
+
+7. **Selective intellectual preservation.** Retain discoveries, causal premises,
+   obligations, negative results and displaced alternatives when forgetting them
+   could change later action. Compare what independent receivers retain from
+   the same episode; challenge omission of a decisive constraint. Retire
+   resolved logistics with traceable history. Status: contract extended.
+8. **Consequential intellectual transformation.** Give a successor an actual
+   earlier discovery and a changed problem. Require a developed explanation,
+   rival possibility or new realization beyond restating the discovery. For
+   example transform workspace recall into developmental relevance by testing
+   conflicting Activities in one workspace. Judge actual downstream benefit.
+   Status: pending.
+9. **Adaptive roadmap reconsideration.** Connect observations to affected
+   assumptions, alternatives and responsibilities. Reopen the earliest invalid
+   premise; preserve authority and historical alternatives. Exercise evidence
+   that confirms, redirects and makes a responsibility dispensable. Status:
+   contract extended; typed reconciliation and receiving exercise pending.
+10. **Downstream consequence continuity.** Follow the same actual output from
+    producer through interruption, receiver and subsequent construction. Check
+    intended obligations, not just compatible formats or independently green
+    fixtures. Exercise failure and recovery at the real seam. Status: pending.
+11. **Methodological economy.** Record actual effort, available token telemetry,
+    owner reconstruction burden, repeated work and beneficiary outcomes. Compare
+    direct ordinary practice, concise notes and richer methods where warranted.
+    Simplify or retire mechanisms that add no consequential value. Missing
+    telemetry remains missing; do not infer cost superiority. Status: contract extended.
+12. **Creative receiving evaluation.** With a willing author and authorized
+    disposable Auteur work, preserve a chosen ambiguity through revision,
+    interruption, acceptance and the next Chapter. Inspect actual prose and
+    subsequent request, obtain author judgment, revert unintended canon changes.
+    Agent-only proxies cannot establish artistic preference. Status: pending;
+    independent of software investigation.
+
+### P2 — Establish cumulative and transferable agency
+
+13. **Cross-project intellectual transfer.** Trace a discovery from one actual
+    project into a different domain, identify the shared causal relation and
+    domain-specific differences, construct a receiving improvement and observe
+    its consequence. Candidate: preserving intended consequences across Auteur
+    revision, OhMyGame regression and Harness delegation. Analogy alone is not
+    transfer. Status: pending.
+14. **Independent adoption.** Give a fresh recipient the packaged Skills and
+    CLI on an unfamiliar authorized repository, without maintainer coaching.
+    Observe setup, actual Forward/Adaptive use, implementation and continuation.
+    Record friction and compare ordinary practice; preserve existing release
+    requirements. Status: pending.
+15. **Cumulative developmental agency.** Across successive real cycles, show
+    earlier learning changes later understanding, ambition, choices and realized
+    beneficiary outcomes. Include interruption, changed premises, independent
+    review and at least two independent repositories for existing release
+    qualification. Do not infer cumulative agency from a collection of local
+    successes. Status: pending.
+
+### Developmental relationships and feedback
+
+P0/P1/P2 indicate emphasis, not a compulsory serial workflow. Reconcile the
+governing direction and prepare comparable conditions before consuming
+comparative evidence. Actual software construction supplies observations for
+currentness, selective preservation, transformation and economy; those findings
+can change the next construction. Creative receiving proceeds independently
+when access exists. Transfer and independent adoption may start when their
+prerequisites exist; cumulative agency is a longitudinal outcome, not a final
+documentation task.
+
+At each consequential cycle retain prediction, actual construction, receiving
+observation, strongest rival, evidence limits, revised judgment, changed
+responsibility and reversal condition. Distinguish proposed, implemented,
+observed and accepted. If ordinary notes suffice, simplify; if both arms fail,
+reconsider the product mechanism; if a richer method changes a valuable
+decision, isolate the contribution and exercise it again. No paid run, external
+repository change, author consent or independent qualification is implied by
+this document. The current draft PR 1450 implements guidance only; this program
+records the remaining work, not its completion.
+
+
+## Approved direction: Living Developmental Responsibility Register
+
+Owner approval, 23 December 2026: adopt the recommended ontology-aware register,
+selective consequential lifecycle history, and maintenance during authorized
+developmental work (D/C/D). This is a design commitment and implementation
+program, not evidence that the register already exists.
+
+The register answers what we committed to accomplish, why, what has been
+realized and what remains warranted. Owner Intent governs purpose; the Living
+Development Brief preserves understanding; Forward roadmap expresses strategy;
+the register tracks commitments; transition history explains their evolution;
+the product changelog records realized product changes. Link rather than copy
+these sources. Inspect existing typed developmental state and transition records
+before extending schemas. Preserve ADR 0038, Steward authority, the single public
+controller and agent-owned semantic judgment. Prefer a current-state Markdown
+projection and append-oriented transition view of existing semantic records
+where adequate; proposed filenames are developmental-responsibilities.md and
+developmental-history.md, not mandated new stores.
+
+Each consequential responsibility needs stable identity, title, parent program,
+origin and authority, intended accomplishment, rationale, priority, lifecycle
+state, dependencies, realization strategy, fulfillment criteria, evidence and
+limits, reconsideration conditions, related responsibilities and transition
+references. Separate authorization, implementation, exercise, evaluation and
+fulfillment. Allow deferred, blocked, reopened, superseded, transformed and
+retired states; retain consequential rejected proposals without implying
+authorization. Transitions identify prior and resulting state, reason, evidence,
+authority and successor links. Do not infer fulfillment from a contract edit,
+green tests alone, or a commit. Preserve negative findings and changed premises.
+
+Initial proposed stable identifiers for the preceding approved program are
+GDA-001 through GDA-015 in its existing numbered order. Their current statuses
+are those recorded above; no status advances merely through registration.
+Recover earlier outstanding commitments from source-linked history, distinguish
+superseded and fulfilled work, and surface uncertainty instead of inventing
+owner decisions. Routine commands, minor edits, transcripts and speculative
+brainstorms belong in their respective sources, not the register.
+
+Strict read-only Forward inspects and proposes without writes. Documentation
+assessment maintains authorized records only; authorized execution reconciles
+actual evidence and transitions; review challenges unsupported claims.
+Forward consults existing responsibilities before originating new ones;
+Adaptive selects warranted work; Build Loop supplies actual realization and
+receiving evidence; Development Strategy Review challenges closure; Steward
+maintains semantic relations; the brief links current and historical views.
+No automatic semantic ratification or background file-change controller.
+
+### Responsibility register implementation program
+
+P0:
+1. Audit existing responsibility, state, transition and projection mechanisms.
+2. Establish responsibility ontology and distinguish possibility from commitment.
+3. Establish stable identities and traceable origin.
+4. Implement lifecycle and evidence-sensitive transitions.
+5. Establish the current-state register.
+6. Establish persistent transition history.
+7. Import and reconcile the fifteen GDA responsibilities.
+8. Recover outstanding commitments from earlier programs without resurrecting
+   obsolete work or inventing authority.
+9. Integrate Forward Long-Horizon Development and its read-only boundary.
+10. Integrate Adaptive selection and reconsideration.
+
+P1:
+11. Integrate Build Loop and actual downstream realization evidence.
+12. Integrate Development Strategy Review and unsupported-closure correction.
+13. Integrate the Living Development Brief without competing authority.
+14. Exercise supersession, transformation, reopening and retirement.
+15. Validate fresh-agent continuation and prevention of repeated or lost work.
+
+Priorities express emphasis, not mandatory sequence. Qualification requires a
+real authorized development cycle, actual transition records, synchronized
+views and a fresh recipient who correctly recovers unfinished work, avoids
+repeating fulfilled work, recognizes changed premises and pursues a warranted
+next responsibility. Compare against ordinary issue tracking or concise notes;
+simplify if equivalent. Test read-only nonmutation, authority separation,
+identity stability and evidence-linked transitions where executable behavior
+is introduced. This documentation update does not implement or qualify the
+register, import records, or change the authoritative Forward selection.

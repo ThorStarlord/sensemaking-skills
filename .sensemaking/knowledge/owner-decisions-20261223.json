@@ -1,0 +1,1404 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "intent:41174ec628faae36d0b0225a",
+      "kind": "decision",
+      "statement": "Adopt layered living documentation, concurrent independent creative and software investigations, and beneficiary accomplishments through cumulative intellectual agency as the governing criterion (D/C/D).",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:5",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:5"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "owner_intent",
+          "object_id": "independent-evidence-tracks",
+          "role": "commitment",
+          "standing": "direct_owner_statement",
+          "owner_attribution": "Owner selection D/C/D on 2026-12-23 in PR #1450 (05166be), transcribed by agent; not independently authenticated.",
+          "producer": "owner-intent-reconstruction",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-owner-decisions.md",
+              "quote": "Adopt layered living documentation, concurrent independent creative and software investigations, and beneficiary accomplishments through cumulative intellectual agency as the governing criterion.",
+              "line": 5,
+              "content_sha256": "ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67"
+            }
+          ],
+          "consumes": [],
+          "revises": null,
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "intent:9a79d8b116e428c2eec533b3",
+      "kind": "decision",
+      "statement": "Adopt the ontology-aware Living Developmental Responsibility Register with selective consequential lifecycle history and maintenance during authorized developmental work, with initial stable identifiers GDA-001 through GDA-015 (D/C/D).",
+      "epistemic_status": "declared",
+      "authority_kind": "owner",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7",
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "owner_intent",
+          "object_id": "living-responsibility-register",
+          "role": "commitment",
+          "standing": "direct_owner_statement",
+          "owner_attribution": "Owner selection D/C/D on 2026-12-23 in PR #1450 (05166be) and Scope B authorization, transcribed by agent; not independently authenticated.",
+          "producer": "owner-intent-reconstruction",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-owner-decisions.md",
+              "quote": "Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.",
+              "line": 7,
+              "content_sha256": "ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-23-owner-decisions.md",
+              "quote": "Owner authorized finishing and reconciling PR #1450 (Steward reconciliation of active Forward records, regenerated projections, and fresh-context review) and starting implementation of the Living Developmental Responsibility Register (P0 #1+).",
+              "line": 9,
+              "content_sha256": "ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67"
+            }
+          ],
+          "consumes": [],
+          "revises": null,
+          "ratification_question": null
+        }
+      }
+    },
+    {
+      "id": "stage:9099744ca2fa20ac4e903a7e",
+      "kind": "decision",
+      "statement": "Separate independent creative and software evidence tracks: keep the Auteur creative-continuity receiving gate open for artistic claims while building the ontology-aware Living Developmental Responsibility Register (GDA-001 through GDA-015) on the software track.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7",
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:11"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "sensemaking-development-roadmap",
+          "stage": "development-roadmap",
+          "standing": "active",
+          "previous_state": "stage:49ac534d69081efa4a5a4404",
+          "effect": "Unblocks authorized software development from unavailable author access and establishes durable commitment and lifecycle transition tracking for returning agents.",
+          "claim_ceiling": "Design commitment and initial implementation program only. No creative author judgment, independent comparative benefit or release qualification is established by this record.",
+          "producer": "development-strategy-review",
+          "consumes": [
+            "stage:67f247429e70360e619b2cbd",
+            "devstate:cd5b40ddc7b27f2572c12521",
+            "devstate:e57e1a5b2963fc96a473795b",
+            "devstate:8abbcd8b42de3e85854c08ad",
+            "devstate:3d38dcea1db7eb55731d8648",
+            "devstate:4d730236f7c925a6251978c8",
+            "devstate:9b9c167147b92ce93f15eaab",
+            "devstate:b3d469c3de20f90bea6835bf",
+            "devstate:c8c6c9c88256c323fa9693bf",
+            "devstate:9df7ba4f32c5b4e140df71bb",
+            "devstate:3199ca1f384351d3df9bc9f8",
+            "devstate:211beee61299abc5243a51ef"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-owner-decisions.md",
+              "quote": "Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.",
+              "line": 7,
+              "content_sha256": "ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-23-owner-decisions.md",
+              "quote": "The Auteur creative-continuity receiving evaluation remains open and independent of authorized software development; no author preference, external run or independent qualification is claimed.",
+              "line": 11,
+              "content_sha256": "ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67"
+            }
+          ],
+          "completion_roadmap": {
+            "horizons": [
+              {
+                "horizon": "horizon-1",
+                "outcome": "Typed developmental responsibilities (GDA-001 through GDA-015) and append-only lifecycle transitions are validated and deterministically projected to Markdown alongside existing continuity views.",
+                "steps": [
+                  "Audit existing continuity_v1 state, transition and projection modules to avoid building a competing store.",
+                  "Implement the typed Responsibility Register schema, transition validation and deterministic Markdown projections (current state and transition history).",
+                  "Import GDA-001 through GDA-015 with accurate current statuses and integrate CLI check/render commands."
+                ],
+                "builds_toward": "Gives returning agents a single authoritative view of committed accomplishments, realized evidence and remaining work."
+              },
+              {
+                "horizon": "horizon-2",
+                "outcome": "Fresh agents recover unfinished commitments, avoid repeating fulfilled work and recognize changed premises across real development cycles, compared against ordinary notes.",
+                "steps": [
+                  "Integrate the register into Forward read-only inspection, Adaptive selection, Build Loop realization evidence and Development Strategy Review closure challenges.",
+                  "Exercise supersession, transformation, reopening and retirement on real repository changes.",
+                  "Compare fresh-agent continuation with the register against ordinary issue tracking or concise notes and simplify if equivalent."
+                ],
+                "builds_toward": "Establishes whether durable commitment tracking earns its maintenance cost in real sustained software development."
+              },
+              {
+                "horizon": "completion",
+                "outcome": "Owners and coding agents on unrelated repositories install the Skills and CLI, maintain layered briefs and responsibility registers on a stable versioned schema, and sustain multi-cycle product development without maintainer coaching.",
+                "steps": [
+                  "Verify independent adoption on unfamiliar authorized repositories without maintainer help.",
+                  "Keep the Auteur creative receiving track independent and close artistic claims only with actual author judgment.",
+                  "Close 1.0 release qualification with outcome evidence from at least two independent repositories."
+                ],
+                "builds_toward": "Delivers the complete integrated Skills and typed semantic continuity product promised by the Product Definition."
+              }
+            ],
+            "trajectories": [
+              {
+                "name": "independent-tracks-register-first",
+                "steps": [
+                  "Reconcile PR #1450 Dec 23 D/C/D owner decisions into typed continuity records and regenerate projections.",
+                  "Audit existing continuity_v1 and projection modules, then build the typed Responsibility Register and Markdown projections on top of .sensemaking/knowledge/.",
+                  "Exercise fresh-agent continuation and compare against ordinary notes while keeping Auteur creative receiving independently gated on author access."
+                ],
+                "rationale": {
+                  "intent_fit": "Directly executes the owner's December 23 D/C/D decisions and Scope B authorization while preserving ADR 0038 and the single controller.",
+                  "definition_fit": "Advances the integrated Skills plus typed semantic store product definition by making commitments and lifecycle transitions first-class.",
+                  "prerequisites": "Verified in src/sensemaking_skills/semantic_architecture/continuity.py and continuity_projection.py: existing continuity_v1 handles stages and states but lacks commitment lifecycle tracking.",
+                  "comparison": "Wins because it unblocks authorized software development immediately without fabricating unavailable author judgment."
+                },
+                "ceiling": {
+                  "adapter_debt_risk": "Adding a separate register JSON format could drift from continuity_v1 if not kept minimal and linked by exact record IDs.",
+                  "harder_later": "Migrating register records into a unified SQLite index later would require a deterministic loader if schemas diverge.",
+                  "pivot_condition": "If fresh-agent continuation shows concise notes or existing developmental_state records suffice with equal accuracy, simplify or retire the separate register."
+                }
+              },
+              {
+                "name": "hold-for-auteur-author-access",
+                "steps": [
+                  "Keep stage:49ac534d69081efa4a5a4404 as the sole active roadmap step until an authorized willing author is available.",
+                  "Defer the Living Developmental Responsibility Register and software-track investigations until after the Auteur prose trial completes."
+                ],
+                "rationale": {
+                  "intent_fit": "Preserves the creative receiving gate but contradicts the December 23 D/C/D decision to run independent evidence tracks concurrently.",
+                  "definition_fit": "Delays exercising the integrated semantic store on active software development in sensemaking-skills itself.",
+                  "prerequisites": "Verified in docs/owner-decision-brief.md: zero human outcome observations exist and author access is currently unavailable.",
+                  "comparison": "Loses because it stalls authorized software progress on an unavailable external dependency."
+                },
+                "ceiling": {
+                  "adapter_debt_risk": "Low code debt, but high risk of stale projections and lost commitments across paused sessions.",
+                  "harder_later": "Returning agents keep encountering a blocked roadmap and risk duplicating or losing track of the 15-responsibility GDA program.",
+                  "pivot_condition": "Reopen immediately if authorized Auteur author access becomes available and takes priority over software-track register work."
+                }
+              }
+            ],
+            "selected_trajectory": "independent-tracks-register-first"
+          },
+          "alternative_to": null,
+          "reconsider_when": null
+        }
+      }
+    },
+    {
+      "id": "stage:31eaf0278a0bc14eacde3535",
+      "kind": "alternative",
+      "statement": "Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "development-path-cold-start-third-repository",
+          "stage": "development-roadmap",
+          "standing": "deferred",
+          "effect": "Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review / divergent-exploration",
+          "previous_state": "stage:711c624446f73743b2278eda",
+          "alternative_to": "stage:9099744ca2fa20ac4e903a7e",
+          "reconsider_when": "When familiarity with both projects obscures whether a successor can work independently.",
+          "consumes": [
+            "stage:9099744ca2fa20ac4e903a7e",
+            "stage:67f247429e70360e619b2cbd"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-owner-decisions.md",
+              "quote": "Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.",
+              "line": 7,
+              "content_sha256": "ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67"
+            }
+          ],
+          "rationale": {
+            "comparison": "First compare Sensemaking product investments. Reopen a third target if both self-development and Auteur depend on prior project familiarity.",
+            "definition_fit": "It directly tests the Product Definition's claim to serve owners and coding agents in sustained work generally, not only the agent that built it. It challenges the framing that Auteur depth is the binding uncertainty.",
+            "intent_fit": "Tests transfer after the owner-selected internal comparison.",
+            "prerequisites": "Needs a commissioned third repository and a verified installed toolchain. A Skill tree match alone cannot establish record compatibility."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:a905ecad3f9ce1187f30b7c2",
+      "kind": "alternative",
+      "statement": "Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "development-path-owner-brief-in-use",
+          "stage": "development-roadmap",
+          "standing": "deferred",
+          "effect": "Prioritizes the owner-experience lever over agent capability.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review / divergent-exploration",
+          "previous_state": "stage:98747da00a639488f315bd35",
+          "alternative_to": "stage:9099744ca2fa20ac4e903a7e",
+          "reconsider_when": "The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.",
+          "consumes": [
+            "stage:9099744ca2fa20ac4e903a7e",
+            "stage:67f247429e70360e619b2cbd"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-owner-decisions.md",
+              "quote": "Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.",
+              "line": 7,
+              "content_sha256": "ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67"
+            }
+          ],
+          "rationale": {
+            "comparison": "Collecting a rating during the planned matched trial can share context. Owner availability and time costs are unknown. Reopen a standalone track for recurring decision difficulty.",
+            "definition_fit": "It advances the design promise that an owner can see what was chosen and what would reopen it. It strains nothing in the definition but tests only the owner half of the beneficiary pair.",
+            "intent_fit": "It serves the owner intent that decisions stay visible and correctable in plain language. It respects the single controller and changes no authority.",
+            "prerequisites": "Verified in code: owner_brief.py renders deterministically from records and now includes rationale. There is no owner input path, so feedback must still flow through the agent. Risk: one owner is a single-subject observation."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:a50f6437bbf34bb59265fcb8",
+      "kind": "alternative",
+      "statement": "Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "development-path-one-command-adoption",
+          "stage": "development-roadmap",
+          "standing": "deferred",
+          "effect": "Treats adoption friction, not missing validation, as the bottleneck.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review / divergent-exploration",
+          "previous_state": "stage:ce17558e8859e1e91ee4afdc",
+          "alternative_to": "stage:9099744ca2fa20ac4e903a7e",
+          "reconsider_when": "A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.",
+          "consumes": [
+            "stage:9099744ca2fa20ac4e903a7e",
+            "stage:67f247429e70360e619b2cbd"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-owner-decisions.md",
+              "quote": "Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.",
+              "line": 7,
+              "content_sha256": "ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67"
+            }
+          ],
+          "rationale": {
+            "comparison": "It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show.",
+            "definition_fit": "It advances the integrated Skills-plus-store definition by making the store half cheap to adopt. It strains the definition's no-automatic-planner boundary if the command starts choosing stages.",
+            "intent_fit": "It serves stewardship without exhaustive per-task ceremony and makes external reuse cheaper. It does not change owner-ratified scope.",
+            "prerequisites": "Verified in code: setup-skills, knowledge-build and the read-only repository bootstrap are separate commands, and no single command chains them. Per the agent-authored Auteur evidence (not code), the friction there was version skew and broken links, both fixed in sensemaking-skills; setup length was not reported."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:063ba88782676739fc9fd690",
+      "kind": "alternative",
+      "statement": "Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "development-roadmap-sensemaking-only",
+          "stage": "development-roadmap",
+          "standing": "rejected",
+          "effect": "Would narrow the product to the first repository.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review",
+          "previous_state": "stage:42f875dc779d6fe361a2df53",
+          "alternative_to": "stage:9099744ca2fa20ac4e903a7e",
+          "reconsider_when": "External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.",
+          "consumes": [
+            "stage:9099744ca2fa20ac4e903a7e",
+            "stage:67f247429e70360e619b2cbd"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-owner-decisions.md",
+              "quote": "Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.",
+              "line": 7,
+              "content_sha256": "ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stage:2d6c103da90b96e2b5bc30b1",
+      "kind": "alternative",
+      "statement": "Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "object_id": "development-roadmap-adaptive-first",
+          "stage": "development-roadmap",
+          "standing": "rejected",
+          "effect": "Would have validated the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set; the owner chose to build the Adaptive Stage-Selection Skill Set first, so this ordering is not current.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review",
+          "previous_state": "stage:3c9885c50b591464216c5545",
+          "alternative_to": "stage:9099744ca2fa20ac4e903a7e",
+          "reconsider_when": "If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.",
+          "consumes": [
+            "stage:9099744ca2fa20ac4e903a7e",
+            "stage:67f247429e70360e619b2cbd"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-owner-decisions.md",
+              "quote": "Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.",
+              "line": 7,
+              "content_sha256": "ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "kind": "decision",
+      "statement": "Implement the initial Living Developmental Responsibility Register slice (P0 #1-#7: audit, typed schema, lifecycle transitions, GDA-001 through GDA-015 import, and deterministic Markdown projections) while keeping the Auteur creative receiving check independently gated on author access.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "adaptive_selection",
+          "object_id": "next-warranted-responsibility",
+          "disposition": "execute",
+          "target": "construction",
+          "standing": "selected",
+          "previous_state": "adaptive:3b9428bf2978844ad46e0e6e",
+          "reconsider_when": "Audit reveals existing developmental_state projections already cover all register requirements without new code, or authorized Auteur author access becomes immediately available and takes priority.",
+          "producer": "adaptive-stage-selection",
+          "consumes": [
+            "stage:9099744ca2fa20ac4e903a7e",
+            "stage:67f247429e70360e619b2cbd",
+            "stage:8f05224c49d48db4e0167483",
+            "stage:f6f9d383846a5efdbab900c4",
+            "stage:a905ecad3f9ce1187f30b7c2",
+            "stage:a50f6437bbf34bb59265fcb8",
+            "stage:31eaf0278a0bc14eacde3535",
+            "stage:2d6c103da90b96e2b5bc30b1",
+            "stage:063ba88782676739fc9fd690",
+            "stage:6ef176b16601d0f8baa749eb",
+            "stage:5b45dbe3cd43cae48b0749f3",
+            "stage:b867bb8867912cd1b9a92c02",
+            "stage:1a952acafa391b9cce67dbae",
+            "stage:62eba93665cb6872571337cb",
+            "stage:12e2a304571ff2938bf146ae",
+            "stage:ecd01a893e5b41da9ebdb350",
+            "stage:f0cc2d4bdfcb841ff2fbd808",
+            "stage:78132c3cf9c81eda05775186",
+            "intent:8c07a0ee4cd4150e7b4efdd6",
+            "devstate:6136a87738ec08d584074621"
+          ],
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-23-owner-decisions.md",
+              "quote": "Owner authorized finishing and reconciling PR #1450 (Steward reconciliation of active Forward records, regenerated projections, and fresh-context review) and starting implementation of the Living Developmental Responsibility Register (P0 #1+).",
+              "line": 9,
+              "content_sha256": "ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67"
+            }
+          ],
+          "rationale": {
+            "intent_fit": "Directly fulfills the December 23 D/C/D owner decisions and Scope B authorization.",
+            "definition_fit": "Strengthens the integrated Skills and typed semantic store by adding durable commitment and transition tracking.",
+            "prerequisites": "Verified in src/sensemaking_skills/semantic_architecture/: continuity.py and continuity_projection.py provide the projection pattern; no responsibility register module exists yet.",
+            "comparison": "Wins over holding for Auteur author access because independent evidence tracks explicitly unblock software construction."
+          },
+          "diagnostics": {
+            "reality_check": {
+              "verdict": "mixed",
+              "evidence": [
+                "PR #1450 added layered brief and register guidance but had not yet reconciled typed Forward records or implemented executable register support.",
+                "Existing continuity_v1 projections pass local checks (19/19 tests pass) but do not yet track GDA-001 through GDA-015 commitments."
+              ]
+            },
+            "outcome_evidence": {
+              "code_verification": "Existing continuity_v1 and projection tests pass (19 passed); register implementation not yet written.",
+              "real_outcome_data": "Zero human author outcome observations on Auteur; software-track register adoption awaits initial build and fresh-agent continuation exercise.",
+              "real_outcome_observations": 0
+            },
+            "assumption_audit": [
+              {
+                "subject": "stage:9099744ca2fa20ac4e903a7e",
+                "check": "assumption",
+                "status": "unverified",
+                "evidence": "Dec 23 D/C/D independent-tracks roadmap is newly reconciled; software-track register implementation and fresh-agent continuation have not yet been exercised."
+              },
+              {
+                "check": "assumption",
+                "evidence": "The served application exposed the handoff boundary. No separate runtime was needed.",
+                "status": "held",
+                "subject": "stage:67f247429e70360e619b2cbd"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Ordinary practice recovered reversals and offered the stronger local fallback. Richer support still needs a demonstrated gain.",
+                "status": "held",
+                "subject": "stage:8f05224c49d48db4e0167483"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Both successors extended prior work. Independent author benefit remains unverified.",
+                "status": "unverified",
+                "subject": "stage:f6f9d383846a5efdbab900c4"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A living brief now exists. No owner assessment of its effect on decisions was collected.",
+                "status": "unverified",
+                "subject": "stage:a905ecad3f9ce1187f30b7c2"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The fixed-feature setup was compatible. No setup abandonment was reported.",
+                "status": "held",
+                "subject": "stage:a50f6437bbf34bb59265fcb8"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Both arms had repository evidence. Independence on a third target remains untested.",
+                "status": "unverified",
+                "subject": "stage:31eaf0278a0bc14eacde3535"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The later commission exercised independent trajectories without requiring a return to Forward validation first.",
+                "status": "held",
+                "subject": "stage:2d6c103da90b96e2b5bc30b1"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Auteur supported both comparisons. The record shows no withdrawal from external use.",
+                "status": "held",
+                "subject": "stage:063ba88782676739fc9fd690"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.",
+                "status": "held",
+                "subject": "stage:6ef176b16601d0f8baa749eb"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The CLI was available. Its relative cost on small targets remains unknown.",
+                "status": "unverified",
+                "subject": "stage:5b45dbe3cd43cae48b0749f3"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Separate experimental checkouts do not establish a requirement for separate stage stores.",
+                "status": "held",
+                "subject": "stage:b867bb8867912cd1b9a92c02"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The creative activity remains a test of software development in Auteur.",
+                "status": "held",
+                "subject": "stage:1a952acafa391b9cce67dbae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Neither comparison observed independent adoption of the store alone.",
+                "status": "unverified",
+                "subject": "stage:62eba93665cb6872571337cb"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A detailed brief was commissioned alongside agent work. Owner use frequency is unknown.",
+                "status": "unverified",
+                "subject": "stage:12e2a304571ff2938bf146ae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The comparison bundled method and record access. Their separate effects on adoption remain unknown.",
+                "status": "unverified",
+                "subject": "stage:ecd01a893e5b41da9ebdb350"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.",
+                "status": "held",
+                "subject": "stage:f0cc2d4bdfcb841ff2fbd808"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The second agents inherited work from a previous cycle, making continuity material.",
+                "status": "held",
+                "subject": "stage:78132c3cf9c81eda05775186"
+              }
+            ],
+            "competing_moves": [
+              {
+                "disposition": "execute",
+                "target": "construction",
+                "move": "Build the initial Living Developmental Responsibility Register slice (P0 #1-#7) on the software track.",
+                "rationale": {
+                  "intent_fit": "Matches Dec 23 D/C/D and Scope B authorization.",
+                  "definition_fit": "Extends the typed semantic store and deterministic Markdown projections.",
+                  "prerequisites": "Audited continuity.py and continuity_projection.py; Python CLI and pytest environment verified.",
+                  "comparison": "Unblocks software progress immediately while preserving the creative receiving gate."
+                }
+              },
+              {
+                "disposition": "reconsider-alternative",
+                "target": "development-roadmap",
+                "move": "Wait for authorized Auteur author access before advancing software work.",
+                "rationale": {
+                  "intent_fit": "Preserves the creative gate but contradicts the Dec 23 independent-tracks commitment.",
+                  "definition_fit": "Leaves the semantic store unexercised on the new 15-responsibility program.",
+                  "prerequisites": "Author access is currently unavailable.",
+                  "comparison": "Loses because it stalls authorized software work unnecessarily."
+                }
+              }
+            ],
+            "guardrail": {
+              "condition": "Register implementation duplicates continuity_v1 without clear value, fails deterministic projection checks, or requires unrequested schema migration of existing packs.",
+              "response": "Stop, keep existing continuity_v1 packs untouched, and simplify the register to the smallest deterministic projection that preserves GDA-001 through GDA-015."
+            }
+          },
+          "alternative_ref": null,
+          "effect": "Advances authorized software construction on the Living Developmental Responsibility Register while keeping the Auteur creative receiving gate independent.",
+          "claim_ceiling": "Authorized Scope B construction selection only; no human author preference, comparative benefit or release qualification established."
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:4a65733fe14cbeb15a022183",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "references",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:66de77af5e19df9d3e3029b0",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "references",
+      "object": "devstate:cd5b40ddc7b27f2572c12521",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:3e22da45e02d959ab43d8068",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "references",
+      "object": "devstate:e57e1a5b2963fc96a473795b",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:f7af2ddfa7e78ec6d2c40731",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "references",
+      "object": "devstate:8abbcd8b42de3e85854c08ad",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:c128463dbdc74890d79f70b7",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "references",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:b32268dc0dcd45be5ecf845c",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "references",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:395e193340a449079eb4006e",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "references",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:2027e94dd8b635538dbf6dd2",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "references",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:76d6499825309cd9be03018b",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "references",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:94c456ad0c29142bb6eeef56",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "references",
+      "object": "devstate:9df7ba4f32c5b4e140df71bb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:b42bdd0689150b9dd0833cda",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "references",
+      "object": "devstate:3199ca1f384351d3df9bc9f8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:88cf3402450e8084ac6bf8fb",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "references",
+      "object": "devstate:211beee61299abc5243a51ef",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:e11872230d80d82bb94db24b",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "derived_from",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:f137fa0a4cf6eb467586732b",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "derived_from",
+      "object": "devstate:cd5b40ddc7b27f2572c12521",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:796f05216b67433324c9d007",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "derived_from",
+      "object": "devstate:e57e1a5b2963fc96a473795b",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:3c0445706a8946b62ee609d4",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "derived_from",
+      "object": "devstate:8abbcd8b42de3e85854c08ad",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:a4143ab1c9067713f053ec0d",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "derived_from",
+      "object": "devstate:3d38dcea1db7eb55731d8648",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:de294e5f5feb37f84b254f79",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "derived_from",
+      "object": "devstate:4d730236f7c925a6251978c8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:1e54b032cb02ab8fac242aac",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "derived_from",
+      "object": "devstate:9b9c167147b92ce93f15eaab",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:700c165818e6a1500dfee3ff",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "derived_from",
+      "object": "devstate:b3d469c3de20f90bea6835bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:962c268a4cdb67ae5c8f1a74",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "derived_from",
+      "object": "devstate:c8c6c9c88256c323fa9693bf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:0276138ccc3d455fa2b6945d",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "derived_from",
+      "object": "devstate:9df7ba4f32c5b4e140df71bb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:b00e983d59492fe2bd1af57b",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "derived_from",
+      "object": "devstate:3199ca1f384351d3df9bc9f8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:f2e75a6042ede457cc4a469d",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "derived_from",
+      "object": "devstate:211beee61299abc5243a51ef",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:bcf83c949c48bf925f7b7d21",
+      "subject": "stage:9099744ca2fa20ac4e903a7e",
+      "predicate": "supersedes",
+      "object": "stage:49ac534d69081efa4a5a4404",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:a39ac69dda18bac342bc8323",
+      "subject": "stage:31eaf0278a0bc14eacde3535",
+      "predicate": "references",
+      "object": "stage:9099744ca2fa20ac4e903a7e",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:756985840ee8f450a10d65ae",
+      "subject": "stage:31eaf0278a0bc14eacde3535",
+      "predicate": "references",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:1f42bd7498616d3e86cfae97",
+      "subject": "stage:31eaf0278a0bc14eacde3535",
+      "predicate": "derived_from",
+      "object": "stage:9099744ca2fa20ac4e903a7e",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:2339a82dd76f8ef7792a1007",
+      "subject": "stage:31eaf0278a0bc14eacde3535",
+      "predicate": "derived_from",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:eefc78a03fa05b06d155ab2a",
+      "subject": "stage:31eaf0278a0bc14eacde3535",
+      "predicate": "supersedes",
+      "object": "stage:711c624446f73743b2278eda",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:e1b1dd9cec7032c06f2ddbd2",
+      "subject": "stage:a905ecad3f9ce1187f30b7c2",
+      "predicate": "references",
+      "object": "stage:9099744ca2fa20ac4e903a7e",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:6020747a1a43b6bf9b087bd9",
+      "subject": "stage:a905ecad3f9ce1187f30b7c2",
+      "predicate": "references",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:40046525478930740163e740",
+      "subject": "stage:a905ecad3f9ce1187f30b7c2",
+      "predicate": "derived_from",
+      "object": "stage:9099744ca2fa20ac4e903a7e",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:2ece9ee5c0738624bfe0abe2",
+      "subject": "stage:a905ecad3f9ce1187f30b7c2",
+      "predicate": "derived_from",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:95055a8f191be1214f48ba50",
+      "subject": "stage:a905ecad3f9ce1187f30b7c2",
+      "predicate": "supersedes",
+      "object": "stage:98747da00a639488f315bd35",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:10b96eb36289bb5fa89800a3",
+      "subject": "stage:a50f6437bbf34bb59265fcb8",
+      "predicate": "references",
+      "object": "stage:9099744ca2fa20ac4e903a7e",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:19c6224b4a60dac24ce8d917",
+      "subject": "stage:a50f6437bbf34bb59265fcb8",
+      "predicate": "references",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:89094d4f0306be16ba3e35ef",
+      "subject": "stage:a50f6437bbf34bb59265fcb8",
+      "predicate": "derived_from",
+      "object": "stage:9099744ca2fa20ac4e903a7e",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:3b13fdf01101680534e0a5a7",
+      "subject": "stage:a50f6437bbf34bb59265fcb8",
+      "predicate": "derived_from",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:00e60feced70ae45ef632734",
+      "subject": "stage:a50f6437bbf34bb59265fcb8",
+      "predicate": "supersedes",
+      "object": "stage:ce17558e8859e1e91ee4afdc",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:e599941c583c7c8e3eef1f1c",
+      "subject": "stage:063ba88782676739fc9fd690",
+      "predicate": "references",
+      "object": "stage:9099744ca2fa20ac4e903a7e",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:05dc1377da3b4c6c407928d4",
+      "subject": "stage:063ba88782676739fc9fd690",
+      "predicate": "references",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:f4afd92b428e44599f529c02",
+      "subject": "stage:063ba88782676739fc9fd690",
+      "predicate": "derived_from",
+      "object": "stage:9099744ca2fa20ac4e903a7e",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:0cc089c9c389b382f526f7a1",
+      "subject": "stage:063ba88782676739fc9fd690",
+      "predicate": "derived_from",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:4005cd19366782b907136717",
+      "subject": "stage:063ba88782676739fc9fd690",
+      "predicate": "supersedes",
+      "object": "stage:42f875dc779d6fe361a2df53",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:308f76ed688a35b7585ae253",
+      "subject": "stage:2d6c103da90b96e2b5bc30b1",
+      "predicate": "references",
+      "object": "stage:9099744ca2fa20ac4e903a7e",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:0e8ba7793f23ed37b44fcb41",
+      "subject": "stage:2d6c103da90b96e2b5bc30b1",
+      "predicate": "references",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:d45131c9765d85802165a6f1",
+      "subject": "stage:2d6c103da90b96e2b5bc30b1",
+      "predicate": "derived_from",
+      "object": "stage:9099744ca2fa20ac4e903a7e",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:2d35cea6a4c1da2cd38daebf",
+      "subject": "stage:2d6c103da90b96e2b5bc30b1",
+      "predicate": "derived_from",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:d2d55d5ea12f07e77c8ae0ee",
+      "subject": "stage:2d6c103da90b96e2b5bc30b1",
+      "predicate": "supersedes",
+      "object": "stage:3c9885c50b591464216c5545",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:7"
+      ]
+    },
+    {
+      "id": "continuity-edge:29c138c2818fcd4dd5983fa9",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:9099744ca2fa20ac4e903a7e",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:a3d58dee1c95b5a1e5818b92",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:67f247429e70360e619b2cbd",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:f2fce65641d80d34c14e0e5a",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:8f05224c49d48db4e0167483",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:35711f7713874b7aa67459ac",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:47f48919392dd94c9e7f6e00",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:a905ecad3f9ce1187f30b7c2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:4921e34002258d18f8d4eb60",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:a50f6437bbf34bb59265fcb8",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:bc9bcbe33feb18d52aca1974",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:31eaf0278a0bc14eacde3535",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:2c56cf21a4901849e3f07d1d",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:2d6c103da90b96e2b5bc30b1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:21349cc1fb47a06ad8dfe2bb",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:063ba88782676739fc9fd690",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:b11ba3967ed63051f58f4a92",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:6ef176b16601d0f8baa749eb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:5036fc1b0e72052b832f83ee",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:5b45dbe3cd43cae48b0749f3",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:1995b98d0a402ec99d97fb69",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:b867bb8867912cd1b9a92c02",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:f851f8d8f16bc79e2b064c02",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:1a952acafa391b9cce67dbae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:599d775813592bae6cc5424b",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:62eba93665cb6872571337cb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:abfa6a781c71ca50a55163bf",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:12e2a304571ff2938bf146ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:9fb86c79173c3426e94fdb63",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:ecd01a893e5b41da9ebdb350",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:6448fd908cf19a6616817ff8",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:f0cc2d4bdfcb841ff2fbd808",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:3827e7b02721240d058e44e3",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "stage:78132c3cf9c81eda05775186",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:dfe66075ec6d7d4fe648f3c3",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "intent:8c07a0ee4cd4150e7b4efdd6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:ed68d48d8a936eb6af952186",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "references",
+      "object": "devstate:6136a87738ec08d584074621",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    },
+    {
+      "id": "continuity-edge:7348807e98eb1b4c2573f49b",
+      "subject": "adaptive:4fb23069aa6cd10dcbf0c209",
+      "predicate": "supersedes",
+      "object": "adaptive:3b9428bf2978844ad46e0e6e",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-23-owner-decisions.md:line:9"
+      ]
+    }
+  ]
+}
