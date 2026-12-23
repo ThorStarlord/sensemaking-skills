@@ -123,3 +123,40 @@ content, selected sources and prior document together. If they move, reconsider
 before retrying. Inspect the diff, including preserved manual content. Keep
 the summary concise and point to the source for detailed hypotheses, experiment
 conditions, implementation and history. No parallel semantic store is needed.
+
+
+## Layered developmental understanding
+
+The managed receiving section is an entry point, not the complete brief. Maintain
+the surrounding program account in place, with linked authoritative sources:
+executive decision and conflicts; owner intent and domain/product understanding;
+actual and possible product states; rival futures and causal mechanisms;
+architecture and developmental horizons; immediate implementation; experiments
+and feedback; consequential learning and history. Use links rather than duplicate
+generated projections. Refresh the affected layers when meaning changes, even
+if the receiving paragraph or fingerprints still match. Do not claim the optional
+maintenance command verifies those layers. Read-only use returns the proposed
+changes without writing. A missing layer is consequential only if it impairs
+understanding, choice, construction or reception.
+
+## Independent evidence tracks and cumulative accomplishment
+
+Do not make an unavailable beneficiary judgment in one domain a prerequisite
+for independent investigation in another. Preserve the creative receiving gate
+for artistic claims; pursue authorized software development concurrently.
+If a persisted selection conflicts with a later owner instruction, surface the
+conflict and use the existing Steward and independent Forward review lifecycle
+before replacing the projection. Do not silently rewrite the generated view.
+
+For comparative work freeze equivalent source information, including warnings
+and negative findings, before allocating treatments. Record actual model,
+resources, authority, contamination, outputs and missing observations. Allow
+ordinary practice to select its own method and both arms to originate product
+possibilities. Compare actual receiving accomplishments, not document volume.
+Carry a real predecessor output into a changed circumstance; assess whether
+the successor challenges, transforms and realizes it. Measure reconstruction
+effort and avoid claiming superiority when ordinary practice is equivalent.
+Retain evidence that changes a future choice, including discarded alternatives
+with reopening conditions. Cross-project transfer requires a demonstrated
+mechanism in the receiving domain, not a verbal analogy. Independent adoption
+requires a fresh recipient and actual use; same-context work is not independent.
