@@ -115,6 +115,20 @@ the rendering does not include its own enclosing commit ID.
     (SHA-256: `b9929c167a93bc39c4e9514942011f2668660831b5b62409badb0cca58fb4ec3`)
     — Please implement the complete Generative Intellectual Development and Cumulative
 
+### independent-evidence-tracks
+
+- Record: `intent:41174ec628faae36d0b0225a`
+- Role: commitment; standing: **direct\_owner\_statement**
+- Statement: Adopt layered living documentation, concurrent independent creative and software investigations, and beneficiary accomplishments through cumulative intellectual agency as the governing criterion (D/C/D).
+- Owner attribution: Owner selection D/C/D on 2026-12-23 in PR \#1450 (05166be), transcribed by agent; not independently authenticated.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-23-owner-decisions.md` line 5, immutable file at target revision
+    (SHA-256: `ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67`)
+    — Adopt layered living documentation, concurrent independent creative and software investigations, and beneficiary accomplishments through cumulative intellectual agency as the governing criterion.
+
 ### inheritance-scope
 
 - Record: `intent:a47d851a938dc585c2af2f18`
@@ -148,6 +162,23 @@ the rendering does not include its own enclosing commit ID.
   - `.sensemaking/evidence/2026-12-18-owner-product-commitments.md` line 7, immutable file at target revision
     (SHA-256: `3e6b1a8d8b9b306415e9bdd1367a5794009d187c250d9327ed0039bb93b3d5f1`)
     — not a demotion of the semantic continuity system to an "optional supporting surface."
+
+### living-responsibility-register
+
+- Record: `intent:9a79d8b116e428c2eec533b3`
+- Role: commitment; standing: **direct\_owner\_statement**
+- Statement: Adopt the ontology-aware Living Developmental Responsibility Register with selective consequential lifecycle history and maintenance during authorized developmental work, with initial stable identifiers GDA-001 through GDA-015 (D/C/D).
+- Owner attribution: Owner selection D/C/D on 2026-12-23 in PR \#1450 (05166be) and Scope B authorization, transcribed by agent; not independently authenticated.
+- Producer: owner-intent-reconstruction
+- Revises: none
+- Consumes: none
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-23-owner-decisions.md` line 7, immutable file at target revision
+    (SHA-256: `ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67`)
+    — Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.
+  - `.sensemaking/evidence/2026-12-23-owner-decisions.md` line 9, immutable file at target revision
+    (SHA-256: `ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67`)
+    — Owner authorized finishing and reconciling PR \#1450 (Steward reconciliation of active Forward records, regenerated projections, and fresh-context review) and starting implementation of the Living Developmental Responsibility Register (P0 \#1+).
 
 ### parallel-competencies
 

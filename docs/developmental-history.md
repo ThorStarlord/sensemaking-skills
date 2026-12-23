@@ -1,0 +1,35 @@
+# Developmental Responsibility Transition History
+
+Repository: **ThorStarlord/sensemaking-skills**  
+Program: **Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)**
+
+Generated from typed register transitions in `.sensemaking/register/developmental-responsibilities.json`.
+Do not edit this view by hand; append transitions to the typed register and regenerate.
+
+## `TR-001` — `GDA-001` (`initial` -> `authorized`)
+
+- **Reason:** Owner approved D/C/D layered continuity and independent evidence tracks on 2026-12-23.
+- **Evidence:** .sensemaking/evidence/2026-12-23-owner-decisions.md lines 5-9
+- **Authority:** Owner D/C/D approval and Scope B authorization
+- **Successor links:** `intent:41174ec628faae36d0b0225a`, `intent:9a79d8b116e428c2eec533b3`
+
+## `TR-002` — `GDA-001` (`authorized` -> `in_progress`)
+
+- **Reason:** Reconciled Dec 23 owner intent, Stage 5 roadmap and Adaptive selection into owner-decisions-20261223.json and regenerated all four projections.
+- **Evidence:** .sensemaking/knowledge/owner-decisions-20261223.json; docs/forward/development-roadmap.md; docs/owner-decision-brief.md
+- **Authority:** Scope B authorized construction; fresh-context review pending before fulfillment
+- **Successor links:** `stage:9099744ca2fa20ac4e903a7e`
+
+## `TR-003` — `GDA-002` (`initial` -> `in_progress`)
+
+- **Reason:** Added layered developmental understanding contract to living-development-brief.md in PR \#1450.
+- **Evidence:** skills/using-sensemaking/references/living-development-brief.md (commit b6c0938)
+- **Authority:** Owner D/C/D approval; fresh-successor exercise still pending
+- **Successor links:** `docs/development-brief.md`
+
+## `TR-004` — `GDA-012` (`initial` -> `blocked`)
+
+- **Reason:** Creative receiving evaluation remains gated on unavailable willing author access; kept independent of software track.
+- **Evidence:** .sensemaking/evidence/2026-12-23-owner-decisions.md line 11; docs/owner-decision-brief.md
+- **Authority:** Owner D/C/D independent-tracks decision
+- **Successor links:** `stage:49ac534d69081efa4a5a4404`

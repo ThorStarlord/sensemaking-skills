@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "repository": "ThorStarlord/sensemaking-skills",
+  "program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+  "responsibilities": [
+    {
+      "id": "GDA-001",
+      "title": "Reconcile ambition and experimental priorities",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Separate artistic reception from software-development evidence and produce reviewed successor Forward records and regenerated views.",
+      "rationale": "Prevents unavailable author access in Auteur from deadlocking authorized software development.",
+      "priority": "P0",
+      "lifecycle_state": "in_progress",
+      "dependencies": [],
+      "realization_strategy": "Compile Dec 23 D/C/D owner intent, Stage 5 roadmap and Adaptive selection via continuity-prepare and regenerate all four projections.",
+      "fulfillment_criteria": "Returning agent selects warranted software work from regenerated views without claiming the author trial complete, after fresh-context review.",
+      "evidence_and_limits": "Dec 23 continuity pack (owner-decisions-20261223.json) prepared and all 4 projections regenerated on PR #1450; fresh-context review pending.",
+      "reconsideration_conditions": "Reopen if fresh-context review identifies a causal or authority defect, or if author access arrives and supersedes priorities.",
+      "related_responsibilities": [
+        "GDA-002",
+        "GDA-009",
+        "GDA-012"
+      ],
+      "transition_refs": [
+        "TR-001",
+        "TR-002"
+      ]
+    },
+    {
+      "id": "GDA-002",
+      "title": "Integrate the complete living brief",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Maintain executive decision, domain/product understanding, ontology-linked possibilities, architecture, horizons, implementation, feedback and history in linked layers.",
+      "rationale": "Ensures returning agents recover both the current decision and its reasoning without duplicating generated projections.",
+      "priority": "P0",
+      "lifecycle_state": "in_progress",
+      "dependencies": [
+        "GDA-001"
+      ],
+      "realization_strategy": "Extend living-development-brief.md with layered developmental understanding and exercise a material change.",
+      "fulfillment_criteria": "Fresh successor recovers both the decision and its reasoning from linked layers after a material change.",
+      "evidence_and_limits": "Layered contract added to skills/using-sensemaking/references/living-development-brief.md in PR #1450; fresh-successor exercise pending.",
+      "reconsideration_conditions": "Simplify if ordinary concise notes preserve equivalent decision and reasoning recovery.",
+      "related_responsibilities": [
+        "GDA-007"
+      ],
+      "transition_refs": [
+        "TR-003"
+      ]
+    },
+    {
+      "id": "GDA-003",
+      "title": "Substantive developmental currentness",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Inspect actual product changes beyond fingerprints; classify responsibilities as confirmed, realized, superseded, invalidated or open.",
+      "rationale": "Fingerprints alone cannot tell whether a semantic premise changed.",
+      "priority": "P0",
+      "lifecycle_state": "proposed",
+      "dependencies": [
+        "GDA-001",
+        "GDA-002"
+      ],
+      "realization_strategy": "Exercise a completed feature, contradictory evidence and an unrelated change, including a correct no-change judgment.",
+      "fulfillment_criteria": "Accurate semantic classification across all three cases without false reopenings.",
+      "evidence_and_limits": "Pending; no exercise run yet.",
+      "reconsideration_conditions": "Reopen if mechanical diff checks suffice for the observed change classes.",
+      "related_responsibilities": [
+        "GDA-009"
+      ],
+      "transition_refs": []
+    },
+    {
+      "id": "GDA-004",
+      "title": "Equivalent-information continuation",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Freeze identical source evidence, warnings and prior decisions for ordinary and Sensemaking arms and compare recovery after a changed premise.",
+      "rationale": "Isolates method and organization effects from asymmetric access to clues.",
+      "priority": "P0",
+      "lifecycle_state": "authorized",
+      "dependencies": [
+        "GDA-001"
+      ],
+      "realization_strategy": "Freeze source packet, vary only method/organization, introduce a changed premise after interruption, and record contamination/telemetry.",
+      "fulfillment_criteria": "Completed matched comparison with recorded contamination, effort and missing telemetry.",
+      "evidence_and_limits": "Contract extended in living-development-brief.md; actual matched run pending.",
+      "reconsideration_conditions": "Stop or redesign if contamination invalidates the arm comparison.",
+      "related_responsibilities": [
+        "GDA-005",
+        "GDA-011"
+      ],
+      "transition_refs": []
+    },
+    {
+      "id": "GDA-005",
+      "title": "Substantial software-development trajectories",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Run multi-cycle discovery, implementation, native use and fresh-agent continuation on a real software target (proposed: OhMyGame via DeepSeek Harness).",
+      "rationale": "Tests long-horizon agency on real software construction rather than predetermined single features.",
+      "priority": "P0",
+      "lifecycle_state": "proposed",
+      "dependencies": [
+        "GDA-004"
+      ],
+      "realization_strategy": "Give each arm the same broad creator outcome, baseline and comparable resources on separate branches.",
+      "fulfillment_criteria": "Multi-cycle trajectories completed and compared on actual executable behavior and fresh-agent continuation.",
+      "evidence_and_limits": "Pending; no external mutation or run in PR #1450.",
+      "reconsideration_conditions": "Select an alternate authorized software target if OhMyGame/Harness execution is unavailable.",
+      "related_responsibilities": [
+        "GDA-006",
+        "GDA-013"
+      ],
+      "transition_refs": []
+    },
+    {
+      "id": "GDA-006",
+      "title": "Competing product futures through construction",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Develop materially different beneficiary experiences and mechanisms through discriminating slices before choosing.",
+      "rationale": "Avoids reducing strategic choice to feature ordering.",
+      "priority": "P0",
+      "lifecycle_state": "proposed",
+      "dependencies": [
+        "GDA-005"
+      ],
+      "realization_strategy": "Construct discriminating slices of rival futures and observe real creator tasks before converging.",
+      "fulfillment_criteria": "At least two materially different futures constructed and discriminated on real beneficiary tasks.",
+      "evidence_and_limits": "Pending; no discriminating slice constructed yet.",
+      "reconsideration_conditions": "Defer if no genuine architectural or experiential fork exists in the active target.",
+      "related_responsibilities": [
+        "GDA-008"
+      ],
+      "transition_refs": []
+    },
+    {
+      "id": "GDA-007",
+      "title": "Selective intellectual preservation",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Retain discoveries, causal premises, obligations, negative results and displaced alternatives when forgetting them could change later action.",
+      "rationale": "Prevents both context bloat and loss of decisive constraints.",
+      "priority": "P1",
+      "lifecycle_state": "authorized",
+      "dependencies": [
+        "GDA-002"
+      ],
+      "realization_strategy": "Compare what independent receivers retain from the same episode and retire resolved logistics with traceable history.",
+      "fulfillment_criteria": "Independent receivers retain decisive constraints while retiring noise with traceable links.",
+      "evidence_and_limits": "Contract extended in living-development-brief.md; comparative retention exercise pending.",
+      "reconsideration_conditions": "Simplify retention rules if receivers omit or over-retain without decision impact.",
+      "related_responsibilities": [
+        "GDA-011"
+      ],
+      "transition_refs": []
+    },
+    {
+      "id": "GDA-008",
+      "title": "Consequential intellectual transformation",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Have a successor transform an actual earlier discovery under a changed problem into a developed explanation, rival possibility or new realization.",
+      "rationale": "Distinguishes genuine intellectual development from merely restating prior notes.",
+      "priority": "P1",
+      "lifecycle_state": "proposed",
+      "dependencies": [
+        "GDA-007"
+      ],
+      "realization_strategy": "Supply an actual prior discovery plus a changed problem and judge actual downstream benefit.",
+      "fulfillment_criteria": "Demonstrated downstream transformation beyond restatement with observed benefit.",
+      "evidence_and_limits": "Pending; no transformation exercise run yet.",
+      "reconsideration_conditions": "Reconsider if restatement plus direct coding achieves equivalent downstream results.",
+      "related_responsibilities": [
+        "GDA-015"
+      ],
+      "transition_refs": []
+    },
+    {
+      "id": "GDA-009",
+      "title": "Adaptive roadmap reconsideration",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Connect observations to affected assumptions, alternatives and responsibilities; reopen the earliest invalid premise.",
+      "rationale": "Keeps long-horizon roadmaps responsive to evidence without silent rewrites.",
+      "priority": "P1",
+      "lifecycle_state": "authorized",
+      "dependencies": [
+        "GDA-001",
+        "GDA-003"
+      ],
+      "realization_strategy": "Exercise evidence that confirms, redirects and makes a responsibility dispensable through typed records.",
+      "fulfillment_criteria": "All three evidence classes exercised with preserved authority and historical alternatives.",
+      "evidence_and_limits": "Contract extended in PR #1450; typed reconciliation and receiving exercise pending.",
+      "reconsideration_conditions": "Reopen if typed reconsideration adds overhead without improving roadmap decisions.",
+      "related_responsibilities": [
+        "GDA-010"
+      ],
+      "transition_refs": []
+    },
+    {
+      "id": "GDA-010",
+      "title": "Downstream consequence continuity",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Follow the same actual output from producer through interruption, receiver and subsequent construction at the real seam.",
+      "rationale": "Independently green fixtures can hide broken handoff obligations.",
+      "priority": "P1",
+      "lifecycle_state": "proposed",
+      "dependencies": [
+        "GDA-009"
+      ],
+      "realization_strategy": "Exercise failure and recovery across an actual producer-to-receiver seam without substitute fixtures.",
+      "fulfillment_criteria": "Verified end-to-end obligation preservation and recovery across a real interruption seam.",
+      "evidence_and_limits": "Pending; no new seam exercise in PR #1450.",
+      "reconsideration_conditions": "Reopen if seam checks duplicate existing integration tests without catching new failures.",
+      "related_responsibilities": [
+        "GDA-015"
+      ],
+      "transition_refs": []
+    },
+    {
+      "id": "GDA-011",
+      "title": "Methodological economy",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Record actual effort, available token telemetry, owner reconstruction burden, repeated work and beneficiary outcomes; simplify where equivalent.",
+      "rationale": "Ensures Sensemaking mechanisms earn their maintenance and cognitive cost.",
+      "priority": "P1",
+      "lifecycle_state": "authorized",
+      "dependencies": [
+        "GDA-004"
+      ],
+      "realization_strategy": "Compare ordinary practice, concise notes and richer methods on real tasks; keep missing telemetry explicit.",
+      "fulfillment_criteria": "Documented effort/outcome comparison with concrete simplification or retention decisions.",
+      "evidence_and_limits": "Contract extended in living-development-brief.md; empirical cost comparison pending.",
+      "reconsideration_conditions": "Retire or simplify any mechanism that adds effort without consequential value.",
+      "related_responsibilities": [
+        "GDA-007"
+      ],
+      "transition_refs": []
+    },
+    {
+      "id": "GDA-012",
+      "title": "Creative receiving evaluation",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "With a willing author and authorized disposable Auteur work, preserve a chosen ambiguity through revision, interruption, acceptance and the next Chapter.",
+      "rationale": "Agent-only proxies cannot establish artistic preference or human creative reception.",
+      "priority": "P1",
+      "lifecycle_state": "blocked",
+      "dependencies": [],
+      "realization_strategy": "Inspect actual prose and subsequent Chapter request with author judgment; revert unintended canon changes.",
+      "fulfillment_criteria": "Recorded independent author judgment on accepted prose and continuation.",
+      "evidence_and_limits": "Blocked on unavailable author access; zero human outcome observations recorded. Independent of software track.",
+      "reconsideration_conditions": "Unblock when a willing author and authorized disposable Auteur copy are available.",
+      "related_responsibilities": [
+        "GDA-001",
+        "GDA-013"
+      ],
+      "transition_refs": [
+        "TR-004"
+      ]
+    },
+    {
+      "id": "GDA-013",
+      "title": "Cross-project intellectual transfer",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Trace a discovery from one actual project into a different domain, construct a receiving improvement and observe its consequence.",
+      "rationale": "Verbal analogy alone does not establish transfer.",
+      "priority": "P2",
+      "lifecycle_state": "proposed",
+      "dependencies": [
+        "GDA-005"
+      ],
+      "realization_strategy": "Identify shared causal relation and domain-specific differences across Auteur, OhMyGame and Harness, then build and observe.",
+      "fulfillment_criteria": "Observed receiving improvement in a second domain grounded in a traced causal mechanism.",
+      "evidence_and_limits": "Pending; awaits software-track trajectory results.",
+      "reconsideration_conditions": "Defer until at least one concrete source discovery and receiving target are ready.",
+      "related_responsibilities": [
+        "GDA-012",
+        "GDA-014"
+      ],
+      "transition_refs": []
+    },
+    {
+      "id": "GDA-014",
+      "title": "Independent adoption",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Have a fresh recipient use the packaged Skills and CLI on an unfamiliar authorized repository without maintainer coaching.",
+      "rationale": "Validates product usability beyond maintainer-assisted sessions.",
+      "priority": "P2",
+      "lifecycle_state": "proposed",
+      "dependencies": [
+        "GDA-001",
+        "GDA-002"
+      ],
+      "realization_strategy": "Observe setup, Forward/Adaptive use, implementation and continuation; record friction and compare ordinary practice.",
+      "fulfillment_criteria": "Completed uncoached adoption on an unfamiliar repository with friction and outcome report.",
+      "evidence_and_limits": "Pending; preserves existing 1.0 release qualification requirements.",
+      "reconsideration_conditions": "Reopen packaging/onboarding if uncoached setup fails or stalls.",
+      "related_responsibilities": [
+        "GDA-015"
+      ],
+      "transition_refs": []
+    },
+    {
+      "id": "GDA-015",
+      "title": "Cumulative developmental agency",
+      "parent_program": "Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)",
+      "origin_authority": "Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)",
+      "intended_accomplishment": "Demonstrate across successive real cycles that earlier learning changes later understanding, ambition, choices and realized beneficiary outcomes.",
+      "rationale": "A collection of local successes does not establish cumulative agency.",
+      "priority": "P2",
+      "lifecycle_state": "proposed",
+      "dependencies": [
+        "GDA-008",
+        "GDA-010",
+        "GDA-013",
+        "GDA-014"
+      ],
+      "realization_strategy": "Longitudinal multi-cycle evaluation with interruption, changed premises, independent review and at least two independent repositories.",
+      "fulfillment_criteria": "Longitudinal evidence across at least two independent repositories meeting 1.0 qualification.",
+      "evidence_and_limits": "Pending; longitudinal outcome, not a documentation task.",
+      "reconsideration_conditions": "Revisit thesis if longitudinal cycles show no cumulative advantage over ordinary practice.",
+      "related_responsibilities": [],
+      "transition_refs": []
+    }
+  ],
+  "transitions": [
+    {
+      "id": "TR-001",
+      "responsibility_id": "GDA-001",
+      "prior_state": null,
+      "resulting_state": "authorized",
+      "reason": "Owner approved D/C/D layered continuity and independent evidence tracks on 2026-12-23.",
+      "evidence": ".sensemaking/evidence/2026-12-23-owner-decisions.md lines 5-9",
+      "authority": "Owner D/C/D approval and Scope B authorization",
+      "successor_links": [
+        "intent:41174ec628faae36d0b0225a",
+        "intent:9a79d8b116e428c2eec533b3"
+      ]
+    },
+    {
+      "id": "TR-002",
+      "responsibility_id": "GDA-001",
+      "prior_state": "authorized",
+      "resulting_state": "in_progress",
+      "reason": "Reconciled Dec 23 owner intent, Stage 5 roadmap and Adaptive selection into owner-decisions-20261223.json and regenerated all four projections.",
+      "evidence": ".sensemaking/knowledge/owner-decisions-20261223.json; docs/forward/development-roadmap.md; docs/owner-decision-brief.md",
+      "authority": "Scope B authorized construction; fresh-context review pending before fulfillment",
+      "successor_links": [
+        "stage:9099744ca2fa20ac4e903a7e"
+      ]
+    },
+    {
+      "id": "TR-003",
+      "responsibility_id": "GDA-002",
+      "prior_state": null,
+      "resulting_state": "in_progress",
+      "reason": "Added layered developmental understanding contract to living-development-brief.md in PR #1450.",
+      "evidence": "skills/using-sensemaking/references/living-development-brief.md (commit b6c0938)",
+      "authority": "Owner D/C/D approval; fresh-successor exercise still pending",
+      "successor_links": [
+        "docs/development-brief.md"
+      ]
+    },
+    {
+      "id": "TR-004",
+      "responsibility_id": "GDA-012",
+      "prior_state": null,
+      "resulting_state": "blocked",
+      "reason": "Creative receiving evaluation remains gated on unavailable willing author access; kept independent of software track.",
+      "evidence": ".sensemaking/evidence/2026-12-23-owner-decisions.md line 11; docs/owner-decision-brief.md",
+      "authority": "Owner D/C/D independent-tracks decision",
+      "successor_links": [
+        "stage:49ac534d69081efa4a5a4404"
+      ]
+    }
+  ]
+}

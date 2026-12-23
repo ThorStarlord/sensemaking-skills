@@ -2383,3 +2383,96 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         except (ValueError, OSError, UnicodeError, KeyError, TypeError, RecursionError) as exc:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)
+
+    @semantic_group.command(name="responsibility-render")
+    @click.option(
+        "--register",
+        "register_path",
+        default=Path(".sensemaking/register/developmental-responsibilities.json"),
+        type=click.Path(exists=True, dir_okay=False, path_type=Path),
+        help="Typed responsibility register JSON file.",
+    )
+    @click.option(
+        "--output",
+        "output_path",
+        default=Path("docs/developmental-responsibilities.md"),
+        type=click.Path(dir_okay=False, path_type=Path),
+        help="Current-state Markdown projection output path.",
+    )
+    @click.option(
+        "--history-output",
+        "history_output_path",
+        default=Path("docs/developmental-history.md"),
+        type=click.Path(dir_okay=False, path_type=Path),
+        help="Transition-history Markdown projection output path.",
+    )
+    @click.option(
+        "--check",
+        is_flag=True,
+        help="Read-only check: verify projections match the typed register without writing.",
+    )
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_responsibility_render(
+        register_path: Path,
+        output_path: Path,
+        history_output_path: Path,
+        check: bool,
+        output_json: bool,
+    ) -> None:
+        """Validate and render the Living Developmental Responsibility Register."""
+        from .semantic_architecture.responsibility_register import (
+            load_register,
+            render_responsibility_history,
+            render_responsibility_register,
+        )
+
+        try:
+            data = load_register(register_path)
+            register_md = render_responsibility_register(data)
+            history_md = render_responsibility_history(data)
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+
+        if check:
+            mismatches = []
+            if not output_path.exists() or output_path.read_text(encoding="utf-8") != register_md:
+                mismatches.append(str(output_path))
+            if not history_output_path.exists() or history_output_path.read_text(encoding="utf-8") != history_md:
+                mismatches.append(str(history_output_path))
+            if mismatches:
+                raise click.ClickException(
+                    f"responsibility projections out of sync: {', '.join(mismatches)}"
+                )
+            _emit(
+                {
+                    "code": "SEMANTIC_RESPONSIBILITY_PROJECTION_CHECKED",
+                    "register": str(register_path),
+                    "output": str(output_path),
+                    "history_output": str(history_output_path),
+                    "responsibility_count": len(data["responsibilities"]),
+                    "transition_count": len(data["transitions"]),
+                    "action_authorized": False,
+                    "semantic_truth_established": False,
+                },
+                output_json=output_json,
+            )
+            return
+
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(register_md, encoding="utf-8")
+        history_output_path.parent.mkdir(parents=True, exist_ok=True)
+        history_output_path.write_text(history_md, encoding="utf-8")
+        _emit(
+            {
+                "code": "SEMANTIC_RESPONSIBILITY_PROJECTION_RENDERED",
+                "register": str(register_path),
+                "output": str(output_path),
+                "history_output": str(history_output_path),
+                "responsibility_count": len(data["responsibilities"]),
+                "transition_count": len(data["transitions"]),
+                "action_authorized": False,
+                "semantic_truth_established": False,
+            },
+            output_json=output_json,
+        )
+

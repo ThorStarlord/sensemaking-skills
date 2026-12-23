@@ -16,55 +16,43 @@ the rendering does not include its own enclosing commit ID.
 
 ### next-warranted-responsibility
 
-- Record: `adaptive:3b9428bf2978844ad46e0e6e`
-- Disposition: **execute**; target: **verification**; standing: **selected**
-- Statement: With authorized access to a willing author, verify whether a chosen creative constraint survives interruption in accepted prose and the following Chapter request, then test a changed premise. Keep both routes experimental.
+- Record: `adaptive:4fb23069aa6cd10dcbf0c209`
+- Disposition: **execute**; target: **construction**; standing: **selected**
+- Statement: Implement the initial Living Developmental Responsibility Register slice (P0 \#1-\#7: audit, typed schema, lifecycle transitions, GDA-001 through GDA-015 import, and deterministic Markdown projections) while keeping the Auteur creative receiving check independently gated on author access.
 - Alternative: none
-- Consumes: stage:49ac534d69081efa4a5a4404, stage:67f247429e70360e619b2cbd, stage:8f05224c49d48db4e0167483, stage:f6f9d383846a5efdbab900c4, stage:98747da00a639488f315bd35, stage:ce17558e8859e1e91ee4afdc, stage:711c624446f73743b2278eda, stage:3c9885c50b591464216c5545, stage:42f875dc779d6fe361a2df53, stage:6ef176b16601d0f8baa749eb, stage:5b45dbe3cd43cae48b0749f3, stage:b867bb8867912cd1b9a92c02, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:f0cc2d4bdfcb841ff2fbd808, stage:78132c3cf9c81eda05775186, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
-- Reconsider when: Access is unavailable, the author rejects both realizations, either route silently changes canon, or the receiving check finishes.
-- Previous: adaptive:4c7cf3d5682f8bb5499a9c29
+- Consumes: stage:9099744ca2fa20ac4e903a7e, stage:67f247429e70360e619b2cbd, stage:8f05224c49d48db4e0167483, stage:f6f9d383846a5efdbab900c4, stage:a905ecad3f9ce1187f30b7c2, stage:a50f6437bbf34bb59265fcb8, stage:31eaf0278a0bc14eacde3535, stage:2d6c103da90b96e2b5bc30b1, stage:063ba88782676739fc9fd690, stage:6ef176b16601d0f8baa749eb, stage:5b45dbe3cd43cae48b0749f3, stage:b867bb8867912cd1b9a92c02, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:f0cc2d4bdfcb841ff2fbd808, stage:78132c3cf9c81eda05775186, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
+- Reconsider when: Audit reveals existing developmental\_state projections already cover all register requirements without new code, or authorized Auteur author access becomes immediately available and takes priority.
+- Previous: adaptive:3b9428bf2978844ad46e0e6e
 - Pinned sources:
-  - `docs/development-brief.md` line 15, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
-    (SHA-256: `8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f`)
-    — Compare accepted text and the later request with the source and the writer's intention.
-  - `docs/normal-use/auteur-trajectories/README.md` line 7, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
-    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
-    — No human or provider sessions ran.
-  - `docs/normal-use/auteur-pair/README.md` line 3, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
-    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
-    — No independent human preference was collected.
-  - `docs/normal-use/auteur-pair/README.md` line 20, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
-    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
-    — Only Lime selected the visible path automatically on immediate clipboard denial.
-  - `docs/normal-use/auteur-trajectories/README.md` line 33, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
-    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
-    — The independent run found one choice, carried the requested change into the editable aim and preserved the working source.
+  - `.sensemaking/evidence/2026-12-23-owner-decisions.md` line 9, immutable file at target revision
+    (SHA-256: `ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67`)
+    — Owner authorized finishing and reconciling PR \#1450 (Steward reconciliation of active Forward records, regenerated projections, and fresh-context review) and starting implementation of the Living Developmental Responsibility Register (P0 \#1+).
 
 #### Adaptive Assessment & Stage-Routing Brief
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Mixed - some cycles compound, others pile on local or throwaway work.
-- Evidence: The fixed task exposed stale guidance on both paths. Ordinary notes remain credible for local work.
-- Evidence: Both independent trajectories developed inherited work. Ordinary practice recovered reversals and Sensemaking carried a synthetic warning into an editable aim.
+- Evidence: PR \#1450 added layered brief and register guidance but had not yet reconciled typed Forward records or implemented executable register support.
+- Evidence: Existing continuity\_v1 projections pass local checks (19/19 tests pass) but do not yet track GDA-001 through GDA-015 commitments.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): Served checks reached the editable aim and stale-plan comparison. Neither establishes preservation in accepted prose.
-- Real user, beneficiary or external-evaluator outcome data: No independent author judgment or sustained creative outcome was collected in either comparison.
+- Code and unit-test verification (not outcome evidence): Existing continuity\_v1 and projection tests pass (19 passed); register implementation not yet written.
+- Real user, beneficiary or external-evaluator outcome data: Zero human author outcome observations on Auteur; software-track register adoption awaits initial build and fresh-agent continuation exercise.
 - WARNING: zero real user or outcome observations across recent build cycles. Passing tests do not show that the product works for anyone.
 
 **3. Upstream assumption and reconsider_when audit**
 
-- `stage:49ac534d69081efa4a5a4404` (upstream assumption): **unverified** - The two paths reached different editing decisions. Neither proved an accepted creative consequence.
+- `stage:9099744ca2fa20ac4e903a7e` (upstream assumption): **unverified** - Dec 23 D/C/D independent-tracks roadmap is newly reconciled; software-track register implementation and fresh-agent continuation have not yet been exercised.
 - `stage:67f247429e70360e619b2cbd` (upstream assumption): **held** - The served application exposed the handoff boundary. No separate runtime was needed.
 - `stage:8f05224c49d48db4e0167483` (upstream assumption): **held** - Ordinary practice recovered reversals and offered the stronger local fallback. Richer support still needs a demonstrated gain.
 - `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both successors extended prior work. Independent author benefit remains unverified.
-- `stage:98747da00a639488f315bd35` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
-- `stage:ce17558e8859e1e91ee4afdc` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
-- `stage:711c624446f73743b2278eda` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
-- `stage:3c9885c50b591464216c5545` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
-- `stage:42f875dc779d6fe361a2df53` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
+- `stage:a905ecad3f9ce1187f30b7c2` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
+- `stage:a50f6437bbf34bb59265fcb8` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
+- `stage:31eaf0278a0bc14eacde3535` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
+- `stage:2d6c103da90b96e2b5bc30b1` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
+- `stage:063ba88782676739fc9fd690` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
 - `stage:6ef176b16601d0f8baa749eb` (revisit trigger): **held** - Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.
 - `stage:5b45dbe3cd43cae48b0749f3` (revisit trigger): **unverified** - The CLI was available. Its relative cost on small targets remains unknown.
 - `stage:b867bb8867912cd1b9a92c02` (revisit trigger): **held** - Separate experimental checkouts do not establish a requirement for separate stage stores.
@@ -77,21 +65,21 @@ the rendering does not include its own enclosing commit ID.
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> verification** - With authorized access to a willing author, verify whether a chosen creative constraint survives interruption in accepted prose and the following Chapter request, then test a changed premise. Keep both routes experimental.
-  - Fit with owner intent: Exercises generative judgment through a consequential creative decision.
-  - Fit with the Product Definition: A successor develops a prior choice by using its actual output.
-  - Verified codebase prerequisites and risks: The synthetic handoff reached an editable aim. Accepted work needs author access, consent and an isolated copy.
-  - Why it wins: Ordinary work recovered reversals. The unresolved question is whether the chosen change survives into writing and remains open to revision.
-- **Alternative 2: reconsider-alternative -> development-roadmap** - Prioritize ordinary development for the next cross-cycle commission.
-  - Fit with owner intent: Keeps the author in control at low overhead.
-  - Fit with the Product Definition: Tests how far native product evidence can support sustained work.
-  - Verified codebase prerequisites and risks: The ordinary successor reopened a stale plan. A fair outcome comparison still needs matched conditions and an author.
-  - Why it lost: Prefer ordinary practice where it preserves intent with equal results and less effort. Its ledger success alone cannot decide a prose question.
+- **#1 selected: execute -> construction** - Build the initial Living Developmental Responsibility Register slice (P0 \#1-\#7) on the software track.
+  - Fit with owner intent: Matches Dec 23 D/C/D and Scope B authorization.
+  - Fit with the Product Definition: Extends the typed semantic store and deterministic Markdown projections.
+  - Verified codebase prerequisites and risks: Audited continuity.py and continuity\_projection.py; Python CLI and pytest environment verified.
+  - Why it wins: Unblocks software progress immediately while preserving the creative receiving gate.
+- **Alternative 2: reconsider-alternative -> development-roadmap** - Wait for authorized Auteur author access before advancing software work.
+  - Fit with owner intent: Preserves the creative gate but contradicts the Dec 23 independent-tracks commitment.
+  - Fit with the Product Definition: Leaves the semantic store unexercised on the new 15-responsibility program.
+  - Verified codebase prerequisites and risks: Author access is currently unavailable.
+  - Why it lost: Loses because it stalls authorized software work unnecessarily.
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: Access is unavailable, the author rejects both realizations, either route silently changes canon, or the receiving check finishes.
-- Then: Stop without adoption. Preserve the source. If context repeatedly disappears, locate the loss. If both routes preserve it without creative benefit, revisit the goal. Record missing human evidence explicitly.
+- Stop when: Register implementation duplicates continuity\_v1 without clear value, fails deterministic projection checks, or requires unrequested schema migration of existing packs.
+- Then: Stop, keep existing continuity\_v1 packs untouched, and simplify the register to the smallest deterministic projection that preserves GDA-001 through GDA-015.
 
 ## Selection inputs
 
@@ -100,7 +88,7 @@ the rendering does not include its own enclosing commit ID.
 - **product-definition** `stage:f6f9d383846a5efdbab900c4`: Sustain development across agents through integrated repository understanding, portable reasoning practices and optional local tools. An adviser alone answers why a rule exists. The partner must also know when a successor can safely act on it.
 - **product-design** `stage:8f05224c49d48db4e0167483`: Resume from the current request. Start with the ordinary note and compare a richer handoff when the next consumer can reject apparently usable work. A workshop comparing rivals is an intervention within continuation.
 - **product-architecture** `stage:67f247429e70360e619b2cbd`: The controller routes the question to its existing specialist. The product's native consumer judges domain suitability. Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
-- **development-roadmap** `stage:49ac534d69081efa4a5a4404`: Develop an agent’s ability to originate competing ways to honor a creative constraint, carry the author’s choice into later work and revise it when the premise changes. Judge the result in use across cycles.
+- **development-roadmap** `stage:9099744ca2fa20ac4e903a7e`: Separate independent creative and software evidence tracks: keep the Auteur creative-continuity receiving gate open for artistic claims while building the ontology-aware Living Developmental Responsibility Register (GDA-001 through GDA-015) on the software track.
 
 ### Current developmental states
 
@@ -156,20 +144,20 @@ the rendering does not include its own enclosing commit ID.
 - `stage:6ef176b16601d0f8baa749eb` — product-architecture/deferred: Add a separate workflow/routing runtime while keeping using-sensemaking as the public entrypoint; that runtime would execute and select stages automatically.
   - Targets: stage:67f247429e70360e619b2cbd
   - Reconsider when: A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary.
-- `stage:711c624446f73743b2278eda` — development-roadmap/deferred: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
-  - Targets: stage:49ac534d69081efa4a5a4404
+- `stage:31eaf0278a0bc14eacde3535` — development-roadmap/deferred: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
+  - Targets: stage:9099744ca2fa20ac4e903a7e
   - Reconsider when: When familiarity with both projects obscures whether a successor can work independently.
-- `stage:ce17558e8859e1e91ee4afdc` — development-roadmap/deferred: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
-  - Targets: stage:49ac534d69081efa4a5a4404
+- `stage:a50f6437bbf34bb59265fcb8` — development-roadmap/deferred: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
+  - Targets: stage:9099744ca2fa20ac4e903a7e
   - Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
-- `stage:98747da00a639488f315bd35` — development-roadmap/deferred: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
-  - Targets: stage:49ac534d69081efa4a5a4404
+- `stage:a905ecad3f9ce1187f30b7c2` — development-roadmap/deferred: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
+  - Targets: stage:9099744ca2fa20ac4e903a7e
   - Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
-- `stage:3c9885c50b591464216c5545` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
-  - Targets: stage:49ac534d69081efa4a5a4404
+- `stage:2d6c103da90b96e2b5bc30b1` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
+  - Targets: stage:9099744ca2fa20ac4e903a7e
   - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
-- `stage:42f875dc779d6fe361a2df53` — development-roadmap/rejected: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
-  - Targets: stage:49ac534d69081efa4a5a4404
+- `stage:063ba88782676739fc9fd690` — development-roadmap/rejected: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
+  - Targets: stage:9099744ca2fa20ac4e903a7e
   - Reconsider when: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
 ### Pending owner questions
@@ -220,6 +208,32 @@ No indexed pending owner question.
   - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 46, immutable file at target revision
     (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
     — No recorded trigger was observed.
+
+### next-warranted-responsibility
+
+- Record: `adaptive:3b9428bf2978844ad46e0e6e`
+- Disposition: **execute**; target: **verification**; standing: **selected**
+- Statement: With authorized access to a willing author, verify whether a chosen creative constraint survives interruption in accepted prose and the following Chapter request, then test a changed premise. Keep both routes experimental.
+- Alternative: none
+- Consumes: stage:49ac534d69081efa4a5a4404, stage:67f247429e70360e619b2cbd, stage:8f05224c49d48db4e0167483, stage:f6f9d383846a5efdbab900c4, stage:98747da00a639488f315bd35, stage:ce17558e8859e1e91ee4afdc, stage:711c624446f73743b2278eda, stage:3c9885c50b591464216c5545, stage:42f875dc779d6fe361a2df53, stage:6ef176b16601d0f8baa749eb, stage:5b45dbe3cd43cae48b0749f3, stage:b867bb8867912cd1b9a92c02, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:f0cc2d4bdfcb841ff2fbd808, stage:78132c3cf9c81eda05775186, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
+- Reconsider when: Access is unavailable, the author rejects both realizations, either route silently changes canon, or the receiving check finishes.
+- Previous: adaptive:4c7cf3d5682f8bb5499a9c29
+- Pinned sources:
+  - `docs/development-brief.md` line 15, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `8301988607f1a0b09890d9ec8a01f6a2ba688686b6f3db2c22e36a02a68cf11f`)
+    — Compare accepted text and the later request with the source and the writer's intention.
+  - `docs/normal-use/auteur-trajectories/README.md` line 7, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — No human or provider sessions ran.
+  - `docs/normal-use/auteur-pair/README.md` line 3, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — No independent human preference was collected.
+  - `docs/normal-use/auteur-pair/README.md` line 20, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `31b76730a190dc6f9eb664456001bc9add436ace0d3747896b6a438bc04b3174`)
+    — Only Lime selected the visible path automatically on immediate clipboard denial.
+  - `docs/normal-use/auteur-trajectories/README.md` line 33, revision `c9b993680bebcfa056869cb97d6076df32a3857f`
+    (SHA-256: `e5543a74c5ddfb2ea7d30442d6460e4b687d4f48dd97a0a4caa3c4144c9faaca`)
+    — The independent run found one choice, carried the requested change into the editable aim and preserved the working source.
 
 ### next-warranted-responsibility
 
