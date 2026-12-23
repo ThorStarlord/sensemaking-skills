@@ -38,3 +38,88 @@ When an old receipt says fail and a later run succeeds, keep the historical resu
 Construct the consequential difference in the work. Ask an independent recipient to infer the earlier choice from what happens later and explain where either choice fits. Change a premise and let the recipient carry the result forward. Preserve an ambiguity if it is the intended experience. Check the reason for a match before preferring a path.
 
 When helpful, use `semantic consequence --work WORK.json` to separate a public reader packet from private intent. The JSON object has a question and two to six paths, each with earlier, later and intent strings. Return only the completed return object via `--review ANSWER.json` with the same work. Treat changed inputs as a new trial. Without the tool, shuffle the two lists separately and keep a private key. Record what changed in the resulting work and leave adoption with the authorized consumer.
+
+## Maintain the receiving decision
+
+Choose the mode from the commission. A request to discuss or inspect returns the
+brief inline. Strict read-only takes precedence even if the checkout is writable.
+Assessment with documentation updates the existing brief and authorized knowledge
+and projections only. Authorized sustained development maintains them at material
+changes and before handoff. Neither mode grants permission to publish or ratify.
+If the project has a different canonical program document, maintain it in place
+using the same reasoning. Do not create a competing summary.
+
+1. Recover the actual governing statement, current stage and selection, last
+   experiment and relevant alternatives. Inspect later revisions, open work,
+   original sources and the actual consumer. Classify a responsibility as still
+   needed, changed, realized, superseded or unnecessary. Separate construction,
+   use and beneficiary judgment. Reopen the earliest invalid premise even when
+   generated views pass. A branch is not a release.
+2. Keep something if forgetting it could change a future action, interpretation,
+   authority boundary or experiment. Preserve the source, consequence and what
+   would reverse the judgment. Keep a negative result with its conditions.
+   Drop resolved logistics, repeated logs, raw conversations and secrets. For
+   each removed live reference, explain consequential retirement in the change
+   paragraph or transition. Keep historical evidence discoverable through Git
+   and the existing source records. Never silently erase a competing decision.
+3. If meaning changed, use the Steward lifecycle for the affected existing
+   records. Link the successor to the prior state, observations, displaced
+   possibility and return condition. Reconsider deferred and rejected options
+   when their premises change. Distinguish direct statements, delegated choices,
+   proposals and unresolved conflicts. Route a missing ratification to the owner
+   queue. ADRs govern architecture. Check the indexed snapshot and regenerate
+   affected projections before refreshing the brief. A working interpretation
+   may disagree with a view if it names the discrepancy and leaves it open.
+4. Give the receiver a concrete action with inputs, affected interfaces,
+   recovery, expected signal, cheaper rival and reversal. Verify that the next
+   interaction uses the actual output. Challenge the inherited bet with a changed
+   premise. Record what changed the work even if the comparison favored the note.
+
+### Optional local check for the standard path
+
+With the package installed, run `python -B -m sensemaking_skills.development_brief`
+from the target root (or add `--repo PATH`). It reads docs/development-brief.md,
+reports changed or missing selected inputs and returns 1 for review, 0 for
+matching pins or 2 for invalid input. It also fingerprints Git index entries
+under docs/normal-use, .sensemaking/evidence and .sensemaking/knowledge so a new
+tracked result can reopen an unchanged plan. Inspect the diff against the last
+brief commit, including staged and untracked work. A match says nothing about
+other unlisted work,
+semantic validity or acceptance. Check the Git delta and run indexed decision
+replay where available. Without the package follow the same steps manually.
+
+For a material update prepare a temporary JSON object outside the repository.
+Each field below is one paragraph except sources. Adapt the substance to the
+project. Keep ordinary prose around the managed section. Example:
+
+```json
+{
+  "intent": "The editor requested an unsigned correction. Attribution remains open.",
+  "previous": "We expected removing the name to protect the source.",
+  "observed": "The published duty roster still identifies one person by hour.",
+  "change": "Separate retracting the false claim from publishing a replacement.",
+  "alternative": "Revisit a factual replacement if the source consents.",
+  "next": "Preview both in a copy, reopen it and discard on unintended disclosure.",
+  "test": "Ask an independent reader who can be identified. Prefer the shorter edit if equivalent.",
+  "sources": ["docs/disclosure-trial.md"]
+}
+```
+
+Use actual tracked repository paths. Include decisive implementation, negative
+evidence and typed source packs where relevant. Existing roadmap, adaptive and
+owner views are included automatically. Review what the preview would retire.
+The preview exits 1 for a proposed change. After checking its substance, supply
+its Preview SHA256 in the authorized operation:
+
+```sh
+python -B -m sensemaking_skills.development_brief --proposal < "$PROPOSAL"
+python -B -m sensemaking_skills.development_brief --mode assessment --expect "$PREVIEW" --proposal < "$PROPOSAL"
+python -B -m sensemaking_skills.development_brief
+```
+
+For sustained work use `--mode development`. Both writes only replace the
+marked section of the brief or initialize it. The check binds the proposed
+content, selected sources and prior document together. If they move, reconsider
+before retrying. Inspect the diff, including preserved manual content. Keep
+the summary concise and point to the source for detailed hypotheses, experiment
+conditions, implementation and history. No parallel semantic store is needed.
