@@ -18,17 +18,20 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-product-design
 
-- Record: `stage:8f05224c49d48db4e0167483`
+- Record: `stage:707f23b5ebadeb8565f08c5f`
 - Forward stage: product-design; standing: **active**
-- Statement: Resume from the current request. Start with the ordinary note and compare a richer handoff when the next consumer can reject apparently usable work. A workshop comparing rivals is an intervention within continuation.
-- Effect: A workshop comparing rivals is an intervention within continuation.
-- Claim ceiling: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Previous state: stage:cfc758118da710bdfcec5c53
+- Statement: Provide a unified three-surface entry and handoff experience (living brief, typed continuity knowledge, and first-class Responsibility Register) so any returning agent immediately sees brief drift, active strategy and open/blocked commitments while preserving ordinary-note fallback.
+- Effect: Replaces the Auteur-era Stage 3 design statement with the actual unified Sensemaking continuation experience verified in PR \#1453.
+- Claim ceiling: Design conception and mechanical entry-check alignment only; fresh-agent continuation benefit over ordinary notes remains to be evaluated in P1 \#15.
+- Previous state: stage:8f05224c49d48db4e0167483
 - Consumes: stage:f6f9d383846a5efdbab900c4, devstate:916049fe3ccbb920b1bdf5e1
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-22-partner.md` line 7, immutable file at target revision
-    (SHA-256: `129d03add66b3c2e17e3677fc0c12059651fa987b9f932c025872678750c9348`)
-    — Product design. Resume from the cur
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 5, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner confirmed that the Living Developmental Responsibility Register is a genuinely distinct first-class domain object that earns its own store (.sensemaking/register/developmental-responsibilities.json) and append-only lifecycle history, rather than a derived view over developmental\_state or forward\_stage.
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 7, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — PR \#1453 unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/, and docs/development-brief.md) under development\_brief.py so one read-only entry check catches drift across all three surfaces without introducing a fourth store.
 
 ## Consumed records and context
 
@@ -256,56 +259,49 @@ the rendering does not include its own enclosing commit ID.
 
 ## Linked developmental records
 
-### product-design-adequacy
+### sensemaking-product-design-adequacy
 
-- Record: `devstate:e57e1a5b2963fc96a473795b`
+- Record: `devstate:2809160424203bb35f99bd99`
 - Developmental state (adequacy; review); standing: **reviewed**
-- Statement: Both agents matched the exchange and neither established Chapter usability. A changed request and a wrong Chapter exercise different obligations. Keep the cheap route for packet matching.
-- Effect: Keep the cheap route for packet matching.
-- Claim ceiling: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Previous state: devstate:e30f0288a1d294f0baedda39
-- Consumes: stage:8f05224c49d48db4e0167483
+- Statement: The unified three-surface entry design closes the observed success-without-outcome gap where register checks passed while docs/development-brief.md drifted (BRIEF\_EXIT=1). Fresh-agent continuation benefit over ordinary notes remains unverified until P1 \#15.
+- Effect: Confirms Stage 3 design adequacy for guiding Stage 4 three-surface architecture alignment while flagging P1 \#15 empirical evaluation as open.
+- Claim ceiling: Design adequacy assessment only; does not establish comparative continuation benefit over ordinary notes.
+- Consumes: stage:707f23b5ebadeb8565f08c5f
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-22-partner.md` line 9, immutable file at target revision
-    (SHA-256: `129d03add66b3c2e17e3677fc0c12059651fa987b9f932c025872678750c9348`)
-    — Adequacy finding. Both agents match
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 7, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — PR \#1453 unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/, and docs/development-brief.md) under development\_brief.py so one read-only entry check catches drift across all three surfaces without introducing a fourth store.
 
 ## Deferred or rejected alternatives
 
 ### product-design-adaptive-first
 
-- Record: `stage:f0cc2d4bdfcb841ff2fbd808`
+- Record: `stage:96f915f916fc84a73b1d5b43`
 - Forward stage: product-design; standing: **deferred**
 - Statement: Let the Adaptive Stage-Selection Skill Set replace the fixed Forward sequence and determine stage entry, order and reentry dynamically.
 - Effect: Would make stage entry and order a live decision rather than a fixed sequence.
 - Claim ceiling: Deferred alternative; not the active design.
-- Previous state: stage:2fa9261b1405d7dd1b94d575
-- Alternative to: stage:8f05224c49d48db4e0167483
+- Previous state: stage:f0cc2d4bdfcb841ff2fbd808
+- Alternative to: stage:707f23b5ebadeb8565f08c5f
 - Reconsider when: An owner-confirmed commission cannot start at Owner Intent or needs to return to an earlier stage, and the fixed Forward sequence cannot represent that need.
-- Consumes: stage:8f05224c49d48db4e0167483
+- Consumes: stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4
 - Pinned sources:
-  - `skills/using-sensemaking/references/forward-logical-causal-v1.md` line 109, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `a8ab4a4a7c191c8a17ccffdaf76bba2476a440028ad2fc01e03d9f2282ffa7d7`)
-    — Stage-Selection Skill Set may choose stage entry, reentry, skip or return, but it
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
 
 ### product-design-prose-handoffs
 
-- Record: `stage:78132c3cf9c81eda05775186`
+- Record: `stage:24b357ea99c2c717c9f664af`
 - Forward stage: product-design; standing: **deferred**
 - Statement: For a one-off Forward commission, use direct source reading and a lightweight written recommendation without typed stage records, reserving typed continuity for results that must be reused across sessions.
 - Effect: Preserves the strong ordinary/simpler mode for a one-off commission.
 - Claim ceiling: Deferred alternative; not the active design.
-- Previous state: stage:bddb12bf366b1ab9805cdf46
-- Alternative to: stage:8f05224c49d48db4e0167483
+- Previous state: stage:78132c3cf9c81eda05775186
+- Alternative to: stage:707f23b5ebadeb8565f08c5f
 - Reconsider when: The owner commissions a Forward pass whose result is used once and does not need durable cross-session provenance.
-- Consumes: stage:8f05224c49d48db4e0167483
+- Consumes: stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4
 - Pinned sources:
-  - `skills/product-design-construction/SKILL.md` line 12, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `18bf970600064aa85af36fcdb57466af99d4057284c5b0bb3afa53d09e035a5a`)
-    — Compare at least the strong ordinary existing or simpler conception with a materially different possibility where a choice matters.
-  - `START_HERE.md` line 7, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f`)
-    — You do not need to install Python, a CLI, a Skill profile, or a Campaign
-  - `skills/using-sensemaking/SKILL.md` line 8, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `49ef3f41af0828be9343d6f73e6e693698ec9b3be4a1c3d669498053911b7f8f`)
-    — It needs no \`CONTEXT.md\`, index or CLI
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).

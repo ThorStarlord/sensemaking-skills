@@ -18,78 +18,76 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-development-roadmap
 
-- Record: `stage:9099744ca2fa20ac4e903a7e`
+- Record: `stage:088e38578f18be253b5d4500`
 - Forward stage: development-roadmap; standing: **active**
-- Statement: Separate independent creative and software evidence tracks: keep the Auteur creative-continuity receiving gate open for artistic claims while building the ontology-aware Living Developmental Responsibility Register (GDA-001 through GDA-015) on the software track.
-- Effect: Unblocks authorized software development from unavailable author access and establishes durable commitment and lifecycle transition tracking for returning agents.
-- Claim ceiling: Design commitment and initial implementation program only. No creative author judgment, independent comparative benefit or release qualification is established by this record.
-- Previous state: stage:49ac534d69081efa4a5a4404
-- Consumes: stage:67f247429e70360e619b2cbd, devstate:cd5b40ddc7b27f2572c12521, devstate:e57e1a5b2963fc96a473795b, devstate:8abbcd8b42de3e85854c08ad, devstate:3d38dcea1db7eb55731d8648, devstate:4d730236f7c925a6251978c8, devstate:9b9c167147b92ce93f15eaab, devstate:b3d469c3de20f90bea6835bf, devstate:c8c6c9c88256c323fa9693bf, devstate:9df7ba4f32c5b4e140df71bb, devstate:3199ca1f384351d3df9bc9f8, devstate:211beee61299abc5243a51ef
+- Statement: Consolidate the unified three-surface architecture (Build Loop and Development Strategy Review integration, P1 \#11-\#12) and exercise lifecycle transitions and continuation (P1 \#14-\#15) before expanding into additional machinery, while keeping GDA-012 independently gated on author access.
+- Effect: Advances Stage 5 past the completed P0 \#1-\#10 and Increment 1 milestones into P1 integration and empirical continuation evaluation.
+- Claim ceiling: Delegated sequencing plan only; no human author preference on GDA-012 or independent comparative superiority is established.
+- Previous state: stage:9099744ca2fa20ac4e903a7e
+- Consumes: stage:11c85485d166897a789baeb2, devstate:90594237f99898a15f9fd088
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-23-owner-decisions.md` line 7, immutable file at target revision
-    (SHA-256: `ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67`)
-    — Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.
-  - `.sensemaking/evidence/2026-12-23-owner-decisions.md` line 11, immutable file at target revision
-    (SHA-256: `ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67`)
-    — The Auteur creative-continuity receiving evaluation remains open and independent of authorized software development; no author preference, external run or independent qualification is claimed.
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 7, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — PR \#1453 unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/, and docs/development-brief.md) under development\_brief.py so one read-only entry check catches drift across all three surfaces without introducing a fourth store.
 
 ## Multi-horizon completion roadmap
 
 **Horizon 1 - immediate core**
 
-- Outcome: Typed developmental responsibilities (GDA-001 through GDA-015) and append-only lifecycle transitions are validated and deterministically projected to Markdown alongside existing continuity views.
+- Outcome: Build Loop and Development Strategy Review integrate the Responsibility Register (P1 \#11-\#12), and lifecycle transitions plus continuation are exercised (P1 \#14-\#15).
 - Steps:
-  1. Audit existing continuity\_v1 state, transition and projection modules to avoid building a competing store.
-  2. Implement the typed Responsibility Register schema, transition validation and deterministic Markdown projections (current state and transition history).
-  3. Import GDA-001 through GDA-015 with accurate current statuses and integrate CLI check/render commands.
-- How it builds toward completion: Gives returning agents a single authoritative view of committed accomplishments, realized evidence and remaining work.
+  1. Connect Build Loop and Development Strategy Review to responsibility IDs and evidence-grounded fulfillment challenges (P1 \#11-\#12).
+  2. Exercise superseded, transformed, reopened and retired transitions in tests and real register history (P1 \#14).
+  3. Run a bounded continuation exercise comparing the unified 3-surface entry against ordinary concise notes (P1 \#15).
+- How it builds toward completion: Turns the implemented register from a mechanically tested store into an exercised and evaluated continuity practice.
 
 **Horizon 2 - empirical adequacy and user validation**
 
-- Outcome: Fresh agents recover unfinished commitments, avoid repeating fulfilled work and recognize changed premises across real development cycles, compared against ordinary notes.
+- Outcome: Multi-cycle software trajectories compare Sensemaking against ordinary practice under equivalent information and measure actual effort and outcomes (GDA-004, GDA-005, GDA-011).
 - Steps:
-  1. Integrate the register into Forward read-only inspection, Adaptive selection, Build Loop realization evidence and Development Strategy Review closure challenges.
-  2. Exercise supersession, transformation, reopening and retirement on real repository changes.
-  3. Compare fresh-agent continuation with the register against ordinary issue tracking or concise notes and simplify if equivalent.
-- How it builds toward completion: Establishes whether durable commitment tracking earns its maintenance cost in real sustained software development.
+  1. Run equivalent-information continuation and multi-cycle software trajectories on an authorized target.
+  2. Record effort, reconstruction burden and negative findings; simplify any mechanism that adds no consequential value.
+- How it builds toward completion: Establishes empirical adequacy and methodological economy across real software development cycles.
 
 **Completion horizon - a genuinely complete, usable product**
 
-- Outcome: Owners and coding agents on unrelated repositories install the Skills and CLI, maintain layered briefs and responsibility registers on a stable versioned schema, and sustain multi-cycle product development without maintainer coaching.
+- Outcome: 1.0 RC5 release qualification across at least two independent repositories (HIST-002, GDA-014, GDA-015) with GDA-012 evaluated independently when author access is available.
 - Steps:
-  1. Verify independent adoption on unfamiliar authorized repositories without maintainer help.
-  2. Keep the Auteur creative receiving track independent and close artistic claims only with actual author judgment.
-  3. Close 1.0 release qualification with outcome evidence from at least two independent repositories.
+  1. Verify uncoached adoption on unfamiliar authorized repositories without maintainer help.
+  2. Close 1.0 RC5 freeze and qualification with outcome evidence from at least two independent repositories.
 - How it builds toward completion: Delivers the complete integrated Skills and typed semantic continuity product promised by the Product Definition.
 
 ### Trajectories to completion compared
 
-**Selected: independent-tracks-register-first**
+**Selected: consolidate-and-exercise-before-expanding**
 
 - Steps:
-  1. Reconcile PR \#1450 Dec 23 D/C/D owner decisions into typed continuity records and regenerate projections.
-  2. Audit existing continuity\_v1 and projection modules, then build the typed Responsibility Register and Markdown projections on top of .sensemaking/knowledge/.
-  3. Exercise fresh-agent continuation and compare against ordinary notes while keeping Auteur creative receiving independently gated on author access.
-- Fit with owner intent: Directly executes the owner's December 23 D/C/D decisions and Scope B authorization while preserving ADR 0038 and the single controller.
-- Fit with the Product Definition: Advances the integrated Skills plus typed semantic store product definition by making commitments and lifecycle transitions first-class.
-- Verified codebase prerequisites and risks: Verified in src/sensemaking\_skills/semantic\_architecture/continuity.py and continuity\_projection.py: existing continuity\_v1 handles stages and states but lacks commitment lifecycle tracking.
-- Why it wins: Wins because it unblocks authorized software development immediately without fabricating unavailable author judgment.
-- Throwaway-adapter / hard-gains risk: Adding a separate register JSON format could drift from continuity\_v1 if not kept minimal and linked by exact record IDs.
-- What gets harder in Horizons 2-3 if taken now: Migrating register records into a unified SQLite index later would require a deterministic loader if schemas diverge.
-- Condition that forces pivoting to the foundational refactor: If fresh-agent continuation shows concise notes or existing developmental\_state records suffice with equal accuracy, simplify or retire the separate register.
+  1. Integrate Build Loop and Development Strategy Review with the Responsibility Register (P1 \#11-\#12).
+  2. Exercise real lifecycle transitions (P1 \#14) and run a bounded continuation comparison against ordinary notes (P1 \#15).
+  3. Proceed to multi-cycle external trajectories or simplify based on observed continuation evidence.
+- Fit with owner intent: Honors the owner's first-class register decision and preference to test ideas through real construction and evaluation rather than expanding theory.
+- Fit with the Product Definition: Validates that the integrated Skills and 3-surface store actually improve returning-agent judgment.
+- Verified codebase prerequisites and risks: Verified in PR \#1453 (06f70a3): development\_brief, responsibility-render --check and all 8 CI checks pass on main.
+- Why it wins: Wins because it tests the newly unified 3-surface architecture in real use before adding further orchestration or schemas.
+- Throwaway-adapter / hard-gains risk: Low: builds directly on existing Markdown guidance and tested CLI checks without adding a fourth store.
+- What gets harder in Horizons 2-3 if taken now: Deferring external multi-repo trials slightly delays 1.0 RC5 qualification until internal continuation is proven.
+- Condition that forces pivoting to the foundational refactor: If P1 \#15 continuation evaluation shows ordinary concise notes match the 3-surface entry at lower effort, simplify the register surface.
 
-**Not selected: hold-for-auteur-author-access**
+**Not selected: expand-register-integrations-first**
 
 - Steps:
-  1. Keep stage:49ac534d69081efa4a5a4404 as the sole active roadmap step until an authorized willing author is available.
-  2. Defer the Living Developmental Responsibility Register and software-track investigations until after the Auteur prose trial completes.
-- Fit with owner intent: Preserves the creative receiving gate but contradicts the December 23 D/C/D decision to run independent evidence tracks concurrently.
-- Fit with the Product Definition: Delays exercising the integrated semantic store on active software development in sensemaking-skills itself.
-- Verified codebase prerequisites and risks: Verified in docs/owner-decision-brief.md: zero human outcome observations exist and author access is currently unavailable.
-- Why it lost: Loses because it stalls authorized software progress on an unavailable external dependency.
-- Throwaway-adapter / hard-gains risk: Low code debt, but high risk of stale projections and lost commitments across paused sessions.
-- What gets harder in Horizons 2-3 if taken now: Returning agents keep encountering a blocked roadmap and risk duplicating or losing track of the 15-responsibility GDA program.
-- Condition that forces pivoting to the foundational refactor: Reopen immediately if authorized Auteur author access becomes available and takes priority over software-track register work.
+  1. Build additional automated register hooks and cross-repo index synchronization before exercising P1 \#14-\#15.
+  2. Defer empirical continuation comparison until all P1 and P2 tooling is implemented.
+- Fit with owner intent: Advances P1 coverage on paper but risks violating GDA-011 methodological economy by building before evaluating.
+- Fit with the Product Definition: Adds machinery to the store without verifying that agents benefit from the current three surfaces.
+- Verified codebase prerequisites and risks: Requires new code and maintenance across multiple surfaces before P1 \#15 evidence exists.
+- Why it lost: Loses because it compounds maintenance cost before proving the existing unified entry earns its upkeep.
+- Throwaway-adapter / hard-gains risk: High: new hooks built on unexercised assumptions may need to be torn out if continuation tests favor simpler notes.
+- What gets harder in Horizons 2-3 if taken now: Higher upkeep across every future PR and harder onboarding for unfamiliar repositories.
+- Condition that forces pivoting to the foundational refactor: Reopen only if P1 \#15 demonstrates that missing automation is the specific bottleneck causing continuation failures.
 
 ## Consumed records and context
 
@@ -258,33 +256,32 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-product-design
 
-- Record: `stage:8f05224c49d48db4e0167483`
+- Record: `stage:707f23b5ebadeb8565f08c5f`
 - Forward stage: product-design; standing: **active**
-- Statement: Resume from the current request. Start with the ordinary note and compare a richer handoff when the next consumer can reject apparently usable work. A workshop comparing rivals is an intervention within continuation.
-- Effect: A workshop comparing rivals is an intervention within continuation.
-- Claim ceiling: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Previous state: stage:cfc758118da710bdfcec5c53
+- Statement: Provide a unified three-surface entry and handoff experience (living brief, typed continuity knowledge, and first-class Responsibility Register) so any returning agent immediately sees brief drift, active strategy and open/blocked commitments while preserving ordinary-note fallback.
+- Effect: Replaces the Auteur-era Stage 3 design statement with the actual unified Sensemaking continuation experience verified in PR \#1453.
+- Claim ceiling: Design conception and mechanical entry-check alignment only; fresh-agent continuation benefit over ordinary notes remains to be evaluated in P1 \#15.
+- Previous state: stage:8f05224c49d48db4e0167483
 - Consumes: stage:f6f9d383846a5efdbab900c4, devstate:916049fe3ccbb920b1bdf5e1
 
-### product-design-adequacy
+### sensemaking-product-design-adequacy
 
-- Record: `devstate:e57e1a5b2963fc96a473795b`
+- Record: `devstate:2809160424203bb35f99bd99`
 - Developmental state (adequacy; review); standing: **reviewed**
-- Statement: Both agents matched the exchange and neither established Chapter usability. A changed request and a wrong Chapter exercise different obligations. Keep the cheap route for packet matching.
-- Effect: Keep the cheap route for packet matching.
-- Claim ceiling: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Previous state: devstate:e30f0288a1d294f0baedda39
-- Consumes: stage:8f05224c49d48db4e0167483
+- Statement: The unified three-surface entry design closes the observed success-without-outcome gap where register checks passed while docs/development-brief.md drifted (BRIEF\_EXIT=1). Fresh-agent continuation benefit over ordinary notes remains unverified until P1 \#15.
+- Effect: Confirms Stage 3 design adequacy for guiding Stage 4 three-surface architecture alignment while flagging P1 \#15 empirical evaluation as open.
+- Claim ceiling: Design adequacy assessment only; does not establish comparative continuation benefit over ordinary notes.
+- Consumes: stage:707f23b5ebadeb8565f08c5f
 
 ### sensemaking-product-architecture
 
-- Record: `stage:67f247429e70360e619b2cbd`
+- Record: `stage:11c85485d166897a789baeb2`
 - Forward stage: product-architecture; standing: **active**
-- Statement: The controller routes the question to its existing specialist. The product's native consumer judges domain suitability. Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
-- Effect: Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
-- Claim ceiling: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Previous state: stage:8fdc561ba8f3d09b808cefb1
-- Consumes: stage:8f05224c49d48db4e0167483, devstate:e57e1a5b2963fc96a473795b
+- Statement: Keep three minimal, non-overlapping continuity stores—.sensemaking/knowledge/ (continuity\_v1), .sensemaking/register/ (first-class Responsibility Register), and docs/development-brief.md—aligned by deterministic Markdown projections and one unified read-only handoff check in development\_brief.py, without introducing a fourth store or hidden controller.
+- Effect: Replaces the Auteur-era Stage 4 architecture statement with the verified three-surface architecture implemented across PRs \#1450-\#1453.
+- Claim ceiling: Implemented mechanical architecture and read-only checks only; long-horizon maintenance economy remains to be evaluated in P1 \#14-\#15.
+- Previous state: stage:67f247429e70360e619b2cbd
+- Consumes: stage:707f23b5ebadeb8565f08c5f, devstate:2809160424203bb35f99bd99
 
 ### pinned-history-access
 
@@ -296,15 +293,14 @@ the rendering does not include its own enclosing commit ID.
 - Previous state: devstate:a32b9f5deea67145e64102d9
 - Consumes: devstate:a32b9f5deea67145e64102d9, intent:379b3d86205081fa985890d7, intent:eae8cbda45fff817b4937692
 
-### product-architecture-alignment
+### sensemaking-product-architecture-alignment
 
-- Record: `devstate:cd5b40ddc7b27f2572c12521`
+- Record: `devstate:90594237f99898a15f9fd088`
 - Developmental state (architecture; review); standing: **reviewed**
-- Statement: Auteur host\_agent.py validates identity. beginner/chapter\_planning.py lines 824 and 844 split exchange validation from outline interpretation. Reuse the native parser in the probe. A private import ties it to this snapshot.
-- Effect: A private import ties it to this snapshot.
-- Claim ceiling: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Previous state: devstate:44906f67feff09ecf188cd62
-- Consumes: stage:67f247429e70360e619b2cbd
+- Statement: The three continuity stores (.sensemaking/knowledge/, .sensemaking/register/, docs/development-brief.md) are mechanically aligned under development\_brief.py with all 8 CI checks green on PR \#1453 (06f70a3), with no fourth store or hidden controller.
+- Effect: Establishes cross-layer architectural alignment for Stage 5 roadmap sequencing while leaving P1 \#11-\#15 integration and continuation evaluation open.
+- Claim ceiling: Verified mechanical alignment and CI only; does not establish long-horizon maintenance economy or human preference.
+- Consumes: stage:11c85485d166897a789baeb2
 
 ### specialist-skill-distribution
 
@@ -335,34 +331,6 @@ the rendering does not include its own enclosing commit ID.
 - Previous state: devstate:c210a56ed4c5f4981ad90b7b
 - Consumes: devstate:c210a56ed4c5f4981ad90b7b
 
-### decision-recovery-receiving-pair
-
-- Record: `devstate:211beee61299abc5243a51ef`
-- Developmental state (evidence; verification); standing: **observed**
-- Statement: An earlier reader missed the optional-field stop and repeated generic categories. The revised brief reader recovered three concrete competitors and both stop triggers.
-- Effect: Keep the recorded moves and distinct option traces. The integrated reader also required a cue for reassessment after success.
-- Claim ceiling: One reader per rendering before subsequent changes. No human benefit or causal attribution.
-- Consumes: stage:67f556aaa28cd207a9a81748, adaptive:bdadf50f537805b4b3895bb3
-
-### forward-self-application-chain-critique
-
-- Record: `devstate:3199ca1f384351d3df9bc9f8`
-- Developmental state (evidence; review); standing: **reviewed**
-- Statement: Stages 2–5 retain the integrated product and Auteur priority. The recorded installation predates the new profiles. Installation fixes also contradict the claim that every friction item added a schema exception.
-- Effect: Check a matched toolchain before interpreting any stall. Correct the roadmap risk attribution and distinguish stopping from prescribing a refactor.
-- Claim ceiling: No independent Auteur trial or owner rating.
-- Consumes: stage:67f556aaa28cd207a9a81748, adaptive:bdadf50f537805b4b3895bb3
-
-### forward-skill-set
-
-- Record: `devstate:9df7ba4f32c5b4e140df71bb`
-- Developmental state (capability; verification); standing: **observed**
-- Statement: The fixed Forward Logical-Causal Skill Set and the owner-committed Adaptive Stage-Selection Skill Set are both operational at this revision: Stages 1-5 retain their specialist Skills and typed forward\_stage records with derived\_from causal edges and deterministic stage views; the Adaptive Skill Set adds adaptive\_selection records with five typed dispositions, source-pinned evidence and reconsider\_when triggers, a complete adaptive-context query and a deterministic adaptive-render projection, packaged under using-sensemaking with tests. The earlier 'Adaptive stage selection remains out of scope' gap is closed at the mechanism level. The first prospective exercise, its superseding record and the fresh-context review are recorded separately; no effectiveness, Auteur validation, independent qualification or beneficiary value is established.
-- Effect: The controller can operate both the Forward and Adaptive contracts with typed provenance and deterministic views; the first prospective exercise is recorded separately, and external validation and independent evaluation remain ahead.
-- Claim ceiling: Mechanism observation at PR \#1422's merge commit, file-pinned implementation/tests and a hosted-check observation; not pinned test output, independent evaluation, production-scale, Adaptive-selection efficacy, Auteur or beneficiary claim.
-- Previous state: devstate:46b7cdce7900eeeb269b0a34
-- Consumes: intent:7174d90c5934d13681be3244, intent:46586757da01e125aa8d75c0, stage:8fdc561ba8f3d09b808cefb1
-
 ### intent-projection
 
 - Record: `devstate:3d38dcea1db7eb55731d8648`
@@ -372,15 +340,6 @@ the rendering does not include its own enclosing commit ID.
 - Claim ceiling: Direct owner confirmation of the six listed claims only; no independent authentication of older repository sources and no decision on other owner-ratification questions.
 - Previous state: devstate:ed8d1bae621ad6c30658e736
 - Consumes: devstate:ed8d1bae621ad6c30658e736, intent:7a3437049ed8a84ad2f70888, intent:a2bd4f32219cfc83ee13d866, intent:0b53bdebd47d011f0e4e0a52, intent:46586757da01e125aa8d75c0, intent:2ef4435bd0dfa2f109cb2ede, intent:407e6a246e09399bffc05d90
-
-### partner-exchange
-
-- Record: `devstate:8abbcd8b42de3e85854c08ad`
-- Developmental state (evidence; verification); standing: **observed**
-- Statement: See docs/normal-use/partner-trial at this revision. Agent observations on an isolated feature prototype, with no human acceptance, comparative efficacy or deployment claim.
-- Effect: Agent observations on an isolated feature prototype, with no human acceptance, comparative efficacy or deployment claim.
-- Claim ceiling: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Consumes: devstate:cd5b40ddc7b27f2572c12521
 
 ### product-definition-established
 
@@ -400,80 +359,80 @@ No indexed findings or reviews consume this active record.
 
 ### development-path-cold-start-third-repository
 
-- Record: `stage:31eaf0278a0bc14eacde3535`
+- Record: `stage:64724622cc06e4210591cfad`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
 - Effect: Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:711c624446f73743b2278eda
-- Alternative to: stage:9099744ca2fa20ac4e903a7e
+- Previous state: stage:31eaf0278a0bc14eacde3535
+- Alternative to: stage:088e38578f18be253b5d4500
 - Reconsider when: When familiarity with both projects obscures whether a successor can work independently.
-- Consumes: stage:9099744ca2fa20ac4e903a7e, stage:67f247429e70360e619b2cbd
+- Consumes: stage:088e38578f18be253b5d4500, stage:11c85485d166897a789baeb2
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-23-owner-decisions.md` line 7, immutable file at target revision
-    (SHA-256: `ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67`)
-    — Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
 
 ### development-path-one-command-adoption
 
-- Record: `stage:a50f6437bbf34bb59265fcb8`
+- Record: `stage:6ec5da1d345379bab9c529f9`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
 - Effect: Treats adoption friction, not missing validation, as the bottleneck.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:ce17558e8859e1e91ee4afdc
-- Alternative to: stage:9099744ca2fa20ac4e903a7e
+- Previous state: stage:a50f6437bbf34bb59265fcb8
+- Alternative to: stage:088e38578f18be253b5d4500
 - Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
-- Consumes: stage:9099744ca2fa20ac4e903a7e, stage:67f247429e70360e619b2cbd
+- Consumes: stage:088e38578f18be253b5d4500, stage:11c85485d166897a789baeb2
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-23-owner-decisions.md` line 7, immutable file at target revision
-    (SHA-256: `ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67`)
-    — Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
 
 ### development-path-owner-brief-in-use
 
-- Record: `stage:a905ecad3f9ce1187f30b7c2`
+- Record: `stage:0b8d9a6d60151a0503fd633f`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
 - Effect: Prioritizes the owner-experience lever over agent capability.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:98747da00a639488f315bd35
-- Alternative to: stage:9099744ca2fa20ac4e903a7e
+- Previous state: stage:a905ecad3f9ce1187f30b7c2
+- Alternative to: stage:088e38578f18be253b5d4500
 - Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
-- Consumes: stage:9099744ca2fa20ac4e903a7e, stage:67f247429e70360e619b2cbd
+- Consumes: stage:088e38578f18be253b5d4500, stage:11c85485d166897a789baeb2
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-23-owner-decisions.md` line 7, immutable file at target revision
-    (SHA-256: `ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67`)
-    — Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
 
 ### development-roadmap-adaptive-first
 
-- Record: `stage:2d6c103da90b96e2b5bc30b1`
+- Record: `stage:a1b394174115bb16a07a634c`
 - Forward stage: development-roadmap; standing: **rejected**
 - Statement: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
 - Effect: Would have validated the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set; the owner chose to build the Adaptive Stage-Selection Skill Set first, so this ordering is not current.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:3c9885c50b591464216c5545
-- Alternative to: stage:9099744ca2fa20ac4e903a7e
+- Previous state: stage:2d6c103da90b96e2b5bc30b1
+- Alternative to: stage:088e38578f18be253b5d4500
 - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
-- Consumes: stage:9099744ca2fa20ac4e903a7e, stage:67f247429e70360e619b2cbd
+- Consumes: stage:088e38578f18be253b5d4500, stage:11c85485d166897a789baeb2
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-23-owner-decisions.md` line 7, immutable file at target revision
-    (SHA-256: `ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67`)
-    — Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
 
 ### development-roadmap-sensemaking-only
 
-- Record: `stage:063ba88782676739fc9fd690`
+- Record: `stage:2a08c5e0c34a1f86e645740d`
 - Forward stage: development-roadmap; standing: **rejected**
 - Statement: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
 - Effect: Would narrow the product to the first repository.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:42f875dc779d6fe361a2df53
-- Alternative to: stage:9099744ca2fa20ac4e903a7e
+- Previous state: stage:063ba88782676739fc9fd690
+- Alternative to: stage:088e38578f18be253b5d4500
 - Reconsider when: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
-- Consumes: stage:9099744ca2fa20ac4e903a7e, stage:67f247429e70360e619b2cbd
+- Consumes: stage:088e38578f18be253b5d4500, stage:11c85485d166897a789baeb2
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-23-owner-decisions.md` line 7, immutable file at target revision
-    (SHA-256: `ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67`)
-    — Adopt the recommended ontology-aware register, selective consequential lifecycle history, and maintenance during authorized developmental work, with initial proposed stable identifiers GDA-001 through GDA-015.
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
