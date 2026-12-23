@@ -61,7 +61,7 @@ def test_committed_forward_chain_and_projections(tmp_path):
     assert any(
         claim["attributes"]["continuity_v1"]["object_id"] == "next-warranted-responsibility"
         and claim["attributes"]["continuity_v1"]["disposition"] == "execute"
-        and claim["attributes"]["continuity_v1"]["target"] == "verification"
+        and claim["attributes"]["continuity_v1"]["target"] == "construction"
         for claim in selections
     )
 
