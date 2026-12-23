@@ -37,11 +37,11 @@ def snapshot(root, path):
         raise ValueError(f"invalid source {path!r}")
     file = root / path
     if (
-        path == BRIEF
+        file == root / BRIEF
         or file.resolve() != file
         or not file.is_file()
         or not file.is_relative_to(root)
-        or str(file.relative_to(root)) != path
+        or file.relative_to(root).as_posix() != path
     ):
         raise ValueError(f"expected local regular source {path}")
     git(root, "ls-files", "--error-unmatch", "--", path)
@@ -134,6 +134,11 @@ def run(root, mode, proposal=None, expected=None):
     print("Brief SHA256", token)
     pins = re.findall(r"^- \[([^\]]+)\].*<!-- sha256 ([a-f0-9]{64}) -->\r?$", old, re.M)
     changed = []
+    if old and (
+        len(re.findall(r"^- \[", old, re.M)) != len(pins)
+        or len(dict(pins)) != len(pins)
+    ):
+        changed.append("malformed or duplicate source entries")
     if old and evidence_index(root) not in old:
         changed.append(
             "indexed docs/normal-use, .sensemaking/evidence or .sensemaking/knowledge"

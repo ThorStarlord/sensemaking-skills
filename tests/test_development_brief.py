@@ -104,3 +104,16 @@ def test_new_result_reopens_unchanged_recommendation(repo, capsys):
     run(repo, "development", data, preview(repo, capsys, data))
     assert "Retiring reference trial.md" in capsys.readouterr().out
     assert run(repo, "read-only") == 0
+
+
+def test_one_broken_pin_cannot_hide_behind_another(repo, capsys):
+    extra = repo / "docs/extra.md"
+    extra.write_text("later finding")
+    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+    data = dict(proposal(), sources=["trial.md", "docs/extra.md"])
+    run(repo, "assessment", data, preview(repo, capsys, data))
+    assert run(repo, "read-only") == 0
+    brief = repo / BRIEF
+    brief.write_text(brief.read_text().replace("<!-- sha256 ", "<!-- broken ", 1))
+    assert run(repo, "read-only") == 1
+    assert "malformed" in capsys.readouterr().out
