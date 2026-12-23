@@ -22,7 +22,11 @@ def test_committed_and_replayed_outputs_are_separate(repo, tmp_path):  # noqa: F
     for value in (text, text + "extra"):
         brief.write_text(value, encoding="utf8")
         subprocess.run(["git", "add", "docs"], cwd=repo, check=True)
-        subprocess.run(["git", "commit", "-qm", "publish brief"], cwd=repo, check=True)
+        subprocess.run(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "publish brief"],
+            cwd=repo,
+            check=True,
+        )
         refs.append(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip())
         snapshot = build_knowledge_snapshot(repo, repository=REPOSITORY, target_ref=refs[-1])
         store_snapshot(db, snapshot, source_root=repo)
