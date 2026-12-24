@@ -47,3 +47,17 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** README.md lines 18-21; STATUS.md; docs/forward/development-roadmap.md (stage:9099744ca2fa20ac4e903a7e)
 - **Authority:** P0 \#8 commitment recovery; release publication remains separately owner-protected
 - **Successor links:** `GDA-014`, `GDA-015`
+
+## `TR-007` — `GDA-001` (`in_progress` -> `exercised`)
+
+- **Reason:** PRs \#1450-\#1454 merged with green CI and Fresh-Context Substantive Review (retain); reconciled Stages 3-5 and Adaptive selection without claiming author trial complete.
+- **Evidence:** PRs \#1450 (ec7de9d), \#1451 (821def3), \#1452 (285b5be), \#1453 (06f70a3), \#1454 (32fbf89)
+- **Authority:** Increment 3 authorized transition; kept below fulfilled pending P1 \#15 continuation evaluation
+- **Successor links:** `stage:088e38578f18be253b5d4500`, `adaptive:22c82942abbcdcc2b8faabb3`
+
+## `TR-008` — `GDA-002` (`in_progress` -> `exercised`)
+
+- **Reason:** Unified 3-surface entry check in development\_brief.py and refreshed docs/development-brief.md (BRIEF\_EXIT=0) in PR \#1453 and PR \#1454.
+- **Evidence:** PR \#1453 (06f70a3), PR \#1454 (32fbf89); tests/test\_development\_brief.py
+- **Authority:** Increment 3 authorized transition; kept below fulfilled pending P1 \#15 fresh-successor exercise
+- **Successor links:** `docs/development-brief.md`

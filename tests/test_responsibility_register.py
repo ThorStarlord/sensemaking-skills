@@ -182,7 +182,7 @@ def test_cli_responsibility_query() -> None:
         [
             "semantic", "responsibility-query",
             "--register", str(REPO_REGISTER),
-            "--state", "in_progress,blocked",
+            "--state", "exercised,in_progress,blocked",
             "--json",
         ],
     )

@@ -11,11 +11,11 @@
       "intended_accomplishment": "Separate artistic reception from software-development evidence and produce reviewed successor Forward records and regenerated views.",
       "rationale": "Prevents unavailable author access in Auteur from deadlocking authorized software development.",
       "priority": "P0",
-      "lifecycle_state": "in_progress",
+      "lifecycle_state": "exercised",
       "dependencies": [],
       "realization_strategy": "Compile Dec 23 D/C/D owner intent, Stage 5 roadmap and Adaptive selection via continuity-prepare and regenerate all four projections.",
       "fulfillment_criteria": "Returning agent selects warranted software work from regenerated views without claiming the author trial complete, after fresh-context review.",
-      "evidence_and_limits": "Dec 23 continuity pack (owner-decisions-20261223.json) prepared and all 4 projections regenerated on PR #1450; fresh-context review pending.",
+      "evidence_and_limits": "PRs #1450-#1454 merged with all 9 CI checks green and Fresh-Context Substantive Review (retain); Stages 3-5 and Adaptive selection reconciled to the 3-surface architecture. Kept below fulfilled pending P1 #15 continuation evaluation.",
       "reconsideration_conditions": "Reopen if fresh-context review identifies a causal or authority defect, or if author access arrives and supersedes priorities.",
       "related_responsibilities": [
         "GDA-002",
@@ -24,7 +24,8 @@
       ],
       "transition_refs": [
         "TR-001",
-        "TR-002"
+        "TR-002",
+        "TR-007"
       ]
     },
     {
@@ -35,19 +36,20 @@
       "intended_accomplishment": "Maintain executive decision, domain/product understanding, ontology-linked possibilities, architecture, horizons, implementation, feedback and history in linked layers.",
       "rationale": "Ensures returning agents recover both the current decision and its reasoning without duplicating generated projections.",
       "priority": "P0",
-      "lifecycle_state": "in_progress",
+      "lifecycle_state": "exercised",
       "dependencies": [
         "GDA-001"
       ],
       "realization_strategy": "Extend living-development-brief.md with layered developmental understanding and exercise a material change.",
       "fulfillment_criteria": "Fresh successor recovers both the decision and its reasoning from linked layers after a material change.",
-      "evidence_and_limits": "Layered contract added to skills/using-sensemaking/references/living-development-brief.md in PR #1450; fresh-successor exercise pending.",
+      "evidence_and_limits": "PR #1453 unified development_brief.py across .sensemaking/knowledge/, .sensemaking/register/ and docs/development-brief.md (BRIEF_EXIT=0) with regression test. Kept below fulfilled pending P1 #15 fresh-successor recovery exercise.",
       "reconsideration_conditions": "Simplify if ordinary concise notes preserve equivalent decision and reasoning recovery.",
       "related_responsibilities": [
         "GDA-007"
       ],
       "transition_refs": [
-        "TR-003"
+        "TR-003",
+        "TR-008"
       ]
     },
     {
@@ -455,6 +457,31 @@
       "successor_links": [
         "GDA-014",
         "GDA-015"
+      ]
+    },
+    {
+      "id": "TR-007",
+      "responsibility_id": "GDA-001",
+      "prior_state": "in_progress",
+      "resulting_state": "exercised",
+      "reason": "PRs #1450-#1454 merged with green CI and Fresh-Context Substantive Review (retain); reconciled Stages 3-5 and Adaptive selection without claiming author trial complete.",
+      "evidence": "PRs #1450 (ec7de9d), #1451 (821def3), #1452 (285b5be), #1453 (06f70a3), #1454 (32fbf89)",
+      "authority": "Increment 3 authorized transition; kept below fulfilled pending P1 #15 continuation evaluation",
+      "successor_links": [
+        "stage:088e38578f18be253b5d4500",
+        "adaptive:22c82942abbcdcc2b8faabb3"
+      ]
+    },
+    {
+      "id": "TR-008",
+      "responsibility_id": "GDA-002",
+      "prior_state": "in_progress",
+      "resulting_state": "exercised",
+      "reason": "Unified 3-surface entry check in development_brief.py and refreshed docs/development-brief.md (BRIEF_EXIT=0) in PR #1453 and PR #1454.",
+      "evidence": "PR #1453 (06f70a3), PR #1454 (32fbf89); tests/test_development_brief.py",
+      "authority": "Increment 3 authorized transition; kept below fulfilled pending P1 #15 fresh-successor exercise",
+      "successor_links": [
+        "docs/development-brief.md"
       ]
     }
   ]
