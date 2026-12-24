@@ -16,12 +16,15 @@ Increase scrutiny when the decision could redirect investment, a surprise contra
 
 | Signal | What may need to change | Return path |
 |---|---|---|
+| Clean completion (verified increment succeeds) | Responsibility & next frontier | Advance/close the responsibility, unblock dependents and check what new move is now warranted |
+| Generative discovery (unexpected pattern or opportunity) | Strategy or cross-project portfolio | Capture the transferable mechanism and test whether it expands ambition or simplifies another target |
 | A failing import | Implementation | Repair and repeat the actual invocation |
-| Working code misses a supported case | Capability | Revisit design adequacy and test both paths |
+| Working code misses a supported case (realization friction) | Capability | Revisit design adequacy and test both paths |
 | A feature works but the user cannot finish | Product | Reconstruct the receiving operation and redesign it |
 | Several local successes leave the main obstacle intact | Strategy | Reopen the roadmap and compare the displaced investment |
 | Every trial selects an easy task | Method | Repeat on a whole mission with comparable resources |
 | The intended benefit itself is disputed | Purpose | Recover owner evidence, distinguish interpretation and respect decision authority |
+| External blockage (missing authority, access or dependency) | Responsibility & routing | Park honestly with explicit unblock conditions and continue independently warranted work |
 
 Follow the affected dependency even when it skips levels. Find the earliest premise that could account for the consequence. Carry the changed claim, evidence, affected downstream choices and still-valid obligations back to its producer. Recompute dependent decisions only. With authority update canonical sources through their lifecycle and regenerate views. Otherwise leave an explicit proposal. Re-exercise the original beneficiary path after correction.
 
