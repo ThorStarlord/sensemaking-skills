@@ -5,17 +5,17 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Preserve ADR 0038 and the integrated Skills plus typed semantic store commitment. Follow the owner-approved December 23 D/C/D direction: layered living documentation, independent creative and software evidence tracks, a first-class Living Developmental Responsibility Register, and honest multi-repository empirical evaluation.
+**Governing intent and limits.** Preserve ADR 0038 and the integrated Skills plus typed semantic store commitment. Follow the owner-approved December 23 D/C/D direction: layered living documentation, independent creative and software evidence tracks, a first-class Living Developmental Responsibility Register, and honest empirical evaluation.
 
-**Previously expected.** Horizon 2 trials on OhMyGame (PR #1460) and DeepSeek Harness (PR #1461) completed two cycles each, but a postmortem revealed that both used a pre-scoped feature prompt and an additive Cycle 2 request rather than testing a true upstream contradiction-and-pivot.
+**Previously expected.** PR #1462 recorded the Horizon 2 methodological lesson that multi-cycle nested-feedback trials require an open beneficiary outcome and a contradictory Cycle 2 signal rather than an additive feature request.
 
-**Evidence and limits.** Recorded the methodological postmortem in docs/normal-use/2026-12-23-horizon2-dsh-results.md and added an explicit multi-cycle evaluation rule to skills/using-sensemaking/references/developmental-feedback.md: do not confuse a pre-scoped feature with an open beneficiary outcome, or an additive Cycle 2 request with a contradictory reality signal.
+**Evidence and limits.** Completed the open-outcome + contradiction-and-pivot trial on ThorStarlord/ohmygame (ee6753bc, docs/normal-use/2026-12-23-ohmygame-contradiction-pivot-results.md): both arms independently chose structural flow health in Cycle 1 and both avoided the sunk-cost trap in Cycle 2 when contradicted. Arm A (Sensemaking, 1d9fed64, ~40 calls, 1110 lines, 12/12 passed) reopened its displaced rival with static+runtime state contracts and a Cycle 3 falsification condition; Arm B (Ordinary, 192c568b, ~47 calls, 261 lines, 25/25 passed) cleanly deleted obsolete Cycle 1 code and wired runtime state health into PlaytestOverlay. Verdict: functional tie with distinct tradeoffs.
 
-**What changed and why.** Preserved the methodological lesson so future nested-feedback evaluations start from an open beneficiary outcome and inject a real contradictory signal in Cycle 2 that forces backward tracing and strategic pivoting. Kept GDA-012 independently blocked on author access.
+**What changed and why.** Demonstrated that the nested backward feedback loop works cleanly on a true contradiction-and-pivot task while honestly preserving that ordinary practice with a clear contradictory signal is a strong, leaner rival. Kept GDA-012 independently blocked on author access.
 
-**Alternative and reopening condition.** Treating the OhMyGame and DSH trials as sufficient proof of the nested feedback loop was rejected because neither invalidated a Cycle 1 premise.
+**Alternative and reopening condition.** Treating either arm as universally superior was rejected; Sensemaking saved tool calls and preserved falsification continuity, while Ordinary retired obsolete code more aggressively and wired live UI.
 
-**Next use and recovery.** Draft and review a genuine open-outcome plus contradiction-and-pivot test protocol before running the next external trial.
+**Next use and recovery.** Decide whether to adopt any experimental slice on OhMyGame or DeepSeek Harness, or prepare 1.0 RC5 qualification (HIST-002) using the accumulated two-repository evidence.
 
 **Prediction, comparison and reversal.** Verify pytest (test_responsibility_register.py, test_development_brief.py), development_brief (EXIT=0) and responsibility-render --check (EXIT=0) all pass.
 
@@ -33,9 +33,9 @@ Working assessment. No new authority.
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
 - [docs/normal-use/2026-12-23-horizon2-dsh-results.md](normal-use/2026-12-23-horizon2-dsh-results.md) <!-- sha256 1ad404b9ed31f06fdce94eba539f1aa1d48cc76c0a1188d98ce2a4a4838db29d -->
 - [docs/normal-use/2026-12-23-horizon2-ohmygame-results.md](normal-use/2026-12-23-horizon2-ohmygame-results.md) <!-- sha256 3bea883fc6ce6b5991bd51145534fd05bc16c48693a135939c123594039b8938 -->
+- [docs/normal-use/2026-12-23-ohmygame-contradiction-pivot-results.md](normal-use/2026-12-23-ohmygame-contradiction-pivot-results.md) <!-- sha256 e2e27c90340beffad2a934a09e577e419330c112537417356f3b1c228e580b04 -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 69bfabb13181002824dbdf69384f269ed22dd91f1f0d5529573428382340bab3 -->
-- [skills/using-sensemaking/references/developmental-feedback.md](../skills/using-sensemaking/references/developmental-feedback.md) <!-- sha256 fa81b3be287846c4ddd6915f563959dfd95c3cd71501191f013f054ab7742517 -->
-<!-- evidence-index 55e1311ebfdc2f43103c65967bd7fbb8e7d87a04d0284adc698db4c90fda6fe2 -->
+<!-- evidence-index cfc1fc697383505223a81c1abdfdcb649dd33d35142bfd0cedd4ed10320d19ba -->
 <!-- /sensemaking:continuation -->
 
 ## Current decision • from a result to a new creation
