@@ -191,7 +191,10 @@ def test_cli_responsibility_query() -> None:
     assert payload["code"] == "SEMANTIC_RESPONSIBILITY_QUERIED"
     assert payload["total_count"] == 17
     matched_ids = [r["id"] for r in payload["responsibilities"]]
-    assert matched_ids == ["GDA-001", "GDA-002", "GDA-003", "GDA-009", "GDA-012", "HIST-001"]
+    assert matched_ids == [
+        "GDA-001", "GDA-002", "GDA-003", "GDA-004", "GDA-005",
+        "GDA-009", "GDA-011", "GDA-012", "HIST-001",
+    ]
     assert payload["action_authorized"] is False
     assert payload["semantic_truth_established"] is False
 
