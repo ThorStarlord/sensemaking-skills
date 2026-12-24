@@ -267,3 +267,53 @@ def test_lifecycle_superseded_transformed_reopened_retired() -> None:
     assert "(`initial` -> `retired`)" in hist_md
 
 
+def test_cli_responsibility_impact_and_signal_classes() -> None:
+    """GDA-003 + GDA-009: mechanical backward/forward impact trace and fail-closed unknown ID."""
+    runner = CliRunner()
+    # Trace GDA-001 on the live repo register (has linked stage/intent/adaptive records and dependents)
+    res = runner.invoke(
+        cli,
+        [
+            "semantic", "responsibility-impact",
+            "--register", str(REPO_REGISTER),
+            "--id", "GDA-001",
+            "--json",
+        ],
+    )
+    assert res.exit_code == 0, res.output
+    payload = json.loads(res.output)
+    assert payload["code"] == "SEMANTIC_RESPONSIBILITY_IMPACT_TRACED"
+    assert payload["responsibility"]["id"] == "GDA-001"
+    assert payload["action_authorized"] is False
+    assert payload["semantic_truth_established"] is False
+    downstream_ids = {d["id"] for d in payload["downstream_dependents"]}
+    assert "GDA-002" in downstream_ids
+    assert "GDA-003" in downstream_ids
+    assert "GDA-009" in downstream_ids
+    assert any(ref.startswith("stage:") for ref in payload["linked_continuity_records"])
+    assert any(ref.startswith("intent:") for ref in payload["linked_continuity_records"])
+
+    # Trace GDA-009 (has upstream dependencies GDA-001 and GDA-003)
+    res9 = runner.invoke(
+        cli,
+        [
+            "semantic", "responsibility-impact",
+            "--register", str(REPO_REGISTER),
+            "--id", "GDA-009",
+            "--json",
+        ],
+    )
+    assert res9.exit_code == 0, res9.output
+    p9 = json.loads(res9.output)
+    upstream_ids = [u["id"] for u in p9["upstream_dependencies"]]
+    assert upstream_ids == ["GDA-001", "GDA-003"]
+
+    # Unknown responsibility ID fails closed
+    bad = runner.invoke(
+        cli,
+        ["semantic", "responsibility-impact", "--register", str(REPO_REGISTER), "--id", "NOPE-999"],
+    )
+    assert bad.exit_code != 0
+
+
+

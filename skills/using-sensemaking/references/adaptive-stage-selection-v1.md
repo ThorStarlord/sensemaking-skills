@@ -191,6 +191,10 @@ their `reconsideration_conditions` alongside `devstate` and `forward_stage`
 records before selecting the next move. Use read-only
 `sensemaking-skills semantic responsibility-query --state in_progress,blocked,reopened --json`
 when convenient to avoid repeating fulfilled work or overlooking a blocked or
-reopened commitment. The query returns mechanical filtering only; semantic
-selection and prioritization remain with the active agent.
+reopened commitment. When new evidence confirms, contradicts, or makes a
+responsibility dispensable, run `sensemaking-skills semantic responsibility-impact --id <ID> --json`
+to trace affected upstream/downstream commitments and linked continuity records
+before choosing `execute`, `reconsider-alternative`, or `return-upstream`. Both
+queries return mechanical filtering/reachability only; semantic selection and
+prioritization remain with the active agent.
 

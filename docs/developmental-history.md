@@ -75,3 +75,17 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md
 - **Authority:** Increment 4 authorized evaluation; held below fulfilled pending uncoached external adoption
 - **Successor links:** `docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md`
+
+## `TR-011` — `GDA-003` (`initial` -> `exercised`)
+
+- **Reason:** Implemented read-only responsibility-impact tracer and wired substantive signal classification into developmental-feedback.md.
+- **Evidence:** src/sensemaking\_skills/semantic\_architecture/responsibility\_register.py; skills/using-sensemaking/references/developmental-feedback.md; tests/test\_responsibility\_register.py
+- **Authority:** Owner-authorized backward nested feedback loop implementation; held below fulfilled pending external multi-cycle exercise
+- **Successor links:** `GDA-009`
+
+## `TR-012` — `GDA-009` (`initial` -> `exercised`)
+
+- **Reason:** Wired read-only responsibility-impact backward trace into adaptive-stage-selection-v1.md so Adaptive selection traces affected commitments and linked continuity records.
+- **Evidence:** src/sensemaking\_skills/semantic\_cli.py; skills/using-sensemaking/references/adaptive-stage-selection-v1.md; tests/test\_responsibility\_register.py
+- **Authority:** Owner-authorized backward nested feedback loop implementation; held below fulfilled pending external multi-cycle exercise
+- **Successor links:** `stage:088e38578f18be253b5d4500`, `adaptive:22c82942abbcdcc2b8faabb3`

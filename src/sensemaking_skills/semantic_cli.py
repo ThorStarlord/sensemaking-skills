@@ -2515,4 +2515,35 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)
 
+    @semantic_group.command(name="responsibility-impact")
+    @click.option(
+        "--register",
+        "register_path",
+        default=Path(".sensemaking/register/developmental-responsibilities.json"),
+        type=click.Path(exists=True, dir_okay=False, path_type=Path),
+        help="Typed responsibility register JSON file.",
+    )
+    @click.option(
+        "--id",
+        "responsibility_id",
+        required=True,
+        help="Stable responsibility ID to trace (e.g. GDA-001).",
+    )
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_responsibility_impact(
+        register_path: Path,
+        responsibility_id: str,
+        output_json: bool,
+    ) -> None:
+        """Read-only mechanical impact trace for backward nested feedback."""
+        from .semantic_architecture.responsibility_register import load_register, trace_feedback_impact
+
+        try:
+            data = load_register(register_path)
+            payload = trace_feedback_impact(data, responsibility_id)
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+
 

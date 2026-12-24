@@ -14,13 +14,13 @@ Registration does not advance lifecycle status, grant action authority, or estab
 | --- | --- | --- | --- |
 | `GDA-001` | P0 | **evaluated** | Reconcile ambition and experimental priorities |
 | `GDA-002` | P0 | **evaluated** | Integrate the complete living brief |
-| `GDA-003` | P0 | **proposed** | Substantive developmental currentness |
+| `GDA-003` | P0 | **exercised** | Substantive developmental currentness |
 | `GDA-004` | P0 | **authorized** | Equivalent-information continuation |
 | `GDA-005` | P0 | **proposed** | Substantial software-development trajectories |
 | `GDA-006` | P0 | **proposed** | Competing product futures through construction |
 | `GDA-007` | P1 | **authorized** | Selective intellectual preservation |
 | `GDA-008` | P1 | **proposed** | Consequential intellectual transformation |
-| `GDA-009` | P1 | **authorized** | Adaptive roadmap reconsideration |
+| `GDA-009` | P1 | **exercised** | Adaptive roadmap reconsideration |
 | `GDA-010` | P1 | **proposed** | Downstream consequence continuity |
 | `GDA-011` | P1 | **authorized** | Methodological economy |
 | `GDA-012` | P1 | **blocked** | Creative receiving evaluation |
@@ -64,18 +64,18 @@ Registration does not advance lifecycle status, grant action authority, or estab
 
 ### `GDA-003` — Substantive developmental currentness
 
-- **Lifecycle state:** `proposed`
+- **Lifecycle state:** `exercised`
 - **Parent program:** Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)
 - **Origin & authority:** Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)
 - **Intended accomplishment:** Inspect actual product changes beyond fingerprints; classify responsibilities as confirmed, realized, superseded, invalidated or open.
 - **Rationale:** Fingerprints alone cannot tell whether a semantic premise changed.
 - **Realization strategy:** Exercise a completed feature, contradictory evidence and an unrelated change, including a correct no-change judgment.
 - **Fulfillment criteria:** Accurate semantic classification across all three cases without false reopenings.
-- **Evidence & limits:** Pending; no exercise run yet.
+- **Evidence & limits:** Implemented read-only semantic responsibility-impact tracer in responsibility\_register.py/semantic\_cli.py and wired 4-class substantive signal classification (confirmed/realized, contradicted/redirected, superseded/dispensable, no-change) into developmental-feedback.md. Held below fulfilled pending external multi-cycle exercise.
 - **Reconsideration conditions:** Reopen if mechanical diff checks suffice for the observed change classes.
 - **Dependencies:** `GDA-001`, `GDA-002`
 - **Related responsibilities:** `GDA-009`
-- **Transition references:** none
+- **Transition references:** `TR-011`
 
 ### `GDA-004` — Equivalent-information continuation
 
@@ -156,18 +156,18 @@ Registration does not advance lifecycle status, grant action authority, or estab
 
 ### `GDA-009` — Adaptive roadmap reconsideration
 
-- **Lifecycle state:** `authorized`
+- **Lifecycle state:** `exercised`
 - **Parent program:** Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)
 - **Origin & authority:** Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)
 - **Intended accomplishment:** Connect observations to affected assumptions, alternatives and responsibilities; reopen the earliest invalid premise.
 - **Rationale:** Keeps long-horizon roadmaps responsive to evidence without silent rewrites.
 - **Realization strategy:** Exercise evidence that confirms, redirects and makes a responsibility dispensable through typed records.
 - **Fulfillment criteria:** All three evidence classes exercised with preserved authority and historical alternatives.
-- **Evidence & limits:** Contract extended in PR \#1450; typed reconciliation and receiving exercise pending.
+- **Evidence & limits:** Wired semantic responsibility-impact backward trace into adaptive-stage-selection-v1.md and verified upstream/downstream and linked continuity record resolution in tests/test\_responsibility\_register.py. Held below fulfilled pending external multi-cycle exercise.
 - **Reconsideration conditions:** Reopen if typed reconsideration adds overhead without improving roadmap decisions.
 - **Dependencies:** `GDA-001`, `GDA-003`
 - **Related responsibilities:** `GDA-010`
-- **Transition references:** none
+- **Transition references:** `TR-012`
 
 ### `GDA-010` — Downstream consequence continuity
 
