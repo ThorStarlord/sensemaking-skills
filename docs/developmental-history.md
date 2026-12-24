@@ -124,3 +124,38 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** docs/normal-use/2026-12-23-horizon2-ohmygame-results.md
 - **Authority:** Owner-authorized Horizon 2 OhMyGame trial
 - **Successor links:** `docs/normal-use/2026-12-23-horizon2-ohmygame-results.md`
+
+## `TR-018` — `GDA-013` (`initial` -> `exercised`)
+
+- **Reason:** Transferred OhMyGame compatibility-safe checkpoint and offline recovery pattern into DeepSeek Harness Python SDK (d24ed2ed, 95/95 pytest).
+- **Evidence:** docs/normal-use/2026-12-23-horizon2-dsh-results.md
+- **Authority:** Owner-authorized Horizon 2 Repo \#2 trial
+- **Successor links:** `docs/normal-use/2026-12-23-horizon2-dsh-results.md`
+
+## `TR-019` — `GDA-014` (`initial` -> `exercised`)
+
+- **Reason:** Exercised Sensemaking skills on two independent external repositories (OhMyGame and DeepSeek Harness) across two cycles each.
+- **Evidence:** docs/normal-use/2026-12-23-horizon2-ohmygame-results.md; docs/normal-use/2026-12-23-horizon2-dsh-results.md
+- **Authority:** Owner-authorized Horizon 2 trials; held below fulfilled pending uncoached cold-start setup
+- **Successor links:** `HIST-002`
+
+## `TR-020` — `GDA-004` (`exercised` -> `evaluated`)
+
+- **Reason:** Completed second independent matched equivalent-information continuation trial on DeepSeek Harness alongside OhMyGame.
+- **Evidence:** docs/normal-use/2026-12-23-horizon2-ohmygame-results.md; docs/normal-use/2026-12-23-horizon2-dsh-results.md
+- **Authority:** Owner-authorized Horizon 2 evaluation
+- **Successor links:** `docs/normal-use/2026-12-23-horizon2-dsh-results.md`
+
+## `TR-021` — `GDA-005` (`exercised` -> `evaluated`)
+
+- **Reason:** Completed 2-cycle software trajectories across two independent external repositories (OhMyGame and DeepSeek Harness).
+- **Evidence:** docs/normal-use/2026-12-23-horizon2-ohmygame-results.md; docs/normal-use/2026-12-23-horizon2-dsh-results.md
+- **Authority:** Owner-authorized Horizon 2 evaluation
+- **Successor links:** `docs/normal-use/2026-12-23-horizon2-dsh-results.md`
+
+## `TR-022` — `GDA-011` (`exercised` -> `evaluated`)
+
+- **Reason:** Recorded cross-repository effort and outcome economy across OhMyGame and DeepSeek Harness without overclaiming.
+- **Evidence:** docs/normal-use/2026-12-23-horizon2-ohmygame-results.md; docs/normal-use/2026-12-23-horizon2-dsh-results.md
+- **Authority:** Owner-authorized Horizon 2 evaluation
+- **Successor links:** `docs/normal-use/2026-12-23-horizon2-dsh-results.md`
