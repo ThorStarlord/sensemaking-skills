@@ -159,3 +159,17 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** docs/normal-use/2026-12-23-horizon2-ohmygame-results.md; docs/normal-use/2026-12-23-horizon2-dsh-results.md
 - **Authority:** Owner-authorized Horizon 2 evaluation
 - **Successor links:** `docs/normal-use/2026-12-23-horizon2-dsh-results.md`
+
+## `TR-023` — `GDA-015` (`proposed` -> `exercised`)
+
+- **Reason:** Synthesized multi-cycle external evidence across two independent repositories (OhMyGame and DeepSeek Harness), including contradiction-and-pivot, in the RC5 pre-freeze qualification dossier; held below fulfilled pending longitudinal uncoached real-world cycles.
+- **Evidence:** docs/normal-use/2026-12-23-rc5-qualification-dossier.md; docs/normal-use/2026-12-23-ohmygame-contradiction-pivot-results.md; docs/normal-use/2026-12-23-horizon2-dsh-results.md
+- **Authority:** Owner-authorized RC5 qualification synthesis
+- **Successor links:** `docs/normal-use/2026-12-23-rc5-qualification-dossier.md`
+
+## `TR-024` — `HIST-002` (`proposed` -> `in_progress`)
+
+- **Reason:** Prepared 1.0.0-rc.5 pre-freeze qualification dossier and CHANGELOG.md release notes synthesizing two-repository external evidence; final freeze and publication await owner release authorization and exact-head artifact digests.
+- **Evidence:** docs/normal-use/2026-12-23-rc5-qualification-dossier.md; CHANGELOG.md
+- **Authority:** Owner-authorized RC5 qualification and release-note prep
+- **Successor links:** `docs/normal-use/2026-12-23-rc5-qualification-dossier.md`, `CHANGELOG.md`

@@ -26,9 +26,9 @@ Registration does not advance lifecycle status, grant action authority, or estab
 | `GDA-012` | P1 | **blocked** | Creative receiving evaluation |
 | `GDA-013` | P2 | **exercised** | Cross-project intellectual transfer |
 | `GDA-014` | P2 | **exercised** | Independent adoption |
-| `GDA-015` | P2 | **proposed** | Cumulative developmental agency |
+| `GDA-015` | P2 | **exercised** | Cumulative developmental agency |
 | `HIST-001` | P1 | **in_progress** | Adaptive Stage-Selection Skill Set milestone and real product validation |
-| `HIST-002` | P2 | **proposed** | 1.0 RC5 release qualification across two independent repositories |
+| `HIST-002` | P2 | **in_progress** | 1.0 RC5 release qualification across two independent repositories |
 
 ## P0
 
@@ -263,30 +263,30 @@ Registration does not advance lifecycle status, grant action authority, or estab
 
 ### `GDA-015` — Cumulative developmental agency
 
-- **Lifecycle state:** `proposed`
+- **Lifecycle state:** `exercised`
 - **Parent program:** Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)
 - **Origin & authority:** Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)
 - **Intended accomplishment:** Demonstrate across successive real cycles that earlier learning changes later understanding, ambition, choices and realized beneficiary outcomes.
 - **Rationale:** A collection of local successes does not establish cumulative agency.
 - **Realization strategy:** Longitudinal multi-cycle evaluation with interruption, changed premises, independent review and at least two independent repositories.
 - **Fulfillment criteria:** Longitudinal evidence across at least two independent repositories meeting 1.0 qualification.
-- **Evidence & limits:** Pending; longitudinal outcome, not a documentation task.
+- **Evidence & limits:** Multi-cycle evidence across two independent external repositories (OhMyGame ee6753bc x2 including open-outcome contradiction-and-pivot; DeepSeek Harness db0821af x1 with cross-project transfer) synthesized in docs/normal-use/2026-12-23-rc5-qualification-dossier.md. Held below fulfilled pending longitudinal uncoached real-world cycles.
 - **Reconsideration conditions:** Revisit thesis if longitudinal cycles show no cumulative advantage over ordinary practice.
 - **Dependencies:** `GDA-008`, `GDA-010`, `GDA-013`, `GDA-014`
 - **Related responsibilities:** none
-- **Transition references:** none
+- **Transition references:** `TR-023`
 
 ### `HIST-002` — 1.0 RC5 release qualification across two independent repositories
 
-- **Lifecycle state:** `proposed`
+- **Lifecycle state:** `in_progress`
 - **Parent program:** Recovered pre-Dec-23 release commitments (README.md, STATUS.md, Stage 5 completion horizon)
 - **Origin & authority:** README.md release target 1.0.0rc5 and Stage 5 completion horizon (stage:9099744ca2fa20ac4e903a7e)
 - **Intended accomplishment:** Complete fresh freeze and 1.0 release qualification with outcome evidence from at least two independent repositories.
 - **Rationale:** Post-RC4 RC5 identity is development-only; release qualification remains an unfulfilled milestone required for 1.0.
 - **Realization strategy:** Complete independent adoption and longitudinal outcome evidence on at least two unrelated repositories, then run fresh release freeze/qualification.
 - **Fulfillment criteria:** Fresh RC5 freeze and qualification evidence recorded across at least two independent repositories with owner release approval.
-- **Evidence & limits:** RC4 was qualified at d2652100 and supplies no qualification to post-RC4 bytes; B4/RC5 not reached.
+- **Evidence & limits:** RC5 pre-freeze qualification dossier and CHANGELOG.md 1.0.0-rc.5 release notes prepared at cb5f7ed (docs/normal-use/2026-12-23-rc5-qualification-dossier.md), synthesizing three external trials across two independent repositories (OhMyGame, DeepSeek Harness). Final 1.0.0rc5 freeze, wheel/sdist SHA-256 digests, hosted exact-head CI, and owner release authorization remain pending.
 - **Reconsideration conditions:** Reopen if owner changes the 1.0 release scope or qualification criteria.
 - **Dependencies:** `GDA-014`, `GDA-015`
 - **Related responsibilities:** `GDA-014`, `GDA-015`
-- **Transition references:** `TR-006`
+- **Transition references:** `TR-006`, `TR-024`
