@@ -7,29 +7,30 @@ Working assessment. No new authority.
 
 **Governing intent and limits.** Preserve ADR 0038 and the integrated Skills plus typed semantic store commitment. Follow the owner-approved December 23 D/C/D direction and architectural confirmation: layered living documentation, independent creative and software evidence tracks, and a first-class Living Developmental Responsibility Register (GDA-001 through GDA-015, plus recovered HIST-001 and HIST-002).
 
-**Previously expected.** Build Loop and Development Strategy Review did not yet reference responsibility IDs or challenge unsupported fulfilled claims, and GDA-001/GDA-002 remained in_progress despite merged PRs #1450-#1454.
+**Previously expected.** P1 #14 lifecycle transitions (superseded, transformed, reopened, retired) and P1 #15 fresh-agent continuation comparison against ordinary practice had not yet been exercised.
 
-**Evidence and limits.** PR #1454 merged with all 9 CI checks green (32fbf89). Increment 3 integrated Build Loop (docs/agents/build-loop.md, portable-construction-loop-v1.md) and Development Strategy Review (SKILL.md) with the Responsibility Register (P1 #11-#12) and recorded exercised transitions TR-007 and TR-008 for GDA-001 and GDA-002, keeping both below fulfilled pending P1 #15.
+**Evidence and limits.** Increment 4 added P1 #14 lifecycle transition tests and ran a 2-arm fresh-agent continuation exercise at f942203 (docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md): at 4 tool calls each, the unified 3-surface entry recovered blockers (GDA-012), exact next responsibility and simplify/pivot triggers where ordinary README/STATUS/git-log practice could not. Advanced GDA-001 and GDA-002 to evaluated (TR-009, TR-010), held below fulfilled pending uncoached external adoption.
 
-**What changed and why.** Connected everyday construction and review to the Responsibility Register so commitments advance on real evidence and unsupported closure claims are challenged against fulfillment_criteria. Kept GDA-012 independently blocked on author access.
+**What changed and why.** Completed all 4 increments of the Living Developmental Responsibility Register plan (P0 #1-#10 and P1 #11-#15) with empirical single-repo continuation evidence while preserving honest claim ceilings and keeping GDA-012 independently blocked on author access.
 
-**Alternative and reopening condition.** Marking GDA-001 and GDA-002 fulfilled immediately after green CI was rejected because their fulfillment_criteria require fresh-successor continuation evaluation (P1 #15). Reopen only after P1 #15 produces actual continuation evidence.
+**Alternative and reopening condition.** Simplifying or retiring the register was not triggered because the 3-surface entry outperformed ordinary practice at equal tool-call count; reopen simplification if uncoached external adoption shows high friction or equivalent ordinary-note performance.
 
-**Next use and recovery.** Proceed to Increment 4 (P1 #14-#15): exercise superseded, transformed, reopened and retired lifecycle transitions and run a bounded continuation comparison against ordinary concise notes.
+**Next use and recovery.** Proceed to Horizon 2 software-track work: equivalent-information continuation and multi-cycle software trajectories on an authorized external target (GDA-004, GDA-005, GDA-011), while keeping GDA-012 independently gated on author access.
 
-**Prediction, comparison and reversal.** Verify development_brief (EXIT=0), responsibility-render --check (EXIT=0), and targeted pytest/ruff checks pass before Fresh-Context Substantive Review.
+**Prediction, comparison and reversal.** Verify pytest (test_responsibility_register.py, test_development_brief.py), ruff check, development_brief (EXIT=0) and responsibility-render --check (EXIT=0) all pass.
 
 ### Recheck before continuing
 
 - [.sensemaking/evidence/2026-12-23-three-surface-architecture.md](../.sensemaking/evidence/2026-12-23-three-surface-architecture.md) <!-- sha256 59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9 -->
 - [.sensemaking/knowledge/three-surface-architecture-20261223.json](../.sensemaking/knowledge/three-surface-architecture-20261223.json) <!-- sha256 456036b537748f41817c3f142a69ba14b3ce0776d29dd947d41bb1a0fb55891b -->
-- [.sensemaking/register/developmental-responsibilities.json](../.sensemaking/register/developmental-responsibilities.json) <!-- sha256 072bc63c8ce6c8f99da682364259e0df5408ccb72abc3a938dc79b16553d08ae -->
+- [.sensemaking/register/developmental-responsibilities.json](../.sensemaking/register/developmental-responsibilities.json) <!-- sha256 775c5196a5076d73558138855b7ce4b64dded3f34848bc485034c9ff49c10ae9 -->
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:22c82942abbcdcc2b8faabb3` <!-- sha256 deb45879be4f6f6fdf621c3b6d2064ba04ded7dbf14fd9b7d83e6730404b6e78 -->
-- [docs/developmental-history.md](developmental-history.md) <!-- sha256 f3a7bdd0de086822485cc9af924133d864c68074ddb3199fa56487d2c08a5910 -->
-- [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 dd4f00cbfeace750d36bbd33e9cdd054514b2919b0f83869d607d7b35e414b56 -->
+- [docs/developmental-history.md](developmental-history.md) <!-- sha256 352c29dae1d3e9288e848a0afddf0579cee9fffc962e4631d6de9e5cdb2be577 -->
+- [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 f0de496dd44eb9245d455a6faea7d5b791ec39dbca43c833e41cbbae4f10a810 -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:088e38578f18be253b5d4500` <!-- sha256 2114a783aab048be8b1bfc390c574706c3d0b6fa1fd0f0a558b6b7a62c44e9ef -->
+- [docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md](normal-use/2026-12-23-responsibility-register-continuation-exercise.md) <!-- sha256 59fa9dd05f50cf568a749ba3014463033ec64eddf7f19f73a5cdacc1a1601b30 -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 69bfabb13181002824dbdf69384f269ed22dd91f1f0d5529573428382340bab3 -->
-<!-- evidence-index 3801fd12e35a5339e15415fc80fd563a32da704ca20eeac9d0155135fea799c8 -->
+<!-- evidence-index 70198f829f78a0373f2465ab104dfec4d67c23bc397bb8324df99e7f4fa6e786 -->
 <!-- /sensemaking:continuation -->
 
 ## Current decision • from a result to a new creation

@@ -11,11 +11,11 @@
       "intended_accomplishment": "Separate artistic reception from software-development evidence and produce reviewed successor Forward records and regenerated views.",
       "rationale": "Prevents unavailable author access in Auteur from deadlocking authorized software development.",
       "priority": "P0",
-      "lifecycle_state": "exercised",
+      "lifecycle_state": "evaluated",
       "dependencies": [],
       "realization_strategy": "Compile Dec 23 D/C/D owner intent, Stage 5 roadmap and Adaptive selection via continuity-prepare and regenerate all four projections.",
       "fulfillment_criteria": "Returning agent selects warranted software work from regenerated views without claiming the author trial complete, after fresh-context review.",
-      "evidence_and_limits": "PRs #1450-#1454 merged with all 9 CI checks green and Fresh-Context Substantive Review (retain); Stages 3-5 and Adaptive selection reconciled to the 3-surface architecture. Kept below fulfilled pending P1 #15 continuation evaluation.",
+      "evidence_and_limits": "P1 #15 fresh-agent 2-arm continuation exercise at f942203 (docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md): 3-surface entry recovered blockers, next responsibility and simplify/pivot triggers in 4 calls where ordinary practice could not. Held below fulfilled pending uncoached external adoption.",
       "reconsideration_conditions": "Reopen if fresh-context review identifies a causal or authority defect, or if author access arrives and supersedes priorities.",
       "related_responsibilities": [
         "GDA-002",
@@ -25,7 +25,8 @@
       "transition_refs": [
         "TR-001",
         "TR-002",
-        "TR-007"
+        "TR-007",
+        "TR-009"
       ]
     },
     {
@@ -36,20 +37,21 @@
       "intended_accomplishment": "Maintain executive decision, domain/product understanding, ontology-linked possibilities, architecture, horizons, implementation, feedback and history in linked layers.",
       "rationale": "Ensures returning agents recover both the current decision and its reasoning without duplicating generated projections.",
       "priority": "P0",
-      "lifecycle_state": "exercised",
+      "lifecycle_state": "evaluated",
       "dependencies": [
         "GDA-001"
       ],
       "realization_strategy": "Extend living-development-brief.md with layered developmental understanding and exercise a material change.",
       "fulfillment_criteria": "Fresh successor recovers both the decision and its reasoning from linked layers after a material change.",
-      "evidence_and_limits": "PR #1453 unified development_brief.py across .sensemaking/knowledge/, .sensemaking/register/ and docs/development-brief.md (BRIEF_EXIT=0) with regression test. Kept below fulfilled pending P1 #15 fresh-successor recovery exercise.",
+      "evidence_and_limits": "P1 #15 fresh-agent 2-arm continuation exercise at f942203 confirmed a fresh successor recovered both the decision and its reasoning from the unified 3-surface entry in 4 calls. Held below fulfilled pending uncoached external repository evaluation.",
       "reconsideration_conditions": "Simplify if ordinary concise notes preserve equivalent decision and reasoning recovery.",
       "related_responsibilities": [
         "GDA-007"
       ],
       "transition_refs": [
         "TR-003",
-        "TR-008"
+        "TR-008",
+        "TR-010"
       ]
     },
     {
@@ -482,6 +484,30 @@
       "authority": "Increment 3 authorized transition; kept below fulfilled pending P1 #15 fresh-successor exercise",
       "successor_links": [
         "docs/development-brief.md"
+      ]
+    },
+    {
+      "id": "TR-009",
+      "responsibility_id": "GDA-001",
+      "prior_state": "exercised",
+      "resulting_state": "evaluated",
+      "reason": "Completed P1 #15 fresh-agent 2-arm continuation exercise at f942203 showing 3-surface entry recovered blockers, next step and pivot triggers in 4 calls vs unresolvable in ordinary practice.",
+      "evidence": "docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md",
+      "authority": "Increment 4 authorized evaluation; held below fulfilled pending uncoached external adoption",
+      "successor_links": [
+        "docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md"
+      ]
+    },
+    {
+      "id": "TR-010",
+      "responsibility_id": "GDA-002",
+      "prior_state": "exercised",
+      "resulting_state": "evaluated",
+      "reason": "Completed P1 #15 fresh-agent continuation exercise confirming fresh successor recovered decision, reasoning and pivot conditions from unified 3-surface entry.",
+      "evidence": "docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md",
+      "authority": "Increment 4 authorized evaluation; held below fulfilled pending uncoached external adoption",
+      "successor_links": [
+        "docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md"
       ]
     }
   ]

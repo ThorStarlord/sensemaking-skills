@@ -61,3 +61,17 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** PR \#1453 (06f70a3), PR \#1454 (32fbf89); tests/test\_development\_brief.py
 - **Authority:** Increment 3 authorized transition; kept below fulfilled pending P1 \#15 fresh-successor exercise
 - **Successor links:** `docs/development-brief.md`
+
+## `TR-009` — `GDA-001` (`exercised` -> `evaluated`)
+
+- **Reason:** Completed P1 \#15 fresh-agent 2-arm continuation exercise at f942203 showing 3-surface entry recovered blockers, next step and pivot triggers in 4 calls vs unresolvable in ordinary practice.
+- **Evidence:** docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md
+- **Authority:** Increment 4 authorized evaluation; held below fulfilled pending uncoached external adoption
+- **Successor links:** `docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md`
+
+## `TR-010` — `GDA-002` (`exercised` -> `evaluated`)
+
+- **Reason:** Completed P1 \#15 fresh-agent continuation exercise confirming fresh successor recovered decision, reasoning and pivot conditions from unified 3-surface entry.
+- **Evidence:** docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md
+- **Authority:** Increment 4 authorized evaluation; held below fulfilled pending uncoached external adoption
+- **Successor links:** `docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md`
