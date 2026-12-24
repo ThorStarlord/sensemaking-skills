@@ -18,35 +18,35 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-development-roadmap
 
-- Record: `stage:088e38578f18be253b5d4500`
+- Record: `stage:ad571523d9c1239db37f4e3b`
 - Forward stage: development-roadmap; standing: **active**
-- Statement: Consolidate the unified three-surface architecture (Build Loop and Development Strategy Review integration, P1 \#11-\#12) and exercise lifecycle transitions and continuation (P1 \#14-\#15) before expanding into additional machinery, while keeping GDA-012 independently gated on author access.
-- Effect: Advances Stage 5 past the completed P0 \#1-\#10 and Increment 1 milestones into P1 integration and empirical continuation evaluation.
-- Claim ceiling: Delegated sequencing plan only; no human author preference on GDA-012 or independent comparative superiority is established.
-- Previous state: stage:9099744ca2fa20ac4e903a7e
+- Statement: Advance past the completed Horizon 1 and Horizon 2 milestones into generative developmental continuity (GDA-008 via docs/developmental-knowledge.md), uncoached Cycle 3 cold-start adoption (GDA-014 via continuity-init and register mutation CLI), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
+- Effect: Retires the fulfilled Horizon 1 (P1 \#11-\#15) roadmap target after expiration by successful completion across PRs \#1455-\#1467.
+- Claim ceiling: Delegated sequencing plan only; no human author preference on GDA-012, uncoached Cycle 3 fulfillment, or owner release authorization is established.
+- Previous state: stage:088e38578f18be253b5d4500
 - Consumes: stage:11c85485d166897a789baeb2, devstate:90594237f99898a15f9fd088
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
-    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
-    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
-  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 7, immutable file at target revision
-    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
-    — PR \#1453 unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/, and docs/development-brief.md) under development\_brief.py so one read-only entry check catches drift across all three surfaces without introducing a fourth store.
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 1. PRs \#1455-\#1467 completed all Horizon 1 increments (P1 \#11-\#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs \#1460, \#1461, \#1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR \#1464), adopted semantic continuity-init and register mutation CLI commands (PR \#1466), and added the Inner-to-outer return bridge review (PR \#1467).
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 4, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 2. Because those accomplishments fulfilled the prior Stage 5 Horizon 1 target (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3), both records expired by successful completion and must be superseded so fresh agents converge on the actual next frontier: exercising Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
 
 ## Multi-horizon completion roadmap
 
 **Horizon 1 - immediate core**
 
-- Outcome: Build Loop and Development Strategy Review integrate the Responsibility Register (P1 \#11-\#12), and lifecycle transitions plus continuation are exercised (P1 \#14-\#15).
+- Outcome: Exercise Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008) and verify uncoached Cycle 3 cold-start adoption using continuity-init + responsibility-add/transition (GDA-014).
 - Steps:
-  1. Connect Build Loop and Development Strategy Review to responsibility IDs and evidence-grounded fulfillment challenges (P1 \#11-\#12).
-  2. Exercise superseded, transformed, reopened and retired transitions in tests and real register history (P1 \#14).
-  3. Run a bounded continuation exercise comparing the unified 3-surface entry against ordinary concise notes (P1 \#15).
+  1. Seed docs/developmental-knowledge.md with causal lessons from recent cycles and link it from docs/development-brief.md.
+  2. Run a bounded generative test (GDA-008) comparing a fresh agent with causal lessons against ordinary notes.
+  3. Run an uncoached Cycle 3 cold-start adoption check (GDA-014) on a fresh repository.
 - How it builds toward completion: Turns the implemented register from a mechanically tested store into an exercised and evaluated continuity practice.
 
 **Horizon 2 - empirical adequacy and user validation**
 
-- Outcome: Multi-cycle software trajectories compare Sensemaking against ordinary practice under equivalent information and measure actual effort and outcomes (GDA-004, GDA-005, GDA-011).
+- Outcome: Close 1.0.0rc5 freeze and qualification (HIST-002) with owner release authorization and hosted exact-head artifact digests.
 - Steps:
   1. Run equivalent-information continuation and multi-cycle software trajectories on an authorized target.
   2. Record effort, reconstruction burden and negative findings; simplify any mechanism that adds no consequential value.
@@ -62,12 +62,12 @@ the rendering does not include its own enclosing commit ID.
 
 ### Trajectories to completion compared
 
-**Selected: consolidate-and-exercise-before-expanding**
+**Selected: generative-knowledge-and-uncoached-adoption**
 
 - Steps:
-  1. Integrate Build Loop and Development Strategy Review with the Responsibility Register (P1 \#11-\#12).
-  2. Exercise real lifecycle transitions (P1 \#14) and run a bounded continuation comparison against ordinary notes (P1 \#15).
-  3. Proceed to multi-cycle external trajectories or simplify based on observed continuation evidence.
+  1. Reconcile stale Stage 5/Adaptive records after expiration by successful completion.
+  2. Seed docs/developmental-knowledge.md and run a bounded generative continuity test (GDA-008).
+  3. Run uncoached Cycle 3 adoption (GDA-014) and prepare owner-authorized 1.0.0rc5 freeze (HIST-002).
 - Fit with owner intent: Honors the owner's first-class register decision and preference to test ideas through real construction and evaluation rather than expanding theory.
 - Fit with the Product Definition: Validates that the integrated Skills and 3-surface store actually improve returning-agent judgment.
 - Verified codebase prerequisites and risks: Verified in PR \#1453 (06f70a3): development\_brief, responsibility-render --check and all 8 CI checks pass on main.
@@ -76,7 +76,7 @@ the rendering does not include its own enclosing commit ID.
 - What gets harder in Horizons 2-3 if taken now: Deferring external multi-repo trials slightly delays 1.0 RC5 qualification until internal continuation is proven.
 - Condition that forces pivoting to the foundational refactor: If P1 \#15 continuation evaluation shows ordinary concise notes match the 3-surface entry at lower effort, simplify the register surface.
 
-**Not selected: expand-register-integrations-first**
+**Not selected: formal-65-concept-ontology-first**
 
 - Steps:
   1. Build additional automated register hooks and cross-repo index synchronization before exercising P1 \#14-\#15.
@@ -359,80 +359,95 @@ No indexed findings or reviews consume this active record.
 
 ### development-path-cold-start-third-repository
 
-- Record: `stage:64724622cc06e4210591cfad`
+- Record: `stage:74c5d6886bcfac99f8fc32d4`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
 - Effect: Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:31eaf0278a0bc14eacde3535
-- Alternative to: stage:088e38578f18be253b5d4500
+- Previous state: stage:64724622cc06e4210591cfad
+- Alternative to: stage:ad571523d9c1239db37f4e3b
 - Reconsider when: When familiarity with both projects obscures whether a successor can work independently.
-- Consumes: stage:088e38578f18be253b5d4500, stage:11c85485d166897a789baeb2
+- Consumes: stage:ad571523d9c1239db37f4e3b, stage:11c85485d166897a789baeb2
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
-    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
-    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 1. PRs \#1455-\#1467 completed all Horizon 1 increments (P1 \#11-\#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs \#1460, \#1461, \#1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR \#1464), adopted semantic continuity-init and register mutation CLI commands (PR \#1466), and added the Inner-to-outer return bridge review (PR \#1467).
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 4, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 2. Because those accomplishments fulfilled the prior Stage 5 Horizon 1 target (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3), both records expired by successful completion and must be superseded so fresh agents converge on the actual next frontier: exercising Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
 
 ### development-path-one-command-adoption
 
-- Record: `stage:6ec5da1d345379bab9c529f9`
+- Record: `stage:25d335f9706918da8e0ac011`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
 - Effect: Treats adoption friction, not missing validation, as the bottleneck.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:a50f6437bbf34bb59265fcb8
-- Alternative to: stage:088e38578f18be253b5d4500
+- Previous state: stage:6ec5da1d345379bab9c529f9
+- Alternative to: stage:ad571523d9c1239db37f4e3b
 - Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
-- Consumes: stage:088e38578f18be253b5d4500, stage:11c85485d166897a789baeb2
+- Consumes: stage:ad571523d9c1239db37f4e3b, stage:11c85485d166897a789baeb2
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
-    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
-    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 1. PRs \#1455-\#1467 completed all Horizon 1 increments (P1 \#11-\#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs \#1460, \#1461, \#1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR \#1464), adopted semantic continuity-init and register mutation CLI commands (PR \#1466), and added the Inner-to-outer return bridge review (PR \#1467).
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 4, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 2. Because those accomplishments fulfilled the prior Stage 5 Horizon 1 target (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3), both records expired by successful completion and must be superseded so fresh agents converge on the actual next frontier: exercising Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
 
 ### development-path-owner-brief-in-use
 
-- Record: `stage:0b8d9a6d60151a0503fd633f`
+- Record: `stage:7f505a47c8b6bae677ddacb6`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
 - Effect: Prioritizes the owner-experience lever over agent capability.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:a905ecad3f9ce1187f30b7c2
-- Alternative to: stage:088e38578f18be253b5d4500
+- Previous state: stage:0b8d9a6d60151a0503fd633f
+- Alternative to: stage:ad571523d9c1239db37f4e3b
 - Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
-- Consumes: stage:088e38578f18be253b5d4500, stage:11c85485d166897a789baeb2
+- Consumes: stage:ad571523d9c1239db37f4e3b, stage:11c85485d166897a789baeb2
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
-    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
-    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 1. PRs \#1455-\#1467 completed all Horizon 1 increments (P1 \#11-\#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs \#1460, \#1461, \#1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR \#1464), adopted semantic continuity-init and register mutation CLI commands (PR \#1466), and added the Inner-to-outer return bridge review (PR \#1467).
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 4, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 2. Because those accomplishments fulfilled the prior Stage 5 Horizon 1 target (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3), both records expired by successful completion and must be superseded so fresh agents converge on the actual next frontier: exercising Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
 
 ### development-roadmap-adaptive-first
 
-- Record: `stage:a1b394174115bb16a07a634c`
+- Record: `stage:26cd78c51f6b3cbd9cd5b81e`
 - Forward stage: development-roadmap; standing: **rejected**
 - Statement: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
 - Effect: Would have validated the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set; the owner chose to build the Adaptive Stage-Selection Skill Set first, so this ordering is not current.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:2d6c103da90b96e2b5bc30b1
-- Alternative to: stage:088e38578f18be253b5d4500
+- Previous state: stage:a1b394174115bb16a07a634c
+- Alternative to: stage:ad571523d9c1239db37f4e3b
 - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
-- Consumes: stage:088e38578f18be253b5d4500, stage:11c85485d166897a789baeb2
+- Consumes: stage:ad571523d9c1239db37f4e3b, stage:11c85485d166897a789baeb2
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
-    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
-    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 1. PRs \#1455-\#1467 completed all Horizon 1 increments (P1 \#11-\#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs \#1460, \#1461, \#1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR \#1464), adopted semantic continuity-init and register mutation CLI commands (PR \#1466), and added the Inner-to-outer return bridge review (PR \#1467).
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 4, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 2. Because those accomplishments fulfilled the prior Stage 5 Horizon 1 target (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3), both records expired by successful completion and must be superseded so fresh agents converge on the actual next frontier: exercising Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
 
 ### development-roadmap-sensemaking-only
 
-- Record: `stage:2a08c5e0c34a1f86e645740d`
+- Record: `stage:19a9af05020403b5e243c629`
 - Forward stage: development-roadmap; standing: **rejected**
 - Statement: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
 - Effect: Would narrow the product to the first repository.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:063ba88782676739fc9fd690
-- Alternative to: stage:088e38578f18be253b5d4500
+- Previous state: stage:2a08c5e0c34a1f86e645740d
+- Alternative to: stage:ad571523d9c1239db37f4e3b
 - Reconsider when: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
-- Consumes: stage:088e38578f18be253b5d4500, stage:11c85485d166897a789baeb2
+- Consumes: stage:ad571523d9c1239db37f4e3b, stage:11c85485d166897a789baeb2
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
-    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
-    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 1. PRs \#1455-\#1467 completed all Horizon 1 increments (P1 \#11-\#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs \#1460, \#1461, \#1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR \#1464), adopted semantic continuity-init and register mutation CLI commands (PR \#1466), and added the Inner-to-outer return bridge review (PR \#1467).
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 4, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 2. Because those accomplishments fulfilled the prior Stage 5 Horizon 1 target (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3), both records expired by successful completion and must be superseded so fresh agents converge on the actual next frontier: exercising Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
