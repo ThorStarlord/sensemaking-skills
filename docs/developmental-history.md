@@ -187,3 +187,10 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** src/sensemaking\_skills/semantic\_architecture/responsibility\_register.py; src/sensemaking\_skills/semantic\_cli.py; tests/test\_responsibility\_mutations.py (15/15 pass across continuity\_init, responsibility\_register, responsibility\_mutations)
 - **Authority:** Delegated Cycle 2 trace on exp/self-nested-feedback-trace (no owner ratification or fulfillment claimed)
 - **Successor links:** `src/sensemaking_skills/semantic_architecture/responsibility_register.py`, `src/sensemaking_skills/semantic_cli.py`, `tests/test_responsibility_mutations.py`, `stage:088e38578f18be253b5d4500`
+
+## `TR-027` — `GDA-008` (`proposed` -> `exercised`)
+
+- **Reason:** Completed paired Wave 3 Generative Continuity \& Inertia Experiment (Arm A Developmental Knowledge vs Arm B Ordinary Practice): Arm A showed zero inertia (challenging Lesson 2) and originated semantic continuity-closeout; Arm B originated semantic continuity-status and caught a hardcoded RESP\_ID\_RE portability bug; both caught real bugs fixed in this PR.
+- **Evidence:** docs/normal-use/2026-12-24-generative-continuity-inertia-experiment.md
+- **Authority:** Owner-authorized Wave 3 evaluation (no fulfillment claimed without uncoached external origination)
+- **Successor links:** `docs/normal-use/2026-12-24-generative-continuity-inertia-experiment.md`

@@ -7,35 +7,34 @@ Working assessment. No new authority.
 
 **Governing intent and limits.** Preserve ADR 0038 and the integrated Skills plus typed semantic store commitment. Follow the owner-approved December 23 D/C/D direction and dialectical synthesis: layered living documentation, Living Developmental Knowledge (docs/developmental-knowledge.md), a first-class Living Developmental Responsibility Register, and honest empirical evaluation.
 
-**Previously expected.** PRs #1455-#1467 completed Horizon 1 (P1 #11-#15), Horizon 2 external trials, RC5 pre-freeze qualification, register mutation CLI commands, and the Inner-to-outer return bridge review, leaving the prior Stage 5 roadmap (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3) expired by successful completion.
+**Previously expected.** PRs #1468-#1470 completed Waves 1 and 2 (reconciled Stage 5/Adaptive, layered developmental ontology, knowledge-lesson-add CLI, and read-only substantive reconciliation check).
 
-**Evidence and limits.** Superseded the stale Stage 5 roadmap (stage:ad571523d9c1239db37f4e3b) and Adaptive selection (adaptive:3be3a8e9974c8d01310befed) via .sensemaking/knowledge/expiration-by-success-20261224.json, seeded docs/developmental-knowledge.md with 3 causal lessons from actual development history, aligned developmental-feedback.md across all 5 return paths, and added expiration-by-successful-completion to Inner-to-outer return bridge review.
+**Evidence and limits.** Completed Wave 3 paired Generative Continuity & Inertia Experiment (GDA-008, TR-027): zero documentation inertia observed in Arm A; both arms produced complementary originations and caught two real bugs (missing Status: active metadata on Lessons 1-3 and hardcoded GDA|HIST|NLF regex in substantive_reconciliation.py), both fixed in this PR. Dogfooded responsibility-transition and knowledge-lesson-add.
 
-**What changed and why.** Closed substantive developmental drift across all three continuity surfaces so fresh agents converge on the actual next frontier: generative continuity (GDA-008 via docs/developmental-knowledge.md), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 freeze (HIST-002).
+**What changed and why.** Advanced GDA-008 to exercised, recorded Lesson 4 in docs/developmental-knowledge.md, generalized RESP_ID_RE for external repos (INIT-001), and fixed lesson status parsing.
 
-**Alternative and reopening condition.** Building a 65-concept formal ontology and 19-item program before testing a compact causal-lesson log was rejected in favor of this vertical slice; reopen only if docs/developmental-knowledge.md fails due to missing typed relationships.
+**Alternative and reopening condition.** Treating generative continuity as already proven without uncoached external adoption was rejected (as challenged by Arm A); reopen when GDA-014 uncoached external adoption is observed.
 
-**Next use and recovery.** Exercise docs/developmental-knowledge.md in a bounded generative continuity test (GDA-008) or uncoached Cycle 3 adoption (GDA-014), or cut 1.0.0rc5 when owner authorizes.
+**Next use and recovery.** Run uncoached Cycle 3 external adoption (GDA-014), build unified continuity-status/closeout if warranted, or cut 1.0.0rc5 when owner authorizes.
 
-**Prediction, comparison and reversal.** Verify test_committed_forward_projections.py, test_development_brief.py, test_responsibility_register.py, test_installed_skill_links.py, development_brief (EXIT=0), and responsibility-render --check (EXIT=0) all pass.
+**Prediction, comparison and reversal.** Verify continuity-reconcile-check (clean=true, 4 active lessons), development_brief (EXIT=0), responsibility-render --check (EXIT=0), and pytest all pass.
 
 ### Recheck before continuing
 
 - [.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md](../.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md) <!-- sha256 7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b -->
 - [.sensemaking/knowledge/expiration-by-success-20261224.json](../.sensemaking/knowledge/expiration-by-success-20261224.json) <!-- sha256 4eeefd42060d97c56bff7ee19b70546fad7a4e1954a001feba81d4b5f59e86e4 -->
-- [.sensemaking/register/developmental-responsibilities.json](../.sensemaking/register/developmental-responsibilities.json) <!-- sha256 14beca8b36070f5b37f31838f1b03a2a001ae4ae7afa60654440c0f809afe9cd -->
+- [.sensemaking/register/developmental-responsibilities.json](../.sensemaking/register/developmental-responsibilities.json) <!-- sha256 c120902c14047c15ad3aa9d4112400d6826ddd57683b83c23da2ea2f2f31262e -->
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:0b70016021ac1d6de9c34cb4` <!-- sha256 35a82dd106d3ac4c5c4708c5eb481307d0399ea98cabfcba81732024be7496d8 -->
-- [docs/developmental-history.md](developmental-history.md) <!-- sha256 d3b6280c5f76b674bfa547c27026f88349191d5303f46467aa6e9eab49ae4fd7 -->
-- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 cd946a9806fe68a48e9c611431e1b9f55d8e3bf5ec55d60f6007d6ae5622c428 -->
-- [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 ce67d1376449270e6439f94cbac3f4d63ea14ec664cd5cad63ce0c3e6d8d1252 -->
+- [docs/developmental-history.md](developmental-history.md) <!-- sha256 192bef209e195267ce3008d6a596222da9c14cbf19c008f066aba81d52fc6034 -->
+- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 699d69c7f1fe82b255c2c859366263005f298f70dd94e9e6f780baa73dd9b931 -->
+- [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 2ec182f2d49ee57c0dbd492283eda9177c89362706150c05efd6b242f85acf60 -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:ad571523d9c1239db37f4e3b` <!-- sha256 e8b0fc6c394de35e032f58d7c5e4878c9ed9733ac55ba194834669691f546a8a -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
-- [docs/normal-use/2026-12-23-rc5-qualification-dossier.md](normal-use/2026-12-23-rc5-qualification-dossier.md) <!-- sha256 55833ef0f9918f389adfd97c3a306f6aba0b70ab843b54fc1f60fb088bc5a4da -->
-- [docs/normal-use/2026-12-23-self-nested-feedback-deep-trace.md](normal-use/2026-12-23-self-nested-feedback-deep-trace.md) <!-- sha256 f3e244d88e58fe8f5dd2a11246a2d759400f75097c33647094a5784e818bed5d -->
+- [docs/normal-use/2026-12-24-generative-continuity-inertia-experiment.md](normal-use/2026-12-24-generative-continuity-inertia-experiment.md) <!-- sha256 c33c9a79fec5c90b49615a28b27254ae8e95aed11439310a73ed29075cf8d676 -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 3f819a8ae18864abe6837269503255c4bf3033e9622203dbcd53142d308dff78 -->
-<!-- evidence-index 99400efc6e634c3fffb9902d213c6ba567efb3500251db1d5c6336f4acc6f18d -->
+<!-- evidence-index 94515e6015755c4552615b489c7b7d11d9d8aae547927b632354b4b41561db50 -->
 <!-- /sensemaking:continuation -->
 
 ## Current decision • from a result to a new creation
