@@ -19,7 +19,7 @@ Registration does not advance lifecycle status, grant action authority, or estab
 | `GDA-005` | P0 | **evaluated** | Substantial software-development trajectories |
 | `GDA-006` | P0 | **proposed** | Competing product futures through construction |
 | `GDA-007` | P1 | **authorized** | Selective intellectual preservation |
-| `GDA-008` | P1 | **proposed** | Consequential intellectual transformation |
+| `GDA-008` | P1 | **exercised** | Consequential intellectual transformation |
 | `GDA-009` | P1 | **evaluated** | Adaptive roadmap reconsideration |
 | `GDA-010` | P1 | **proposed** | Downstream consequence continuity |
 | `GDA-011` | P1 | **evaluated** | Methodological economy |
@@ -141,18 +141,18 @@ Registration does not advance lifecycle status, grant action authority, or estab
 
 ### `GDA-008` — Consequential intellectual transformation
 
-- **Lifecycle state:** `proposed`
+- **Lifecycle state:** `exercised`
 - **Parent program:** Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)
 - **Origin & authority:** Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)
 - **Intended accomplishment:** Have a successor transform an actual earlier discovery under a changed problem into a developed explanation, rival possibility or new realization.
 - **Rationale:** Distinguishes genuine intellectual development from merely restating prior notes.
 - **Realization strategy:** Supply an actual prior discovery plus a changed problem and judge actual downstream benefit.
 - **Fulfillment criteria:** Demonstrated downstream transformation beyond restatement with observed benefit.
-- **Evidence & limits:** Pending; no transformation exercise run yet.
+- **Evidence & limits:** Exercised in paired fresh-agent Wave 3 experiment (docs/normal-use/2026-12-24-generative-continuity-inertia-experiment.md): zero inertia observed, complementary origination across continuity and architecture seams. Held below fulfilled pending uncoached external origination.
 - **Reconsideration conditions:** Reconsider if restatement plus direct coding achieves equivalent downstream results.
 - **Dependencies:** `GDA-007`
 - **Related responsibilities:** `GDA-015`
-- **Transition references:** none
+- **Transition references:** `TR-027`
 
 ### `GDA-009` — Adaptive roadmap reconsideration
 

@@ -179,18 +179,20 @@
       "intended_accomplishment": "Have a successor transform an actual earlier discovery under a changed problem into a developed explanation, rival possibility or new realization.",
       "rationale": "Distinguishes genuine intellectual development from merely restating prior notes.",
       "priority": "P1",
-      "lifecycle_state": "proposed",
+      "lifecycle_state": "exercised",
       "dependencies": [
         "GDA-007"
       ],
       "realization_strategy": "Supply an actual prior discovery plus a changed problem and judge actual downstream benefit.",
       "fulfillment_criteria": "Demonstrated downstream transformation beyond restatement with observed benefit.",
-      "evidence_and_limits": "Pending; no transformation exercise run yet.",
+      "evidence_and_limits": "Exercised in paired fresh-agent Wave 3 experiment (docs/normal-use/2026-12-24-generative-continuity-inertia-experiment.md): zero inertia observed, complementary origination across continuity and architecture seams. Held below fulfilled pending uncoached external origination.",
       "reconsideration_conditions": "Reconsider if restatement plus direct coding achieves equivalent downstream results.",
       "related_responsibilities": [
         "GDA-015"
       ],
-      "transition_refs": []
+      "transition_refs": [
+        "TR-027"
+      ]
     },
     {
       "id": "GDA-009",
@@ -731,6 +733,18 @@
         "src/sensemaking_skills/semantic_cli.py",
         "tests/test_responsibility_mutations.py",
         "stage:088e38578f18be253b5d4500"
+      ]
+    },
+    {
+      "id": "TR-027",
+      "responsibility_id": "GDA-008",
+      "prior_state": "proposed",
+      "resulting_state": "exercised",
+      "reason": "Completed paired Wave 3 Generative Continuity & Inertia Experiment (Arm A Developmental Knowledge vs Arm B Ordinary Practice): Arm A showed zero inertia (challenging Lesson 2) and originated semantic continuity-closeout; Arm B originated semantic continuity-status and caught a hardcoded RESP_ID_RE portability bug; both caught real bugs fixed in this PR.",
+      "evidence": "docs/normal-use/2026-12-24-generative-continuity-inertia-experiment.md",
+      "authority": "Owner-authorized Wave 3 evaluation (no fulfillment claimed without uncoached external origination)",
+      "successor_links": [
+        "docs/normal-use/2026-12-24-generative-continuity-inertia-experiment.md"
       ]
     }
   ]

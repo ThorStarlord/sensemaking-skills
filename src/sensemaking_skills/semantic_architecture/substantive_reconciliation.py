@@ -17,7 +17,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-RESP_ID_RE = re.compile(r"\b(?:GDA|HIST|NLF)-\d{3}\b")
+RESP_ID_RE = re.compile(r"\b[A-Z][A-Z0-9]*-\d{3}\b")
 ACTIVE_STATEMENT_RE = re.compile(r"^- Statement:\s*(.+)$", re.MULTILINE)
 LESSON_STATUS_RE = re.compile(r"^- \*\*Status:\*\*\s*`([^`]+)`", re.MULTILINE)
 EXPIRED_STATES = frozenset({"fulfilled", "retired"})
@@ -55,6 +55,9 @@ def check_substantive_reconciliation(
     resp_by_id: dict[str, dict[str, Any]] = {
         r["id"]: r for r in reg_data.get("responsibilities", []) if isinstance(r, dict) and "id" in r
     }
+    trans_ids: set[str] = {
+        t["id"] for t in reg_data.get("transitions", []) if isinstance(t, dict) and "id" in t
+    }
 
     findings: list[dict[str, str]] = []
 
@@ -69,6 +72,8 @@ def check_substantive_reconciliation(
             continue
         statement = _extract_first_statement(path)
         for rid in sorted(set(RESP_ID_RE.findall(statement))):
+            if rid in trans_ids:
+                continue
             if rid not in resp_by_id:
                 findings.append({
                     "kind": "orphaned_responsibility_id",
@@ -99,7 +104,7 @@ def check_substantive_reconciliation(
         k_text = knowledge_path.read_text(encoding="utf-8")
         knowledge_summary["lesson_statuses"] = LESSON_STATUS_RE.findall(k_text)
         for rid in sorted(set(RESP_ID_RE.findall(k_text))):
-            if rid not in resp_by_id:
+            if rid not in resp_by_id and rid not in trans_ids:
                 findings.append({
                     "kind": "orphaned_responsibility_id",
                     "surface": "developmental-knowledge",
