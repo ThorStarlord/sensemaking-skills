@@ -1,0 +1,46 @@
+# Living Developmental Knowledge
+
+*What we have learned through developing `sensemaking-skills` that a subsequent agent needs to understand in order to develop it intelligently.*
+
+This is a **low-churn causal-lesson log**, not a status tracker or changelog:
+- **Living Development Brief** (`docs/development-brief.md`) answers *where are we now?*
+- **Responsibility Register** (`docs/developmental-responsibilities.md`) answers *what have we committed to accomplishing?*
+- **Living Developmental Knowledge** (this file) answers *what causal understanding have we earned, and what does it newly enable?*
+
+Update this file **only** when actual construction, review, or external use produces a durable causal lesson that changes how future work should be designed.
+
+---
+
+## Lesson 1 — Independent adoption requires continuity throughout use, not just cold-start initialization
+
+- **Prior understanding:** Cold-start schema friction (hand-authoring a 15-field JSON Responsibility Register and `docs/development-brief.md`) was treated as the primary immediate obstacle to uncoached adoption (`GDA-014`, `TR-025`).
+- **Observed surprise:** In the self-targeted 2-cycle trace (`exp/self-nested-feedback-trace`, PR #1465), `semantic continuity-init` succeeded in under 1 second, yet the uncoached agent immediately stalled on its first post-init update with `transition missing required fields`, forcing source inspection and hand-edited JSON (`TR-026`).
+- **Causal explanation:** Exposing an accessible creation command while leaving ordinary maintenance dependent on internal schema knowledge creates an adoption cliff *one step later*—causing agents to abandon persistent artifacts for plain Markdown notes.
+- **Product consequence & newly enabled possibility:** Shipped schema-validated, fail-closed `semantic responsibility-add` and `semantic responsibility-transition` (PR #1466). Now a fresh agent can complete init → add → transition → impact without reading internal schemas, enabling a true uncoached multi-cycle adoption test.
+- **Transferable insight:** Any persistent developmental artifact creates an adoption burden if its *maintenance* operations are substantially less accessible than its *creation* operation.
+- **Open question:** Can an uncoached fresh agent on an unfamiliar repository now discover and use `continuity-init` + `responsibility-transition` across multiple cycles without coaching?
+- **Related records:** `GDA-014`, `TR-025`, `TR-026`, `docs/normal-use/2026-12-23-self-nested-feedback-deep-trace.md`.
+
+---
+
+## Lesson 2 — Ordinary practice is a strong, leaner rival; Sensemaking continuity must stay lightweight and opt-in
+
+- **Prior understanding:** Structured continuity and backward feedback tracing were expected to outperform ordinary Markdown notes across most multi-cycle engineering tasks.
+- **Observed surprise:** Across three paired external trials (`ThorStarlord/ohmygame` × 2, `ThorStarlord/deepseek-harness` × 1; PRs #1460, #1461, #1463), Ordinary Practice tied Sensemaking functionally on both OhMyGame trials—even avoiding the sunk-cost trap in the contradiction-and-pivot trial while retiring obsolete Cycle 1 code more aggressively and wiring live UI with a ~4x smaller diff. Sensemaking's clearest advantages were lower tool-call counts on DeepSeek Harness (~34 vs ~46) and OhMyGame Pivot (~40 vs ~47), explicit falsification/rival continuity, and concrete cross-project pattern transfer (OhMyGame compatibility-safe checkpoint + offline recovery → DeepSeek Harness `continuity.py`, PR #99).
+- **Causal explanation:** On well-structured repositories with clear `AGENTS.md` rules, a capable coding agent already handles local coding and direct contradiction-pivoting well. Extra continuity structure only earns its upkeep when it preserves *cross-cycle falsification conditions*, *displaced rivals*, or *cross-project causal mechanisms* that would otherwise be lost across broken contexts.
+- **Product consequence & newly enabled possibility:** Keeps Sensemaking continuity strictly **opt-in and lightweight**, and shifts our primary differentiator from *adaptive error correction* to **generative developmental continuity** (combining accumulated accomplishments and lessons to originate capabilities that weren't visible at the start).
+- **Transferable insight:** Do not build mandatory continuity ceremony for settled, local work; reserve structured developmental memory for multi-cycle uncertainty, cross-project transfer, and generative synthesis.
+- **Open question:** Under equivalent information, do preserved causal lessons (like this file) enable a fresh agent to originate a materially better next capability than concise ordinary notes?
+- **Related records:** `GDA-004`, `GDA-005`, `GDA-011`, `GDA-013`, `docs/normal-use/2026-12-23-rc5-qualification-dossier.md`.
+
+---
+
+## Lesson 3 — Strategic selections expire by successful completion, not only by falsification
+
+- **Prior understanding:** Hash-based freshness checks (`development_brief.py`) and contradiction-driven backward tracing were treated as sufficient to keep outer-loop representations aligned with current development.
+- **Observed surprise:** By commit `3b0cae0`, `development_brief.py` exited `0` (all file hashes matched), yet the active Stage 5 Forward Roadmap (`stage:088e38578f18be253b5d4500`) and Adaptive Stage Selection (`adaptive:22c82942abbcdcc2b8faabb3`) still instructed agents to build Increments 3 and 4 (`P1 #11–#15`), which had already been built, tested, and superseded by external trials and RC5 pre-freeze qualification.
+- **Causal explanation:** Representational synchronization (matching hashes) is not substantive developmental convergence. Because we updated the lighter `development-brief.md` and Responsibility Register after successful PRs without triggering Steward supersession on the Forward/Adaptive records, *success* silently obsoleted the active strategy.
+- **Product consequence & newly enabled possibility:** Added explicit **expiration by successful completion** to the Inner-to-outer return bridge review (`focused-review-methods.md`) and aligned `developmental-feedback.md` across all five inner-to-outer return paths (Clean Completion, Generative Discovery, Realization Friction, Contradiction, External Blockage).
+- **Transferable insight:** After a consequential inner-loop *success*, always check whether the governing roadmap horizon or active selection has been fulfilled and needs superseding—not just when something fails.
+- **Open question:** How can Steward supersession of Stage 5 / Adaptive Selection be made lightweight enough that agents don't skip it during fast PR cycles?
+- **Related records:** `stage:088e38578f18be253b5d4500`, `adaptive:22c82942abbcdcc2b8faabb3`, `skills/development-strategy-review/references/focused-review-methods.md`.

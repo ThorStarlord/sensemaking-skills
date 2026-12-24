@@ -171,9 +171,11 @@ outer-loop state is affected.
    and linked continuity records (`stage:*`, `adaptive:*`, `intent:*`). Do not
    rely on memory or fingerprints alone.
 3. **Audit the upstream decision (both directions).** Check whether the outer
-   loop neither **under-reacted** (patching around a broken upstream premise or
-   forgetting to advance/unblock responsibilities) nor **over-reacted** (false
-   reopening of a sound Forward stage when the defect was purely local).
+   loop neither **under-reacted** (patching around a broken upstream premise,
+   forgetting to advance/unblock responsibilities, or leaving an active
+   Adaptive Selection or Forward Horizon stale after **expiration by successful
+   completion**) nor **over-reacted** (false reopening of a sound Forward stage
+   when the defect was purely local).
 4. **Check for positive surprise and displaced rivals.** Ask whether a clean
    completion unlocked a higher-value next move, whether a generative discovery
    should be captured for another target, or whether a falsified premise
