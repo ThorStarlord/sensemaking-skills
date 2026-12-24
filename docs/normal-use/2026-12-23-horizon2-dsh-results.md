@@ -29,3 +29,9 @@
 - Token telemetry was unavailable (tool calls are agent-reported).
 - Verification was targeted `pytest` suites in `python/sdk/tests/`; live DSH daemon/web runtime was not started.
 - Arm A received the OhMyGame transfer pattern explicitly in its protocol prompt; fully uncoached cold-start adoption without protocol prompts remains open for `GDA-014`.
+
+## 4. Methodological Postmortem (OhMyGame + DeepSeek Harness)
+Both Horizon 2 trials had two structural design limits that future evaluations must correct:
+1. **Pre-scoped feature instead of an open beneficiary outcome:** Framing the prompt around "resilient pause/resume across interruptions" pre-selected the solution space (checkpointing/resumption) and bypassed genuine Forward discovery.
+2. **Additive Cycle 2 instead of a contradictory reality signal:** Asking Cycle 2 to "also recover renamed/deleted references" tested additive feature construction rather than the **backward nested feedback loop**. Neither trial injected a contrary signal that invalidated a Cycle 1 premise or forced an upstream pivot (Design, Architecture, or Roadmap). Future trials testing the nested feedback loop must start from an open beneficiary outcome and deliver a real contradictory signal in Cycle 2.
+

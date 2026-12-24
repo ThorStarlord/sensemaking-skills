@@ -7,17 +7,17 @@ Working assessment. No new authority.
 
 **Governing intent and limits.** Preserve ADR 0038 and the integrated Skills plus typed semantic store commitment. Follow the owner-approved December 23 D/C/D direction: layered living documentation, independent creative and software evidence tracks, a first-class Living Developmental Responsibility Register, and honest multi-repository empirical evaluation.
 
-**Previously expected.** Horizon 2 Repo #1 (OhMyGame) completed with a functional tie (~48 vs ~41 calls), leaving cross-project transfer (GDA-013) and a second independent repository (GDA-014, HIST-002) open.
+**Previously expected.** Horizon 2 trials on OhMyGame (PR #1460) and DeepSeek Harness (PR #1461) completed two cycles each, but a postmortem revealed that both used a pre-scoped feature prompt and an additive Cycle 2 request rather than testing a true upstream contradiction-and-pivot.
 
-**Evidence and limits.** Completed Horizon 2 Repo #2 two-cycle trial on ThorStarlord/deepseek-harness (db0821af, docs/normal-use/2026-12-23-horizon2-dsh-results.md): Arm A (exp/h2-dsh-sensemaking, d24ed2ed, 95/95 pytest, ~34 calls, 1128 lines) transferred the OhMyGame compatibility-safe checkpoint and offline recovery pattern into DSH's Python SDK (continuity.py), while Arm B (exp/h2-dsh-ordinary, 4e99e561, 96/96 pytest, ~46 calls, 931 lines) delivered live session/wait RPC and runtime retry recovery. Advanced GDA-004, GDA-005, GDA-011 to evaluated and GDA-013, GDA-014 to exercised.
+**Evidence and limits.** Recorded the methodological postmortem in docs/normal-use/2026-12-23-horizon2-dsh-results.md and added an explicit multi-cycle evaluation rule to skills/using-sensemaking/references/developmental-feedback.md: do not confuse a pre-scoped feature with an open beneficiary outcome, or an additive Cycle 2 request with a contradictory reality signal.
 
-**What changed and why.** Completed Horizon 2 across two independent external repositories (OhMyGame and DeepSeek Harness) with concrete cross-project transfer observed on DSH and honest economy reporting across both. Kept GDA-012 independently blocked on author access.
+**What changed and why.** Preserved the methodological lesson so future nested-feedback evaluations start from an open beneficiary outcome and inject a real contradictory signal in Cycle 2 that forces backward tracing and strategic pivoting. Kept GDA-012 independently blocked on author access.
 
-**Alternative and reopening condition.** Claiming universal Sensemaking superiority was rejected because OhMyGame tied and Arm B on DSH delivered complementary live RPC recovery; keep Sensemaking continuity lightweight and opt-in.
+**Alternative and reopening condition.** Treating the OhMyGame and DSH trials as sufficient proof of the nested feedback loop was rejected because neither invalidated a Cycle 1 premise.
 
-**Next use and recovery.** Decide whether to adopt any experimental slice on OhMyGame or DeepSeek Harness, and prepare 1.0 RC5 freeze/qualification (HIST-002) when ready.
+**Next use and recovery.** Draft and review a genuine open-outcome plus contradiction-and-pivot test protocol before running the next external trial.
 
-**Prediction, comparison and reversal.** Verify pytest (test_responsibility_register.py, test_development_brief.py), ruff check, development_brief (EXIT=0) and responsibility-render --check (EXIT=0) all pass.
+**Prediction, comparison and reversal.** Verify pytest (test_responsibility_register.py, test_development_brief.py), development_brief (EXIT=0) and responsibility-render --check (EXIT=0) all pass.
 
 ### Recheck before continuing
 
@@ -31,11 +31,11 @@ Working assessment. No new authority.
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
-- [docs/normal-use/2026-12-23-horizon2-dsh-protocol.md](normal-use/2026-12-23-horizon2-dsh-protocol.md) <!-- sha256 c6939b9c1f3f7ed938d0e2c9afcf71449bfad009fb683d48c47d45a9ebea9bec -->
-- [docs/normal-use/2026-12-23-horizon2-dsh-results.md](normal-use/2026-12-23-horizon2-dsh-results.md) <!-- sha256 11e61337185b8480e9eee24fb97302a652a49b2d83a20aa767be6a6352c85caf -->
+- [docs/normal-use/2026-12-23-horizon2-dsh-results.md](normal-use/2026-12-23-horizon2-dsh-results.md) <!-- sha256 1ad404b9ed31f06fdce94eba539f1aa1d48cc76c0a1188d98ce2a4a4838db29d -->
 - [docs/normal-use/2026-12-23-horizon2-ohmygame-results.md](normal-use/2026-12-23-horizon2-ohmygame-results.md) <!-- sha256 3bea883fc6ce6b5991bd51145534fd05bc16c48693a135939c123594039b8938 -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 69bfabb13181002824dbdf69384f269ed22dd91f1f0d5529573428382340bab3 -->
-<!-- evidence-index f227c285d4788af956372fafe2280fed1302af43e12e9dc1aa031d35d027ae43 -->
+- [skills/using-sensemaking/references/developmental-feedback.md](../skills/using-sensemaking/references/developmental-feedback.md) <!-- sha256 fa81b3be287846c4ddd6915f563959dfd95c3cd71501191f013f054ab7742517 -->
+<!-- evidence-index 55e1311ebfdc2f43103c65967bd7fbb8e7d87a04d0284adc698db4c90fda6fe2 -->
 <!-- /sensemaking:continuation -->
 
 ## Current decision • from a result to a new creation
