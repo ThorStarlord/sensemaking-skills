@@ -2874,6 +2874,31 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)
 
+    @semantic_group.command(name="continuity-reconcile-check")
+    @click.option(
+        "--repo",
+        "repo_dir",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        default=Path("."),
+        show_default=True,
+        help="Repository root directory to check",
+    )
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_continuity_reconcile_check(repo_dir: Path, output_json: bool) -> None:
+        """Check substantive reconciliation across Forward, Adaptive, Register, and Living Knowledge."""
+        from .semantic_architecture.substantive_reconciliation import (
+            check_substantive_reconciliation,
+        )
+
+        try:
+            payload = check_substantive_reconciliation(repo_dir)
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+        if not payload["clean"]:
+            raise SystemExit(1)
+
+
 
 
 

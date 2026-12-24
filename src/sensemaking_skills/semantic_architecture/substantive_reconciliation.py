@@ -1,0 +1,128 @@
+"""Read-only substantive reconciliation check across continuity surfaces (Wave 2: P0 #7-#8).
+
+Detects semantic/substantive drift that file-hash checks miss, such as:
+- Active Adaptive Selection or Forward Roadmap targeting already fulfilled/retired responsibilities
+  (expiration by successful completion).
+- Orphaned responsibility IDs referenced in active selections or Living Developmental Knowledge.
+- Missing linkage between docs/development-brief.md and docs/developmental-knowledge.md.
+
+This check is a read-only mechanical aid; it never mutates files, infers authority,
+or establishes semantic truth.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+RESP_ID_RE = re.compile(r"\b(?:GDA|HIST|NLF)-\d{3}\b")
+ACTIVE_STATEMENT_RE = re.compile(r"^- Statement:\s*(.+)$", re.MULTILINE)
+LESSON_STATUS_RE = re.compile(r"^- \*\*Status:\*\*\s*`([^`]+)`", re.MULTILINE)
+EXPIRED_STATES = frozenset({"fulfilled", "retired"})
+
+
+def _extract_first_statement(path: Path) -> str:
+    if not path.exists():
+        return ""
+    text = path.read_text(encoding="utf-8")
+    match = ACTIVE_STATEMENT_RE.search(text)
+    return match.group(1).strip() if match else ""
+
+
+def check_substantive_reconciliation(
+    repo_root: Path,
+    *,
+    register_rel: str = ".sensemaking/register/developmental-responsibilities.json",
+    adaptive_rel: str = "docs/adaptive-stage-selection.md",
+    roadmap_rel: str = "docs/forward/development-roadmap.md",
+    brief_rel: str = "docs/development-brief.md",
+    knowledge_rel: str = "docs/developmental-knowledge.md",
+) -> dict[str, Any]:
+    """Run read-only substantive reconciliation checks across all continuity surfaces."""
+    root = repo_root.resolve()
+    register_path = root / register_rel
+    adaptive_path = root / adaptive_rel
+    roadmap_path = root / roadmap_rel
+    brief_path = root / brief_rel
+    knowledge_path = root / knowledge_rel
+
+    if not register_path.exists():
+        raise ValueError(f"Responsibility Register not found: {register_path}")
+
+    reg_data = json.loads(register_path.read_text(encoding="utf-8"))
+    resp_by_id: dict[str, dict[str, Any]] = {
+        r["id"]: r for r in reg_data.get("responsibilities", []) if isinstance(r, dict) and "id" in r
+    }
+
+    findings: list[dict[str, str]] = []
+
+    # 1. Check active Adaptive Selection & Forward Roadmap statements against register states
+    for label, path in (("adaptive-stage-selection", adaptive_path), ("development-roadmap", roadmap_path)):
+        if not path.exists():
+            findings.append({
+                "kind": "missing_surface",
+                "surface": label,
+                "message": f"Expected continuity projection not found: {path.relative_to(root)}",
+            })
+            continue
+        statement = _extract_first_statement(path)
+        for rid in sorted(set(RESP_ID_RE.findall(statement))):
+            if rid not in resp_by_id:
+                findings.append({
+                    "kind": "orphaned_responsibility_id",
+                    "surface": label,
+                    "responsibility_id": rid,
+                    "message": f"Active {label} statement references unknown responsibility ID {rid}.",
+                })
+            else:
+                state = resp_by_id[rid].get("lifecycle_state", "")
+                if state in EXPIRED_STATES:
+                    findings.append({
+                        "kind": "expiration_by_success",
+                        "surface": label,
+                        "responsibility_id": rid,
+                        "lifecycle_state": state,
+                        "message": (
+                            f"Active {label} statement still targets {rid}, which is already '{state}' "
+                            f"in the Responsibility Register (possible expiration by successful completion)."
+                        ),
+                    })
+
+    # 2. Check Living Developmental Knowledge presence, statuses, and orphaned IDs
+    knowledge_summary: dict[str, Any] = {
+        "exists": knowledge_path.exists(),
+        "lesson_statuses": [],
+    }
+    if knowledge_path.exists():
+        k_text = knowledge_path.read_text(encoding="utf-8")
+        knowledge_summary["lesson_statuses"] = LESSON_STATUS_RE.findall(k_text)
+        for rid in sorted(set(RESP_ID_RE.findall(k_text))):
+            if rid not in resp_by_id:
+                findings.append({
+                    "kind": "orphaned_responsibility_id",
+                    "surface": "developmental-knowledge",
+                    "responsibility_id": rid,
+                    "message": f"Living Developmental Knowledge references unknown responsibility ID {rid}.",
+                })
+        # Check that development-brief.md links to docs/developmental-knowledge.md
+        if brief_path.exists():
+            brief_text = brief_path.read_text(encoding="utf-8")
+            if "developmental-knowledge.md" not in brief_text:
+                findings.append({
+                    "kind": "unlinked_developmental_knowledge",
+                    "surface": "development-brief",
+                    "message": "docs/development-brief.md does not link to docs/developmental-knowledge.md.",
+                })
+
+    return {
+        "code": "SEMANTIC_SUBSTANTIVE_RECONCILIATION_CHECKED",
+        "repo_root": str(root),
+        "responsibility_count": len(resp_by_id),
+        "knowledge_summary": knowledge_summary,
+        "findings": findings,
+        "clean": len(findings) == 0,
+        "action_authorized": False,
+        "semantic_truth_established": False,
+    }
