@@ -143,6 +143,49 @@ Object: an observable intellectual procedure and its result. Read the original m
 
 Example: an agent omits an existing requirement even after its source was delivered. Check whether the output supports a specific omission; do not infer that length caused it or assume more instructions solve it. A separate bounded review can mitigate the consequence while leaving causality open.
 
+## Inner-to-outer return bridge review
+
+Object: the **bridge** between a completed inner-loop increment (build, test,
+review, or bounded probe) and the outer loop (living understanding,
+Responsibility Register, and Forward stages). A PR or local task can pass
+ordinary code and claim review while silently dropping, distorting, or
+rubber-stamping its return to the outer loop. Use this method selectively on
+multi-cycle or consequential work; skip it for routine local fixes where no
+outer-loop state is affected.
+
+1. **Classify the return honestly.** Identify which of the five inner-to-outer
+   return types actually occurred (more than one may apply):
+   - **Clean completion (success return):** the increment succeeded and changed
+     what now exists in the repository;
+   - **Generative discovery (positive surprise):** construction revealed a new
+     capability, mechanism, or transferable pattern not visible top-down;
+   - **Realization friction (partial fit):** tests pass, but actual use or
+     exercise exposed a missing half or ergonomic bottleneck;
+   - **Contradiction / falsification (negative surprise):** reality disproved
+     an upstream design, architecture, or product assumption;
+   - **External blockage (stop boundary):** progress hit a genuine missing
+     authority, access, or external dependency.
+2. **Trace outer-loop impact.** When a Responsibility Register is present, run
+   read-only `sensemaking-skills semantic responsibility-impact --id <ID> --json`
+   to inspect upstream dependencies, downstream dependents, `reconsideration_conditions`,
+   and linked continuity records (`stage:*`, `adaptive:*`, `intent:*`). Do not
+   rely on memory or fingerprints alone.
+3. **Audit the upstream decision (both directions).** Check whether the outer
+   loop neither **under-reacted** (patching around a broken upstream premise or
+   forgetting to advance/unblock responsibilities) nor **over-reacted** (false
+   reopening of a sound Forward stage when the defect was purely local).
+4. **Check for positive surprise and displaced rivals.** Ask whether a clean
+   completion unlocked a higher-value next move, whether a generative discovery
+   should be captured for another target, or whether a falsified premise
+   reopens a previously displaced rival. Do not manufacture an opportunity or
+   reopening where none exists.
+5. **Reconcile the bridge.** Confirm that the resulting register transition,
+   living brief, or Forward stage proposal matches the actual evidence and
+   preserves authority ceilings (zero fabricated authority; read-only runs
+   return proposed transitions inline). Return a crisp judgment: `retain` the
+   outer-loop update, `revise` the bridge/routing, or `reopen` a named upstream
+   stage or responsibility.
+
 ## Combining methods
 
 For a broad review, first perform the compact core, then deepen only where the object demands it. A roadmap may need trajectory plus strategy review; a closure claim may need work-output plus trajectory review. Use the shared sources, retain the distinct judgments, and reconcile disagreements in one constructive result. A narrow request may use only one section. When using focused contexts, identify checked and unchecked scope and preserve original source locators. The host may supply a fresh actor if available; do not treat a new role label as independence.
