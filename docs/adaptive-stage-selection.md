@@ -16,79 +16,82 @@ the rendering does not include its own enclosing commit ID.
 
 ### next-warranted-responsibility
 
-- Record: `adaptive:4fb23069aa6cd10dcbf0c209`
+- Record: `adaptive:22c82942abbcdcc2b8faabb3`
 - Disposition: **execute**; target: **construction**; standing: **selected**
-- Statement: Implement the initial Living Developmental Responsibility Register slice (P0 \#1-\#7: audit, typed schema, lifecycle transitions, GDA-001 through GDA-015 import, and deterministic Markdown projections) while keeping the Auteur creative receiving check independently gated on author access.
+- Statement: Proceed to Increment 3 (Build Loop and Development Strategy Review integration, P1 \#11-\#12) followed by Increment 4 (lifecycle transitions and continuation exercise, P1 \#14-\#15) on the unified three-surface architecture, while keeping GDA-012 independently gated on author access.
 - Alternative: none
-- Consumes: stage:9099744ca2fa20ac4e903a7e, stage:67f247429e70360e619b2cbd, stage:8f05224c49d48db4e0167483, stage:f6f9d383846a5efdbab900c4, stage:a905ecad3f9ce1187f30b7c2, stage:a50f6437bbf34bb59265fcb8, stage:31eaf0278a0bc14eacde3535, stage:2d6c103da90b96e2b5bc30b1, stage:063ba88782676739fc9fd690, stage:6ef176b16601d0f8baa749eb, stage:5b45dbe3cd43cae48b0749f3, stage:b867bb8867912cd1b9a92c02, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:f0cc2d4bdfcb841ff2fbd808, stage:78132c3cf9c81eda05775186, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
-- Reconsider when: Audit reveals existing developmental\_state projections already cover all register requirements without new code, or authorized Auteur author access becomes immediately available and takes priority.
-- Previous: adaptive:3b9428bf2978844ad46e0e6e
+- Consumes: stage:088e38578f18be253b5d4500, stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4, stage:0b8d9a6d60151a0503fd633f, stage:6ec5da1d345379bab9c529f9, stage:64724622cc06e4210591cfad, stage:a1b394174115bb16a07a634c, stage:2a08c5e0c34a1f86e645740d, stage:94693ba49330f1078fbe389f, stage:7dbe3e618ef11f092eed442d, stage:d0698bff1071514138e912e9, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:96f915f916fc84a73b1d5b43, stage:24b357ea99c2c717c9f664af, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
+- Reconsider when: P1 \#15 continuation evaluation shows ordinary concise notes suffice at lower cost, or authorized Auteur author access becomes immediately available and takes priority.
+- Previous: adaptive:4fb23069aa6cd10dcbf0c209
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-23-owner-decisions.md` line 9, immutable file at target revision
-    (SHA-256: `ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67`)
-    — Owner authorized finishing and reconciling PR \#1450 (Steward reconciliation of active Forward records, regenerated projections, and fresh-context review) and starting implementation of the Living Developmental Responsibility Register (P0 \#1+).
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 7, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — PR \#1453 unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/, and docs/development-brief.md) under development\_brief.py so one read-only entry check catches drift across all three surfaces without introducing a fourth store.
 
 #### Adaptive Assessment & Stage-Routing Brief
 
 **1. Reality and hard-gains health check**
 
-- Verdict: Mixed - some cycles compound, others pile on local or throwaway work.
-- Evidence: PR \#1450 added layered brief and register guidance but had not yet reconciled typed Forward records or implemented executable register support.
-- Evidence: Existing continuity\_v1 projections pass local checks (19/19 tests pass) but do not yet track GDA-001 through GDA-015 commitments.
+- Verdict: Compounding - recent cycles build toward product completion.
+- Evidence: PR \#1453 unified development\_brief.py across all three surfaces and cleared BRIEF\_EXIT=1 with all 8 CI checks green.
+- Evidence: Stages 3, 4 and 5 are now reconciled to the actual three-surface architecture rather than Auteur-era placeholders.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): Existing continuity\_v1 and projection tests pass (19 passed); register implementation not yet written.
-- Real user, beneficiary or external-evaluator outcome data: Zero human author outcome observations on Auteur; software-track register adoption awaits initial build and fresh-agent continuation exercise.
+- Code and unit-test verification (not outcome evidence): All 8 CI checks pass on main (06f70a3); 22 register and brief tests pass locally.
+- Real user, beneficiary or external-evaluator outcome data: Zero human author outcome observations on GDA-012; software-track continuation evaluation (P1 \#15) is next.
 - WARNING: zero real user or outcome observations across recent build cycles. Passing tests do not show that the product works for anyone.
 
 **3. Upstream assumption and reconsider_when audit**
 
-- `stage:9099744ca2fa20ac4e903a7e` (upstream assumption): **unverified** - Dec 23 D/C/D independent-tracks roadmap is newly reconciled; software-track register implementation and fresh-agent continuation have not yet been exercised.
-- `stage:67f247429e70360e619b2cbd` (upstream assumption): **held** - The served application exposed the handoff boundary. No separate runtime was needed.
-- `stage:8f05224c49d48db4e0167483` (upstream assumption): **held** - Ordinary practice recovered reversals and offered the stronger local fallback. Richer support still needs a demonstrated gain.
+- `stage:088e38578f18be253b5d4500` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
+- `stage:11c85485d166897a789baeb2` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
+- `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
 - `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both successors extended prior work. Independent author benefit remains unverified.
-- `stage:a905ecad3f9ce1187f30b7c2` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
-- `stage:a50f6437bbf34bb59265fcb8` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
-- `stage:31eaf0278a0bc14eacde3535` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
-- `stage:2d6c103da90b96e2b5bc30b1` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
-- `stage:063ba88782676739fc9fd690` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
-- `stage:6ef176b16601d0f8baa749eb` (revisit trigger): **held** - Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.
-- `stage:5b45dbe3cd43cae48b0749f3` (revisit trigger): **unverified** - The CLI was available. Its relative cost on small targets remains unknown.
-- `stage:b867bb8867912cd1b9a92c02` (revisit trigger): **held** - Separate experimental checkouts do not establish a requirement for separate stage stores.
+- `stage:0b8d9a6d60151a0503fd633f` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
+- `stage:6ec5da1d345379bab9c529f9` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
+- `stage:64724622cc06e4210591cfad` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
+- `stage:a1b394174115bb16a07a634c` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
+- `stage:2a08c5e0c34a1f86e645740d` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
+- `stage:94693ba49330f1078fbe389f` (revisit trigger): **held** - Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.
+- `stage:7dbe3e618ef11f092eed442d` (revisit trigger): **unverified** - The CLI was available. Its relative cost on small targets remains unknown.
+- `stage:d0698bff1071514138e912e9` (revisit trigger): **held** - Separate experimental checkouts do not establish a requirement for separate stage stores.
 - `stage:1a952acafa391b9cce67dbae` (revisit trigger): **held** - The creative activity remains a test of software development in Auteur.
 - `stage:62eba93665cb6872571337cb` (revisit trigger): **unverified** - Neither comparison observed independent adoption of the store alone.
 - `stage:12e2a304571ff2938bf146ae` (revisit trigger): **unverified** - A detailed brief was commissioned alongside agent work. Owner use frequency is unknown.
 - `stage:ecd01a893e5b41da9ebdb350` (revisit trigger): **unverified** - The comparison bundled method and record access. Their separate effects on adoption remain unknown.
-- `stage:f0cc2d4bdfcb841ff2fbd808` (revisit trigger): **held** - The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.
-- `stage:78132c3cf9c81eda05775186` (revisit trigger): **held** - The second agents inherited work from a previous cycle, making continuity material.
+- `stage:96f915f916fc84a73b1d5b43` (revisit trigger): **held** - The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.
+- `stage:24b357ea99c2c717c9f664af` (revisit trigger): **held** - The second agents inherited work from a previous cycle, making continuity material.
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> construction** - Build the initial Living Developmental Responsibility Register slice (P0 \#1-\#7) on the software track.
-  - Fit with owner intent: Matches Dec 23 D/C/D and Scope B authorization.
-  - Fit with the Product Definition: Extends the typed semantic store and deterministic Markdown projections.
-  - Verified codebase prerequisites and risks: Audited continuity.py and continuity\_projection.py; Python CLI and pytest environment verified.
-  - Why it wins: Unblocks software progress immediately while preserving the creative receiving gate.
-- **Alternative 2: reconsider-alternative -> development-roadmap** - Wait for authorized Auteur author access before advancing software work.
-  - Fit with owner intent: Preserves the creative gate but contradicts the Dec 23 independent-tracks commitment.
-  - Fit with the Product Definition: Leaves the semantic store unexercised on the new 15-responsibility program.
-  - Verified codebase prerequisites and risks: Author access is currently unavailable.
-  - Why it lost: Loses because it stalls authorized software work unnecessarily.
+- **#1 selected: execute -> construction** - Integrate Build Loop and Development Strategy Review (P1 \#11-\#12), then run lifecycle and continuation exercises (P1 \#14-\#15).
+  - Fit with owner intent: Matches owner's first-class register decision and 4-increment plan.
+  - Fit with the Product Definition: Connects real construction and review to the unified 3-surface entry.
+  - Verified codebase prerequisites and risks: PR \#1453 merged with green CI and BRIEF\_EXIT=0.
+  - Why it wins: Wins by closing the loop between building, reviewing and empirical continuation evaluation.
+- **Alternative 2: reconsider-alternative -> development-roadmap** - Pause software P1 work and wait for authorized Auteur author access for GDA-012.
+  - Fit with owner intent: Contradicts the December 23 independent-tracks decision.
+  - Fit with the Product Definition: Leaves the newly unified three-surface architecture unexercised.
+  - Verified codebase prerequisites and risks: Author access remains unavailable.
+  - Why it lost: Loses because it stalls authorized software progress unnecessarily.
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: Register implementation duplicates continuity\_v1 without clear value, fails deterministic projection checks, or requires unrequested schema migration of existing packs.
-- Then: Stop, keep existing continuity\_v1 packs untouched, and simplify the register to the smallest deterministic projection that preserves GDA-001 through GDA-015.
+- Stop when: P1 \#15 continuation evaluation shows ordinary concise notes match the three-surface entry at lower effort, or projections drift again without detection.
+- Then: Simplify the register surface or tighten the unified brief check before adding any further integration machinery.
 
 ## Selection inputs
 
 ### Active Forward stages
 
 - **product-definition** `stage:f6f9d383846a5efdbab900c4`: Sustain development across agents through integrated repository understanding, portable reasoning practices and optional local tools. An adviser alone answers why a rule exists. The partner must also know when a successor can safely act on it.
-- **product-design** `stage:8f05224c49d48db4e0167483`: Resume from the current request. Start with the ordinary note and compare a richer handoff when the next consumer can reject apparently usable work. A workshop comparing rivals is an intervention within continuation.
-- **product-architecture** `stage:67f247429e70360e619b2cbd`: The controller routes the question to its existing specialist. The product's native consumer judges domain suitability. Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
-- **development-roadmap** `stage:9099744ca2fa20ac4e903a7e`: Separate independent creative and software evidence tracks: keep the Auteur creative-continuity receiving gate open for artistic claims while building the ontology-aware Living Developmental Responsibility Register (GDA-001 through GDA-015) on the software track.
+- **product-design** `stage:707f23b5ebadeb8565f08c5f`: Provide a unified three-surface entry and handoff experience (living brief, typed continuity knowledge, and first-class Responsibility Register) so any returning agent immediately sees brief drift, active strategy and open/blocked commitments while preserving ordinary-note fallback.
+- **product-architecture** `stage:11c85485d166897a789baeb2`: Keep three minimal, non-overlapping continuity stores—.sensemaking/knowledge/ (continuity\_v1), .sensemaking/register/ (first-class Responsibility Register), and docs/development-brief.md—aligned by deterministic Markdown projections and one unified read-only handoff check in development\_brief.py, without introducing a fourth store or hidden controller.
+- **development-roadmap** `stage:088e38578f18be253b5d4500`: Consolidate the unified three-surface architecture (Build Loop and Development Strategy Review integration, P1 \#11-\#12) and exercise lifecycle transitions and continuation (P1 \#14-\#15) before expanding into additional machinery, while keeping GDA-012 independently gated on author access.
 
 ### Current developmental states
 
@@ -112,6 +115,8 @@ the rendering does not include its own enclosing commit ID.
 - `devstate:916049fe3ccbb920b1bdf5e1` — capability/reviewed at review: The product definition is established at this revision as the integrated system of portable Skills working together with the ontology-grounded typed semantic store and continuity projections, comprising two complementary competencies under the single public controller: the Forward Logical-Causal Skill Set and the Adaptive Stage-Selection Skill Set. A Skill-only or no-CLI mode is a graceful fallback. The Adaptive Stage-Selection Skill Set is now realized at the mechanism level, with adaptive\_selection records, an adaptive-context query and an adaptive-render projection; the first prospective exercise is recorded separately. No implementation qualification or beneficiary-benefit claim is made.
 - `devstate:e57e1a5b2963fc96a473795b` — adequacy/reviewed at review: Both agents matched the exchange and neither established Chapter usability. A changed request and a wrong Chapter exercise different obligations. Keep the cheap route for packet matching.
 - `devstate:0bc02c94ad3cba620c0c1165` — possibility/proposed at design: For each returned proposal, distinguish declared inputs from input records actually delivered. Let the recipient recover each missing record by exact ID at the same revision without promoting a draft.
+- `devstate:90594237f99898a15f9fd088` — architecture/reviewed at review: The three continuity stores (.sensemaking/knowledge/, .sensemaking/register/, docs/development-brief.md) are mechanically aligned under development\_brief.py with all 8 CI checks green on PR \#1453 (06f70a3), with no fourth store or hidden controller.
+- `devstate:2809160424203bb35f99bd99` — adequacy/reviewed at review: The unified three-surface entry design closes the observed success-without-outcome gap where register checks passed while docs/development-brief.md drifted (BRIEF\_EXIT=1). Fresh-agent continuation benefit over ordinary notes remains unverified until P1 \#15.
 - `devstate:9b9c167147b92ce93f15eaab` — architecture/verified at verification: The packaged specialist set now includes the Forward Stage 5 Development Strategy Review; setup-skills installs 70 Skills, including all five Forward stage owners, with explicit invocation and no automatic routing.
 - `devstate:0b71594829087319f02b7a2a` — evidence/reviewed at review: Fresh-context adversarial and architectural review of the Stage 2 divergent Product Definition candidates, the divergent development paths and the reasoned \#1 recommendation. Verdict: sound with findings. The candidates are genuinely distinct, none is materially better than the active definition, and Owner Confirmation is not required. Code prerequisites were confirmed. The producer remediated four findings: a mislabelled brief heading, Auteur evidence labelled as code verification, two unobservable reconsideration triggers, and an unchecked Skill count.
 
@@ -129,35 +134,35 @@ the rendering does not include its own enclosing commit ID.
 - `stage:62eba93665cb6872571337cb` — product-definition/deferred: Define the product as repository-knowledge infrastructure: the semantic CLI and typed store, offered to any agent framework as a library and command set. The Skills become optional examples rather than part of the product.
   - Targets: stage:f6f9d383846a5efdbab900c4
   - Reconsider when: External adopters use knowledge-build, queries and renders without installing the Skills, or another agent framework asks to embed the store.
-- `stage:f0cc2d4bdfcb841ff2fbd808` — product-design/deferred: Let the Adaptive Stage-Selection Skill Set replace the fixed Forward sequence and determine stage entry, order and reentry dynamically.
-  - Targets: stage:8f05224c49d48db4e0167483
+- `stage:96f915f916fc84a73b1d5b43` — product-design/deferred: Let the Adaptive Stage-Selection Skill Set replace the fixed Forward sequence and determine stage entry, order and reentry dynamically.
+  - Targets: stage:707f23b5ebadeb8565f08c5f
   - Reconsider when: An owner-confirmed commission cannot start at Owner Intent or needs to return to an earlier stage, and the fixed Forward sequence cannot represent that need.
-- `stage:78132c3cf9c81eda05775186` — product-design/deferred: For a one-off Forward commission, use direct source reading and a lightweight written recommendation without typed stage records, reserving typed continuity for results that must be reused across sessions.
-  - Targets: stage:8f05224c49d48db4e0167483
+- `stage:24b357ea99c2c717c9f664af` — product-design/deferred: For a one-off Forward commission, use direct source reading and a lightweight written recommendation without typed stage records, reserving typed continuity for results that must be reused across sessions.
+  - Targets: stage:707f23b5ebadeb8565f08c5f
   - Reconsider when: The owner commissions a Forward pass whose result is used once and does not need durable cross-session provenance.
-- `stage:5b45dbe3cd43cae48b0749f3` — product-architecture/deferred: Realize Forward stages with direct JSON/file evidence and source inspection, without the local SQLite index or CLI; projections remain optional derived helpers.
-  - Targets: stage:67f247429e70360e619b2cbd
+- `stage:7dbe3e618ef11f092eed442d` — product-architecture/deferred: Realize Forward stages with direct JSON/file evidence and source inspection, without the local SQLite index or CLI; projections remain optional derived helpers.
+  - Targets: stage:11c85485d166897a789baeb2
   - Reconsider when: A target cannot install the CLI or the index cost exceeds its benefit for a small repository.
-- `stage:b867bb8867912cd1b9a92c02` — product-architecture/rejected: Give each Forward stage its own independent store and controller instead of one shared typed continuity store under the single public controller.
-  - Targets: stage:67f247429e70360e619b2cbd
+- `stage:d0698bff1071514138e912e9` — product-architecture/rejected: Give each Forward stage its own independent store and controller instead of one shared typed continuity store under the single public controller.
+  - Targets: stage:11c85485d166897a789baeb2
   - Reconsider when: A target or tenant isolation boundary forbids a shared typed store or the single controller.
-- `stage:6ef176b16601d0f8baa749eb` — product-architecture/deferred: Add a separate workflow/routing runtime while keeping using-sensemaking as the public entrypoint; that runtime would execute and select stages automatically.
-  - Targets: stage:67f247429e70360e619b2cbd
+- `stage:94693ba49330f1078fbe389f` — product-architecture/deferred: Add a separate workflow/routing runtime while keeping using-sensemaking as the public entrypoint; that runtime would execute and select stages automatically.
+  - Targets: stage:11c85485d166897a789baeb2
   - Reconsider when: A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary.
-- `stage:31eaf0278a0bc14eacde3535` — development-roadmap/deferred: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
-  - Targets: stage:9099744ca2fa20ac4e903a7e
+- `stage:64724622cc06e4210591cfad` — development-roadmap/deferred: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
+  - Targets: stage:088e38578f18be253b5d4500
   - Reconsider when: When familiarity with both projects obscures whether a successor can work independently.
-- `stage:a50f6437bbf34bb59265fcb8` — development-roadmap/deferred: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
-  - Targets: stage:9099744ca2fa20ac4e903a7e
+- `stage:6ec5da1d345379bab9c529f9` — development-roadmap/deferred: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
+  - Targets: stage:088e38578f18be253b5d4500
   - Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
-- `stage:a905ecad3f9ce1187f30b7c2` — development-roadmap/deferred: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
-  - Targets: stage:9099744ca2fa20ac4e903a7e
+- `stage:0b8d9a6d60151a0503fd633f` — development-roadmap/deferred: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
+  - Targets: stage:088e38578f18be253b5d4500
   - Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
-- `stage:2d6c103da90b96e2b5bc30b1` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
-  - Targets: stage:9099744ca2fa20ac4e903a7e
+- `stage:a1b394174115bb16a07a634c` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
+  - Targets: stage:088e38578f18be253b5d4500
   - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
-- `stage:063ba88782676739fc9fd690` — development-roadmap/rejected: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
-  - Targets: stage:9099744ca2fa20ac4e903a7e
+- `stage:2a08c5e0c34a1f86e645740d` — development-roadmap/rejected: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
+  - Targets: stage:088e38578f18be253b5d4500
   - Reconsider when: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
 ### Pending owner questions
@@ -271,6 +276,20 @@ No indexed pending owner question.
   - `.sensemaking/evidence/2026-12-22-owner-decisions.md` line 9, immutable file at target revision
     (SHA-256: `eb6da4672cea15d45c11be58f7955e35a379dd448fb800cdb112fc9ab9ad7d51`)
     — Running the comparison needs a separate owner approval.
+
+### next-warranted-responsibility
+
+- Record: `adaptive:4fb23069aa6cd10dcbf0c209`
+- Disposition: **execute**; target: **construction**; standing: **selected**
+- Statement: Implement the initial Living Developmental Responsibility Register slice (P0 \#1-\#7: audit, typed schema, lifecycle transitions, GDA-001 through GDA-015 import, and deterministic Markdown projections) while keeping the Auteur creative receiving check independently gated on author access.
+- Alternative: none
+- Consumes: stage:9099744ca2fa20ac4e903a7e, stage:67f247429e70360e619b2cbd, stage:8f05224c49d48db4e0167483, stage:f6f9d383846a5efdbab900c4, stage:a905ecad3f9ce1187f30b7c2, stage:a50f6437bbf34bb59265fcb8, stage:31eaf0278a0bc14eacde3535, stage:2d6c103da90b96e2b5bc30b1, stage:063ba88782676739fc9fd690, stage:6ef176b16601d0f8baa749eb, stage:5b45dbe3cd43cae48b0749f3, stage:b867bb8867912cd1b9a92c02, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:f0cc2d4bdfcb841ff2fbd808, stage:78132c3cf9c81eda05775186, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
+- Reconsider when: Audit reveals existing developmental\_state projections already cover all register requirements without new code, or authorized Auteur author access becomes immediately available and takes priority.
+- Previous: adaptive:3b9428bf2978844ad46e0e6e
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-23-owner-decisions.md` line 9, immutable file at target revision
+    (SHA-256: `ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67`)
+    — Owner authorized finishing and reconciling PR \#1450 (Steward reconciliation of active Forward records, regenerated projections, and fresh-context review) and starting implementation of the Living Developmental Responsibility Register (P0 \#1+).
 
 ### next-warranted-responsibility
 

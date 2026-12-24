@@ -5,31 +5,31 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Preserve ADR 0038 and the integrated Skills plus typed semantic store commitment. Follow the owner-approved December 23 D/C/D direction: layered living documentation, independent creative and software evidence tracks, and a first-class Living Developmental Responsibility Register (GDA-001 through GDA-015, plus recovered HIST-001 and HIST-002).
+**Governing intent and limits.** Preserve ADR 0038 and the integrated Skills plus typed semantic store commitment. Follow the owner-approved December 23 D/C/D direction and architectural confirmation: layered living documentation, independent creative and software evidence tracks, and a first-class Living Developmental Responsibility Register (GDA-001 through GDA-015, plus recovered HIST-001 and HIST-002).
 
-**Previously expected.** The earlier December 22 continuation block pinned the Auteur creative-continuity receiving check (stage:49ac534d69081efa4a5a4404) as the sole next step, leaving authorized software development stalled on unavailable author access.
+**Previously expected.** Stages 3 (product-design) and 4 (product-architecture) still carried Auteur-era statements while Stage 5 pointed to initial P0 register construction.
 
-**Evidence and limits.** PRs #1450, #1451 and #1452 merged with all 8 CI checks green on main (285b5be): Dec 23 owner intent, Stage 5 roadmap (stage:9099744ca2fa20ac4e903a7e) and Adaptive selection (adaptive:4fb23069aa6cd10dcbf0c209) are reconciled, and the typed Responsibility Register (.sensemaking/register/developmental-responsibilities.json) with 17 entries and 6 transitions is live. Zero human author outcome observations exist for GDA-012.
+**Evidence and limits.** PRs #1450-#1453 merged with all 8 CI checks green on main (06f70a3): P0 #1-#10 and Increment 1 unified all three continuity surfaces under development_brief.py. Increment 2 superseded Stages 3, 4, 5 and Adaptive selection with adequacy and alignment findings in three-surface-architecture-20261223.json.
 
-**What changed and why.** Unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/ and docs/development-brief.md) under development_brief.py so one read-only entry check catches drift across all three. Kept the Auteur creative receiving gate (GDA-012) independently blocked on author access while advancing software-track P1 work.
+**What changed and why.** Aligned the persisted Forward chain (Stages 3-5) and Adaptive selection with the verified three-surface architecture (.sensemaking/knowledge/, .sensemaking/register/, docs/development-brief.md) and selected consolidate-and-exercise-before-expanding. Kept GDA-012 independently blocked on author access.
 
-**Alternative and reopening condition.** Collapsing .sensemaking/register/ into continuity_v1 was considered and set aside because the owner confirmed the Responsibility Register is a first-class domain object earning its own store and lifecycle history. Reopen if P1 #15 continuation evaluation shows ordinary concise notes achieve equivalent recovery at lower cost.
+**Alternative and reopening condition.** Expanding register automation before exercising P1 #14-#15 was set aside because it compounds maintenance cost before proving continuation benefit. Reopen if P1 #15 identifies missing automation as the specific bottleneck.
 
-**Next use and recovery.** Supersede the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records via Steward so the persisted Forward chain matches the 3-surface architecture, then integrate Build Loop and Development Strategy Review (P1 #11-#12) and run the P1 #14-#15 lifecycle and continuation exercises.
+**Next use and recovery.** Proceed to Increment 3 (Build Loop and Development Strategy Review integration, P1 #11-#12) followed by Increment 4 (lifecycle transitions and bounded continuation exercise against ordinary notes, P1 #14-#15).
 
-**Prediction, comparison and reversal.** Verify that development_brief and responsibility-render --check both exit 0 on main, and that mutating .sensemaking/register/ or its projections triggers development_brief exit 1. Evaluate actual continuation benefit in P1 #15 against ordinary notes before expanding further.
+**Prediction, comparison and reversal.** Verify test_committed_forward_projections.py, development_brief (EXIT=0) and responsibility-render --check (EXIT=0) all pass on the committed worktree, followed by Fresh-Context Substantive Review.
 
 ### Recheck before continuing
 
-- [.sensemaking/evidence/2026-12-23-owner-decisions.md](../.sensemaking/evidence/2026-12-23-owner-decisions.md) <!-- sha256 ebefcf8ea32b1aad20b9ceaeee2336ec2d2ff9d6500bbce89788c7a00f244a67 -->
-- [.sensemaking/knowledge/owner-decisions-20261223.json](../.sensemaking/knowledge/owner-decisions-20261223.json) <!-- sha256 33071326e733534845258798f9b0d9c7edeb81a305df15c6fb9c0ade79b8cfb7 -->
+- [.sensemaking/evidence/2026-12-23-three-surface-architecture.md](../.sensemaking/evidence/2026-12-23-three-surface-architecture.md) <!-- sha256 59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9 -->
+- [.sensemaking/knowledge/three-surface-architecture-20261223.json](../.sensemaking/knowledge/three-surface-architecture-20261223.json) <!-- sha256 456036b537748f41817c3f142a69ba14b3ce0776d29dd947d41bb1a0fb55891b -->
 - [.sensemaking/register/developmental-responsibilities.json](../.sensemaking/register/developmental-responsibilities.json) <!-- sha256 c49552d34544aabe856ef5c4bb6ec61c118d0de34529dff6fd12ace0ac6be4df -->
-- [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:4fb23069aa6cd10dcbf0c209` <!-- sha256 9dce7419420233f79739350461e90560c3eedbfc17809b7232659b2f007d36ea -->
+- [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:22c82942abbcdcc2b8faabb3` <!-- sha256 deb45879be4f6f6fdf621c3b6d2064ba04ded7dbf14fd9b7d83e6730404b6e78 -->
 - [docs/developmental-history.md](developmental-history.md) <!-- sha256 c1414ae67d99ab9b642581ff51a76560e365b65d0e398a874b687612cdf9f3d6 -->
 - [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 b1bda5c3322680fa24222db6e8f82d93d331f993e2e7850c9da9187780f107f0 -->
-- [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:9099744ca2fa20ac4e903a7e` <!-- sha256 d1039d524c216d0da8c7885a3f5879cd1e87cdee53f323962c0889dff564ccc8 -->
-- [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 6db215b0d29c1a6b82be7d8cec75b7d9adc7dc5765c3914e977f9167be0e3470 -->
-<!-- evidence-index e9e57468fd6e24d06d5746ebe2a40cb7c5568f7ebe563c3d780de5de48af538f -->
+- [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:088e38578f18be253b5d4500` <!-- sha256 2114a783aab048be8b1bfc390c574706c3d0b6fa1fd0f0a558b6b7a62c44e9ef -->
+- [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 69bfabb13181002824dbdf69384f269ed22dd91f1f0d5529573428382340bab3 -->
+<!-- evidence-index 29c13c113375691b33a08ee4a0fb76474a0a951f030848cb5a1eef20bbce94a3 -->
 <!-- /sensemaking:continuation -->
 
 ## Current decision • from a result to a new creation

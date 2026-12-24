@@ -18,17 +18,20 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-product-architecture
 
-- Record: `stage:67f247429e70360e619b2cbd`
+- Record: `stage:11c85485d166897a789baeb2`
 - Forward stage: product-architecture; standing: **active**
-- Statement: The controller routes the question to its existing specialist. The product's native consumer judges domain suitability. Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
-- Effect: Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
-- Claim ceiling: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Previous state: stage:8fdc561ba8f3d09b808cefb1
-- Consumes: stage:8f05224c49d48db4e0167483, devstate:e57e1a5b2963fc96a473795b
+- Statement: Keep three minimal, non-overlapping continuity stores—.sensemaking/knowledge/ (continuity\_v1), .sensemaking/register/ (first-class Responsibility Register), and docs/development-brief.md—aligned by deterministic Markdown projections and one unified read-only handoff check in development\_brief.py, without introducing a fourth store or hidden controller.
+- Effect: Replaces the Auteur-era Stage 4 architecture statement with the verified three-surface architecture implemented across PRs \#1450-\#1453.
+- Claim ceiling: Implemented mechanical architecture and read-only checks only; long-horizon maintenance economy remains to be evaluated in P1 \#14-\#15.
+- Previous state: stage:67f247429e70360e619b2cbd
+- Consumes: stage:707f23b5ebadeb8565f08c5f, devstate:2809160424203bb35f99bd99
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-22-partner.md` line 11, immutable file at target revision
-    (SHA-256: `129d03add66b3c2e17e3677fc0c12059651fa987b9f932c025872678750c9348`)
-    — Architecture choice. The controller
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 5, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner confirmed that the Living Developmental Responsibility Register is a genuinely distinct first-class domain object that earns its own store (.sensemaking/register/developmental-responsibilities.json) and append-only lifecycle history, rather than a derived view over developmental\_state or forward\_stage.
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 7, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — PR \#1453 unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/, and docs/development-brief.md) under development\_brief.py so one read-only entry check catches drift across all three surfaces without introducing a fourth store.
 
 ## Consumed records and context
 
@@ -197,23 +200,22 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-product-design
 
-- Record: `stage:8f05224c49d48db4e0167483`
+- Record: `stage:707f23b5ebadeb8565f08c5f`
 - Forward stage: product-design; standing: **active**
-- Statement: Resume from the current request. Start with the ordinary note and compare a richer handoff when the next consumer can reject apparently usable work. A workshop comparing rivals is an intervention within continuation.
-- Effect: A workshop comparing rivals is an intervention within continuation.
-- Claim ceiling: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Previous state: stage:cfc758118da710bdfcec5c53
+- Statement: Provide a unified three-surface entry and handoff experience (living brief, typed continuity knowledge, and first-class Responsibility Register) so any returning agent immediately sees brief drift, active strategy and open/blocked commitments while preserving ordinary-note fallback.
+- Effect: Replaces the Auteur-era Stage 3 design statement with the actual unified Sensemaking continuation experience verified in PR \#1453.
+- Claim ceiling: Design conception and mechanical entry-check alignment only; fresh-agent continuation benefit over ordinary notes remains to be evaluated in P1 \#15.
+- Previous state: stage:8f05224c49d48db4e0167483
 - Consumes: stage:f6f9d383846a5efdbab900c4, devstate:916049fe3ccbb920b1bdf5e1
 
-### product-design-adequacy
+### sensemaking-product-design-adequacy
 
-- Record: `devstate:e57e1a5b2963fc96a473795b`
+- Record: `devstate:2809160424203bb35f99bd99`
 - Developmental state (adequacy; review); standing: **reviewed**
-- Statement: Both agents matched the exchange and neither established Chapter usability. A changed request and a wrong Chapter exercise different obligations. Keep the cheap route for packet matching.
-- Effect: Keep the cheap route for packet matching.
-- Claim ceiling: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Previous state: devstate:e30f0288a1d294f0baedda39
-- Consumes: stage:8f05224c49d48db4e0167483
+- Statement: The unified three-surface entry design closes the observed success-without-outcome gap where register checks passed while docs/development-brief.md drifted (BRIEF\_EXIT=1). Fresh-agent continuation benefit over ordinary notes remains unverified until P1 \#15.
+- Effect: Confirms Stage 3 design adequacy for guiding Stage 4 three-surface architecture alignment while flagging P1 \#15 empirical evaluation as open.
+- Claim ceiling: Design adequacy assessment only; does not establish comparative continuation benefit over ordinary notes.
+- Consumes: stage:707f23b5ebadeb8565f08c5f
 
 ### pinned-history-access
 
@@ -276,78 +278,68 @@ the rendering does not include its own enclosing commit ID.
 
 ## Linked developmental records
 
-### product-architecture-alignment
+### sensemaking-product-architecture-alignment
 
-- Record: `devstate:cd5b40ddc7b27f2572c12521`
+- Record: `devstate:90594237f99898a15f9fd088`
 - Developmental state (architecture; review); standing: **reviewed**
-- Statement: Auteur host\_agent.py validates identity. beginner/chapter\_planning.py lines 824 and 844 split exchange validation from outline interpretation. Reuse the native parser in the probe. A private import ties it to this snapshot.
-- Effect: A private import ties it to this snapshot.
-- Claim ceiling: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Previous state: devstate:44906f67feff09ecf188cd62
-- Consumes: stage:67f247429e70360e619b2cbd
+- Statement: The three continuity stores (.sensemaking/knowledge/, .sensemaking/register/, docs/development-brief.md) are mechanically aligned under development\_brief.py with all 8 CI checks green on PR \#1453 (06f70a3), with no fourth store or hidden controller.
+- Effect: Establishes cross-layer architectural alignment for Stage 5 roadmap sequencing while leaving P1 \#11-\#15 integration and continuation evaluation open.
+- Claim ceiling: Verified mechanical alignment and CI only; does not establish long-horizon maintenance economy or human preference.
+- Consumes: stage:11c85485d166897a789baeb2
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-22-partner.md` line 13, immutable file at target revision
-    (SHA-256: `129d03add66b3c2e17e3677fc0c12059651fa987b9f932c025872678750c9348`)
-    — Alignment check. Auteur host\_agent.
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 5, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner confirmed that the Living Developmental Responsibility Register is a genuinely distinct first-class domain object that earns its own store (.sensemaking/register/developmental-responsibilities.json) and append-only lifecycle history, rather than a derived view over developmental\_state or forward\_stage.
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 7, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — PR \#1453 unified the three continuity surfaces (.sensemaking/knowledge/, .sensemaking/register/, and docs/development-brief.md) under development\_brief.py so one read-only entry check catches drift across all three surfaces without introducing a fourth store.
 
 ## Deferred or rejected alternatives
 
 ### product-architecture-file-only
 
-- Record: `stage:5b45dbe3cd43cae48b0749f3`
+- Record: `stage:7dbe3e618ef11f092eed442d`
 - Forward stage: product-architecture; standing: **deferred**
 - Statement: Realize Forward stages with direct JSON/file evidence and source inspection, without the local SQLite index or CLI; projections remain optional derived helpers.
 - Effect: Keeps a file-only, CLI-optional realization available as a live architectural choice.
 - Claim ceiling: Deferred alternative; not the active architecture.
-- Previous state: stage:1fb2fc3037f3c4e895cd02b6
-- Alternative to: stage:67f247429e70360e619b2cbd
+- Previous state: stage:5b45dbe3cd43cae48b0749f3
+- Alternative to: stage:11c85485d166897a789baeb2
 - Reconsider when: A target cannot install the CLI or the index cost exceeds its benefit for a small repository.
-- Consumes: stage:67f247429e70360e619b2cbd
+- Consumes: stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f
 - Pinned sources:
-  - `START_HERE.md` line 7, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `861e94582379b5b837b9dffac7d96cc4588e7efa707b275c6e360c56dea8625f`)
-    — You do not need to install Python, a CLI, a Skill profile, or a Campaign
-  - `skills/using-sensemaking/SKILL.md` line 8, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `49ef3f41af0828be9343d6f73e6e693698ec9b3be4a1c3d669498053911b7f8f`)
-    — It needs no \`CONTEXT.md\`, index or CLI
-  - `CONTEXT.md` line 398, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4`)
-    — The \*\*core CLI/package is local-first\*\*
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
 
 ### product-architecture-separate-stores
 
-- Record: `stage:b867bb8867912cd1b9a92c02`
+- Record: `stage:d0698bff1071514138e912e9`
 - Forward stage: product-architecture; standing: **rejected**
 - Statement: Give each Forward stage its own independent store and controller instead of one shared typed continuity store under the single public controller.
 - Effect: Would isolate stage data but duplicate the continuity store and controller.
 - Claim ceiling: Rejected alternative; conflicts with the single-controller and shared typed-store architecture.
-- Previous state: stage:5d265ba215f7dedac6cca5d8
-- Alternative to: stage:67f247429e70360e619b2cbd
+- Previous state: stage:b867bb8867912cd1b9a92c02
+- Alternative to: stage:11c85485d166897a789baeb2
 - Reconsider when: A target or tenant isolation boundary forbids a shared typed store or the single controller.
-- Consumes: stage:67f247429e70360e619b2cbd
+- Consumes: stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f
 - Pinned sources:
-  - `skills/using-sensemaking/SKILL.md` line 160, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `49ef3f41af0828be9343d6f73e6e693698ec9b3be4a1c3d669498053911b7f8f`)
-    — The active agent remains the single controller;
-  - `CONTEXT.md` line 398, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `e2cd83392aefb41358535d3ef035e9b8cd22b5b0a1ad81713d5d64907839afe4`)
-    — The \*\*core CLI/package is local-first\*\*
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).
 
 ### product-architecture-workflow-runtime
 
-- Record: `stage:6ef176b16601d0f8baa749eb`
+- Record: `stage:94693ba49330f1078fbe389f`
 - Forward stage: product-architecture; standing: **deferred**
 - Statement: Add a separate workflow/routing runtime while keeping using-sensemaking as the public entrypoint; that runtime would execute and select stages automatically.
 - Effect: Would move stage execution and selection into a new runtime.
 - Claim ceiling: Deferred alternative; no second controller or automatic router is part of the active architecture.
-- Previous state: stage:e3f69c5d9837bb0593224be4
-- Alternative to: stage:67f247429e70360e619b2cbd
+- Previous state: stage:6ef176b16601d0f8baa749eb
+- Alternative to: stage:11c85485d166897a789baeb2
 - Reconsider when: A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary.
-- Consumes: stage:67f247429e70360e619b2cbd
+- Consumes: stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f
 - Pinned sources:
-  - `skills/using-sensemaking/references/forward-logical-causal-v1.md` line 111, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `a8ab4a4a7c191c8a17ccffdaf76bba2476a440028ad2fc01e03d9f2282ffa7d7`)
-    — automatic routing, scoring or hidden controller is introduced here.
-  - `docs/product-strategy.md` line 223, revision `084b788ae7ef217a10922ec2544d5b4d73c3294c`
-    (SHA-256: `f5939caeb810d448c3473133c293461e871e71c2ff66dfe5e4de892bad39041f`)
-    — Directly exercised logical-causal specialists may coexist with the public adaptive controller; no second public controller, deterministic router
+  - `.sensemaking/evidence/2026-12-23-three-surface-architecture.md` line 9, immutable file at target revision
+    (SHA-256: `59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9`)
+    — The owner authorized superseding the remaining Auteur-era Stage 3 (product-design) and Stage 4 (product-architecture) records and updating Stage 5 (development-roadmap) to consolidate-and-exercise-before-expanding, preserving the independent Auteur creative receiving gate (GDA-012).

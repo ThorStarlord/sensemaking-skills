@@ -12,16 +12,16 @@ development brief and subsequent evidence before acting.
 
 **What to decide next**
 
-- **Recorded recommendation:** Build the initial Living Developmental Responsibility Register slice (P0 \#1-\#7) on the software track.
-- **Recorded reason:** Unblocks software progress immediately while preserving the creative receiving gate.
+- **Recorded recommendation:** Integrate Build Loop and Development Strategy Review (P1 \#11-\#12), then run lifecycle and continuation exercises (P1 \#14-\#15).
+- **Recorded reason:** Wins by closing the loop between building, reviewing and empirical continuation evaluation.
 - **Outcome observations recorded:** 0
 - **Immediate alternatives compared for this decision**
-  - Wait for authorized Auteur author access before advancing software work.
-- **Stop when:** Register implementation duplicates continuity\_v1 without clear value, fails deterministic projection checks, or requires unrequested schema migration of existing packs.
-- **Then:** Stop, keep existing continuity\_v1 packs untouched, and simplify the register to the smallest deterministic projection that preserves GDA-001 through GDA-015.
-- **Reconsider when:** Audit reveals existing developmental\_state projections already cover all register requirements without new code, or authorized Auteur author access becomes immediately available and takes priority.
-- **Limit:** Authorized Scope B construction selection only; no human author preference, comparative benefit or release qualification established.
-- **First cited source:** .sensemaking/evidence/2026-12-23-owner-decisions.md line 9
+  - Pause software P1 work and wait for authorized Auteur author access for GDA-012.
+- **Stop when:** P1 \#15 continuation evaluation shows ordinary concise notes match the three-surface entry at lower effort, or projections drift again without detection.
+- **Then:** Simplify the register surface or tighten the unified brief check before adding any further integration machinery.
+- **Reconsider when:** P1 \#15 continuation evaluation shows ordinary concise notes suffice at lower cost, or authorized Auteur author access becomes immediately available and takes priority.
+- **Limit:** Authorized Increment 2-4 roadmap selection only; no human author preference or comparative superiority established.
+- **First cited source:** .sensemaking/evidence/2026-12-23-three-surface-architecture.md line 9
 
 Section 2 also compares longer-term roadmap options. See section 4 for objections and section 5 for evidence.
 
@@ -72,21 +72,29 @@ What each upstream stage actually decided, what it carries forward, what it deli
 
 ### Stage 3 - Product Design - How the product should be experienced
 
-- **Decision:** Resume from the current request. Start with the ordinary note and compare a richer handoff when the next consumer can reject apparently usable work. A workshop comparing rivals is an intervention within continuation.
-- **What it carries forward:** A workshop comparing rivals is an intervention within continuation.
-- **What it does not establish (governing assumption):** Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
+- **Decision:** Provide a unified three-surface entry and handoff experience (living brief, typed continuity knowledge, and first-class Responsibility Register) so any returning agent immediately sees brief drift, active strategy and open/blocked commitments while preserving ordinary-note fallback.
+- **What it carries forward:** Replaces the Auteur-era Stage 3 design statement with the actual unified Sensemaking continuation experience verified in PR \#1453.
+- **What it does not establish (governing assumption):** Design conception and mechanical entry-check alignment only; fresh-agent continuation benefit over ordinary notes remains to be evaluated in P1 \#15.
+- **Fit with owner intent:** Directly realizes the owner's December 23 confirmation of a first-class Responsibility Register and layered living brief.
+- **Fit with the Product Definition:** Connects the integrated Skills and typed semantic store into a coherent returning-agent experience.
+- **Verified codebase prerequisites and risks:** Verified in src/sensemaking\_skills/development\_brief.py (PR \#1453) and responsibility\_register.py: all three surfaces have deterministic read-only checks.
+- **Why it wins:** Wins over separate per-surface maintenance commands because updating one surface no longer silently leaves another drifting.
 - **Open gaps:** none recorded as proposed, blocked or unassessed for this stage.
 
-<sub>Traceable record: `stage:8f05224c49d48db4e0167483` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:707f23b5ebadeb8565f08c5f` (identity only; read the text above).</sub>
 
 ### Stage 4 - Product Architecture - How the product is built
 
-- **Decision:** The controller routes the question to its existing specialist. The product's native consumer judges domain suitability. Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
-- **What it carries forward:** Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
-- **What it does not establish (governing assumption):** Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
+- **Decision:** Keep three minimal, non-overlapping continuity stores—.sensemaking/knowledge/ (continuity\_v1), .sensemaking/register/ (first-class Responsibility Register), and docs/development-brief.md—aligned by deterministic Markdown projections and one unified read-only handoff check in development\_brief.py, without introducing a fourth store or hidden controller.
+- **What it carries forward:** Replaces the Auteur-era Stage 4 architecture statement with the verified three-surface architecture implemented across PRs \#1450-\#1453.
+- **What it does not establish (governing assumption):** Implemented mechanical architecture and read-only checks only; long-horizon maintenance economy remains to be evaluated in P1 \#14-\#15.
+- **Fit with owner intent:** Honors the owner's decision that the Responsibility Register is a first-class domain object while preserving the single using-sensemaking controller.
+- **Fit with the Product Definition:** Realizes the integrated Skills plus typed store boundary cleanly without colliding with schema\_version 2 knowledge packs.
+- **Verified codebase prerequisites and risks:** Verified in src/sensemaking\_skills/development\_brief.py, semantic\_architecture/responsibility\_register.py and semantic\_cli.py (all 8 CI checks green on PR \#1453).
+- **Why it wins:** Wins over collapsing the register into continuity\_v1 because commitments and lifecycle transitions have distinct validation and history semantics.
 - **Open gaps:** none recorded as proposed, blocked or unassessed for this stage.
 
-<sub>Traceable record: `stage:67f247429e70360e619b2cbd` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:11c85485d166897a789baeb2` (identity only; read the text above).</sub>
 
 ## 2. All explored options (divergent exploration review)
 
@@ -158,11 +166,15 @@ For every decision fork: the chosen option, then every option that was set aside
 
 **Chosen: Sensemaking product design**
 
-- **What it is:** Resume from the current request. Start with the ordinary note and compare a richer handoff when the next consumer can reject apparently usable work. A workshop comparing rivals is an intervention within continuation.
-- **What you gain:** A workshop comparing rivals is an intervention within continuation.
-- **What it leaves unproven:** Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
+- **What it is:** Provide a unified three-surface entry and handoff experience (living brief, typed continuity knowledge, and first-class Responsibility Register) so any returning agent immediately sees brief drift, active strategy and open/blocked commitments while preserving ordinary-note fallback.
+- **What you gain:** Replaces the Auteur-era Stage 3 design statement with the actual unified Sensemaking continuation experience verified in PR \#1453.
+- **What it leaves unproven:** Design conception and mechanical entry-check alignment only; fresh-agent continuation benefit over ordinary notes remains to be evaluated in P1 \#15.
+- **Fit with owner intent:** Directly realizes the owner's December 23 confirmation of a first-class Responsibility Register and layered living brief.
+- **Fit with the Product Definition:** Connects the integrated Skills and typed semantic store into a coherent returning-agent experience.
+- **Verified codebase prerequisites and risks:** Verified in src/sensemaking\_skills/development\_brief.py (PR \#1453) and responsibility\_register.py: all three surfaces have deterministic read-only checks.
+- **Why it wins:** Wins over separate per-surface maintenance commands because updating one surface no longer silently leaves another drifting.
 
-<sub>Traceable record: `stage:8f05224c49d48db4e0167483` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:707f23b5ebadeb8565f08c5f` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Product design adaptive first**
 
@@ -171,7 +183,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Deferred alternative; not the active design.
 - **Revisit when:** An owner-confirmed commission cannot start at Owner Intent or needs to return to an earlier stage, and the fixed Forward sequence cannot represent that need.
 
-<sub>Traceable record: `stage:f0cc2d4bdfcb841ff2fbd808` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:96f915f916fc84a73b1d5b43` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Product design prose handoffs**
 
@@ -180,17 +192,21 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Deferred alternative; not the active design.
 - **Revisit when:** The owner commissions a Forward pass whose result is used once and does not need durable cross-session provenance.
 
-<sub>Traceable record: `stage:78132c3cf9c81eda05775186` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:24b357ea99c2c717c9f664af` (identity only; read the text above).</sub>
 
 ### Stage 4 - Product Architecture - How the product is built
 
 **Chosen: Sensemaking product architecture**
 
-- **What it is:** The controller routes the question to its existing specialist. The product's native consumer judges domain suitability. Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
-- **What you gain:** Preserve packet validity separately from Chapter parsing and leave publication to the existing authority.
-- **What it leaves unproven:** Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
+- **What it is:** Keep three minimal, non-overlapping continuity stores—.sensemaking/knowledge/ (continuity\_v1), .sensemaking/register/ (first-class Responsibility Register), and docs/development-brief.md—aligned by deterministic Markdown projections and one unified read-only handoff check in development\_brief.py, without introducing a fourth store or hidden controller.
+- **What you gain:** Replaces the Auteur-era Stage 4 architecture statement with the verified three-surface architecture implemented across PRs \#1450-\#1453.
+- **What it leaves unproven:** Implemented mechanical architecture and read-only checks only; long-horizon maintenance economy remains to be evaluated in P1 \#14-\#15.
+- **Fit with owner intent:** Honors the owner's decision that the Responsibility Register is a first-class domain object while preserving the single using-sensemaking controller.
+- **Fit with the Product Definition:** Realizes the integrated Skills plus typed store boundary cleanly without colliding with schema\_version 2 knowledge packs.
+- **Verified codebase prerequisites and risks:** Verified in src/sensemaking\_skills/development\_brief.py, semantic\_architecture/responsibility\_register.py and semantic\_cli.py (all 8 CI checks green on PR \#1453).
+- **Why it wins:** Wins over collapsing the register into continuity\_v1 because commitments and lifecycle transitions have distinct validation and history semantics.
 
-<sub>Traceable record: `stage:67f247429e70360e619b2cbd` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:11c85485d166897a789baeb2` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Product architecture file only**
 
@@ -199,7 +215,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Deferred alternative; not the active architecture.
 - **Revisit when:** A target cannot install the CLI or the index cost exceeds its benefit for a small repository.
 
-<sub>Traceable record: `stage:5b45dbe3cd43cae48b0749f3` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:7dbe3e618ef11f092eed442d` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Product architecture separate stores**
 
@@ -208,7 +224,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Rejected alternative; conflicts with the single-controller and shared typed-store architecture.
 - **Revisit when:** A target or tenant isolation boundary forbids a shared typed store or the single controller.
 
-<sub>Traceable record: `stage:b867bb8867912cd1b9a92c02` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:d0698bff1071514138e912e9` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Product architecture workflow runtime**
 
@@ -217,17 +233,17 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Deferred alternative; no second controller or automatic router is part of the active architecture.
 - **Revisit when:** A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary.
 
-<sub>Traceable record: `stage:6ef176b16601d0f8baa749eb` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:94693ba49330f1078fbe389f` (identity only; read the text above).</sub>
 
 ### Stage 5 - Development Roadmap - What to build next
 
 **Chosen: Sensemaking development roadmap**
 
-- **What it is:** Separate independent creative and software evidence tracks: keep the Auteur creative-continuity receiving gate open for artistic claims while building the ontology-aware Living Developmental Responsibility Register (GDA-001 through GDA-015) on the software track.
-- **What you gain:** Unblocks authorized software development from unavailable author access and establishes durable commitment and lifecycle transition tracking for returning agents.
-- **What it leaves unproven:** Design commitment and initial implementation program only. No creative author judgment, independent comparative benefit or release qualification is established by this record.
+- **What it is:** Consolidate the unified three-surface architecture (Build Loop and Development Strategy Review integration, P1 \#11-\#12) and exercise lifecycle transitions and continuation (P1 \#14-\#15) before expanding into additional machinery, while keeping GDA-012 independently gated on author access.
+- **What you gain:** Advances Stage 5 past the completed P0 \#1-\#10 and Increment 1 milestones into P1 integration and empirical continuation evaluation.
+- **What it leaves unproven:** Delegated sequencing plan only; no human author preference on GDA-012 or independent comparative superiority is established.
 
-<sub>Traceable record: `stage:9099744ca2fa20ac4e903a7e` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:088e38578f18be253b5d4500` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path cold start third repository**
 
@@ -240,7 +256,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** First compare Sensemaking product investments. Reopen a third target if both self-development and Auteur depend on prior project familiarity.
 - **Revisit when:** When familiarity with both projects obscures whether a successor can work independently.
 
-<sub>Traceable record: `stage:31eaf0278a0bc14eacde3535` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:64724622cc06e4210591cfad` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path one command adoption**
 
@@ -253,7 +269,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show.
 - **Revisit when:** A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
 
-<sub>Traceable record: `stage:a50f6437bbf34bb59265fcb8` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:6ec5da1d345379bab9c529f9` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path owner brief in use**
 
@@ -266,7 +282,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** Collecting a rating during the planned matched trial can share context. Owner availability and time costs are unknown. Reopen a standalone track for recurring decision difficulty.
 - **Revisit when:** The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
 
-<sub>Traceable record: `stage:a905ecad3f9ce1187f30b7c2` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:0b8d9a6d60151a0503fd633f` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap adaptive first**
 
@@ -275,7 +291,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
 
-<sub>Traceable record: `stage:2d6c103da90b96e2b5bc30b1` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:a1b394174115bb16a07a634c` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap sensemaking only**
 
@@ -284,26 +300,26 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
-<sub>Traceable record: `stage:063ba88782676739fc9fd690` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:2a08c5e0c34a1f86e645740d` (identity only; read the text above).</sub>
 
 ### Adaptive stage selection - what to do next
 
 **Chosen: carry out construction or verification work (target: construction)**
 
-- **Reasoning:** Implement the initial Living Developmental Responsibility Register slice (P0 \#1-\#7: audit, typed schema, lifecycle transitions, GDA-001 through GDA-015 import, and deterministic Markdown projections) while keeping the Auteur creative receiving check independently gated on author access.
-- **What it does:** Advances authorized software construction on the Living Developmental Responsibility Register while keeping the Auteur creative receiving gate independent.
-- **Other move considered:** Wait for authorized Auteur author access before advancing software work.
-- **Revisit when:** Audit reveals existing developmental\_state projections already cover all register requirements without new code, or authorized Auteur author access becomes immediately available and takes priority.
+- **Reasoning:** Proceed to Increment 3 (Build Loop and Development Strategy Review integration, P1 \#11-\#12) followed by Increment 4 (lifecycle transitions and continuation exercise, P1 \#14-\#15) on the unified three-surface architecture, while keeping GDA-012 independently gated on author access.
+- **What it does:** Aligns Adaptive selection with the reconciled Stages 3-5 and focuses next execution on P1 integration and empirical continuation evaluation.
+- **Other move considered:** Pause software P1 work and wait for authorized Auteur author access for GDA-012.
+- **Revisit when:** P1 \#15 continuation evaluation shows ordinary concise notes suffice at lower cost, or authorized Auteur author access becomes immediately available and takes priority.
 
-<sub>Traceable record: `adaptive:4fb23069aa6cd10dcbf0c209` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:22c82942abbcdcc2b8faabb3` (identity only; read the text above).</sub>
 
 ## 3. Final development roadmap (Stage 5)
 
-- **Next milestone:** Separate independent creative and software evidence tracks: keep the Auteur creative-continuity receiving gate open for artistic claims while building the ontology-aware Living Developmental Responsibility Register (GDA-001 through GDA-015) on the software track.
-- **What it unlocks:** Unblocks authorized software development from unavailable author access and establishes durable commitment and lifecycle transition tracking for returning agents.
+- **Next milestone:** Consolidate the unified three-surface architecture (Build Loop and Development Strategy Review integration, P1 \#11-\#12) and exercise lifecycle transitions and continuation (P1 \#14-\#15) before expanding into additional machinery, while keeping GDA-012 independently gated on author access.
+- **What it unlocks:** Advances Stage 5 past the completed P0 \#1-\#10 and Increment 1 milestones into P1 integration and empirical continuation evaluation.
 - **Depends on:** Sensemaking product architecture
 - **Explicit non-goals:**
-  - Design commitment and initial implementation program only. No creative author judgment, independent comparative benefit or release qualification is established by this record.
+  - Delegated sequencing plan only; no human author preference on GDA-012 or independent comparative superiority is established.
   - Not: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
   - Not: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
   - Not: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
@@ -324,78 +340,76 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Downstream build and verification results recorded against this roadmap:**
   - None yet. Success has not been demonstrated on the milestone itself.
 
-<sub>Traceable record: `stage:9099744ca2fa20ac4e903a7e` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:088e38578f18be253b5d4500` (identity only; read the text above).</sub>
 
 ### Multi-horizon completion roadmap
 
 **Horizon 1 - immediate core**
 
-- Outcome: Typed developmental responsibilities (GDA-001 through GDA-015) and append-only lifecycle transitions are validated and deterministically projected to Markdown alongside existing continuity views.
+- Outcome: Build Loop and Development Strategy Review integrate the Responsibility Register (P1 \#11-\#12), and lifecycle transitions plus continuation are exercised (P1 \#14-\#15).
 - Steps:
-  1. Audit existing continuity\_v1 state, transition and projection modules to avoid building a competing store.
-  2. Implement the typed Responsibility Register schema, transition validation and deterministic Markdown projections (current state and transition history).
-  3. Import GDA-001 through GDA-015 with accurate current statuses and integrate CLI check/render commands.
-- How it builds toward completion: Gives returning agents a single authoritative view of committed accomplishments, realized evidence and remaining work.
+  1. Connect Build Loop and Development Strategy Review to responsibility IDs and evidence-grounded fulfillment challenges (P1 \#11-\#12).
+  2. Exercise superseded, transformed, reopened and retired transitions in tests and real register history (P1 \#14).
+  3. Run a bounded continuation exercise comparing the unified 3-surface entry against ordinary concise notes (P1 \#15).
+- How it builds toward completion: Turns the implemented register from a mechanically tested store into an exercised and evaluated continuity practice.
 
 **Horizon 2 - empirical adequacy and user validation**
 
-- Outcome: Fresh agents recover unfinished commitments, avoid repeating fulfilled work and recognize changed premises across real development cycles, compared against ordinary notes.
+- Outcome: Multi-cycle software trajectories compare Sensemaking against ordinary practice under equivalent information and measure actual effort and outcomes (GDA-004, GDA-005, GDA-011).
 - Steps:
-  1. Integrate the register into Forward read-only inspection, Adaptive selection, Build Loop realization evidence and Development Strategy Review closure challenges.
-  2. Exercise supersession, transformation, reopening and retirement on real repository changes.
-  3. Compare fresh-agent continuation with the register against ordinary issue tracking or concise notes and simplify if equivalent.
-- How it builds toward completion: Establishes whether durable commitment tracking earns its maintenance cost in real sustained software development.
+  1. Run equivalent-information continuation and multi-cycle software trajectories on an authorized target.
+  2. Record effort, reconstruction burden and negative findings; simplify any mechanism that adds no consequential value.
+- How it builds toward completion: Establishes empirical adequacy and methodological economy across real software development cycles.
 
 **Completion horizon - a genuinely complete, usable product**
 
-- Outcome: Owners and coding agents on unrelated repositories install the Skills and CLI, maintain layered briefs and responsibility registers on a stable versioned schema, and sustain multi-cycle product development without maintainer coaching.
+- Outcome: 1.0 RC5 release qualification across at least two independent repositories (HIST-002, GDA-014, GDA-015) with GDA-012 evaluated independently when author access is available.
 - Steps:
-  1. Verify independent adoption on unfamiliar authorized repositories without maintainer help.
-  2. Keep the Auteur creative receiving track independent and close artistic claims only with actual author judgment.
-  3. Close 1.0 release qualification with outcome evidence from at least two independent repositories.
+  1. Verify uncoached adoption on unfamiliar authorized repositories without maintainer help.
+  2. Close 1.0 RC5 freeze and qualification with outcome evidence from at least two independent repositories.
 - How it builds toward completion: Delivers the complete integrated Skills and typed semantic continuity product promised by the Product Definition.
 
 #### Trajectories to completion compared
 
-**Selected: independent-tracks-register-first**
+**Selected: consolidate-and-exercise-before-expanding**
 
 - Steps:
-  1. Reconcile PR \#1450 Dec 23 D/C/D owner decisions into typed continuity records and regenerate projections.
-  2. Audit existing continuity\_v1 and projection modules, then build the typed Responsibility Register and Markdown projections on top of .sensemaking/knowledge/.
-  3. Exercise fresh-agent continuation and compare against ordinary notes while keeping Auteur creative receiving independently gated on author access.
-- Fit with owner intent: Directly executes the owner's December 23 D/C/D decisions and Scope B authorization while preserving ADR 0038 and the single controller.
-- Fit with the Product Definition: Advances the integrated Skills plus typed semantic store product definition by making commitments and lifecycle transitions first-class.
-- Verified codebase prerequisites and risks: Verified in src/sensemaking\_skills/semantic\_architecture/continuity.py and continuity\_projection.py: existing continuity\_v1 handles stages and states but lacks commitment lifecycle tracking.
-- Why it wins: Wins because it unblocks authorized software development immediately without fabricating unavailable author judgment.
-- Throwaway-adapter / hard-gains risk: Adding a separate register JSON format could drift from continuity\_v1 if not kept minimal and linked by exact record IDs.
-- What gets harder in Horizons 2-3 if taken now: Migrating register records into a unified SQLite index later would require a deterministic loader if schemas diverge.
-- Condition that forces pivoting to the foundational refactor: If fresh-agent continuation shows concise notes or existing developmental\_state records suffice with equal accuracy, simplify or retire the separate register.
+  1. Integrate Build Loop and Development Strategy Review with the Responsibility Register (P1 \#11-\#12).
+  2. Exercise real lifecycle transitions (P1 \#14) and run a bounded continuation comparison against ordinary notes (P1 \#15).
+  3. Proceed to multi-cycle external trajectories or simplify based on observed continuation evidence.
+- Fit with owner intent: Honors the owner's first-class register decision and preference to test ideas through real construction and evaluation rather than expanding theory.
+- Fit with the Product Definition: Validates that the integrated Skills and 3-surface store actually improve returning-agent judgment.
+- Verified codebase prerequisites and risks: Verified in PR \#1453 (06f70a3): development\_brief, responsibility-render --check and all 8 CI checks pass on main.
+- Why it wins: Wins because it tests the newly unified 3-surface architecture in real use before adding further orchestration or schemas.
+- Throwaway-adapter / hard-gains risk: Low: builds directly on existing Markdown guidance and tested CLI checks without adding a fourth store.
+- What gets harder in Horizons 2-3 if taken now: Deferring external multi-repo trials slightly delays 1.0 RC5 qualification until internal continuation is proven.
+- Condition that forces pivoting to the foundational refactor: If P1 \#15 continuation evaluation shows ordinary concise notes match the 3-surface entry at lower effort, simplify the register surface.
 
-**Not selected: hold-for-auteur-author-access**
+**Not selected: expand-register-integrations-first**
 
 - Steps:
-  1. Keep stage:49ac534d69081efa4a5a4404 as the sole active roadmap step until an authorized willing author is available.
-  2. Defer the Living Developmental Responsibility Register and software-track investigations until after the Auteur prose trial completes.
-- Fit with owner intent: Preserves the creative receiving gate but contradicts the December 23 D/C/D decision to run independent evidence tracks concurrently.
-- Fit with the Product Definition: Delays exercising the integrated semantic store on active software development in sensemaking-skills itself.
-- Verified codebase prerequisites and risks: Verified in docs/owner-decision-brief.md: zero human outcome observations exist and author access is currently unavailable.
-- Why it lost: Loses because it stalls authorized software progress on an unavailable external dependency.
-- Throwaway-adapter / hard-gains risk: Low code debt, but high risk of stale projections and lost commitments across paused sessions.
-- What gets harder in Horizons 2-3 if taken now: Returning agents keep encountering a blocked roadmap and risk duplicating or losing track of the 15-responsibility GDA program.
-- Condition that forces pivoting to the foundational refactor: Reopen immediately if authorized Auteur author access becomes available and takes priority over software-track register work.
+  1. Build additional automated register hooks and cross-repo index synchronization before exercising P1 \#14-\#15.
+  2. Defer empirical continuation comparison until all P1 and P2 tooling is implemented.
+- Fit with owner intent: Advances P1 coverage on paper but risks violating GDA-011 methodological economy by building before evaluating.
+- Fit with the Product Definition: Adds machinery to the store without verifying that agents benefit from the current three surfaces.
+- Verified codebase prerequisites and risks: Requires new code and maintenance across multiple surfaces before P1 \#15 evidence exists.
+- Why it lost: Loses because it compounds maintenance cost before proving the existing unified entry earns its upkeep.
+- Throwaway-adapter / hard-gains risk: High: new hooks built on unexercised assumptions may need to be torn out if continuation tests favor simpler notes.
+- What gets harder in Horizons 2-3 if taken now: Higher upkeep across every future PR and harder onboarding for unfamiliar repositories.
+- Condition that forces pivoting to the foundational refactor: Reopen only if P1 \#15 demonstrates that missing automation is the specific bottleneck causing continuation failures.
 
 ### The #1 recommendation right now
 
-- **Recommendation:** Implement the initial Living Developmental Responsibility Register slice (P0 \#1-\#7: audit, typed schema, lifecycle transitions, GDA-001 through GDA-015 import, and deterministic Markdown projections) while keeping the Auteur creative receiving check independently gated on author access.
-- **Why it serves owner intent:** Directly fulfills the December 23 D/C/D owner decisions and Scope B authorization.
-- **How it advances the Product Definition:** Strengthens the integrated Skills and typed semantic store by adding durable commitment and transition tracking.
-- **What the codebase requires first, and the risks:** Verified in src/sensemaking\_skills/semantic\_architecture/: continuity.py and continuity\_projection.py provide the projection pattern; no responsibility register module exists yet.
-- **Why it beats the other paths:** Wins over holding for Auteur author access because independent evidence tracks explicitly unblock software construction.
-- **What would change this recommendation:** Audit reveals existing developmental\_state projections already cover all register requirements without new code, or authorized Auteur author access becomes immediately available and takes priority.
+- **Recommendation:** Proceed to Increment 3 (Build Loop and Development Strategy Review integration, P1 \#11-\#12) followed by Increment 4 (lifecycle transitions and continuation exercise, P1 \#14-\#15) on the unified three-surface architecture, while keeping GDA-012 independently gated on author access.
+- **Why it serves owner intent:** Executes the owner's first-class register decision and Increment 2-4 plan.
+- **How it advances the Product Definition:** Connects everyday construction and review to the integrated three-surface continuity system.
+- **What the codebase requires first, and the risks:** Verified on main (06f70a3): development\_brief exits 0, responsibility-render --check passes, and all 8 CI checks are green.
+- **Why it beats the other paths:** Wins over premature automation because P1 \#11-\#12 and P1 \#14-\#15 directly test whether the register earns its upkeep.
+- **What would change this recommendation:** P1 \#15 continuation evaluation shows ordinary concise notes suffice at lower cost, or authorized Auteur author access becomes immediately available and takes priority.
 
 Approve it, or redirect by choosing any path in section 2.
 
-<sub>Traceable record: `adaptive:4fb23069aa6cd10dcbf0c209` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:22c82942abbcdcc2b8faabb3` (identity only; read the text above).</sub>
 
 ## 4. Independent critic objections and owner choice points
 
@@ -406,14 +420,15 @@ Approve it, or redirect by choosing any path in section 2.
 - Stages 2–5 retain the integrated product and Auteur priority. The recorded installation predates the new profiles. Installation fixes also contradict the claim that every friction item added a schema exception. _Limit:_ No independent Auteur trial or owner rating.
 - Fresh-context substantive review of the Stage 5 multi-horizon completion roadmap and the diagnostic Adaptive selection: PASS\_WITH\_FINDINGS; the material enrichment-rule finding and two minor findings were resolved before merge. _Limit:_ Same-model prompt-scoped review that sampled records and ran no tests; not independent human review, owner ratification or outcome evidence.
 - Auteur host\_agent.py validates identity. beginner/chapter\_planning.py lines 824 and 844 split exchange validation from outline interpretation. Reuse the native parser in the probe. A private import ties it to this snapshot. _Limit:_ Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
+- The three continuity stores (.sensemaking/knowledge/, .sensemaking/register/, docs/development-brief.md) are mechanically aligned under development\_brief.py with all 8 CI checks green on PR \#1453 (06f70a3), with no fourth store or hidden controller. _Limit:_ Verified mechanical alignment and CI only; does not establish long-horizon maintenance economy or human preference.
 - Fresh-context adversarial and architectural review of the Stage 2 divergent Product Definition candidates, the divergent development paths and the reasoned \#1 recommendation. Verdict: sound with findings. The candidates are genuinely distinct, none is materially better than the active definition, and Owner Confirmation is not required. Code prerequisites were confirmed. The producer remediated four findings: a mislabelled brief heading, Auteur evidence labelled as code verification, two unobservable reconsideration triggers, and an unchecked Skill count. _Limit:_ One read-only fresh-context review; not approval, owner ratification or semantic truth.
 
 ### Claims that remain unproven
 
 - Stage 2 - Product Definition: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Stage 3 - Product Design: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Stage 4 - Product Architecture: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
-- Stage 5 - Development Roadmap: Design commitment and initial implementation program only. No creative author judgment, independent comparative benefit or release qualification is established by this record.
+- Stage 3 - Product Design: Design conception and mechanical entry-check alignment only; fresh-agent continuation benefit over ordinary notes remains to be evaluated in P1 \#15.
+- Stage 4 - Product Architecture: Implemented mechanical architecture and read-only checks only; long-horizon maintenance economy remains to be evaluated in P1 \#14-\#15.
+- Stage 5 - Development Roadmap: Delegated sequencing plan only; no human author preference on GDA-012 or independent comparative superiority is established.
 
 ### Decisions you can make
 
@@ -447,57 +462,57 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **Selected: carry out construction or verification work (target: construction)**
 
-- **Selection:** Implement the initial Living Developmental Responsibility Register slice (P0 \#1-\#7: audit, typed schema, lifecycle transitions, GDA-001 through GDA-015 import, and deterministic Markdown projections) while keeping the Auteur creative receiving check independently gated on author access.
+- **Selection:** Proceed to Increment 3 (Build Loop and Development Strategy Review integration, P1 \#11-\#12) followed by Increment 4 (lifecycle transitions and continuation exercise, P1 \#14-\#15) on the unified three-surface architecture, while keeping GDA-012 independently gated on author access.
 
 **1. Reality and hard-gains health check**
 
-- Verdict: Mixed - some cycles compound, others pile on local or throwaway work.
-- Evidence: PR \#1450 added layered brief and register guidance but had not yet reconciled typed Forward records or implemented executable register support.
-- Evidence: Existing continuity\_v1 projections pass local checks (19/19 tests pass) but do not yet track GDA-001 through GDA-015 commitments.
+- Verdict: Compounding - recent cycles build toward product completion.
+- Evidence: PR \#1453 unified development\_brief.py across all three surfaces and cleared BRIEF\_EXIT=1 with all 8 CI checks green.
+- Evidence: Stages 3, 4 and 5 are now reconciled to the actual three-surface architecture rather than Auteur-era placeholders.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): Existing continuity\_v1 and projection tests pass (19 passed); register implementation not yet written.
-- Real user, beneficiary or external-evaluator outcome data: Zero human author outcome observations on Auteur; software-track register adoption awaits initial build and fresh-agent continuation exercise.
+- Code and unit-test verification (not outcome evidence): All 8 CI checks pass on main (06f70a3); 22 register and brief tests pass locally.
+- Real user, beneficiary or external-evaluator outcome data: Zero human author outcome observations on GDA-012; software-track continuation evaluation (P1 \#15) is next.
 - WARNING: zero real user or outcome observations across recent build cycles. Passing tests do not show that the product works for anyone.
 
 **3. Upstream assumption and reconsider_when audit**
 
-- `stage:9099744ca2fa20ac4e903a7e` (upstream assumption): **unverified** - Dec 23 D/C/D independent-tracks roadmap is newly reconciled; software-track register implementation and fresh-agent continuation have not yet been exercised.
-- `stage:67f247429e70360e619b2cbd` (upstream assumption): **held** - The served application exposed the handoff boundary. No separate runtime was needed.
-- `stage:8f05224c49d48db4e0167483` (upstream assumption): **held** - Ordinary practice recovered reversals and offered the stronger local fallback. Richer support still needs a demonstrated gain.
+- `stage:088e38578f18be253b5d4500` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
+- `stage:11c85485d166897a789baeb2` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
+- `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
 - `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both successors extended prior work. Independent author benefit remains unverified.
-- `stage:a905ecad3f9ce1187f30b7c2` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
-- `stage:a50f6437bbf34bb59265fcb8` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
-- `stage:31eaf0278a0bc14eacde3535` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
-- `stage:2d6c103da90b96e2b5bc30b1` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
-- `stage:063ba88782676739fc9fd690` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
-- `stage:6ef176b16601d0f8baa749eb` (revisit trigger): **held** - Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.
-- `stage:5b45dbe3cd43cae48b0749f3` (revisit trigger): **unverified** - The CLI was available. Its relative cost on small targets remains unknown.
-- `stage:b867bb8867912cd1b9a92c02` (revisit trigger): **held** - Separate experimental checkouts do not establish a requirement for separate stage stores.
+- `stage:0b8d9a6d60151a0503fd633f` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
+- `stage:6ec5da1d345379bab9c529f9` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
+- `stage:64724622cc06e4210591cfad` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
+- `stage:a1b394174115bb16a07a634c` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
+- `stage:2a08c5e0c34a1f86e645740d` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
+- `stage:94693ba49330f1078fbe389f` (revisit trigger): **held** - Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.
+- `stage:7dbe3e618ef11f092eed442d` (revisit trigger): **unverified** - The CLI was available. Its relative cost on small targets remains unknown.
+- `stage:d0698bff1071514138e912e9` (revisit trigger): **held** - Separate experimental checkouts do not establish a requirement for separate stage stores.
 - `stage:1a952acafa391b9cce67dbae` (revisit trigger): **held** - The creative activity remains a test of software development in Auteur.
 - `stage:62eba93665cb6872571337cb` (revisit trigger): **unverified** - Neither comparison observed independent adoption of the store alone.
 - `stage:12e2a304571ff2938bf146ae` (revisit trigger): **unverified** - A detailed brief was commissioned alongside agent work. Owner use frequency is unknown.
 - `stage:ecd01a893e5b41da9ebdb350` (revisit trigger): **unverified** - The comparison bundled method and record access. Their separate effects on adoption remain unknown.
-- `stage:f0cc2d4bdfcb841ff2fbd808` (revisit trigger): **held** - The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.
-- `stage:78132c3cf9c81eda05775186` (revisit trigger): **held** - The second agents inherited work from a previous cycle, making continuity material.
+- `stage:96f915f916fc84a73b1d5b43` (revisit trigger): **held** - The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.
+- `stage:24b357ea99c2c717c9f664af` (revisit trigger): **held** - The second agents inherited work from a previous cycle, making continuity material.
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> construction** - Build the initial Living Developmental Responsibility Register slice (P0 \#1-\#7) on the software track.
-  - Fit with owner intent: Matches Dec 23 D/C/D and Scope B authorization.
-  - Fit with the Product Definition: Extends the typed semantic store and deterministic Markdown projections.
-  - Verified codebase prerequisites and risks: Audited continuity.py and continuity\_projection.py; Python CLI and pytest environment verified.
-  - Why it wins: Unblocks software progress immediately while preserving the creative receiving gate.
-- **Alternative 2: reconsider-alternative -> development-roadmap** - Wait for authorized Auteur author access before advancing software work.
-  - Fit with owner intent: Preserves the creative gate but contradicts the Dec 23 independent-tracks commitment.
-  - Fit with the Product Definition: Leaves the semantic store unexercised on the new 15-responsibility program.
-  - Verified codebase prerequisites and risks: Author access is currently unavailable.
-  - Why it lost: Loses because it stalls authorized software work unnecessarily.
+- **#1 selected: execute -> construction** - Integrate Build Loop and Development Strategy Review (P1 \#11-\#12), then run lifecycle and continuation exercises (P1 \#14-\#15).
+  - Fit with owner intent: Matches owner's first-class register decision and 4-increment plan.
+  - Fit with the Product Definition: Connects real construction and review to the unified 3-surface entry.
+  - Verified codebase prerequisites and risks: PR \#1453 merged with green CI and BRIEF\_EXIT=0.
+  - Why it wins: Wins by closing the loop between building, reviewing and empirical continuation evaluation.
+- **Alternative 2: reconsider-alternative -> development-roadmap** - Pause software P1 work and wait for authorized Auteur author access for GDA-012.
+  - Fit with owner intent: Contradicts the December 23 independent-tracks decision.
+  - Fit with the Product Definition: Leaves the newly unified three-surface architecture unexercised.
+  - Verified codebase prerequisites and risks: Author access remains unavailable.
+  - Why it lost: Loses because it stalls authorized software progress unnecessarily.
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: Register implementation duplicates continuity\_v1 without clear value, fails deterministic projection checks, or requires unrequested schema migration of existing packs.
-- Then: Stop, keep existing continuity\_v1 packs untouched, and simplify the register to the smallest deterministic projection that preserves GDA-001 through GDA-015.
+- Stop when: P1 \#15 continuation evaluation shows ordinary concise notes match the three-surface entry at lower effort, or projections drift again without detection.
+- Then: Simplify the register surface or tighten the unified brief check before adding any further integration machinery.
 
-<sub>Traceable record: `adaptive:4fb23069aa6cd10dcbf0c209` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:22c82942abbcdcc2b8faabb3` (identity only; read the text above).</sub>
