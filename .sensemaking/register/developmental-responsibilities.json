@@ -62,20 +62,21 @@
       "intended_accomplishment": "Inspect actual product changes beyond fingerprints; classify responsibilities as confirmed, realized, superseded, invalidated or open.",
       "rationale": "Fingerprints alone cannot tell whether a semantic premise changed.",
       "priority": "P0",
-      "lifecycle_state": "exercised",
+      "lifecycle_state": "evaluated",
       "dependencies": [
         "GDA-001",
         "GDA-002"
       ],
       "realization_strategy": "Exercise a completed feature, contradictory evidence and an unrelated change, including a correct no-change judgment.",
       "fulfillment_criteria": "Accurate semantic classification across all three cases without false reopenings.",
-      "evidence_and_limits": "Implemented read-only semantic responsibility-impact tracer in responsibility_register.py/semantic_cli.py and wired 4-class substantive signal classification (confirmed/realized, contradicted/redirected, superseded/dispensable, no-change) into developmental-feedback.md. Held below fulfilled pending external multi-cycle exercise.",
+      "evidence_and_limits": "3-case fresh-agent behavioral test at b212a5e (docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md): 3/3 accurate classifications (confirmed/realized, contradicted/redirected, no-change), 0 false reopenings, 0 premature fulfilled claims. Held below fulfilled pending external multi-cycle exercise.",
       "reconsideration_conditions": "Reopen if mechanical diff checks suffice for the observed change classes.",
       "related_responsibilities": [
         "GDA-009"
       ],
       "transition_refs": [
-        "TR-011"
+        "TR-011",
+        "TR-013"
       ]
     },
     {
@@ -193,20 +194,21 @@
       "intended_accomplishment": "Connect observations to affected assumptions, alternatives and responsibilities; reopen the earliest invalid premise.",
       "rationale": "Keeps long-horizon roadmaps responsive to evidence without silent rewrites.",
       "priority": "P1",
-      "lifecycle_state": "exercised",
+      "lifecycle_state": "evaluated",
       "dependencies": [
         "GDA-001",
         "GDA-003"
       ],
       "realization_strategy": "Exercise evidence that confirms, redirects and makes a responsibility dispensable through typed records.",
       "fulfillment_criteria": "All three evidence classes exercised with preserved authority and historical alternatives.",
-      "evidence_and_limits": "Wired semantic responsibility-impact backward trace into adaptive-stage-selection-v1.md and verified upstream/downstream and linked continuity record resolution in tests/test_responsibility_register.py. Held below fulfilled pending external multi-cycle exercise.",
+      "evidence_and_limits": "3-case fresh-agent behavioral test at b212a5e confirmed accurate backward tracing via semantic responsibility-impact (Case 2 verified real VIEWS gap in development_brief.py and routed to Implementation under GDA-002 without falsely reopening Stage 4/5). Held below fulfilled pending external multi-cycle exercise.",
       "reconsideration_conditions": "Reopen if typed reconsideration adds overhead without improving roadmap decisions.",
       "related_responsibilities": [
         "GDA-010"
       ],
       "transition_refs": [
-        "TR-012"
+        "TR-012",
+        "TR-014"
       ]
     },
     {
@@ -537,6 +539,30 @@
       "successor_links": [
         "stage:088e38578f18be253b5d4500",
         "adaptive:22c82942abbcdcc2b8faabb3"
+      ]
+    },
+    {
+      "id": "TR-013",
+      "responsibility_id": "GDA-003",
+      "prior_state": "exercised",
+      "resulting_state": "evaluated",
+      "reason": "3-case fresh-agent behavioral test at b212a5e passed 3/3 (confirmed, contradicted, no-change) with 0 false reopenings.",
+      "evidence": "docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md",
+      "authority": "Owner-authorized Phase 3 decision gate; held below fulfilled pending external multi-cycle exercise",
+      "successor_links": [
+        "docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md"
+      ]
+    },
+    {
+      "id": "TR-014",
+      "responsibility_id": "GDA-009",
+      "prior_state": "exercised",
+      "resulting_state": "evaluated",
+      "reason": "3-case fresh-agent behavioral test at b212a5e confirmed responsibility-impact backward tracing routed Case 2 accurately to Implementation under GDA-002 without false upstream reopenings.",
+      "evidence": "docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md",
+      "authority": "Owner-authorized Phase 3 decision gate; held below fulfilled pending external multi-cycle exercise",
+      "successor_links": [
+        "docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md"
       ]
     }
   ]
