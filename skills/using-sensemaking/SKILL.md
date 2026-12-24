@@ -17,7 +17,7 @@ When asked to invent competing product experiences, try a [design exchange](refe
 
 For substantial long-horizon work, produce and maintain the [living development brief](references/living-development-brief.md) by default. Return the decision summary even when the owner does not ask for detail.
 
-For sustained work apply [developmental feedback](references/developmental-feedback.md). Reopen the decision responsible for a material discrepancy and verify the resulting change.
+For sustained work apply [developmental feedback](references/developmental-feedback.md) and [developmental ontology & knowledge lifecycle](references/developmental-ontology-v1.md). Reopen the decision responsible for a material discrepancy and verify the resulting change.
 
 For open product futures, use [generative long-horizon development](references/generative-long-horizon-development.md).
 Treat uncertain upside and evidential confidence separately. Carry a promising

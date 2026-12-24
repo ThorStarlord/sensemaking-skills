@@ -2817,6 +2817,64 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)
 
+    @semantic_group.command(name="knowledge-lesson-add")
+    @click.option(
+        "--path",
+        "knowledge_path",
+        type=click.Path(dir_okay=False, path_type=Path),
+        default=Path("docs/developmental-knowledge.md"),
+        show_default=True,
+        help="Path to Living Developmental Knowledge Markdown file",
+    )
+    @click.option("--title", required=True, help="Short lesson title")
+    @click.option(
+        "--status",
+        default="active",
+        show_default=True,
+        help="Knowledge lifecycle standing (active, revised, superseded, delayed_observation)",
+    )
+    @click.option("--prior", "prior_understanding", required=True, help="Prior understanding before this cycle")
+    @click.option("--observed", "observed_surprise", required=True, help="Observed surprise or reality signal")
+    @click.option("--causal", "causal_explanation", required=True, help="Causal explanation of the mechanism")
+    @click.option("--enabled", "newly_enabled", required=True, help="Product consequence and newly enabled possibility")
+    @click.option("--transferable", "transferable_insight", required=True, help="Transferable insight for other contexts")
+    @click.option("--open-question", "open_question", required=True, help="Remaining open question")
+    @click.option("--related", "related_records", required=True, help="Related responsibility, transition, or stage IDs")
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_knowledge_lesson_add(
+        knowledge_path: Path,
+        title: str,
+        status: str,
+        prior_understanding: str,
+        observed_surprise: str,
+        causal_explanation: str,
+        newly_enabled: str,
+        transferable_insight: str,
+        open_question: str,
+        related_records: str,
+        output_json: bool,
+    ) -> None:
+        """Append a validated causal lesson to Living Developmental Knowledge."""
+        from .semantic_architecture.developmental_knowledge import append_knowledge_lesson
+
+        try:
+            payload = append_knowledge_lesson(
+                knowledge_path,
+                title=title,
+                status=status,
+                prior_understanding=prior_understanding,
+                observed_surprise=observed_surprise,
+                causal_explanation=causal_explanation,
+                newly_enabled=newly_enabled,
+                transferable_insight=transferable_insight,
+                open_question=open_question,
+                related_records=related_records,
+            )
+        except (ValueError, OSError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+
 
 
 
