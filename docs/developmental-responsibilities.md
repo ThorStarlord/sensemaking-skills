@@ -12,8 +12,8 @@ Registration does not advance lifecycle status, grant action authority, or estab
 
 | ID | Priority | State | Title |
 | --- | --- | --- | --- |
-| `GDA-001` | P0 | **exercised** | Reconcile ambition and experimental priorities |
-| `GDA-002` | P0 | **exercised** | Integrate the complete living brief |
+| `GDA-001` | P0 | **evaluated** | Reconcile ambition and experimental priorities |
+| `GDA-002` | P0 | **evaluated** | Integrate the complete living brief |
 | `GDA-003` | P0 | **proposed** | Substantive developmental currentness |
 | `GDA-004` | P0 | **authorized** | Equivalent-information continuation |
 | `GDA-005` | P0 | **proposed** | Substantial software-development trajectories |
@@ -34,33 +34,33 @@ Registration does not advance lifecycle status, grant action authority, or estab
 
 ### `GDA-001` — Reconcile ambition and experimental priorities
 
-- **Lifecycle state:** `exercised`
+- **Lifecycle state:** `evaluated`
 - **Parent program:** Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)
 - **Origin & authority:** Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)
 - **Intended accomplishment:** Separate artistic reception from software-development evidence and produce reviewed successor Forward records and regenerated views.
 - **Rationale:** Prevents unavailable author access in Auteur from deadlocking authorized software development.
 - **Realization strategy:** Compile Dec 23 D/C/D owner intent, Stage 5 roadmap and Adaptive selection via continuity-prepare and regenerate all four projections.
 - **Fulfillment criteria:** Returning agent selects warranted software work from regenerated views without claiming the author trial complete, after fresh-context review.
-- **Evidence & limits:** PRs \#1450-\#1454 merged with all 9 CI checks green and Fresh-Context Substantive Review (retain); Stages 3-5 and Adaptive selection reconciled to the 3-surface architecture. Kept below fulfilled pending P1 \#15 continuation evaluation.
+- **Evidence & limits:** P1 \#15 fresh-agent 2-arm continuation exercise at f942203 (docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md): 3-surface entry recovered blockers, next responsibility and simplify/pivot triggers in 4 calls where ordinary practice could not. Held below fulfilled pending uncoached external adoption.
 - **Reconsideration conditions:** Reopen if fresh-context review identifies a causal or authority defect, or if author access arrives and supersedes priorities.
 - **Dependencies:** none
 - **Related responsibilities:** `GDA-002`, `GDA-009`, `GDA-012`
-- **Transition references:** `TR-001`, `TR-002`, `TR-007`
+- **Transition references:** `TR-001`, `TR-002`, `TR-007`, `TR-009`
 
 ### `GDA-002` — Integrate the complete living brief
 
-- **Lifecycle state:** `exercised`
+- **Lifecycle state:** `evaluated`
 - **Parent program:** Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)
 - **Origin & authority:** Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)
 - **Intended accomplishment:** Maintain executive decision, domain/product understanding, ontology-linked possibilities, architecture, horizons, implementation, feedback and history in linked layers.
 - **Rationale:** Ensures returning agents recover both the current decision and its reasoning without duplicating generated projections.
 - **Realization strategy:** Extend living-development-brief.md with layered developmental understanding and exercise a material change.
 - **Fulfillment criteria:** Fresh successor recovers both the decision and its reasoning from linked layers after a material change.
-- **Evidence & limits:** PR \#1453 unified development\_brief.py across .sensemaking/knowledge/, .sensemaking/register/ and docs/development-brief.md (BRIEF\_EXIT=0) with regression test. Kept below fulfilled pending P1 \#15 fresh-successor recovery exercise.
+- **Evidence & limits:** P1 \#15 fresh-agent 2-arm continuation exercise at f942203 confirmed a fresh successor recovered both the decision and its reasoning from the unified 3-surface entry in 4 calls. Held below fulfilled pending uncoached external repository evaluation.
 - **Reconsideration conditions:** Simplify if ordinary concise notes preserve equivalent decision and reasoning recovery.
 - **Dependencies:** `GDA-001`
 - **Related responsibilities:** `GDA-007`
-- **Transition references:** `TR-003`, `TR-008`
+- **Transition references:** `TR-003`, `TR-008`, `TR-010`
 
 ### `GDA-003` — Substantive developmental currentness
 

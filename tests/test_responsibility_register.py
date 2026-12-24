@@ -182,7 +182,7 @@ def test_cli_responsibility_query() -> None:
         [
             "semantic", "responsibility-query",
             "--register", str(REPO_REGISTER),
-            "--state", "exercised,in_progress,blocked",
+            "--state", "evaluated,in_progress,blocked",
             "--json",
         ],
     )
@@ -200,4 +200,70 @@ def test_cli_responsibility_query() -> None:
         ["semantic", "responsibility-query", "--register", str(REPO_REGISTER), "--state", "bogus"],
     )
     assert bad.exit_code != 0
+
+
+def test_lifecycle_superseded_transformed_reopened_retired() -> None:
+    """P1 #14: exercise superseded, transformed, reopened, and retired transitions."""
+    base = _minimal_register()
+    r1 = base["responsibilities"][0]
+    r1["lifecycle_state"] = "reopened"
+    r1["transition_refs"] = ["TR-001", "TR-002", "TR-003", "TR-004"]
+    base["transitions"].extend([
+        {
+            "id": "TR-003",
+            "responsibility_id": "GDA-001",
+            "prior_state": "in_progress",
+            "resulting_state": "transformed",
+            "reason": "Scope transformed after discovering 3-surface drift.",
+            "evidence": "PR #1453",
+            "authority": "Authorized development",
+            "successor_links": ["GDA-002"],
+        },
+        {
+            "id": "TR-004",
+            "responsibility_id": "GDA-001",
+            "prior_state": "transformed",
+            "resulting_state": "reopened",
+            "reason": "Reopened to verify continuation under changed premises.",
+            "evidence": "P1 #15 exercise",
+            "authority": "Authorized development",
+            "successor_links": [],
+        },
+    ])
+    r2 = dict(r1, id="GDA-002", title="Superseded item", lifecycle_state="superseded", transition_refs=["TR-005"])
+    r3 = dict(r1, id="GDA-003", title="Retired item", lifecycle_state="retired", transition_refs=["TR-006"])
+    base["responsibilities"].extend([r2, r3])
+    base["transitions"].extend([
+        {
+            "id": "TR-005",
+            "responsibility_id": "GDA-002",
+            "prior_state": None,
+            "resulting_state": "superseded",
+            "reason": "Superseded by unified 3-surface check.",
+            "evidence": "PR #1453",
+            "authority": "Owner decision",
+            "successor_links": ["GDA-001"],
+        },
+        {
+            "id": "TR-006",
+            "responsibility_id": "GDA-003",
+            "prior_state": None,
+            "resulting_state": "retired",
+            "reason": "Retired after ordinary notes proved equivalent.",
+            "evidence": "P1 #15 negative finding",
+            "authority": "Owner decision",
+            "successor_links": [],
+        },
+    ])
+
+    assert validate_register(base) is base
+    reg_md = render_responsibility_register(base)
+    hist_md = render_responsibility_history(base)
+    for state in ("reopened", "superseded", "retired"):
+        assert f"**{state}**" in reg_md
+    assert "(`in_progress` -> `transformed`)" in hist_md
+    assert "(`transformed` -> `reopened`)" in hist_md
+    assert "(`initial` -> `superseded`)" in hist_md
+    assert "(`initial` -> `retired`)" in hist_md
+
 
