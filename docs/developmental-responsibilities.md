@@ -15,14 +15,14 @@ Registration does not advance lifecycle status, grant action authority, or estab
 | `GDA-001` | P0 | **evaluated** | Reconcile ambition and experimental priorities |
 | `GDA-002` | P0 | **evaluated** | Integrate the complete living brief |
 | `GDA-003` | P0 | **evaluated** | Substantive developmental currentness |
-| `GDA-004` | P0 | **authorized** | Equivalent-information continuation |
-| `GDA-005` | P0 | **proposed** | Substantial software-development trajectories |
+| `GDA-004` | P0 | **exercised** | Equivalent-information continuation |
+| `GDA-005` | P0 | **exercised** | Substantial software-development trajectories |
 | `GDA-006` | P0 | **proposed** | Competing product futures through construction |
 | `GDA-007` | P1 | **authorized** | Selective intellectual preservation |
 | `GDA-008` | P1 | **proposed** | Consequential intellectual transformation |
 | `GDA-009` | P1 | **evaluated** | Adaptive roadmap reconsideration |
 | `GDA-010` | P1 | **proposed** | Downstream consequence continuity |
-| `GDA-011` | P1 | **authorized** | Methodological economy |
+| `GDA-011` | P1 | **exercised** | Methodological economy |
 | `GDA-012` | P1 | **blocked** | Creative receiving evaluation |
 | `GDA-013` | P2 | **proposed** | Cross-project intellectual transfer |
 | `GDA-014` | P2 | **proposed** | Independent adoption |
@@ -79,33 +79,33 @@ Registration does not advance lifecycle status, grant action authority, or estab
 
 ### `GDA-004` — Equivalent-information continuation
 
-- **Lifecycle state:** `authorized`
+- **Lifecycle state:** `exercised`
 - **Parent program:** Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)
 - **Origin & authority:** Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)
 - **Intended accomplishment:** Freeze identical source evidence, warnings and prior decisions for ordinary and Sensemaking arms and compare recovery after a changed premise.
 - **Rationale:** Isolates method and organization effects from asymmetric access to clues.
 - **Realization strategy:** Freeze source packet, vary only method/organization, introduce a changed premise after interruption, and record contamination/telemetry.
 - **Fulfillment criteria:** Completed matched comparison with recorded contamination, effort and missing telemetry.
-- **Evidence & limits:** Contract extended in living-development-brief.md; actual matched run pending.
+- **Evidence & limits:** Two-cycle matched comparison on OhMyGame (ee6753bc) with changed premise in Cycle 2 (docs/normal-use/2026-12-23-horizon2-ohmygame-results.md): functional tie (35/35 vs 39/39 vitest passed), ordinary practice used fewer tool calls (\~41 vs \~48). Token telemetry unavailable; held below fulfilled.
 - **Reconsideration conditions:** Stop or redesign if contamination invalidates the arm comparison.
 - **Dependencies:** `GDA-001`
 - **Related responsibilities:** `GDA-005`, `GDA-011`
-- **Transition references:** none
+- **Transition references:** `TR-015`
 
 ### `GDA-005` — Substantial software-development trajectories
 
-- **Lifecycle state:** `proposed`
+- **Lifecycle state:** `exercised`
 - **Parent program:** Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)
 - **Origin & authority:** Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)
 - **Intended accomplishment:** Run multi-cycle discovery, implementation, native use and fresh-agent continuation on a real software target (proposed: OhMyGame via DeepSeek Harness).
 - **Rationale:** Tests long-horizon agency on real software construction rather than predetermined single features.
 - **Realization strategy:** Give each arm the same broad creator outcome, baseline and comparable resources on separate branches.
 - **Fulfillment criteria:** Multi-cycle trajectories completed and compared on actual executable behavior and fresh-agent continuation.
-- **Evidence & limits:** Pending; no external mutation or run in PR \#1450.
+- **Evidence & limits:** Completed two-cycle software trajectory on OhMyGame (exp/h2-sensemaking c2cbb29d vs exp/h2-ordinary 382274d1) on local experimental branches with zero upstream mutation. Functional tie; no human playtest session yet.
 - **Reconsideration conditions:** Select an alternate authorized software target if OhMyGame/Harness execution is unavailable.
 - **Dependencies:** `GDA-004`
 - **Related responsibilities:** `GDA-006`, `GDA-013`
-- **Transition references:** none
+- **Transition references:** `TR-016`
 
 ### `GDA-006` — Competing product futures through construction
 
@@ -186,18 +186,18 @@ Registration does not advance lifecycle status, grant action authority, or estab
 
 ### `GDA-011` — Methodological economy
 
-- **Lifecycle state:** `authorized`
+- **Lifecycle state:** `exercised`
 - **Parent program:** Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)
 - **Origin & authority:** Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)
 - **Intended accomplishment:** Record actual effort, available token telemetry, owner reconstruction burden, repeated work and beneficiary outcomes; simplify where equivalent.
 - **Rationale:** Ensures Sensemaking mechanisms earn their maintenance and cognitive cost.
 - **Realization strategy:** Compare ordinary practice, concise notes and richer methods on real tasks; keep missing telemetry explicit.
 - **Fulfillment criteria:** Documented effort/outcome comparison with concrete simplification or retention decisions.
-- **Evidence & limits:** Contract extended in living-development-brief.md; empirical cost comparison pending.
+- **Evidence & limits:** OhMyGame Horizon 2 comparison recorded \~48 calls / 745 lines (Sensemaking) vs \~41 calls / 631 lines (Ordinary) with equivalent functional quality. Confirms Sensemaking continuity must stay lightweight/opt-in on well-structured repos.
 - **Reconsideration conditions:** Retire or simplify any mechanism that adds effort without consequential value.
 - **Dependencies:** `GDA-004`
 - **Related responsibilities:** `GDA-007`
-- **Transition references:** none
+- **Transition references:** `TR-017`
 
 ### `GDA-012` — Creative receiving evaluation
 

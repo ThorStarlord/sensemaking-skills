@@ -87,19 +87,21 @@
       "intended_accomplishment": "Freeze identical source evidence, warnings and prior decisions for ordinary and Sensemaking arms and compare recovery after a changed premise.",
       "rationale": "Isolates method and organization effects from asymmetric access to clues.",
       "priority": "P0",
-      "lifecycle_state": "authorized",
+      "lifecycle_state": "exercised",
       "dependencies": [
         "GDA-001"
       ],
       "realization_strategy": "Freeze source packet, vary only method/organization, introduce a changed premise after interruption, and record contamination/telemetry.",
       "fulfillment_criteria": "Completed matched comparison with recorded contamination, effort and missing telemetry.",
-      "evidence_and_limits": "Contract extended in living-development-brief.md; actual matched run pending.",
+      "evidence_and_limits": "Two-cycle matched comparison on OhMyGame (ee6753bc) with changed premise in Cycle 2 (docs/normal-use/2026-12-23-horizon2-ohmygame-results.md): functional tie (35/35 vs 39/39 vitest passed), ordinary practice used fewer tool calls (~41 vs ~48). Token telemetry unavailable; held below fulfilled.",
       "reconsideration_conditions": "Stop or redesign if contamination invalidates the arm comparison.",
       "related_responsibilities": [
         "GDA-005",
         "GDA-011"
       ],
-      "transition_refs": []
+      "transition_refs": [
+        "TR-015"
+      ]
     },
     {
       "id": "GDA-005",
@@ -109,19 +111,21 @@
       "intended_accomplishment": "Run multi-cycle discovery, implementation, native use and fresh-agent continuation on a real software target (proposed: OhMyGame via DeepSeek Harness).",
       "rationale": "Tests long-horizon agency on real software construction rather than predetermined single features.",
       "priority": "P0",
-      "lifecycle_state": "proposed",
+      "lifecycle_state": "exercised",
       "dependencies": [
         "GDA-004"
       ],
       "realization_strategy": "Give each arm the same broad creator outcome, baseline and comparable resources on separate branches.",
       "fulfillment_criteria": "Multi-cycle trajectories completed and compared on actual executable behavior and fresh-agent continuation.",
-      "evidence_and_limits": "Pending; no external mutation or run in PR #1450.",
+      "evidence_and_limits": "Completed two-cycle software trajectory on OhMyGame (exp/h2-sensemaking c2cbb29d vs exp/h2-ordinary 382274d1) on local experimental branches with zero upstream mutation. Functional tie; no human playtest session yet.",
       "reconsideration_conditions": "Select an alternate authorized software target if OhMyGame/Harness execution is unavailable.",
       "related_responsibilities": [
         "GDA-006",
         "GDA-013"
       ],
-      "transition_refs": []
+      "transition_refs": [
+        "TR-016"
+      ]
     },
     {
       "id": "GDA-006",
@@ -240,18 +244,20 @@
       "intended_accomplishment": "Record actual effort, available token telemetry, owner reconstruction burden, repeated work and beneficiary outcomes; simplify where equivalent.",
       "rationale": "Ensures Sensemaking mechanisms earn their maintenance and cognitive cost.",
       "priority": "P1",
-      "lifecycle_state": "authorized",
+      "lifecycle_state": "exercised",
       "dependencies": [
         "GDA-004"
       ],
       "realization_strategy": "Compare ordinary practice, concise notes and richer methods on real tasks; keep missing telemetry explicit.",
       "fulfillment_criteria": "Documented effort/outcome comparison with concrete simplification or retention decisions.",
-      "evidence_and_limits": "Contract extended in living-development-brief.md; empirical cost comparison pending.",
+      "evidence_and_limits": "OhMyGame Horizon 2 comparison recorded ~48 calls / 745 lines (Sensemaking) vs ~41 calls / 631 lines (Ordinary) with equivalent functional quality. Confirms Sensemaking continuity must stay lightweight/opt-in on well-structured repos.",
       "reconsideration_conditions": "Retire or simplify any mechanism that adds effort without consequential value.",
       "related_responsibilities": [
         "GDA-007"
       ],
-      "transition_refs": []
+      "transition_refs": [
+        "TR-017"
+      ]
     },
     {
       "id": "GDA-012",
@@ -563,6 +569,42 @@
       "authority": "Owner-authorized Phase 3 decision gate; held below fulfilled pending external multi-cycle exercise",
       "successor_links": [
         "docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md"
+      ]
+    },
+    {
+      "id": "TR-015",
+      "responsibility_id": "GDA-004",
+      "prior_state": null,
+      "resulting_state": "exercised",
+      "reason": "Completed matched 2-cycle equivalent-information continuation trial on OhMyGame (ee6753bc) with changed premise in Cycle 2; recorded functional tie.",
+      "evidence": "docs/normal-use/2026-12-23-horizon2-ohmygame-results.md",
+      "authority": "Owner-authorized Horizon 2 OhMyGame trial; held below fulfilled pending additional target and telemetry",
+      "successor_links": [
+        "docs/normal-use/2026-12-23-horizon2-ohmygame-results.md"
+      ]
+    },
+    {
+      "id": "TR-016",
+      "responsibility_id": "GDA-005",
+      "prior_state": null,
+      "resulting_state": "exercised",
+      "reason": "Completed 2-cycle software trajectories on OhMyGame experimental branches (exp/h2-sensemaking c2cbb29d vs exp/h2-ordinary 382274d1) with passing vitest suites.",
+      "evidence": "docs/normal-use/2026-12-23-horizon2-ohmygame-results.md",
+      "authority": "Owner-authorized Horizon 2 OhMyGame trial; zero upstream OhMyGame mutation",
+      "successor_links": [
+        "docs/normal-use/2026-12-23-horizon2-ohmygame-results.md"
+      ]
+    },
+    {
+      "id": "TR-017",
+      "responsibility_id": "GDA-011",
+      "prior_state": null,
+      "resulting_state": "exercised",
+      "reason": "Recorded actual effort (~48 vs ~41 calls, 745 vs 631 lines) and missing telemetry in OhMyGame Horizon 2 trial; preserved honest tie / slight ordinary economy edge.",
+      "evidence": "docs/normal-use/2026-12-23-horizon2-ohmygame-results.md",
+      "authority": "Owner-authorized Horizon 2 OhMyGame trial",
+      "successor_links": [
+        "docs/normal-use/2026-12-23-horizon2-ohmygame-results.md"
       ]
     }
   ]

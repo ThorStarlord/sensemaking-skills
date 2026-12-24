@@ -103,3 +103,24 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md
 - **Authority:** Owner-authorized Phase 3 decision gate; held below fulfilled pending external multi-cycle exercise
 - **Successor links:** `docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md`
+
+## `TR-015` — `GDA-004` (`initial` -> `exercised`)
+
+- **Reason:** Completed matched 2-cycle equivalent-information continuation trial on OhMyGame (ee6753bc) with changed premise in Cycle 2; recorded functional tie.
+- **Evidence:** docs/normal-use/2026-12-23-horizon2-ohmygame-results.md
+- **Authority:** Owner-authorized Horizon 2 OhMyGame trial; held below fulfilled pending additional target and telemetry
+- **Successor links:** `docs/normal-use/2026-12-23-horizon2-ohmygame-results.md`
+
+## `TR-016` — `GDA-005` (`initial` -> `exercised`)
+
+- **Reason:** Completed 2-cycle software trajectories on OhMyGame experimental branches (exp/h2-sensemaking c2cbb29d vs exp/h2-ordinary 382274d1) with passing vitest suites.
+- **Evidence:** docs/normal-use/2026-12-23-horizon2-ohmygame-results.md
+- **Authority:** Owner-authorized Horizon 2 OhMyGame trial; zero upstream OhMyGame mutation
+- **Successor links:** `docs/normal-use/2026-12-23-horizon2-ohmygame-results.md`
+
+## `TR-017` — `GDA-011` (`initial` -> `exercised`)
+
+- **Reason:** Recorded actual effort (\~48 vs \~41 calls, 745 vs 631 lines) and missing telemetry in OhMyGame Horizon 2 trial; preserved honest tie / slight ordinary economy edge.
+- **Evidence:** docs/normal-use/2026-12-23-horizon2-ohmygame-results.md
+- **Authority:** Owner-authorized Horizon 2 OhMyGame trial
+- **Successor links:** `docs/normal-use/2026-12-23-horizon2-ohmygame-results.md`
