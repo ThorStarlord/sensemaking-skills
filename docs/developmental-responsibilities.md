@@ -255,11 +255,11 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Rationale:** Validates product usability beyond maintainer-assisted sessions.
 - **Realization strategy:** Observe setup, Forward/Adaptive use, implementation and continuation; record friction and compare ordinary practice.
 - **Fulfillment criteria:** Completed uncoached adoption on an unfamiliar repository with friction and outcome report.
-- **Evidence & limits:** Exercised Sensemaking skills on two independent external repositories (OhMyGame ee6753bc and DeepSeek Harness db0821af) without maintainer coaching during execution. Held below fulfilled pending fully uncoached cold-start setup without protocol prompts.
+- **Evidence & limits:** Exercised Sensemaking skills on two independent external repositories (OhMyGame ee6753bc and DeepSeek Harness db0821af) without maintainer coaching during execution. Cycle 1 added opt-in \`semantic continuity-init\` (TR-025). Cycle 2 observed cold-start init succeeding (\<1s) but post-init register mutation stalling on JSON schema fields, and pivoted to add fail-closed \`semantic responsibility-add\` and \`semantic responsibility-transition\` CLI commands (TR-026; unit-tested; held below fulfilled pending Cycle 3 uncoached end-to-end observation).
 - **Reconsideration conditions:** Reopen packaging/onboarding if uncoached setup fails or stalls.
 - **Dependencies:** `GDA-001`, `GDA-002`
 - **Related responsibilities:** `GDA-015`
-- **Transition references:** `TR-019`
+- **Transition references:** `TR-019`, `TR-025`, `TR-026`
 
 ### `GDA-015` — Cumulative developmental agency
 

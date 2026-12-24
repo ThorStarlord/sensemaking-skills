@@ -323,13 +323,15 @@
       ],
       "realization_strategy": "Observe setup, Forward/Adaptive use, implementation and continuation; record friction and compare ordinary practice.",
       "fulfillment_criteria": "Completed uncoached adoption on an unfamiliar repository with friction and outcome report.",
-      "evidence_and_limits": "Exercised Sensemaking skills on two independent external repositories (OhMyGame ee6753bc and DeepSeek Harness db0821af) without maintainer coaching during execution. Held below fulfilled pending fully uncoached cold-start setup without protocol prompts.",
+      "evidence_and_limits": "Exercised Sensemaking skills on two independent external repositories (OhMyGame ee6753bc and DeepSeek Harness db0821af) without maintainer coaching during execution. Cycle 1 added opt-in `semantic continuity-init` (TR-025). Cycle 2 observed cold-start init succeeding (<1s) but post-init register mutation stalling on JSON schema fields, and pivoted to add fail-closed `semantic responsibility-add` and `semantic responsibility-transition` CLI commands (TR-026; unit-tested; held below fulfilled pending Cycle 3 uncoached end-to-end observation).",
       "reconsideration_conditions": "Reopen packaging/onboarding if uncoached setup fails or stalls.",
       "related_responsibilities": [
         "GDA-015"
       ],
       "transition_refs": [
-        "TR-019"
+        "TR-019",
+        "TR-025",
+        "TR-026"
       ]
     },
     {
@@ -700,6 +702,35 @@
       "successor_links": [
         "docs/normal-use/2026-12-23-rc5-qualification-dossier.md",
         "CHANGELOG.md"
+      ]
+    },
+    {
+      "id": "TR-025",
+      "responsibility_id": "GDA-014",
+      "prior_state": "exercised",
+      "resulting_state": "exercised",
+      "reason": "Cycle 1 increment: added opt-in `semantic continuity-init` to scaffold a validated starter Responsibility Register, rendered Markdown projections, and Living Development Brief in one command. Prediction: eliminates cold-start 15-field JSON schema guesswork for uncoached fresh agents. Displaced rivals: (1) auto-scaffolding inside `setup-skills`/`handoff` (rejected: violates lightweight/opt-in and non-mutation contracts); (2) docs-only copy-paste JSON template (rejected: still forces manual schema authoring and separate render). Falsification condition for Cycle 2: falsified if an uncoached fresh agent on a new repository either fails to discover/invoke `semantic continuity-init` or succeeds at init but stalls/errors on subsequent register updates (adding responsibilities or appending transitions).",
+      "evidence": "src/sensemaking_skills/semantic_architecture/responsibility_register.py; src/sensemaking_skills/semantic_cli.py; tests/test_continuity_init.py (3/3 pass)",
+      "authority": "Delegated Cycle 1 trace on exp/self-nested-feedback-trace (no owner ratification or fulfillment claimed)",
+      "successor_links": [
+        "src/sensemaking_skills/semantic_architecture/responsibility_register.py",
+        "src/sensemaking_skills/semantic_cli.py",
+        "tests/test_continuity_init.py"
+      ]
+    },
+    {
+      "id": "TR-026",
+      "responsibility_id": "GDA-014",
+      "prior_state": "exercised",
+      "resulting_state": "exercised",
+      "reason": "Cycle 2 contradiction-and-pivot: uncoached cold-start observation falsified TR-025 post-init assumption (continuity-init succeeded in <1s, but the first post-init transition and second responsibility addition stalled with missing required transition fields, forcing source inspection and hand-edited JSON). Backward impact trace (GDA-001/GDA-002 upstream; GDA-013/GDA-015/HIST-002 downstream) confirmed no upstream Forward stage reopening is needed. Kept continuity-init unchanged (avoided sunk-cost flag/template bloat) and pivoted to schema-validated, fail-closed CLI mutation commands (`semantic responsibility-add` and `semantic responsibility-transition`) that validate, update JSON, and re-render projections with zero fabricated authority. Falsification condition for Cycle 3: falsified if an uncoached fresh agent still stalls on post-init register updates or abandons the register for plain Markdown.",
+      "evidence": "src/sensemaking_skills/semantic_architecture/responsibility_register.py; src/sensemaking_skills/semantic_cli.py; tests/test_responsibility_mutations.py (15/15 pass across continuity_init, responsibility_register, responsibility_mutations)",
+      "authority": "Delegated Cycle 2 trace on exp/self-nested-feedback-trace (no owner ratification or fulfillment claimed)",
+      "successor_links": [
+        "src/sensemaking_skills/semantic_architecture/responsibility_register.py",
+        "src/sensemaking_skills/semantic_cli.py",
+        "tests/test_responsibility_mutations.py",
+        "stage:088e38578f18be253b5d4500"
       ]
     }
   ]

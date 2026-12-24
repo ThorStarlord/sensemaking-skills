@@ -173,3 +173,17 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** docs/normal-use/2026-12-23-rc5-qualification-dossier.md; CHANGELOG.md
 - **Authority:** Owner-authorized RC5 qualification and release-note prep
 - **Successor links:** `docs/normal-use/2026-12-23-rc5-qualification-dossier.md`, `CHANGELOG.md`
+
+## `TR-025` — `GDA-014` (`exercised` -> `exercised`)
+
+- **Reason:** Cycle 1 increment: added opt-in \`semantic continuity-init\` to scaffold a validated starter Responsibility Register, rendered Markdown projections, and Living Development Brief in one command. Prediction: eliminates cold-start 15-field JSON schema guesswork for uncoached fresh agents. Displaced rivals: (1) auto-scaffolding inside \`setup-skills\`/\`handoff\` (rejected: violates lightweight/opt-in and non-mutation contracts); (2) docs-only copy-paste JSON template (rejected: still forces manual schema authoring and separate render). Falsification condition for Cycle 2: falsified if an uncoached fresh agent on a new repository either fails to discover/invoke \`semantic continuity-init\` or succeeds at init but stalls/errors on subsequent register updates (adding responsibilities or appending transitions).
+- **Evidence:** src/sensemaking\_skills/semantic\_architecture/responsibility\_register.py; src/sensemaking\_skills/semantic\_cli.py; tests/test\_continuity\_init.py (3/3 pass)
+- **Authority:** Delegated Cycle 1 trace on exp/self-nested-feedback-trace (no owner ratification or fulfillment claimed)
+- **Successor links:** `src/sensemaking_skills/semantic_architecture/responsibility_register.py`, `src/sensemaking_skills/semantic_cli.py`, `tests/test_continuity_init.py`
+
+## `TR-026` — `GDA-014` (`exercised` -> `exercised`)
+
+- **Reason:** Cycle 2 contradiction-and-pivot: uncoached cold-start observation falsified TR-025 post-init assumption (continuity-init succeeded in \<1s, but the first post-init transition and second responsibility addition stalled with missing required transition fields, forcing source inspection and hand-edited JSON). Backward impact trace (GDA-001/GDA-002 upstream; GDA-013/GDA-015/HIST-002 downstream) confirmed no upstream Forward stage reopening is needed. Kept continuity-init unchanged (avoided sunk-cost flag/template bloat) and pivoted to schema-validated, fail-closed CLI mutation commands (\`semantic responsibility-add\` and \`semantic responsibility-transition\`) that validate, update JSON, and re-render projections with zero fabricated authority. Falsification condition for Cycle 3: falsified if an uncoached fresh agent still stalls on post-init register updates or abandons the register for plain Markdown.
+- **Evidence:** src/sensemaking\_skills/semantic\_architecture/responsibility\_register.py; src/sensemaking\_skills/semantic\_cli.py; tests/test\_responsibility\_mutations.py (15/15 pass across continuity\_init, responsibility\_register, responsibility\_mutations)
+- **Authority:** Delegated Cycle 2 trace on exp/self-nested-feedback-trace (no owner ratification or fulfillment claimed)
+- **Successor links:** `src/sensemaking_skills/semantic_architecture/responsibility_register.py`, `src/sensemaking_skills/semantic_cli.py`, `tests/test_responsibility_mutations.py`, `stage:088e38578f18be253b5d4500`
