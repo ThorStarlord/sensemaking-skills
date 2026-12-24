@@ -262,3 +262,12 @@ Apply the portable [continuity execution contract](../../skills/repository-seman
 on this repository. The reviewed typed packs and exact index are the
 handoff medium. Do not use an edited intent Markdown file as a proxy for
 a product state transition.
+
+When `.sensemaking/register/developmental-responsibilities.json` is present,
+authorized construction cites the relevant responsibility ID (`GDA-*` / `HIST-*`),
+records actual realization evidence and append-only lifecycle transitions,
+regenerates `docs/developmental-responsibilities.md` and `docs/developmental-history.md`
+with `sensemaking-skills semantic responsibility-render`, and verifies 3-surface
+sync (`development_brief` and `responsibility-render --check`). Never advance a
+responsibility to `fulfilled` on a contract edit, green unit tests alone, or a commit.
+

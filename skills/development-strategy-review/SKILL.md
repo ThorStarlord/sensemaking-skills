@@ -138,3 +138,6 @@ When prior ideas could change the result, use [generative continuity](../using-s
 ## Developmental handoff
 
 Before handing off a roadmap, reconcile actual implementation and later experiments against the active recommendation. Name the retired or transformed work, evidence, strongest contrary interpretation and reopening condition. Return this delta to the controller for its living brief in the authorized mode. A read-only run returns it inline.
+
+When `.sensemaking/register/developmental-responsibilities.json` is present, challenge any `fulfilled` or closure claim directly against the responsibility's recorded `fulfillment_criteria` and `evidence_and_limits`. Distinguish `in_progress`, `exercised`, `evaluated` and `fulfilled`; reject closure supported only by a contract edit, green unit tests alone, or a commit without the stated receiving evidence.
+

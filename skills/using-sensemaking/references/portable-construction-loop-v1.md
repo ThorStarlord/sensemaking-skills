@@ -547,3 +547,11 @@ beneficiary outcome, use [generative continuity](generative-continuity.md)
 to recover and challenge the originals. Preserve derivation separately from
 the decision. Revisit the opportunity during reconciliation when evidence
 changes. Apply the same knowledge-edit and execution boundaries above.
+
+When a target repository maintains `.sensemaking/register/developmental-responsibilities.json`,
+cite the relevant responsibility ID during BUILDER and RECONCILE, record actual
+realization evidence and append-only transitions when authorized, and keep
+implemented, exercised, evaluated and fulfilled distinct. In read-only mode,
+run `responsibility-render --check` or `responsibility-query` and return
+proposed transitions inline without writing.
+
