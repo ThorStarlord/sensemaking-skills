@@ -7,17 +7,17 @@ Working assessment. No new authority.
 
 **Governing intent and limits.** Preserve ADR 0038 and the integrated Skills plus typed semantic store commitment. Follow the owner-approved December 23 D/C/D direction and architectural confirmation: layered living documentation, independent creative and software evidence tracks, a first-class Living Developmental Responsibility Register, and a verified backward nested feedback loop (GDA-003 + GDA-009).
 
-**Previously expected.** PR #1457 wired the backward nested feedback loop (responsibility-impact + developmental-feedback.md + adaptive-stage-selection-v1.md) with unit tests, but fresh-agent behavioral performance across confirmed, contradicted and no-change signals had not yet been evaluated.
+**Previously expected.** Case 2 of the backward nested feedback loop behavioral test (docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md) exposed that development_brief.py VIEWS only watched docs/forward/development-roadmap.md, leaving product-definition.md, product-design.md and product-architecture.md unpinned.
 
-**Evidence and limits.** Bounded 3-case fresh-agent behavioral test at b212a5e (docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md) passed 3/3 with 0 false reopenings and 0 premature fulfilled claims: Case 1 classified confirmed/realized (7 calls), Case 2 verified a real VIEWS gap in development_brief.py and routed backward via responsibility-impact to Implementation under GDA-002 (7 calls), and Case 3 classified no-change (3 calls). Advanced GDA-003 and GDA-009 to evaluated (TR-013, TR-014), held below fulfilled pending external multi-cycle use.
+**Evidence and limits.** Added docs/forward/product-definition.md, docs/forward/product-design.md and docs/forward/product-architecture.md to development_brief.py VIEWS with regression test test_forward_stage_views_drift_reopens_brief. All 8 generated projections across .sensemaking/knowledge/ and .sensemaking/register/ are now pinned under one read-only entry check.
 
-**What changed and why.** Both forward 3-surface continuity (GDA-001, GDA-002) and the backward nested feedback loop (GDA-003, GDA-009) are now evaluated internally on sensemaking-skills. Kept GDA-012 independently blocked on author access.
+**What changed and why.** Closed the Case 2 VIEWS blind spot in development_brief.py so mutating any Forward stage view reopens docs/development-brief.md (EXIT=1). Kept GDA-012 independently blocked on author access.
 
-**Alternative and reopening condition.** Advancing GDA-003/GDA-009 to fulfilled was rejected because external multi-cycle validation remains open. Also noted Case 2's real finding (adding product-definition/design/architecture.md to development_brief.py VIEWS) as an optional small hardening follow-up.
+**Alternative and reopening condition.** Watching only development-roadmap.md was rejected because upstream Stage 2-4 edits could drift silently without reopening the living brief.
 
-**Next use and recovery.** Optionally apply Case 2's small development_brief.py VIEWS hardening, then proceed to Horizon 2 external software trajectories (GDA-004, GDA-005, GDA-011) on an authorized external target while keeping GDA-012 independently gated on author access.
+**Next use and recovery.** Proceed to Horizon 2 external software trajectories (GDA-004, GDA-005, GDA-011) on an authorized external target repository while keeping GDA-012 independently gated on author access.
 
-**Prediction, comparison and reversal.** Verify pytest (test_responsibility_register.py, test_development_brief.py), ruff check, development_brief (EXIT=0) and responsibility-render --check (EXIT=0) all pass.
+**Prediction, comparison and reversal.** Verify pytest (test_development_brief.py, test_responsibility_register.py), ruff check, development_brief (EXIT=0) and responsibility-render --check (EXIT=0) all pass.
 
 ### Recheck before continuing
 
@@ -28,6 +28,9 @@ Working assessment. No new authority.
 - [docs/developmental-history.md](developmental-history.md) <!-- sha256 a5bfefba23bccf29a8a2c8ad9bb0ed112ee654c9d13fe4313dc028cfc3cbf948 -->
 - [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 134bd408d9634407b96a91d3e072c82658f075e08e0f9ed96e94909a64db384b -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:088e38578f18be253b5d4500` <!-- sha256 2114a783aab048be8b1bfc390c574706c3d0b6fa1fd0f0a558b6b7a62c44e9ef -->
+- [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
+- [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
+- [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
 - [docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md](normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md) <!-- sha256 3514401207acfca8b9a7ae6776a6faad8eea2d0ad43e106ab467751765eb46b8 -->
 - [docs/normal-use/2026-12-23-responsibility-register-continuation-exercise.md](normal-use/2026-12-23-responsibility-register-continuation-exercise.md) <!-- sha256 59fa9dd05f50cf568a749ba3014463033ec64eddf7f19f73a5cdacc1a1601b30 -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 69bfabb13181002824dbdf69384f269ed22dd91f1f0d5529573428382340bab3 -->

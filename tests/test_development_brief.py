@@ -140,3 +140,24 @@ def test_register_and_projection_drift_reopens_brief(repo, capsys):
     assert run(repo, "read-only") == 1
     assert ".sensemaking/register" in capsys.readouterr().out
 
+
+def test_forward_stage_views_drift_reopens_brief(repo, capsys):
+    fwd = repo / "docs/forward"
+    fwd.mkdir(parents=True)
+    pdef = fwd / "product-definition.md"
+    parch = fwd / "product-architecture.md"
+    pdef.write_text("# Product definition\n")
+    parch.write_text("# Product architecture\n")
+    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+    data = proposal()
+    run(repo, "assessment", data, preview(repo, capsys, data))
+    assert run(repo, "read-only") == 0
+    pdef.write_text("# Product definition changed\n")
+    assert run(repo, "read-only") == 1
+    assert "Reconsider docs/forward/product-definition.md" in capsys.readouterr().out
+    pdef.write_text("# Product definition\n")
+    parch.write_text("# Product architecture changed\n")
+    assert run(repo, "read-only") == 1
+    assert "Reconsider docs/forward/product-architecture.md" in capsys.readouterr().out
+
+
