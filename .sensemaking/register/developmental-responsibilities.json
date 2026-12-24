@@ -340,7 +340,7 @@
       "intended_accomplishment": "Demonstrate across successive real cycles that earlier learning changes later understanding, ambition, choices and realized beneficiary outcomes.",
       "rationale": "A collection of local successes does not establish cumulative agency.",
       "priority": "P2",
-      "lifecycle_state": "proposed",
+      "lifecycle_state": "exercised",
       "dependencies": [
         "GDA-008",
         "GDA-010",
@@ -349,10 +349,12 @@
       ],
       "realization_strategy": "Longitudinal multi-cycle evaluation with interruption, changed premises, independent review and at least two independent repositories.",
       "fulfillment_criteria": "Longitudinal evidence across at least two independent repositories meeting 1.0 qualification.",
-      "evidence_and_limits": "Pending; longitudinal outcome, not a documentation task.",
+      "evidence_and_limits": "Multi-cycle evidence across two independent external repositories (OhMyGame ee6753bc x2 including open-outcome contradiction-and-pivot; DeepSeek Harness db0821af x1 with cross-project transfer) synthesized in docs/normal-use/2026-12-23-rc5-qualification-dossier.md. Held below fulfilled pending longitudinal uncoached real-world cycles.",
       "reconsideration_conditions": "Revisit thesis if longitudinal cycles show no cumulative advantage over ordinary practice.",
       "related_responsibilities": [],
-      "transition_refs": []
+      "transition_refs": [
+        "TR-023"
+      ]
     },
     {
       "id": "HIST-001",
@@ -387,21 +389,22 @@
       "intended_accomplishment": "Complete fresh freeze and 1.0 release qualification with outcome evidence from at least two independent repositories.",
       "rationale": "Post-RC4 RC5 identity is development-only; release qualification remains an unfulfilled milestone required for 1.0.",
       "priority": "P2",
-      "lifecycle_state": "proposed",
+      "lifecycle_state": "in_progress",
       "dependencies": [
         "GDA-014",
         "GDA-015"
       ],
       "realization_strategy": "Complete independent adoption and longitudinal outcome evidence on at least two unrelated repositories, then run fresh release freeze/qualification.",
       "fulfillment_criteria": "Fresh RC5 freeze and qualification evidence recorded across at least two independent repositories with owner release approval.",
-      "evidence_and_limits": "RC4 was qualified at d2652100 and supplies no qualification to post-RC4 bytes; B4/RC5 not reached.",
+      "evidence_and_limits": "RC5 pre-freeze qualification dossier and CHANGELOG.md 1.0.0-rc.5 release notes prepared at cb5f7ed (docs/normal-use/2026-12-23-rc5-qualification-dossier.md), synthesizing three external trials across two independent repositories (OhMyGame, DeepSeek Harness). Final 1.0.0rc5 freeze, wheel/sdist SHA-256 digests, hosted exact-head CI, and owner release authorization remain pending.",
       "reconsideration_conditions": "Reopen if owner changes the 1.0 release scope or qualification criteria.",
       "related_responsibilities": [
         "GDA-014",
         "GDA-015"
       ],
       "transition_refs": [
-        "TR-006"
+        "TR-006",
+        "TR-024"
       ]
     }
   ],
@@ -672,6 +675,31 @@
       "authority": "Owner-authorized Horizon 2 evaluation",
       "successor_links": [
         "docs/normal-use/2026-12-23-horizon2-dsh-results.md"
+      ]
+    },
+    {
+      "id": "TR-023",
+      "responsibility_id": "GDA-015",
+      "prior_state": "proposed",
+      "resulting_state": "exercised",
+      "reason": "Synthesized multi-cycle external evidence across two independent repositories (OhMyGame and DeepSeek Harness), including contradiction-and-pivot, in the RC5 pre-freeze qualification dossier; held below fulfilled pending longitudinal uncoached real-world cycles.",
+      "evidence": "docs/normal-use/2026-12-23-rc5-qualification-dossier.md; docs/normal-use/2026-12-23-ohmygame-contradiction-pivot-results.md; docs/normal-use/2026-12-23-horizon2-dsh-results.md",
+      "authority": "Owner-authorized RC5 qualification synthesis",
+      "successor_links": [
+        "docs/normal-use/2026-12-23-rc5-qualification-dossier.md"
+      ]
+    },
+    {
+      "id": "TR-024",
+      "responsibility_id": "HIST-002",
+      "prior_state": "proposed",
+      "resulting_state": "in_progress",
+      "reason": "Prepared 1.0.0-rc.5 pre-freeze qualification dossier and CHANGELOG.md release notes synthesizing two-repository external evidence; final freeze and publication await owner release authorization and exact-head artifact digests.",
+      "evidence": "docs/normal-use/2026-12-23-rc5-qualification-dossier.md; CHANGELOG.md",
+      "authority": "Owner-authorized RC5 qualification and release-note prep",
+      "successor_links": [
+        "docs/normal-use/2026-12-23-rc5-qualification-dossier.md",
+        "CHANGELOG.md"
       ]
     }
   ]

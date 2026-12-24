@@ -7,26 +7,27 @@ Working assessment. No new authority.
 
 **Governing intent and limits.** Preserve ADR 0038 and the integrated Skills plus typed semantic store commitment. Follow the owner-approved December 23 D/C/D direction: layered living documentation, independent creative and software evidence tracks, a first-class Living Developmental Responsibility Register, and honest empirical evaluation.
 
-**Previously expected.** PR #1462 recorded the Horizon 2 methodological lesson that multi-cycle nested-feedback trials require an open beneficiary outcome and a contradictory Cycle 2 signal rather than an additive feature request.
+**Previously expected.** PR #1463 completed the open-outcome + contradiction-and-pivot trial on ThorStarlord/ohmygame (ee6753bc), leaving 1.0.0-rc.5 qualification synthesis (HIST-002) as the natural next milestone.
 
-**Evidence and limits.** Completed the open-outcome + contradiction-and-pivot trial on ThorStarlord/ohmygame (ee6753bc, docs/normal-use/2026-12-23-ohmygame-contradiction-pivot-results.md): both arms independently chose structural flow health in Cycle 1 and both avoided the sunk-cost trap in Cycle 2 when contradicted. Arm A (Sensemaking, 1d9fed64, ~40 calls, 1110 lines, 12/12 passed) reopened its displaced rival with static+runtime state contracts and a Cycle 3 falsification condition; Arm B (Ordinary, 192c568b, ~47 calls, 261 lines, 25/25 passed) cleanly deleted obsolete Cycle 1 code and wired runtime state health into PlaytestOverlay. Verdict: functional tie with distinct tradeoffs.
+**Evidence and limits.** Prepared the 1.0.0-rc.5 Pre-Freeze Qualification Dossier (docs/normal-use/2026-12-23-rc5-qualification-dossier.md) and CHANGELOG.md 1.0.0-rc.5 UNRELEASED section synthesizing three external two-cycle trials across two independent repositories (OhMyGame ee6753bc x2, DeepSeek Harness db0821af x1). Advanced GDA-015 to exercised and HIST-002 to in_progress. Final 1.0.0rc5 freeze, wheel/sdist SHA-256 digests, hosted exact-head CI, and owner release authorization remain pending; GDA-012 remains blocked on author access.
 
-**What changed and why.** Demonstrated that the nested backward feedback loop works cleanly on a true contradiction-and-pivot task while honestly preserving that ordinary practice with a clear contradictory signal is a strong, leaner rival. Kept GDA-012 independently blocked on author access.
+**What changed and why.** Consolidated the RC5 development line (PRs #1450-#1463) into a single honest pre-freeze qualification packet with explicit claim ceilings and an owner release-cut procedure, reinforcing that Sensemaking continuity must remain lightweight and opt-in.
 
-**Alternative and reopening condition.** Treating either arm as universally superior was rejected; Sensemaking saved tool calls and preserved falsification continuity, while Ordinary retired obsolete code more aggressively and wired live UI.
+**Alternative and reopening condition.** Cutting 1.0.0rc5 immediately without owner release authorization or exact-head artifact digests was rejected to preserve release-contract integrity; reopen if owner changes 1.0 scope or qualification criteria.
 
-**Next use and recovery.** Decide whether to adopt any experimental slice on OhMyGame or DeepSeek Harness, or prepare 1.0 RC5 qualification (HIST-002) using the accumulated two-repository evidence.
+**Next use and recovery.** Owner can cut 1.0.0rc5 when ready, or move to practical work on DeepSeek Harness (the owner-selected next downstream repository).
 
-**Prediction, comparison and reversal.** Verify pytest (test_responsibility_register.py, test_development_brief.py), development_brief (EXIT=0) and responsibility-render --check (EXIT=0) all pass.
+**Prediction, comparison and reversal.** Verify pytest (test_responsibility_register.py, test_development_brief.py), development_brief (EXIT=0), and responsibility-render --check (EXIT=0) all pass.
 
 ### Recheck before continuing
 
 - [.sensemaking/evidence/2026-12-23-three-surface-architecture.md](../.sensemaking/evidence/2026-12-23-three-surface-architecture.md) <!-- sha256 59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9 -->
 - [.sensemaking/knowledge/three-surface-architecture-20261223.json](../.sensemaking/knowledge/three-surface-architecture-20261223.json) <!-- sha256 456036b537748f41817c3f142a69ba14b3ce0776d29dd947d41bb1a0fb55891b -->
-- [.sensemaking/register/developmental-responsibilities.json](../.sensemaking/register/developmental-responsibilities.json) <!-- sha256 9c1f3d4161452984cb4ee87f6d062e27dbb07a361f7b17765241d8d019394b48 -->
+- [.sensemaking/register/developmental-responsibilities.json](../.sensemaking/register/developmental-responsibilities.json) <!-- sha256 d3e82fadff5d103107c316d7581e4ccbc17b942cf4f88a01c2edbd847ce96847 -->
+- [CHANGELOG.md](../CHANGELOG.md) <!-- sha256 771458d4d66f700bd8d9780a534b1a747f5c400158c14b0a05dd5fcdfcdb27c7 -->
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:22c82942abbcdcc2b8faabb3` <!-- sha256 deb45879be4f6f6fdf621c3b6d2064ba04ded7dbf14fd9b7d83e6730404b6e78 -->
-- [docs/developmental-history.md](developmental-history.md) <!-- sha256 92fb1b642dcd5374060596e000be127c4807432962be337e99931eee79454028 -->
-- [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 3b760555e3ffe03f2a13bd07fa76a03f4d55c848e0b85508cfd555f8e62029b9 -->
+- [docs/developmental-history.md](developmental-history.md) <!-- sha256 784290795d729c5acd20cb40696c4d7997bdfe1d59f90c1a81a2cc73b65e9622 -->
+- [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 c5bbecd0a666562c47c3b63a96d4714c450a8b2803874338ecd88e8cbcd009ac -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:088e38578f18be253b5d4500` <!-- sha256 2114a783aab048be8b1bfc390c574706c3d0b6fa1fd0f0a558b6b7a62c44e9ef -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
@@ -34,8 +35,9 @@ Working assessment. No new authority.
 - [docs/normal-use/2026-12-23-horizon2-dsh-results.md](normal-use/2026-12-23-horizon2-dsh-results.md) <!-- sha256 1ad404b9ed31f06fdce94eba539f1aa1d48cc76c0a1188d98ce2a4a4838db29d -->
 - [docs/normal-use/2026-12-23-horizon2-ohmygame-results.md](normal-use/2026-12-23-horizon2-ohmygame-results.md) <!-- sha256 3bea883fc6ce6b5991bd51145534fd05bc16c48693a135939c123594039b8938 -->
 - [docs/normal-use/2026-12-23-ohmygame-contradiction-pivot-results.md](normal-use/2026-12-23-ohmygame-contradiction-pivot-results.md) <!-- sha256 e2e27c90340beffad2a934a09e577e419330c112537417356f3b1c228e580b04 -->
+- [docs/normal-use/2026-12-23-rc5-qualification-dossier.md](normal-use/2026-12-23-rc5-qualification-dossier.md) <!-- sha256 55833ef0f9918f389adfd97c3a306f6aba0b70ab843b54fc1f60fb088bc5a4da -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 69bfabb13181002824dbdf69384f269ed22dd91f1f0d5529573428382340bab3 -->
-<!-- evidence-index cfc1fc697383505223a81c1abdfdcb649dd33d35142bfd0cedd4ed10320d19ba -->
+<!-- evidence-index c5f82dbebaba4291ea07929f3d14354ca8c91db46f0e28f47cccce2e5dd50c2f -->
 <!-- /sensemaking:continuation -->
 
 ## Current decision • from a result to a new creation
