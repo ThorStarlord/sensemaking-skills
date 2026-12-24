@@ -42,4 +42,9 @@ When `.sensemaking/register/developmental-responsibilities.json` is present and 
 
 When designing a multi-cycle trial to test this nested feedback loop, do not confuse a **pre-scoped feature** with an **open beneficiary outcome**, and do not confuse an **additive Cycle 2 feature request** ("also handle X") with a real outer-loop return signal. Additive tasks test local coding; **contradictory reality signals** test adaptive backward tracing and pivoting, while **clean completion** and **generative discovery** test expiration-by-success (retiring fulfilled selections) and generative expansion of what becomes possible next.
 
+## Continuous developmental knowledge and cross-skill communication
+
+Use [developmental ontology and knowledge lifecycle semantics](developmental-ontology-v1.md) to keep **commitment state** (Responsibility Register) separate from **knowledge state** (`docs/developmental-knowledge.md`) across Corrective, Adaptive, and Generative loops. When an inner-loop cycle produces a durable causal lesson, newly enabled possibility, or transferable insight, record or revise it in `docs/developmental-knowledge.md` (directly or via `sensemaking-skills semantic knowledge-lesson-add`) so subsequent Skills and fresh agents inherit the causal explanation, not only the status transition. Preserve agent discretion over depth and representation; skip lesson recording for routine local fixes.
+
+
 
