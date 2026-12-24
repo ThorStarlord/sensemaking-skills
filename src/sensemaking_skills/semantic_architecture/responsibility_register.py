@@ -323,3 +323,67 @@ def query_register(
         "semantic_truth_established": False,
     }
 
+
+_CONTINUITY_REF_RE = re.compile(r"\b(?:intent|stage|adaptive|devstate):[0-9a-f]{24}\b")
+
+
+def trace_feedback_impact(data: dict[str, Any], responsibility_id: str) -> dict[str, Any]:
+    """Read-only mechanical backward/forward dependency trace for a responsibility.
+
+    Returns upstream dependencies, downstream dependents, related responsibilities,
+    transition history, and linked continuity record IDs so the active agent can
+    locate the earliest affected premise. Never decides semantic truth or reopens
+    any record automatically.
+    """
+    validate_register(data)
+    resp_by_id = {entry["id"]: entry for entry in data["responsibilities"]}
+    if responsibility_id not in resp_by_id:
+        raise ValueError(f"unknown responsibility_id: {responsibility_id!r}")
+
+    target = resp_by_id[responsibility_id]
+    trans_by_id = {tr["id"]: tr for tr in data["transitions"]}
+    history = [trans_by_id[tid] for tid in target["transition_refs"]]
+
+    upstream = [
+        {
+            "id": dep_id,
+            "lifecycle_state": resp_by_id[dep_id]["lifecycle_state"] if dep_id in resp_by_id else "external",
+            "title": resp_by_id[dep_id]["title"] if dep_id in resp_by_id else dep_id,
+        }
+        for dep_id in target["dependencies"]
+    ]
+    downstream = [
+        {
+            "id": entry["id"],
+            "priority": entry["priority"],
+            "lifecycle_state": entry["lifecycle_state"],
+            "title": entry["title"],
+            "relation": "depends_on" if responsibility_id in entry["dependencies"] else "related",
+        }
+        for entry in data["responsibilities"]
+        if entry["id"] != responsibility_id
+        and (
+            responsibility_id in entry["dependencies"]
+            or responsibility_id in entry["related_responsibilities"]
+        )
+    ]
+
+    linked_refs: set[str] = set(_CONTINUITY_REF_RE.findall(target["origin_authority"]))
+    for tr in history:
+        for link in tr["successor_links"]:
+            if _CONTINUITY_REF_RE.fullmatch(link):
+                linked_refs.add(link)
+
+    return {
+        "code": "SEMANTIC_RESPONSIBILITY_IMPACT_TRACED",
+        "repository": data["repository"],
+        "responsibility": target,
+        "transition_history": history,
+        "upstream_dependencies": upstream,
+        "downstream_dependents": downstream,
+        "linked_continuity_records": sorted(linked_refs),
+        "action_authorized": False,
+        "semantic_truth_established": False,
+    }
+
+
