@@ -2545,5 +2545,278 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)
 
+    @semantic_group.command(name="continuity-init")
+    @click.option(
+        "--repo",
+        "repo_root",
+        default=Path("."),
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Target repository root to initialize with lightweight continuity files.",
+    )
+    @click.option(
+        "--repository",
+        "repository_label",
+        default=None,
+        help="Repository display name (defaults to target directory name).",
+    )
+    @click.option(
+        "--program",
+        default="Initial development program",
+        help="Initial program name for the starter register and brief.",
+    )
+    @click.option(
+        "--responsibility-id",
+        default="INIT-001",
+        help="Stable ID for the starter responsibility (e.g. INIT-001).",
+    )
+    @click.option(
+        "--title",
+        default="Establish initial beneficiary outcome",
+        help="Title for the starter responsibility.",
+    )
+    @click.option(
+        "--outcome",
+        "intended_accomplishment",
+        default="Define and validate the first concrete beneficiary outcome for this repository.",
+        help="Intended accomplishment for the starter responsibility.",
+    )
+    @click.option(
+        "--force",
+        is_flag=True,
+        help="Overwrite existing continuity files if already present.",
+    )
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_continuity_init(
+        repo_root: Path,
+        repository_label: str | None,
+        program: str,
+        responsibility_id: str,
+        title: str,
+        intended_accomplishment: str,
+        force: bool,
+        output_json: bool,
+    ) -> None:
+        """Initialize lightweight, opt-in Sensemaking continuity files on a repository."""
+        from .semantic_architecture.responsibility_register import init_continuity_workspace
+
+        try:
+            payload = init_continuity_workspace(
+                repo_root,
+                repository=repository_label,
+                program=program,
+                responsibility_id=responsibility_id,
+                title=title,
+                intended_accomplishment=intended_accomplishment,
+                force=force,
+            )
+        except (ValueError, FileExistsError, OSError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+    @semantic_group.command(name="responsibility-add")
+    @click.option(
+        "--register",
+        "register_path",
+        default=Path(".sensemaking/register/developmental-responsibilities.json"),
+        type=click.Path(exists=True, dir_okay=False, path_type=Path),
+        help="Typed responsibility register JSON file.",
+    )
+    @click.option(
+        "--output",
+        "output_path",
+        default=Path("docs/developmental-responsibilities.md"),
+        type=click.Path(dir_okay=False, path_type=Path),
+        help="Current-state Markdown projection output path.",
+    )
+    @click.option(
+        "--history-output",
+        "history_output_path",
+        default=Path("docs/developmental-history.md"),
+        type=click.Path(dir_okay=False, path_type=Path),
+        help="Transition-history Markdown projection output path.",
+    )
+    @click.option("--id", "responsibility_id", required=True, help="Stable responsibility ID (e.g. INIT-002).")
+    @click.option("--title", required=True, help="Short title for the responsibility.")
+    @click.option(
+        "--outcome",
+        "intended_accomplishment",
+        required=True,
+        help="Intended beneficiary outcome for the responsibility.",
+    )
+    @click.option("--priority", default="P2", help="Priority level (P0, P1, or P2).")
+    @click.option("--program", "parent_program", default=None, help="Parent program (defaults to register program).")
+    @click.option(
+        "--origin-authority",
+        default="Proposed via semantic responsibility-add; no owner ratification implied.",
+        help="Explicit origin authority string.",
+    )
+    @click.option(
+        "--rationale",
+        default="Track a consequential developmental commitment across cycles.",
+        help="Rationale for the responsibility.",
+    )
+    @click.option(
+        "--strategy",
+        "realization_strategy",
+        default="Record prediction, displaced rival, and falsification condition before advancing.",
+        help="Realization strategy.",
+    )
+    @click.option(
+        "--fulfillment-criteria",
+        default="Observed real-world outcome satisfying the intended accomplishment.",
+        help="Criteria that would fulfill the responsibility.",
+    )
+    @click.option(
+        "--evidence-and-limits",
+        default="Proposed responsibility only; no implementation or verification evidence yet.",
+        help="Current evidence and limits.",
+    )
+    @click.option(
+        "--reconsideration-conditions",
+        default="Simplify, pivot, or retire if reality contradicts the premise.",
+        help="Conditions that reopen or pivot this responsibility.",
+    )
+    @click.option(
+        "--dependency",
+        "dependencies",
+        multiple=True,
+        help="Repeatable upstream dependency ID.",
+    )
+    @click.option(
+        "--related",
+        "related_responsibilities",
+        multiple=True,
+        help="Repeatable related responsibility ID.",
+    )
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_responsibility_add(
+        register_path: Path,
+        output_path: Path,
+        history_output_path: Path,
+        responsibility_id: str,
+        title: str,
+        intended_accomplishment: str,
+        priority: str,
+        parent_program: str | None,
+        origin_authority: str,
+        rationale: str,
+        realization_strategy: str,
+        fulfillment_criteria: str,
+        evidence_and_limits: str,
+        reconsideration_conditions: str,
+        dependencies: tuple[str, ...],
+        related_responsibilities: tuple[str, ...],
+        output_json: bool,
+    ) -> None:
+        """Append a schema-validated responsibility in proposed state and re-render projections."""
+        from .semantic_architecture.responsibility_register import add_responsibility
+
+        try:
+            payload = add_responsibility(
+                register_path,
+                responsibility_id=responsibility_id,
+                title=title,
+                intended_accomplishment=intended_accomplishment,
+                priority=priority,
+                parent_program=parent_program,
+                origin_authority=origin_authority,
+                rationale=rationale,
+                realization_strategy=realization_strategy,
+                fulfillment_criteria=fulfillment_criteria,
+                evidence_and_limits=evidence_and_limits,
+                reconsideration_conditions=reconsideration_conditions,
+                dependencies=dependencies,
+                related_responsibilities=related_responsibilities,
+                output_path=output_path,
+                history_output_path=history_output_path,
+            )
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+    @semantic_group.command(name="responsibility-transition")
+    @click.option(
+        "--register",
+        "register_path",
+        default=Path(".sensemaking/register/developmental-responsibilities.json"),
+        type=click.Path(exists=True, dir_okay=False, path_type=Path),
+        help="Typed responsibility register JSON file.",
+    )
+    @click.option(
+        "--output",
+        "output_path",
+        default=Path("docs/developmental-responsibilities.md"),
+        type=click.Path(dir_okay=False, path_type=Path),
+        help="Current-state Markdown projection output path.",
+    )
+    @click.option(
+        "--history-output",
+        "history_output_path",
+        default=Path("docs/developmental-history.md"),
+        type=click.Path(dir_okay=False, path_type=Path),
+        help="Transition-history Markdown projection output path.",
+    )
+    @click.option("--id", "responsibility_id", required=True, help="Target responsibility ID (e.g. GDA-014).")
+    @click.option("--to-state", "resulting_state", required=True, help="Resulting lifecycle state.")
+    @click.option("--reason", required=True, help="Explicit reason for the transition.")
+    @click.option("--evidence", required=True, help="Explicit observed evidence for the transition.")
+    @click.option(
+        "--authority",
+        required=True,
+        help="Explicit authority basis (required; never fabricated).",
+    )
+    @click.option(
+        "--transition-id",
+        default=None,
+        help="Optional explicit transition ID (auto-generates next TR-NNN if omitted).",
+    )
+    @click.option(
+        "--successor-link",
+        "successor_links",
+        multiple=True,
+        help="Repeatable successor link (artifact path, ID, or continuity record).",
+    )
+    @click.option(
+        "--evidence-and-limits",
+        default=None,
+        help="Optional updated evidence_and_limits text for the responsibility.",
+    )
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_responsibility_transition(
+        register_path: Path,
+        output_path: Path,
+        history_output_path: Path,
+        responsibility_id: str,
+        resulting_state: str,
+        reason: str,
+        evidence: str,
+        authority: str,
+        transition_id: str | None,
+        successor_links: tuple[str, ...],
+        evidence_and_limits: str | None,
+        output_json: bool,
+    ) -> None:
+        """Append a schema-validated lifecycle transition and re-render projections."""
+        from .semantic_architecture.responsibility_register import record_transition
+
+        try:
+            payload = record_transition(
+                register_path,
+                responsibility_id=responsibility_id,
+                resulting_state=resulting_state,
+                reason=reason,
+                evidence=evidence,
+                authority=authority,
+                transition_id=transition_id,
+                successor_links=successor_links,
+                evidence_and_limits=evidence_and_limits,
+                output_path=output_path,
+                history_output_path=history_output_path,
+            )
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+
 
 

@@ -7,37 +7,35 @@ Working assessment. No new authority.
 
 **Governing intent and limits.** Preserve ADR 0038 and the integrated Skills plus typed semantic store commitment. Follow the owner-approved December 23 D/C/D direction: layered living documentation, independent creative and software evidence tracks, a first-class Living Developmental Responsibility Register, and honest empirical evaluation.
 
-**Previously expected.** PR #1463 completed the open-outcome + contradiction-and-pivot trial on ThorStarlord/ohmygame (ee6753bc), leaving 1.0.0-rc.5 qualification synthesis (HIST-002) as the natural next milestone.
+**Previously expected.** PR #1465 recorded the self-targeted nested feedback deep trace on exp/self-nested-feedback-trace, surfacing both a real register-mutation ergonomics bottleneck and an empty linked_continuity_records gap on GDA-014.
 
-**Evidence and limits.** Prepared the 1.0.0-rc.5 Pre-Freeze Qualification Dossier (docs/normal-use/2026-12-23-rc5-qualification-dossier.md) and CHANGELOG.md 1.0.0-rc.5 UNRELEASED section synthesizing three external two-cycle trials across two independent repositories (OhMyGame ee6753bc x2, DeepSeek Harness db0821af x1). Advanced GDA-015 to exercised and HIST-002 to in_progress. Final 1.0.0rc5 freeze, wheel/sdist SHA-256 digests, hosted exact-head CI, and owner release authorization remain pending; GDA-012 remains blocked on author access.
+**Evidence and limits.** Adopted semantic continuity-init, semantic responsibility-add, and semantic responsibility-transition into main, and wired stage:088e38578f18be253b5d4500 into TR-026 so semantic responsibility-impact --id GDA-014 --json mechanically surfaces linked_continuity_records. All unit tests (test_continuity_init, test_responsibility_register, test_responsibility_mutations, test_development_brief) pass.
 
-**What changed and why.** Consolidated the RC5 development line (PRs #1450-#1463) into a single honest pre-freeze qualification packet with explicit claim ceilings and an owner release-cut procedure, reinforcing that Sensemaking continuity must remain lightweight and opt-in.
+**What changed and why.** Closed the cold-start and post-init register-mutation schema cliffs for uncoached adoption (GDA-014) without violating the lightweight/opt-in boundary, and closed the Forward-stage linkage gap in responsibility-impact for GDA-014.
 
-**Alternative and reopening condition.** Cutting 1.0.0rc5 immediately without owner release authorization or exact-head artifact digests was rejected to preserve release-contract integrity; reopen if owner changes 1.0 scope or qualification criteria.
+**Alternative and reopening condition.** Auto-scaffolding inside setup-skills/handoff or keeping hand-edited JSON templates was rejected to preserve non-mutation contracts and eliminate schema errors; reopen if Cycle 3 uncoached adoption still stalls.
 
-**Next use and recovery.** Owner can cut 1.0.0rc5 when ready, or move to practical work on DeepSeek Harness (the owner-selected next downstream repository).
+**Next use and recovery.** Owner can cut 1.0.0rc5 when ready, or run an uncoached Cycle 3 cold-start adoption check on a fresh repository.
 
-**Prediction, comparison and reversal.** Verify pytest (test_responsibility_register.py, test_development_brief.py), development_brief (EXIT=0), and responsibility-render --check (EXIT=0) all pass.
+**Prediction, comparison and reversal.** Verify pytest (test_continuity_init.py, test_responsibility_register.py, test_responsibility_mutations.py, test_development_brief.py), development_brief (EXIT=0), and responsibility-render --check (EXIT=0) all pass.
 
 ### Recheck before continuing
 
 - [.sensemaking/evidence/2026-12-23-three-surface-architecture.md](../.sensemaking/evidence/2026-12-23-three-surface-architecture.md) <!-- sha256 59091a7e7248ea1580110ccb9f9a89cfe10e458b411947e52095f640a4af09e9 -->
 - [.sensemaking/knowledge/three-surface-architecture-20261223.json](../.sensemaking/knowledge/three-surface-architecture-20261223.json) <!-- sha256 456036b537748f41817c3f142a69ba14b3ce0776d29dd947d41bb1a0fb55891b -->
-- [.sensemaking/register/developmental-responsibilities.json](../.sensemaking/register/developmental-responsibilities.json) <!-- sha256 d3e82fadff5d103107c316d7581e4ccbc17b942cf4f88a01c2edbd847ce96847 -->
+- [.sensemaking/register/developmental-responsibilities.json](../.sensemaking/register/developmental-responsibilities.json) <!-- sha256 14beca8b36070f5b37f31838f1b03a2a001ae4ae7afa60654440c0f809afe9cd -->
 - [CHANGELOG.md](../CHANGELOG.md) <!-- sha256 771458d4d66f700bd8d9780a534b1a747f5c400158c14b0a05dd5fcdfcdb27c7 -->
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:22c82942abbcdcc2b8faabb3` <!-- sha256 deb45879be4f6f6fdf621c3b6d2064ba04ded7dbf14fd9b7d83e6730404b6e78 -->
-- [docs/developmental-history.md](developmental-history.md) <!-- sha256 784290795d729c5acd20cb40696c4d7997bdfe1d59f90c1a81a2cc73b65e9622 -->
-- [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 c5bbecd0a666562c47c3b63a96d4714c450a8b2803874338ecd88e8cbcd009ac -->
+- [docs/developmental-history.md](developmental-history.md) <!-- sha256 d3b6280c5f76b674bfa547c27026f88349191d5303f46467aa6e9eab49ae4fd7 -->
+- [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 ce67d1376449270e6439f94cbac3f4d63ea14ec664cd5cad63ce0c3e6d8d1252 -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:088e38578f18be253b5d4500` <!-- sha256 2114a783aab048be8b1bfc390c574706c3d0b6fa1fd0f0a558b6b7a62c44e9ef -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
-- [docs/normal-use/2026-12-23-horizon2-dsh-results.md](normal-use/2026-12-23-horizon2-dsh-results.md) <!-- sha256 1ad404b9ed31f06fdce94eba539f1aa1d48cc76c0a1188d98ce2a4a4838db29d -->
-- [docs/normal-use/2026-12-23-horizon2-ohmygame-results.md](normal-use/2026-12-23-horizon2-ohmygame-results.md) <!-- sha256 3bea883fc6ce6b5991bd51145534fd05bc16c48693a135939c123594039b8938 -->
-- [docs/normal-use/2026-12-23-ohmygame-contradiction-pivot-results.md](normal-use/2026-12-23-ohmygame-contradiction-pivot-results.md) <!-- sha256 e2e27c90340beffad2a934a09e577e419330c112537417356f3b1c228e580b04 -->
 - [docs/normal-use/2026-12-23-rc5-qualification-dossier.md](normal-use/2026-12-23-rc5-qualification-dossier.md) <!-- sha256 55833ef0f9918f389adfd97c3a306f6aba0b70ab843b54fc1f60fb088bc5a4da -->
+- [docs/normal-use/2026-12-23-self-nested-feedback-deep-trace.md](normal-use/2026-12-23-self-nested-feedback-deep-trace.md) <!-- sha256 f3e244d88e58fe8f5dd2a11246a2d759400f75097c33647094a5784e818bed5d -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 69bfabb13181002824dbdf69384f269ed22dd91f1f0d5529573428382340bab3 -->
-<!-- evidence-index c5f82dbebaba4291ea07929f3d14354ca8c91db46f0e28f47cccce2e5dd50c2f -->
+<!-- evidence-index ebd83bf8b6c1ab5f8a3c6bc95300308c76c585813fb4fa1b2280f3e3a66e86b4 -->
 <!-- /sensemaking:continuation -->
 
 ## Current decision • from a result to a new creation

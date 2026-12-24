@@ -387,3 +387,320 @@ def trace_feedback_impact(data: dict[str, Any], responsibility_id: str) -> dict[
     }
 
 
+def build_starter_register(
+    repository: str,
+    *,
+    program: str = "Initial development program",
+    responsibility_id: str = "INIT-001",
+    title: str = "Establish initial beneficiary outcome",
+    intended_accomplishment: str = (
+        "Define and validate the first concrete beneficiary outcome for this repository."
+    ),
+) -> dict[str, Any]:
+    """Build and validate a minimal, schema-valid starter Responsibility Register.
+
+    Starts the initial responsibility in ``proposed`` state with zero fabricated
+    authority or transitions so an uncoached agent can adopt Sensemaking continuity
+    in one step without hand-authoring the 15-field JSON schema.
+    """
+    data: dict[str, Any] = {
+        "schema_version": SCHEMA_VERSION,
+        "repository": repository.strip(),
+        "program": program.strip(),
+        "responsibilities": [
+            {
+                "id": responsibility_id.strip(),
+                "title": title.strip(),
+                "parent_program": program.strip(),
+                "origin_authority": "Proposed during opt-in continuity initialization; no owner ratification implied.",
+                "intended_accomplishment": intended_accomplishment.strip(),
+                "rationale": "Provide a lightweight, falsifiable continuity anchor across development cycles.",
+                "priority": "P0",
+                "lifecycle_state": "proposed",
+                "dependencies": [],
+                "realization_strategy": "Record prediction, displaced rival, and falsification condition before advancing.",
+                "fulfillment_criteria": "Observed real-world outcome satisfying the intended accomplishment.",
+                "evidence_and_limits": "Initialized starter record only; no implementation or verification evidence yet.",
+                "reconsideration_conditions": "Simplify, pivot, or retire if ordinary repository notes suffice or reality contradicts the premise.",
+                "related_responsibilities": [],
+                "transition_refs": [],
+            }
+        ],
+        "transitions": [],
+    }
+    return validate_register(data)
+
+
+def render_starter_development_brief(
+    *,
+    repository: str,
+    program: str,
+    responsibility_id: str,
+    title: str,
+    intended_accomplishment: str,
+) -> str:
+    """Render a minimal-ceremony Living Development Brief linked to the starter register."""
+    lines = [
+        f"# {repository} development brief",
+        "",
+        "<!-- sensemaking:continuation -->",
+        "## Resume development",
+        "",
+        "Working assessment. No new authority.",
+        "",
+        f"**Program.** {program}",
+        "",
+        f"**Active starter responsibility.** `{responsibility_id}` — {title}",
+        "",
+        f"**Intended accomplishment.** {intended_accomplishment}",
+        "",
+        "**Prediction, rival, and falsification.** Record what you expect to improve, at least one displaced rival approach, and what real observation in the next cycle would falsify this direction.",
+        "",
+        "### Continuity surfaces",
+        "",
+        "- [.sensemaking/register/developmental-responsibilities.json](../.sensemaking/register/developmental-responsibilities.json)",
+        "- [docs/developmental-responsibilities.md](developmental-responsibilities.md)",
+        "- [docs/developmental-history.md](developmental-history.md)",
+        "<!-- /sensemaking:continuation -->",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def init_continuity_workspace(
+    repo_root: Path,
+    *,
+    repository: str | None = None,
+    program: str = "Initial development program",
+    responsibility_id: str = "INIT-001",
+    title: str = "Establish initial beneficiary outcome",
+    intended_accomplishment: str = (
+        "Define and validate the first concrete beneficiary outcome for this repository."
+    ),
+    force: bool = False,
+) -> dict[str, Any]:
+    """Initialize lightweight opt-in Sensemaking continuity files in a repository.
+
+    Writes a validated starter Responsibility Register, its two rendered Markdown
+    projections, and a minimal Living Development Brief. Fails closed if any target
+    file already exists unless ``force=True``.
+    """
+    resolved_root = repo_root.resolve()
+    if not resolved_root.exists() or not resolved_root.is_dir():
+        raise ValueError(f"repository root does not exist or is not a directory: {repo_root}")
+
+    repo_label = (repository or resolved_root.name).strip()
+    register_path = resolved_root / ".sensemaking" / "register" / "developmental-responsibilities.json"
+    register_md_path = resolved_root / "docs" / "developmental-responsibilities.md"
+    history_md_path = resolved_root / "docs" / "developmental-history.md"
+    brief_path = resolved_root / "docs" / "development-brief.md"
+
+    targets = (register_path, register_md_path, history_md_path, brief_path)
+    existing = [str(p.relative_to(resolved_root)) for p in targets if p.exists()]
+    if existing and not force:
+        raise FileExistsError(
+            f"continuity files already exist (pass --force to overwrite): {', '.join(existing)}"
+        )
+
+    data = build_starter_register(
+        repo_label,
+        program=program,
+        responsibility_id=responsibility_id,
+        title=title,
+        intended_accomplishment=intended_accomplishment,
+    )
+    register_md = render_responsibility_register(data)
+    history_md = render_responsibility_history(data)
+    brief_md = render_starter_development_brief(
+        repository=repo_label,
+        program=data["program"],
+        responsibility_id=data["responsibilities"][0]["id"],
+        title=data["responsibilities"][0]["title"],
+        intended_accomplishment=data["responsibilities"][0]["intended_accomplishment"],
+    )
+
+    register_path.parent.mkdir(parents=True, exist_ok=True)
+    register_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    register_md_path.parent.mkdir(parents=True, exist_ok=True)
+    register_md_path.write_text(register_md, encoding="utf-8")
+    history_md_path.write_text(history_md, encoding="utf-8")
+    brief_path.write_text(brief_md, encoding="utf-8")
+
+    return {
+        "code": "SEMANTIC_CONTINUITY_INITIALIZED",
+        "repo_root": str(resolved_root),
+        "repository": repo_label,
+        "program": data["program"],
+        "responsibility_id": data["responsibilities"][0]["id"],
+        "created_files": [str(p.relative_to(resolved_root)) for p in targets],
+        "action_authorized": False,
+        "semantic_truth_established": False,
+    }
+
+
+_SEQ_TR_RE = re.compile(r"^TR-(\d+)$")
+
+
+def _next_transition_id(transitions: list[dict[str, Any]]) -> str:
+    """Return the next sequential TR-NNN identifier not yet present."""
+    existing = {tr["id"] for tr in transitions}
+    max_num = 0
+    for tid in existing:
+        match = _SEQ_TR_RE.fullmatch(tid)
+        if match:
+            max_num = max(max_num, int(match.group(1)))
+    candidate_num = max_num + 1
+    while f"TR-{candidate_num:03d}" in existing:
+        candidate_num += 1
+    return f"TR-{candidate_num:03d}"
+
+
+def _write_register_and_projections(
+    data: dict[str, Any],
+    *,
+    register_path: Path,
+    output_path: Path,
+    history_output_path: Path,
+) -> None:
+    """Validate register, render projections, and write all three files."""
+    validate_register(data)
+    register_md = render_responsibility_register(data)
+    history_md = render_responsibility_history(data)
+    register_path.parent.mkdir(parents=True, exist_ok=True)
+    register_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(register_md, encoding="utf-8")
+    history_output_path.parent.mkdir(parents=True, exist_ok=True)
+    history_output_path.write_text(history_md, encoding="utf-8")
+
+
+def add_responsibility(
+    register_path: Path,
+    *,
+    responsibility_id: str,
+    title: str,
+    intended_accomplishment: str,
+    priority: str = "P2",
+    parent_program: str | None = None,
+    origin_authority: str = "Proposed via semantic responsibility-add; no owner ratification implied.",
+    rationale: str = "Track a consequential developmental commitment across cycles.",
+    realization_strategy: str = "Record prediction, displaced rival, and falsification condition before advancing.",
+    fulfillment_criteria: str = "Observed real-world outcome satisfying the intended accomplishment.",
+    evidence_and_limits: str = "Proposed responsibility only; no implementation or verification evidence yet.",
+    reconsideration_conditions: str = "Simplify, pivot, or retire if reality contradicts the premise.",
+    dependencies: tuple[str, ...] = (),
+    related_responsibilities: tuple[str, ...] = (),
+    output_path: Path = Path("docs/developmental-responsibilities.md"),
+    history_output_path: Path = Path("docs/developmental-history.md"),
+) -> dict[str, Any]:
+    """Append a schema-validated responsibility in ``proposed`` state and re-render projections.
+
+    Never fabricates owner ratification or advances lifecycle state beyond ``proposed``.
+    Fails closed without modifying any file if validation fails.
+    """
+    data = load_register(register_path)
+    entry: dict[str, Any] = {
+        "id": responsibility_id.strip(),
+        "title": title.strip(),
+        "parent_program": (parent_program or data["program"]).strip(),
+        "origin_authority": origin_authority.strip(),
+        "intended_accomplishment": intended_accomplishment.strip(),
+        "rationale": rationale.strip(),
+        "priority": priority.strip(),
+        "lifecycle_state": "proposed",
+        "dependencies": [d.strip() for d in dependencies if d.strip()],
+        "realization_strategy": realization_strategy.strip(),
+        "fulfillment_criteria": fulfillment_criteria.strip(),
+        "evidence_and_limits": evidence_and_limits.strip(),
+        "reconsideration_conditions": reconsideration_conditions.strip(),
+        "related_responsibilities": [r.strip() for r in related_responsibilities if r.strip()],
+        "transition_refs": [],
+    }
+    data["responsibilities"].append(entry)
+    _write_register_and_projections(
+        data,
+        register_path=register_path,
+        output_path=output_path,
+        history_output_path=history_output_path,
+    )
+    return {
+        "code": "SEMANTIC_RESPONSIBILITY_ADDED",
+        "repository": data["repository"],
+        "responsibility_id": entry["id"],
+        "priority": entry["priority"],
+        "lifecycle_state": entry["lifecycle_state"],
+        "register": str(register_path),
+        "output": str(output_path),
+        "history_output": str(history_output_path),
+        "responsibility_count": len(data["responsibilities"]),
+        "action_authorized": False,
+        "semantic_truth_established": False,
+    }
+
+
+def record_transition(
+    register_path: Path,
+    *,
+    responsibility_id: str,
+    resulting_state: str,
+    reason: str,
+    evidence: str,
+    authority: str,
+    transition_id: str | None = None,
+    successor_links: tuple[str, ...] = (),
+    evidence_and_limits: str | None = None,
+    output_path: Path = Path("docs/developmental-responsibilities.md"),
+    history_output_path: Path = Path("docs/developmental-history.md"),
+) -> dict[str, Any]:
+    """Append a schema-validated lifecycle transition and re-render projections.
+
+    Requires explicit reason, evidence, and authority (zero fabricated authority).
+    Derives prior_state from the responsibility's current validated state and fails
+    closed without writing any file if the ID, state, or fields are invalid.
+    """
+    data = load_register(register_path)
+    resp_by_id = {entry["id"]: entry for entry in data["responsibilities"]}
+    rid = responsibility_id.strip()
+    if rid not in resp_by_id:
+        raise ValueError(f"unknown responsibility_id: {rid!r}")
+
+    entry = resp_by_id[rid]
+    prior_state = entry["lifecycle_state"]
+    tid = transition_id.strip() if transition_id is not None else _next_transition_id(data["transitions"])
+    transition: dict[str, Any] = {
+        "id": tid,
+        "responsibility_id": rid,
+        "prior_state": prior_state,
+        "resulting_state": resulting_state.strip(),
+        "reason": reason.strip(),
+        "evidence": evidence.strip(),
+        "authority": authority.strip(),
+        "successor_links": [link.strip() for link in successor_links if link.strip()],
+    }
+    data["transitions"].append(transition)
+    entry["transition_refs"].append(tid)
+    entry["lifecycle_state"] = transition["resulting_state"]
+    if evidence_and_limits is not None:
+        entry["evidence_and_limits"] = evidence_and_limits.strip()
+
+    _write_register_and_projections(
+        data,
+        register_path=register_path,
+        output_path=output_path,
+        history_output_path=history_output_path,
+    )
+    return {
+        "code": "SEMANTIC_RESPONSIBILITY_TRANSITION_RECORDED",
+        "repository": data["repository"],
+        "transition_id": tid,
+        "responsibility_id": rid,
+        "prior_state": prior_state,
+        "resulting_state": transition["resulting_state"],
+        "register": str(register_path),
+        "output": str(output_path),
+        "history_output": str(history_output_path),
+        "transition_count": len(data["transitions"]),
+        "action_authorized": False,
+        "semantic_truth_established": False,
+    }
+
