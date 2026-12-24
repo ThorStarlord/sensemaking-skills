@@ -13,6 +13,9 @@ BRIEF = "docs/development-brief.md"
 BEGIN = "<!-- sensemaking:continuation -->"
 END = "<!-- /sensemaking:continuation -->"
 VIEWS = (
+    "docs/forward/product-definition.md",
+    "docs/forward/product-design.md",
+    "docs/forward/product-architecture.md",
     "docs/forward/development-roadmap.md",
     "docs/adaptive-stage-selection.md",
     "docs/owner-decision-brief.md",
