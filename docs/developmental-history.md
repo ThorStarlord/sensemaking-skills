@@ -89,3 +89,17 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** src/sensemaking\_skills/semantic\_cli.py; skills/using-sensemaking/references/adaptive-stage-selection-v1.md; tests/test\_responsibility\_register.py
 - **Authority:** Owner-authorized backward nested feedback loop implementation; held below fulfilled pending external multi-cycle exercise
 - **Successor links:** `stage:088e38578f18be253b5d4500`, `adaptive:22c82942abbcdcc2b8faabb3`
+
+## `TR-013` — `GDA-003` (`exercised` -> `evaluated`)
+
+- **Reason:** 3-case fresh-agent behavioral test at b212a5e passed 3/3 (confirmed, contradicted, no-change) with 0 false reopenings.
+- **Evidence:** docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md
+- **Authority:** Owner-authorized Phase 3 decision gate; held below fulfilled pending external multi-cycle exercise
+- **Successor links:** `docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md`
+
+## `TR-014` — `GDA-009` (`exercised` -> `evaluated`)
+
+- **Reason:** 3-case fresh-agent behavioral test at b212a5e confirmed responsibility-impact backward tracing routed Case 2 accurately to Implementation under GDA-002 without false upstream reopenings.
+- **Evidence:** docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md
+- **Authority:** Owner-authorized Phase 3 decision gate; held below fulfilled pending external multi-cycle exercise
+- **Successor links:** `docs/normal-use/2026-12-23-backward-feedback-loop-behavioral-test.md`
