@@ -19,9 +19,9 @@ development brief and subsequent evidence before acting.
   - Pause software P1 work and wait for authorized Auteur author access for GDA-012.
 - **Stop when:** P1 \#15 continuation evaluation shows ordinary concise notes match the three-surface entry at lower effort, or projections drift again without detection.
 - **Then:** Simplify the register surface or tighten the unified brief check before adding any further integration machinery.
-- **Reconsider when:** P1 \#15 continuation evaluation shows ordinary concise notes suffice at lower cost, or authorized Auteur author access becomes immediately available and takes priority.
-- **Limit:** Authorized Increment 2-4 roadmap selection only; no human author preference or comparative superiority established.
-- **First cited source:** .sensemaking/evidence/2026-12-23-three-surface-architecture.md line 9
+- **Reconsider when:** Generative continuity test shows docs/developmental-knowledge.md adds no value over ordinary notes, or owner authorizes cutting 1.0.0rc5 immediately.
+- **Limit:** Delegated next-step selection only; does not authorize 1.0.0rc5 publication or claim GDA-008/GDA-014 fulfillment.
+- **First cited source:** .sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md line 3
 
 Section 2 also compares longer-term roadmap options. See section 4 for objections and section 5 for evidence.
 
@@ -239,11 +239,11 @@ For every decision fork: the chosen option, then every option that was set aside
 
 **Chosen: Sensemaking development roadmap**
 
-- **What it is:** Consolidate the unified three-surface architecture (Build Loop and Development Strategy Review integration, P1 \#11-\#12) and exercise lifecycle transitions and continuation (P1 \#14-\#15) before expanding into additional machinery, while keeping GDA-012 independently gated on author access.
-- **What you gain:** Advances Stage 5 past the completed P0 \#1-\#10 and Increment 1 milestones into P1 integration and empirical continuation evaluation.
-- **What it leaves unproven:** Delegated sequencing plan only; no human author preference on GDA-012 or independent comparative superiority is established.
+- **What it is:** Advance past the completed Horizon 1 and Horizon 2 milestones into generative developmental continuity (GDA-008 via docs/developmental-knowledge.md), uncoached Cycle 3 cold-start adoption (GDA-014 via continuity-init and register mutation CLI), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
+- **What you gain:** Retires the fulfilled Horizon 1 (P1 \#11-\#15) roadmap target after expiration by successful completion across PRs \#1455-\#1467.
+- **What it leaves unproven:** Delegated sequencing plan only; no human author preference on GDA-012, uncoached Cycle 3 fulfillment, or owner release authorization is established.
 
-<sub>Traceable record: `stage:088e38578f18be253b5d4500` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:ad571523d9c1239db37f4e3b` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path cold start third repository**
 
@@ -256,7 +256,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** First compare Sensemaking product investments. Reopen a third target if both self-development and Auteur depend on prior project familiarity.
 - **Revisit when:** When familiarity with both projects obscures whether a successor can work independently.
 
-<sub>Traceable record: `stage:64724622cc06e4210591cfad` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:74c5d6886bcfac99f8fc32d4` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path one command adoption**
 
@@ -269,7 +269,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show.
 - **Revisit when:** A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
 
-<sub>Traceable record: `stage:6ec5da1d345379bab9c529f9` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:25d335f9706918da8e0ac011` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path owner brief in use**
 
@@ -282,7 +282,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** Collecting a rating during the planned matched trial can share context. Owner availability and time costs are unknown. Reopen a standalone track for recurring decision difficulty.
 - **Revisit when:** The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
 
-<sub>Traceable record: `stage:0b8d9a6d60151a0503fd633f` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:7f505a47c8b6bae677ddacb6` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap adaptive first**
 
@@ -291,7 +291,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
 
-<sub>Traceable record: `stage:a1b394174115bb16a07a634c` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:26cd78c51f6b3cbd9cd5b81e` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap sensemaking only**
 
@@ -300,26 +300,26 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
-<sub>Traceable record: `stage:2a08c5e0c34a1f86e645740d` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:19a9af05020403b5e243c629` (identity only; read the text above).</sub>
 
 ### Adaptive stage selection - what to do next
 
 **Chosen: carry out construction or verification work (target: construction)**
 
-- **Reasoning:** Proceed to Increment 3 (Build Loop and Development Strategy Review integration, P1 \#11-\#12) followed by Increment 4 (lifecycle transitions and continuation exercise, P1 \#14-\#15) on the unified three-surface architecture, while keeping GDA-012 independently gated on author access.
-- **What it does:** Aligns Adaptive selection with the reconciled Stages 3-5 and focuses next execution on P1 integration and empirical continuation evaluation.
+- **Reasoning:** Exercise Living Developmental Knowledge (docs/developmental-knowledge.md) on a bounded generative continuity test (GDA-008) and uncoached Cycle 3 adoption (GDA-014), while keeping 1.0.0rc5 release freeze (HIST-002) ready for owner authorization and GDA-012 independently gated on author access.
+- **What it does:** Replaces the fulfilled Increment 3/4 selection after expiration by successful completion across PRs \#1455-\#1467.
 - **Other move considered:** Pause software P1 work and wait for authorized Auteur author access for GDA-012.
-- **Revisit when:** P1 \#15 continuation evaluation shows ordinary concise notes suffice at lower cost, or authorized Auteur author access becomes immediately available and takes priority.
+- **Revisit when:** Generative continuity test shows docs/developmental-knowledge.md adds no value over ordinary notes, or owner authorizes cutting 1.0.0rc5 immediately.
 
-<sub>Traceable record: `adaptive:22c82942abbcdcc2b8faabb3` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:0b70016021ac1d6de9c34cb4` (identity only; read the text above).</sub>
 
 ## 3. Final development roadmap (Stage 5)
 
-- **Next milestone:** Consolidate the unified three-surface architecture (Build Loop and Development Strategy Review integration, P1 \#11-\#12) and exercise lifecycle transitions and continuation (P1 \#14-\#15) before expanding into additional machinery, while keeping GDA-012 independently gated on author access.
-- **What it unlocks:** Advances Stage 5 past the completed P0 \#1-\#10 and Increment 1 milestones into P1 integration and empirical continuation evaluation.
+- **Next milestone:** Advance past the completed Horizon 1 and Horizon 2 milestones into generative developmental continuity (GDA-008 via docs/developmental-knowledge.md), uncoached Cycle 3 cold-start adoption (GDA-014 via continuity-init and register mutation CLI), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
+- **What it unlocks:** Retires the fulfilled Horizon 1 (P1 \#11-\#15) roadmap target after expiration by successful completion across PRs \#1455-\#1467.
 - **Depends on:** Sensemaking product architecture
 - **Explicit non-goals:**
-  - Delegated sequencing plan only; no human author preference on GDA-012 or independent comparative superiority is established.
+  - Delegated sequencing plan only; no human author preference on GDA-012, uncoached Cycle 3 fulfillment, or owner release authorization is established.
   - Not: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
   - Not: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
   - Not: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
@@ -340,22 +340,22 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Downstream build and verification results recorded against this roadmap:**
   - None yet. Success has not been demonstrated on the milestone itself.
 
-<sub>Traceable record: `stage:088e38578f18be253b5d4500` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:ad571523d9c1239db37f4e3b` (identity only; read the text above).</sub>
 
 ### Multi-horizon completion roadmap
 
 **Horizon 1 - immediate core**
 
-- Outcome: Build Loop and Development Strategy Review integrate the Responsibility Register (P1 \#11-\#12), and lifecycle transitions plus continuation are exercised (P1 \#14-\#15).
+- Outcome: Exercise Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008) and verify uncoached Cycle 3 cold-start adoption using continuity-init + responsibility-add/transition (GDA-014).
 - Steps:
-  1. Connect Build Loop and Development Strategy Review to responsibility IDs and evidence-grounded fulfillment challenges (P1 \#11-\#12).
-  2. Exercise superseded, transformed, reopened and retired transitions in tests and real register history (P1 \#14).
-  3. Run a bounded continuation exercise comparing the unified 3-surface entry against ordinary concise notes (P1 \#15).
+  1. Seed docs/developmental-knowledge.md with causal lessons from recent cycles and link it from docs/development-brief.md.
+  2. Run a bounded generative test (GDA-008) comparing a fresh agent with causal lessons against ordinary notes.
+  3. Run an uncoached Cycle 3 cold-start adoption check (GDA-014) on a fresh repository.
 - How it builds toward completion: Turns the implemented register from a mechanically tested store into an exercised and evaluated continuity practice.
 
 **Horizon 2 - empirical adequacy and user validation**
 
-- Outcome: Multi-cycle software trajectories compare Sensemaking against ordinary practice under equivalent information and measure actual effort and outcomes (GDA-004, GDA-005, GDA-011).
+- Outcome: Close 1.0.0rc5 freeze and qualification (HIST-002) with owner release authorization and hosted exact-head artifact digests.
 - Steps:
   1. Run equivalent-information continuation and multi-cycle software trajectories on an authorized target.
   2. Record effort, reconstruction burden and negative findings; simplify any mechanism that adds no consequential value.
@@ -371,12 +371,12 @@ For every decision fork: the chosen option, then every option that was set aside
 
 #### Trajectories to completion compared
 
-**Selected: consolidate-and-exercise-before-expanding**
+**Selected: generative-knowledge-and-uncoached-adoption**
 
 - Steps:
-  1. Integrate Build Loop and Development Strategy Review with the Responsibility Register (P1 \#11-\#12).
-  2. Exercise real lifecycle transitions (P1 \#14) and run a bounded continuation comparison against ordinary notes (P1 \#15).
-  3. Proceed to multi-cycle external trajectories or simplify based on observed continuation evidence.
+  1. Reconcile stale Stage 5/Adaptive records after expiration by successful completion.
+  2. Seed docs/developmental-knowledge.md and run a bounded generative continuity test (GDA-008).
+  3. Run uncoached Cycle 3 adoption (GDA-014) and prepare owner-authorized 1.0.0rc5 freeze (HIST-002).
 - Fit with owner intent: Honors the owner's first-class register decision and preference to test ideas through real construction and evaluation rather than expanding theory.
 - Fit with the Product Definition: Validates that the integrated Skills and 3-surface store actually improve returning-agent judgment.
 - Verified codebase prerequisites and risks: Verified in PR \#1453 (06f70a3): development\_brief, responsibility-render --check and all 8 CI checks pass on main.
@@ -385,7 +385,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - What gets harder in Horizons 2-3 if taken now: Deferring external multi-repo trials slightly delays 1.0 RC5 qualification until internal continuation is proven.
 - Condition that forces pivoting to the foundational refactor: If P1 \#15 continuation evaluation shows ordinary concise notes match the 3-surface entry at lower effort, simplify the register surface.
 
-**Not selected: expand-register-integrations-first**
+**Not selected: formal-65-concept-ontology-first**
 
 - Steps:
   1. Build additional automated register hooks and cross-repo index synchronization before exercising P1 \#14-\#15.
@@ -400,16 +400,16 @@ For every decision fork: the chosen option, then every option that was set aside
 
 ### The #1 recommendation right now
 
-- **Recommendation:** Proceed to Increment 3 (Build Loop and Development Strategy Review integration, P1 \#11-\#12) followed by Increment 4 (lifecycle transitions and continuation exercise, P1 \#14-\#15) on the unified three-surface architecture, while keeping GDA-012 independently gated on author access.
+- **Recommendation:** Exercise Living Developmental Knowledge (docs/developmental-knowledge.md) on a bounded generative continuity test (GDA-008) and uncoached Cycle 3 adoption (GDA-014), while keeping 1.0.0rc5 release freeze (HIST-002) ready for owner authorization and GDA-012 independently gated on author access.
 - **Why it serves owner intent:** Executes the owner's first-class register decision and Increment 2-4 plan.
 - **How it advances the Product Definition:** Connects everyday construction and review to the integrated three-surface continuity system.
 - **What the codebase requires first, and the risks:** Verified on main (06f70a3): development\_brief exits 0, responsibility-render --check passes, and all 8 CI checks are green.
 - **Why it beats the other paths:** Wins over premature automation because P1 \#11-\#12 and P1 \#14-\#15 directly test whether the register earns its upkeep.
-- **What would change this recommendation:** P1 \#15 continuation evaluation shows ordinary concise notes suffice at lower cost, or authorized Auteur author access becomes immediately available and takes priority.
+- **What would change this recommendation:** Generative continuity test shows docs/developmental-knowledge.md adds no value over ordinary notes, or owner authorizes cutting 1.0.0rc5 immediately.
 
 Approve it, or redirect by choosing any path in section 2.
 
-<sub>Traceable record: `adaptive:22c82942abbcdcc2b8faabb3` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:0b70016021ac1d6de9c34cb4` (identity only; read the text above).</sub>
 
 ## 4. Independent critic objections and owner choice points
 
@@ -428,7 +428,7 @@ Approve it, or redirect by choosing any path in section 2.
 - Stage 2 - Product Definition: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 - Stage 3 - Product Design: Design conception and mechanical entry-check alignment only; fresh-agent continuation benefit over ordinary notes remains to be evaluated in P1 \#15.
 - Stage 4 - Product Architecture: Implemented mechanical architecture and read-only checks only; long-horizon maintenance economy remains to be evaluated in P1 \#14-\#15.
-- Stage 5 - Development Roadmap: Delegated sequencing plan only; no human author preference on GDA-012 or independent comparative superiority is established.
+- Stage 5 - Development Roadmap: Delegated sequencing plan only; no human author preference on GDA-012, uncoached Cycle 3 fulfillment, or owner release authorization is established.
 
 ### Decisions you can make
 
@@ -462,13 +462,13 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **Selected: carry out construction or verification work (target: construction)**
 
-- **Selection:** Proceed to Increment 3 (Build Loop and Development Strategy Review integration, P1 \#11-\#12) followed by Increment 4 (lifecycle transitions and continuation exercise, P1 \#14-\#15) on the unified three-surface architecture, while keeping GDA-012 independently gated on author access.
+- **Selection:** Exercise Living Developmental Knowledge (docs/developmental-knowledge.md) on a bounded generative continuity test (GDA-008) and uncoached Cycle 3 adoption (GDA-014), while keeping 1.0.0rc5 release freeze (HIST-002) ready for owner authorization and GDA-012 independently gated on author access.
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Compounding - recent cycles build toward product completion.
-- Evidence: PR \#1453 unified development\_brief.py across all three surfaces and cleared BRIEF\_EXIT=1 with all 8 CI checks green.
-- Evidence: Stages 3, 4 and 5 are now reconciled to the actual three-surface architecture rather than Auteur-era placeholders.
+- Evidence: PRs \#1455-\#1467 merged with green CI; 30/30 local register/brief/mutation tests pass.
+- Evidence: docs/developmental-knowledge.md seeded with 3 causal lessons from actual development history.
 
 **2. Empirical outcome evidence audit**
 
@@ -478,15 +478,15 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **3. Upstream assumption and reconsider_when audit**
 
-- `stage:088e38578f18be253b5d4500` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
+- `stage:ad571523d9c1239db37f4e3b` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
 - `stage:11c85485d166897a789baeb2` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
 - `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
 - `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both successors extended prior work. Independent author benefit remains unverified.
-- `stage:0b8d9a6d60151a0503fd633f` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
-- `stage:6ec5da1d345379bab9c529f9` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
-- `stage:64724622cc06e4210591cfad` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
-- `stage:a1b394174115bb16a07a634c` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
-- `stage:2a08c5e0c34a1f86e645740d` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
+- `stage:7f505a47c8b6bae677ddacb6` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
+- `stage:25d335f9706918da8e0ac011` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
+- `stage:74c5d6886bcfac99f8fc32d4` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
+- `stage:26cd78c51f6b3cbd9cd5b81e` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
+- `stage:19a9af05020403b5e243c629` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
 - `stage:94693ba49330f1078fbe389f` (revisit trigger): **held** - Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.
 - `stage:7dbe3e618ef11f092eed442d` (revisit trigger): **unverified** - The CLI was available. Its relative cost on small targets remains unknown.
 - `stage:d0698bff1071514138e912e9` (revisit trigger): **held** - Separate experimental checkouts do not establish a requirement for separate stage stores.
@@ -515,4 +515,4 @@ Whether the recent work is compounding toward a complete product, what real outc
 - Stop when: P1 \#15 continuation evaluation shows ordinary concise notes match the three-surface entry at lower effort, or projections drift again without detection.
 - Then: Simplify the register surface or tighten the unified brief check before adding any further integration machinery.
 
-<sub>Traceable record: `adaptive:22c82942abbcdcc2b8faabb3` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:0b70016021ac1d6de9c34cb4` (identity only; read the text above).</sub>
