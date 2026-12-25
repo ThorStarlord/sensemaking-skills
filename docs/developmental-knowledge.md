@@ -39,7 +39,7 @@ Update this file **only** when actual construction, review, or external use prod
 
 ## Lesson 3 — Strategic selections expire by successful completion, not only by falsification
 
-- **Status:** `active`
+- **Status:** `revised`
 - **Prior understanding:** Hash-based freshness checks (`development_brief.py`) and contradiction-driven backward tracing were treated as sufficient to keep outer-loop representations aligned with current development.
 - **Observed surprise:** By commit `3b0cae0`, `development_brief.py` exited `0` (all file hashes matched), yet the active Stage 5 Forward Roadmap (`stage:088e38578f18be253b5d4500`) and Adaptive Stage Selection (`adaptive:22c82942abbcdcc2b8faabb3`) still instructed agents to build Increments 3 and 4 (`P1 #11–#15`), which had already been built, tested, and superseded by external trials and RC5 pre-freeze qualification.
 - **Causal explanation:** Representational synchronization (matching hashes) is not substantive developmental convergence. Because we updated the lighter `development-brief.md` and Responsibility Register after successful PRs without triggering Steward supersession on the Forward/Adaptive records, *success* silently obsoleted the active strategy.
@@ -47,6 +47,7 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** After a consequential inner-loop *success*, always check whether the governing roadmap horizon or active selection has been fulfilled and needs superseding—not just when something fails.
 - **Open question:** How can Steward supersession of Stage 5 / Adaptive Selection be made lightweight enough that agents don't skip it during fast PR cycles?
 - **Related records:** `stage:088e38578f18be253b5d4500`, `adaptive:22c82942abbcdcc2b8faabb3`, `skills/development-strategy-review/references/focused-review-methods.md`.
+- **Revision note:** Refined after 3b0cae0 retrospective baseline, Wave 3 GDA-008 exercise, and Whole-Loop Integration Test: distinguished Responsibility vs. Developmental Move, added non-blocking active_target_already_exercised advisories in continuity-reconcile-check, and added active-surface back-references in responsibility-impact.
 
 ---
 

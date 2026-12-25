@@ -1,0 +1,4 @@
+# Integrated Pass Reconciliation Evidence (2026-12-24)
+
+1. PR #1471 completed the bounded Wave 3 generative continuity experiment (GDA-008 -> exercised, TR-027), PR #1472 wired all 5 Forward specialist Skills + build-loop.md + knowledge-lesson-revise + honest unassessed_scope reporting, and PR #1473 demonstrated end-to-end cross-skill consumption and transformation in the Whole-Loop Integration Test.
+2. Because adaptive:0b70016021ac1d6de9c34cb4 still targeted the already-completed bounded GDA-008 test and carried stale P1 #11-#15 text in its embedded Adaptive Assessment & Stage-Routing Brief, this supersession retires the completed Wave 3 move and cleans the embedded brief while keeping GDA-008 exercised, GDA-014/HIST-002 as the active next frontier, and GDA-012 independently gated on author access.

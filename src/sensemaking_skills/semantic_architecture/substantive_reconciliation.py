@@ -58,8 +58,13 @@ def check_substantive_reconciliation(
     trans_ids: set[str] = {
         t["id"] for t in reg_data.get("transitions", []) if isinstance(t, dict) and "id" in t
     }
+    latest_tr_by_resp: dict[str, str] = {}
+    for t in reg_data.get("transitions", []):
+        if isinstance(t, dict) and "responsibility_id" in t and "id" in t:
+            latest_tr_by_resp[t["responsibility_id"]] = t["id"]
 
     findings: list[dict[str, str]] = []
+    advisories: list[dict[str, str]] = []
 
     # 1. Check active Adaptive Selection & Forward Roadmap statements against register states
     for label, path in (("adaptive-stage-selection", adaptive_path), ("development-roadmap", roadmap_path)):
@@ -92,6 +97,19 @@ def check_substantive_reconciliation(
                         "message": (
                             f"Active {label} statement still targets {rid}, which is already '{state}' "
                             f"in the Responsibility Register (possible expiration by successful completion)."
+                        ),
+                    })
+                elif state == "exercised":
+                    advisories.append({
+                        "kind": "active_target_already_exercised",
+                        "surface": label,
+                        "responsibility_id": rid,
+                        "lifecycle_state": state,
+                        "latest_transition": latest_tr_by_resp.get(rid, ""),
+                        "message": (
+                            f"Active {label} statement targets {rid}, which is already 'exercised' "
+                            f"(latest: {latest_tr_by_resp.get(rid, 'none')}); verify whether a specific "
+                            f"developmental move has already completed."
                         ),
                     })
 
@@ -129,6 +147,7 @@ def check_substantive_reconciliation(
         "checked_scope": [
             "explicit responsibility ID references in active Adaptive/Roadmap statements",
             "expiration-by-success against fulfilled/retired register states",
+            "non-blocking advisories when active targets are already in 'exercised' state",
             "orphaned IDs in active selections and Living Developmental Knowledge",
             "development-brief.md linkage to docs/developmental-knowledge.md",
         ],
@@ -138,6 +157,7 @@ def check_substantive_reconciliation(
             "substantive semantic truth or strategic adequacy (requires agent judgment)",
         ],
         "findings": findings,
+        "advisories": advisories,
         "clean": len(findings) == 0,
         "action_authorized": False,
         "semantic_truth_established": False,

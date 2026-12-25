@@ -327,7 +327,12 @@ def query_register(
 _CONTINUITY_REF_RE = re.compile(r"\b(?:intent|stage|adaptive|devstate):[0-9a-f]{24}\b")
 
 
-def trace_feedback_impact(data: dict[str, Any], responsibility_id: str) -> dict[str, Any]:
+def trace_feedback_impact(
+    data: dict[str, Any],
+    responsibility_id: str,
+    *,
+    repo_root: Path | None = None,
+) -> dict[str, Any]:
     """Read-only mechanical backward/forward dependency trace for a responsibility.
 
     Returns upstream dependencies, downstream dependents, related responsibilities,
@@ -373,6 +378,19 @@ def trace_feedback_impact(data: dict[str, Any], responsibility_id: str) -> dict[
         for link in tr["successor_links"]:
             if _CONTINUITY_REF_RE.fullmatch(link):
                 linked_refs.add(link)
+
+    if repo_root is not None:
+        for rel in ("docs/adaptive-stage-selection.md", "docs/forward/development-roadmap.md"):
+            surface_path = repo_root / rel
+            if not surface_path.exists():
+                continue
+            surface_text = surface_path.read_text(encoding="utf-8")
+            rec_match = re.search(r"^- Record:\s*`([^`]+)`", surface_text, re.MULTILINE)
+            stmt_match = re.search(r"^- Statement:\s*(.+)$", surface_text, re.MULTILINE)
+            if rec_match and stmt_match and re.search(rf"\b{re.escape(responsibility_id)}\b", stmt_match.group(1)):
+                rec_id = rec_match.group(1).strip()
+                if _CONTINUITY_REF_RE.fullmatch(rec_id):
+                    linked_refs.add(rec_id)
 
     return {
         "code": "SEMANTIC_RESPONSIBILITY_IMPACT_TRACED",
