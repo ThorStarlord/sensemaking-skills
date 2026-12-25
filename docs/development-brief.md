@@ -5,33 +5,31 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Embed lightweight subsystem-level long-horizon awareness at the two natural outer-loop doors (Return Bridge Review and Next-Move Selection).
+**Governing intent and limits.** Complete live probes of decision-replay, workspace-orient, and workspace-review-context and synthesize findings across all 5 probed subsystems in Lesson 11.
 
-**Previously expected.** PRs #1476-#1478 manually selected untouched subsystems (setup-skills, knowledge-audit, patch-rehearsal) to probe, without an explicit outer-loop prompt to check adjacent subsystem drift or untouched subsystems.
+**Previously expected.** PR #1479 embedded Door 1 & Door 2 outer-loop subsystem awareness; decision-replay and workspace-orient had not yet been exercised live on main.
 
-**Evidence and limits.** Adding two concise lines—Door 1 (adjacent drift & generative combinations in Inner-to-outer return bridge review) and Door 2 (untouched subsystem probe as a competing move in core-loop-map.md Step 3)—makes subsystem-level long-horizon awareness automatic with zero new machinery.
+**Evidence and limits.** decision-replay --handoff-only (HEAD~5 -> HEAD), zero-flag workspace-orient, and workspace-review-context --scope-only all succeeded on the first try with strict epistemic limits.
 
-**What changed and why.** Updated skills/development-strategy-review/references/focused-review-methods.md and skills/using-sensemaking/references/core-loop-map.md.
+**What changed and why.** Recorded Lesson 11 in docs/developmental-knowledge.md synthesizing all 5 probed subsystems (setup-skills, knowledge-audit, patch-rehearsal, decision-replay, workspace-orient) and identifying the workspace-orient + cli-map + core-loop-map.md generative combination for GDA-014.
 
-**Alternative and reopening condition.** Creating a separate subsystem-audit Skill or mandatory checklist was rejected to keep the outer loop lightweight and avoid bureaucracy.
+**Alternative and reopening condition.** Modifying decision-replay or workspace-orient code was rejected because both engines worked cleanly on live repository state.
 
-**Next use and recovery.** Use the updated outer-loop doors in subsequent cycles or proceed to uncoached external adoption (GDA-014) / 1.0.0-rc.5 release cut (HIST-002).
+**Next use and recovery.** Run uncoached external adoption (GDA-014) using the newly combined cold-start surface, or cut 1.0.0-rc.5 (HIST-002) when owner is ready.
 
-**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and targeted pytest suites (test_installed_skill_links, test_substantive_reconciliation) passing.
+**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and targeted pytest suites passing.
 
 ### Recheck before continuing
 
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:61724c497b7620cb4bc1bf6c` <!-- sha256 0d97040d9d60df4e0fed5988d0af0a119b54c738c66409816a4ac361d6b0324e -->
 - [docs/developmental-history.md](developmental-history.md) <!-- sha256 d5ffc3c92aa905c9c13e710b32761b20646572dec4b1aef3955bbd594df32d26 -->
-- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 cb7825c0ff459552ce80fe770db48d90c3fa7dd7f3d37ce8abe831bf45271423 -->
+- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 6feabec7d854ad5d6ba9cb0d117b8922e10cc7d39cf7fc3d70ea87624a74ed8d -->
 - [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 2f89fa23ef041b3824c6990ebfcfb901da2cb111e914141a3f741f35fb243ab3 -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:ad571523d9c1239db37f4e3b` <!-- sha256 e8b0fc6c394de35e032f58d7c5e4878c9ed9733ac55ba194834669691f546a8a -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 5f098c6968f09a97185666ffb9cac99e97e978865e80ad9e9ecc90a960195af7 -->
-- [skills/development-strategy-review/references/focused-review-methods.md](../skills/development-strategy-review/references/focused-review-methods.md) <!-- sha256 15563338438fd18efc7231b001f1208d59831897e0df497c1f3107379512f96d -->
-- [skills/using-sensemaking/references/core-loop-map.md](../skills/using-sensemaking/references/core-loop-map.md) <!-- sha256 ef2b83bb4e11fd6750d6c67a72ed7fe927f5652c4b5dd2fe8779382ef86a9e98 -->
 <!-- evidence-index d68099e489a7496ad6353ba7cd39eb299a6a21b4465be2dfa1ef7913e31399bf -->
 <!-- /sensemaking:continuation -->
 
