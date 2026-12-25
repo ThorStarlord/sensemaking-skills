@@ -2,6 +2,11 @@
 
 This reference holds the optional CLI and decision-time guidance that the controller's section 2 used to carry inline. It is conditional: load it when you are about to choose or run a semantic CLI operation, or when a decision needs product context. It is not a mandatory query, stage or lookup, and it grants no authority.
 
+**Cold-start orientation & CLI discovery (any Git repository, including non-Python or no `.sensemaking/` store).**
+- Run `sensemaking-skills semantic workspace-orient --json` (zero required flags) to orient a cold Git checkout, discover entry documents, language counts, and working-tree status without needing a prepared index.
+- Run `sensemaking-skills semantic cli-map --json` to see all registered `semantic` subcommands grouped by role (`core_continuity`, `steward_and_projections`, `specialized_or_domain`) with live one-line descriptions.
+- Read `references/core-loop-map.md` for the 8-step integrated loop across the packaged Skills.
+
 **Decision-time product context (when material).** For an open-ended
 repository-wide responsibility, the existing optional
 `semantic workspace-query --operation product-outline --include-candidates --json`

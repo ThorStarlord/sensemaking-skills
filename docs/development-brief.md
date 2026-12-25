@@ -5,19 +5,19 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Run the uncoached GDA-014 fresh-agent trial on deepseek-harness, probe semantic verification-plan live, record Lesson 13, and exercise Living Knowledge compression (superseding Lesson 6).
+**Governing intent and limits.** Fix the two concrete cold-start friction points uncovered by the uncoached GDA-014 trial on deepseek-harness (Lesson 13).
 
-**Previously expected.** PR #1484 left main converged at 10 active lessons (12 total) with GDA-014 uncoached adoption and verification-plan as the top next moves.
+**Previously expected.** PR #1485 showed an uncoached fresh agent on deepseek-harness opened SKILL.md + cli-operations-v1.md but missed workspace-orient, cli-map, and core-loop-map.md, and hit Section 7 receipt vs. read-only tension.
 
-**Evidence and limits.** Uncoached fresh agent on deepseek-harness produced a strong Priority 1 recommendation via ontology-first-entry-v1.md but missed core-loop-map.md, cli-map, and workspace-orient because SKILL.md is 30 KB and cli-operations-v1.md omits them; verification-plan succeeded on build_cli_surface_map; superseding Lesson 6 kept active lessons at 10.
+**Evidence and limits.** Adding a 3-bullet Cold-start orientation & CLI discovery block at the top of cli-operations-v1.md and noting the strict read-only / no-write-authority inline exception in SKILL.md Section 7 directly addresses both observed friction points.
 
-**What changed and why.** Recorded docs/normal-use/2026-12-25-gda014-uncoached-adoption-trial.md, added Lesson 13, superseded Lesson 6 per Lesson 7 compression rule, and refreshed docs/development-brief.md.
+**What changed and why.** Updated skills/using-sensemaking/references/cli-operations-v1.md and skills/using-sensemaking/SKILL.md.
 
-**Alternative and reopening condition.** Keeping Lesson 6 active at 11 active lessons was rejected to test real Living Knowledge compression at the Lesson 7 threshold.
+**Alternative and reopening condition.** Rewriting the entire 249-line SKILL.md controller was deferred to avoid breaking existing contract tests before re-testing uncoached discovery.
 
-**Next use and recovery.** Surface zero-flag workspace-orient and cli-map in cli-operations-v1.md (and note read-only exception in SKILL.md Section 7) to directly fix the observed GDA-014 friction, or cut 1.0.0-rc.5 (HIST-002).
+**Next use and recovery.** Re-test uncoached external adoption (GDA-014) or cut 1.0.0-rc.5 (HIST-002) when owner is ready.
 
-**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, knowledge-lesson-audit confirms 13 total / 10 active / 1 superseded, and targeted pytest suites passing.
+**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and targeted pytest suites (test_installed_skill_links, test_substantive_reconciliation) passing.
 
 ### Recheck before continuing
 
@@ -29,8 +29,9 @@ Working assessment. No new authority.
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
-- [docs/normal-use/2026-12-25-gda014-uncoached-adoption-trial.md](normal-use/2026-12-25-gda014-uncoached-adoption-trial.md) <!-- sha256 2c0ba688478558f6cc261885fef88fafb30c3229ba61dbac5b28a0f236e95cc9 -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 5f098c6968f09a97185666ffb9cac99e97e978865e80ad9e9ecc90a960195af7 -->
+- [skills/using-sensemaking/SKILL.md](../skills/using-sensemaking/SKILL.md) <!-- sha256 7723030a40844722d99fffca981dad08ba9985f97f099ba114de87f96d820cf8 -->
+- [skills/using-sensemaking/references/cli-operations-v1.md](../skills/using-sensemaking/references/cli-operations-v1.md) <!-- sha256 a6be952ff2e96a5bb8227986f3658c5c8138f945a76c65a5408830d8eae29ea0 -->
 <!-- evidence-index 9ab8e146567b0d24ebd70649ae16fbb489af028e82d13e45703e2ba6d90c25f7 -->
 <!-- /sensemaking:continuation -->
 
