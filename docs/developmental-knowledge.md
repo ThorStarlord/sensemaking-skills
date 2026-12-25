@@ -114,3 +114,16 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** Whenever a tool supports curated install profiles alongside an evolving core workflow, profile-drift audits should verify that every Skill referenced by the core loop is either installed or explicitly marked as requiring the full profile.
 - **Open question:** For M4 (when entrypoint is reconsidered as the default install profile), should entrypoint expand to include the 5 Forward specialists and development-strategy-review?
 - **Related records:** GDA-014, GDA-007
+
+---
+
+## Lesson 9 — Steward knowledge-audit surfaces multi-PR source drift honestly, while cli-map needs live help summaries to make 56 commands self-describing
+
+- **Status:** `active`
+- **Prior understanding:** Assumed cli-map tier grouping alone was sufficient for navigating Steward and specialized commands like knowledge-audit.
+- **Observed surprise:** Running semantic knowledge-audit across a live 10-commit span (320d83b -> f6f73e1) cleanly returned SEMANTIC_KNOWLEDGE_SOURCE_AUDIT with 100 affected records (truncated: true) and 6 explicit limits without overclaiming semantic truth, while cli-map previously listed all 56 commands as bare names.
+- **Causal explanation:** Grouping 56 commands into 3 tiers reduces surface sprawl, but bare command names still force fresh agents to probe --help on unfamiliar commands (like knowledge-audit's --indexed-ref/--current-ref contract).
+- **Product consequence & newly enabled possibility:** Extended cli-map to emit live Click short help strings in a descriptions map for all 56 commands with zero manual maintenance drift.
+- **Transferable insight:** CLI discovery maps should pull live short help text directly from the command registry so tiers and descriptions stay automatically synchronized.
+- **Open question:** When docs/developmental-knowledge.md reaches 10 lessons (one lesson away), does compression preserve causal sharpness across Lessons 1-10 (Lesson 7 delayed observation)?
+- **Related records:** GDA-007, GDA-010, GDA-014

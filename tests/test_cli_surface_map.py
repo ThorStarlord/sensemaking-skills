@@ -30,3 +30,9 @@ def test_cli_surface_map_classifies_all_semantic_commands() -> None:
     )
     assert payload["action_authorized"] is False
     assert payload["semantic_truth_established"] is False
+    descriptions = payload["descriptions"]
+    assert len(descriptions) == payload["total_commands"]
+    assert descriptions["knowledge-audit"]
+    assert descriptions["continuity-init"]
+    assert all(isinstance(v, str) for v in descriptions.values())
+

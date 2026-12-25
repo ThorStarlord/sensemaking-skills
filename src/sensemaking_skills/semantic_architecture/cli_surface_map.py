@@ -40,13 +40,17 @@ STEWARD_AND_PROJECTION_COMMANDS = frozenset({
 })
 
 
-def build_cli_surface_map(command_names: list[str]) -> dict[str, Any]:
+def build_cli_surface_map(
+    command_names: list[str],
+    command_help: dict[str, str] | None = None,
+) -> dict[str, Any]:
     """Classify registered semantic CLI commands into Core, Steward/Projections, and Specialized."""
     core: list[str] = []
     steward: list[str] = []
     specialized: list[str] = []
 
-    for name in sorted(set(command_names)):
+    unique_names = sorted(set(command_names))
+    for name in unique_names:
         if name in CORE_CONTINUITY_COMMANDS:
             core.append(name)
         elif name in STEWARD_AND_PROJECTION_COMMANDS:
@@ -54,7 +58,7 @@ def build_cli_surface_map(command_names: list[str]) -> dict[str, Any]:
         else:
             specialized.append(name)
 
-    return {
+    payload: dict[str, Any] = {
         "code": "SEMANTIC_CLI_SURFACE_MAPPED",
         "total_commands": len(core) + len(steward) + len(specialized),
         "tiers": {
@@ -65,3 +69,10 @@ def build_cli_surface_map(command_names: list[str]) -> dict[str, Any]:
         "action_authorized": False,
         "semantic_truth_established": False,
     }
+    if command_help is not None:
+        payload["descriptions"] = {
+            name: command_help.get(name, "").strip()
+            for name in unique_names
+        }
+    return payload
+
