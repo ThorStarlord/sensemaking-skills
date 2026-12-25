@@ -5,19 +5,19 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Cut the owner-authorized 1.0.0-rc.5 release candidate (HIST-002) on main.
+**Governing intent and limits.** Cut the owner-authorized 1.0.0-rc.5 release candidate (HIST-002) on main while preserving main source version 1.0.0rc5.dev0 per validate-release-contract.py.
 
 **Previously expected.** PR #1491 converged main at 8315575 with overall_clean=true, 41-line development-brief.md, 7 subsystem artifacts, and 13 lessons.
 
-**Evidence and limits.** pyproject.toml bumped to 1.0.0rc5, CHANGELOG.md dated 2026-12-25 with PRs #1450-#1491, and HIST-002 transitioned to evaluated (TR-030).
+**Evidence and limits.** CHANGELOG.md dated 2026-12-25 with PRs #1450-#1491, HIST-002 transitioned to evaluated (TR-030), and scripts/validate-release-contract.py passes with pyproject.toml at 1.0.0rc5.dev0.
 
 **What changed and why.** Prepared 1.0.0-rc.5 release metadata and register transition in PR #1492, ready to tag v1.0.0-rc.5 on main once CI passes.
 
-**Alternative and reopening condition.** Delaying 1.0.0-rc.5 for further internal polish was rejected to establish a clean frozen baseline before downstream construction.
+**Alternative and reopening condition.** Changing pyproject.toml on main to 1.0.0rc5 was rejected because scripts/validate-release-contract.py requires development source version 1.0.0rc5.dev0 on main.
 
 **Next use and recovery.** Tag v1.0.0-rc.5 on main and start downstream work (ohmygame or deepseek-harness) in a fresh session.
 
-**Prediction, comparison and reversal.** semantic continuity-status overall_clean=True and all CI checks green.
+**Prediction, comparison and reversal.** scripts/validate-release-contract.py, semantic continuity-status overall_clean=True, and all CI checks green.
 
 ### Recheck before continuing
 
@@ -31,8 +31,7 @@ Working assessment. No new authority.
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 5f098c6968f09a97185666ffb9cac99e97e978865e80ad9e9ecc90a960195af7 -->
-- [pyproject.toml](../pyproject.toml) <!-- sha256 e1b6cfc3cc00db5f94e6bbf519a9d82235552c47a982b13b607bc8a04fef663d -->
-<!-- evidence-index e4c502c4670ead1ab68a1cc2445dcc99176988dd7c382c8107d827f14d557d88 -->
+<!-- evidence-index 4bf5421e5054003db7f7fb57585d9eee186da71005586349b1ba870cb1086613 -->
 <!-- /sensemaking:continuation -->
 
 ## Historical archive
