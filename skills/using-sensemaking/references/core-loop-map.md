@@ -17,3 +17,8 @@
 6. **Update Commitments:** Record lifecycle changes via `semantic responsibility-transition` (or `responsibility-add`) and trace impact via `semantic responsibility-impact --id <ID> --json`.
 7. **Update Living Knowledge:** Capture or evolve causal lessons via `semantic knowledge-lesson-add`, `semantic knowledge-lesson-revise`, and `semantic knowledge-lesson-audit`.
 8. **Reconcile & Handoff:** Run `semantic continuity-reconcile-check --repo . --json` (and `semantic adaptive-supersede-draft` if an active selection expired by success) and refresh `docs/development-brief.md`.
+
+## Install Profile Note
+
+The 5 Forward specialist Skills (`owner-intent-reconstruction`, `domain-understanding-development`, `product-design-construction`, `product-design-adequacy-assessment`, `product-architecture-alignment-review`) and `development-strategy-review` are installed by the default `full` profile (`setup-skills`). They are **not** included in `--profile entrypoint` (which installs the 31-Skill repository-understanding subset).
+

@@ -12,16 +12,16 @@ development brief and subsequent evidence before acting.
 
 **What to decide next**
 
-- **Recorded recommendation:** Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 freeze (HIST-002) after completed Wave 3 and Whole-Loop integration.
+- **Recorded recommendation:** Run investigative self-application on untouched sensemaking-skills subsystems and close living-knowledge loops (GDA-007, GDA-010, GDA-014)
 - **Recorded reason:** Wins by retiring the already-completed Wave 3 move and advancing cleanly to uncoached adoption or release freeze.
 - **Outcome observations recorded:** 0
 - **Immediate alternatives compared for this decision**
   - Pause software P1 work and wait for authorized Auteur author access for GDA-012.
 - **Stop when:** Uncoached external adoption (GDA-014) stalls on setup/maintenance or shows no advantage over ordinary notes.
 - **Then:** Simplify the CLI surface or build targeted continuity-status/closeout ergonomics based on observed friction.
-- **Reconsider when:** Uncoached external adoption (GDA-014) exposes a blocking onboarding/usability defect, or owner authorizes cutting 1.0.0rc5 immediately.
+- **Reconsider when:** Reconsider when an uncoached external adoption trial (GDA-014) or M4 entrypoint-profile rollout decision changes the core loop boundary.
 - **Limit:** Delegated next-step selection only; does not authorize 1.0.0rc5 publication or claim GDA-008/GDA-014 fulfillment.
-- **First cited source:** .sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md line 3
+- **First cited source:** docs/developmental-knowledge.md line 3 at bb562db37d62d9569930447961c56f9f6d9f45b4
 
 Section 2 also compares longer-term roadmap options. See section 4 for objections and section 5 for evidence.
 
@@ -306,12 +306,12 @@ For every decision fork: the chosen option, then every option that was set aside
 
 **Chosen: carry out construction or verification work (target: construction)**
 
-- **Reasoning:** Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 release freeze (HIST-002) now that the bounded Wave 3 generative continuity move (GDA-008, TR-027) and Whole-Loop Integration Test (PR \#1473) are complete, while keeping GDA-012 independently gated on author access.
-- **What it does:** Retires the completed Wave 3 bounded GDA-008 test move and eliminates stale P1 \#11-\#15 split-brain text inside the embedded Adaptive Assessment \& Stage-Routing Brief.
+- **Reasoning:** Prioritize investigative self-application on older sensemaking-skills subsystems (starting with setup-skills profile drift) alongside uncoached external adoption (GDA-014) and delayed-observation tracking (GDA-010).
+- **What it does:** Supersedes the prior selection that targeted completed PR \#1474/\#1475 self-application increments, clearing active\_target\_already\_exercised drift on GDA-008.
 - **Other move considered:** Pause software P1 work and wait for authorized Auteur author access for GDA-012.
-- **Revisit when:** Uncoached external adoption (GDA-014) exposes a blocking onboarding/usability defect, or owner authorizes cutting 1.0.0rc5 immediately.
+- **Revisit when:** Reconsider when an uncoached external adoption trial (GDA-014) or M4 entrypoint-profile rollout decision changes the core loop boundary.
 
-<sub>Traceable record: `adaptive:28de8d527068cf4d65281f8e` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:61724c497b7620cb4bc1bf6c` (identity only; read the text above).</sub>
 
 ## 3. Final development roadmap (Stage 5)
 
@@ -400,16 +400,16 @@ For every decision fork: the chosen option, then every option that was set aside
 
 ### The #1 recommendation right now
 
-- **Recommendation:** Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 release freeze (HIST-002) now that the bounded Wave 3 generative continuity move (GDA-008, TR-027) and Whole-Loop Integration Test (PR \#1473) are complete, while keeping GDA-012 independently gated on author access.
+- **Recommendation:** Prioritize investigative self-application on older sensemaking-skills subsystems (starting with setup-skills profile drift) alongside uncoached external adoption (GDA-014) and delayed-observation tracking (GDA-010).
 - **Why it serves owner intent:** Executes the owner's first-class register decision and Increment 2-4 plan.
 - **How it advances the Product Definition:** Connects everyday construction and review to the integrated three-surface continuity system.
 - **What the codebase requires first, and the risks:** Verified on main (06f70a3): development\_brief exits 0, responsibility-render --check passes, and all 8 CI checks are green.
 - **Why it beats the other paths:** Wins over premature automation because P1 \#11-\#12 and P1 \#14-\#15 directly test whether the register earns its upkeep.
-- **What would change this recommendation:** Uncoached external adoption (GDA-014) exposes a blocking onboarding/usability defect, or owner authorizes cutting 1.0.0rc5 immediately.
+- **What would change this recommendation:** Reconsider when an uncoached external adoption trial (GDA-014) or M4 entrypoint-profile rollout decision changes the core loop boundary.
 
 Approve it, or redirect by choosing any path in section 2.
 
-<sub>Traceable record: `adaptive:28de8d527068cf4d65281f8e` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:61724c497b7620cb4bc1bf6c` (identity only; read the text above).</sub>
 
 ## 4. Independent critic objections and owner choice points
 
@@ -462,7 +462,7 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **Selected: carry out construction or verification work (target: construction)**
 
-- **Selection:** Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 release freeze (HIST-002) now that the bounded Wave 3 generative continuity move (GDA-008, TR-027) and Whole-Loop Integration Test (PR \#1473) are complete, while keeping GDA-012 independently gated on author access.
+- **Selection:** Prioritize investigative self-application on older sensemaking-skills subsystems (starting with setup-skills profile drift) alongside uncoached external adoption (GDA-014) and delayed-observation tracking (GDA-010).
 
 **1. Reality and hard-gains health check**
 
@@ -499,7 +499,7 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> construction** - Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 freeze (HIST-002) after completed Wave 3 and Whole-Loop integration.
+- **#1 selected: execute -> construction** - Run investigative self-application on untouched sensemaking-skills subsystems and close living-knowledge loops (GDA-007, GDA-010, GDA-014)
   - Fit with owner intent: Honors owner direction to build integrated Sensemaking capabilities first and validate them honestly without overclaiming.
   - Fit with the Product Definition: Tests the newly wired 5-specialist + Living Knowledge + Register loop in real external use.
   - Verified codebase prerequisites and risks: PRs \#1468-\#1473 merged with green CI; continuity-reconcile-check and responsibility-impact back-references verified.
@@ -515,4 +515,4 @@ Whether the recent work is compounding toward a complete product, what real outc
 - Stop when: Uncoached external adoption (GDA-014) stalls on setup/maintenance or shows no advantage over ordinary notes.
 - Then: Simplify the CLI surface or build targeted continuity-status/closeout ergonomics based on observed friction.
 
-<sub>Traceable record: `adaptive:28de8d527068cf4d65281f8e` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:61724c497b7620cb4bc1bf6c` (identity only; read the text above).</sub>
