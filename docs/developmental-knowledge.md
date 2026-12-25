@@ -154,3 +154,16 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** Periodically probing untouched older subsystems—and synthesizing across them in the outer loop—prevents both recency bias and unnecessary rewrites of already-sound engines.
 - **Open question:** When an uncoached fresh agent on an external repo starts with workspace-orient + cli-map + core-loop-map.md, does it adopt the integrated loop without coaching (GDA-014)?
 - **Related records:** GDA-007, GDA-010, GDA-014
+
+---
+
+## Lesson 12 — Cross-cutting layers (Ontology and Continuous Construction) need seam-level coherence without schema bloat
+
+- **Status:** `active`
+- **Prior understanding:** Unclear whether developmental-ontology-v1.md needed richer CLI schemas or whether docs/agents/build-loop.md had drifted behind PRs #1475-#1479.
+- **Observed surprise:** Seam audit of Ontology and Continuous Construction at 18bd723 showed developmental-ontology-v1.md (80 lines) stayed healthy and lightweight with all 4 knowledge standings wired, while docs/agents/build-loop.md omitted core-loop-map.md, cli-map, knowledge-lesson-audit, adaptive-supersede-draft, and Door 1/2 checks (synced in PR #1481).
+- **Causal explanation:** Cross-cutting layers drift at their seams when new outer-loop tools ship without updating the local build-loop guide, whereas forcing every epistemic concept into rigid CLI fields adds ceremony without improving judgment.
+- **Product consequence & newly enabled possibility:** Synchronized docs/agents/build-loop.md with the current 8-step core loop while preserving developmental-ontology-v1.md's lightweight boundary and historical ORD provenance.
+- **Transferable insight:** Audit cross-cutting layers by checking seam alignment between living guides and live CLI contracts; keep conceptual ontologies light and update operational guides when outer-loop tools evolve.
+- **Open question:** With 10 active lessons (12 total), when the next active lesson arrives (11 active), which overlapping lessons should be compressed or superseded first?
+- **Related records:** GDA-007, GDA-010, GDA-014
