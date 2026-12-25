@@ -173,11 +173,13 @@ Update this file **only** when actual construction, review, or external use prod
 
 ## Lesson 13 — Uncoached fresh agents miss cli-map, core-loop-map.md, and workspace-orient when SKILL.md is 30 KB and cli-operations-v1.md omits them
 
-- **Status:** `active`
+- **Status:** `revised`
 - **Prior understanding:** Expected workspace-orient + cli-map + core-loop-map.md to be naturally discovered by an uncoached fresh agent on an external repository (GDA-014).
 - **Observed surprise:** An uncoached fresh agent orienting on deepseek-harness (076de1e2) used using-sensemaking/SKILL.md + ontology-first-entry-v1.md + cli-operations-v1.md and produced a strong engineering recommendation (Priority 1 multi-repo orchestration), but never discovered core-loop-map.md, semantic cli-map, or zero-flag workspace-orient. Live verification-plan also passed on build_cli_surface_map (SEMANTIC_VERIFICATION_INSPECTION).
 - **Causal explanation:** using-sensemaking/SKILL.md is 249 lines (~30 KB) with dense inline links, and cli-operations-v1.md did not highlight zero-flag workspace-orient or cli-map for cold non-Python repositories.
 - **Product consequence & newly enabled possibility:** Pinpoints the exact two cold-start discoverability fixes needed for GDA-014: surface workspace-orient + cli-map in cli-operations-v1.md and note the read-only exception in SKILL.md Section 7. Also triggered our first real Living Knowledge compression (superseding Lesson 6).
 - **Transferable insight:** Adding a discoverability tool (like cli-map or core-loop-map.md) does not help uncoached agents unless it is surfaced inside the exact reference files they actually open on cold start.
-- **Open question:** After surfacing workspace-orient and cli-map in cli-operations-v1.md, does a second uncoached fresh agent on an external repo naturally invoke them (GDA-014)?
+- **Open question:** Should ontology-first-entry-v1.md also name semantic workspace-orient --repo <path> --json directly alongside workspace-query?
 - **Related records:** GDA-014, GDA-007, GDA-010
+- **Revision note:** Re-test #2 on ohmygame (ee6753bc, PR #1487): PR #1486 eliminated Section 7 receipt-vs-read-only confusion and the uncoached agent successfully ran semantic workspace-orient (via semantic --help) and produced a concrete security recommendation; remaining friction is that ontology-first-entry-v1.md itself doesn't name workspace-orient yet.
+

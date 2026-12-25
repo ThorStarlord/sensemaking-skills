@@ -5,33 +5,32 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Fix the two concrete cold-start friction points uncovered by the uncoached GDA-014 trial on deepseek-harness (Lesson 13).
+**Governing intent and limits.** Record Re-Test #2 of the uncoached GDA-014 fresh-agent trial on ohmygame (ee6753bc) after PR #1486 and revise Lesson 13.
 
-**Previously expected.** PR #1485 showed an uncoached fresh agent on deepseek-harness opened SKILL.md + cli-operations-v1.md but missed workspace-orient, cli-map, and core-loop-map.md, and hit Section 7 receipt vs. read-only tension.
+**Previously expected.** PR #1486 surfaced workspace-orient and cli-map in cli-operations-v1.md and clarified SKILL.md Section 7 read-only exception; re-testing uncoached behavior was P0.
 
-**Evidence and limits.** Adding a 3-bullet Cold-start orientation & CLI discovery block at the top of cli-operations-v1.md and noting the strict read-only / no-write-authority inline exception in SKILL.md Section 7 directly addresses both observed friction points.
+**Evidence and limits.** Uncoached fresh agent on ohmygame had zero Section 7 read-only confusion, discovered and ran semantic workspace-orient cleanly (1,634 files), and recommended encrypting plugin secrets in src/daemon/plugin-values.ts; remaining minor friction is that ontology-first-entry-v1.md does not name workspace-orient directly.
 
-**What changed and why.** Updated skills/using-sensemaking/references/cli-operations-v1.md and skills/using-sensemaking/SKILL.md.
+**What changed and why.** Appended Section 4 to docs/normal-use/2026-12-25-gda014-uncoached-adoption-trial.md, revised Lesson 13, and refreshed docs/development-brief.md.
 
-**Alternative and reopening condition.** Rewriting the entire 249-line SKILL.md controller was deferred to avoid breaking existing contract tests before re-testing uncoached discovery.
+**Alternative and reopening condition.** Editing SKILL.md upfront density was deferred because the uncoached agent already oriented cleanly and produced a high-signal recommendation.
 
-**Next use and recovery.** Re-test uncoached external adoption (GDA-014) or cut 1.0.0-rc.5 (HIST-002) when owner is ready.
+**Next use and recovery.** Cut 1.0.0-rc.5 release (HIST-002) when owner is ready, or add a one-line workspace-orient mention to ontology-first-entry-v1.md.
 
-**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and targeted pytest suites (test_installed_skill_links, test_substantive_reconciliation) passing.
+**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and targeted pytest suites passing.
 
 ### Recheck before continuing
 
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:61724c497b7620cb4bc1bf6c` <!-- sha256 0d97040d9d60df4e0fed5988d0af0a119b54c738c66409816a4ac361d6b0324e -->
 - [docs/developmental-history.md](developmental-history.md) <!-- sha256 d5ffc3c92aa905c9c13e710b32761b20646572dec4b1aef3955bbd594df32d26 -->
-- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 da9061ab5fb440d1956f1b2380b299a45259ed3b7d220305a46a5873a8000051 -->
+- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 4cfd53e98885a4405a950e64acbac33957598755fe86b5513b5fbca7ba4ff07b -->
 - [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 2f89fa23ef041b3824c6990ebfcfb901da2cb111e914141a3f741f35fb243ab3 -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:ad571523d9c1239db37f4e3b` <!-- sha256 e8b0fc6c394de35e032f58d7c5e4878c9ed9733ac55ba194834669691f546a8a -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
+- [docs/normal-use/2026-12-25-gda014-uncoached-adoption-trial.md](normal-use/2026-12-25-gda014-uncoached-adoption-trial.md) <!-- sha256 e3bf83681507e0c56e5d3ca20be77d0e615c753b56dc822137cd983753938fc7 -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 5f098c6968f09a97185666ffb9cac99e97e978865e80ad9e9ecc90a960195af7 -->
-- [skills/using-sensemaking/SKILL.md](../skills/using-sensemaking/SKILL.md) <!-- sha256 7723030a40844722d99fffca981dad08ba9985f97f099ba114de87f96d820cf8 -->
-- [skills/using-sensemaking/references/cli-operations-v1.md](../skills/using-sensemaking/references/cli-operations-v1.md) <!-- sha256 a6be952ff2e96a5bb8227986f3658c5c8138f945a76c65a5408830d8eae29ea0 -->
 <!-- evidence-index 9ab8e146567b0d24ebd70649ae16fbb489af028e82d13e45703e2ba6d90c25f7 -->
 <!-- /sensemaking:continuation -->
 
