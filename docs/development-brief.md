@@ -1,4 +1,4 @@
-# Sensemaking development • 22 December 2026
+# Sensemaking development
 
 <!-- sensemaking:continuation -->
 ## Resume development
@@ -35,7 +35,7 @@ Working assessment. No new authority.
 <!-- evidence-index d68099e489a7496ad6353ba7cd39eb299a6a21b4465be2dfa1ef7913e31399bf -->
 <!-- /sensemaking:continuation -->
 
-## Current decision • from a result to a new creation
+## Historical brief (22 December 2026 — Auteur era) • from a result to a new creation
 
 The two Auteur comparisons have run. See the [current roadmap](forward/development-roadmap.md) and [current selection](adaptive-stage-selection.md). The owner's earlier single-feature direction is historical. This working decision follows the later commission for integrated development. Both candidate branches remain experimental. No additional author access is implied.
 
