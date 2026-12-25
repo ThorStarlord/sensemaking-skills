@@ -26,3 +26,12 @@ Ran `semantic verification-plan --path src/sensemaking_skills/semantic_architect
 ## 3. Living Knowledge Compression Exercise (Lesson 7 Rule)
 
 Recording Lesson 13 brought `docs/developmental-knowledge.md` to 13 total / 11 `active` lessons, crossing the Lesson 7 threshold (`active > 10`). Lesson 6 (*flat CLI sprawl*) was cleanly transitioned to `superseded` (superseded by Lessons 9 and 13), returning `active` lessons to 10 while preserving full causal history.
+
+## 4. Re-Test #2 After PR #1486 (`ThorStarlord/ohmygame` @ `ee6753bc`)
+
+A second uncoached fresh `self` subagent was given the exact same zero-hint prompt on `/home/antigravity/ThorStarlord/ohmygame` (`144bac4`).
+
+### Observed Improvement & Remaining Friction
+- **PR #1486 Section 7 fix verified:** Zero receipt-vs-read-only confusion; the agent immediately applied strict read-only inline reporting.
+- **`semantic workspace-orient` discovered & used:** The agent ran `semantic workspace-orient --repo /home/antigravity/ThorStarlord/ohmygame`, getting `SEMANTIC_REPOSITORY_ORIENTATION` (1,634 eligible files: 1,249 TS, 65 MD, 26 JS, 1 Py; 12 manifests) and recommending a concrete, source-grounded security slice (encrypting plugin secrets at rest in `src/daemon/plugin-values.ts` using the existing Connections encryption pattern).
+- **Remaining friction:** The agent loaded `ontology-first-entry-v1.md` (not `cli-operations-v1.md`) and found `workspace-orient` via `semantic --help` because `ontology-first-entry-v1.md` still named `workspace-query --operation product-outline` instead of `workspace-orient --repo <path> --json`.
