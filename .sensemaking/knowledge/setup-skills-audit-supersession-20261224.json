@@ -1,0 +1,461 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "adaptive:61724c497b7620cb4bc1bf6c",
+      "kind": "decision",
+      "statement": "Prioritize investigative self-application on older sensemaking-skills subsystems (starting with setup-skills profile drift) alongside uncoached external adoption (GDA-014) and delayed-observation tracking (GDA-010).",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3",
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:5"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_ref": null,
+          "claim_ceiling": "Delegated next-step selection only; does not authorize 1.0.0rc5 publication or claim GDA-008/GDA-014 fulfillment.",
+          "consumes": [
+            "stage:ad571523d9c1239db37f4e3b",
+            "stage:11c85485d166897a789baeb2",
+            "stage:707f23b5ebadeb8565f08c5f",
+            "stage:f6f9d383846a5efdbab900c4",
+            "stage:7f505a47c8b6bae677ddacb6",
+            "stage:25d335f9706918da8e0ac011",
+            "stage:74c5d6886bcfac99f8fc32d4",
+            "stage:26cd78c51f6b3cbd9cd5b81e",
+            "stage:19a9af05020403b5e243c629",
+            "stage:94693ba49330f1078fbe389f",
+            "stage:7dbe3e618ef11f092eed442d",
+            "stage:d0698bff1071514138e912e9",
+            "stage:1a952acafa391b9cce67dbae",
+            "stage:62eba93665cb6872571337cb",
+            "stage:12e2a304571ff2938bf146ae",
+            "stage:ecd01a893e5b41da9ebdb350",
+            "stage:96f915f916fc84a73b1d5b43",
+            "stage:24b357ea99c2c717c9f664af",
+            "intent:8c07a0ee4cd4150e7b4efdd6",
+            "devstate:6136a87738ec08d584074621"
+          ],
+          "diagnostics": {
+            "assumption_audit": [
+              {
+                "check": "assumption",
+                "evidence": "Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 #11-#15 integration and continuation evaluation.",
+                "status": "unverified",
+                "subject": "stage:ad571523d9c1239db37f4e3b"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 #11-#15 integration and continuation evaluation.",
+                "status": "unverified",
+                "subject": "stage:11c85485d166897a789baeb2"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 #11-#15 integration and continuation evaluation.",
+                "status": "unverified",
+                "subject": "stage:707f23b5ebadeb8565f08c5f"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Both successors extended prior work. Independent author benefit remains unverified.",
+                "status": "unverified",
+                "subject": "stage:f6f9d383846a5efdbab900c4"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A living brief now exists. No owner assessment of its effect on decisions was collected.",
+                "status": "unverified",
+                "subject": "stage:7f505a47c8b6bae677ddacb6"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The fixed-feature setup was compatible. No setup abandonment was reported.",
+                "status": "held",
+                "subject": "stage:25d335f9706918da8e0ac011"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Both arms had repository evidence. Independence on a third target remains untested.",
+                "status": "unverified",
+                "subject": "stage:74c5d6886bcfac99f8fc32d4"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The later commission exercised independent trajectories without requiring a return to Forward validation first.",
+                "status": "held",
+                "subject": "stage:26cd78c51f6b3cbd9cd5b81e"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Auteur supported both comparisons. The record shows no withdrawal from external use.",
+                "status": "held",
+                "subject": "stage:19a9af05020403b5e243c629"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.",
+                "status": "held",
+                "subject": "stage:94693ba49330f1078fbe389f"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The CLI was available. Its relative cost on small targets remains unknown.",
+                "status": "unverified",
+                "subject": "stage:7dbe3e618ef11f092eed442d"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Separate experimental checkouts do not establish a requirement for separate stage stores.",
+                "status": "held",
+                "subject": "stage:d0698bff1071514138e912e9"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The creative activity remains a test of software development in Auteur.",
+                "status": "held",
+                "subject": "stage:1a952acafa391b9cce67dbae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Neither comparison observed independent adoption of the store alone.",
+                "status": "unverified",
+                "subject": "stage:62eba93665cb6872571337cb"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A detailed brief was commissioned alongside agent work. Owner use frequency is unknown.",
+                "status": "unverified",
+                "subject": "stage:12e2a304571ff2938bf146ae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The comparison bundled method and record access. Their separate effects on adoption remain unknown.",
+                "status": "unverified",
+                "subject": "stage:ecd01a893e5b41da9ebdb350"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.",
+                "status": "held",
+                "subject": "stage:96f915f916fc84a73b1d5b43"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The second agents inherited work from a previous cycle, making continuity material.",
+                "status": "held",
+                "subject": "stage:24b357ea99c2c717c9f664af"
+              }
+            ],
+            "competing_moves": [
+              {
+                "disposition": "execute",
+                "move": "Run investigative self-application on untouched sensemaking-skills subsystems and close living-knowledge loops (GDA-007, GDA-010, GDA-014)",
+                "rationale": {
+                  "comparison": "Wins by retiring the already-completed Wave 3 move and advancing cleanly to uncoached adoption or release freeze.",
+                  "definition_fit": "Tests the newly wired 5-specialist + Living Knowledge + Register loop in real external use.",
+                  "intent_fit": "Honors owner direction to build integrated Sensemaking capabilities first and validate them honestly without overclaiming.",
+                  "prerequisites": "PRs #1468-#1473 merged with green CI; continuity-reconcile-check and responsibility-impact back-references verified."
+                },
+                "target": "construction"
+              },
+              {
+                "disposition": "reconsider-alternative",
+                "move": "Pause software P1 work and wait for authorized Auteur author access for GDA-012.",
+                "rationale": {
+                  "comparison": "Loses because it stalls authorized software progress unnecessarily.",
+                  "definition_fit": "Leaves the newly unified three-surface architecture unexercised.",
+                  "intent_fit": "Contradicts the December 23 independent-tracks decision.",
+                  "prerequisites": "Author access remains unavailable."
+                },
+                "target": "development-roadmap"
+              }
+            ],
+            "guardrail": {
+              "condition": "Uncoached external adoption (GDA-014) stalls on setup/maintenance or shows no advantage over ordinary notes.",
+              "response": "Simplify the CLI surface or build targeted continuity-status/closeout ergonomics based on observed friction."
+            },
+            "outcome_evidence": {
+              "code_verification": "All 8 CI checks pass on main (06f70a3); 22 register and brief tests pass locally.",
+              "real_outcome_data": "Zero human author outcome observations on GDA-012; software-track continuation evaluation (P1 #15) is next.",
+              "real_outcome_observations": 0
+            },
+            "reality_check": {
+              "evidence": [
+                "PRs #1468-#1473 merged with green CI; 5 Forward specialists, build-loop.md, knowledge-lesson-revise, and continuity-reconcile-check are live on main.",
+                "Whole-Loop Integration Test (PR #1473) demonstrated a fresh Forward specialist consuming revised Lesson 3 and catching intra-record split-brain."
+              ],
+              "verdict": "compounding"
+            }
+          },
+          "disposition": "execute",
+          "effect": "Supersedes the prior selection that targeted completed PR #1474/#1475 self-application increments, clearing active_target_already_exercised drift on GDA-008.",
+          "object_id": "next-warranted-responsibility",
+          "previous_state": "adaptive:28de8d527068cf4d65281f8e",
+          "producer": "adaptive-stage-selection",
+          "rationale": {
+            "comparison": "Wins over premature automation because P1 #11-#12 and P1 #14-#15 directly test whether the register earns its upkeep.",
+            "definition_fit": "Connects everyday construction and review to the integrated three-surface continuity system.",
+            "intent_fit": "Executes the owner's first-class register decision and Increment 2-4 plan.",
+            "prerequisites": "Verified on main (06f70a3): development_brief exits 0, responsibility-render --check passes, and all 8 CI checks are green."
+          },
+          "reconsider_when": "Reconsider when an uncoached external adoption trial (GDA-014) or M4 entrypoint-profile rollout decision changes the core loop boundary.",
+          "record_type": "adaptive_selection",
+          "sources": [
+            {
+              "revision": "bb562db37d62d9569930447961c56f9f6d9f45b4",
+              "path": "docs/developmental-knowledge.md",
+              "quote": "*What we have learned through developing `sensemaking-skills` that a subsequent agent needs to understand in order to develop it intelligently.*",
+              "line": 3,
+              "sha256": "d1480b38dec8507f0dc801a3e5b3eb40e778e759046a21e9b622a4f54f2558b1"
+            },
+            {
+              "revision": "bb562db37d62d9569930447961c56f9f6d9f45b4",
+              "path": "docs/developmental-knowledge.md",
+              "quote": "This is a **low-churn causal-lesson log**, not a status tracker or changelog:",
+              "line": 5,
+              "sha256": "d1480b38dec8507f0dc801a3e5b3eb40e778e759046a21e9b622a4f54f2558b1"
+            }
+          ],
+          "standing": "selected",
+          "target": "construction"
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:a64350949dfbc592a0a7899d",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:ad571523d9c1239db37f4e3b",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:a8b5cae87f5b1e104515d106",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:cad5470259f6d523b963920d",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:535668ce473208c8df2710b8",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:34f0536f68ac02f28fd3d97e",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:7f505a47c8b6bae677ddacb6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:f4f0c9ee3db845c7fbb95258",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:25d335f9706918da8e0ac011",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:8d374f89ff5484c335b2f1a4",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:74c5d6886bcfac99f8fc32d4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:b7cd74fa334cffe77c59947d",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:26cd78c51f6b3cbd9cd5b81e",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:306d18868e58c5fedf5c84e7",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:19a9af05020403b5e243c629",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:baaa0d3a4487d5bf9a7685f8",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:94693ba49330f1078fbe389f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:5dd54025e2205bba38b39e44",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:7dbe3e618ef11f092eed442d",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:36969b54978a29cf88e5a622",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:d0698bff1071514138e912e9",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:23bce58835bd54e453abc32a",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:1a952acafa391b9cce67dbae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:29a164f93c17d60add1f43fe",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:62eba93665cb6872571337cb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:25102ae9cb1a90656f1f9a82",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:12e2a304571ff2938bf146ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:72b975ee33fb2e07220538c2",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:ecd01a893e5b41da9ebdb350",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:75277b43b599d178eb6b1a88",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:96f915f916fc84a73b1d5b43",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:1cdf20b7e5f89c77c8013a4a",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "stage:24b357ea99c2c717c9f664af",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:d58ec54ad0c05aff8d83f47c",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "intent:8c07a0ee4cd4150e7b4efdd6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:644e3150e07aa19d2a24a358",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "references",
+      "object": "devstate:6136a87738ec08d584074621",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:76449e09557c97f2448cb2d9",
+      "subject": "adaptive:61724c497b7620cb4bc1bf6c",
+      "predicate": "supersedes",
+      "object": "adaptive:28de8d527068cf4d65281f8e",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:bb562db37d62d9569930447961c56f9f6d9f45b4:docs/developmental-knowledge.md:line:3"
+      ]
+    }
+  ]
+}

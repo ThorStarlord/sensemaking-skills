@@ -45,9 +45,10 @@ Update this file **only** when actual construction, review, or external use prod
 - **Causal explanation:** Representational synchronization (matching hashes) is not substantive developmental convergence. Because we updated the lighter `development-brief.md` and Responsibility Register after successful PRs without triggering Steward supersession on the Forward/Adaptive records, *success* silently obsoleted the active strategy.
 - **Product consequence & newly enabled possibility:** Added explicit **expiration by successful completion** to the Inner-to-outer return bridge review (`focused-review-methods.md`) and aligned `developmental-feedback.md` across all five inner-to-outer return paths (Clean Completion, Generative Discovery, Realization Friction, Contradiction, External Blockage).
 - **Transferable insight:** After a consequential inner-loop *success*, always check whether the governing roadmap horizon or active selection has been fulfilled and needs superseding—not just when something fails.
-- **Open question:** How can Steward supersession of Stage 5 / Adaptive Selection be made lightweight enough that agents don't skip it during fast PR cycles?
+- **Open question:** Addressed by adaptive-supersede-draft (Lesson 5) and dogfooded on main; monitor whether agents consistently supersede Stage 5 / Adaptive Selection without reminders.
 - **Related records:** `stage:088e38578f18be253b5d4500`, `adaptive:22c82942abbcdcc2b8faabb3`, `skills/development-strategy-review/references/focused-review-methods.md`.
 - **Revision note:** Refined after 3b0cae0 retrospective baseline, Wave 3 GDA-008 exercise, and Whole-Loop Integration Test: distinguished Responsibility vs. Developmental Move, added non-blocking active_target_already_exercised advisories in continuity-reconcile-check, and added active-surface back-references in responsibility-impact.
+- **Revision note:** Dogfooded adaptive-supersede-draft on main to supersede adaptive:28de8d527068cf4d65281f8e in a single CLI pass.
 
 ---
 
@@ -100,3 +101,16 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** Audit living knowledge logs explicitly for delayed observations and compression thresholds once they cross ~5-10 entries.
 - **Open question:** When docs/developmental-knowledge.md reaches 10 lessons, does compression preserve causal sharpness without losing nuance?
 - **Related records:** GDA-007, GDA-010, TR-028, TR-029
+
+---
+
+## Lesson 8 — Install profiles (setup-skills --profile entrypoint) can silently drift behind the evolving core developmental loop
+
+- **Status:** `active`
+- **Prior understanding:** Assumed --profile entrypoint only installed using-sensemaking or stayed aligned with the core developmental loop.
+- **Observed surprise:** Investigative audit of setup-skills (install-profiles.yaml) revealed that --profile entrypoint installs 31 repository-understanding Skills and omits all 5 Forward specialist Skills plus development-strategy-review, even though using-sensemaking/references/core-loop-map.md (installed by entrypoint) directs agents to use them.
+- **Causal explanation:** When new specialist Skills are added outside the original M3 distribution profile contract, entrypoint users receive a core-loop guide pointing to Skills that are not installed unless the profile boundary is explicitly documented or updated.
+- **Product consequence & newly enabled possibility:** Documented the full-profile requirement in core-loop-map.md without violating the owner-ratified M3 distribution-profile-contract, giving M4 rollout a clear architectural input.
+- **Transferable insight:** Whenever a tool supports curated install profiles alongside an evolving core workflow, profile-drift audits should verify that every Skill referenced by the core loop is either installed or explicitly marked as requiring the full profile.
+- **Open question:** For M4 (when entrypoint is reconsidered as the default install profile), should entrypoint expand to include the 5 Forward specialists and development-strategy-review?
+- **Related records:** GDA-014, GDA-007

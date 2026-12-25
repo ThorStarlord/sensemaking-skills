@@ -16,20 +16,20 @@ the rendering does not include its own enclosing commit ID.
 
 ### next-warranted-responsibility
 
-- Record: `adaptive:28de8d527068cf4d65281f8e`
+- Record: `adaptive:61724c497b7620cb4bc1bf6c`
 - Disposition: **execute**; target: **construction**; standing: **selected**
-- Statement: Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 release freeze (HIST-002) now that the bounded Wave 3 generative continuity move (GDA-008, TR-027) and Whole-Loop Integration Test (PR \#1473) are complete, while keeping GDA-012 independently gated on author access.
+- Statement: Prioritize investigative self-application on older sensemaking-skills subsystems (starting with setup-skills profile drift) alongside uncoached external adoption (GDA-014) and delayed-observation tracking (GDA-010).
 - Alternative: none
 - Consumes: stage:ad571523d9c1239db37f4e3b, stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4, stage:7f505a47c8b6bae677ddacb6, stage:25d335f9706918da8e0ac011, stage:74c5d6886bcfac99f8fc32d4, stage:26cd78c51f6b3cbd9cd5b81e, stage:19a9af05020403b5e243c629, stage:94693ba49330f1078fbe389f, stage:7dbe3e618ef11f092eed442d, stage:d0698bff1071514138e912e9, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:96f915f916fc84a73b1d5b43, stage:24b357ea99c2c717c9f664af, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
-- Reconsider when: Uncoached external adoption (GDA-014) exposes a blocking onboarding/usability defect, or owner authorizes cutting 1.0.0rc5 immediately.
-- Previous: adaptive:0b70016021ac1d6de9c34cb4
+- Reconsider when: Reconsider when an uncoached external adoption trial (GDA-014) or M4 entrypoint-profile rollout decision changes the core loop boundary.
+- Previous: adaptive:28de8d527068cf4d65281f8e
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md` line 3, immutable file at target revision
-    (SHA-256: `4e92d2b93cf1bdd91b4ac0a6777cf655eb8cc63f31232bf03172c4b5a5ecb1a1`)
-    — 1. PR \#1471 completed the bounded Wave 3 generative continuity experiment (GDA-008 -\> exercised, TR-027), PR \#1472 wired all 5 Forward specialist Skills + build-loop.md + knowledge-lesson-revise + honest unassessed\_scope reporting, and PR \#1473 demonstrated end-to-end cross-skill consumption and transformation in the Whole-Loop Integration Test.
-  - `.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md` line 4, immutable file at target revision
-    (SHA-256: `4e92d2b93cf1bdd91b4ac0a6777cf655eb8cc63f31232bf03172c4b5a5ecb1a1`)
-    — 2. Because adaptive:0b70016021ac1d6de9c34cb4 still targeted the already-completed bounded GDA-008 test and carried stale P1 \#11-\#15 text in its embedded Adaptive Assessment \& Stage-Routing Brief, this supersession retires the completed Wave 3 move and cleans the embedded brief while keeping GDA-008 exercised, GDA-014/HIST-002 as the active next frontier, and GDA-012 independently gated on author access.
+  - `docs/developmental-knowledge.md` line 3, revision `bb562db37d62d9569930447961c56f9f6d9f45b4`
+    (SHA-256: `d1480b38dec8507f0dc801a3e5b3eb40e778e759046a21e9b622a4f54f2558b1`)
+    — \*What we have learned through developing \`sensemaking-skills\` that a subsequent agent needs to understand in order to develop it intelligently.\*
+  - `docs/developmental-knowledge.md` line 5, revision `bb562db37d62d9569930447961c56f9f6d9f45b4`
+    (SHA-256: `d1480b38dec8507f0dc801a3e5b3eb40e778e759046a21e9b622a4f54f2558b1`)
+    — This is a \*\*low-churn causal-lesson log\*\*, not a status tracker or changelog:
 
 #### Adaptive Assessment & Stage-Routing Brief
 
@@ -68,7 +68,7 @@ the rendering does not include its own enclosing commit ID.
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> construction** - Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 freeze (HIST-002) after completed Wave 3 and Whole-Loop integration.
+- **#1 selected: execute -> construction** - Run investigative self-application on untouched sensemaking-skills subsystems and close living-knowledge loops (GDA-007, GDA-010, GDA-014)
   - Fit with owner intent: Honors owner direction to build integrated Sensemaking capabilities first and validate them honestly without overclaiming.
   - Fit with the Product Definition: Tests the newly wired 5-specialist + Living Knowledge + Register loop in real external use.
   - Verified codebase prerequisites and risks: PRs \#1468-\#1473 merged with green CI; continuity-reconcile-check and responsibility-impact back-references verified.
@@ -247,6 +247,23 @@ No indexed pending owner question.
   - `.sensemaking/evidence/2026-12-18-adaptive-exercise-remediation.md` line 46, immutable file at target revision
     (SHA-256: `41905588901d76c2caad762ec3853d130ed7f8ae7f28e2b43a0558a53a4055a4`)
     — No recorded trigger was observed.
+
+### next-warranted-responsibility
+
+- Record: `adaptive:28de8d527068cf4d65281f8e`
+- Disposition: **execute**; target: **construction**; standing: **selected**
+- Statement: Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 release freeze (HIST-002) now that the bounded Wave 3 generative continuity move (GDA-008, TR-027) and Whole-Loop Integration Test (PR \#1473) are complete, while keeping GDA-012 independently gated on author access.
+- Alternative: none
+- Consumes: stage:ad571523d9c1239db37f4e3b, stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4, stage:7f505a47c8b6bae677ddacb6, stage:25d335f9706918da8e0ac011, stage:74c5d6886bcfac99f8fc32d4, stage:26cd78c51f6b3cbd9cd5b81e, stage:19a9af05020403b5e243c629, stage:94693ba49330f1078fbe389f, stage:7dbe3e618ef11f092eed442d, stage:d0698bff1071514138e912e9, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:96f915f916fc84a73b1d5b43, stage:24b357ea99c2c717c9f664af, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
+- Reconsider when: Uncoached external adoption (GDA-014) exposes a blocking onboarding/usability defect, or owner authorizes cutting 1.0.0rc5 immediately.
+- Previous: adaptive:0b70016021ac1d6de9c34cb4
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md` line 3, immutable file at target revision
+    (SHA-256: `4e92d2b93cf1bdd91b4ac0a6777cf655eb8cc63f31232bf03172c4b5a5ecb1a1`)
+    — 1. PR \#1471 completed the bounded Wave 3 generative continuity experiment (GDA-008 -\> exercised, TR-027), PR \#1472 wired all 5 Forward specialist Skills + build-loop.md + knowledge-lesson-revise + honest unassessed\_scope reporting, and PR \#1473 demonstrated end-to-end cross-skill consumption and transformation in the Whole-Loop Integration Test.
+  - `.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md` line 4, immutable file at target revision
+    (SHA-256: `4e92d2b93cf1bdd91b4ac0a6777cf655eb8cc63f31232bf03172c4b5a5ecb1a1`)
+    — 2. Because adaptive:0b70016021ac1d6de9c34cb4 still targeted the already-completed bounded GDA-008 test and carried stale P1 \#11-\#15 text in its embedded Adaptive Assessment \& Stage-Routing Brief, this supersession retires the completed Wave 3 move and cleans the embedded brief while keeping GDA-008 exercised, GDA-014/HIST-002 as the active next frontier, and GDA-012 independently gated on author access.
 
 ### next-warranted-responsibility
 
