@@ -273,7 +273,7 @@ responsibility to `fulfilled` on a contract edit, green unit tests alone, or a c
 
 ## Inner-to-outer return bridge and living knowledge
 
-Follow the 8-step [Core Integrated Loop Map](../../skills/using-sensemaking/references/core-loop-map.md) (and `sensemaking-skills semantic cli-map --json` to locate core continuity commands). Before polishing recently touched files, consider a bounded investigative probe on an untouched older subsystem as a competing move.
+Follow the 8-step [Core Integrated Loop Map](../../skills/using-sensemaking/references/core-loop-map.md) (and `sensemaking-skills semantic cli-map --json` to locate core continuity commands). In an authorized repository, using the skill defaults to **write mode** (creating and updating living artifacts); use **read-only mode** only when explicitly requested or when write authority is absent. Before polishing recently touched files, consider a bounded investigative probe on an untouched older subsystem as a competing move.
 
 After a consequential build increment finishes, run the [Inner-to-outer return bridge review](../../skills/development-strategy-review/references/focused-review-methods.md#inner-to-outer-return-bridge-review) (checking for adjacent subsystem drift and generative combinations) and read-only `sensemaking-skills semantic continuity-reconcile-check --repo . --json` before closing the cycle. Record, revise, or audit durable causal lessons in `docs/developmental-knowledge.md` (`semantic knowledge-lesson-add` / `knowledge-lesson-revise` / `knowledge-lesson-audit`) and use `semantic adaptive-supersede-draft` when an active selection expires by successful completion.
 
