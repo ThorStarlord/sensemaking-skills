@@ -3006,7 +3006,14 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         """Classify all registered semantic subcommands into Core Continuity, Steward, and Specialized tiers."""
         from .semantic_architecture.cli_surface_map import build_cli_surface_map
 
-        payload = build_cli_surface_map(list(semantic_group.commands.keys()))
+        command_help = {
+            name: cmd.get_short_help_str(limit=100)
+            for name, cmd in semantic_group.commands.items()
+        }
+        payload = build_cli_surface_map(
+            list(semantic_group.commands.keys()),
+            command_help=command_help,
+        )
         _emit(payload, output_json=output_json)
 
     @semantic_group.command(name="knowledge-lesson-audit")

@@ -5,33 +5,34 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Dogfood adaptive-supersede-draft, close Lesson 3 staleness, and run an investigative self-application audit on setup-skills install profiles.
+**Governing intent and limits.** Investigate semantic knowledge-audit live across a 10-commit span and enrich semantic cli-map with live Click short help descriptions.
 
-**Previously expected.** PR #1475 added adaptive-supersede-draft, cli-map, core-loop-map.md, and knowledge-lesson-audit, but left adaptive:28de8d527068cf4d65281f8e active and Lesson 3 open.
+**Previously expected.** PR #1476 audited setup-skills profiles and dogfooded adaptive-supersede-draft, leaving cli-map listing all 56 commands as bare names.
 
-**Evidence and limits.** Auditing install-profiles.yaml revealed --profile entrypoint installs 31 older repository-understanding Skills and omits all 5 Forward specialists plus development-strategy-review, while core-loop-map.md (installed by entrypoint) directed agents to use them.
+**Evidence and limits.** Running knowledge-audit across 320d83b -> f6f73e1 cleanly reported 100 affected records (truncated: true) and 6 explicit limits without overclaiming semantic truth; bare command names in cli-map still hid each command purpose.
 
-**What changed and why.** Superseded adaptive:28de8d527068cf4d65281f8e via adaptive-supersede-draft, revised Lesson 3, documented the full-profile requirement in core-loop-map.md, and recorded Lesson 8.
+**What changed and why.** Extended build_cli_surface_map and semantic cli-map to emit live Click short help strings in descriptions for all 56 commands, and recorded Lesson 9 in docs/developmental-knowledge.md.
 
-**Alternative and reopening condition.** Modifying install-profiles.yaml directly to add the 6 Skills to entrypoint was rejected to preserve the owner-ratified M3 distribution-profile contract until M4 rollout.
+**Alternative and reopening condition.** Hand-maintaining a separate static description table was rejected because it would drift from Click command docstrings.
 
-**Next use and recovery.** Continue investigative self-application on untouched subsystems or run uncoached external adoption (GDA-014) and track delayed observations (GDA-010).
+**Next use and recovery.** Continue investigative self-application (one lesson away from Lesson 10 compression threshold tracked by Lesson 7) or run uncoached external adoption (GDA-014).
 
-**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and 11/11 targeted pytest tests including test_committed_forward_projections and test_installed_skill_links.
+**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and 8/8 targeted pytest tests passing.
 
 ### Recheck before continuing
 
-- [.sensemaking/knowledge/setup-skills-audit-supersession-20261224.json](../.sensemaking/knowledge/setup-skills-audit-supersession-20261224.json) <!-- sha256 8ba3702b9ddc6a9ff75b0ce6ef3941948844f49b3dfbca031fb334903ea6c2cd -->
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:61724c497b7620cb4bc1bf6c` <!-- sha256 0d97040d9d60df4e0fed5988d0af0a119b54c738c66409816a4ac361d6b0324e -->
 - [docs/developmental-history.md](developmental-history.md) <!-- sha256 d5ffc3c92aa905c9c13e710b32761b20646572dec4b1aef3955bbd594df32d26 -->
-- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 73c39088faaebbaf97a2dc49532304914af83eef26e3ff5b3ed3cf89b90c5308 -->
+- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 bfe55711630c91c4709c266e7b629f81ed958057f4e36663a8380dcf7c356125 -->
 - [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 2f89fa23ef041b3824c6990ebfcfb901da2cb111e914141a3f741f35fb243ab3 -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:ad571523d9c1239db37f4e3b` <!-- sha256 e8b0fc6c394de35e032f58d7c5e4878c9ed9733ac55ba194834669691f546a8a -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 5f098c6968f09a97185666ffb9cac99e97e978865e80ad9e9ecc90a960195af7 -->
-- [skills/using-sensemaking/references/core-loop-map.md](../skills/using-sensemaking/references/core-loop-map.md) <!-- sha256 033db0f6a31c448e8c6e36de2c790d583afab019d6d2df95ca23040046425e92 -->
+- [src/sensemaking_skills/semantic_architecture/cli_surface_map.py](../src/sensemaking_skills/semantic_architecture/cli_surface_map.py) <!-- sha256 243c2438b86f270205af43efda2fff421834be9d89794078f457edae534089c9 -->
+- [src/sensemaking_skills/semantic_cli.py](../src/sensemaking_skills/semantic_cli.py) <!-- sha256 924471e377895de9eb7253d30ace42dac0d6bbcba72eb0c97217c3d75772b635 -->
+- [tests/test_cli_surface_map.py](../tests/test_cli_surface_map.py) <!-- sha256 4d0ffd828bae88763f94ec3d8f11511b69647e381e6ec65e8fc8a2d5e4ffe52b -->
 <!-- evidence-index d68099e489a7496ad6353ba7cd39eb299a6a21b4465be2dfa1ef7913e31399bf -->
 <!-- /sensemaking:continuation -->
 
