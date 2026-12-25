@@ -30,4 +30,5 @@ This directory provides a **dedicated local home for major subsystems** of `sens
 | **`decision-replay`** | [`decision-replay.md`](decision-replay.md) | `18bd723` (PR #1480) | Healthy *(verified on 5-commit span)* | Lesson 11 |
 | **`workspace-orient` & Review Context** | [`workspace-orient.md`](workspace-orient.md) | `5711003` (PR #1487) | Healthy *(used uncoached on `ohmygame`)* | Lessons 11, 13 |
 | **`verification-plan`** | [`verification-plan.md`](verification-plan.md) | `bf35afb` (PR #1485) | Healthy *(verified live)* | PR #1485 |
-| **Untouched older subsystems** *(e.g. `refactor-rename`, `scene-composition`, `design-lab`)* | *(Create on demand)* | *Unprobed* | Unprobed *(Door 2 candidates)* | — |
+| **`refactor-rename`** | [`refactor-rename.md`](refactor-rename.md) | `9f8b837` (PR #1489) | Healthy *(minor temp-cleanup warning)* | PR #1489 |
+| **Untouched older subsystems** *(e.g. `scene-composition`, `design-lab`)* | *(Create on demand)* | *Unprobed* | Unprobed *(Door 2 candidates)* | — |
