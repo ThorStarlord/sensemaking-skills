@@ -5,33 +5,35 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Record Re-Test #2 of the uncoached GDA-014 fresh-agent trial on ohmygame (ee6753bc) after PR #1486 and revise Lesson 13.
+**Governing intent and limits.** Introduce the lightweight on-demand Subsystem Living Artifacts & Index contract (docs/subsystems/README.md) and seed the 6 already-probed subsystem artifacts.
 
-**Previously expected.** PR #1486 surfaced workspace-orient and cli-map in cli-operations-v1.md and clarified SKILL.md Section 7 read-only exception; re-testing uncoached behavior was P0.
+**Previously expected.** Living artifacts were purely repository-wide (development-brief.md and chronological developmental-knowledge.md), making subsystem-by-subsystem status and untouched gaps hard to see at a glance.
 
-**Evidence and limits.** Uncoached fresh agent on ohmygame had zero Section 7 read-only confusion, discovered and ran semantic workspace-orient cleanly (1,634 files), and recommended encrypting plugin secrets in src/daemon/plugin-values.ts; remaining minor friction is that ontology-first-entry-v1.md does not name workspace-orient directly.
+**Evidence and limits.** Combining a repo-wide Subsystem Index table (Option C) with on-demand ~30-50 line per-subsystem artifacts under docs/subsystems/ (Option B) gives each major subsystem a dedicated home without creating 56 empty stubs.
 
-**What changed and why.** Appended Section 4 to docs/normal-use/2026-12-25-gda014-uncoached-adoption-trial.md, revised Lesson 13, and refreshed docs/development-brief.md.
+**What changed and why.** Created docs/subsystems/README.md (contract + index) and 6 seeded subsystem artifacts (setup-skills, knowledge-audit, patch-rehearsal, decision-replay, workspace-orient, verification-plan), and linked the index from developmental-knowledge.md, core-loop-map.md, and docs/agents/build-loop.md.
 
-**Alternative and reopening condition.** Editing SKILL.md upfront density was deferred because the uncoached agent already oriented cleanly and produced a high-signal recommendation.
+**Alternative and reopening condition.** Pre-creating 56 subsystem files for every CLI command was rejected to prevent maintenance drift and bureaucracy.
 
-**Next use and recovery.** Cut 1.0.0-rc.5 release (HIST-002) when owner is ready, or add a one-line workspace-orient mention to ontology-first-entry-v1.md.
+**Next use and recovery.** Update subsystem artifacts locally whenever a subsystem is probed or modified, and create new ones on demand for untouched subsystems (Door 2).
 
-**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and targeted pytest suites passing.
+**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and targeted pytest suites (test_installed_skill_links, test_developmental_knowledge, test_substantive_reconciliation) passing.
 
 ### Recheck before continuing
 
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:61724c497b7620cb4bc1bf6c` <!-- sha256 0d97040d9d60df4e0fed5988d0af0a119b54c738c66409816a4ac361d6b0324e -->
+- [docs/agents/build-loop.md](agents/build-loop.md) <!-- sha256 ba725c7f002b89d684d5b26b6b46667fb38a66ca04135b407c6eab446f4fb4d9 -->
 - [docs/developmental-history.md](developmental-history.md) <!-- sha256 d5ffc3c92aa905c9c13e710b32761b20646572dec4b1aef3955bbd594df32d26 -->
-- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 4cfd53e98885a4405a950e64acbac33957598755fe86b5513b5fbca7ba4ff07b -->
+- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 4b2fa3dee878f6f591f1df2ff2be83f8c383472c248ba8c0916442766a5464fa -->
 - [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 2f89fa23ef041b3824c6990ebfcfb901da2cb111e914141a3f741f35fb243ab3 -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:ad571523d9c1239db37f4e3b` <!-- sha256 e8b0fc6c394de35e032f58d7c5e4878c9ed9733ac55ba194834669691f546a8a -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
-- [docs/normal-use/2026-12-25-gda014-uncoached-adoption-trial.md](normal-use/2026-12-25-gda014-uncoached-adoption-trial.md) <!-- sha256 e3bf83681507e0c56e5d3ca20be77d0e615c753b56dc822137cd983753938fc7 -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 5f098c6968f09a97185666ffb9cac99e97e978865e80ad9e9ecc90a960195af7 -->
-<!-- evidence-index 9ab8e146567b0d24ebd70649ae16fbb489af028e82d13e45703e2ba6d90c25f7 -->
+- [docs/subsystems/README.md](subsystems/README.md) <!-- sha256 44500669726e88c7f71a0eb7eedafc91ac0409d6710031ca245540846d3c9e63 -->
+- [skills/using-sensemaking/references/core-loop-map.md](../skills/using-sensemaking/references/core-loop-map.md) <!-- sha256 bd34b13db81aa66c3910c159e061d28bea3fa6e8db117d7a27cba39bee870844 -->
+<!-- evidence-index 0f410eb09782100aebcb6bd646b1c23c8edde1036855797395b9495e7644838b -->
 <!-- /sensemaking:continuation -->
 
 ## Historical brief (22 December 2026 — Auteur era) • from a result to a new creation
