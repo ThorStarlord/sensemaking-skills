@@ -6,6 +6,7 @@ This is a **low-churn causal-lesson log**, not a status tracker or changelog:
 - **Living Development Brief** (`docs/development-brief.md`) answers *where are we now?*
 - **Responsibility Register** (`docs/developmental-responsibilities.md`) answers *what have we committed to accomplishing?*
 - **Living Developmental Knowledge** (this file) answers *what causal understanding have we earned, and what does it newly enable?*
+- **Subsystem Living Artifacts & Index** ([`docs/subsystems/README.md`](subsystems/README.md)) answers *what do we know about each major subsystem, and which ones are untouched?*
 
 Update this file **only** when actual construction, review, or external use produces a durable causal lesson that changes how future work should be designed.
 
