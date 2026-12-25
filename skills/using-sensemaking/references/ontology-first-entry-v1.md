@@ -108,6 +108,8 @@ the product's existing zero-setup source-pinned outline:
 sensemaking-skills semantic workspace-query --operation product-outline --include-candidates --json
 ```
 
+On a cold repository with no `.sensemaking/` store yet, start with zero-flag `sensemaking-skills semantic workspace-orient --repo <path> --json` (and `sensemaking-skills semantic cli-map --json` to locate core commands).
+
 Read the reviewed goals, serving records, candidate futures and source-linked
 `implementation_routes` or `indirect_implementation_routes` (where supported)
 as evidence candidates. A direct route joins explicit `serves_goal` and
