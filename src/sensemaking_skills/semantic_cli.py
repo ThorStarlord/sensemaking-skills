@@ -2898,6 +2898,55 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         if not payload["clean"]:
             raise SystemExit(1)
 
+    @semantic_group.command(name="knowledge-lesson-revise")
+    @click.option(
+        "--path",
+        "knowledge_path",
+        type=click.Path(dir_okay=False, path_type=Path),
+        default=Path("docs/developmental-knowledge.md"),
+        show_default=True,
+        help="Path to Living Developmental Knowledge Markdown file",
+    )
+    @click.option("--lesson", "lesson_number", type=int, required=True, help="Existing lesson number to revise")
+    @click.option(
+        "--status",
+        default="revised",
+        show_default=True,
+        help="Updated lifecycle standing (active, revised, superseded, delayed_observation)",
+    )
+    @click.option("--revision-note", required=True, help="Why the lesson was revised or superseded")
+    @click.option("--causal", "causal_explanation", default=None, help="Optional updated causal explanation")
+    @click.option("--enabled", "newly_enabled", default=None, help="Optional updated product consequence / newly enabled possibility")
+    @click.option("--open-question", "open_question", default=None, help="Optional updated open question")
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_knowledge_lesson_revise(
+        knowledge_path: Path,
+        lesson_number: int,
+        status: str,
+        revision_note: str,
+        causal_explanation: str | None,
+        newly_enabled: str | None,
+        open_question: str | None,
+        output_json: bool,
+    ) -> None:
+        """Revise an existing causal lesson while preserving Prior understanding."""
+        from .semantic_architecture.developmental_knowledge import revise_knowledge_lesson
+
+        try:
+            payload = revise_knowledge_lesson(
+                knowledge_path,
+                lesson_number=lesson_number,
+                status=status,
+                revision_note=revision_note,
+                causal_explanation=causal_explanation,
+                newly_enabled=newly_enabled,
+                open_question=open_question,
+            )
+        except (ValueError, OSError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+
 
 
 

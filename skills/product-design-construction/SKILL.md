@@ -92,3 +92,7 @@ For open product futures, give competing designs the same consequential task. Bu
 Construct a future episode in which the user gains a new ability. Compare a different mechanism and the strongest ordinary practice. Hand the decisive behavioral difference to adequacy review.
 
 When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `product-design-construction`. Combine or vary prior possibilities into an experience. Show what a beneficiary can now do and give adequacy review a case where the benefit might disappear. No idea quota or extra write authority follows.
+
+## Developmental knowledge and return-bridge hook
+
+When `docs/developmental-knowledge.md` or `.sensemaking/register/developmental-responsibilities.json` exists in the target repository, selectively consult relevant causal lessons and run `sensemaking-skills semantic responsibility-impact --id <ID> --json` where it could change your judgment. If your work produces a durable causal explanation, revises an earlier assumption, or unlocks a newly enabled possibility, return it for `docs/developmental-knowledge.md` (`semantic knowledge-lesson-add` / `knowledge-lesson-revise`, see [developmental ontology](../using-sensemaking/references/developmental-ontology-v1.md)).

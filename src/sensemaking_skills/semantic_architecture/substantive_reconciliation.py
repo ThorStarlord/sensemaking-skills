@@ -126,6 +126,17 @@ def check_substantive_reconciliation(
         "repo_root": str(root),
         "responsibility_count": len(resp_by_id),
         "knowledge_summary": knowledge_summary,
+        "checked_scope": [
+            "explicit responsibility ID references in active Adaptive/Roadmap statements",
+            "expiration-by-success against fulfilled/retired register states",
+            "orphaned IDs in active selections and Living Developmental Knowledge",
+            "development-brief.md linkage to docs/developmental-knowledge.md",
+        ],
+        "unassessed_scope": [
+            "natural-language references to completed work without explicit responsibility IDs (e.g. 3b0cae0 baseline)",
+            "completed developmental moves within still-open responsibilities",
+            "substantive semantic truth or strategic adequacy (requires agent judgment)",
+        ],
         "findings": findings,
         "clean": len(findings) == 0,
         "action_authorized": False,

@@ -41,6 +41,9 @@ A responsibility can be `evaluated` or `fulfilled` while its *developmental cons
 
 ---
 
+### Responsibility vs. Developmental Move (Distinct Lifecycles)
+A long-horizon **responsibility** (e.g., `GDA-008` *Consequential intellectual transformation*) can remain legitimately open across many completed **developmental moves** (bounded experiments, interventions, or implementations). A completed move can expire an active Adaptive Selection through **successful completion** even while its parent responsibility stays `exercised` or `in_progress`.
+
 ## 3. Knowledge Lifecycle Semantics (`docs/developmental-knowledge.md`)
 
 Causal lessons in `docs/developmental-knowledge.md` carry explicit lifecycle standing separate from Git history:

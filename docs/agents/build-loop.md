@@ -271,3 +271,6 @@ with `sensemaking-skills semantic responsibility-render`, and verifies 3-surface
 sync (`development_brief` and `responsibility-render --check`). Never advance a
 responsibility to `fulfilled` on a contract edit, green unit tests alone, or a commit.
 
+## Inner-to-outer return bridge and living knowledge
+
+After a consequential build increment finishes, run the [Inner-to-outer return bridge review](../../skills/development-strategy-review/references/focused-review-methods.md#inner-to-outer-return-bridge-review) and read-only `sensemaking-skills semantic continuity-reconcile-check --repo . --json` before closing the cycle. Record or revise durable causal lessons in `docs/developmental-knowledge.md` (`semantic knowledge-lesson-add` / `knowledge-lesson-revise`) and check for expiration by successful completion on active selections.

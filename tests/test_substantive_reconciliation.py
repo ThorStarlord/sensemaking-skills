@@ -76,3 +76,36 @@ def test_detects_expiration_by_success_orphaned_id_and_unlinked_knowledge(tmp_pa
         ["semantic", "continuity-reconcile-check", "--repo", str(tmp_path), "--json"],
     )
     assert res.exit_code == 1
+
+
+def test_3b0cae0_natural_language_baseline_exposes_unassessed_scope(tmp_path: Path) -> None:
+    """Reproduces the 3b0cae0 baseline: natural-language stale moves without explicit IDs
+    return clean=True mechanically while explicitly declaring unassessed_scope."""
+    reg_dir = tmp_path / ".sensemaking" / "register"
+    reg_dir.mkdir(parents=True)
+    (reg_dir / "developmental-responsibilities.json").write_text(
+        json.dumps({
+            "responsibilities": [
+                {"id": "GDA-001", "lifecycle_state": "evaluated"},
+            ],
+            "transitions": [],
+        }),
+        encoding="utf-8",
+    )
+    (tmp_path / "docs" / "forward").mkdir(parents=True)
+    (tmp_path / "docs" / "adaptive-stage-selection.md").write_text(
+        "# Adaptive\n- Statement: Proceed to Increment 3 and Increment 4.\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "docs" / "forward" / "development-roadmap.md").write_text(
+        "# Roadmap\n- Statement: Consolidate the unified three-surface architecture.\n",
+        encoding="utf-8",
+    )
+
+    result = check_substantive_reconciliation(tmp_path)
+    assert result["clean"] is True
+    assert result["semantic_truth_established"] is False
+    assert any("3b0cae0" in item for item in result["unassessed_scope"])
+    assert any("developmental moves" in item for item in result["unassessed_scope"])
+    assert len(result["checked_scope"]) >= 4
+
