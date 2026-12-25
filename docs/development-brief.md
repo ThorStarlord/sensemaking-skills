@@ -5,23 +5,24 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Complete live probes of decision-replay, workspace-orient, and workspace-review-context and synthesize findings across all 5 probed subsystems in Lesson 11.
+**Governing intent and limits.** Synchronize docs/agents/build-loop.md with the current outer-loop tools and Door 1/Door 2 subsystem awareness prompts discovered in the Ontology & Continuous Construction seam audit.
 
-**Previously expected.** PR #1479 embedded Door 1 & Door 2 outer-loop subsystem awareness; decision-replay and workspace-orient had not yet been exercised live on main.
+**Previously expected.** docs/agents/build-loop.md referenced PR #1472 tools but omitted core-loop-map.md, cli-map, knowledge-lesson-audit, adaptive-supersede-draft, and Door 2 untouched-subsystem probes.
 
-**Evidence and limits.** decision-replay --handoff-only (HEAD~5 -> HEAD), zero-flag workspace-orient, and workspace-review-context --scope-only all succeeded on the first try with strict epistemic limits.
+**Evidence and limits.** Read-only seam audit confirmed developmental-ontology-v1.md is cleanly lightweight while docs/agents/build-loop.md needed a 3-line sync at its Inner-to-outer return bridge section.
 
-**What changed and why.** Recorded Lesson 11 in docs/developmental-knowledge.md synthesizing all 5 probed subsystems (setup-skills, knowledge-audit, patch-rehearsal, decision-replay, workspace-orient) and identifying the workspace-orient + cli-map + core-loop-map.md generative combination for GDA-014.
+**What changed and why.** Updated docs/agents/build-loop.md lines 274-278 to reference core-loop-map.md, semantic cli-map, semantic knowledge-lesson-audit, semantic adaptive-supersede-draft, and Door 1/Door 2 subsystem checks.
 
-**Alternative and reopening condition.** Modifying decision-replay or workspace-orient code was rejected because both engines worked cleanly on live repository state.
+**Alternative and reopening condition.** Rewriting or pruning the historical October/November 2026 ORD postmortems in build-loop.md was rejected to preserve historical provenance.
 
-**Next use and recovery.** Run uncoached external adoption (GDA-014) using the newly combined cold-start surface, or cut 1.0.0-rc.5 (HIST-002) when owner is ready.
+**Next use and recovery.** Proceed to uncoached external adoption (GDA-014), verification-plan probe, or 1.0.0-rc.5 release cut (HIST-002) when owner is ready.
 
-**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and targeted pytest suites passing.
+**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and test_substantive_reconciliation.py passing.
 
 ### Recheck before continuing
 
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:61724c497b7620cb4bc1bf6c` <!-- sha256 0d97040d9d60df4e0fed5988d0af0a119b54c738c66409816a4ac361d6b0324e -->
+- [docs/agents/build-loop.md](agents/build-loop.md) <!-- sha256 c7c0beacce0c4acd173313daeb81d33a9ccea3d0c39aee43cbd22fa561fdf723 -->
 - [docs/developmental-history.md](developmental-history.md) <!-- sha256 d5ffc3c92aa905c9c13e710b32761b20646572dec4b1aef3955bbd594df32d26 -->
 - [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 6feabec7d854ad5d6ba9cb0d117b8922e10cc7d39cf7fc3d70ea87624a74ed8d -->
 - [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 2f89fa23ef041b3824c6990ebfcfb901da2cb111e914141a3f741f35fb243ab3 -->
