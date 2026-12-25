@@ -141,3 +141,16 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** Complex multi-domain CLI tools remain ergonomic for common cases when advanced domain flags (like Godot scene rehearsal) are strictly opt-in and the default invocation is safe and read-only.
 - **Open question:** Should patch-rehearsal's --help group its 30+ flags into Python, Knowledge Co-Design, and Godot Scene sections for faster scanning?
 - **Related records:** GDA-007, GDA-010
+
+---
+
+## Lesson 11 — 5-subsystem self-application synthesis: core engines are sound; the bottleneck is cold-start discoverability and profile alignment
+
+- **Status:** `active`
+- **Prior understanding:** Uncertain whether older untouched subsystems (setup-skills, knowledge-audit, patch-rehearsal, decision-replay, workspace-orient) had silently broken or drifted behind recent continuity work.
+- **Observed surprise:** Live probes across all 5 subsystems on main showed every engine (knowledge-audit, patch-rehearsal, decision-replay --handoff-only, workspace-orient, workspace-review-context) ran cleanly on the first try with strict epistemic limits; the only real defects found were surface/packaging drift (--profile entrypoint omitting 6 Forward/Strategy Review Skills, and bare command names in cli-map).
+- **Causal explanation:** Strong contract tests keep the underlying semantic engines reliable, while rapid evolution of the outer loop creates discoverability and profile-boundary drift at the seams between subsystems.
+- **Product consequence & newly enabled possibility:** Zero-flag workspace-orient + self-describing cli-map + core-loop-map.md form a generative combination for effortless cold-start orientation on any repository (GDA-014).
+- **Transferable insight:** Periodically probing untouched older subsystems—and synthesizing across them in the outer loop—prevents both recency bias and unnecessary rewrites of already-sound engines.
+- **Open question:** When an uncoached fresh agent on an external repo starts with workspace-orient + cli-map + core-loop-map.md, does it adopt the integrated loop without coaching (GDA-014)?
+- **Related records:** GDA-007, GDA-010, GDA-014
