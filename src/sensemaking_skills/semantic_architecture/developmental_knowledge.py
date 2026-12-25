@@ -113,3 +113,93 @@ def append_knowledge_lesson(
         "action_authorized": False,
         "semantic_truth_established": False,
     }
+
+
+def revise_knowledge_lesson(
+    knowledge_path: Path,
+    *,
+    lesson_number: int,
+    status: str = "revised",
+    revision_note: str,
+    causal_explanation: str | None = None,
+    newly_enabled: str | None = None,
+    open_question: str | None = None,
+) -> dict[str, Any]:
+    """Revise an existing lesson's status and fields in place while preserving Prior understanding."""
+    if not knowledge_path.exists():
+        raise ValueError(f"developmental knowledge file not found: {knowledge_path}")
+    if status not in LESSON_STATUSES:
+        raise ValueError(
+            f"invalid lesson status {status!r}; expected one of {sorted(LESSON_STATUSES)}"
+        )
+    note_c = _require_nonempty(revision_note, "revision_note")
+
+    text = knowledge_path.read_text(encoding="utf-8")
+    pattern = re.compile(
+        rf"(^##\s+Lesson\s+{lesson_number}\s+—\s+.*?)(?=^---\s*$|^##\s+Lesson\s+\d+\s+—|\Z)",
+        re.MULTILINE | re.DOTALL,
+    )
+    match = pattern.search(text)
+    if not match:
+        raise ValueError(f"Lesson {lesson_number} not found in {knowledge_path}")
+
+    block = match.group(1)
+    if re.search(r"^- \*\*Status:\*\*\s*`[^`]+`", block, re.MULTILINE):
+        block = re.sub(
+            r"^- \*\*Status:\*\*\s*`[^`]+`",
+            f"- **Status:** `{status}`",
+            block,
+            count=1,
+            flags=re.MULTILINE,
+        )
+    else:
+        block = re.sub(
+            r"(^##\s+Lesson\s+\d+\s+—\s+[^\n]+\n\n?)",
+            rf"\1- **Status:** `{status}`\n",
+            block,
+            count=1,
+            flags=re.MULTILINE,
+        )
+
+    if causal_explanation is not None:
+        c_val = _require_nonempty(causal_explanation, "causal_explanation")
+        block = re.sub(
+            r"^- \*\*Causal explanation:\*\*.*$",
+            f"- **Causal explanation:** {c_val}",
+            block,
+            count=1,
+            flags=re.MULTILINE,
+        )
+    if newly_enabled is not None:
+        e_val = _require_nonempty(newly_enabled, "newly_enabled")
+        block = re.sub(
+            r"^- \*\*Product consequence & newly enabled possibility:\*\*.*$",
+            f"- **Product consequence & newly enabled possibility:** {e_val}",
+            block,
+            count=1,
+            flags=re.MULTILINE,
+        )
+    if open_question is not None:
+        q_val = _require_nonempty(open_question, "open_question")
+        block = re.sub(
+            r"^- \*\*Open question:\*\*.*$",
+            f"- **Open question:** {q_val}",
+            block,
+            count=1,
+            flags=re.MULTILINE,
+        )
+
+    block = block.rstrip() + f"\n- **Revision note:** {note_c}\n\n"
+    updated = text[: match.start(1)] + block + text[match.end(1) :]
+    knowledge_path.write_text(updated, encoding="utf-8")
+
+    return {
+        "code": "SEMANTIC_KNOWLEDGE_LESSON_REVISED",
+        "path": str(knowledge_path),
+        "lesson_number": lesson_number,
+        "status": status,
+        "revision_note": note_c,
+        "action_authorized": False,
+        "semantic_truth_established": False,
+    }
+

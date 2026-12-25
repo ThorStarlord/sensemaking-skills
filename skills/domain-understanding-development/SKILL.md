@@ -102,3 +102,7 @@ For open product futures, challenge the first product identity. Develop a rival 
 Anticipate a changed workload or participant that breaks the prevailing explanation. Derive a competing product boundary and the observation that would favor it.
 
 When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `domain-understanding-development`. Use a counterexample to revise an explanation. Derive what the new mechanism could make possible and pass its falsifier to design. No idea quota or extra write authority follows.
+
+## Developmental knowledge and return-bridge hook
+
+When `docs/developmental-knowledge.md` or `.sensemaking/register/developmental-responsibilities.json` exists in the target repository, selectively consult relevant causal lessons and run `sensemaking-skills semantic responsibility-impact --id <ID> --json` where it could change your judgment. If your work produces a durable causal explanation, revises an earlier assumption, or unlocks a newly enabled possibility, return it for `docs/developmental-knowledge.md` (`semantic knowledge-lesson-add` / `knowledge-lesson-revise`, see [developmental ontology](../using-sensemaking/references/developmental-ontology-v1.md)).

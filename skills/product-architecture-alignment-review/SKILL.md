@@ -72,3 +72,7 @@ For open product futures, trace each consequential obligation from the rule to i
 Work backward from the new behavior to its least costly enabling seam. Challenge the design with a second future that would make this commitment expensive. Identify a reversible probe.
 
 When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `product-architecture-alignment-review`. Trace an enabling arrangement back to a new experience it makes feasible. Return that possibility to design with a constraint that would break it. No idea quota or extra write authority follows.
+
+## Developmental knowledge and return-bridge hook
+
+When `docs/developmental-knowledge.md` or `.sensemaking/register/developmental-responsibilities.json` exists in the target repository, selectively consult relevant causal lessons and run `sensemaking-skills semantic responsibility-impact --id <ID> --json` where it could change your judgment. If your work produces a durable causal explanation, revises an earlier assumption, or unlocks a newly enabled possibility, return it for `docs/developmental-knowledge.md` (`semantic knowledge-lesson-add` / `knowledge-lesson-revise`, see [developmental ontology](../using-sensemaking/references/developmental-ontology-v1.md)).

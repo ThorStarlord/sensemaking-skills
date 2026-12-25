@@ -116,3 +116,69 @@ def test_cli_knowledge_lesson_add_and_fail_closed(tmp_path: Path) -> None:
         ],
     )
     assert bad.exit_code != 0
+
+
+def test_cli_knowledge_lesson_revise_preserves_prior_and_fails_closed(tmp_path: Path) -> None:
+    target = tmp_path / "docs" / "developmental-knowledge.md"
+    append_knowledge_lesson(
+        target,
+        title="Initial lesson",
+        status="active",
+        prior_understanding="Original prior belief",
+        observed_surprise="Original observation",
+        causal_explanation="Old causal model",
+        newly_enabled="Old possibility",
+        transferable_insight="Old rule",
+        open_question="Old question?",
+        related_records="GDA-008",
+    )
+
+    runner = CliRunner()
+    res = runner.invoke(
+        cli,
+        [
+            "semantic",
+            "knowledge-lesson-revise",
+            "--path",
+            str(target),
+            "--lesson",
+            "1",
+            "--status",
+            "revised",
+            "--revision-note",
+            "Updated after Wave 3 evidence",
+            "--causal",
+            "Refined causal model",
+            "--open-question",
+            "Refined question?",
+            "--json",
+        ],
+    )
+    assert res.exit_code == 0, res.output
+    payload = json.loads(res.output)
+    assert payload["code"] == "SEMANTIC_KNOWLEDGE_LESSON_REVISED"
+    assert payload["lesson_number"] == 1
+    assert payload["status"] == "revised"
+
+    content = target.read_text(encoding="utf-8")
+    assert "- **Status:** `revised`" in content
+    assert "- **Prior understanding:** Original prior belief" in content
+    assert "- **Causal explanation:** Refined causal model" in content
+    assert "- **Open question:** Refined question?" in content
+    assert "- **Revision note:** Updated after Wave 3 evidence" in content
+
+    missing = runner.invoke(
+        cli,
+        [
+            "semantic",
+            "knowledge-lesson-revise",
+            "--path",
+            str(target),
+            "--lesson",
+            "99",
+            "--revision-note",
+            "Should fail closed",
+        ],
+    )
+    assert missing.exit_code != 0
+

@@ -58,3 +58,7 @@ For open product futures, separate the enduring ambition from the latest feature
 Consider what the owner might value if the current means disappeared. Offer the implication to product definition as a conjecture. Keep the sourced intent and any unresolved question intact.
 
 When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `owner-intent-reconstruction`. Develop a rival interpretation of the aspiration and identify an experience that separates it from the current means. Keep inferred intent in the pending queue. Only the resulting product possibility can enter this exchange. No idea quota or extra write authority follows.
+
+## Developmental knowledge and return-bridge hook
+
+When `docs/developmental-knowledge.md` or `.sensemaking/register/developmental-responsibilities.json` exists in the target repository, selectively consult relevant causal lessons and run `sensemaking-skills semantic responsibility-impact --id <ID> --json` where it could change your judgment. If your work produces a durable causal explanation, revises an earlier assumption, or unlocks a newly enabled possibility, return it for `docs/developmental-knowledge.md` (`semantic knowledge-lesson-add` / `knowledge-lesson-revise`, see [developmental ontology](../using-sensemaking/references/developmental-ontology-v1.md)).
