@@ -194,3 +194,17 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** docs/normal-use/2026-12-24-generative-continuity-inertia-experiment.md
 - **Authority:** Owner-authorized Wave 3 evaluation (no fulfillment claimed without uncoached external origination)
 - **Successor links:** `docs/normal-use/2026-12-24-generative-continuity-inertia-experiment.md`
+
+## `TR-028` — `GDA-007` (`authorized` -> `exercised`)
+
+- **Reason:** Exercised selective intellectual preservation via semantic knowledge-lesson-revise and semantic knowledge-lesson-audit (compression\_advised threshold and status breakdown) on docs/developmental-knowledge.md.
+- **Evidence:** src/sensemaking\_skills/semantic\_architecture/developmental\_knowledge.py; tests/test\_developmental\_knowledge.py; docs/developmental-knowledge.md
+- **Authority:** Owner-delegated 4-subsystem self-application on sensemaking-skills
+- **Successor links:** `docs/developmental-knowledge.md`
+
+## `TR-029` — `GDA-010` (`proposed` -> `exercised`)
+
+- **Reason:** Exercised delayed-consequence tracking via delayed\_observation status in docs/developmental-knowledge.md (Lesson 7) and semantic knowledge-lesson-audit delayed\_observations reporting.
+- **Evidence:** src/sensemaking\_skills/semantic\_architecture/developmental\_knowledge.py; tests/test\_developmental\_knowledge.py; docs/developmental-knowledge.md
+- **Authority:** Owner-delegated 4-subsystem self-application on sensemaking-skills
+- **Successor links:** `docs/developmental-knowledge.md`

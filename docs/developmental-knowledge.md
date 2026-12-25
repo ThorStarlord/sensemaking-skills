@@ -61,3 +61,42 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** Keep causal lessons paired with explicit open questions to prevent documentation inertia, and always ground strategic origination in direct source inspection.
 - **Open question:** Does an uncoached fresh agent on an unfamiliar external repository choose and benefit from these lightweight tools over ordinary notes (GDA-014)?
 - **Related records:** GDA-008, GDA-014, TR-027, docs/normal-use/2026-12-24-generative-continuity-inertia-experiment.md
+
+---
+
+## Lesson 5 — Steward supersession fails silently when drafting requires hand-building nested schemas
+
+- **Status:** `active`
+- **Prior understanding:** continuity-prepare validation errors were treated as sufficient guidance for superseding Adaptive Selection.
+- **Observed surprise:** Across PR #1468 and PR #1474, hand-building nested diagnostics keys (verdict, move, intent_fit, guardrail) caused repeated retries and left stale P1 #11-#15 text inside an embedded brief.
+- **Causal explanation:** When superseding an active record is materially harder than updating a Markdown brief, agents skip supersession or clone stale inner fields.
+- **Product consequence & newly enabled possibility:** Shipped read-only semantic adaptive-supersede-draft to clone the active record schema and inject updated fields cleanly before continuity-prepare.
+- **Transferable insight:** Pair every strict validator with a read-only draft generator that clones the current valid state.
+- **Open question:** Does adaptive-supersede-draft eliminate supersession retries in the next multi-cycle run?
+- **Related records:** GDA-002, GDA-003, adaptive:28de8d527068cf4d65281f8e
+
+---
+
+## Lesson 6 — Flat CLI command sprawl hides the core continuity loop without breaking anything
+
+- **Status:** `active`
+- **Prior understanding:** Keeping all semantic subcommands in one flat Click group was treated as harmless because no new runtime was added.
+- **Observed surprise:** Wave 3 Arm B flagged that semantic_cli.py reached ~2,955 lines and ~55 flat commands mixing core continuity primitives with niche/domain commands.
+- **Causal explanation:** Discoverability degrades as flat command count grows, even when every individual command is clean and backward-compatible.
+- **Product consequence & newly enabled possibility:** Shipped read-only semantic cli-map and skills/using-sensemaking/references/core-loop-map.md to surface the 12 core continuity commands and 8-step integrated loop in one call without breaking backward compatibility.
+- **Transferable insight:** Expose a tiered discovery map over flat CLIs and large Skill catalogs before breaking existing command paths.
+- **Open question:** Do fresh agents using cli-map and core-loop-map navigate the 70-Skill catalog without coaching?
+- **Related records:** GDA-011, GDA-014
+
+---
+
+## Lesson 7 — Living Developmental Knowledge needs status auditing and delayed-observation tracking as lessons accumulate
+
+- **Status:** `delayed_observation`
+- **Prior understanding:** A small 3-lesson Markdown file required no auditing or compression threshold.
+- **Observed surprise:** As real self-application grew docs/developmental-knowledge.md to 7 lessons, tracking which lessons are active, revised, or awaiting delayed observation became a real maintenance need.
+- **Causal explanation:** Without a lightweight audit surface, delayed predictions are forgotten and lesson logs risk growing into unreviewed prose.
+- **Product consequence & newly enabled possibility:** Shipped semantic knowledge-lesson-audit (reporting counts by status, delayed_observations, and compression_advised >= 10) to exercise GDA-007 and GDA-010.
+- **Transferable insight:** Audit living knowledge logs explicitly for delayed observations and compression thresholds once they cross ~5-10 entries.
+- **Open question:** When docs/developmental-knowledge.md reaches 10 lessons, does compression preserve causal sharpness without losing nuance?
+- **Related records:** GDA-007, GDA-010, TR-028, TR-029

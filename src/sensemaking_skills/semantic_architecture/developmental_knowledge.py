@@ -203,3 +203,50 @@ def revise_knowledge_lesson(
         "semantic_truth_established": False,
     }
 
+
+def summarize_knowledge_lessons(knowledge_path: Path) -> dict[str, Any]:
+    """Audit Living Developmental Knowledge: counts by status, open questions, and delayed observations."""
+    if not knowledge_path.exists():
+        raise ValueError(f"developmental knowledge file not found: {knowledge_path}")
+
+    text = knowledge_path.read_text(encoding="utf-8")
+    sections = re.split(r"(?=^##\s+Lesson\s+\d+\s+—\s+)", text, flags=re.MULTILINE)
+    lessons: list[dict[str, Any]] = []
+    counts_by_status: dict[str, int] = {}
+    delayed_observations: list[dict[str, Any]] = []
+
+    for sec in sections:
+        h_match = re.match(r"^##\s+Lesson\s+(\d+)\s+—\s+(.+)$", sec, re.MULTILINE)
+        if not h_match:
+            continue
+        num = int(h_match.group(1))
+        title = h_match.group(2).strip()
+        s_match = re.search(r"^- \*\*Status:\*\*\s*`([^`]+)`", sec, re.MULTILINE)
+        status = s_match.group(1).strip() if s_match else "untagged"
+        q_match = re.search(r"^- \*\*Open question:\*\*\s*(.+)$", sec, re.MULTILINE)
+        open_q = q_match.group(1).strip() if q_match else ""
+
+        counts_by_status[status] = counts_by_status.get(status, 0) + 1
+        entry = {
+            "lesson_number": num,
+            "title": title,
+            "status": status,
+            "open_question": open_q,
+        }
+        lessons.append(entry)
+        if status == "delayed_observation":
+            delayed_observations.append(entry)
+
+    return {
+        "code": "SEMANTIC_KNOWLEDGE_LESSONS_AUDITED",
+        "path": str(knowledge_path),
+        "total_lessons": len(lessons),
+        "counts_by_status": counts_by_status,
+        "delayed_observations": delayed_observations,
+        "lessons": lessons,
+        "compression_advised": len(lessons) >= 10,
+        "action_authorized": False,
+        "semantic_truth_established": False,
+    }
+
+
