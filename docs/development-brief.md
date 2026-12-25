@@ -5,32 +5,33 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Synchronize docs/agents/build-loop.md with the current outer-loop tools and Door 1/Door 2 subsystem awareness prompts discovered in the Ontology & Continuous Construction seam audit.
+**Governing intent and limits.** Complete the write-mode Sensemaking pass on the Ontology and Continuous Construction layers by persisting Lesson 12 in docs/developmental-knowledge.md and refreshing docs/development-brief.md.
 
-**Previously expected.** docs/agents/build-loop.md referenced PR #1472 tools but omitted core-loop-map.md, cli-map, knowledge-lesson-audit, adaptive-supersede-draft, and Door 2 untouched-subsystem probes.
+**Previously expected.** PR #1481 synced docs/agents/build-loop.md, but the Ontology and Continuous Construction audit findings had not yet been persisted in docs/developmental-knowledge.md.
 
-**Evidence and limits.** Read-only seam audit confirmed developmental-ontology-v1.md is cleanly lightweight while docs/agents/build-loop.md needed a 3-line sync at its Inner-to-outer return bridge section.
+**Evidence and limits.** Adding Lesson 12 brings docs/developmental-knowledge.md to 12 total lessons (10 active, 2 revised, 0 delayed_observation), reaching the exact 10-active-lesson threshold defined in Lesson 7.
 
-**What changed and why.** Updated docs/agents/build-loop.md lines 274-278 to reference core-loop-map.md, semantic cli-map, semantic knowledge-lesson-audit, semantic adaptive-supersede-draft, and Door 1/Door 2 subsystem checks.
+**What changed and why.** Recorded Lesson 12 in docs/developmental-knowledge.md and refreshed docs/development-brief.md with direct links to developmental-ontology-v1.md, docs/agents/build-loop.md, and docs/developmental-knowledge.md.
 
-**Alternative and reopening condition.** Rewriting or pruning the historical October/November 2026 ORD postmortems in build-loop.md was rejected to preserve historical provenance.
+**Alternative and reopening condition.** Keeping the Ontology and Continuous Construction audit findings only in chat (read-only) was rejected because living knowledge must persist in repository artifacts.
 
-**Next use and recovery.** Proceed to uncoached external adoption (GDA-014), verification-plan probe, or 1.0.0-rc.5 release cut (HIST-002) when owner is ready.
+**Next use and recovery.** Proceed to uncoached external adoption (GDA-014), verification-plan probe, or 1.0.0-rc.5 release cut (HIST-002); on the next active lesson (11th active), exercise Living Knowledge compression per Lesson 7.
 
-**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and test_substantive_reconciliation.py passing.
+**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, knowledge-lesson-audit confirms 12 total / 10 active, and targeted pytest suites passing.
 
 ### Recheck before continuing
 
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:61724c497b7620cb4bc1bf6c` <!-- sha256 0d97040d9d60df4e0fed5988d0af0a119b54c738c66409816a4ac361d6b0324e -->
 - [docs/agents/build-loop.md](agents/build-loop.md) <!-- sha256 c7c0beacce0c4acd173313daeb81d33a9ccea3d0c39aee43cbd22fa561fdf723 -->
 - [docs/developmental-history.md](developmental-history.md) <!-- sha256 d5ffc3c92aa905c9c13e710b32761b20646572dec4b1aef3955bbd594df32d26 -->
-- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 6feabec7d854ad5d6ba9cb0d117b8922e10cc7d39cf7fc3d70ea87624a74ed8d -->
+- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 fbb7b9ba69c8f5161847e2cf868320d806385da0edd5ec379cd2ed70248c35b5 -->
 - [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 2f89fa23ef041b3824c6990ebfcfb901da2cb111e914141a3f741f35fb243ab3 -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:ad571523d9c1239db37f4e3b` <!-- sha256 e8b0fc6c394de35e032f58d7c5e4878c9ed9733ac55ba194834669691f546a8a -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 5f098c6968f09a97185666ffb9cac99e97e978865e80ad9e9ecc90a960195af7 -->
+- [skills/using-sensemaking/references/developmental-ontology-v1.md](../skills/using-sensemaking/references/developmental-ontology-v1.md) <!-- sha256 07c901e2d2380ee256c1e2755bffd97e465c242d120aa71df8e5ec1cba0a1300 -->
 <!-- evidence-index d68099e489a7496ad6353ba7cd39eb299a6a21b4465be2dfa1ef7913e31399bf -->
 <!-- /sensemaking:continuation -->
 
