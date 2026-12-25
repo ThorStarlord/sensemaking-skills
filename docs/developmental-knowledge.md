@@ -80,14 +80,15 @@ Update this file **only** when actual construction, review, or external use prod
 
 ## Lesson 6 — Flat CLI command sprawl hides the core continuity loop without breaking anything
 
-- **Status:** `active`
+- **Status:** `superseded`
 - **Prior understanding:** Keeping all semantic subcommands in one flat Click group was treated as harmless because no new runtime was added.
 - **Observed surprise:** Wave 3 Arm B flagged that semantic_cli.py reached ~2,955 lines and ~55 flat commands mixing core continuity primitives with niche/domain commands.
 - **Causal explanation:** Discoverability degrades as flat command count grows, even when every individual command is clean and backward-compatible.
 - **Product consequence & newly enabled possibility:** Shipped read-only semantic cli-map and skills/using-sensemaking/references/core-loop-map.md to surface the 12 core continuity commands and 8-step integrated loop in one call without breaking backward compatibility.
 - **Transferable insight:** Expose a tiered discovery map over flat CLIs and large Skill catalogs before breaking existing command paths.
-- **Open question:** Do fresh agents using cli-map and core-loop-map navigate the 70-Skill catalog without coaching?
+- **Open question:** Superseded by Lesson 9 (self-describing cli-map) and Lesson 13 (uncoached GDA-014 trial showing cli-operations-v1.md must surface workspace-orient and cli-map).
 - **Related records:** GDA-011, GDA-014
+- **Revision note:** Compressed per Lesson 7 when active lessons reached 11 (PR #1485): Lesson 6 is superseded by Lessons 9 and 13, returning active count to 10 while preserving causal history.
 
 ---
 
@@ -167,3 +168,16 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** Audit cross-cutting layers by checking seam alignment between living guides and live CLI contracts; keep conceptual ontologies light and update operational guides when outer-loop tools evolve.
 - **Open question:** With 10 active lessons (12 total), when the next active lesson arrives (11 active), which overlapping lessons should be compressed or superseded first?
 - **Related records:** GDA-007, GDA-010, GDA-014
+
+---
+
+## Lesson 13 — Uncoached fresh agents miss cli-map, core-loop-map.md, and workspace-orient when SKILL.md is 30 KB and cli-operations-v1.md omits them
+
+- **Status:** `active`
+- **Prior understanding:** Expected workspace-orient + cli-map + core-loop-map.md to be naturally discovered by an uncoached fresh agent on an external repository (GDA-014).
+- **Observed surprise:** An uncoached fresh agent orienting on deepseek-harness (076de1e2) used using-sensemaking/SKILL.md + ontology-first-entry-v1.md + cli-operations-v1.md and produced a strong engineering recommendation (Priority 1 multi-repo orchestration), but never discovered core-loop-map.md, semantic cli-map, or zero-flag workspace-orient. Live verification-plan also passed on build_cli_surface_map (SEMANTIC_VERIFICATION_INSPECTION).
+- **Causal explanation:** using-sensemaking/SKILL.md is 249 lines (~30 KB) with dense inline links, and cli-operations-v1.md did not highlight zero-flag workspace-orient or cli-map for cold non-Python repositories.
+- **Product consequence & newly enabled possibility:** Pinpoints the exact two cold-start discoverability fixes needed for GDA-014: surface workspace-orient + cli-map in cli-operations-v1.md and note the read-only exception in SKILL.md Section 7. Also triggered our first real Living Knowledge compression (superseding Lesson 6).
+- **Transferable insight:** Adding a discoverability tool (like cli-map or core-loop-map.md) does not help uncoached agents unless it is surfaced inside the exact reference files they actually open on cold start.
+- **Open question:** After surfacing workspace-orient and cli-map in cli-operations-v1.md, does a second uncoached fresh agent on an external repo naturally invoke them (GDA-014)?
+- **Related records:** GDA-014, GDA-007, GDA-010
