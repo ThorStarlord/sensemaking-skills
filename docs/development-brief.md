@@ -5,34 +5,33 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Document the default-write execution mode rule in core-loop-map.md and docs/agents/build-loop.md so using the skill in an authorized repository updates living artifacts by default.
+**Governing intent and limits.** Run the uncoached GDA-014 fresh-agent trial on deepseek-harness, probe semantic verification-plan live, record Lesson 13, and exercise Living Knowledge compression (superseding Lesson 6).
 
-**Previously expected.** Agents could silently default to read-only chat summaries when asked to use the skill, leaving living repository artifacts unchanged.
+**Previously expected.** PR #1484 left main converged at 10 active lessons (12 total) with GDA-014 uncoached adoption and verification-plan as the top next moves.
 
-**Evidence and limits.** Explicitly stating that write mode is the default in authorized repositories (with read-only opt-in when requested or unauthorized) preserves both artifact evolution and AGENTS.md authority boundaries.
+**Evidence and limits.** Uncoached fresh agent on deepseek-harness produced a strong Priority 1 recommendation via ontology-first-entry-v1.md but missed core-loop-map.md, cli-map, and workspace-orient because SKILL.md is 30 KB and cli-operations-v1.md omits them; verification-plan succeeded on build_cli_surface_map; superseding Lesson 6 kept active lessons at 10.
 
-**What changed and why.** Added the one-line Execution mode rule to skills/using-sensemaking/references/core-loop-map.md and docs/agents/build-loop.md.
+**What changed and why.** Recorded docs/normal-use/2026-12-25-gda014-uncoached-adoption-trial.md, added Lesson 13, superseded Lesson 6 per Lesson 7 compression rule, and refreshed docs/development-brief.md.
 
-**Alternative and reopening condition.** Banning read-only mode outright was rejected because read-only mode remains necessary for explicit dry runs and unauthorized repositories.
+**Alternative and reopening condition.** Keeping Lesson 6 active at 11 active lessons was rejected to test real Living Knowledge compression at the Lesson 7 threshold.
 
-**Next use and recovery.** Proceed to uncoached external adoption (GDA-014), verification-plan probe, or 1.0.0-rc.5 release cut (HIST-002).
+**Next use and recovery.** Surface zero-flag workspace-orient and cli-map in cli-operations-v1.md (and note read-only exception in SKILL.md Section 7) to directly fix the observed GDA-014 friction, or cut 1.0.0-rc.5 (HIST-002).
 
-**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and targeted pytest suites (test_installed_skill_links, test_substantive_reconciliation) passing.
+**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, knowledge-lesson-audit confirms 13 total / 10 active / 1 superseded, and targeted pytest suites passing.
 
 ### Recheck before continuing
 
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:61724c497b7620cb4bc1bf6c` <!-- sha256 0d97040d9d60df4e0fed5988d0af0a119b54c738c66409816a4ac361d6b0324e -->
-- [docs/agents/build-loop.md](agents/build-loop.md) <!-- sha256 81d5ec6c221709a8d4e18795de41d72202a0865f593589c7af07d4aff7168897 -->
 - [docs/developmental-history.md](developmental-history.md) <!-- sha256 d5ffc3c92aa905c9c13e710b32761b20646572dec4b1aef3955bbd594df32d26 -->
-- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 fbb7b9ba69c8f5161847e2cf868320d806385da0edd5ec379cd2ed70248c35b5 -->
+- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 da9061ab5fb440d1956f1b2380b299a45259ed3b7d220305a46a5873a8000051 -->
 - [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 2f89fa23ef041b3824c6990ebfcfb901da2cb111e914141a3f741f35fb243ab3 -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:ad571523d9c1239db37f4e3b` <!-- sha256 e8b0fc6c394de35e032f58d7c5e4878c9ed9733ac55ba194834669691f546a8a -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
+- [docs/normal-use/2026-12-25-gda014-uncoached-adoption-trial.md](normal-use/2026-12-25-gda014-uncoached-adoption-trial.md) <!-- sha256 2c0ba688478558f6cc261885fef88fafb30c3229ba61dbac5b28a0f236e95cc9 -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 5f098c6968f09a97185666ffb9cac99e97e978865e80ad9e9ecc90a960195af7 -->
-- [skills/using-sensemaking/references/core-loop-map.md](../skills/using-sensemaking/references/core-loop-map.md) <!-- sha256 d891d1b561843b6d9a6d478276d727f1ff211aa52200f04f24d6a49045fbc77e -->
-<!-- evidence-index d68099e489a7496ad6353ba7cd39eb299a6a21b4465be2dfa1ef7913e31399bf -->
+<!-- evidence-index 9ab8e146567b0d24ebd70649ae16fbb489af028e82d13e45703e2ba6d90c25f7 -->
 <!-- /sensemaking:continuation -->
 
 ## Historical brief (22 December 2026 — Auteur era) • from a result to a new creation
