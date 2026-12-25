@@ -21,6 +21,7 @@ CORE_CONTINUITY_COMMANDS = frozenset({
     "knowledge-lesson-audit",
     "adaptive-supersede-draft",
     "cli-map",
+    "continuity-status",
 })
 
 STEWARD_AND_PROJECTION_COMMANDS = frozenset({
