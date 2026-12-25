@@ -2,6 +2,8 @@
 
 `sensemaking-skills` packages ~70 Skills, but **only a small core loop** is needed for everyday sustained development. Load specialized Skills only when a concrete problem demands them.
 
+**Execution mode:** In an authorized repository, using the core loop defaults to **write mode** (creating and updating living repository artifacts). Use **read-only mode** only when explicitly requested (e.g., dry run) or when write authority is absent.
+
 ## The 8-Step Integrated Loop
 
 1. **Orient (`using-sensemaking`):** Read `docs/development-brief.md`, `docs/developmental-knowledge.md`, and run `sensemaking-skills semantic cli-map --json` if you need to locate core continuity commands.
