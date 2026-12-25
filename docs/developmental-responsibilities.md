@@ -28,7 +28,7 @@ Registration does not advance lifecycle status, grant action authority, or estab
 | `GDA-014` | P2 | **exercised** | Independent adoption |
 | `GDA-015` | P2 | **exercised** | Cumulative developmental agency |
 | `HIST-001` | P1 | **in_progress** | Adaptive Stage-Selection Skill Set milestone and real product validation |
-| `HIST-002` | P2 | **in_progress** | 1.0 RC5 release qualification across two independent repositories |
+| `HIST-002` | P2 | **evaluated** | 1.0 RC5 release qualification across two independent repositories |
 
 ## P0
 
@@ -278,7 +278,7 @@ Registration does not advance lifecycle status, grant action authority, or estab
 
 ### `HIST-002` — 1.0 RC5 release qualification across two independent repositories
 
-- **Lifecycle state:** `in_progress`
+- **Lifecycle state:** `evaluated`
 - **Parent program:** Recovered pre-Dec-23 release commitments (README.md, STATUS.md, Stage 5 completion horizon)
 - **Origin & authority:** README.md release target 1.0.0rc5 and Stage 5 completion horizon (stage:9099744ca2fa20ac4e903a7e)
 - **Intended accomplishment:** Complete fresh freeze and 1.0 release qualification with outcome evidence from at least two independent repositories.
@@ -289,4 +289,4 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Reconsideration conditions:** Reopen if owner changes the 1.0 release scope or qualification criteria.
 - **Dependencies:** `GDA-014`, `GDA-015`
 - **Related responsibilities:** `GDA-014`, `GDA-015`
-- **Transition references:** `TR-006`, `TR-024`
+- **Transition references:** `TR-006`, `TR-024`, `TR-030`
