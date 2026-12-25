@@ -93,14 +93,15 @@ Update this file **only** when actual construction, review, or external use prod
 
 ## Lesson 7 — Living Developmental Knowledge needs status auditing and delayed-observation tracking as lessons accumulate
 
-- **Status:** `delayed_observation`
+- **Status:** `revised`
 - **Prior understanding:** A small 3-lesson Markdown file required no auditing or compression threshold.
 - **Observed surprise:** As real self-application grew docs/developmental-knowledge.md to 7 lessons, tracking which lessons are active, revised, or awaiting delayed observation became a real maintenance need.
 - **Causal explanation:** Without a lightweight audit surface, delayed predictions are forgotten and lesson logs risk growing into unreviewed prose.
 - **Product consequence & newly enabled possibility:** Shipped semantic knowledge-lesson-audit (reporting counts by status, delayed_observations, and compression_advised >= 10) to exercise GDA-007 and GDA-010.
 - **Transferable insight:** Audit living knowledge logs explicitly for delayed observations and compression thresholds once they cross ~5-10 entries.
-- **Open question:** When docs/developmental-knowledge.md reaches 10 lessons, does compression preserve causal sharpness without losing nuance?
+- **Open question:** When active lessons exceed 10 (or two lessons overlap), does merging/superseding older lessons into a compact principle preserve causal sharpness better than trimming individual fields?
 - **Related records:** GDA-007, GDA-010, TR-028, TR-029
+- **Revision note:** Delayed observation triggered at 10 lessons (PR #1478): knowledge-lesson-audit flipped compression_advised=True cleanly. At 10 concise lessons (~150 lines total), the file remains crisp without destructive pruning; compression should archive/supersede only when active lessons exceed 10 or overlap.
 
 ---
 
@@ -127,3 +128,16 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** CLI discovery maps should pull live short help text directly from the command registry so tiers and descriptions stay automatically synchronized.
 - **Open question:** When docs/developmental-knowledge.md reaches 10 lessons (one lesson away), does compression preserve causal sharpness across Lessons 1-10 (Lesson 7 delayed observation)?
 - **Related records:** GDA-007, GDA-010, GDA-014
+
+---
+
+## Lesson 10 — patch-rehearsal works safely on real Python signature diffs despite 30+ specialized flags
+
+- **Status:** `active`
+- **Prior understanding:** Unclear whether semantic patch-rehearsal (which carries 30+ flags spanning Python call contracts, Godot scenes, and knowledge co-design) was usable on an ordinary Python PR diff without heavy setup.
+- **Observed surprise:** Running semantic patch-rehearsal on PR #1477's diff (f6f73e1 -> dcbd5ce) with --source-path, --source-symbol build_cli_surface_map, and --include-call-contract succeeded on the first try, returning SEMANTIC_PATCH_REHEARSAL with active_checkout_patch_applied=false, target_code_executed=false, and explicit_limits.
+- **Causal explanation:** Because patch-rehearsal isolates disposable patch application and defaults all optional analyses off unless explicitly requested, its large flag surface does not break simple focused rehearsals.
+- **Product consequence & newly enabled possibility:** Validated patch-rehearsal as a safe, zero-mutation pre-merge check for Python signature changes, and reached the 10-lesson threshold in docs/developmental-knowledge.md to exercise Lesson 7's delayed observation.
+- **Transferable insight:** Complex multi-domain CLI tools remain ergonomic for common cases when advanced domain flags (like Godot scene rehearsal) are strictly opt-in and the default invocation is safe and read-only.
+- **Open question:** Should patch-rehearsal's --help group its 30+ flags into Python, Knowledge Co-Design, and Godot Scene sections for faster scanning?
+- **Related records:** GDA-007, GDA-010
