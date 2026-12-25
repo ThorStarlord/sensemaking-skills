@@ -5,34 +5,31 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Investigate semantic knowledge-audit live across a 10-commit span and enrich semantic cli-map with live Click short help descriptions.
+**Governing intent and limits.** Exercise semantic patch-rehearsal live on PR #1477 diff, record Lesson 10, trigger compression_advised=True, and resolve Lesson 7 delayed observation.
 
-**Previously expected.** PR #1476 audited setup-skills profiles and dogfooded adaptive-supersede-draft, leaving cli-map listing all 56 commands as bare names.
+**Previously expected.** PR #1477 brought docs/developmental-knowledge.md to 9 lessons (one away from the 10-lesson compression threshold tracked by Lesson 7).
 
-**Evidence and limits.** Running knowledge-audit across 320d83b -> f6f73e1 cleanly reported 100 affected records (truncated: true) and 6 explicit limits without overclaiming semantic truth; bare command names in cli-map still hid each command purpose.
+**Evidence and limits.** semantic patch-rehearsal ran cleanly on PR #1477 diff (f6f73e1 -> dcbd5ce) with active_checkout_patch_applied=false; adding Lesson 10 flipped knowledge-lesson-audit compression_advised=True and closed Lesson 7 delayed_observation.
 
-**What changed and why.** Extended build_cli_surface_map and semantic cli-map to emit live Click short help strings in descriptions for all 56 commands, and recorded Lesson 9 in docs/developmental-knowledge.md.
+**What changed and why.** Recorded Lesson 10 in docs/developmental-knowledge.md and revised Lesson 7 from delayed_observation to revised with the observed 10-lesson compression rule.
 
-**Alternative and reopening condition.** Hand-maintaining a separate static description table was rejected because it would drift from Click command docstrings.
+**Alternative and reopening condition.** Destructively pruning Lessons 1-10 at 10 total entries was rejected because ~150 lines remains crisp and all 10 lessons carry distinct causal findings.
 
-**Next use and recovery.** Continue investigative self-application (one lesson away from Lesson 10 compression threshold tracked by Lesson 7) or run uncoached external adoption (GDA-014).
+**Next use and recovery.** Proceed to uncoached external adoption (GDA-014) or 1.0.0-rc.5 release cut (HIST-002) when owner is ready.
 
-**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and 8/8 targeted pytest tests passing.
+**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, knowledge-lesson-audit compression_advised=True, and targeted pytest suites passing.
 
 ### Recheck before continuing
 
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:61724c497b7620cb4bc1bf6c` <!-- sha256 0d97040d9d60df4e0fed5988d0af0a119b54c738c66409816a4ac361d6b0324e -->
 - [docs/developmental-history.md](developmental-history.md) <!-- sha256 d5ffc3c92aa905c9c13e710b32761b20646572dec4b1aef3955bbd594df32d26 -->
-- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 bfe55711630c91c4709c266e7b629f81ed958057f4e36663a8380dcf7c356125 -->
+- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 cb7825c0ff459552ce80fe770db48d90c3fa7dd7f3d37ce8abe831bf45271423 -->
 - [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 2f89fa23ef041b3824c6990ebfcfb901da2cb111e914141a3f741f35fb243ab3 -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:ad571523d9c1239db37f4e3b` <!-- sha256 e8b0fc6c394de35e032f58d7c5e4878c9ed9733ac55ba194834669691f546a8a -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 5f098c6968f09a97185666ffb9cac99e97e978865e80ad9e9ecc90a960195af7 -->
-- [src/sensemaking_skills/semantic_architecture/cli_surface_map.py](../src/sensemaking_skills/semantic_architecture/cli_surface_map.py) <!-- sha256 243c2438b86f270205af43efda2fff421834be9d89794078f457edae534089c9 -->
-- [src/sensemaking_skills/semantic_cli.py](../src/sensemaking_skills/semantic_cli.py) <!-- sha256 924471e377895de9eb7253d30ace42dac0d6bbcba72eb0c97217c3d75772b635 -->
-- [tests/test_cli_surface_map.py](../tests/test_cli_surface_map.py) <!-- sha256 4d0ffd828bae88763f94ec3d8f11511b69647e381e6ec65e8fc8a2d5e4ffe52b -->
 <!-- evidence-index d68099e489a7496ad6353ba7cd39eb299a6a21b4465be2dfa1ef7913e31399bf -->
 <!-- /sensemaking:continuation -->
 
