@@ -93,6 +93,8 @@ Construct a future episode in which the user gains a new ability. Compare a diff
 
 When prior ideas could change the result, use [generative continuity](../using-sensemaking/references/generative-continuity.md) with recipient `product-design-construction`. Combine or vary prior possibilities into an experience. Show what a beneficiary can now do and give adequacy review a case where the benefit might disappear. No idea quota or extra write authority follows.
 
+**Forward divergence modes:** Under **Full Divergent Exploration**, invoke `divergent-exploration` at Stage 3 for 2–3 genuinely different product designs (differing in user experience, workflow, or mechanism) before selecting and persisting losers with a `rationale`. Under **Partial Divergent Exploration** *(default)*, diverge adaptively when competing designs are genuinely open.
+
 ## Developmental knowledge and return-bridge hook
 
 When `docs/developmental-knowledge.md` or `.sensemaking/register/developmental-responsibilities.json` exists in the target repository, selectively consult relevant causal lessons and run `sensemaking-skills semantic responsibility-impact --id <ID> --json` where it could change your judgment. If your work produces a durable causal explanation, revises an earlier assumption, or unlocks a newly enabled possibility, return it for `docs/developmental-knowledge.md` (`semantic knowledge-lesson-add` / `knowledge-lesson-revise`, see [developmental ontology](../using-sensemaking/references/developmental-ontology-v1.md)).
