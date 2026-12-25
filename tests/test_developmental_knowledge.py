@@ -182,3 +182,32 @@ def test_cli_knowledge_lesson_revise_preserves_prior_and_fails_closed(tmp_path: 
     )
     assert missing.exit_code != 0
 
+
+def test_cli_knowledge_lesson_audit_tracks_delayed_observations(tmp_path: Path) -> None:
+    target = tmp_path / "docs" / "developmental-knowledge.md"
+    append_knowledge_lesson(
+        target,
+        title="Delayed check",
+        status="delayed_observation",
+        prior_understanding="Prior",
+        observed_surprise="Observed",
+        causal_explanation="Causal",
+        newly_enabled="Enabled",
+        transferable_insight="Transfer",
+        open_question="Check in Cycle 5?",
+        related_records="GDA-010",
+    )
+    runner = CliRunner()
+    res = runner.invoke(
+        cli,
+        ["semantic", "knowledge-lesson-audit", "--path", str(target), "--json"],
+    )
+    assert res.exit_code == 0, res.output
+    payload = json.loads(res.output)
+    assert payload["code"] == "SEMANTIC_KNOWLEDGE_LESSONS_AUDITED"
+    assert payload["total_lessons"] == 1
+    assert payload["counts_by_status"] == {"delayed_observation": 1}
+    assert len(payload["delayed_observations"]) == 1
+    assert payload["compression_advised"] is False
+
+

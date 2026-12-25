@@ -7,33 +7,33 @@ Working assessment. No new authority.
 
 **Governing intent and limits.** Preserve ADR 0038 and the integrated Skills plus typed semantic store commitment. Follow the owner-approved December 23 D/C/D direction and dialectical synthesis: layered living documentation, Living Developmental Knowledge (docs/developmental-knowledge.md), a first-class Living Developmental Responsibility Register, and honest empirical evaluation.
 
-**Previously expected.** PR #1473 completed the Whole-Loop Integration Test, surfacing intra-record split-brain in docs/adaptive-stage-selection.md (adaptive:0b70016021ac1d6de9c34cb4), empty linked_continuity_records in responsibility-impact for GDA-008, and the need for non-blocking advisories on already-exercised active targets.
+**Previously expected.** PR #1474 closed the final two integration seams on main (bc97053), and the owner delegated running integrated Sensemaking cycles across 4 core subsystems of sensemaking-skills itself to accumulate causal knowledge and improve ergonomics.
 
-**Evidence and limits.** Added non-blocking active_target_already_exercised advisories in substantive_reconciliation.py, added active-surface back-references in trace_feedback_impact (responsibility-impact --id GDA-008 now surfaces active Adaptive/Stage records), revised Lesson 3 in docs/developmental-knowledge.md via knowledge-lesson-revise, and superseded adaptive:0b70016021ac1d6de9c34cb4 with adaptive:28de8d527068cf4d65281f8e (zero stale P1 #11-#15 text).
+**Evidence and limits.** Implemented all 4 subsystem improvements: (1) semantic adaptive-supersede-draft for Steward supersession ergonomics, (2) semantic cli-map classifying all ~55 semantic commands into 3 tiers, (3) skills/using-sensemaking/references/core-loop-map.md for navigating the 70 packaged Skills, and (4) semantic knowledge-lesson-audit for selective preservation (GDA-007 -> exercised, TR-028) and delayed consequences (GDA-010 -> exercised, TR-029). Accumulated Lessons 5-7 in docs/developmental-knowledge.md (7 total lessons, 1 delayed_observation).
 
-**What changed and why.** Closed the remaining two rough seams on sensemaking-skills main so all continuity surfaces, 5 Forward specialists, Living Developmental Knowledge, and mechanical checks converge cleanly.
+**What changed and why.** Substantially improved internal usability and discoverability across Steward supersession, CLI navigation, 70-Skill orientation, and Living Knowledge auditing while accumulating 3 new causal lessons.
 
-**Alternative and reopening condition.** Leaving stale P1 #11-#15 text in the embedded Adaptive brief or adding a blocking failure on exercised responsibilities was rejected to preserve honest non-blocking advisories and clean projections.
+**Alternative and reopening condition.** Breaking existing flat CLI command paths or rewriting all 70 Skills was rejected in favor of non-breaking discovery maps and read-only draft/audit helpers.
 
-**Next use and recovery.** Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
+**Next use and recovery.** Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 release freeze (HIST-002), while re-evaluating delayed_observation Lesson 7 when knowledge reaches 10 lessons.
 
-**Prediction, comparison and reversal.** Verify test_committed_forward_projections.py, test_substantive_reconciliation.py, test_developmental_knowledge.py, test_development_brief.py, test_responsibility_register.py, continuity-reconcile-check (clean=true), and development_brief (EXIT=0) all pass.
+**Prediction, comparison and reversal.** Verify test_supersession_draft.py, test_cli_surface_map.py, test_developmental_knowledge.py, test_substantive_reconciliation.py, test_installed_skill_links.py, test_development_brief.py, test_responsibility_register.py, continuity-reconcile-check, and development_brief all pass.
 
 ### Recheck before continuing
 
 - [.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md](../.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md) <!-- sha256 4e92d2b93cf1bdd91b4ac0a6777cf655eb8cc63f31232bf03172c4b5a5ecb1a1 -->
 - [.sensemaking/knowledge/integrated-pass-reconciliation-20261224.json](../.sensemaking/knowledge/integrated-pass-reconciliation-20261224.json) <!-- sha256 41b79afec2a30952deebea94a02472d9304d36c0ed0c8b3ec42589408dfec75e -->
-- [.sensemaking/register/developmental-responsibilities.json](../.sensemaking/register/developmental-responsibilities.json) <!-- sha256 c120902c14047c15ad3aa9d4112400d6826ddd57683b83c23da2ea2f2f31262e -->
+- [.sensemaking/register/developmental-responsibilities.json](../.sensemaking/register/developmental-responsibilities.json) <!-- sha256 0bd87f789f02f9218c393b0c9a2be28fe86b94b5fbd24135bab2a43964b51938 -->
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:28de8d527068cf4d65281f8e` <!-- sha256 08d782e05aae3a127fa1cf184d09e8611ca6a64c47ea7d4db203496cc8c1964b -->
-- [docs/developmental-history.md](developmental-history.md) <!-- sha256 192bef209e195267ce3008d6a596222da9c14cbf19c008f066aba81d52fc6034 -->
-- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 9fbead37476bd58bb1d648f22e09285fc7d3efb7d5ab2152a387608356e1b1ce -->
-- [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 2ec182f2d49ee57c0dbd492283eda9177c89362706150c05efd6b242f85acf60 -->
+- [docs/developmental-history.md](developmental-history.md) <!-- sha256 d5ffc3c92aa905c9c13e710b32761b20646572dec4b1aef3955bbd594df32d26 -->
+- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 d1480b38dec8507f0dc801a3e5b3eb40e778e759046a21e9b622a4f54f2558b1 -->
+- [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 2f89fa23ef041b3824c6990ebfcfb901da2cb111e914141a3f741f35fb243ab3 -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:ad571523d9c1239db37f4e3b` <!-- sha256 e8b0fc6c394de35e032f58d7c5e4878c9ed9733ac55ba194834669691f546a8a -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
-- [docs/normal-use/2026-12-24-whole-loop-integration-test.md](normal-use/2026-12-24-whole-loop-integration-test.md) <!-- sha256 89b07e1144329c33148d5e35ec7b47afc0d992fa3c99cda5ca90447824275d97 -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 49b490533d176aa13e9f342468a3987c32597f49d576adcf0d73ed338c1cb1c4 -->
+- [skills/using-sensemaking/references/core-loop-map.md](../skills/using-sensemaking/references/core-loop-map.md) <!-- sha256 ad006f7d87734ae5c42e330d28af7c4e710e84888fb84c522b3e40e507f6d45c -->
 <!-- evidence-index ac1fa4d635ba2543490e461777013e4c5953497df20637ee5f642645765fdb3a -->
 <!-- /sensemaking:continuation -->
 

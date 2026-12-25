@@ -2952,6 +2952,84 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)
 
+    @semantic_group.command(name="adaptive-supersede-draft")
+    @click.option(
+        "--repo",
+        "repo_dir",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        default=Path("."),
+        show_default=True,
+        help="Repository root directory",
+    )
+    @click.option("--statement", required=True, help="New active Adaptive Selection statement")
+    @click.option("--effect", required=True, help="Effect of superseding the prior selection")
+    @click.option("--reconsider-when", required=True, help="Reconsideration trigger for the new selection")
+    @click.option("--move", required=True, help="Primary selected competing move description")
+    @click.option("--evidence-path", required=True, help="Repository-relative path to immutable evidence file")
+    @click.option(
+        "--verdict",
+        default="compounding",
+        show_default=True,
+        help="Reality-check verdict (compounding, hard-gains, mixed)",
+    )
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_adaptive_supersede_draft(
+        repo_dir: Path,
+        statement: str,
+        effect: str,
+        reconsider_when: str,
+        move: str,
+        evidence_path: str,
+        verdict: str,
+        output_json: bool,
+    ) -> None:
+        """Draft a schema-valid superseding Adaptive Selection findings array (read-only)."""
+        from .semantic_architecture.supersession_draft import build_adaptive_supersession_draft
+
+        try:
+            payload = build_adaptive_supersession_draft(
+                repo_dir,
+                statement=statement,
+                effect=effect,
+                reconsider_when=reconsider_when,
+                move=move,
+                evidence_path=evidence_path,
+                verdict=verdict,
+            )
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+    @semantic_group.command(name="cli-map")
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_cli_map(output_json: bool) -> None:
+        """Classify all registered semantic subcommands into Core Continuity, Steward, and Specialized tiers."""
+        from .semantic_architecture.cli_surface_map import build_cli_surface_map
+
+        payload = build_cli_surface_map(list(semantic_group.commands.keys()))
+        _emit(payload, output_json=output_json)
+
+    @semantic_group.command(name="knowledge-lesson-audit")
+    @click.option(
+        "--path",
+        "knowledge_path",
+        type=click.Path(dir_okay=False, path_type=Path),
+        default=Path("docs/developmental-knowledge.md"),
+        show_default=True,
+        help="Path to Living Developmental Knowledge Markdown file",
+    )
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_knowledge_lesson_audit(knowledge_path: Path, output_json: bool) -> None:
+        """Audit Living Developmental Knowledge: counts by status, open questions, and delayed observations."""
+        from .semantic_architecture.developmental_knowledge import summarize_knowledge_lessons
+
+        try:
+            payload = summarize_knowledge_lessons(knowledge_path)
+        except (ValueError, OSError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+
 
 
 

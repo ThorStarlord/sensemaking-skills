@@ -158,18 +158,20 @@
       "intended_accomplishment": "Retain discoveries, causal premises, obligations, negative results and displaced alternatives when forgetting them could change later action.",
       "rationale": "Prevents both context bloat and loss of decisive constraints.",
       "priority": "P1",
-      "lifecycle_state": "authorized",
+      "lifecycle_state": "exercised",
       "dependencies": [
         "GDA-002"
       ],
       "realization_strategy": "Compare what independent receivers retain from the same episode and retire resolved logistics with traceable history.",
       "fulfillment_criteria": "Independent receivers retain decisive constraints while retiring noise with traceable links.",
-      "evidence_and_limits": "Contract extended in living-development-brief.md; comparative retention exercise pending.",
+      "evidence_and_limits": "Exercised via knowledge-lesson-revise and knowledge-lesson-audit (7 lessons audited). Held below fulfilled pending real compression cycle at >=10 lessons.",
       "reconsideration_conditions": "Simplify retention rules if receivers omit or over-retain without decision impact.",
       "related_responsibilities": [
         "GDA-011"
       ],
-      "transition_refs": []
+      "transition_refs": [
+        "TR-028"
+      ]
     },
     {
       "id": "GDA-008",
@@ -227,18 +229,20 @@
       "intended_accomplishment": "Follow the same actual output from producer through interruption, receiver and subsequent construction at the real seam.",
       "rationale": "Independently green fixtures can hide broken handoff obligations.",
       "priority": "P1",
-      "lifecycle_state": "proposed",
+      "lifecycle_state": "exercised",
       "dependencies": [
         "GDA-009"
       ],
       "realization_strategy": "Exercise failure and recovery across an actual producer-to-receiver seam without substitute fixtures.",
       "fulfillment_criteria": "Verified end-to-end obligation preservation and recovery across a real interruption seam.",
-      "evidence_and_limits": "Pending; no new seam exercise in PR #1450.",
+      "evidence_and_limits": "Exercised via Lesson 7 (delayed_observation) and knowledge-lesson-audit. Held below fulfilled pending re-evaluation of a delayed prediction across future cycles.",
       "reconsideration_conditions": "Reopen if seam checks duplicate existing integration tests without catching new failures.",
       "related_responsibilities": [
         "GDA-015"
       ],
-      "transition_refs": []
+      "transition_refs": [
+        "TR-029"
+      ]
     },
     {
       "id": "GDA-011",
@@ -745,6 +749,30 @@
       "authority": "Owner-authorized Wave 3 evaluation (no fulfillment claimed without uncoached external origination)",
       "successor_links": [
         "docs/normal-use/2026-12-24-generative-continuity-inertia-experiment.md"
+      ]
+    },
+    {
+      "id": "TR-028",
+      "responsibility_id": "GDA-007",
+      "prior_state": "authorized",
+      "resulting_state": "exercised",
+      "reason": "Exercised selective intellectual preservation via semantic knowledge-lesson-revise and semantic knowledge-lesson-audit (compression_advised threshold and status breakdown) on docs/developmental-knowledge.md.",
+      "evidence": "src/sensemaking_skills/semantic_architecture/developmental_knowledge.py; tests/test_developmental_knowledge.py; docs/developmental-knowledge.md",
+      "authority": "Owner-delegated 4-subsystem self-application on sensemaking-skills",
+      "successor_links": [
+        "docs/developmental-knowledge.md"
+      ]
+    },
+    {
+      "id": "TR-029",
+      "responsibility_id": "GDA-010",
+      "prior_state": "proposed",
+      "resulting_state": "exercised",
+      "reason": "Exercised delayed-consequence tracking via delayed_observation status in docs/developmental-knowledge.md (Lesson 7) and semantic knowledge-lesson-audit delayed_observations reporting.",
+      "evidence": "src/sensemaking_skills/semantic_architecture/developmental_knowledge.py; tests/test_developmental_knowledge.py; docs/developmental-knowledge.md",
+      "authority": "Owner-delegated 4-subsystem self-application on sensemaking-skills",
+      "successor_links": [
+        "docs/developmental-knowledge.md"
       ]
     }
   ]

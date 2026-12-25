@@ -18,10 +18,10 @@ Registration does not advance lifecycle status, grant action authority, or estab
 | `GDA-004` | P0 | **evaluated** | Equivalent-information continuation |
 | `GDA-005` | P0 | **evaluated** | Substantial software-development trajectories |
 | `GDA-006` | P0 | **proposed** | Competing product futures through construction |
-| `GDA-007` | P1 | **authorized** | Selective intellectual preservation |
+| `GDA-007` | P1 | **exercised** | Selective intellectual preservation |
 | `GDA-008` | P1 | **exercised** | Consequential intellectual transformation |
 | `GDA-009` | P1 | **evaluated** | Adaptive roadmap reconsideration |
-| `GDA-010` | P1 | **proposed** | Downstream consequence continuity |
+| `GDA-010` | P1 | **exercised** | Downstream consequence continuity |
 | `GDA-011` | P1 | **evaluated** | Methodological economy |
 | `GDA-012` | P1 | **blocked** | Creative receiving evaluation |
 | `GDA-013` | P2 | **exercised** | Cross-project intellectual transfer |
@@ -126,18 +126,18 @@ Registration does not advance lifecycle status, grant action authority, or estab
 
 ### `GDA-007` — Selective intellectual preservation
 
-- **Lifecycle state:** `authorized`
+- **Lifecycle state:** `exercised`
 - **Parent program:** Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)
 - **Origin & authority:** Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)
 - **Intended accomplishment:** Retain discoveries, causal premises, obligations, negative results and displaced alternatives when forgetting them could change later action.
 - **Rationale:** Prevents both context bloat and loss of decisive constraints.
 - **Realization strategy:** Compare what independent receivers retain from the same episode and retire resolved logistics with traceable history.
 - **Fulfillment criteria:** Independent receivers retain decisive constraints while retiring noise with traceable links.
-- **Evidence & limits:** Contract extended in living-development-brief.md; comparative retention exercise pending.
+- **Evidence & limits:** Exercised via knowledge-lesson-revise and knowledge-lesson-audit (7 lessons audited). Held below fulfilled pending real compression cycle at \>=10 lessons.
 - **Reconsideration conditions:** Simplify retention rules if receivers omit or over-retain without decision impact.
 - **Dependencies:** `GDA-002`
 - **Related responsibilities:** `GDA-011`
-- **Transition references:** none
+- **Transition references:** `TR-028`
 
 ### `GDA-008` — Consequential intellectual transformation
 
@@ -171,18 +171,18 @@ Registration does not advance lifecycle status, grant action authority, or estab
 
 ### `GDA-010` — Downstream consequence continuity
 
-- **Lifecycle state:** `proposed`
+- **Lifecycle state:** `exercised`
 - **Parent program:** Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)
 - **Origin & authority:** Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)
 - **Intended accomplishment:** Follow the same actual output from producer through interruption, receiver and subsequent construction at the real seam.
 - **Rationale:** Independently green fixtures can hide broken handoff obligations.
 - **Realization strategy:** Exercise failure and recovery across an actual producer-to-receiver seam without substitute fixtures.
 - **Fulfillment criteria:** Verified end-to-end obligation preservation and recovery across a real interruption seam.
-- **Evidence & limits:** Pending; no new seam exercise in PR \#1450.
+- **Evidence & limits:** Exercised via Lesson 7 (delayed\_observation) and knowledge-lesson-audit. Held below fulfilled pending re-evaluation of a delayed prediction across future cycles.
 - **Reconsideration conditions:** Reopen if seam checks duplicate existing integration tests without catching new failures.
 - **Dependencies:** `GDA-009`
 - **Related responsibilities:** `GDA-015`
-- **Transition references:** none
+- **Transition references:** `TR-029`
 
 ### `GDA-011` — Methodological economy
 
