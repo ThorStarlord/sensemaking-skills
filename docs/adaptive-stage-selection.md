@@ -16,28 +16,28 @@ the rendering does not include its own enclosing commit ID.
 
 ### next-warranted-responsibility
 
-- Record: `adaptive:0b70016021ac1d6de9c34cb4`
+- Record: `adaptive:28de8d527068cf4d65281f8e`
 - Disposition: **execute**; target: **construction**; standing: **selected**
-- Statement: Exercise Living Developmental Knowledge (docs/developmental-knowledge.md) on a bounded generative continuity test (GDA-008) and uncoached Cycle 3 adoption (GDA-014), while keeping 1.0.0rc5 release freeze (HIST-002) ready for owner authorization and GDA-012 independently gated on author access.
+- Statement: Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 release freeze (HIST-002) now that the bounded Wave 3 generative continuity move (GDA-008, TR-027) and Whole-Loop Integration Test (PR \#1473) are complete, while keeping GDA-012 independently gated on author access.
 - Alternative: none
 - Consumes: stage:ad571523d9c1239db37f4e3b, stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4, stage:7f505a47c8b6bae677ddacb6, stage:25d335f9706918da8e0ac011, stage:74c5d6886bcfac99f8fc32d4, stage:26cd78c51f6b3cbd9cd5b81e, stage:19a9af05020403b5e243c629, stage:94693ba49330f1078fbe389f, stage:7dbe3e618ef11f092eed442d, stage:d0698bff1071514138e912e9, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:96f915f916fc84a73b1d5b43, stage:24b357ea99c2c717c9f664af, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
-- Reconsider when: Generative continuity test shows docs/developmental-knowledge.md adds no value over ordinary notes, or owner authorizes cutting 1.0.0rc5 immediately.
-- Previous: adaptive:22c82942abbcdcc2b8faabb3
+- Reconsider when: Uncoached external adoption (GDA-014) exposes a blocking onboarding/usability defect, or owner authorizes cutting 1.0.0rc5 immediately.
+- Previous: adaptive:0b70016021ac1d6de9c34cb4
 - Pinned sources:
-  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
-    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
-    — 1. PRs \#1455-\#1467 completed all Horizon 1 increments (P1 \#11-\#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs \#1460, \#1461, \#1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR \#1464), adopted semantic continuity-init and register mutation CLI commands (PR \#1466), and added the Inner-to-outer return bridge review (PR \#1467).
-  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 4, immutable file at target revision
-    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
-    — 2. Because those accomplishments fulfilled the prior Stage 5 Horizon 1 target (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3), both records expired by successful completion and must be superseded so fresh agents converge on the actual next frontier: exercising Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
+  - `.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md` line 3, immutable file at target revision
+    (SHA-256: `4e92d2b93cf1bdd91b4ac0a6777cf655eb8cc63f31232bf03172c4b5a5ecb1a1`)
+    — 1. PR \#1471 completed the bounded Wave 3 generative continuity experiment (GDA-008 -\> exercised, TR-027), PR \#1472 wired all 5 Forward specialist Skills + build-loop.md + knowledge-lesson-revise + honest unassessed\_scope reporting, and PR \#1473 demonstrated end-to-end cross-skill consumption and transformation in the Whole-Loop Integration Test.
+  - `.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md` line 4, immutable file at target revision
+    (SHA-256: `4e92d2b93cf1bdd91b4ac0a6777cf655eb8cc63f31232bf03172c4b5a5ecb1a1`)
+    — 2. Because adaptive:0b70016021ac1d6de9c34cb4 still targeted the already-completed bounded GDA-008 test and carried stale P1 \#11-\#15 text in its embedded Adaptive Assessment \& Stage-Routing Brief, this supersession retires the completed Wave 3 move and cleans the embedded brief while keeping GDA-008 exercised, GDA-014/HIST-002 as the active next frontier, and GDA-012 independently gated on author access.
 
 #### Adaptive Assessment & Stage-Routing Brief
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Compounding - recent cycles build toward product completion.
-- Evidence: PRs \#1455-\#1467 merged with green CI; 30/30 local register/brief/mutation tests pass.
-- Evidence: docs/developmental-knowledge.md seeded with 3 causal lessons from actual development history.
+- Evidence: PRs \#1468-\#1473 merged with green CI; 5 Forward specialists, build-loop.md, knowledge-lesson-revise, and continuity-reconcile-check are live on main.
+- Evidence: Whole-Loop Integration Test (PR \#1473) demonstrated a fresh Forward specialist consuming revised Lesson 3 and catching intra-record split-brain.
 
 **2. Empirical outcome evidence audit**
 
@@ -68,11 +68,11 @@ the rendering does not include its own enclosing commit ID.
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> construction** - Integrate Build Loop and Development Strategy Review (P1 \#11-\#12), then run lifecycle and continuation exercises (P1 \#14-\#15).
-  - Fit with owner intent: Matches owner's first-class register decision and 4-increment plan.
-  - Fit with the Product Definition: Connects real construction and review to the unified 3-surface entry.
-  - Verified codebase prerequisites and risks: PR \#1453 merged with green CI and BRIEF\_EXIT=0.
-  - Why it wins: Wins by closing the loop between building, reviewing and empirical continuation evaluation.
+- **#1 selected: execute -> construction** - Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 freeze (HIST-002) after completed Wave 3 and Whole-Loop integration.
+  - Fit with owner intent: Honors owner direction to build integrated Sensemaking capabilities first and validate them honestly without overclaiming.
+  - Fit with the Product Definition: Tests the newly wired 5-specialist + Living Knowledge + Register loop in real external use.
+  - Verified codebase prerequisites and risks: PRs \#1468-\#1473 merged with green CI; continuity-reconcile-check and responsibility-impact back-references verified.
+  - Why it wins: Wins by retiring the already-completed Wave 3 move and advancing cleanly to uncoached adoption or release freeze.
 - **Alternative 2: reconsider-alternative -> development-roadmap** - Pause software P1 work and wait for authorized Auteur author access for GDA-012.
   - Fit with owner intent: Contradicts the December 23 independent-tracks decision.
   - Fit with the Product Definition: Leaves the newly unified three-surface architecture unexercised.
@@ -81,8 +81,8 @@ the rendering does not include its own enclosing commit ID.
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: P1 \#15 continuation evaluation shows ordinary concise notes match the three-surface entry at lower effort, or projections drift again without detection.
-- Then: Simplify the register surface or tighten the unified brief check before adding any further integration machinery.
+- Stop when: Uncoached external adoption (GDA-014) stalls on setup/maintenance or shows no advantage over ordinary notes.
+- Then: Simplify the CLI surface or build targeted continuity-status/closeout ergonomics based on observed friction.
 
 ## Selection inputs
 
@@ -170,6 +170,23 @@ the rendering does not include its own enclosing commit ID.
 No indexed pending owner question.
 
 ## Historical adaptive selections
+
+### next-warranted-responsibility
+
+- Record: `adaptive:0b70016021ac1d6de9c34cb4`
+- Disposition: **execute**; target: **construction**; standing: **selected**
+- Statement: Exercise Living Developmental Knowledge (docs/developmental-knowledge.md) on a bounded generative continuity test (GDA-008) and uncoached Cycle 3 adoption (GDA-014), while keeping 1.0.0rc5 release freeze (HIST-002) ready for owner authorization and GDA-012 independently gated on author access.
+- Alternative: none
+- Consumes: stage:ad571523d9c1239db37f4e3b, stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4, stage:7f505a47c8b6bae677ddacb6, stage:25d335f9706918da8e0ac011, stage:74c5d6886bcfac99f8fc32d4, stage:26cd78c51f6b3cbd9cd5b81e, stage:19a9af05020403b5e243c629, stage:94693ba49330f1078fbe389f, stage:7dbe3e618ef11f092eed442d, stage:d0698bff1071514138e912e9, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:96f915f916fc84a73b1d5b43, stage:24b357ea99c2c717c9f664af, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
+- Reconsider when: Generative continuity test shows docs/developmental-knowledge.md adds no value over ordinary notes, or owner authorizes cutting 1.0.0rc5 immediately.
+- Previous: adaptive:22c82942abbcdcc2b8faabb3
+- Pinned sources:
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 1. PRs \#1455-\#1467 completed all Horizon 1 increments (P1 \#11-\#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs \#1460, \#1461, \#1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR \#1464), adopted semantic continuity-init and register mutation CLI commands (PR \#1466), and added the Inner-to-outer return bridge review (PR \#1467).
+  - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 4, immutable file at target revision
+    (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
+    — 2. Because those accomplishments fulfilled the prior Stage 5 Horizon 1 target (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3), both records expired by successful completion and must be superseded so fresh agents converge on the actual next frontier: exercising Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
 
 ### next-warranted-responsibility
 

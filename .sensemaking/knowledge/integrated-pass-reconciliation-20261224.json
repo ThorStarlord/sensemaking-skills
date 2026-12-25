@@ -1,0 +1,459 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "adaptive:28de8d527068cf4d65281f8e",
+      "kind": "decision",
+      "statement": "Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 release freeze (HIST-002) now that the bounded Wave 3 generative continuity move (GDA-008, TR-027) and Whole-Loop Integration Test (PR #1473) are complete, while keeping GDA-012 independently gated on author access.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3",
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:4"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "adaptive_selection",
+          "object_id": "next-warranted-responsibility",
+          "disposition": "execute",
+          "target": "construction",
+          "standing": "selected",
+          "previous_state": "adaptive:0b70016021ac1d6de9c34cb4",
+          "effect": "Retires the completed Wave 3 bounded GDA-008 test move and eliminates stale P1 #11-#15 split-brain text inside the embedded Adaptive Assessment & Stage-Routing Brief.",
+          "claim_ceiling": "Delegated next-step selection only; does not authorize 1.0.0rc5 publication or claim GDA-008/GDA-014 fulfillment.",
+          "reconsider_when": "Uncoached external adoption (GDA-014) exposes a blocking onboarding/usability defect, or owner authorizes cutting 1.0.0rc5 immediately.",
+          "producer": "adaptive-stage-selection",
+          "consumes": [
+            "stage:ad571523d9c1239db37f4e3b",
+            "stage:11c85485d166897a789baeb2",
+            "stage:707f23b5ebadeb8565f08c5f",
+            "stage:f6f9d383846a5efdbab900c4",
+            "stage:7f505a47c8b6bae677ddacb6",
+            "stage:25d335f9706918da8e0ac011",
+            "stage:74c5d6886bcfac99f8fc32d4",
+            "stage:26cd78c51f6b3cbd9cd5b81e",
+            "stage:19a9af05020403b5e243c629",
+            "stage:94693ba49330f1078fbe389f",
+            "stage:7dbe3e618ef11f092eed442d",
+            "stage:d0698bff1071514138e912e9",
+            "stage:1a952acafa391b9cce67dbae",
+            "stage:62eba93665cb6872571337cb",
+            "stage:12e2a304571ff2938bf146ae",
+            "stage:ecd01a893e5b41da9ebdb350",
+            "stage:96f915f916fc84a73b1d5b43",
+            "stage:24b357ea99c2c717c9f664af",
+            "intent:8c07a0ee4cd4150e7b4efdd6",
+            "devstate:6136a87738ec08d584074621"
+          ],
+          "alternative_ref": null,
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md",
+              "quote": "1. PR #1471 completed the bounded Wave 3 generative continuity experiment (GDA-008 -> exercised, TR-027), PR #1472 wired all 5 Forward specialist Skills + build-loop.md + knowledge-lesson-revise + honest unassessed_scope reporting, and PR #1473 demonstrated end-to-end cross-skill consumption and transformation in the Whole-Loop Integration Test.",
+              "line": 3,
+              "content_sha256": "4e92d2b93cf1bdd91b4ac0a6777cf655eb8cc63f31232bf03172c4b5a5ecb1a1"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md",
+              "quote": "2. Because adaptive:0b70016021ac1d6de9c34cb4 still targeted the already-completed bounded GDA-008 test and carried stale P1 #11-#15 text in its embedded Adaptive Assessment & Stage-Routing Brief, this supersession retires the completed Wave 3 move and cleans the embedded brief while keeping GDA-008 exercised, GDA-014/HIST-002 as the active next frontier, and GDA-012 independently gated on author access.",
+              "line": 4,
+              "content_sha256": "4e92d2b93cf1bdd91b4ac0a6777cf655eb8cc63f31232bf03172c4b5a5ecb1a1"
+            }
+          ],
+          "rationale": {
+            "intent_fit": "Executes the owner's first-class register decision and Increment 2-4 plan.",
+            "definition_fit": "Connects everyday construction and review to the integrated three-surface continuity system.",
+            "prerequisites": "Verified on main (06f70a3): development_brief exits 0, responsibility-render --check passes, and all 8 CI checks are green.",
+            "comparison": "Wins over premature automation because P1 #11-#12 and P1 #14-#15 directly test whether the register earns its upkeep."
+          },
+          "diagnostics": {
+            "reality_check": {
+              "verdict": "compounding",
+              "evidence": [
+                "PRs #1468-#1473 merged with green CI; 5 Forward specialists, build-loop.md, knowledge-lesson-revise, and continuity-reconcile-check are live on main.",
+                "Whole-Loop Integration Test (PR #1473) demonstrated a fresh Forward specialist consuming revised Lesson 3 and catching intra-record split-brain."
+              ]
+            },
+            "outcome_evidence": {
+              "code_verification": "All 8 CI checks pass on main (06f70a3); 22 register and brief tests pass locally.",
+              "real_outcome_data": "Zero human author outcome observations on GDA-012; software-track continuation evaluation (P1 #15) is next.",
+              "real_outcome_observations": 0
+            },
+            "assumption_audit": [
+              {
+                "subject": "stage:ad571523d9c1239db37f4e3b",
+                "check": "assumption",
+                "status": "unverified",
+                "evidence": "Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 #11-#15 integration and continuation evaluation."
+              },
+              {
+                "check": "assumption",
+                "evidence": "Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 #11-#15 integration and continuation evaluation.",
+                "status": "unverified",
+                "subject": "stage:11c85485d166897a789baeb2"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 #11-#15 integration and continuation evaluation.",
+                "status": "unverified",
+                "subject": "stage:707f23b5ebadeb8565f08c5f"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Both successors extended prior work. Independent author benefit remains unverified.",
+                "status": "unverified",
+                "subject": "stage:f6f9d383846a5efdbab900c4"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A living brief now exists. No owner assessment of its effect on decisions was collected.",
+                "status": "unverified",
+                "subject": "stage:7f505a47c8b6bae677ddacb6"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The fixed-feature setup was compatible. No setup abandonment was reported.",
+                "status": "held",
+                "subject": "stage:25d335f9706918da8e0ac011"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Both arms had repository evidence. Independence on a third target remains untested.",
+                "status": "unverified",
+                "subject": "stage:74c5d6886bcfac99f8fc32d4"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The later commission exercised independent trajectories without requiring a return to Forward validation first.",
+                "status": "held",
+                "subject": "stage:26cd78c51f6b3cbd9cd5b81e"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Auteur supported both comparisons. The record shows no withdrawal from external use.",
+                "status": "held",
+                "subject": "stage:19a9af05020403b5e243c629"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.",
+                "status": "held",
+                "subject": "stage:94693ba49330f1078fbe389f"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The CLI was available. Its relative cost on small targets remains unknown.",
+                "status": "unverified",
+                "subject": "stage:7dbe3e618ef11f092eed442d"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Separate experimental checkouts do not establish a requirement for separate stage stores.",
+                "status": "held",
+                "subject": "stage:d0698bff1071514138e912e9"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The creative activity remains a test of software development in Auteur.",
+                "status": "held",
+                "subject": "stage:1a952acafa391b9cce67dbae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Neither comparison observed independent adoption of the store alone.",
+                "status": "unverified",
+                "subject": "stage:62eba93665cb6872571337cb"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A detailed brief was commissioned alongside agent work. Owner use frequency is unknown.",
+                "status": "unverified",
+                "subject": "stage:12e2a304571ff2938bf146ae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The comparison bundled method and record access. Their separate effects on adoption remain unknown.",
+                "status": "unverified",
+                "subject": "stage:ecd01a893e5b41da9ebdb350"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.",
+                "status": "held",
+                "subject": "stage:96f915f916fc84a73b1d5b43"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The second agents inherited work from a previous cycle, making continuity material.",
+                "status": "held",
+                "subject": "stage:24b357ea99c2c717c9f664af"
+              }
+            ],
+            "competing_moves": [
+              {
+                "disposition": "execute",
+                "target": "construction",
+                "move": "Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 freeze (HIST-002) after completed Wave 3 and Whole-Loop integration.",
+                "rationale": {
+                  "intent_fit": "Honors owner direction to build integrated Sensemaking capabilities first and validate them honestly without overclaiming.",
+                  "definition_fit": "Tests the newly wired 5-specialist + Living Knowledge + Register loop in real external use.",
+                  "prerequisites": "PRs #1468-#1473 merged with green CI; continuity-reconcile-check and responsibility-impact back-references verified.",
+                  "comparison": "Wins by retiring the already-completed Wave 3 move and advancing cleanly to uncoached adoption or release freeze."
+                }
+              },
+              {
+                "disposition": "reconsider-alternative",
+                "target": "development-roadmap",
+                "move": "Pause software P1 work and wait for authorized Auteur author access for GDA-012.",
+                "rationale": {
+                  "intent_fit": "Contradicts the December 23 independent-tracks decision.",
+                  "definition_fit": "Leaves the newly unified three-surface architecture unexercised.",
+                  "prerequisites": "Author access remains unavailable.",
+                  "comparison": "Loses because it stalls authorized software progress unnecessarily."
+                }
+              }
+            ],
+            "guardrail": {
+              "condition": "Uncoached external adoption (GDA-014) stalls on setup/maintenance or shows no advantage over ordinary notes.",
+              "response": "Simplify the CLI surface or build targeted continuity-status/closeout ergonomics based on observed friction."
+            }
+          }
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:447141ebfc4bf43f28dd8c20",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:ad571523d9c1239db37f4e3b",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:999f27cdc24c537d3e1ed1de",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:a04b12d917064e562a246d32",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:89bc3986f3c8c6a9875a64a5",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:f080f1a453bb96645bf91fac",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:7f505a47c8b6bae677ddacb6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:c786302f3ab09f54c10caa29",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:25d335f9706918da8e0ac011",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:dcfc00a854113229f5c6c99c",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:74c5d6886bcfac99f8fc32d4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:2567f2ec5cfa94307e0dfa2a",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:26cd78c51f6b3cbd9cd5b81e",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:fb681c06c4111ab87a43a847",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:19a9af05020403b5e243c629",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:7301d43b1c700e3276e215b9",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:94693ba49330f1078fbe389f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:e45ea7b28bf6aa17eee917b9",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:7dbe3e618ef11f092eed442d",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:553bc2aae08f961bb21b46ec",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:d0698bff1071514138e912e9",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:916545bc0b214b0e2df0ba1c",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:1a952acafa391b9cce67dbae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:0230d3052e5b334535c71e1b",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:62eba93665cb6872571337cb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:e5ed3017707ebb223911fbe4",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:12e2a304571ff2938bf146ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:f8c738269f0e738c471dd283",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:ecd01a893e5b41da9ebdb350",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:f5d8112e59100cc0b83fed59",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:96f915f916fc84a73b1d5b43",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:cb3f01af79b032c1d91ebefa",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "stage:24b357ea99c2c717c9f664af",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:254f888deee286a8173e21b1",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "intent:8c07a0ee4cd4150e7b4efdd6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:94c4aad6e9aff65042f8fa6f",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "references",
+      "object": "devstate:6136a87738ec08d584074621",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:11bd81027291cbb0925610fd",
+      "subject": "adaptive:28de8d527068cf4d65281f8e",
+      "predicate": "supersedes",
+      "object": "adaptive:0b70016021ac1d6de9c34cb4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md:line:3"
+      ]
+    }
+  ]
+}

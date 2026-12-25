@@ -12,16 +12,16 @@ development brief and subsequent evidence before acting.
 
 **What to decide next**
 
-- **Recorded recommendation:** Integrate Build Loop and Development Strategy Review (P1 \#11-\#12), then run lifecycle and continuation exercises (P1 \#14-\#15).
-- **Recorded reason:** Wins by closing the loop between building, reviewing and empirical continuation evaluation.
+- **Recorded recommendation:** Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 freeze (HIST-002) after completed Wave 3 and Whole-Loop integration.
+- **Recorded reason:** Wins by retiring the already-completed Wave 3 move and advancing cleanly to uncoached adoption or release freeze.
 - **Outcome observations recorded:** 0
 - **Immediate alternatives compared for this decision**
   - Pause software P1 work and wait for authorized Auteur author access for GDA-012.
-- **Stop when:** P1 \#15 continuation evaluation shows ordinary concise notes match the three-surface entry at lower effort, or projections drift again without detection.
-- **Then:** Simplify the register surface or tighten the unified brief check before adding any further integration machinery.
-- **Reconsider when:** Generative continuity test shows docs/developmental-knowledge.md adds no value over ordinary notes, or owner authorizes cutting 1.0.0rc5 immediately.
+- **Stop when:** Uncoached external adoption (GDA-014) stalls on setup/maintenance or shows no advantage over ordinary notes.
+- **Then:** Simplify the CLI surface or build targeted continuity-status/closeout ergonomics based on observed friction.
+- **Reconsider when:** Uncoached external adoption (GDA-014) exposes a blocking onboarding/usability defect, or owner authorizes cutting 1.0.0rc5 immediately.
 - **Limit:** Delegated next-step selection only; does not authorize 1.0.0rc5 publication or claim GDA-008/GDA-014 fulfillment.
-- **First cited source:** .sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md line 3
+- **First cited source:** .sensemaking/evidence/2026-12-24-integrated-pass-reconciliation.md line 3
 
 Section 2 also compares longer-term roadmap options. See section 4 for objections and section 5 for evidence.
 
@@ -306,12 +306,12 @@ For every decision fork: the chosen option, then every option that was set aside
 
 **Chosen: carry out construction or verification work (target: construction)**
 
-- **Reasoning:** Exercise Living Developmental Knowledge (docs/developmental-knowledge.md) on a bounded generative continuity test (GDA-008) and uncoached Cycle 3 adoption (GDA-014), while keeping 1.0.0rc5 release freeze (HIST-002) ready for owner authorization and GDA-012 independently gated on author access.
-- **What it does:** Replaces the fulfilled Increment 3/4 selection after expiration by successful completion across PRs \#1455-\#1467.
+- **Reasoning:** Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 release freeze (HIST-002) now that the bounded Wave 3 generative continuity move (GDA-008, TR-027) and Whole-Loop Integration Test (PR \#1473) are complete, while keeping GDA-012 independently gated on author access.
+- **What it does:** Retires the completed Wave 3 bounded GDA-008 test move and eliminates stale P1 \#11-\#15 split-brain text inside the embedded Adaptive Assessment \& Stage-Routing Brief.
 - **Other move considered:** Pause software P1 work and wait for authorized Auteur author access for GDA-012.
-- **Revisit when:** Generative continuity test shows docs/developmental-knowledge.md adds no value over ordinary notes, or owner authorizes cutting 1.0.0rc5 immediately.
+- **Revisit when:** Uncoached external adoption (GDA-014) exposes a blocking onboarding/usability defect, or owner authorizes cutting 1.0.0rc5 immediately.
 
-<sub>Traceable record: `adaptive:0b70016021ac1d6de9c34cb4` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:28de8d527068cf4d65281f8e` (identity only; read the text above).</sub>
 
 ## 3. Final development roadmap (Stage 5)
 
@@ -400,16 +400,16 @@ For every decision fork: the chosen option, then every option that was set aside
 
 ### The #1 recommendation right now
 
-- **Recommendation:** Exercise Living Developmental Knowledge (docs/developmental-knowledge.md) on a bounded generative continuity test (GDA-008) and uncoached Cycle 3 adoption (GDA-014), while keeping 1.0.0rc5 release freeze (HIST-002) ready for owner authorization and GDA-012 independently gated on author access.
+- **Recommendation:** Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 release freeze (HIST-002) now that the bounded Wave 3 generative continuity move (GDA-008, TR-027) and Whole-Loop Integration Test (PR \#1473) are complete, while keeping GDA-012 independently gated on author access.
 - **Why it serves owner intent:** Executes the owner's first-class register decision and Increment 2-4 plan.
 - **How it advances the Product Definition:** Connects everyday construction and review to the integrated three-surface continuity system.
 - **What the codebase requires first, and the risks:** Verified on main (06f70a3): development\_brief exits 0, responsibility-render --check passes, and all 8 CI checks are green.
 - **Why it beats the other paths:** Wins over premature automation because P1 \#11-\#12 and P1 \#14-\#15 directly test whether the register earns its upkeep.
-- **What would change this recommendation:** Generative continuity test shows docs/developmental-knowledge.md adds no value over ordinary notes, or owner authorizes cutting 1.0.0rc5 immediately.
+- **What would change this recommendation:** Uncoached external adoption (GDA-014) exposes a blocking onboarding/usability defect, or owner authorizes cutting 1.0.0rc5 immediately.
 
 Approve it, or redirect by choosing any path in section 2.
 
-<sub>Traceable record: `adaptive:0b70016021ac1d6de9c34cb4` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:28de8d527068cf4d65281f8e` (identity only; read the text above).</sub>
 
 ## 4. Independent critic objections and owner choice points
 
@@ -462,13 +462,13 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **Selected: carry out construction or verification work (target: construction)**
 
-- **Selection:** Exercise Living Developmental Knowledge (docs/developmental-knowledge.md) on a bounded generative continuity test (GDA-008) and uncoached Cycle 3 adoption (GDA-014), while keeping 1.0.0rc5 release freeze (HIST-002) ready for owner authorization and GDA-012 independently gated on author access.
+- **Selection:** Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 release freeze (HIST-002) now that the bounded Wave 3 generative continuity move (GDA-008, TR-027) and Whole-Loop Integration Test (PR \#1473) are complete, while keeping GDA-012 independently gated on author access.
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Compounding - recent cycles build toward product completion.
-- Evidence: PRs \#1455-\#1467 merged with green CI; 30/30 local register/brief/mutation tests pass.
-- Evidence: docs/developmental-knowledge.md seeded with 3 causal lessons from actual development history.
+- Evidence: PRs \#1468-\#1473 merged with green CI; 5 Forward specialists, build-loop.md, knowledge-lesson-revise, and continuity-reconcile-check are live on main.
+- Evidence: Whole-Loop Integration Test (PR \#1473) demonstrated a fresh Forward specialist consuming revised Lesson 3 and catching intra-record split-brain.
 
 **2. Empirical outcome evidence audit**
 
@@ -499,11 +499,11 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> construction** - Integrate Build Loop and Development Strategy Review (P1 \#11-\#12), then run lifecycle and continuation exercises (P1 \#14-\#15).
-  - Fit with owner intent: Matches owner's first-class register decision and 4-increment plan.
-  - Fit with the Product Definition: Connects real construction and review to the unified 3-surface entry.
-  - Verified codebase prerequisites and risks: PR \#1453 merged with green CI and BRIEF\_EXIT=0.
-  - Why it wins: Wins by closing the loop between building, reviewing and empirical continuation evaluation.
+- **#1 selected: execute -> construction** - Proceed to uncoached external adoption (GDA-014) or owner-authorized 1.0.0rc5 freeze (HIST-002) after completed Wave 3 and Whole-Loop integration.
+  - Fit with owner intent: Honors owner direction to build integrated Sensemaking capabilities first and validate them honestly without overclaiming.
+  - Fit with the Product Definition: Tests the newly wired 5-specialist + Living Knowledge + Register loop in real external use.
+  - Verified codebase prerequisites and risks: PRs \#1468-\#1473 merged with green CI; continuity-reconcile-check and responsibility-impact back-references verified.
+  - Why it wins: Wins by retiring the already-completed Wave 3 move and advancing cleanly to uncoached adoption or release freeze.
 - **Alternative 2: reconsider-alternative -> development-roadmap** - Pause software P1 work and wait for authorized Auteur author access for GDA-012.
   - Fit with owner intent: Contradicts the December 23 independent-tracks decision.
   - Fit with the Product Definition: Leaves the newly unified three-surface architecture unexercised.
@@ -512,7 +512,7 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: P1 \#15 continuation evaluation shows ordinary concise notes match the three-surface entry at lower effort, or projections drift again without detection.
-- Then: Simplify the register surface or tighten the unified brief check before adding any further integration machinery.
+- Stop when: Uncoached external adoption (GDA-014) stalls on setup/maintenance or shows no advantage over ordinary notes.
+- Then: Simplify the CLI surface or build targeted continuity-status/closeout ergonomics based on observed friction.
 
-<sub>Traceable record: `adaptive:0b70016021ac1d6de9c34cb4` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:28de8d527068cf4d65281f8e` (identity only; read the text above).</sub>

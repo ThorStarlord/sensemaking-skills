@@ -2540,7 +2540,13 @@ def register_semantic_commands(root_cli: click.Group) -> None:
 
         try:
             data = load_register(register_path)
-            payload = trace_feedback_impact(data, responsibility_id)
+            resolved = register_path.resolve()
+            inferred_root = (
+                resolved.parents[2]
+                if len(resolved.parents) >= 3 and resolved.parent.name == "register"
+                else None
+            )
+            payload = trace_feedback_impact(data, responsibility_id, repo_root=inferred_root)
         except (ValueError, OSError, json.JSONDecodeError) as exc:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)
