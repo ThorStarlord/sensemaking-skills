@@ -216,9 +216,10 @@ and query `adaptive-context --complete`; persist the selection as a typed
 `adaptive_selection` record and project it with `semantic adaptive-render --check`.
 Selecting a disposition authorizes no implementation and claims no benefit.
 
-Stage 2 invokes `divergent-exploration` against the first extracted Product
-Definition. Proposed next paths carry a grounded `rationale` per path and an
-argued #1 recommendation, not a thin menu.
+**Forward divergence modes (Partial vs. Full):**
+- **Partial Divergent Exploration** *(default / fast mode)*: Stage 2 invokes `divergent-exploration` against the first extracted Product Definition; Stages 1, 3, 4, and 5 diverge adaptively only when competing alternatives are genuinely open.
+- **Full Divergent Exploration** *(deep mode)*: Invoke `divergent-exploration` explicitly at all three creative choice stages—**Stage 2** (Product Definition), **Stage 3** (Product Design), and **Stage 5** (Development Roadmap, including a simpler/subtractive rival when plausible)—while keeping Stages 1 (Owner Intent) and 4 (Architecture Alignment) adaptive so no fake intents or architectures are manufactured.
+Proposed next paths carry a grounded `rationale` per path and an argued #1 recommendation, not a thin menu.
 
 **Owner Decision & Roadmap Brief.** When a Forward run, a Stage 5 roadmap update
 or a major Adaptive pivot completes, regenerate `docs/owner-decision-brief.md`

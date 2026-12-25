@@ -5,19 +5,19 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Exercise on-demand creation of a 7th subsystem living artifact (refactor-rename) via a live Door 2 probe and close the last minor GDA-014 friction note in ontology-first-entry-v1.md.
+**Governing intent and limits.** Introduce Partial Divergent Exploration (default) and Full Divergent Exploration (Stages 2, 3, and 5) modes for the Forward skill chain.
 
-**Previously expected.** PR #1488 seeded 6 subsystem living artifacts; refactor-rename was listed as an untouched Door 2 candidate and ontology-first-entry-v1.md did not name workspace-orient directly.
+**Previously expected.** Only Stage 2 explicitly required divergent-exploration, leaving Stage 3 (Product Design) and Stage 5 (Development Roadmap) vulnerable to rubber-stamping the first obvious design or trajectory.
 
-**Evidence and limits.** semantic refactor-rename previewed build_cli_surface_map -> map_cli_surface cleanly (exit 0, zero checkout mutation) while surfacing a minor temporary-checkout cleanup RuntimeWarning; creating docs/subsystems/refactor-rename.md and updating README.md took zero churn on other subsystem files.
+**Evidence and limits.** Adding explicit Partial (Stage 2 mandatory; Stages 1/3/4/5 adaptive) and Full (Stages 2, 3, and 5 explicit including a simpler/subtractive rival at Stage 5; Stages 1 and 4 adaptive) modes gives owners control over depth vs. speed without manufacturing fake owner intents or architectures.
 
-**What changed and why.** Created docs/subsystems/refactor-rename.md, added its row to docs/subsystems/README.md, and added a 1-line zero-flag workspace-orient + cli-map pointer to skills/using-sensemaking/references/ontology-first-entry-v1.md.
+**What changed and why.** Updated skills/using-sensemaking/SKILL.md and skills/product-design-construction/SKILL.md.
 
-**Alternative and reopening condition.** Leaving ontology-first-entry-v1.md untouched was rejected because the 1-line addition directly closes Lesson 13 remaining friction with zero risk.
+**Alternative and reopening condition.** Forcing 3 competing candidates at all 5 stages unconditionally was rejected to avoid ceremonial bloat when Stages 1 or 4 are already clear.
 
-**Next use and recovery.** Cut 1.0.0-rc.5 release (HIST-002) when owner is ready.
+**Next use and recovery.** Use Full Divergent Exploration mode on the next deep Forward pass, or cut 1.0.0-rc.5 (HIST-002) when owner is ready.
 
-**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and targeted pytest suites (test_installed_skill_links, test_developmental_knowledge, test_substantive_reconciliation) passing.
+**Prediction, comparison and reversal.** BRIEF_EXIT=0, RECONCILE_EXIT=0, and targeted pytest suites (test_installed_skill_links, test_substantive_reconciliation) passing.
 
 ### Recheck before continuing
 
@@ -30,9 +30,8 @@ Working assessment. No new authority.
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 5f098c6968f09a97185666ffb9cac99e97e978865e80ad9e9ecc90a960195af7 -->
-- [docs/subsystems/README.md](subsystems/README.md) <!-- sha256 5263677d9b9cd19d6d3e950482b3b847692ca94e1788004013a35e619b8a840e -->
-- [docs/subsystems/refactor-rename.md](subsystems/refactor-rename.md) <!-- sha256 e3cdef9fd0a834df56a22752843ee46d06f11507e980ab79555e34252c25b221 -->
-- [skills/using-sensemaking/references/ontology-first-entry-v1.md](../skills/using-sensemaking/references/ontology-first-entry-v1.md) <!-- sha256 59ed19bc02e217e17850ebfac66bf16b900f0f11ce9a054ff2a49902463fdb26 -->
+- [skills/product-design-construction/SKILL.md](../skills/product-design-construction/SKILL.md) <!-- sha256 c984ebc93299eaa254ba4cf27fa5786dbec87d28afa5f23f6eee3c6da04a9fcc -->
+- [skills/using-sensemaking/SKILL.md](../skills/using-sensemaking/SKILL.md) <!-- sha256 29256833ef8e225325f6dff284bfee34baac637e4850c911f16372d2d2efbaef -->
 <!-- evidence-index 0f410eb09782100aebcb6bd646b1c23c8edde1036855797395b9495e7644838b -->
 <!-- /sensemaking:continuation -->
 
