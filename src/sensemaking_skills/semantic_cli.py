@@ -3036,6 +3036,27 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             raise click.ClickException(str(exc)) from exc
         _emit(payload, output_json=output_json)
 
+    @semantic_group.command(name="continuity-status")
+    @click.option(
+        "--repo",
+        "repo_dir",
+        type=click.Path(file_okay=False, path_type=Path),
+        default=Path("."),
+        show_default=True,
+        help="Repository root directory",
+    )
+    @click.option("--json", "output_json", is_flag=True)
+    def semantic_continuity_status(repo_dir: Path, output_json: bool) -> None:
+        """Unified read-only continuity snapshot (brief, reconciliation, living knowledge, subsystems)."""
+        from .semantic_architecture.continuity_status import collect_continuity_status
+
+        try:
+            payload = collect_continuity_status(repo_dir)
+        except (ValueError, OSError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        _emit(payload, output_json=output_json)
+
+
 
 
 
