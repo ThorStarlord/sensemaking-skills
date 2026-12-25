@@ -176,11 +176,12 @@ outer-loop state is affected.
    Adaptive Selection or Forward Horizon stale after **expiration by successful
    completion**) nor **over-reacted** (false reopening of a sound Forward stage
    when the defect was purely local).
-4. **Check for positive surprise and displaced rivals.** Ask whether a clean
-   completion unlocked a higher-value next move, whether a generative discovery
-   should be captured for another target, or whether a falsified premise
-   reopens a previously displaced rival. Do not manufacture an opportunity or
-   reopening where none exists.
+4. **Check for positive surprise, adjacent subsystem drift, and displaced rivals.** Ask whether a clean
+   completion unlocked a higher-value next move or a **generative combination** with
+   other subsystems, whether it exposed **silent drift in an adjacent untouched subsystem**,
+   whether a generative discovery should be captured for another target, or whether a
+   falsified premise reopens a previously displaced rival. Do not manufacture an
+   opportunity or reopening where none exists.
 5. **Reconcile the bridge.** Confirm that the resulting register transition,
    living brief, or Forward stage proposal matches the actual evidence and
    preserves authority ceilings (zero fabricated authority; read-only runs

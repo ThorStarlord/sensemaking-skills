@@ -11,7 +11,7 @@
    - Stage 3: `product-design-construction` + `product-design-adequacy-assessment`
    - Stage 4: `product-architecture-alignment-review`
    - Stage 5: Roadmap & `development-strategy-review`
-3. **Select Next Move:** Check `docs/adaptive-stage-selection.md` and `semantic responsibility-query`.
+3. **Select Next Move:** Check `docs/adaptive-stage-selection.md` and `semantic responsibility-query`. Before polishing recently touched files, also consider a bounded investigative probe on an untouched older subsystem as a competing move.
 4. **Build & Verify (Inner Loop):** Implement the simplest warranted slice and run targeted tests.
 5. **Return Bridge Review:** Run the `Inner-to-outer return bridge review` method inside `development-strategy-review` to classify the return (Clean Completion, Generative Discovery, Realization Friction, Contradiction, or External Blockage).
 6. **Update Commitments:** Record lifecycle changes via `semantic responsibility-transition` (or `responsibility-add`) and trace impact via `semantic responsibility-impact --id <ID> --json`.
