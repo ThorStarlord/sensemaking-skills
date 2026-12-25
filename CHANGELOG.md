@@ -5,12 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0-rc.5] - UNRELEASED
+## [1.0.0-rc.5] - 2026-12-25
 
 ### Added
-- **Living Developmental Responsibility Register (`GDA-001`, `GDA-002`)** — adds `.sensemaking/register/developmental-responsibilities.json` as a first-class durable store for developmental responsibilities and transition lineage, paired with `semantic responsibility-render`, `semantic responsibility-query`, and Build Loop / Development Strategy Review integration (PRs #1450, #1451, #1455, #1456).
+- **Living Developmental Responsibility Register (`GDA-001`, `GDA-002`)** — adds `.sensemaking/register/developmental-responsibilities.json` as a first-class durable store for developmental responsibilities and transition lineage, paired with `semantic responsibility-render`, `semantic responsibility-query`, `semantic continuity-init`, `semantic responsibility-add`, `semantic responsibility-transition`, and Build Loop / Development Strategy Review integration (PRs #1450, #1451, #1455, #1456, #1466).
 - **Backward Nested Feedback Loop (`GDA-003`, `GDA-009`)** — adds `semantic responsibility-impact` to trace realized construction and verification outcomes back to upstream Forward stages and open responsibilities without automatic semantic mutation, verified via a 3-case fresh-agent behavioral test (3/3 PASS, 0 false reopenings; PRs #1457, #1458).
-- **Two-Repository External Trial & RC5 Pre-Freeze Qualification Dossier (`HIST-002`)** — records three paired Sensemaking-vs-Ordinary two-cycle trials across `ThorStarlord/ohmygame` and `ThorStarlord/deepseek-harness`, including cross-project pattern transfer (`GDA-013`) and an Open-Outcome + Contradiction-and-Pivot trial, synthesized in `docs/normal-use/2026-12-23-rc5-qualification-dossier.md` (PRs #1460–#1463).
+- **Living Developmental Knowledge, Substantive Reconciliation & Unified Status (`GDA-007`, `GDA-008`, `GDA-010`)** — adds `docs/developmental-knowledge.md` (with live compression exercised across 13 lessons), `semantic knowledge-lesson-add` / `revise` / `audit`, `semantic continuity-reconcile-check`, `semantic adaptive-supersede-draft`, self-describing `semantic cli-map`, unified read-only `semantic continuity-status`, on-demand Subsystem Living Artifacts (`docs/subsystems/`), and Partial/Full Forward divergence modes (PRs #1467–#1491).
+- **Two-Repository External Trial, Uncoached Adoption & RC5 Qualification (`GDA-014`, `HIST-002`)** — records paired Sensemaking-vs-Ordinary two-cycle trials and two uncoached fresh-agent trials across `ThorStarlord/ohmygame` and `ThorStarlord/deepseek-harness`, synthesized in `docs/normal-use/2026-12-23-rc5-qualification-dossier.md` and `docs/normal-use/2026-12-25-gda014-uncoached-adoption-trial.md` (PRs #1460–#1464, #1485–#1487).
 
 ### Changed
 - **Unified 3-Surface Continuity & Drift Check** — `development_brief.py` now checks drift across `.sensemaking/knowledge/`, `.sensemaking/register/`, `docs/development-brief.md`, and all four `docs/forward/*.md` stage views (`product-definition.md`, `product-design.md`, `product-architecture.md`, `roadmap.md`) from a single entry check (PRs #1453, #1454, #1459).

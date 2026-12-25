@@ -397,7 +397,7 @@
       "intended_accomplishment": "Complete fresh freeze and 1.0 release qualification with outcome evidence from at least two independent repositories.",
       "rationale": "Post-RC4 RC5 identity is development-only; release qualification remains an unfulfilled milestone required for 1.0.",
       "priority": "P2",
-      "lifecycle_state": "in_progress",
+      "lifecycle_state": "evaluated",
       "dependencies": [
         "GDA-014",
         "GDA-015"
@@ -412,7 +412,8 @@
       ],
       "transition_refs": [
         "TR-006",
-        "TR-024"
+        "TR-024",
+        "TR-030"
       ]
     }
   ],
@@ -773,6 +774,19 @@
       "authority": "Owner-delegated 4-subsystem self-application on sensemaking-skills",
       "successor_links": [
         "docs/developmental-knowledge.md"
+      ]
+    },
+    {
+      "id": "TR-030",
+      "responsibility_id": "HIST-002",
+      "prior_state": "in_progress",
+      "resulting_state": "evaluated",
+      "reason": "Owner authorized 1.0.0-rc.5 release cut on 2026-12-25.",
+      "evidence": "Bumped pyproject.toml to 1.0.0rc5, dated CHANGELOG.md 2026-12-25, and verified overall_clean=true across all continuity surfaces.",
+      "authority": "Owner explicit authorization on 2026-12-25 to cut 1.0.0-rc.5 release candidate.",
+      "successor_links": [
+        "pyproject.toml",
+        "CHANGELOG.md"
       ]
     }
   ]

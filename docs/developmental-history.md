@@ -208,3 +208,10 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** src/sensemaking\_skills/semantic\_architecture/developmental\_knowledge.py; tests/test\_developmental\_knowledge.py; docs/developmental-knowledge.md
 - **Authority:** Owner-delegated 4-subsystem self-application on sensemaking-skills
 - **Successor links:** `docs/developmental-knowledge.md`
+
+## `TR-030` — `HIST-002` (`in_progress` -> `evaluated`)
+
+- **Reason:** Owner authorized 1.0.0-rc.5 release cut on 2026-12-25.
+- **Evidence:** Bumped pyproject.toml to 1.0.0rc5, dated CHANGELOG.md 2026-12-25, and verified overall\_clean=true across all continuity surfaces.
+- **Authority:** Owner explicit authorization on 2026-12-25 to cut 1.0.0-rc.5 release candidate.
+- **Successor links:** `pyproject.toml`, `CHANGELOG.md`
