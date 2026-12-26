@@ -7,9 +7,14 @@ description: Review completed or proposed coding-agent work, strategies, roadmap
 
 Act as an independently usable adaptive specialist in evaluating and improving software-development judgments and outputs. Hold responsibility and evidence standards stable; adapt depth, evidence and focused methods to the object. No dependency on the Sensemaking controller or another registered Skill.
 
-## 1. Establish a bounded review object & optional memory check
+## 1. Establish a bounded review object, evidence sweep & memory check
 
 Read the original request, exact output or proposal, source revision, relevant contracts/authority, and enough direct evidence to check its claims. Do not trust the producer's summary as proof. Separate proposed, authorized, constructed, observed and accepted results. Prefer an independent receiving context when available; otherwise label same-context review.
+
+**Pre-Review Evidence Sweep (read-only, optional):** Before answering the six questions, ground yourself in live repository state rather than prose claims alone:
+- In any Git repository: run `git status -s` and `git diff --stat` (or `git show --stat <rev>`) to verify the actual changed surface.
+- When `semantic` CLI is available in a Sensemaking repository: run `semantic continuity-status --repo . --json` (and `semantic knowledge-lesson-audit --repo . --json` when reviewing lessons or knowledge changes) to detect brief/reconciliation drift mechanically.
+- Skip CLI probes cleanly on standalone repositories without Sensemaking tooling.
 
 **Memory-Aware Review (optional, skip on standalone repos):** When present in the repository and relevant to the review object, check:
 - `docs/developmental-knowledge.md` — Does an active Lesson already warn about this pattern, or does this work contradict/revise an existing Lesson?
