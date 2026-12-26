@@ -1,0 +1,461 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "adaptive:6866728d3d065ceb1c90c918",
+      "kind": "decision",
+      "statement": "Execute the v1.1 GDA-006 discriminating external trial: run Future B (full integrated Forward + Adaptive + Living Knowledge on deepseek-harness Cycles 3-5, advancing HIST-001 and GDA-015) against Future A (stripped Core-10 + Brief + DSR v8 kernel on ohmygame or a cold external repo), while keeping Future C deferred to v2.0 and GDA-012 blocked on human author access.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8",
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:docs/developmental-knowledge.md:line:195"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_ref": null,
+          "claim_ceiling": "Delegated v1.1 adaptive selection only; does not establish Future B superiority over Future A, GDA-015 longitudinal fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.",
+          "consumes": [
+            "stage:39ffa7a0633bc1b147eaf195",
+            "stage:11c85485d166897a789baeb2",
+            "stage:707f23b5ebadeb8565f08c5f",
+            "stage:f6f9d383846a5efdbab900c4",
+            "stage:2df57c812af3d049c10f6188",
+            "stage:f92b5a5ad574140c5fd62b4c",
+            "stage:43c7f287b25d15acfd84436a",
+            "stage:07c79a3ee09ec7cec11710e7",
+            "stage:b70f760b99df18beadfa0ec3",
+            "stage:94693ba49330f1078fbe389f",
+            "stage:7dbe3e618ef11f092eed442d",
+            "stage:d0698bff1071514138e912e9",
+            "stage:1a952acafa391b9cce67dbae",
+            "stage:62eba93665cb6872571337cb",
+            "stage:12e2a304571ff2938bf146ae",
+            "stage:ecd01a893e5b41da9ebdb350",
+            "stage:96f915f916fc84a73b1d5b43",
+            "stage:24b357ea99c2c717c9f664af",
+            "intent:8c07a0ee4cd4150e7b4efdd6",
+            "devstate:6136a87738ec08d584074621"
+          ],
+          "diagnostics": {
+            "reality_check": {
+              "verdict": "compounding",
+              "evidence": [
+                "v1.0.0 GA shipped and tagged at 6c0fe8f (PR #1505, 11/11 CI checks passed) with DSR v8 polish merged at cf2500c (PR #1506).",
+                "Independent DSR v7 Post-1.0 Competing Futures review (6e207d0e86dea3171e3f28e1f804df71) framed 3 distinct post-1.0 futures and recommended Future B tested against Future A."
+              ]
+            },
+            "outcome_evidence": {
+              "code_verification": "All CI checks pass on main (cf2500c); semantic continuity-status reports overall_clean: true and compression_advised: false.",
+              "real_outcome_data": "Four uncoached external trial runs (2 cold-start + 2-cycle construction on deepseek-harness) completed pre-1.0; Cycles 3-5 discriminating Future B vs. Future A are next.",
+              "real_outcome_observations": 4
+            },
+            "assumption_audit": [
+              {
+                "subject": "stage:39ffa7a0633bc1b147eaf195",
+                "check": "assumption",
+                "status": "held",
+                "evidence": "v1.0.0 GA shipped at 6c0fe8f; v1.1 launches GDA-006 Future B vs. Future A discriminating external trial."
+              },
+              {
+                "check": "assumption",
+                "evidence": "Reconciled post-v1.0.0 GA at 6c0fe8f / cf2500c: v1.0.0 GA shipped (PR #1505), DSR v8 polish merged (PR #1506), Living Knowledge compressed to 8 active/revised lessons (PR #1503), and v1.1 launches GDA-006 Future B vs. Future A discriminating external trial.",
+                "status": "held",
+                "subject": "stage:11c85485d166897a789baeb2"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Reconciled post-v1.0.0 GA at 6c0fe8f / cf2500c: v1.0.0 GA shipped (PR #1505), DSR v8 polish merged (PR #1506), Living Knowledge compressed to 8 active/revised lessons (PR #1503), and v1.1 launches GDA-006 Future B vs. Future A discriminating external trial.",
+                "status": "held",
+                "subject": "stage:707f23b5ebadeb8565f08c5f"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Both successors extended prior work. Independent author benefit remains unverified.",
+                "status": "unverified",
+                "subject": "stage:f6f9d383846a5efdbab900c4"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A living brief now exists. No owner assessment of its effect on decisions was collected.",
+                "status": "unverified",
+                "subject": "stage:2df57c812af3d049c10f6188"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The fixed-feature setup was compatible. No setup abandonment was reported.",
+                "status": "held",
+                "subject": "stage:f92b5a5ad574140c5fd62b4c"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Both arms had repository evidence. Independence on a third target remains untested.",
+                "status": "unverified",
+                "subject": "stage:43c7f287b25d15acfd84436a"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The later commission exercised independent trajectories without requiring a return to Forward validation first.",
+                "status": "held",
+                "subject": "stage:07c79a3ee09ec7cec11710e7"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Auteur supported both comparisons. The record shows no withdrawal from external use.",
+                "status": "held",
+                "subject": "stage:b70f760b99df18beadfa0ec3"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.",
+                "status": "held",
+                "subject": "stage:94693ba49330f1078fbe389f"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The CLI was available. Its relative cost on small targets remains unknown.",
+                "status": "unverified",
+                "subject": "stage:7dbe3e618ef11f092eed442d"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Separate experimental checkouts do not establish a requirement for separate stage stores.",
+                "status": "held",
+                "subject": "stage:d0698bff1071514138e912e9"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The creative activity remains a test of software development in Auteur.",
+                "status": "held",
+                "subject": "stage:1a952acafa391b9cce67dbae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Neither comparison observed independent adoption of the store alone.",
+                "status": "unverified",
+                "subject": "stage:62eba93665cb6872571337cb"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A detailed brief was commissioned alongside agent work. Owner use frequency is unknown.",
+                "status": "unverified",
+                "subject": "stage:12e2a304571ff2938bf146ae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The comparison bundled method and record access. Their separate effects on adoption remain unknown.",
+                "status": "unverified",
+                "subject": "stage:ecd01a893e5b41da9ebdb350"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.",
+                "status": "held",
+                "subject": "stage:96f915f916fc84a73b1d5b43"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The second agents inherited work from a previous cycle, making continuity material.",
+                "status": "held",
+                "subject": "stage:24b357ea99c2c717c9f664af"
+              }
+            ],
+            "competing_moves": [
+              {
+                "disposition": "execute",
+                "target": "construction",
+                "move": "Run the v1.1 GDA-006 discriminating external trial (Future B full integrated loop on deepseek-harness Cycles 3-5 vs. Future A Core-10 kernel on ohmygame or a cold repo).",
+                "rationale": {
+                  "intent_fit": "Directly tests ratified integrated-system and Adaptive commitments on real external multi-cycle code.",
+                  "definition_fit": "Produces empirical discrimination between Future B and Future A without speculative internal tooling.",
+                  "prerequisites": "v1.0.0 GA (6c0fe8f), DSR v8 (cf2500c), and GDA-006 in_progress (TR-032) are all in place.",
+                  "comparison": "Wins over premature stripping to Future A or speculative v2.0 cognitive-package work (Future C)."
+                }
+              },
+              {
+                "disposition": "return-upstream",
+                "target": "product-definition",
+                "move": "Reopen product-definition immediately to strip Sensemaking down to Future A (Zero-Friction Core-10 Kernel) before testing Future B across Cycles 3-5.",
+                "rationale": {
+                  "intent_fit": "Optimizes for cold-start economy but retreats from ratified integrated-system commitments without multi-cycle evidence.",
+                  "definition_fit": "Demotes Forward/Adaptive orchestration to an optional advanced pack.",
+                  "prerequisites": "Core-10 guide and lightweight continuity-reconcile-check are already live on main.",
+                  "comparison": "Loses because running Future A as the live rival inside GDA-006 tests both theses honestly without premature retreat."
+                }
+              }
+            ],
+            "guardrail": {
+              "condition": "Cycles 3-5 external trial shows Future B adding maintenance ceremony without outperforming Future A (Core-10 + Brief + DSR v8) on origination or decision quality.",
+              "response": "Reopen product-definition with empirical GDA-006 evidence and propose pivoting v1.1/v2.0 to Future A for owner ratification."
+            }
+          },
+          "disposition": "execute",
+          "effect": "Supersedes adaptive:63966f741cc0bf3f9ea8f6aa after v1.0.0 GA release (6c0fe8f) and DSR v8 polish (cf2500c), operationalizing GDA-006 (in_progress, TR-032) for v1.1.",
+          "object_id": "next-warranted-responsibility",
+          "previous_state": "adaptive:63966f741cc0bf3f9ea8f6aa",
+          "producer": "adaptive-stage-selection",
+          "rationale": {
+            "intent_fit": "Directly launches v1.1 under GDA-006 (TR-032) while honoring ratified integrated-system and parallel Forward/Adaptive commitments.",
+            "definition_fit": "Discriminates on real external code whether the full integrated stack (Future B) earns its upkeep over a lean Core-10 kernel (Future A).",
+            "prerequisites": "v1.0.0 GA is shipped and tagged at 6c0fe8f, DSR v8 polish is merged at cf2500c, and Living Knowledge is compressed to 8 active/revised lessons.",
+            "comparison": "Wins over further internal-only tooling polish by testing both rival product futures on real multi-cycle external repositories."
+          },
+          "reconsider_when": "Reconsider when Cycles 3-5 external trial results show Future B adding ceremony without beating Future A, or when the owner ratifies a v1.1/v2.0 product-identity shift.",
+          "record_type": "adaptive_selection",
+          "sources": [
+            {
+              "revision": "cf2500c18c40a2465218b050cfea5eecb7f8e1c3",
+              "path": "CHANGELOG.md",
+              "quote": "## [1.0.0] - 2026-12-26",
+              "line": 8,
+              "sha256": "be1fe71b553e878137bb6c8a07ce95edb85cfa7c00eed7d44936265658732438"
+            },
+            {
+              "revision": "cf2500c18c40a2465218b050cfea5eecb7f8e1c3",
+              "path": "docs/developmental-knowledge.md",
+              "quote": "## Lesson 14 — Uncoached 2-cycle external construction trial (deepseek-harness) proves multi-cycle DSR v7 handoff and exposes continuity-init vs. reconcile-check noise",
+              "line": 195,
+              "sha256": "1181e446bf016e37fab14231e31f799b702cb2ea539cbba8908243410fd65849"
+            }
+          ],
+          "standing": "selected",
+          "target": "construction"
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:a7c35a2f3baa305d688eba1f",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:39ffa7a0633bc1b147eaf195",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:959a0f963cd5e7c0913e20a4",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:e39c6d28ec5048ffe418d95c",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:5ac6c95fa4fca31191825dc0",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:22a162fc98974fd413d76d35",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:2df57c812af3d049c10f6188",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:e69a34fd78f1e9557758595d",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:f92b5a5ad574140c5fd62b4c",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:353d9d88d7529164e28de97d",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:43c7f287b25d15acfd84436a",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:96c929f2c985b4212dd22a54",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:07c79a3ee09ec7cec11710e7",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:c44c438353a8e5790d5275ca",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:b70f760b99df18beadfa0ec3",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:6a8f1353f2ebabb3497cc910",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:94693ba49330f1078fbe389f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:a9c34787b93f6ce939a876b9",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:7dbe3e618ef11f092eed442d",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:8b4cf47c1dc4719fd626aef3",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:d0698bff1071514138e912e9",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:9aa7aae01261a1ca8ee4cc0b",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:1a952acafa391b9cce67dbae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:1db4c05e6a5ce7794ec7cf2e",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:62eba93665cb6872571337cb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:83b65c20055d706e245ea3d0",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:12e2a304571ff2938bf146ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:03f43c219ef67be33794cfcb",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:ecd01a893e5b41da9ebdb350",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:0850f5035ff65495267add14",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:96f915f916fc84a73b1d5b43",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:f0866bf005cf4f9c69b51bea",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "stage:24b357ea99c2c717c9f664af",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:8e39210e915d09d13b1fd0d9",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "intent:8c07a0ee4cd4150e7b4efdd6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:b0e2ed1e5b2bb6ef40acfce3",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "references",
+      "object": "devstate:6136a87738ec08d584074621",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:9d5f1fcecef41c6f1d0d2cf5",
+      "subject": "adaptive:6866728d3d065ceb1c90c918",
+      "predicate": "supersedes",
+      "object": "adaptive:63966f741cc0bf3f9ea8f6aa",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:cf2500c18c40a2465218b050cfea5eecb7f8e1c3:CHANGELOG.md:line:8"
+      ]
+    }
+  ]
+}

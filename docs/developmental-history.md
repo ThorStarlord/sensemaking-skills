@@ -222,3 +222,10 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** PR \#1503 (9469be9), docs/developmental-knowledge.md (active: 4, revised: 4, superseded: 6), tests/test\_developmental\_knowledge.py
 - **Authority:** delegated
 - **Successor links:** none
+
+## `TR-032` — `GDA-006` (`proposed` -> `in_progress`)
+
+- **Reason:** Launched v1.1 post-1.0.0 GA discriminating slice: Future B (full integrated Forward+Adaptive+Living Knowledge) vs. Future A (stripped Core-10 Continuity Kernel) on real external repos, with Future C deferred to v2.0.
+- **Evidence:** v1.0.0 GA tagged (6c0fe8f); independent DSR v7 Post-1.0 Competing Futures review (6e207d0e86dea3171e3f28e1f804df71)
+- **Authority:** delegated
+- **Successor links:** none
