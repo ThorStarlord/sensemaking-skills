@@ -184,3 +184,15 @@ Update this file **only** when actual construction, review, or external use prod
 - **Related records:** GDA-014, GDA-007, GDA-010
 - **Revision note:** Re-test #2 on ohmygame (ee6753bc, PR #1487): PR #1486 eliminated Section 7 receipt-vs-read-only confusion and the uncoached agent successfully ran semantic workspace-orient (via semantic --help) and produced a concrete security recommendation; remaining friction is that ontology-first-entry-v1.md itself doesn't name workspace-orient yet.
 
+---
+
+## Lesson 14 — Uncoached 2-cycle external construction trial (deepseek-harness) proves multi-cycle DSR v7 handoff and exposes continuity-init vs. reconcile-check noise
+
+- **Status:** `active`
+- **Prior understanding:** Cold-start GDA-014 trials had passed on single cycles, but uncoached multi-cycle external construction (GDA-015) and DSR v7 in the wild were untested.
+- **Observed surprise:** Cycle 1 (7989cd4c) fixed recover_checkpoint() (+6 tests) and used DSR v7 Generative Unlock to queue external Cycle 2 responsibility (SessionInspection.format_summary). Cycle 2 (ddf595d0) arrived cold, recovered external Cycle 2 responsibility (SessionInspection.format_summary) from the register, built SessionInspection.format_summary() + idempotency tests (8 passed), caught Cycle 1 stale brief via DSR v7 Evidence Sweep, and unlocked external Cycle 3 responsibility (offline operator CLI). Both cycles hit the same friction: continuity-reconcile-check flags missing docs/adaptive-stage-selection.md and docs/forward/development-roadmap.md as hard findings on lightweight continuity-init repos.
+- **Causal explanation:** Lightweight continuity-init intentionally omits Forward/Adaptive projections, but continuity-reconcile-check treats absent projections as hard findings rather than advisories.
+- **Product consequence & newly enabled possibility:** Proves uncoached multi-cycle external construction and DSR v7 Generative Unlocks work in real external code; isolates a crisp pre-1.0 GA fix (treat absent Forward/Adaptive projections as advisories on continuity-init repos) alongside DSR v7 Findings 1-2 for the next Stage 5/Adaptive supersession.
+- **Transferable insight:** A 2-cycle uncoached external trial catches handoff and cold-start diagnostic noise that internal self-application never triggers.
+- **Open question:** Should continuity-reconcile-check auto-downgrade missing Forward/Adaptive surfaces to advisories when no .sensemaking/knowledge/ packs exist?
+- **Related records:** GDA-014, GDA-015, PR #1494, PR #1495, PR #1496, PR #1497
