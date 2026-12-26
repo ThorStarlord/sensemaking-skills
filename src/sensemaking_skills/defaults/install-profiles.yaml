@@ -11,7 +11,7 @@
 schema_version: 1
 profiles:
   entrypoint:
-    description: The public entrypoint and the Skills its repository-understanding path needs.
+    description: The public entrypoint and the Skills its repository-understanding, Forward, and strategy-review paths need.
     skills:
       - using-sensemaking
       - repository-semantic-steward
@@ -44,6 +44,12 @@ profiles:
       - unknowns-mapper
       - sensemaking-docs-reconciler
       - handoff
+      - owner-intent-reconstruction
+      - domain-understanding-development
+      - product-design-construction
+      - product-design-adequacy-assessment
+      - product-architecture-alignment-review
+      - development-strategy-review
   full:
     description: Every packaged Skill tree. Selected when no profile flag is given.
     all_packaged: true
