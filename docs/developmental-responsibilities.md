@@ -18,7 +18,7 @@ Registration does not advance lifecycle status, grant action authority, or estab
 | `GDA-004` | P0 | **evaluated** | Equivalent-information continuation |
 | `GDA-005` | P0 | **evaluated** | Substantial software-development trajectories |
 | `GDA-006` | P0 | **proposed** | Competing product futures through construction |
-| `GDA-007` | P1 | **exercised** | Selective intellectual preservation |
+| `GDA-007` | P1 | **evaluated** | Selective intellectual preservation |
 | `GDA-008` | P1 | **exercised** | Consequential intellectual transformation |
 | `GDA-009` | P1 | **evaluated** | Adaptive roadmap reconsideration |
 | `GDA-010` | P1 | **exercised** | Downstream consequence continuity |
@@ -126,7 +126,7 @@ Registration does not advance lifecycle status, grant action authority, or estab
 
 ### `GDA-007` — Selective intellectual preservation
 
-- **Lifecycle state:** `exercised`
+- **Lifecycle state:** `evaluated`
 - **Parent program:** Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)
 - **Origin & authority:** Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)
 - **Intended accomplishment:** Retain discoveries, causal premises, obligations, negative results and displaced alternatives when forgetting them could change later action.
@@ -137,7 +137,7 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Reconsideration conditions:** Simplify retention rules if receivers omit or over-retain without decision impact.
 - **Dependencies:** `GDA-002`
 - **Related responsibilities:** `GDA-011`
-- **Transition references:** `TR-028`
+- **Transition references:** `TR-028`, `TR-031`
 
 ### `GDA-008` — Consequential intellectual transformation
 

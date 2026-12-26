@@ -16,7 +16,7 @@ class ReleaseContractError(ValueError):
     pass
 
 
-_RELEASE_TARGET = re.compile(r"^1\.0\.0rc[1-9][0-9]*$")
+_RELEASE_TARGET = re.compile(r"^1\.0\.0(?:rc[1-9][0-9]*)?$")
 
 
 def _mapping(value: Any, label: str) -> dict[str, Any]:
@@ -52,7 +52,7 @@ def _validate_release_identity(release: dict[str, Any], source_version: str) -> 
     status = release.get("status")
     if not isinstance(target, str) or not _RELEASE_TARGET.fullmatch(target):
         raise ReleaseContractError(
-            "release.version must be a Version 1.0 release-candidate target such as 1.0.0rc2"
+            "release.version must be a Version 1.0 target (1.0.0 or 1.0.0rc<N>)"
         )
     if status not in {"development", "candidate", "ready"}:
         raise ReleaseContractError(

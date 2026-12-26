@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Development Strategy Review v7** — refactored `skills/development-strategy-review/SKILL.md` into a lean Fast-Path Core (-58% size, extracting deep guidance to `references/deep-review-guidance.md`), added optional read-only Pre-Review Evidence Sweep, Dialectical & Generative Mode, Memory-Aware Review, and Clean Role Separation uncoupling Forward Stage 5 authoring into `skills/using-sensemaking/references/forward-stage5-roadmap-authoring.md` (PRs #1494–#1496).
+- **Pre-1.0 Surface Diet & Core-10 Ergonomics** — added the non-breaking Core-10 vs. Advanced-46 CLI Surface Guide in `cli-operations-v1.md`, trimmed `skills/using-sensemaking/SKILL.md` by 25% with a top Fast-Start callout and `references/reference-index-v1.md`, and expanded `--profile entrypoint` from 31 to 37 Skills (+5 Forward specialists + `development-strategy-review`, keeping `full` as default; PRs #1497, #1501, #1502).
+- **Uncoached 2-Cycle External Construction Trial & Living Knowledge Compression (`GDA-007`, `GDA-014`, `GDA-015`)** — recorded Lesson 14 proving cold-start Cycle 1 → Cycle 2 handoff and DSR v7 Generative Unlocks on `deepseek-harness`, and executed the `GDA-007` Living Knowledge compression cycle (13 → 8 active/revised lessons; PRs #1498, #1503).
+
+### Fixed
+- **`continuity-reconcile-check` on Lightweight `continuity-init` Repos** — absent Forward/Adaptive projections now report as `optional_surface_absent` advisories (`clean: true`) when no `.sensemaking/knowledge/*.json` packs exist (PR #1499).
+- **Living Knowledge `compression_advised` Signal** — excludes `superseded` lessons so compression cycles properly clear `compression_advised` to `false` (PR #1503).
+- **Release Contract Validator** — `scripts/validate-release-contract.py` now supports both `1.0.0` GA and `1.0.0rc<N>` targets ahead of owner-authorized `1.0.0` GA release.
+
 ## [1.0.0-rc.5] - 2026-12-25
 
 ### Added
