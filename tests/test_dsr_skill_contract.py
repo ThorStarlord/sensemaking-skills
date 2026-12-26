@@ -29,3 +29,14 @@ def test_dsr_skill_includes_evidence_sweep_dialectical_and_memory_hooks():
     assert "docs/developmental-knowledge.md" in content
     assert "docs/subsystems/README.md" in content
     assert "standalone" in content.lower()
+
+
+def test_dsr_skill_clean_role_separation():
+    """Direction C: DSR is 100% pure review; Forward Stage 5 authoring lives under using-sensemaking."""
+    content = SKILL_MD.read_text(encoding="utf-8")
+    stage5_ref = REPO_ROOT / "skills" / "using-sensemaking" / "references" / "forward-stage5-roadmap-authoring.md"
+    assert stage5_ref.exists()
+    assert "forward-stage5-roadmap-authoring.md" in content
+    assert "100% pure review" in content
+    assert "As the Forward Stage 5 owner" not in content
+
