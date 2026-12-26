@@ -109,3 +109,32 @@ def test_3b0cae0_natural_language_baseline_exposes_unassessed_scope(tmp_path: Pa
     assert any("developmental moves" in item for item in result["unassessed_scope"])
     assert len(result["checked_scope"]) >= 4
 
+
+def test_lightweight_continuity_init_treats_absent_forward_surfaces_as_advisories(tmp_path: Path) -> None:
+    """Lesson 14: lightweight continuity-init repos without .sensemaking/knowledge/*.json
+    report absent Forward/Adaptive projections as advisories (clean=True), whereas repos
+    with knowledge packs still flag missing projections as hard findings (clean=False)."""
+    reg_dir = tmp_path / ".sensemaking" / "register"
+    reg_dir.mkdir(parents=True)
+    (reg_dir / "developmental-responsibilities.json").write_text(
+        json.dumps({"responsibilities": [{"id": "SDK-001", "lifecycle_state": "proposed"}], "transitions": []}),
+        encoding="utf-8",
+    )
+
+    # Lightweight continuity-init repo (no .sensemaking/knowledge/*.json)
+    lightweight = check_substantive_reconciliation(tmp_path)
+    assert lightweight["clean"] is True
+    assert lightweight["findings"] == []
+    advisory_kinds = [a["kind"] for a in lightweight["advisories"]]
+    assert advisory_kinds.count("optional_surface_absent") == 2
+
+    # Once a knowledge pack exists, missing projections become hard findings
+    k_dir = tmp_path / ".sensemaking" / "knowledge"
+    k_dir.mkdir(parents=True)
+    (k_dir / "sample.json").write_text("{}", encoding="utf-8")
+    with_packs = check_substantive_reconciliation(tmp_path)
+    assert with_packs["clean"] is False
+    finding_kinds = [f["kind"] for f in with_packs["findings"]]
+    assert finding_kinds.count("missing_surface") == 2
+
+
