@@ -158,7 +158,7 @@
       "intended_accomplishment": "Retain discoveries, causal premises, obligations, negative results and displaced alternatives when forgetting them could change later action.",
       "rationale": "Prevents both context bloat and loss of decisive constraints.",
       "priority": "P1",
-      "lifecycle_state": "exercised",
+      "lifecycle_state": "evaluated",
       "dependencies": [
         "GDA-002"
       ],
@@ -170,7 +170,8 @@
         "GDA-011"
       ],
       "transition_refs": [
-        "TR-028"
+        "TR-028",
+        "TR-031"
       ]
     },
     {
@@ -788,6 +789,16 @@
         "pyproject.toml",
         "CHANGELOG.md"
       ]
+    },
+    {
+      "id": "TR-031",
+      "responsibility_id": "GDA-007",
+      "prior_state": "exercised",
+      "resulting_state": "evaluated",
+      "reason": "Executed real Living Knowledge compression cycle at >=10 lessons (PR #1503: 13 -> 8 active/revised lessons, compression_advised cleared to false).",
+      "evidence": "PR #1503 (9469be9), docs/developmental-knowledge.md (active: 4, revised: 4, superseded: 6), tests/test_developmental_knowledge.py",
+      "authority": "delegated",
+      "successor_links": []
     }
   ]
 }

@@ -215,3 +215,10 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** Bumped pyproject.toml to 1.0.0rc5, dated CHANGELOG.md 2026-12-25, and verified overall\_clean=true across all continuity surfaces.
 - **Authority:** Owner explicit authorization on 2026-12-25 to cut 1.0.0-rc.5 release candidate.
 - **Successor links:** `pyproject.toml`, `CHANGELOG.md`
+
+## `TR-031` — `GDA-007` (`exercised` -> `evaluated`)
+
+- **Reason:** Executed real Living Knowledge compression cycle at \>=10 lessons (PR \#1503: 13 -\> 8 active/revised lessons, compression\_advised cleared to false).
+- **Evidence:** PR \#1503 (9469be9), docs/developmental-knowledge.md (active: 4, revised: 4, superseded: 6), tests/test\_developmental\_knowledge.py
+- **Authority:** delegated
+- **Successor links:** none

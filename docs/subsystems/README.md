@@ -24,7 +24,7 @@ This directory provides a **dedicated local home for major subsystems** of `sens
 
 | Subsystem | Artifact | Last Probed | Standing | Key Lessons / PRs |
 | :--- | :--- | :--- | :--- | :--- |
-| **`setup-skills` & Install Profiles** | [`setup-skills.md`](setup-skills.md) | `f6f73e1` (PR #1476) | Healthy *(M4 `entrypoint` decision open)* | Lesson 8 |
+| **`setup-skills` & Install Profiles** | [`setup-skills.md`](setup-skills.md) | `842ff23` (PR #1502) | Healthy *(`entrypoint` expanded 31→37; `full` default)* | Lesson 8, PR #1502 |
 | **`knowledge-audit` & `cli-map`** | [`knowledge-audit.md`](knowledge-audit.md) | `dcbd5ce` (PR #1477) | Healthy *(live Click descriptions added)* | Lesson 9 |
 | **`patch-rehearsal`** | [`patch-rehearsal.md`](patch-rehearsal.md) | `7bc9d16` (PR #1478) | Healthy *(safe on Python diffs)* | Lesson 10 |
 | **`decision-replay`** | [`decision-replay.md`](decision-replay.md) | `18bd723` (PR #1480) | Healthy *(verified on 5-commit span)* | Lesson 11 |
