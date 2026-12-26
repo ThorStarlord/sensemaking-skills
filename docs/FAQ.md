@@ -1,8 +1,8 @@
 # Frequently Asked Questions
 
-**Current repository source:** `1.0.0rc5.dev0`  
-**Release target:** `1.0.0rc5`  
-**Release phase:** development — current source targets RC5 on integrated RC4 `main`; integrated RC4 `9ab42ee1248358bc9bf04d9f68fb49bbf1b2d776` remains immutable predecessor provenance.
+**Current repository source:** `1.0.0`  
+**Release target:** `1.0.0`  
+**Release phase:** ready — owner-authorized `v1.0.0` GA under the reduced-scope release contract (`release-v1.0.yaml`).
 
 Current product/release authority lives in `STATUS.md`,
 `docs/product-strategy.md`, `docs/adr/0029-current-product-boundary.md`,
