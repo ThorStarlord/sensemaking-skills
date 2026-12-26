@@ -16,41 +16,40 @@ the rendering does not include its own enclosing commit ID.
 
 ### next-warranted-responsibility
 
-- Record: `adaptive:cac398b09815899ddb02763b`
+- Record: `adaptive:63966f741cc0bf3f9ea8f6aa`
 - Disposition: **execute**; target: **construction**; standing: **selected**
-- Statement: Execute an uncoached external multi-cycle construction trial on a real repository using v1.0.0-rc.5 (GDA-014/GDA-015) alongside a non-breaking Core-10 vs. Advanced-46 CLI surface guide, while keeping GDA-012 gated on human author access.
+- Statement: Execute the unified Pre-1.0 Surface Diet (SKILL.md density and M4 entrypoint profile decision) and advance GDA-006/GDA-014/GDA-015 toward owner-authorized 1.0.0 GA qualification following the successful 2-cycle uncoached external trial (Lesson 14) and PR \#1499 fix, while keeping GDA-012 gated on human author access.
 - Alternative: none
 - Consumes: stage:dd004e6097dc814dcc6686ca, stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4, stage:be42eab97e13a3f2c71a8dc3, stage:3cdef90bf82f6c1ca840f876, stage:cc17c0730c2d3dd01b87d938, stage:232a900c9e6ded479f359253, stage:b6ed83fd88e4fb064be751b0, stage:94693ba49330f1078fbe389f, stage:7dbe3e618ef11f092eed442d, stage:d0698bff1071514138e912e9, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:96f915f916fc84a73b1d5b43, stage:24b357ea99c2c717c9f664af, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
-- Reconsider when: Reconsider when the uncoached external multi-cycle construction trial surfaces concrete adoption friction requiring a CLI or skill architecture change, or when the owner sets 1.0.0 GA release criteria.
-- Previous: adaptive:61724c497b7620cb4bc1bf6c
+- Reconsider when: Reconsider when the Pre-1.0 Surface Diet or a further external multi-cycle trial surfaces new adoption friction, or when the owner sets 1.0.0 GA release criteria.
+- Previous: adaptive:cac398b09815899ddb02763b
 - Pinned sources:
-  - `CHANGELOG.md` line 8, revision `a3cbbd2e5585250faa4767b4dd0163136348a42a`
-    (SHA-256: `c93ef19499e4a2361b529e814c88de4fa9f97ca9178710ef43fdb54c7dfc2fc9`)
-    — \#\# \[1.0.0-rc.5\] - 2026-12-25
-  - `docs/subsystems/README.md` line 1, revision `a3cbbd2e5585250faa4767b4dd0163136348a42a`
-    (SHA-256: `5263677d9b9cd19d6d3e950482b3b847692ca94e1788004013a35e619b8a840e`)
-    — \# Subsystem Living Artifacts \& Index
+  - `docs/developmental-knowledge.md` line 189, revision `4ea181c789069e758fcd46802f96b3b817d4e0f2`
+    (SHA-256: `2b5770f47735d3600e65a7cce4e2133b86dccd89458420c03b968af80e54a113`)
+    — \#\# Lesson 14 — Uncoached 2-cycle external construction trial (deepseek-harness) proves multi-cycle DSR v7 handoff and exposes continuity-init vs. reconcile-check noise
+  - `skills/using-sensemaking/references/cli-operations-v1.md` line 10, revision `4ea181c789069e758fcd46802f96b3b817d4e0f2`
+    (SHA-256: `5712848b5e3a74e58a938bae7ad05c0598679ff1defd6ecb2f330d4769226e70`)
+    — \#\#\# Core-10 Daily Commands vs. Advanced-46 Specialist Commands
 
 #### Adaptive Assessment & Stage-Routing Brief
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Compounding - recent cycles build toward product completion.
-- Evidence: PRs \#1475-\#1492 compounded cleanly into v1.0.0-rc.5 (a3cbbd2) with 7 probed subsystem artifacts under docs/subsystems/ and unified semantic continuity-status.
-- Evidence: Uncoached GDA-014 cold-start trials on deepseek-harness and ohmygame verified cold-start usability and Section 7 read-only guidance without procedural coaching.
+- Evidence: PRs \#1494-\#1499 compounded cleanly on main (4ea181c): DSR v7 (-58% SKILL.md), Core-10 CLI guide, and lightweight continuity-init reconciliation fix all passed full CI.
+- Evidence: Uncoached 2-cycle external trial on deepseek-harness (Lesson 14) proved cold-start Cycle 1 -\> Cycle 2 handoff and DSR v7 Generative Unlocks in real external code.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): All CI checks pass on main (a3cbbd2, tagged v1.0.0-rc.5); continuity-status reports overall\_clean: true across brief, reconciliation, living knowledge, and 7 subsystem artifacts.
-- Real user, beneficiary or external-evaluator outcome data: Two uncoached GDA-014 cold-start trials (deepseek-harness and ohmygame) verified cold-start usability; multi-cycle external construction (GDA-015) and human author receiving (GDA-012) remain unproven.
-- Real outcome observations recorded: 2.
+- Code and unit-test verification (not outcome evidence): All CI checks pass on main (4ea181c); semantic continuity-status reports overall\_clean: true across brief, reconciliation, 14 lessons, and 7 subsystem artifacts.
+- Real user, beneficiary or external-evaluator outcome data: Four uncoached external trial runs (2 single-cycle cold-start trials + 2-cycle construction trial on deepseek-harness) verified external adoption and multi-cycle handoff; GDA-012 human author receiving and GDA-006/GDA-015 longitudinal agency remain open.
+- Real outcome observations recorded: 4.
 
 **3. Upstream assumption and reconsider_when audit**
 
 - `stage:dd004e6097dc814dcc6686ca` (upstream assumption): **held** - v1.0.0-rc.5 is tagged at a3cbbd2 with overall\_clean: true; external multi-cycle construction plus a non-breaking Core-10 CLI guide is the next warranted GA move.
-- `stage:ad571523d9c1239db37f4e3b` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
-- `stage:11c85485d166897a789baeb2` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
-- `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
+- `stage:11c85485d166897a789baeb2` (upstream assumption): **held** - Reconciled post-v1.0.0-rc.5 at 4ea181c: unified 3-surface continuity, DSR v7 (PRs \#1494-\#1496), Core-10 CLI guide (PR \#1497), uncoached 2-cycle external trial (Lesson 14), and lightweight continuity-init reconciliation fix (PR \#1499) are all live on main.
+- `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **held** - Reconciled post-v1.0.0-rc.5 at 4ea181c: unified 3-surface continuity, DSR v7 (PRs \#1494-\#1496), Core-10 CLI guide (PR \#1497), uncoached 2-cycle external trial (Lesson 14), and lightweight continuity-init reconciliation fix (PR \#1499) are all live on main.
 - `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both successors extended prior work. Independent author benefit remains unverified.
 - `stage:be42eab97e13a3f2c71a8dc3` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
 - `stage:3cdef90bf82f6c1ca840f876` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
@@ -69,21 +68,21 @@ the rendering does not include its own enclosing commit ID.
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> construction** - Execute an uncoached external multi-cycle construction trial using v1.0.0-rc.5 (GDA-014/GDA-015) paired with a non-breaking Core-10 vs. Advanced-46 CLI surface guide.
-  - Fit with owner intent: Directly advances 1.0.0 GA readiness by testing uncoached external multi-cycle continuity rather than repeating internal self-application.
-  - Fit with the Product Definition: Validates portable continuity and improves CLI discoverability without breaking existing commands.
-  - Verified codebase prerequisites and risks: v1.0.0-rc.5 is tagged at a3cbbd2 with HIST-002 evaluated and overall\_clean: true.
-  - Why it wins: Wins over further internal-only probing and premature breaking CLI pruning by grounding GA decisions in real external multi-cycle evidence.
-- **Alternative 2: return-upstream -> product-architecture** - Execute a breaking pre-GA CLI consolidation across all 56 commands before running external multi-cycle trials.
-  - Fit with owner intent: Targets CLI simplicity but risks optimizing the wrong commands without external multi-cycle evidence.
-  - Fit with the Product Definition: Preserves the single-entrypoint model while aggressively pruning niche subcommands.
-  - Verified codebase prerequisites and risks: Requires auditing all 56 commands and maintaining deprecation aliases across existing skills and tests.
-  - Why it lost: Loses to external multi-cycle construction plus a non-breaking Core-10 guide because pruning before external observation risks premature churn.
+- **#1 selected: execute -> construction** - Complete the Pre-1.0 Surface Diet (SKILL.md density + M4 entrypoint profile decision) and prepare the 1.0.0 GA qualification dossier.
+  - Fit with owner intent: Aligns directly with Stage 5 (stage:dd004e6097dc814dcc6686ca) and closes the remaining pre-GA surface ergonomics gaps.
+  - Fit with the Product Definition: Keeps the single-entrypoint portable model lean without breaking existing CLI commands.
+  - Verified codebase prerequisites and risks: External 2-cycle trial (Lesson 14) and PR \#1499 lightweight continuity-init fix are complete on main (4ea181c).
+  - Why it wins: Wins over immediate breaking CLI consolidation by preserving backward compatibility while fixing verified onboarding/surface friction.
+- **Alternative 2: return-upstream -> product-architecture** - Reopen product-architecture for a breaking 56-command CLI pruning pass before 1.0.0 GA.
+  - Fit with owner intent: Targets CLI minimalism but adds pre-GA churn not yet justified by external trial failures.
+  - Fit with the Product Definition: Preserves the single-entrypoint model while deprecating niche subcommands.
+  - Verified codebase prerequisites and risks: Requires auditing all 56 commands and maintaining deprecation aliases across skills and tests.
+  - Why it lost: Loses to the non-breaking Pre-1.0 Surface Diet because external trials succeeded with the Core-10 guide and only hit continuity-init reconciliation noise (fixed in PR \#1499).
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: Uncoached external multi-cycle trial stalls on CLI command discovery or fails to preserve developmental continuity across cycles.
-- Then: Pause 1.0.0 GA release preparation, reopen product-architecture for targeted CLI consolidation, and fix the observed external friction before re-testing.
+- Stop when: Pre-1.0 Surface Diet or pre-GA qualification surfaces a breaking skill/CLI contract regression or unresolved external adoption blocker.
+- Then: Pause 1.0.0 GA release preparation, fix the concrete blocker with regression tests, and re-verify before requesting owner 1.0.0 GA authorization.
 
 ## Selection inputs
 
@@ -465,3 +464,20 @@ No indexed pending owner question.
   - `.sensemaking/evidence/2026-12-19-auteur-live-cycles.md` line 7, immutable file at target revision
     (SHA-256: `ab0c0daeab78430d0f163e830ece98f24deb51ba50315db145f4f41f4911473c`)
     — Auteur PR \#865 merged as 96b8ec46211d5d658fde9af37175cbb7550d2c9c
+
+### next-warranted-responsibility
+
+- Record: `adaptive:cac398b09815899ddb02763b`
+- Disposition: **execute**; target: **construction**; standing: **selected**
+- Statement: Execute an uncoached external multi-cycle construction trial on a real repository using v1.0.0-rc.5 (GDA-014/GDA-015) alongside a non-breaking Core-10 vs. Advanced-46 CLI surface guide, while keeping GDA-012 gated on human author access.
+- Alternative: none
+- Consumes: stage:dd004e6097dc814dcc6686ca, stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4, stage:be42eab97e13a3f2c71a8dc3, stage:3cdef90bf82f6c1ca840f876, stage:cc17c0730c2d3dd01b87d938, stage:232a900c9e6ded479f359253, stage:b6ed83fd88e4fb064be751b0, stage:94693ba49330f1078fbe389f, stage:7dbe3e618ef11f092eed442d, stage:d0698bff1071514138e912e9, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:96f915f916fc84a73b1d5b43, stage:24b357ea99c2c717c9f664af, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
+- Reconsider when: Reconsider when the uncoached external multi-cycle construction trial surfaces concrete adoption friction requiring a CLI or skill architecture change, or when the owner sets 1.0.0 GA release criteria.
+- Previous: adaptive:61724c497b7620cb4bc1bf6c
+- Pinned sources:
+  - `CHANGELOG.md` line 8, revision `a3cbbd2e5585250faa4767b4dd0163136348a42a`
+    (SHA-256: `c93ef19499e4a2361b529e814c88de4fa9f97ca9178710ef43fdb54c7dfc2fc9`)
+    — \#\# \[1.0.0-rc.5\] - 2026-12-25
+  - `docs/subsystems/README.md` line 1, revision `a3cbbd2e5585250faa4767b4dd0163136348a42a`
+    (SHA-256: `5263677d9b9cd19d6d3e950482b3b847692ca94e1788004013a35e619b8a840e`)
+    — \# Subsystem Living Artifacts \& Index
