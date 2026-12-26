@@ -7,6 +7,25 @@ This reference holds the optional CLI and decision-time guidance that the contro
 - Run `sensemaking-skills semantic cli-map --json` to see all registered `semantic` subcommands grouped by role (`core_continuity`, `steward_and_projections`, `specialized_or_domain`) with live one-line descriptions.
 - Read `references/core-loop-map.md` for the 8-step integrated loop across the packaged Skills.
 
+### Core-10 Daily Commands vs. Advanced-46 Specialist Commands (Non-Breaking Surface Guide)
+
+Most day-to-day Sensemaking work needs only **10 core commands**. All other 46 commands remain fully supported for specialized inquiries (`semantic cli-map --json` lists all 56 with descriptions):
+
+| # | Command | When to Use It |
+| :--- | :--- | :--- |
+| 1 | `semantic workspace-orient --json` | Cold-start orientation on any Git checkout (zero required flags) |
+| 2 | `semantic continuity-init --repo .` | Bootstrap `.sensemaking/` continuity on a new repository |
+| 3 | `semantic continuity-status --repo . --json` | One-command read-only health check (brief, reconciliation, lessons, subsystems) |
+| 4 | `semantic cli-map --json` | Discover all 56 registered `semantic` subcommands by role |
+| 5 | `semantic responsibility-add` | Record a new developmental responsibility in the register |
+| 6 | `semantic responsibility-transition` | Advance a responsibility's lifecycle (`in_progress` → `exercised` → `evaluated` → `fulfilled`) |
+| 7 | `semantic responsibility-impact` | Trace upstream/downstream impact before changing or closing a responsibility |
+| 8 | `semantic knowledge-lesson-add` | Record a new causal lesson in `docs/developmental-knowledge.md` |
+| 9 | `semantic knowledge-lesson-revise` | Revise or supersede an existing lesson when evidence changes |
+| 10 | `semantic continuity-reconcile-check --repo . --json` | Check for substantive drift across brief, roadmap, register, and lessons |
+
+*Advanced-46 specialist commands* (e.g., `knowledge-build`, `forward-render`, `adaptive-render`, `owner-brief-render`, `patch-rehearsal`, `decision-replay`, `refactor-rename`, `verification-plan`, `knowledge-audit`, `workspace-query`) are loaded on demand only when their specific Steward, projection, or domain workflow is needed.
+
 **Decision-time product context (when material).** For an open-ended
 repository-wide responsibility, the existing optional
 `semantic workspace-query --operation product-outline --include-candidates --json`
