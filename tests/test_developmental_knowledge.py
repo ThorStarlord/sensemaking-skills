@@ -211,3 +211,29 @@ def test_cli_knowledge_lesson_audit_tracks_delayed_observations(tmp_path: Path) 
     assert payload["compression_advised"] is False
 
 
+def test_compression_advised_excludes_superseded_lessons(tmp_path: Path) -> None:
+    target = tmp_path / "docs" / "developmental-knowledge.md"
+    for i in range(1, 11):
+        append_knowledge_lesson(
+            target,
+            title=f"Lesson {i}",
+            status="superseded" if i <= 3 else "active",
+            prior_understanding="Prior",
+            observed_surprise="Observed",
+            causal_explanation="Causal",
+            newly_enabled="Enabled",
+            transferable_insight="Transfer",
+            open_question="Open?",
+            related_records="GDA-007",
+        )
+    runner = CliRunner()
+    res = runner.invoke(cli, ["semantic", "knowledge-lesson-audit", "--path", str(target), "--json"])
+    assert res.exit_code == 0, res.output
+    payload = json.loads(res.output)
+    assert payload["total_lessons"] == 10
+    assert payload["counts_by_status"]["superseded"] == 3
+    assert payload["counts_by_status"]["active"] == 7
+    assert payload["compression_advised"] is False
+
+
+
