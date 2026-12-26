@@ -1,0 +1,467 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "adaptive:cac398b09815899ddb02763b",
+      "kind": "decision",
+      "statement": "Execute an uncoached external multi-cycle construction trial on a real repository using v1.0.0-rc.5 (GDA-014/GDA-015) alongside a non-breaking Core-10 vs. Advanced-46 CLI surface guide, while keeping GDA-012 gated on human author access.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8",
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:docs/subsystems/README.md:line:1"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_ref": null,
+          "claim_ceiling": "Delegated post-v1.0.0-rc.5 adaptive selection only; does not establish GDA-014/GDA-015 longitudinal fulfillment, GDA-012 human author preference, or owner 1.0.0 GA release authorization.",
+          "consumes": [
+            "stage:dd004e6097dc814dcc6686ca",
+            "stage:11c85485d166897a789baeb2",
+            "stage:707f23b5ebadeb8565f08c5f",
+            "stage:f6f9d383846a5efdbab900c4",
+            "stage:be42eab97e13a3f2c71a8dc3",
+            "stage:3cdef90bf82f6c1ca840f876",
+            "stage:cc17c0730c2d3dd01b87d938",
+            "stage:232a900c9e6ded479f359253",
+            "stage:b6ed83fd88e4fb064be751b0",
+            "stage:94693ba49330f1078fbe389f",
+            "stage:7dbe3e618ef11f092eed442d",
+            "stage:d0698bff1071514138e912e9",
+            "stage:1a952acafa391b9cce67dbae",
+            "stage:62eba93665cb6872571337cb",
+            "stage:12e2a304571ff2938bf146ae",
+            "stage:ecd01a893e5b41da9ebdb350",
+            "stage:96f915f916fc84a73b1d5b43",
+            "stage:24b357ea99c2c717c9f664af",
+            "intent:8c07a0ee4cd4150e7b4efdd6",
+            "devstate:6136a87738ec08d584074621"
+          ],
+          "diagnostics": {
+            "assumption_audit": [
+              {
+                "subject": "stage:dd004e6097dc814dcc6686ca",
+                "check": "assumption",
+                "status": "held",
+                "evidence": "v1.0.0-rc.5 is tagged at a3cbbd2 with overall_clean: true; external multi-cycle construction plus a non-breaking Core-10 CLI guide is the next warranted GA move."
+              },
+              {
+                "check": "assumption",
+                "evidence": "Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 #11-#15 integration and continuation evaluation.",
+                "status": "unverified",
+                "subject": "stage:ad571523d9c1239db37f4e3b"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 #11-#15 integration and continuation evaluation.",
+                "status": "unverified",
+                "subject": "stage:11c85485d166897a789baeb2"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 #11-#15 integration and continuation evaluation.",
+                "status": "unverified",
+                "subject": "stage:707f23b5ebadeb8565f08c5f"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Both successors extended prior work. Independent author benefit remains unverified.",
+                "status": "unverified",
+                "subject": "stage:f6f9d383846a5efdbab900c4"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A living brief now exists. No owner assessment of its effect on decisions was collected.",
+                "status": "unverified",
+                "subject": "stage:be42eab97e13a3f2c71a8dc3"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The fixed-feature setup was compatible. No setup abandonment was reported.",
+                "status": "held",
+                "subject": "stage:3cdef90bf82f6c1ca840f876"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Both arms had repository evidence. Independence on a third target remains untested.",
+                "status": "unverified",
+                "subject": "stage:cc17c0730c2d3dd01b87d938"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The later commission exercised independent trajectories without requiring a return to Forward validation first.",
+                "status": "held",
+                "subject": "stage:232a900c9e6ded479f359253"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Auteur supported both comparisons. The record shows no withdrawal from external use.",
+                "status": "held",
+                "subject": "stage:b6ed83fd88e4fb064be751b0"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.",
+                "status": "held",
+                "subject": "stage:94693ba49330f1078fbe389f"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The CLI was available. Its relative cost on small targets remains unknown.",
+                "status": "unverified",
+                "subject": "stage:7dbe3e618ef11f092eed442d"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Separate experimental checkouts do not establish a requirement for separate stage stores.",
+                "status": "held",
+                "subject": "stage:d0698bff1071514138e912e9"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The creative activity remains a test of software development in Auteur.",
+                "status": "held",
+                "subject": "stage:1a952acafa391b9cce67dbae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Neither comparison observed independent adoption of the store alone.",
+                "status": "unverified",
+                "subject": "stage:62eba93665cb6872571337cb"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A detailed brief was commissioned alongside agent work. Owner use frequency is unknown.",
+                "status": "unverified",
+                "subject": "stage:12e2a304571ff2938bf146ae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The comparison bundled method and record access. Their separate effects on adoption remain unknown.",
+                "status": "unverified",
+                "subject": "stage:ecd01a893e5b41da9ebdb350"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.",
+                "status": "held",
+                "subject": "stage:96f915f916fc84a73b1d5b43"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The second agents inherited work from a previous cycle, making continuity material.",
+                "status": "held",
+                "subject": "stage:24b357ea99c2c717c9f664af"
+              }
+            ],
+            "competing_moves": [
+              {
+                "disposition": "execute",
+                "target": "construction",
+                "move": "Execute an uncoached external multi-cycle construction trial using v1.0.0-rc.5 (GDA-014/GDA-015) paired with a non-breaking Core-10 vs. Advanced-46 CLI surface guide.",
+                "rationale": {
+                  "intent_fit": "Directly advances 1.0.0 GA readiness by testing uncoached external multi-cycle continuity rather than repeating internal self-application.",
+                  "definition_fit": "Validates portable continuity and improves CLI discoverability without breaking existing commands.",
+                  "prerequisites": "v1.0.0-rc.5 is tagged at a3cbbd2 with HIST-002 evaluated and overall_clean: true.",
+                  "comparison": "Wins over further internal-only probing and premature breaking CLI pruning by grounding GA decisions in real external multi-cycle evidence."
+                }
+              },
+              {
+                "disposition": "return-upstream",
+                "target": "product-architecture",
+                "move": "Execute a breaking pre-GA CLI consolidation across all 56 commands before running external multi-cycle trials.",
+                "rationale": {
+                  "intent_fit": "Targets CLI simplicity but risks optimizing the wrong commands without external multi-cycle evidence.",
+                  "definition_fit": "Preserves the single-entrypoint model while aggressively pruning niche subcommands.",
+                  "prerequisites": "Requires auditing all 56 commands and maintaining deprecation aliases across existing skills and tests.",
+                  "comparison": "Loses to external multi-cycle construction plus a non-breaking Core-10 guide because pruning before external observation risks premature churn."
+                }
+              }
+            ],
+            "guardrail": {
+              "condition": "Uncoached external multi-cycle trial stalls on CLI command discovery or fails to preserve developmental continuity across cycles.",
+              "response": "Pause 1.0.0 GA release preparation, reopen product-architecture for targeted CLI consolidation, and fix the observed external friction before re-testing."
+            },
+            "outcome_evidence": {
+              "code_verification": "All CI checks pass on main (a3cbbd2, tagged v1.0.0-rc.5); continuity-status reports overall_clean: true across brief, reconciliation, living knowledge, and 7 subsystem artifacts.",
+              "real_outcome_data": "Two uncoached GDA-014 cold-start trials (deepseek-harness and ohmygame) verified cold-start usability; multi-cycle external construction (GDA-015) and human author receiving (GDA-012) remain unproven.",
+              "real_outcome_observations": 2
+            },
+            "reality_check": {
+              "verdict": "compounding",
+              "evidence": [
+                "PRs #1475-#1492 compounded cleanly into v1.0.0-rc.5 (a3cbbd2) with 7 probed subsystem artifacts under docs/subsystems/ and unified semantic continuity-status.",
+                "Uncoached GDA-014 cold-start trials on deepseek-harness and ohmygame verified cold-start usability and Section 7 read-only guidance without procedural coaching."
+              ]
+            }
+          },
+          "disposition": "execute",
+          "effect": "Supersedes pre-rc.5 selection adaptive:61724c497b7620cb4bc1bf6c now that v1.0.0-rc.5 (HIST-002) is tagged and all internal self-application subsystems are converged.",
+          "object_id": "next-warranted-responsibility",
+          "previous_state": "adaptive:61724c497b7620cb4bc1bf6c",
+          "producer": "adaptive-stage-selection",
+          "rationale": {
+            "intent_fit": "Advances owner intent toward 1.0.0 GA by testing uncoached external multi-cycle continuity (GDA-014/GDA-015) now that v1.0.0-rc.5 is shipped at a3cbbd2.",
+            "definition_fit": "Matches the product definition of portable, evidence-grounded continuity by pairing real external multi-cycle construction with a non-breaking Core-10 vs. Advanced-46 CLI guide.",
+            "prerequisites": "v1.0.0-rc.5 (a3cbbd2) is tagged with HIST-002 evaluated, continuity-status is overall_clean: true, and 7 subsystems have living artifacts under docs/subsystems/.",
+            "comparison": "Wins over further internal-only subsystem probing because internal continuity is already clean while external multi-cycle adoption is the primary remaining GA uncertainty."
+          },
+          "reconsider_when": "Reconsider when the uncoached external multi-cycle construction trial surfaces concrete adoption friction requiring a CLI or skill architecture change, or when the owner sets 1.0.0 GA release criteria.",
+          "record_type": "adaptive_selection",
+          "sources": [
+            {
+              "revision": "a3cbbd2e5585250faa4767b4dd0163136348a42a",
+              "path": "CHANGELOG.md",
+              "quote": "## [1.0.0-rc.5] - 2026-12-25",
+              "line": 8,
+              "sha256": "c93ef19499e4a2361b529e814c88de4fa9f97ca9178710ef43fdb54c7dfc2fc9"
+            },
+            {
+              "revision": "a3cbbd2e5585250faa4767b4dd0163136348a42a",
+              "path": "docs/subsystems/README.md",
+              "quote": "# Subsystem Living Artifacts & Index",
+              "line": 1,
+              "sha256": "5263677d9b9cd19d6d3e950482b3b847692ca94e1788004013a35e619b8a840e"
+            }
+          ],
+          "standing": "selected",
+          "target": "construction"
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:5dd23a9db2733656ea5d44d9",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:dd004e6097dc814dcc6686ca",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:23698feadb1069a8f3201188",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:32372f566a13bbae79fd9369",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:6f2397fc99ac365636923305",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:969e9b52b43eefae11b98bdd",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:be42eab97e13a3f2c71a8dc3",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:dfb174f32f0d643480fb4d38",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:3cdef90bf82f6c1ca840f876",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:c3c8ee2b03e0ef99b6e0369d",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:cc17c0730c2d3dd01b87d938",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:3f4f530dbee4bd892e6798e4",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:232a900c9e6ded479f359253",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:cec4b5894fb680313c75d88b",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:b6ed83fd88e4fb064be751b0",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:3c1e1858be87eb5770047ff0",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:94693ba49330f1078fbe389f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:6303491373959a5409507ff7",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:7dbe3e618ef11f092eed442d",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:d0631ed75d03bb2a545bc4ec",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:d0698bff1071514138e912e9",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:ce3ef1ae1ebb64781478fff0",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:1a952acafa391b9cce67dbae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:d562b42f82be546430b3e2f2",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:62eba93665cb6872571337cb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:e4fd05999c6306c5eecf004e",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:12e2a304571ff2938bf146ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:8e721b141172002c23cef31e",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:ecd01a893e5b41da9ebdb350",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:153cf7197b21a3f8973adbc9",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:96f915f916fc84a73b1d5b43",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:93885ac3c5dd683b224ad3e7",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "stage:24b357ea99c2c717c9f664af",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:adaee594a642825ae52cae44",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "intent:8c07a0ee4cd4150e7b4efdd6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:bc825d32e1aa0e7a89dbe71a",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "references",
+      "object": "devstate:6136a87738ec08d584074621",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    },
+    {
+      "id": "continuity-edge:f0a0b76b71b6b6b28ba8a256",
+      "subject": "adaptive:cac398b09815899ddb02763b",
+      "predicate": "supersedes",
+      "object": "adaptive:61724c497b7620cb4bc1bf6c",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "git:a3cbbd2e5585250faa4767b4dd0163136348a42a:CHANGELOG.md:line:8"
+      ]
+    }
+  ]
+}

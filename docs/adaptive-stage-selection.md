@@ -16,46 +16,47 @@ the rendering does not include its own enclosing commit ID.
 
 ### next-warranted-responsibility
 
-- Record: `adaptive:61724c497b7620cb4bc1bf6c`
+- Record: `adaptive:cac398b09815899ddb02763b`
 - Disposition: **execute**; target: **construction**; standing: **selected**
-- Statement: Prioritize investigative self-application on older sensemaking-skills subsystems (starting with setup-skills profile drift) alongside uncoached external adoption (GDA-014) and delayed-observation tracking (GDA-010).
+- Statement: Execute an uncoached external multi-cycle construction trial on a real repository using v1.0.0-rc.5 (GDA-014/GDA-015) alongside a non-breaking Core-10 vs. Advanced-46 CLI surface guide, while keeping GDA-012 gated on human author access.
 - Alternative: none
-- Consumes: stage:ad571523d9c1239db37f4e3b, stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4, stage:7f505a47c8b6bae677ddacb6, stage:25d335f9706918da8e0ac011, stage:74c5d6886bcfac99f8fc32d4, stage:26cd78c51f6b3cbd9cd5b81e, stage:19a9af05020403b5e243c629, stage:94693ba49330f1078fbe389f, stage:7dbe3e618ef11f092eed442d, stage:d0698bff1071514138e912e9, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:96f915f916fc84a73b1d5b43, stage:24b357ea99c2c717c9f664af, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
-- Reconsider when: Reconsider when an uncoached external adoption trial (GDA-014) or M4 entrypoint-profile rollout decision changes the core loop boundary.
-- Previous: adaptive:28de8d527068cf4d65281f8e
+- Consumes: stage:dd004e6097dc814dcc6686ca, stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4, stage:be42eab97e13a3f2c71a8dc3, stage:3cdef90bf82f6c1ca840f876, stage:cc17c0730c2d3dd01b87d938, stage:232a900c9e6ded479f359253, stage:b6ed83fd88e4fb064be751b0, stage:94693ba49330f1078fbe389f, stage:7dbe3e618ef11f092eed442d, stage:d0698bff1071514138e912e9, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:96f915f916fc84a73b1d5b43, stage:24b357ea99c2c717c9f664af, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
+- Reconsider when: Reconsider when the uncoached external multi-cycle construction trial surfaces concrete adoption friction requiring a CLI or skill architecture change, or when the owner sets 1.0.0 GA release criteria.
+- Previous: adaptive:61724c497b7620cb4bc1bf6c
 - Pinned sources:
-  - `docs/developmental-knowledge.md` line 3, revision `bb562db37d62d9569930447961c56f9f6d9f45b4`
-    (SHA-256: `d1480b38dec8507f0dc801a3e5b3eb40e778e759046a21e9b622a4f54f2558b1`)
-    — \*What we have learned through developing \`sensemaking-skills\` that a subsequent agent needs to understand in order to develop it intelligently.\*
-  - `docs/developmental-knowledge.md` line 5, revision `bb562db37d62d9569930447961c56f9f6d9f45b4`
-    (SHA-256: `d1480b38dec8507f0dc801a3e5b3eb40e778e759046a21e9b622a4f54f2558b1`)
-    — This is a \*\*low-churn causal-lesson log\*\*, not a status tracker or changelog:
+  - `CHANGELOG.md` line 8, revision `a3cbbd2e5585250faa4767b4dd0163136348a42a`
+    (SHA-256: `c93ef19499e4a2361b529e814c88de4fa9f97ca9178710ef43fdb54c7dfc2fc9`)
+    — \#\# \[1.0.0-rc.5\] - 2026-12-25
+  - `docs/subsystems/README.md` line 1, revision `a3cbbd2e5585250faa4767b4dd0163136348a42a`
+    (SHA-256: `5263677d9b9cd19d6d3e950482b3b847692ca94e1788004013a35e619b8a840e`)
+    — \# Subsystem Living Artifacts \& Index
 
 #### Adaptive Assessment & Stage-Routing Brief
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Compounding - recent cycles build toward product completion.
-- Evidence: PRs \#1468-\#1473 merged with green CI; 5 Forward specialists, build-loop.md, knowledge-lesson-revise, and continuity-reconcile-check are live on main.
-- Evidence: Whole-Loop Integration Test (PR \#1473) demonstrated a fresh Forward specialist consuming revised Lesson 3 and catching intra-record split-brain.
+- Evidence: PRs \#1475-\#1492 compounded cleanly into v1.0.0-rc.5 (a3cbbd2) with 7 probed subsystem artifacts under docs/subsystems/ and unified semantic continuity-status.
+- Evidence: Uncoached GDA-014 cold-start trials on deepseek-harness and ohmygame verified cold-start usability and Section 7 read-only guidance without procedural coaching.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): All 8 CI checks pass on main (06f70a3); 22 register and brief tests pass locally.
-- Real user, beneficiary or external-evaluator outcome data: Zero human author outcome observations on GDA-012; software-track continuation evaluation (P1 \#15) is next.
-- WARNING: zero real user or outcome observations across recent build cycles. Passing tests do not show that the product works for anyone.
+- Code and unit-test verification (not outcome evidence): All CI checks pass on main (a3cbbd2, tagged v1.0.0-rc.5); continuity-status reports overall\_clean: true across brief, reconciliation, living knowledge, and 7 subsystem artifacts.
+- Real user, beneficiary or external-evaluator outcome data: Two uncoached GDA-014 cold-start trials (deepseek-harness and ohmygame) verified cold-start usability; multi-cycle external construction (GDA-015) and human author receiving (GDA-012) remain unproven.
+- Real outcome observations recorded: 2.
 
 **3. Upstream assumption and reconsider_when audit**
 
+- `stage:dd004e6097dc814dcc6686ca` (upstream assumption): **held** - v1.0.0-rc.5 is tagged at a3cbbd2 with overall\_clean: true; external multi-cycle construction plus a non-breaking Core-10 CLI guide is the next warranted GA move.
 - `stage:ad571523d9c1239db37f4e3b` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
 - `stage:11c85485d166897a789baeb2` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
 - `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
 - `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both successors extended prior work. Independent author benefit remains unverified.
-- `stage:7f505a47c8b6bae677ddacb6` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
-- `stage:25d335f9706918da8e0ac011` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
-- `stage:74c5d6886bcfac99f8fc32d4` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
-- `stage:26cd78c51f6b3cbd9cd5b81e` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
-- `stage:19a9af05020403b5e243c629` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
+- `stage:be42eab97e13a3f2c71a8dc3` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
+- `stage:3cdef90bf82f6c1ca840f876` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
+- `stage:cc17c0730c2d3dd01b87d938` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
+- `stage:232a900c9e6ded479f359253` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
+- `stage:b6ed83fd88e4fb064be751b0` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
 - `stage:94693ba49330f1078fbe389f` (revisit trigger): **held** - Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.
 - `stage:7dbe3e618ef11f092eed442d` (revisit trigger): **unverified** - The CLI was available. Its relative cost on small targets remains unknown.
 - `stage:d0698bff1071514138e912e9` (revisit trigger): **held** - Separate experimental checkouts do not establish a requirement for separate stage stores.
@@ -68,21 +69,21 @@ the rendering does not include its own enclosing commit ID.
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> construction** - Run investigative self-application on untouched sensemaking-skills subsystems and close living-knowledge loops (GDA-007, GDA-010, GDA-014)
-  - Fit with owner intent: Honors owner direction to build integrated Sensemaking capabilities first and validate them honestly without overclaiming.
-  - Fit with the Product Definition: Tests the newly wired 5-specialist + Living Knowledge + Register loop in real external use.
-  - Verified codebase prerequisites and risks: PRs \#1468-\#1473 merged with green CI; continuity-reconcile-check and responsibility-impact back-references verified.
-  - Why it wins: Wins by retiring the already-completed Wave 3 move and advancing cleanly to uncoached adoption or release freeze.
-- **Alternative 2: reconsider-alternative -> development-roadmap** - Pause software P1 work and wait for authorized Auteur author access for GDA-012.
-  - Fit with owner intent: Contradicts the December 23 independent-tracks decision.
-  - Fit with the Product Definition: Leaves the newly unified three-surface architecture unexercised.
-  - Verified codebase prerequisites and risks: Author access remains unavailable.
-  - Why it lost: Loses because it stalls authorized software progress unnecessarily.
+- **#1 selected: execute -> construction** - Execute an uncoached external multi-cycle construction trial using v1.0.0-rc.5 (GDA-014/GDA-015) paired with a non-breaking Core-10 vs. Advanced-46 CLI surface guide.
+  - Fit with owner intent: Directly advances 1.0.0 GA readiness by testing uncoached external multi-cycle continuity rather than repeating internal self-application.
+  - Fit with the Product Definition: Validates portable continuity and improves CLI discoverability without breaking existing commands.
+  - Verified codebase prerequisites and risks: v1.0.0-rc.5 is tagged at a3cbbd2 with HIST-002 evaluated and overall\_clean: true.
+  - Why it wins: Wins over further internal-only probing and premature breaking CLI pruning by grounding GA decisions in real external multi-cycle evidence.
+- **Alternative 2: return-upstream -> product-architecture** - Execute a breaking pre-GA CLI consolidation across all 56 commands before running external multi-cycle trials.
+  - Fit with owner intent: Targets CLI simplicity but risks optimizing the wrong commands without external multi-cycle evidence.
+  - Fit with the Product Definition: Preserves the single-entrypoint model while aggressively pruning niche subcommands.
+  - Verified codebase prerequisites and risks: Requires auditing all 56 commands and maintaining deprecation aliases across existing skills and tests.
+  - Why it lost: Loses to external multi-cycle construction plus a non-breaking Core-10 guide because pruning before external observation risks premature churn.
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: Uncoached external adoption (GDA-014) stalls on setup/maintenance or shows no advantage over ordinary notes.
-- Then: Simplify the CLI surface or build targeted continuity-status/closeout ergonomics based on observed friction.
+- Stop when: Uncoached external multi-cycle trial stalls on CLI command discovery or fails to preserve developmental continuity across cycles.
+- Then: Pause 1.0.0 GA release preparation, reopen product-architecture for targeted CLI consolidation, and fix the observed external friction before re-testing.
 
 ## Selection inputs
 
@@ -91,7 +92,7 @@ the rendering does not include its own enclosing commit ID.
 - **product-definition** `stage:f6f9d383846a5efdbab900c4`: Sustain development across agents through integrated repository understanding, portable reasoning practices and optional local tools. An adviser alone answers why a rule exists. The partner must also know when a successor can safely act on it.
 - **product-design** `stage:707f23b5ebadeb8565f08c5f`: Provide a unified three-surface entry and handoff experience (living brief, typed continuity knowledge, and first-class Responsibility Register) so any returning agent immediately sees brief drift, active strategy and open/blocked commitments while preserving ordinary-note fallback.
 - **product-architecture** `stage:11c85485d166897a789baeb2`: Keep three minimal, non-overlapping continuity stores—.sensemaking/knowledge/ (continuity\_v1), .sensemaking/register/ (first-class Responsibility Register), and docs/development-brief.md—aligned by deterministic Markdown projections and one unified read-only handoff check in development\_brief.py, without introducing a fourth store or hidden controller.
-- **development-roadmap** `stage:ad571523d9c1239db37f4e3b`: Advance past the completed Horizon 1 and Horizon 2 milestones into generative developmental continuity (GDA-008 via docs/developmental-knowledge.md), uncoached Cycle 3 cold-start adoption (GDA-014 via continuity-init and register mutation CLI), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
+- **development-roadmap** `stage:dd004e6097dc814dcc6686ca`: Post-v1.0.0-rc.5 (a3cbbd2) roadmap toward 1.0.0 GA: (P0) exercise v1.0.0-rc.5 in real multi-cycle downstream construction (deepseek-harness or ohmygame) to advance GDA-006, GDA-014, and GDA-015; (P1) execute a pre-1.0 surface diet (SKILL.md density and unused legacy surface) and M4 entrypoint profile decision informed by P0; (P2) cut v1.0.0 GA.
 
 ### Current developmental states
 
@@ -149,20 +150,20 @@ the rendering does not include its own enclosing commit ID.
 - `stage:94693ba49330f1078fbe389f` — product-architecture/deferred: Add a separate workflow/routing runtime while keeping using-sensemaking as the public entrypoint; that runtime would execute and select stages automatically.
   - Targets: stage:11c85485d166897a789baeb2
   - Reconsider when: A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary.
-- `stage:74c5d6886bcfac99f8fc32d4` — development-roadmap/deferred: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
-  - Targets: stage:ad571523d9c1239db37f4e3b
+- `stage:cc17c0730c2d3dd01b87d938` — development-roadmap/deferred: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
+  - Targets: stage:dd004e6097dc814dcc6686ca
   - Reconsider when: When familiarity with both projects obscures whether a successor can work independently.
-- `stage:25d335f9706918da8e0ac011` — development-roadmap/deferred: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
-  - Targets: stage:ad571523d9c1239db37f4e3b
+- `stage:3cdef90bf82f6c1ca840f876` — development-roadmap/deferred: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
+  - Targets: stage:dd004e6097dc814dcc6686ca
   - Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
-- `stage:7f505a47c8b6bae677ddacb6` — development-roadmap/deferred: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
-  - Targets: stage:ad571523d9c1239db37f4e3b
+- `stage:be42eab97e13a3f2c71a8dc3` — development-roadmap/deferred: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
+  - Targets: stage:dd004e6097dc814dcc6686ca
   - Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
-- `stage:26cd78c51f6b3cbd9cd5b81e` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
-  - Targets: stage:ad571523d9c1239db37f4e3b
+- `stage:232a900c9e6ded479f359253` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
+  - Targets: stage:dd004e6097dc814dcc6686ca
   - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
-- `stage:19a9af05020403b5e243c629` — development-roadmap/rejected: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
-  - Targets: stage:ad571523d9c1239db37f4e3b
+- `stage:b6ed83fd88e4fb064be751b0` — development-roadmap/rejected: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
+  - Targets: stage:dd004e6097dc814dcc6686ca
   - Reconsider when: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
 ### Pending owner questions
@@ -367,6 +368,23 @@ No indexed pending owner question.
   - `.sensemaking/evidence/2026-12-18-adaptive-prospective-exercise.md` line 75, immutable file at target revision
     (SHA-256: `68e0a715e0ad325dc92abf339ec1d19f460a84f64720c9baffbd37e32a4ec825`)
     — With the build complete and this exercise
+
+### next-warranted-responsibility
+
+- Record: `adaptive:61724c497b7620cb4bc1bf6c`
+- Disposition: **execute**; target: **construction**; standing: **selected**
+- Statement: Prioritize investigative self-application on older sensemaking-skills subsystems (starting with setup-skills profile drift) alongside uncoached external adoption (GDA-014) and delayed-observation tracking (GDA-010).
+- Alternative: none
+- Consumes: stage:ad571523d9c1239db37f4e3b, stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4, stage:7f505a47c8b6bae677ddacb6, stage:25d335f9706918da8e0ac011, stage:74c5d6886bcfac99f8fc32d4, stage:26cd78c51f6b3cbd9cd5b81e, stage:19a9af05020403b5e243c629, stage:94693ba49330f1078fbe389f, stage:7dbe3e618ef11f092eed442d, stage:d0698bff1071514138e912e9, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:96f915f916fc84a73b1d5b43, stage:24b357ea99c2c717c9f664af, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
+- Reconsider when: Reconsider when an uncoached external adoption trial (GDA-014) or M4 entrypoint-profile rollout decision changes the core loop boundary.
+- Previous: adaptive:28de8d527068cf4d65281f8e
+- Pinned sources:
+  - `docs/developmental-knowledge.md` line 3, revision `bb562db37d62d9569930447961c56f9f6d9f45b4`
+    (SHA-256: `d1480b38dec8507f0dc801a3e5b3eb40e778e759046a21e9b622a4f54f2558b1`)
+    — \*What we have learned through developing \`sensemaking-skills\` that a subsequent agent needs to understand in order to develop it intelligently.\*
+  - `docs/developmental-knowledge.md` line 5, revision `bb562db37d62d9569930447961c56f9f6d9f45b4`
+    (SHA-256: `d1480b38dec8507f0dc801a3e5b3eb40e778e759046a21e9b622a4f54f2558b1`)
+    — This is a \*\*low-churn causal-lesson log\*\*, not a status tracker or changelog:
 
 ### next-warranted-responsibility
 
