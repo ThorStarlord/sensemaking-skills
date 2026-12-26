@@ -14,7 +14,7 @@ Read the original request, exact output or proposal, source revision, relevant c
 **Pre-Review Evidence Sweep (read-only, optional):** Before answering the six questions, ground yourself in live repository state rather than prose claims alone:
 - In any Git repository: run `git status -s` and `git diff --stat` (or `git show --stat <rev>`) to verify the actual changed surface.
 - When `semantic` CLI is available in a Sensemaking repository: run `semantic continuity-status --repo . --json` (and `semantic knowledge-lesson-audit --repo . --json` when reviewing lessons or knowledge changes) to detect brief/reconciliation drift mechanically.
-- Skip CLI probes cleanly on standalone repositories without Sensemaking tooling.
+- Skip CLI probes cleanly on standalone repositories or when `semantic` is not on `PATH` (note skipped probes in the review scope).
 
 **Memory-Aware Review (optional, skip on standalone repos):** When present in the repository and relevant to the review object, check:
 - `docs/developmental-knowledge.md` — Does an active Lesson already warn about this pattern, or does this work contradict/revise an existing Lesson?
