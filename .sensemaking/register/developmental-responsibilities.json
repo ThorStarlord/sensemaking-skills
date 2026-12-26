@@ -137,7 +137,7 @@
       "intended_accomplishment": "Develop materially different beneficiary experiences and mechanisms through discriminating slices before choosing.",
       "rationale": "Avoids reducing strategic choice to feature ordering.",
       "priority": "P0",
-      "lifecycle_state": "proposed",
+      "lifecycle_state": "in_progress",
       "dependencies": [
         "GDA-005"
       ],
@@ -148,7 +148,9 @@
       "related_responsibilities": [
         "GDA-008"
       ],
-      "transition_refs": []
+      "transition_refs": [
+        "TR-032"
+      ]
     },
     {
       "id": "GDA-007",
@@ -797,6 +799,16 @@
       "resulting_state": "evaluated",
       "reason": "Executed real Living Knowledge compression cycle at >=10 lessons (PR #1503: 13 -> 8 active/revised lessons, compression_advised cleared to false).",
       "evidence": "PR #1503 (9469be9), docs/developmental-knowledge.md (active: 4, revised: 4, superseded: 6), tests/test_developmental_knowledge.py",
+      "authority": "delegated",
+      "successor_links": []
+    },
+    {
+      "id": "TR-032",
+      "responsibility_id": "GDA-006",
+      "prior_state": "proposed",
+      "resulting_state": "in_progress",
+      "reason": "Launched v1.1 post-1.0.0 GA discriminating slice: Future B (full integrated Forward+Adaptive+Living Knowledge) vs. Future A (stripped Core-10 Continuity Kernel) on real external repos, with Future C deferred to v2.0.",
+      "evidence": "v1.0.0 GA tagged (6c0fe8f); independent DSR v7 Post-1.0 Competing Futures review (6e207d0e86dea3171e3f28e1f804df71)",
       "authority": "delegated",
       "successor_links": []
     }

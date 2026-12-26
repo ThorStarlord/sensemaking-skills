@@ -17,7 +17,7 @@ Registration does not advance lifecycle status, grant action authority, or estab
 | `GDA-003` | P0 | **evaluated** | Substantive developmental currentness |
 | `GDA-004` | P0 | **evaluated** | Equivalent-information continuation |
 | `GDA-005` | P0 | **evaluated** | Substantial software-development trajectories |
-| `GDA-006` | P0 | **proposed** | Competing product futures through construction |
+| `GDA-006` | P0 | **in_progress** | Competing product futures through construction |
 | `GDA-007` | P1 | **evaluated** | Selective intellectual preservation |
 | `GDA-008` | P1 | **exercised** | Consequential intellectual transformation |
 | `GDA-009` | P1 | **evaluated** | Adaptive roadmap reconsideration |
@@ -109,7 +109,7 @@ Registration does not advance lifecycle status, grant action authority, or estab
 
 ### `GDA-006` — Competing product futures through construction
 
-- **Lifecycle state:** `proposed`
+- **Lifecycle state:** `in_progress`
 - **Parent program:** Generative Developmental Agency and Consequential Intellectual Continuity (2026-12-23 D/C/D)
 - **Origin & authority:** Owner approval D/C/D on 2026-12-23 (docs/development-brief.md, .sensemaking/evidence/2026-12-23-owner-decisions.md)
 - **Intended accomplishment:** Develop materially different beneficiary experiences and mechanisms through discriminating slices before choosing.
@@ -120,7 +120,7 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Reconsideration conditions:** Defer if no genuine architectural or experiential fork exists in the active target.
 - **Dependencies:** `GDA-005`
 - **Related responsibilities:** `GDA-008`
-- **Transition references:** none
+- **Transition references:** `TR-032`
 
 ## P1
 

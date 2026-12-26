@@ -12,16 +12,16 @@ development brief and subsequent evidence before acting.
 
 **What to decide next**
 
-- **Recorded recommendation:** Complete the Pre-1.0 Surface Diet (SKILL.md density + M4 entrypoint profile decision) and prepare the 1.0.0 GA qualification dossier.
-- **Recorded reason:** Wins over immediate breaking CLI consolidation by preserving backward compatibility while fixing verified onboarding/surface friction.
+- **Recorded recommendation:** Run the v1.1 GDA-006 discriminating external trial (Future B full integrated loop on deepseek-harness Cycles 3-5 vs. Future A Core-10 kernel on ohmygame or a cold repo).
+- **Recorded reason:** Wins over premature stripping to Future A or speculative v2.0 cognitive-package work (Future C).
 - **Outcome observations recorded:** 4
 - **Immediate alternatives compared for this decision**
-  - Reopen product-architecture for a breaking 56-command CLI pruning pass before 1.0.0 GA.
-- **Stop when:** Pre-1.0 Surface Diet or pre-GA qualification surfaces a breaking skill/CLI contract regression or unresolved external adoption blocker.
-- **Then:** Pause 1.0.0 GA release preparation, fix the concrete blocker with regression tests, and re-verify before requesting owner 1.0.0 GA authorization.
-- **Reconsider when:** Reconsider when the Pre-1.0 Surface Diet or a further external multi-cycle trial surfaces new adoption friction, or when the owner sets 1.0.0 GA release criteria.
-- **Limit:** Delegated post-trial pre-1.0 GA adaptive selection only; does not establish GDA-012 human author preference, GDA-006/GDA-015 longitudinal fulfillment, or owner 1.0.0 GA release authorization.
-- **First cited source:** docs/developmental-knowledge.md line 189 at 4ea181c789069e758fcd46802f96b3b817d4e0f2
+  - Reopen product-definition immediately to strip Sensemaking down to Future A (Zero-Friction Core-10 Kernel) before testing Future B across Cycles 3-5.
+- **Stop when:** Cycles 3-5 external trial shows Future B adding maintenance ceremony without outperforming Future A (Core-10 + Brief + DSR v8) on origination or decision quality.
+- **Then:** Reopen product-definition with empirical GDA-006 evidence and propose pivoting v1.1/v2.0 to Future A for owner ratification.
+- **Reconsider when:** Reconsider when Cycles 3-5 external trial results show Future B adding ceremony without beating Future A, or when the owner ratifies a v1.1/v2.0 product-identity shift.
+- **Limit:** Delegated v1.1 adaptive selection only; does not establish Future B superiority over Future A, GDA-015 longitudinal fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.
+- **First cited source:** CHANGELOG.md line 8 at cf2500c18c40a2465218b050cfea5eecb7f8e1c3
 
 Section 2 also compares longer-term roadmap options. See section 4 for objections and section 5 for evidence.
 
@@ -239,11 +239,11 @@ For every decision fork: the chosen option, then every option that was set aside
 
 **Chosen: Sensemaking development roadmap**
 
-- **What it is:** Post-v1.0.0-rc.5 (a3cbbd2) roadmap toward 1.0.0 GA: (P0) exercise v1.0.0-rc.5 in real multi-cycle downstream construction (deepseek-harness or ohmygame) to advance GDA-006, GDA-014, and GDA-015; (P1) execute a pre-1.0 surface diet (SKILL.md density and unused legacy surface) and M4 entrypoint profile decision informed by P0; (P2) cut v1.0.0 GA.
-- **What you gain:** Supersedes pre-rc.5 Stage 5 roadmap stage:ad571523d9c1239db37f4e3b now that v1.0.0-rc.5 (HIST-002) is tagged, 7 subsystems are documented under docs/subsystems/, and semantic continuity-status is live.
-- **What it leaves unproven:** Delegated sequencing plan only; no human author preference on GDA-012, uncoached Cycle 3 fulfillment, or owner release authorization is established.
+- **What it is:** Launch v1.1 after shipping v1.0.0 GA (6c0fe8f) by executing GDA-006 as a discriminating external multi-cycle trial pitting Future B (Autonomous Multi-Cycle Software Partner: full integrated Forward + Adaptive + Living Knowledge) against Future A (Zero-Friction Core-10 Continuity Kernel), while deferring Future C (Portable Cognitive-Package Substrate) to v2.0 and keeping GDA-012 blocked on author access.
+- **What you gain:** Supersedes the fulfilled pre-1.0 Stage 5 roadmap (stage:dd004e6097dc814dcc6686ca) after v1.0.0 GA release (PR \#1505, tag v1.0.0) and DSR v8 polish (PR \#1506).
+- **What it leaves unproven:** Delegated v1.1 sequencing plan only; does not establish longitudinal superiority of Future B over Future A, GDA-015 cumulative agency fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.
 
-<sub>Traceable record: `stage:dd004e6097dc814dcc6686ca` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:39ffa7a0633bc1b147eaf195` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path cold start third repository**
 
@@ -256,7 +256,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** First compare Sensemaking product investments. Reopen a third target if both self-development and Auteur depend on prior project familiarity.
 - **Revisit when:** When familiarity with both projects obscures whether a successor can work independently.
 
-<sub>Traceable record: `stage:cc17c0730c2d3dd01b87d938` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:43c7f287b25d15acfd84436a` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path one command adoption**
 
@@ -269,7 +269,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show.
 - **Revisit when:** A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
 
-<sub>Traceable record: `stage:3cdef90bf82f6c1ca840f876` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:f92b5a5ad574140c5fd62b4c` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path owner brief in use**
 
@@ -282,7 +282,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** Collecting a rating during the planned matched trial can share context. Owner availability and time costs are unknown. Reopen a standalone track for recurring decision difficulty.
 - **Revisit when:** The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
 
-<sub>Traceable record: `stage:be42eab97e13a3f2c71a8dc3` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:2df57c812af3d049c10f6188` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap adaptive first**
 
@@ -291,7 +291,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
 
-<sub>Traceable record: `stage:232a900c9e6ded479f359253` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:07c79a3ee09ec7cec11710e7` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap sensemaking only**
 
@@ -300,26 +300,26 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
-<sub>Traceable record: `stage:b6ed83fd88e4fb064be751b0` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:b70f760b99df18beadfa0ec3` (identity only; read the text above).</sub>
 
 ### Adaptive stage selection - what to do next
 
 **Chosen: carry out construction or verification work (target: construction)**
 
-- **Reasoning:** Execute the unified Pre-1.0 Surface Diet (SKILL.md density and M4 entrypoint profile decision) and advance GDA-006/GDA-014/GDA-015 toward owner-authorized 1.0.0 GA qualification following the successful 2-cycle uncoached external trial (Lesson 14) and PR \#1499 fix, while keeping GDA-012 gated on human author access.
-- **What it does:** Supersedes adaptive:cac398b09815899ddb02763b post-trial (following Lesson 14 and PR \#1499), cleaning stale upstream audit entries and aligning Adaptive Selection with Stage 5 Pre-1.0 Surface Diet.
-- **Other move considered:** Reopen product-architecture for a breaking 56-command CLI pruning pass before 1.0.0 GA.
-- **Revisit when:** Reconsider when the Pre-1.0 Surface Diet or a further external multi-cycle trial surfaces new adoption friction, or when the owner sets 1.0.0 GA release criteria.
+- **Reasoning:** Execute the v1.1 GDA-006 discriminating external trial: run Future B (full integrated Forward + Adaptive + Living Knowledge on deepseek-harness Cycles 3-5, advancing HIST-001 and GDA-015) against Future A (stripped Core-10 + Brief + DSR v8 kernel on ohmygame or a cold external repo), while keeping Future C deferred to v2.0 and GDA-012 blocked on human author access.
+- **What it does:** Supersedes adaptive:63966f741cc0bf3f9ea8f6aa after v1.0.0 GA release (6c0fe8f) and DSR v8 polish (cf2500c), operationalizing GDA-006 (in\_progress, TR-032) for v1.1.
+- **Other move considered:** Reopen product-definition immediately to strip Sensemaking down to Future A (Zero-Friction Core-10 Kernel) before testing Future B across Cycles 3-5.
+- **Revisit when:** Reconsider when Cycles 3-5 external trial results show Future B adding ceremony without beating Future A, or when the owner ratifies a v1.1/v2.0 product-identity shift.
 
-<sub>Traceable record: `adaptive:63966f741cc0bf3f9ea8f6aa` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:6866728d3d065ceb1c90c918` (identity only; read the text above).</sub>
 
 ## 3. Final development roadmap (Stage 5)
 
-- **Next milestone:** Post-v1.0.0-rc.5 (a3cbbd2) roadmap toward 1.0.0 GA: (P0) exercise v1.0.0-rc.5 in real multi-cycle downstream construction (deepseek-harness or ohmygame) to advance GDA-006, GDA-014, and GDA-015; (P1) execute a pre-1.0 surface diet (SKILL.md density and unused legacy surface) and M4 entrypoint profile decision informed by P0; (P2) cut v1.0.0 GA.
-- **What it unlocks:** Supersedes pre-rc.5 Stage 5 roadmap stage:ad571523d9c1239db37f4e3b now that v1.0.0-rc.5 (HIST-002) is tagged, 7 subsystems are documented under docs/subsystems/, and semantic continuity-status is live.
+- **Next milestone:** Launch v1.1 after shipping v1.0.0 GA (6c0fe8f) by executing GDA-006 as a discriminating external multi-cycle trial pitting Future B (Autonomous Multi-Cycle Software Partner: full integrated Forward + Adaptive + Living Knowledge) against Future A (Zero-Friction Core-10 Continuity Kernel), while deferring Future C (Portable Cognitive-Package Substrate) to v2.0 and keeping GDA-012 blocked on author access.
+- **What it unlocks:** Supersedes the fulfilled pre-1.0 Stage 5 roadmap (stage:dd004e6097dc814dcc6686ca) after v1.0.0 GA release (PR \#1505, tag v1.0.0) and DSR v8 polish (PR \#1506).
 - **Depends on:** Sensemaking product architecture
 - **Explicit non-goals:**
-  - Delegated sequencing plan only; no human author preference on GDA-012, uncoached Cycle 3 fulfillment, or owner release authorization is established.
+  - Delegated v1.1 sequencing plan only; does not establish longitudinal superiority of Future B over Future A, GDA-015 cumulative agency fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.
   - Not: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
   - Not: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
   - Not: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
@@ -340,75 +340,75 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Downstream build and verification results recorded against this roadmap:**
   - None yet. Success has not been demonstrated on the milestone itself.
 
-<sub>Traceable record: `stage:dd004e6097dc814dcc6686ca` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:39ffa7a0633bc1b147eaf195` (identity only; read the text above).</sub>
 
 ### Multi-horizon completion roadmap
 
 **Horizon 1 - immediate core**
 
-- Outcome: Run a real uncoached multi-cycle construction trial on an external repository (GDA-014/GDA-015) and publish a Core-10 vs. Advanced-46 CLI surface guide without breaking existing commands.
+- Outcome: Run a real discriminating v1.1 external trial (GDA-006) pitting Future B (full integrated loop on deepseek-harness Cycles 3-5) against Future A (stripped Core-10 + Brief + DSR v8 kernel on ohmygame or a cold 3rd repo).
 - Steps:
-  1. Execute a multi-cycle uncoached construction trial on an external repository using only installed v1.0.0-rc.5 skills.
-  2. Document Core-10 daily commands versus Advanced-46 specialist commands in cli-operations-v1.md and cli-map.
-- How it builds toward completion: Evidence-backed 1.0.0 GA readiness grounded in external uncoached multi-cycle use rather than self-application alone.
+  1. Freeze internal tooling and run uncoached Cycles 3-5 on deepseek-harness using the full integrated Forward + Adaptive + Living Knowledge loop (Future B, HIST-001).
+  2. Run a matched uncoached multi-cycle trial on ohmygame or a cold external repo using only Core-10 + Brief + DSR v8 (Future A) to measure real adoption and maintenance economy.
+- How it builds toward completion: Empirical discrimination between Future B and Future A on real multi-cycle external code rather than armchair debate.
 
 **Horizon 2 - empirical adequacy and user validation**
 
-- Outcome: Resolve any external-trial friction, evaluate longitudinal cumulative agency (GDA-015), and close or explicitly gate remaining GA responsibilities including GDA-012.
+- Outcome: Synthesize v1.1 external-trial evidence into a clear product-direction decision for v1.1/v2.0, fixing only mechanisms that unblock observed longitudinal failures.
 - Steps:
-  1. Fix concrete onboarding or continuity friction observed during the external multi-cycle construction trial.
-  2. Run a fresh-context pre-GA qualification review against the 1.0.0 release contract and responsibility register.
-- How it builds toward completion: Owner-ready 1.0.0 GA release candidate with verified external adoption and honest claim ceilings.
+  1. Compare Future B vs. Future A outcomes on cumulative origination (GDA-015), external Adaptive selection (HIST-001), and maintenance friction.
+  2. Present the v1.1 evidence dossier for owner ratification of whether v2.0 invests in full integrated agency (Future B), a lean kernel (Future A), or portable cognitive packages (Future C).
+- How it builds toward completion: Evidence-grounded v1.1 release and owner-ratified v2.0 direction.
 
 **Completion horizon - a genuinely complete, usable product**
 
-- Outcome: Owner-authorized 1.0.0 GA release of sensemaking-skills with verified uncoached multi-cycle continuity and clear Core-10 surface ergonomics.
+- Outcome: Owner-authorized v1.1 release validating Sensemaking's post-1.0 product identity on real multi-cycle external software development.
 - Steps:
-  1. Present the complete external-trial evidence and pre-GA qualification dossier for owner 1.0.0 GA authorization.
-  2. Cut and tag the owner-authorized 1.0.0 GA release with synchronized CHANGELOG and release contract checks.
-- How it builds toward completion: Complete v1.0.0 GA product milestone.
+  1. Close or advance GDA-006, HIST-001, and GDA-015 based on actual external multi-cycle outcomes.
+  2. Cut and tag owner-authorized v1.1.0 with synchronized release contract and changelog.
+- How it builds toward completion: Complete v1.1 post-GA milestone.
 
 #### Trajectories to completion compared
 
-**Selected: external-construction-then-surface-diet-to-ga**
+**Selected: future-b-partner-tested-against-future-a-kernel**
 
 - Steps:
-  1. Run an uncoached external multi-cycle construction trial against v1.0.0-rc.5 to surface real adoption friction.
-  2. Apply a non-breaking Core-10 vs. Advanced-46 CLI documentation diet guided by observed external usage.
-  3. Complete pre-GA qualification and present the 1.0.0 GA dossier for owner release authorization.
-- Fit with owner intent: Directly advances owner intent for long-horizon adaptive strategic development by proving uncoached external multi-cycle continuity before 1.0.0 GA.
-- Fit with the Product Definition: Fits the product definition of portable, zero-ceremony developmental continuity by pairing external multi-cycle validation with a Core-10 vs. Advanced-46 CLI surface guide.
-- Verified codebase prerequisites and risks: v1.0.0-rc.5 is tagged at a3cbbd2, continuity-status is overall\_clean: true, and 7 internal subsystems have living artifacts under docs/subsystems/.
-- Why it wins: Beats immediate breaking CLI pruning by avoiding churn before external multi-cycle evidence confirms which commands are actually unused or confusing.
-- Throwaway-adapter / hard-gains risk: Low: non-breaking Core-10 guidance adds no runtime adapters or compatibility shims.
-- What gets harder in Horizons 2-3 if taken now: If a redundant CLI command becomes widely depended on after 1.0.0 GA, deprecating it later requires a major version bump.
-- Condition that forces pivoting to the foundational refactor: Pivot to a pre-GA breaking CLI consolidation if the external multi-cycle trial shows agents repeatedly invoking wrong or conflicting commands.
+  1. Run Future B (full integrated Forward + Adaptive + Living Knowledge) across Cycles 3-5 on deepseek-harness to test HIST-001 and GDA-015.
+  2. Run Future A (stripped Core-10 + Brief + DSR v8 kernel) on ohmygame or a cold external repo as the live discriminating rival.
+  3. Synthesize observed longitudinal evidence to decide v1.1/v2.0 product focus before building any v2.0 cognitive-package machinery.
+- Fit with owner intent: Honors active owner commitments (integrated system + parallel Forward/Adaptive) while directly operationalizing GDA-006 competing futures.
+- Fit with the Product Definition: Tests whether the full portable continuity + Forward/Adaptive stack earns its upkeep over a lean Core-10 kernel on real external code.
+- Verified codebase prerequisites and risks: v1.0.0 GA is shipped and tagged at 6c0fe8f with DSR v8 polish (cf2500c), Core-10 CLI guide, and 8 active/revised lessons.
+- Why it wins: Wins over immediately stripping to Future A (which would abandon ratified commitments untested) and over jumping to Future C (speculative v2.0 machinery).
+- Throwaway-adapter / hard-gains risk: Low: freezes internal tooling during the external trial so zero speculative abstractions are added.
+- What gets harder in Horizons 2-3 if taken now: If Future B proves too heavy on small repos, quarantining advanced commands into an optional profile in v1.1/v2.0 remains straightforward.
+- Condition that forces pivoting to the foundational refactor: Pivot to Future A (Zero-Friction Core-10 Kernel) if 3-5 uncoached external cycles show Future B adds ceremony without beating Core-10 + Brief + DSR v8.
 
-**Not selected: pre-ga-cli-consolidation-first**
+**Not selected: future-a-zero-friction-kernel-immediately**
 
 - Steps:
-  1. Audit all 56 CLI commands and deprecate or merge overlapping diagnostic commands before running external trials.
-  2. Re-run internal regression tests and then execute external uncoached multi-cycle trials on the trimmed CLI.
-- Fit with owner intent: Partially serves usability intent by shrinking the 56-command surface, but risks premature optimization before external multi-cycle evidence.
-- Fit with the Product Definition: Preserves the single-entrypoint model while aggressively pruning niche CLI subcommands before 1.0.0 GA.
-- Verified codebase prerequisites and risks: Requires auditing all 56 CLI commands, updating internal skills/tests, and maintaining temporary deprecation aliases.
-- Why it lost: Loses to external-construction-then-surface-diet-to-ga because pruning before external observation risks removing useful commands while missing real onboarding friction.
-- Throwaway-adapter / hard-gains risk: Medium: deprecation aliases for removed commands would introduce temporary adapter maintenance.
-- What gets harder in Horizons 2-3 if taken now: Reversing a premature command removal or re-teaching skills after churn wastes a release cycle.
-- Condition that forces pivoting to the foundational refactor: Adopt this trajectory only if external trial logs show command-selection confusion is the primary failure mode.
+  1. Quarantine the 46 specialized CLI commands and heavy Forward/Adaptive machinery behind an optional advanced profile immediately in v1.1.
+  2. Optimize exclusively for 5-minute cold-start Core-10 + Brief + DSR v8 adoption across external coding agents.
+- Fit with owner intent: Maximizes GDA-014 adoption economy but soft-demotes ratified integrated-system and parallel Forward/Adaptive commitments before multi-cycle external testing.
+- Fit with the Product Definition: Narrows Sensemaking to a lightweight continuity kernel without testing whether full Adaptive/Forward orchestration pays off at Cycles 3-5.
+- Verified codebase prerequisites and risks: Core-10 guide and lightweight continuity-reconcile-check are already live on main (cf2500c).
+- Why it lost: Loses to future-b-partner-tested-against-future-a-kernel because running Future A as the live rival inside GDA-006 tests both theses without premature retreat.
+- Throwaway-adapter / hard-gains risk: Medium: quarantining 46 commands requires profile/CLI migration notices.
+- What gets harder in Horizons 2-3 if taken now: Re-introducing integrated Forward/Adaptive workflows after publicly demoting them would fracture product identity.
+- Condition that forces pivoting to the foundational refactor: Adopt this trajectory only if the GDA-006 external trial falsifies Future B across 3-5 cycles.
 
 ### The #1 recommendation right now
 
-- **Recommendation:** Execute the unified Pre-1.0 Surface Diet (SKILL.md density and M4 entrypoint profile decision) and advance GDA-006/GDA-014/GDA-015 toward owner-authorized 1.0.0 GA qualification following the successful 2-cycle uncoached external trial (Lesson 14) and PR \#1499 fix, while keeping GDA-012 gated on human author access.
-- **Why it serves owner intent:** Directly aligns Adaptive Selection with Stage 5 (stage:dd004e6097dc814dcc6686ca) by advancing GDA-006, GDA-014, GDA-015, SKILL.md density, and the M4 entrypoint profile decision toward 1.0.0 GA.
-- **How it advances the Product Definition:** Preserves the single-entrypoint portable design while finishing the non-breaking Pre-1.0 Surface Diet informed by real external trial evidence.
-- **What the codebase requires first, and the risks:** PRs \#1494-\#1499 are merged on main (4ea181c): DSR v7, Core-10 CLI guide, Lesson 14 (2-cycle external trial), and lightweight continuity-init reconciliation fix are all verified.
-- **Why it beats the other paths:** Wins over premature breaking CLI pruning and over repeating internal-only probes by converting observed external trial findings into a focused Pre-1.0 Surface Diet and GA qualification.
-- **What would change this recommendation:** Reconsider when the Pre-1.0 Surface Diet or a further external multi-cycle trial surfaces new adoption friction, or when the owner sets 1.0.0 GA release criteria.
+- **Recommendation:** Execute the v1.1 GDA-006 discriminating external trial: run Future B (full integrated Forward + Adaptive + Living Knowledge on deepseek-harness Cycles 3-5, advancing HIST-001 and GDA-015) against Future A (stripped Core-10 + Brief + DSR v8 kernel on ohmygame or a cold external repo), while keeping Future C deferred to v2.0 and GDA-012 blocked on human author access.
+- **Why it serves owner intent:** Directly launches v1.1 under GDA-006 (TR-032) while honoring ratified integrated-system and parallel Forward/Adaptive commitments.
+- **How it advances the Product Definition:** Discriminates on real external code whether the full integrated stack (Future B) earns its upkeep over a lean Core-10 kernel (Future A).
+- **What the codebase requires first, and the risks:** v1.0.0 GA is shipped and tagged at 6c0fe8f, DSR v8 polish is merged at cf2500c, and Living Knowledge is compressed to 8 active/revised lessons.
+- **Why it beats the other paths:** Wins over further internal-only tooling polish by testing both rival product futures on real multi-cycle external repositories.
+- **What would change this recommendation:** Reconsider when Cycles 3-5 external trial results show Future B adding ceremony without beating Future A, or when the owner ratifies a v1.1/v2.0 product-identity shift.
 
 Approve it, or redirect by choosing any path in section 2.
 
-<sub>Traceable record: `adaptive:63966f741cc0bf3f9ea8f6aa` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:6866728d3d065ceb1c90c918` (identity only; read the text above).</sub>
 
 ## 4. Independent critic objections and owner choice points
 
@@ -427,7 +427,7 @@ Approve it, or redirect by choosing any path in section 2.
 - Stage 2 - Product Definition: Delegated working direction and isolated Auteur prototype. No comparative benefit, release or human acceptance established.
 - Stage 3 - Product Design: Design conception and mechanical entry-check alignment only; fresh-agent continuation benefit over ordinary notes remains to be evaluated in P1 \#15.
 - Stage 4 - Product Architecture: Implemented mechanical architecture and read-only checks only; long-horizon maintenance economy remains to be evaluated in P1 \#14-\#15.
-- Stage 5 - Development Roadmap: Delegated sequencing plan only; no human author preference on GDA-012, uncoached Cycle 3 fulfillment, or owner release authorization is established.
+- Stage 5 - Development Roadmap: Delegated v1.1 sequencing plan only; does not establish longitudinal superiority of Future B over Future A, GDA-015 cumulative agency fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.
 
 ### Decisions you can make
 
@@ -461,31 +461,31 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **Selected: carry out construction or verification work (target: construction)**
 
-- **Selection:** Execute the unified Pre-1.0 Surface Diet (SKILL.md density and M4 entrypoint profile decision) and advance GDA-006/GDA-014/GDA-015 toward owner-authorized 1.0.0 GA qualification following the successful 2-cycle uncoached external trial (Lesson 14) and PR \#1499 fix, while keeping GDA-012 gated on human author access.
+- **Selection:** Execute the v1.1 GDA-006 discriminating external trial: run Future B (full integrated Forward + Adaptive + Living Knowledge on deepseek-harness Cycles 3-5, advancing HIST-001 and GDA-015) against Future A (stripped Core-10 + Brief + DSR v8 kernel on ohmygame or a cold external repo), while keeping Future C deferred to v2.0 and GDA-012 blocked on human author access.
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Compounding - recent cycles build toward product completion.
-- Evidence: PRs \#1494-\#1499 compounded cleanly on main (4ea181c): DSR v7 (-58% SKILL.md), Core-10 CLI guide, and lightweight continuity-init reconciliation fix all passed full CI.
-- Evidence: Uncoached 2-cycle external trial on deepseek-harness (Lesson 14) proved cold-start Cycle 1 -\> Cycle 2 handoff and DSR v7 Generative Unlocks in real external code.
+- Evidence: v1.0.0 GA shipped and tagged at 6c0fe8f (PR \#1505, 11/11 CI checks passed) with DSR v8 polish merged at cf2500c (PR \#1506).
+- Evidence: Independent DSR v7 Post-1.0 Competing Futures review (6e207d0e86dea3171e3f28e1f804df71) framed 3 distinct post-1.0 futures and recommended Future B tested against Future A.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): All CI checks pass on main (4ea181c); semantic continuity-status reports overall\_clean: true across brief, reconciliation, 14 lessons, and 7 subsystem artifacts.
-- Real user, beneficiary or external-evaluator outcome data: Four uncoached external trial runs (2 single-cycle cold-start trials + 2-cycle construction trial on deepseek-harness) verified external adoption and multi-cycle handoff; GDA-012 human author receiving and GDA-006/GDA-015 longitudinal agency remain open.
+- Code and unit-test verification (not outcome evidence): All CI checks pass on main (cf2500c); semantic continuity-status reports overall\_clean: true and compression\_advised: false.
+- Real user, beneficiary or external-evaluator outcome data: Four uncoached external trial runs (2 cold-start + 2-cycle construction on deepseek-harness) completed pre-1.0; Cycles 3-5 discriminating Future B vs. Future A are next.
 - Real outcome observations recorded: 4.
 
 **3. Upstream assumption and reconsider_when audit**
 
-- `stage:dd004e6097dc814dcc6686ca` (upstream assumption): **held** - v1.0.0-rc.5 is tagged at a3cbbd2 with overall\_clean: true; external multi-cycle construction plus a non-breaking Core-10 CLI guide is the next warranted GA move.
-- `stage:11c85485d166897a789baeb2` (upstream assumption): **held** - Reconciled post-v1.0.0-rc.5 at 4ea181c: unified 3-surface continuity, DSR v7 (PRs \#1494-\#1496), Core-10 CLI guide (PR \#1497), uncoached 2-cycle external trial (Lesson 14), and lightweight continuity-init reconciliation fix (PR \#1499) are all live on main.
-- `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **held** - Reconciled post-v1.0.0-rc.5 at 4ea181c: unified 3-surface continuity, DSR v7 (PRs \#1494-\#1496), Core-10 CLI guide (PR \#1497), uncoached 2-cycle external trial (Lesson 14), and lightweight continuity-init reconciliation fix (PR \#1499) are all live on main.
+- `stage:39ffa7a0633bc1b147eaf195` (upstream assumption): **held** - v1.0.0 GA shipped at 6c0fe8f; v1.1 launches GDA-006 Future B vs. Future A discriminating external trial.
+- `stage:11c85485d166897a789baeb2` (upstream assumption): **held** - Reconciled post-v1.0.0 GA at 6c0fe8f / cf2500c: v1.0.0 GA shipped (PR \#1505), DSR v8 polish merged (PR \#1506), Living Knowledge compressed to 8 active/revised lessons (PR \#1503), and v1.1 launches GDA-006 Future B vs. Future A discriminating external trial.
+- `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **held** - Reconciled post-v1.0.0 GA at 6c0fe8f / cf2500c: v1.0.0 GA shipped (PR \#1505), DSR v8 polish merged (PR \#1506), Living Knowledge compressed to 8 active/revised lessons (PR \#1503), and v1.1 launches GDA-006 Future B vs. Future A discriminating external trial.
 - `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both successors extended prior work. Independent author benefit remains unverified.
-- `stage:be42eab97e13a3f2c71a8dc3` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
-- `stage:3cdef90bf82f6c1ca840f876` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
-- `stage:cc17c0730c2d3dd01b87d938` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
-- `stage:232a900c9e6ded479f359253` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
-- `stage:b6ed83fd88e4fb064be751b0` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
+- `stage:2df57c812af3d049c10f6188` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
+- `stage:f92b5a5ad574140c5fd62b4c` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
+- `stage:43c7f287b25d15acfd84436a` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
+- `stage:07c79a3ee09ec7cec11710e7` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
+- `stage:b70f760b99df18beadfa0ec3` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
 - `stage:94693ba49330f1078fbe389f` (revisit trigger): **held** - Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.
 - `stage:7dbe3e618ef11f092eed442d` (revisit trigger): **unverified** - The CLI was available. Its relative cost on small targets remains unknown.
 - `stage:d0698bff1071514138e912e9` (revisit trigger): **held** - Separate experimental checkouts do not establish a requirement for separate stage stores.
@@ -498,20 +498,20 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> construction** - Complete the Pre-1.0 Surface Diet (SKILL.md density + M4 entrypoint profile decision) and prepare the 1.0.0 GA qualification dossier.
-  - Fit with owner intent: Aligns directly with Stage 5 (stage:dd004e6097dc814dcc6686ca) and closes the remaining pre-GA surface ergonomics gaps.
-  - Fit with the Product Definition: Keeps the single-entrypoint portable model lean without breaking existing CLI commands.
-  - Verified codebase prerequisites and risks: External 2-cycle trial (Lesson 14) and PR \#1499 lightweight continuity-init fix are complete on main (4ea181c).
-  - Why it wins: Wins over immediate breaking CLI consolidation by preserving backward compatibility while fixing verified onboarding/surface friction.
-- **Alternative 2: return-upstream -> product-architecture** - Reopen product-architecture for a breaking 56-command CLI pruning pass before 1.0.0 GA.
-  - Fit with owner intent: Targets CLI minimalism but adds pre-GA churn not yet justified by external trial failures.
-  - Fit with the Product Definition: Preserves the single-entrypoint model while deprecating niche subcommands.
-  - Verified codebase prerequisites and risks: Requires auditing all 56 commands and maintaining deprecation aliases across skills and tests.
-  - Why it lost: Loses to the non-breaking Pre-1.0 Surface Diet because external trials succeeded with the Core-10 guide and only hit continuity-init reconciliation noise (fixed in PR \#1499).
+- **#1 selected: execute -> construction** - Run the v1.1 GDA-006 discriminating external trial (Future B full integrated loop on deepseek-harness Cycles 3-5 vs. Future A Core-10 kernel on ohmygame or a cold repo).
+  - Fit with owner intent: Directly tests ratified integrated-system and Adaptive commitments on real external multi-cycle code.
+  - Fit with the Product Definition: Produces empirical discrimination between Future B and Future A without speculative internal tooling.
+  - Verified codebase prerequisites and risks: v1.0.0 GA (6c0fe8f), DSR v8 (cf2500c), and GDA-006 in\_progress (TR-032) are all in place.
+  - Why it wins: Wins over premature stripping to Future A or speculative v2.0 cognitive-package work (Future C).
+- **Alternative 2: return-upstream -> product-definition** - Reopen product-definition immediately to strip Sensemaking down to Future A (Zero-Friction Core-10 Kernel) before testing Future B across Cycles 3-5.
+  - Fit with owner intent: Optimizes for cold-start economy but retreats from ratified integrated-system commitments without multi-cycle evidence.
+  - Fit with the Product Definition: Demotes Forward/Adaptive orchestration to an optional advanced pack.
+  - Verified codebase prerequisites and risks: Core-10 guide and lightweight continuity-reconcile-check are already live on main.
+  - Why it lost: Loses because running Future A as the live rival inside GDA-006 tests both theses honestly without premature retreat.
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: Pre-1.0 Surface Diet or pre-GA qualification surfaces a breaking skill/CLI contract regression or unresolved external adoption blocker.
-- Then: Pause 1.0.0 GA release preparation, fix the concrete blocker with regression tests, and re-verify before requesting owner 1.0.0 GA authorization.
+- Stop when: Cycles 3-5 external trial shows Future B adding maintenance ceremony without outperforming Future A (Core-10 + Brief + DSR v8) on origination or decision quality.
+- Then: Reopen product-definition with empirical GDA-006 evidence and propose pivoting v1.1/v2.0 to Future A for owner ratification.
 
-<sub>Traceable record: `adaptive:63966f741cc0bf3f9ea8f6aa` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:6866728d3d065ceb1c90c918` (identity only; read the text above).</sub>
