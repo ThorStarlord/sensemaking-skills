@@ -9,9 +9,9 @@ Working assessment. No new authority.
 
 **Previously expected.** PR #1504 completed Pre-1.0.0 GA release-contract support, GDA-007 evaluated, CHANGELOG [Unreleased], and continuity sync at 86f9c3a.
 
-**Evidence and limits.** Owner authorized cutting v1.0.0 GA; pyproject.toml (1.0.0, Production/Stable), release-v1.0.yaml (1.0.0, ready, reduced), and CHANGELOG.md ([1.0.0] - 2026-12-26) are synchronized.
+**Evidence and limits.** Owner authorized cutting v1.0.0 GA; pyproject.toml (1.0.0, Production/Stable), release-v1.0.yaml (1.0.0, ready, reduced), docs/FAQ.md, and CHANGELOG.md ([1.0.0] - 2026-12-26) are synchronized.
 
-**What changed and why.** Bumped pyproject.toml and release-v1.0.yaml to 1.0.0, dated CHANGELOG.md [1.0.0] - 2026-12-26, and refreshed docs/development-brief.md.
+**What changed and why.** Bumped pyproject.toml and release-v1.0.yaml to 1.0.0, dated CHANGELOG.md [1.0.0] - 2026-12-26, synced release-contract tests, and refreshed docs/development-brief.md.
 
 **Alternative and reopening condition.** Holding v1.0.0 GA for open-ended Level-4 research (GDA-006, GDA-012, GDA-015) was rejected per DSR v7 Pre-GA audit.
 
@@ -22,8 +22,10 @@ Working assessment. No new authority.
 ### Recheck before continuing
 
 - [CHANGELOG.md](../CHANGELOG.md) <!-- sha256 be1fe71b553e878137bb6c8a07ce95edb85cfa7c00eed7d44936265658732438 -->
+- [docs/FAQ.md](FAQ.md) <!-- sha256 6a43024c47bef68926364f407148848e1c2bf6462b953b8e9f69f38998f25841 -->
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:63966f741cc0bf3f9ea8f6aa` <!-- sha256 914edb6d8086643fa81ddde020428e1d2d7057987d8ae0ddd4bbca1cf7bec7f5 -->
 - [docs/developmental-history.md](developmental-history.md) <!-- sha256 89ed6d75817fbd6a5b27aaae87bb7910973adcf8d55009f208b564779e44125b -->
+- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 1181e446bf016e37fab14231e31f799b702cb2ea539cbba8908243410fd65849 -->
 - [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 95589ffdcb887ce9ddf4200ba75b63b8046e85c108ee16c90ea7bf318edd2353 -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:dd004e6097dc814dcc6686ca` <!-- sha256 4d1694e38f9cc2ab8ef98b225fe2956b8ed2812bb1d791c2b088166d07e228d2 -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
