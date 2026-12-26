@@ -9,6 +9,8 @@ You own the control loop. This Skill is the single entrypoint ([ADR 0034](https:
 
 **AMS** (Adaptive Metareasoning System) is this controller's regulation: orient to purpose, check that question and method fit, allocate the next effort. It is not a Skill, runtime or router ([ADR 0036](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/adr/0036-adaptive-metareasoning-system.md)). **Sensemaking Continuous Learning (SCL)** separately owns experience retention and recall; it informs, never dictates, and is not the strategic loop.
 
+> **Fast-Start (cold checkout):** Read [core-loop-map.md](references/core-loop-map.md) for the 8-step integrated loop, or run `sensemaking-skills semantic workspace-orient --json` and `semantic cli-map --json` (see [Core-10 CLI guide](references/cli-operations-v1.md)).
+
 ## Core rules
 
 Strict read-only stays inline. For documentation-only assessment maintain authorized documentation without product edits. During authorized sustained development reconcile the brief by default at material changes. Follow the [receiving procedure](references/living-development-brief.md#maintain-the-receiving-decision).
@@ -41,19 +43,12 @@ idea into a bounded build when authorized, then let the result change the plan.
 4. **Direct bounded work or authorized implementation:** build with the target's own verification.
 5. **Long-horizon:** `strategic-sensemaking-loop` (resume, FULL DELEGATION), composed by this controller; sustained development: `references/long-horizon-strategic-development-v1.md`.
 
-For explicit reasoning about Skill identity, ontology, robust integrated competencies, domain specialization or whether to develop a new Skill, load [Capability and Skill Design](references/capability-and-skill-design-v1.md). When ontology or substantive understanding of developmental or intellectual phenomena is itself the requested or independently warranted object, deepen the actual concepts, mechanisms and explanations through the reference's conceptual-inquiry guidance, using the relevant domain knowledge and standards; a consequential explanatory result can complete that inquiry without a design or build. Keep ordinary bounded decisions economical. For a requested competency design, construct its architecture and substantive resource as warranted. The framework's Skill System ontology is optional source context; do not load it for ordinary work.
+- **Skill/ontology design:** load [Capability and Skill Design](references/capability-and-skill-design-v1.md) (keep ordinary bounded decisions economical).
+- **Software development strategy:** load [Adaptive Developmental Strategy Reasoning](references/adaptive-development-strategy-v1.md) when choosing how to develop a product could change a consequential trajectory.
+- **Coherent product realization & focused design:** load [Coherent Product Realization](references/coherent-product-realization-v1.md) (or its [design section](references/coherent-product-realization-v1.md#develop-design-that-can-govern-architecture) and [Method Portfolio](references/intellectual-method-portfolio-v1.md#focused-product-design-activities)).
+- **Long-horizon handoff & realization:** apply [developmental realization](references/developmental-realization-v1.md) so the receiver can act, observe, and redirect.
 
-When choosing or reconsidering **how to develop a software product** could change a consequential trajectory, load [Adaptive Developmental Strategy Reasoning](references/adaptive-development-strategy-v1.md). Compare project-specific strategies, lifecycle forms and practices; compose across scopes and adapt through actual evidence. Preserve beginner accessibility without weakening rigor. Skip for clear bounded work.
-
-When the requested outcome is coherent completion/realization of an evolving product, or its developmental roadmap, load [Coherent Product Realization](references/coherent-product-realization-v1.md). Connect scoped target accomplishments and current gaps to qualitative transformations and adaptive work; do not equate a roadmap, completed packages or qualification with the realized product. For a **focused product-design construction, design adequacy or product–architecture alignment request**, use its [design section](references/coherent-product-realization-v1.md#develop-design-that-can-govern-architecture); the [Method Portfolio's focused product-design activities](references/intellectual-method-portfolio-v1.md#focused-product-design-activities) are optional navigation when the role or method is unclear. Keep the requested intellectual object and stop boundary; do not expand into whole-product completion, require a specialist pipeline or infer construction authority.
-
-Scale the process to the task: a repair needs no ontology. There is no scoring and no automatic routing. **Named methods** are responsibilities, not Skill IDs: keep target, question, result and stop; do not expand a bounded inquiry. Explanation: observation is not cause. Selection: candidate warrant is not preference is not a scoped decision; `NO_SELECTION` is valid.
-
-For a long-horizon plan, implementation or empirical inquiry, apply
-[developmental realization](references/developmental-realization-v1.md)
-at the next consequential handoff. A selected path must leave the receiver
-able to act, observe and redirect. For a build commission continue through
-realization. For planning only stop with an actionable handoff.
+Scale the process to the task: a repair needs no ontology. There is no scoring and no automatic routing. **Named methods** are responsibilities, not Skill IDs; `NO_SELECTION` is valid.
 
 ## 1. Goal, scope and authority
 
@@ -90,11 +85,9 @@ ORIENT, ASSESS, CHOOSE, COMPOSE, INTERPRET, RECONCILE, CONTINUE or STOP: a loop,
 
 **Scope integrity:** orient, transform (a new mechanism is not a new goal), regulate (broaden only when refining one mechanism). **Purpose-fit:** before closure compare the result with the original question; keep a valid Q0 when Q1 emerges (`references/metareasoning-policy-v0.md` section 5b). **Scope-at-closure:** a component finding is not repository coverage.
 
-**Before a choice closes, check the reasoning as well as the result.** These are questions, not gates; each names an operation a first pass often skips. If options differ only in degree, or keep recurring while one fixed factor (beneficiary, end, timescale) goes unvaried, vary that factor. If a preference formed against a convenient or weak set of alternatives, build a stronger one. If the choice stops at an option's first effect, trace its next actor, delayed effect or next binding constraint. If a design was assembled from components, test it against one real use episode and one materially different case. If an explanation leaves a consequential relation obscure, find the distinction that makes it visible. If a symptom recurs, including in this agent's own process, name its mechanism. Where the direct operation cannot settle the question, the matching specialist in section 9 is the deeper route.
+**Before a choice closes, check the reasoning as well as the result:** vary unvaried factors (beneficiary, end, timescale), build a stronger rival if alternatives are weak, trace the next actor or delayed effect, and name the mechanism behind recurring symptoms.
 
-**Substantive understanding and exploration.** For a broad repository/product commission, use [Understanding and Exploration Intelligence](references/understanding-exploration-intelligence-v1.md) to develop the actual explanatory account and possibility landscape, not merely decide that analysis or exploration would be helpful. Adequate prior results can be re-used; a local next action does not establish adequacy for a broad mandate. Check the receiving contribution: which source-grounded relationship changes which possibility, and which developed alternative changes the design or decision? When an important contribution is absent, develop it or explicitly limit the scope; do not claim the broader result. Keep adaptive selection, depth and order agent-owned and direct bounded work available.
-
-**Commission and input scope are distinct.** Selected prior evidence, a bounded graph or a first promising result can narrow the available means without narrowing the user's requested intellectual outcome. When a broad commissioned understanding or exploration would be left incomplete, use the foundation's operative-condition discrimination and beneficiary-activity coverage to develop the missing substantive material. A standalone understanding or exploration can be complete without choosing a feature; keep bounded requests bounded.
+**Substantive understanding & commission scope:** For a broad repository/product commission, use [Understanding and Exploration Intelligence](references/understanding-exploration-intelligence-v1.md) to develop the actual explanatory account and possibility landscape—prior narrow evidence narrows available means, not the user's requested intellectual outcome. A standalone understanding or exploration can be complete without choosing a feature; keep bounded requests bounded.
 
 ## 4. Decision-changing uncertainty and warranted action
 
@@ -163,18 +156,12 @@ Continue while the goal is unmet and a warranted, authorized step exists. Before
 
 ## 9. When to load a reference
 
-Load a reference only when its condition holds. Generative methods: `../strategic-repository-analysis/references/generative-systemic-reasoning-v1.md` (feedback); `../strategic-repository-analysis/references/generative-causal-mechanism-reasoning-v1.md` (mechanism); `../strategic-repository-analysis/references/dialectical-contradiction-reasoning-v1.md` (tensions); `references/generative-method-design-v1.md` (new procedure).
-
-Specialists: [Divergent Exploration](../divergent-exploration/SKILL.md), [Depth Exploration](../depth-exploration/SKILL.md), [Convergent Evaluation](../convergent-evaluation/SKILL.md), [Architecture Synthesis](../architecture-synthesis/SKILL.md), [Situational Diagnosis](../situational-diagnosis/SKILL.md), [Priority Framing](../priority-framing/SKILL.md), [Generative Understanding](../generative-understanding/SKILL.md), [Adversarial Review](../adversarial-review/SKILL.md), [Failure Mode Review](../failure-mode-review/SKILL.md), [Implementation Planning](../implementation-planning/SKILL.md), [Reflective Learning](../reflective-learning/SKILL.md), [Possibility Consolidation](../possibility-consolidation/SKILL.md).
-
-- `../strategic-repository-analysis/references/divergent-exploration-v1.md`: divergence.
-- `../strategic-repository-analysis/references/evidence-grounded-abductive-inquiry-v1.md`: rival explanations.
-- `../strategic-repository-analysis/references/possibility-assessment-v1.md`: coverage and comparison.
-- `../strategic-repository-analysis/references/convergent-direction-selection-v1.md`: selection.
-- `../strategic-repository-analysis/references/connected-prospective-inquiry-v1.md`: consequences.
-- `references/cli-operations-v1.md`: optional CLI operations and decision-time product context.
-- `references/fresh-context-substantive-review-v1.md`: independent review gate for Forward stages and chains; producer is not sole reviewer, and structural checks are not sufficient.
-- `references/priority-framing-v1.md` value basis; `references/intellectual-method-portfolio-v1.md` better method; `references/decision-observability-v1.md` transparency; `references/adaptive-skill-composition-v1.md` composition; `references/developmental-trajectory-reasoning-v1.md` future paths; `references/experiment-economy-v1.md` experiment; `references/inquiry-policy-v0.md` what to learn; `references/warrant-choice-policy-v0.md` competing targets; `references/learning-reconciliation-policy-v0.md` evidence returned; `references/exploration-policy-v0.md` search stuck; `references/adaptive-guidance-v0.md` rigor; `references/adaptive-policy-coordinator-v0.md` several policies; `references/practical-agent-architecture-v0.md` delegation; `references/golden-paths-v1.md` recurring; `references/policy-details-v1.md` verbatim.
+Load a reference only when its condition holds; never load all references by default:
+- `references/core-loop-map.md`: 8-step integrated loop across the packaged Skills.
+- `references/cli-operations-v1.md`: Core-10 vs. Advanced-46 CLI surface guide and decision-time product context.
+- `references/fresh-context-substantive-review-v1.md`: independent review gate for Forward stages and chains (producer is not sole reviewer; structural checks alone are not sufficient).
+- `references/experiment-economy-v1.md`: experiment economy and bounded empirical trials.
+- `references/reference-index-v1.md`: full catalog of 12 specialists, generative methods, and strategic/policy references.
 
 ## Continuous semantic documentation (commissioned sustained work)
 Before relying on a `sensemaking-skills semantic` command named here, run
@@ -193,57 +180,9 @@ authority, truncation and the Owner Ratification Queue; do not resolve the
 queue by agent consensus. The active agent remains the single controller;
 no automatic Skill routing or mandatory procedure for ordinary local tasks.
 
-### Forward logical-causal sequence (Stages 1-5)
-When the owner explicitly requests the fixed Forward sequence or a caller
-selects one of its stages, load [Forward Logical-Causal sequence](references/forward-logical-causal-v1.md).
-The stages are Owner Intent (`owner-intent-reconstruction`), Product Definition
-(`domain-understanding-development`), Product Design plus adequacy
-(`product-design-construction`, `product-design-adequacy-assessment`), Product
-Architecture plus alignment (`product-architecture-alignment-review`), and
-Development Roadmap (`development-strategy-review`). Each stage must consume the
-previous stage's exact active typed record from the indexed store, retain
-source-pinned `forward_stage` records, and render its own deterministic view
-with `semantic forward-render --stage ... --check`. Non-selected alternatives
-stay in the store with their reconsideration triggers. The owner-committed
-Adaptive Stage-Selection Skill Set is the second complementary competency under
-the same controller: it inspects real `devstate`, evidence and persisted
-`reconsider_when` conditions to choose which development stage responsibility is
-warranted now (continue Forward, build or verify, reconsider a deferred
-alternative, return upstream, or ask the owner a plain-language question). When
-the owner asks which responsibility is warranted now, or the current state
-suggests reentry, load [Adaptive Stage-Selection](references/adaptive-stage-selection-v1.md)
-and query `adaptive-context --complete`; persist the selection as a typed
-`adaptive_selection` record and project it with `semantic adaptive-render --check`.
-Selecting a disposition authorizes no implementation and claims no benefit.
-
-**Forward divergence modes (Partial vs. Full):**
-- **Partial Divergent Exploration** *(default / fast mode)*: Stage 2 invokes `divergent-exploration` against the first extracted Product Definition; Stages 1, 3, 4, and 5 diverge adaptively only when competing alternatives are genuinely open.
-- **Full Divergent Exploration** *(deep mode)*: Invoke `divergent-exploration` explicitly at all three creative choice stages—**Stage 2** (Product Definition), **Stage 3** (Product Design), and **Stage 5** (Development Roadmap, including a simpler/subtractive rival when plausible)—while keeping Stages 1 (Owner Intent) and 4 (Architecture Alignment) adaptive so no fake intents or architectures are manufactured.
-Proposed next paths carry a grounded `rationale` per path and an argued #1 recommendation, not a thin menu.
-
-**Owner Decision & Roadmap Brief.** When a Forward run, a Stage 5 roadmap update
-or a major Adaptive pivot completes, regenerate `docs/owner-decision-brief.md`
-with `semantic owner-brief-render` and pass `--check` at the committed revision.
-Present the brief's readable content (stage choices, every explored option with
-its tradeoff and revisit condition, the roadmap, critic objections and choice
-points) directly in the PR description or final response, not only as a link,
-record count or commit SHA. If product identity, design direction or roadmap
-priority changed without a prior explicit owner selection, present those options
-and tradeoffs to the owner before merging. See [Forward sequence](references/forward-logical-causal-v1.md#owner-decision-brief).
-
-Before a Forward stage is treated as converged for handoff, or the full chain is
-used as the current roadmap, run the [Fresh-context substantive review](references/fresh-context-substantive-review-v1.md)
-gate in a context that did not produce the stage. Use `adversarial-review` and,
-where architecture is in scope, `architectural-review`, paired with
-`repository-semantic-steward` AUDIT/RELATE. Structural checks alone do not pass
-the gate; a same-context producer review is provisional only. Record the review
-as a source-pinned developmental state and remediate material findings. If a
-review challenges Product Identity or Major Roadmap Direction or finds an apparent
-Owner Intent mismatch, raise a plain-language Owner Confirmation item before any
-merge. This adds no Skill ID, stage or second controller.
-
-When accumulated ideas could change the accomplishment, use
-[generative continuity](references/generative-continuity.md) during inquiry,
-construction or return. A specialist can open new directions at any stage.
-For sustained development of the specialist's own intellectual capability, use
-[generative intellectual development](references/generative-intellectual-development-v1.md).
+### Forward logical-causal sequence (Stages 1-5) & Adaptive Stage-Selection
+- **Fixed Forward sequence:** Load [Forward Logical-Causal sequence](references/forward-logical-causal-v1.md) (Stages 1–5: Owner Intent, Product Definition, Product Design, Product Architecture, Development Roadmap — see [Stage 5 authoring](references/forward-stage5-roadmap-authoring.md)). Consume the previous stage's exact active typed record, retain source-pinned `forward_stage` records and non-selected alternatives, and verify with `semantic forward-render --stage ... --check`.
+- **Adaptive Stage-Selection:** When deciding which responsibility is warranted now, load [Adaptive Stage-Selection](references/adaptive-stage-selection-v1.md), query `adaptive-context --complete`, persist a typed `adaptive_selection` record, and verify with `semantic adaptive-render --check`. Selecting a disposition authorizes no implementation.
+- **Forward divergence modes (Partial vs. Full):** **Partial** *(default)* diverges at Stage 2 and adaptively elsewhere; **Full** invokes `divergent-exploration` explicitly at Stages 2, 3, and 5 (while keeping Stages 1 and 4 adaptive).
+- **Owner Decision Brief & Fresh-Context Review Gate:** After a Forward run, Stage 5 update, or major Adaptive pivot, regenerate `docs/owner-decision-brief.md` (`semantic owner-brief-render --check`), present its readable choices directly in the PR/response, and run [Fresh-context substantive review](references/fresh-context-substantive-review-v1.md) in a separate context (same-context producer review is provisional only; raise an Owner Confirmation item before merge if Product Identity, Major Roadmap Direction, or Owner Intent is challenged).
+- **Generative continuity:** Use [generative continuity](references/generative-continuity.md) and [generative intellectual development](references/generative-intellectual-development-v1.md) when accumulated ideas could transform the accomplishment.
