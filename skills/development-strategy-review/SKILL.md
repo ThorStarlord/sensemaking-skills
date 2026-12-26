@@ -51,7 +51,7 @@ When the strategy or design is inadequate and evidence permits, **produce a usab
 
 Never load all reference files by default. Load only what the review object requires:
 - **Object-specific methods** (roadmap, architecture, capability-realization, **inner-to-outer return bridge**, closure): [focused-review-methods.md](references/focused-review-methods.md)
-- **Consequential 10-obligation broad review, Stage 5 roadmap contract, & handoffs:** [deep-review-guidance.md](references/deep-review-guidance.md)
+- **Consequential 10-obligation broad review, continuity & handoffs:** [deep-review-guidance.md](references/deep-review-guidance.md) *(Note: Forward Stage 5 roadmap authoring is uncoupled into [forward-stage5-roadmap-authoring.md](../using-sensemaking/references/forward-stage5-roadmap-authoring.md); this Skill is 100% pure review.)*
 - **Strategic/reflexive foundations:** [developmental-review-foundations.md](references/developmental-review-foundations.md)
 - **Rival strategy reconstruction:** [developmental-strategy-reconstruction.md](references/developmental-strategy-reconstruction.md)
 - **Advanced operations & generative reconstruction:** [strategic-review-operations.md](references/strategic-review-operations.md)
