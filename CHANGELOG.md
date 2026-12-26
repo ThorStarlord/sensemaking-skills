@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-26
 
 ### Added
 - **Development Strategy Review v7** — refactored `skills/development-strategy-review/SKILL.md` into a lean Fast-Path Core (-58% size, extracting deep guidance to `references/deep-review-guidance.md`), added optional read-only Pre-Review Evidence Sweep, Dialectical & Generative Mode, Memory-Aware Review, and Clean Role Separation uncoupling Forward Stage 5 authoring into `skills/using-sensemaking/references/forward-stage5-roadmap-authoring.md` (PRs #1494–#1496).
