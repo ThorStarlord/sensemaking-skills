@@ -67,13 +67,22 @@ def check_substantive_reconciliation(
     advisories: list[dict[str, str]] = []
 
     # 1. Check active Adaptive Selection & Forward Roadmap statements against register states
+    knowledge_dir = root / ".sensemaking" / "knowledge"
+    has_knowledge_packs = knowledge_dir.is_dir() and any(knowledge_dir.glob("*.json"))
     for label, path in (("adaptive-stage-selection", adaptive_path), ("development-roadmap", roadmap_path)):
         if not path.exists():
-            findings.append({
-                "kind": "missing_surface",
-                "surface": label,
-                "message": f"Expected continuity projection not found: {path.relative_to(root)}",
-            })
+            if has_knowledge_packs:
+                findings.append({
+                    "kind": "missing_surface",
+                    "surface": label,
+                    "message": f"Expected continuity projection not found: {path.relative_to(root)}",
+                })
+            else:
+                advisories.append({
+                    "kind": "optional_surface_absent",
+                    "surface": label,
+                    "message": f"Optional Forward/Adaptive projection not present on lightweight continuity-init repo: {path.relative_to(root)}",
+                })
             continue
         statement = _extract_first_statement(path)
         for rid in sorted(set(RESP_ID_RE.findall(statement))):
