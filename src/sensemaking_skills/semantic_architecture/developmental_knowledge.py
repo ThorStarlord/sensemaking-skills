@@ -237,6 +237,7 @@ def summarize_knowledge_lessons(knowledge_path: Path) -> dict[str, Any]:
         if status == "delayed_observation":
             delayed_observations.append(entry)
 
+    non_superseded_count = sum(v for k, v in counts_by_status.items() if k != "superseded")
     return {
         "code": "SEMANTIC_KNOWLEDGE_LESSONS_AUDITED",
         "path": str(knowledge_path),
@@ -244,7 +245,7 @@ def summarize_knowledge_lessons(knowledge_path: Path) -> dict[str, Any]:
         "counts_by_status": counts_by_status,
         "delayed_observations": delayed_observations,
         "lessons": lessons,
-        "compression_advised": len(lessons) >= 10,
+        "compression_advised": non_superseded_count >= 10,
         "action_authorized": False,
         "semantic_truth_established": False,
     }

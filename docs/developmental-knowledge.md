@@ -68,7 +68,7 @@ Update this file **only** when actual construction, review, or external use prod
 
 ## Lesson 5 — Steward supersession fails silently when drafting requires hand-building nested schemas
 
-- **Status:** `active`
+- **Status:** `superseded`
 - **Prior understanding:** continuity-prepare validation errors were treated as sufficient guidance for superseding Adaptive Selection.
 - **Observed surprise:** Across PR #1468 and PR #1474, hand-building nested diagnostics keys (verdict, move, intent_fit, guardrail) caused repeated retries and left stale P1 #11-#15 text inside an embedded brief.
 - **Causal explanation:** When superseding an active record is materially harder than updating a Markdown brief, agents skip supersession or clone stale inner fields.
@@ -76,6 +76,7 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** Pair every strict validator with a read-only draft generator that clones the current valid state.
 - **Open question:** Does adaptive-supersede-draft eliminate supersession retries in the next multi-cycle run?
 - **Related records:** GDA-002, GDA-003, adaptive:28de8d527068cf4d65281f8e
+- **Revision note:** Resolved by adaptive-supersede-draft (dogfooded in Lesson 3 and PR #1500); general principle preserved in Lesson 1 (GDA-007 compression cycle).
 
 ---
 
@@ -109,7 +110,7 @@ Update this file **only** when actual construction, review, or external use prod
 
 ## Lesson 8 — Install profiles (setup-skills --profile entrypoint) can silently drift behind the evolving core developmental loop
 
-- **Status:** `active`
+- **Status:** `superseded`
 - **Prior understanding:** Assumed --profile entrypoint only installed using-sensemaking or stayed aligned with the core developmental loop.
 - **Observed surprise:** Investigative audit of setup-skills (install-profiles.yaml) revealed that --profile entrypoint installs 31 repository-understanding Skills and omits all 5 Forward specialist Skills plus development-strategy-review, even though using-sensemaking/references/core-loop-map.md (installed by entrypoint) directs agents to use them.
 - **Causal explanation:** When new specialist Skills are added outside the original M3 distribution profile contract, entrypoint users receive a core-loop guide pointing to Skills that are not installed unless the profile boundary is explicitly documented or updated.
@@ -117,12 +118,13 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** Whenever a tool supports curated install profiles alongside an evolving core workflow, profile-drift audits should verify that every Skill referenced by the core loop is either installed or explicitly marked as requiring the full profile.
 - **Open question:** For M4 (when entrypoint is reconsidered as the default install profile), should entrypoint expand to include the 5 Forward specialists and development-strategy-review?
 - **Related records:** GDA-014, GDA-007
+- **Revision note:** Resolved by PR #1502 (842ff23) expanding --profile entrypoint from 31 to 37 Skills (+5 Forward specialists + development-strategy-review); seam-drift law preserved in Lesson 11 (GDA-007 compression cycle).
 
 ---
 
 ## Lesson 9 — Steward knowledge-audit surfaces multi-PR source drift honestly, while cli-map needs live help summaries to make 56 commands self-describing
 
-- **Status:** `active`
+- **Status:** `superseded`
 - **Prior understanding:** Assumed cli-map tier grouping alone was sufficient for navigating Steward and specialized commands like knowledge-audit.
 - **Observed surprise:** Running semantic knowledge-audit across a live 10-commit span (320d83b -> f6f73e1) cleanly returned SEMANTIC_KNOWLEDGE_SOURCE_AUDIT with 100 affected records (truncated: true) and 6 explicit limits without overclaiming semantic truth, while cli-map previously listed all 56 commands as bare names.
 - **Causal explanation:** Grouping 56 commands into 3 tiers reduces surface sprawl, but bare command names still force fresh agents to probe --help on unfamiliar commands (like knowledge-audit's --indexed-ref/--current-ref contract).
@@ -130,12 +132,13 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** CLI discovery maps should pull live short help text directly from the command registry so tiers and descriptions stay automatically synchronized.
 - **Open question:** When docs/developmental-knowledge.md reaches 10 lessons (one lesson away), does compression preserve causal sharpness across Lessons 1-10 (Lesson 7 delayed observation)?
 - **Related records:** GDA-007, GDA-010, GDA-014
+- **Revision note:** Subsystem-local finding preserved in docs/subsystems/knowledge-audit.md, synthesized in Lesson 11, and superseded by PR #1497 Core-10 CLI guide (GDA-007 compression cycle).
 
 ---
 
 ## Lesson 10 — patch-rehearsal works safely on real Python signature diffs despite 30+ specialized flags
 
-- **Status:** `active`
+- **Status:** `superseded`
 - **Prior understanding:** Unclear whether semantic patch-rehearsal (which carries 30+ flags spanning Python call contracts, Godot scenes, and knowledge co-design) was usable on an ordinary Python PR diff without heavy setup.
 - **Observed surprise:** Running semantic patch-rehearsal on PR #1477's diff (f6f73e1 -> dcbd5ce) with --source-path, --source-symbol build_cli_surface_map, and --include-call-contract succeeded on the first try, returning SEMANTIC_PATCH_REHEARSAL with active_checkout_patch_applied=false, target_code_executed=false, and explicit_limits.
 - **Causal explanation:** Because patch-rehearsal isolates disposable patch application and defaults all optional analyses off unless explicitly requested, its large flag surface does not break simple focused rehearsals.
@@ -143,6 +146,7 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** Complex multi-domain CLI tools remain ergonomic for common cases when advanced domain flags (like Godot scene rehearsal) are strictly opt-in and the default invocation is safe and read-only.
 - **Open question:** Should patch-rehearsal's --help group its 30+ flags into Python, Knowledge Co-Design, and Godot Scene sections for faster scanning?
 - **Related records:** GDA-007, GDA-010
+- **Revision note:** Subsystem-local finding preserved in docs/subsystems/patch-rehearsal.md and synthesized in Lesson 11 (GDA-007 compression cycle).
 
 ---
 
@@ -161,7 +165,7 @@ Update this file **only** when actual construction, review, or external use prod
 
 ## Lesson 12 — Cross-cutting layers (Ontology and Continuous Construction) need seam-level coherence without schema bloat
 
-- **Status:** `active`
+- **Status:** `superseded`
 - **Prior understanding:** Unclear whether developmental-ontology-v1.md needed richer CLI schemas or whether docs/agents/build-loop.md had drifted behind PRs #1475-#1479.
 - **Observed surprise:** Seam audit of Ontology and Continuous Construction at 18bd723 showed developmental-ontology-v1.md (80 lines) stayed healthy and lightweight with all 4 knowledge standings wired, while docs/agents/build-loop.md omitted core-loop-map.md, cli-map, knowledge-lesson-audit, adaptive-supersede-draft, and Door 1/2 checks (synced in PR #1481).
 - **Causal explanation:** Cross-cutting layers drift at their seams when new outer-loop tools ship without updating the local build-loop guide, whereas forcing every epistemic concept into rigid CLI fields adds ceremony without improving judgment.
@@ -169,6 +173,7 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** Audit cross-cutting layers by checking seam alignment between living guides and live CLI contracts; keep conceptual ontologies light and update operational guides when outer-loop tools evolve.
 - **Open question:** With 10 active lessons (12 total), when the next active lesson arrives (11 active), which overlapping lessons should be compressed or superseded first?
 - **Related records:** GDA-007, GDA-010, GDA-014
+- **Revision note:** Seam-coherence principle absorbed into Lesson 11 and Lesson 2; obsolete open question retired (GDA-007 compression cycle).
 
 ---
 
@@ -180,19 +185,22 @@ Update this file **only** when actual construction, review, or external use prod
 - **Causal explanation:** using-sensemaking/SKILL.md is 249 lines (~30 KB) with dense inline links, and cli-operations-v1.md did not highlight zero-flag workspace-orient or cli-map for cold non-Python repositories.
 - **Product consequence & newly enabled possibility:** Pinpoints the exact two cold-start discoverability fixes needed for GDA-014: surface workspace-orient + cli-map in cli-operations-v1.md and note the read-only exception in SKILL.md Section 7. Also triggered our first real Living Knowledge compression (superseding Lesson 6).
 - **Transferable insight:** Adding a discoverability tool (like cli-map or core-loop-map.md) does not help uncoached agents unless it is surfaced inside the exact reference files they actually open on cold start.
-- **Open question:** Should ontology-first-entry-v1.md also name semantic workspace-orient --repo <path> --json directly alongside workspace-query?
+- **Open question:** Does the next uncoached external cold-start trial naturally discover workspace-orient and Core-10 on the first pass?
 - **Related records:** GDA-014, GDA-007, GDA-010
 - **Revision note:** Re-test #2 on ohmygame (ee6753bc, PR #1487): PR #1486 eliminated Section 7 receipt-vs-read-only confusion and the uncoached agent successfully ran semantic workspace-orient (via semantic --help) and produced a concrete security recommendation; remaining friction is that ontology-first-entry-v1.md itself doesn't name workspace-orient yet.
+- **Revision note:** PR #1497 (Core-10 CLI Surface Guide) and PR #1501 (using-sensemaking/SKILL.md -25% Fast-Path Diet + Fast-Start callout) resolved cold-start density and discoverability gaps.
 
 ---
 
 ## Lesson 14 — Uncoached 2-cycle external construction trial (deepseek-harness) proves multi-cycle DSR v7 handoff and exposes continuity-init vs. reconcile-check noise
 
-- **Status:** `active`
+- **Status:** `revised`
 - **Prior understanding:** Cold-start GDA-014 trials had passed on single cycles, but uncoached multi-cycle external construction (GDA-015) and DSR v7 in the wild were untested.
 - **Observed surprise:** Cycle 1 (7989cd4c) fixed recover_checkpoint() (+6 tests) and used DSR v7 Generative Unlock to queue external Cycle 2 responsibility (SessionInspection.format_summary). Cycle 2 (ddf595d0) arrived cold, recovered external Cycle 2 responsibility (SessionInspection.format_summary) from the register, built SessionInspection.format_summary() + idempotency tests (8 passed), caught Cycle 1 stale brief via DSR v7 Evidence Sweep, and unlocked external Cycle 3 responsibility (offline operator CLI). Both cycles hit the same friction: continuity-reconcile-check flags missing docs/adaptive-stage-selection.md and docs/forward/development-roadmap.md as hard findings on lightweight continuity-init repos.
 - **Causal explanation:** Lightweight continuity-init intentionally omits Forward/Adaptive projections, but continuity-reconcile-check treats absent projections as hard findings rather than advisories.
 - **Product consequence & newly enabled possibility:** Proves uncoached multi-cycle external construction and DSR v7 Generative Unlocks work in real external code; isolates a crisp pre-1.0 GA fix (treat absent Forward/Adaptive projections as advisories on continuity-init repos) alongside DSR v7 Findings 1-2 for the next Stage 5/Adaptive supersession.
 - **Transferable insight:** A 2-cycle uncoached external trial catches handoff and cold-start diagnostic noise that internal self-application never triggers.
-- **Open question:** Should continuity-reconcile-check auto-downgrade missing Forward/Adaptive surfaces to advisories when no .sensemaking/knowledge/ packs exist?
+- **Open question:** Does a Cycle 3 uncoached external trial confirm zero reconciliation noise on lightweight continuity-init repos?
 - **Related records:** GDA-014, GDA-015, PR #1494, PR #1495, PR #1496, PR #1497
+- **Revision note:** PR #1499 fixed continuity-reconcile-check to treat absent Forward/Adaptive surfaces as advisories on lightweight continuity-init repos, and PR #1500 completed post-trial Adaptive supersession.
+
