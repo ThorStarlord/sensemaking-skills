@@ -12,16 +12,16 @@ development brief and subsequent evidence before acting.
 
 **What to decide next**
 
-- **Recorded recommendation:** Run investigative self-application on untouched sensemaking-skills subsystems and close living-knowledge loops (GDA-007, GDA-010, GDA-014)
-- **Recorded reason:** Wins by retiring the already-completed Wave 3 move and advancing cleanly to uncoached adoption or release freeze.
-- **Outcome observations recorded:** 0
+- **Recorded recommendation:** Execute an uncoached external multi-cycle construction trial using v1.0.0-rc.5 (GDA-014/GDA-015) paired with a non-breaking Core-10 vs. Advanced-46 CLI surface guide.
+- **Recorded reason:** Wins over further internal-only probing and premature breaking CLI pruning by grounding GA decisions in real external multi-cycle evidence.
+- **Outcome observations recorded:** 2
 - **Immediate alternatives compared for this decision**
-  - Pause software P1 work and wait for authorized Auteur author access for GDA-012.
-- **Stop when:** Uncoached external adoption (GDA-014) stalls on setup/maintenance or shows no advantage over ordinary notes.
-- **Then:** Simplify the CLI surface or build targeted continuity-status/closeout ergonomics based on observed friction.
-- **Reconsider when:** Reconsider when an uncoached external adoption trial (GDA-014) or M4 entrypoint-profile rollout decision changes the core loop boundary.
-- **Limit:** Delegated next-step selection only; does not authorize 1.0.0rc5 publication or claim GDA-008/GDA-014 fulfillment.
-- **First cited source:** docs/developmental-knowledge.md line 3 at bb562db37d62d9569930447961c56f9f6d9f45b4
+  - Execute a breaking pre-GA CLI consolidation across all 56 commands before running external multi-cycle trials.
+- **Stop when:** Uncoached external multi-cycle trial stalls on CLI command discovery or fails to preserve developmental continuity across cycles.
+- **Then:** Pause 1.0.0 GA release preparation, reopen product-architecture for targeted CLI consolidation, and fix the observed external friction before re-testing.
+- **Reconsider when:** Reconsider when the uncoached external multi-cycle construction trial surfaces concrete adoption friction requiring a CLI or skill architecture change, or when the owner sets 1.0.0 GA release criteria.
+- **Limit:** Delegated post-v1.0.0-rc.5 adaptive selection only; does not establish GDA-014/GDA-015 longitudinal fulfillment, GDA-012 human author preference, or owner 1.0.0 GA release authorization.
+- **First cited source:** CHANGELOG.md line 8 at a3cbbd2e5585250faa4767b4dd0163136348a42a
 
 Section 2 also compares longer-term roadmap options. See section 4 for objections and section 5 for evidence.
 
@@ -239,11 +239,11 @@ For every decision fork: the chosen option, then every option that was set aside
 
 **Chosen: Sensemaking development roadmap**
 
-- **What it is:** Advance past the completed Horizon 1 and Horizon 2 milestones into generative developmental continuity (GDA-008 via docs/developmental-knowledge.md), uncoached Cycle 3 cold-start adoption (GDA-014 via continuity-init and register mutation CLI), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
-- **What you gain:** Retires the fulfilled Horizon 1 (P1 \#11-\#15) roadmap target after expiration by successful completion across PRs \#1455-\#1467.
+- **What it is:** Post-v1.0.0-rc.5 (a3cbbd2) roadmap toward 1.0.0 GA: (P0) exercise v1.0.0-rc.5 in real multi-cycle downstream construction (deepseek-harness or ohmygame) to advance GDA-006, GDA-014, and GDA-015; (P1) execute a pre-1.0 surface diet (SKILL.md density and unused legacy surface) and M4 entrypoint profile decision informed by P0; (P2) cut v1.0.0 GA.
+- **What you gain:** Supersedes pre-rc.5 Stage 5 roadmap stage:ad571523d9c1239db37f4e3b now that v1.0.0-rc.5 (HIST-002) is tagged, 7 subsystems are documented under docs/subsystems/, and semantic continuity-status is live.
 - **What it leaves unproven:** Delegated sequencing plan only; no human author preference on GDA-012, uncoached Cycle 3 fulfillment, or owner release authorization is established.
 
-<sub>Traceable record: `stage:ad571523d9c1239db37f4e3b` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:dd004e6097dc814dcc6686ca` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path cold start third repository**
 
@@ -256,7 +256,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** First compare Sensemaking product investments. Reopen a third target if both self-development and Auteur depend on prior project familiarity.
 - **Revisit when:** When familiarity with both projects obscures whether a successor can work independently.
 
-<sub>Traceable record: `stage:74c5d6886bcfac99f8fc32d4` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:cc17c0730c2d3dd01b87d938` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path one command adoption**
 
@@ -269,7 +269,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show.
 - **Revisit when:** A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
 
-<sub>Traceable record: `stage:25d335f9706918da8e0ac011` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:3cdef90bf82f6c1ca840f876` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path owner brief in use**
 
@@ -282,7 +282,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** Collecting a rating during the planned matched trial can share context. Owner availability and time costs are unknown. Reopen a standalone track for recurring decision difficulty.
 - **Revisit when:** The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
 
-<sub>Traceable record: `stage:7f505a47c8b6bae677ddacb6` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:be42eab97e13a3f2c71a8dc3` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap adaptive first**
 
@@ -291,7 +291,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
 
-<sub>Traceable record: `stage:26cd78c51f6b3cbd9cd5b81e` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:232a900c9e6ded479f359253` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap sensemaking only**
 
@@ -300,23 +300,23 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
-<sub>Traceable record: `stage:19a9af05020403b5e243c629` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:b6ed83fd88e4fb064be751b0` (identity only; read the text above).</sub>
 
 ### Adaptive stage selection - what to do next
 
 **Chosen: carry out construction or verification work (target: construction)**
 
-- **Reasoning:** Prioritize investigative self-application on older sensemaking-skills subsystems (starting with setup-skills profile drift) alongside uncoached external adoption (GDA-014) and delayed-observation tracking (GDA-010).
-- **What it does:** Supersedes the prior selection that targeted completed PR \#1474/\#1475 self-application increments, clearing active\_target\_already\_exercised drift on GDA-008.
-- **Other move considered:** Pause software P1 work and wait for authorized Auteur author access for GDA-012.
-- **Revisit when:** Reconsider when an uncoached external adoption trial (GDA-014) or M4 entrypoint-profile rollout decision changes the core loop boundary.
+- **Reasoning:** Execute an uncoached external multi-cycle construction trial on a real repository using v1.0.0-rc.5 (GDA-014/GDA-015) alongside a non-breaking Core-10 vs. Advanced-46 CLI surface guide, while keeping GDA-012 gated on human author access.
+- **What it does:** Supersedes pre-rc.5 selection adaptive:61724c497b7620cb4bc1bf6c now that v1.0.0-rc.5 (HIST-002) is tagged and all internal self-application subsystems are converged.
+- **Other move considered:** Execute a breaking pre-GA CLI consolidation across all 56 commands before running external multi-cycle trials.
+- **Revisit when:** Reconsider when the uncoached external multi-cycle construction trial surfaces concrete adoption friction requiring a CLI or skill architecture change, or when the owner sets 1.0.0 GA release criteria.
 
-<sub>Traceable record: `adaptive:61724c497b7620cb4bc1bf6c` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:cac398b09815899ddb02763b` (identity only; read the text above).</sub>
 
 ## 3. Final development roadmap (Stage 5)
 
-- **Next milestone:** Advance past the completed Horizon 1 and Horizon 2 milestones into generative developmental continuity (GDA-008 via docs/developmental-knowledge.md), uncoached Cycle 3 cold-start adoption (GDA-014 via continuity-init and register mutation CLI), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.
-- **What it unlocks:** Retires the fulfilled Horizon 1 (P1 \#11-\#15) roadmap target after expiration by successful completion across PRs \#1455-\#1467.
+- **Next milestone:** Post-v1.0.0-rc.5 (a3cbbd2) roadmap toward 1.0.0 GA: (P0) exercise v1.0.0-rc.5 in real multi-cycle downstream construction (deepseek-harness or ohmygame) to advance GDA-006, GDA-014, and GDA-015; (P1) execute a pre-1.0 surface diet (SKILL.md density and unused legacy surface) and M4 entrypoint profile decision informed by P0; (P2) cut v1.0.0 GA.
+- **What it unlocks:** Supersedes pre-rc.5 Stage 5 roadmap stage:ad571523d9c1239db37f4e3b now that v1.0.0-rc.5 (HIST-002) is tagged, 7 subsystems are documented under docs/subsystems/, and semantic continuity-status is live.
 - **Depends on:** Sensemaking product architecture
 - **Explicit non-goals:**
   - Delegated sequencing plan only; no human author preference on GDA-012, uncoached Cycle 3 fulfillment, or owner release authorization is established.
@@ -340,76 +340,75 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Downstream build and verification results recorded against this roadmap:**
   - None yet. Success has not been demonstrated on the milestone itself.
 
-<sub>Traceable record: `stage:ad571523d9c1239db37f4e3b` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:dd004e6097dc814dcc6686ca` (identity only; read the text above).</sub>
 
 ### Multi-horizon completion roadmap
 
 **Horizon 1 - immediate core**
 
-- Outcome: Exercise Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008) and verify uncoached Cycle 3 cold-start adoption using continuity-init + responsibility-add/transition (GDA-014).
+- Outcome: Run a real uncoached multi-cycle construction trial on an external repository (GDA-014/GDA-015) and publish a Core-10 vs. Advanced-46 CLI surface guide without breaking existing commands.
 - Steps:
-  1. Seed docs/developmental-knowledge.md with causal lessons from recent cycles and link it from docs/development-brief.md.
-  2. Run a bounded generative test (GDA-008) comparing a fresh agent with causal lessons against ordinary notes.
-  3. Run an uncoached Cycle 3 cold-start adoption check (GDA-014) on a fresh repository.
-- How it builds toward completion: Turns the implemented register from a mechanically tested store into an exercised and evaluated continuity practice.
+  1. Execute a multi-cycle uncoached construction trial on an external repository using only installed v1.0.0-rc.5 skills.
+  2. Document Core-10 daily commands versus Advanced-46 specialist commands in cli-operations-v1.md and cli-map.
+- How it builds toward completion: Evidence-backed 1.0.0 GA readiness grounded in external uncoached multi-cycle use rather than self-application alone.
 
 **Horizon 2 - empirical adequacy and user validation**
 
-- Outcome: Close 1.0.0rc5 freeze and qualification (HIST-002) with owner release authorization and hosted exact-head artifact digests.
+- Outcome: Resolve any external-trial friction, evaluate longitudinal cumulative agency (GDA-015), and close or explicitly gate remaining GA responsibilities including GDA-012.
 - Steps:
-  1. Run equivalent-information continuation and multi-cycle software trajectories on an authorized target.
-  2. Record effort, reconstruction burden and negative findings; simplify any mechanism that adds no consequential value.
-- How it builds toward completion: Establishes empirical adequacy and methodological economy across real software development cycles.
+  1. Fix concrete onboarding or continuity friction observed during the external multi-cycle construction trial.
+  2. Run a fresh-context pre-GA qualification review against the 1.0.0 release contract and responsibility register.
+- How it builds toward completion: Owner-ready 1.0.0 GA release candidate with verified external adoption and honest claim ceilings.
 
 **Completion horizon - a genuinely complete, usable product**
 
-- Outcome: 1.0 RC5 release qualification across at least two independent repositories (HIST-002, GDA-014, GDA-015) with GDA-012 evaluated independently when author access is available.
+- Outcome: Owner-authorized 1.0.0 GA release of sensemaking-skills with verified uncoached multi-cycle continuity and clear Core-10 surface ergonomics.
 - Steps:
-  1. Verify uncoached adoption on unfamiliar authorized repositories without maintainer help.
-  2. Close 1.0 RC5 freeze and qualification with outcome evidence from at least two independent repositories.
-- How it builds toward completion: Delivers the complete integrated Skills and typed semantic continuity product promised by the Product Definition.
+  1. Present the complete external-trial evidence and pre-GA qualification dossier for owner 1.0.0 GA authorization.
+  2. Cut and tag the owner-authorized 1.0.0 GA release with synchronized CHANGELOG and release contract checks.
+- How it builds toward completion: Complete v1.0.0 GA product milestone.
 
 #### Trajectories to completion compared
 
-**Selected: generative-knowledge-and-uncoached-adoption**
+**Selected: external-construction-then-surface-diet-to-ga**
 
 - Steps:
-  1. Reconcile stale Stage 5/Adaptive records after expiration by successful completion.
-  2. Seed docs/developmental-knowledge.md and run a bounded generative continuity test (GDA-008).
-  3. Run uncoached Cycle 3 adoption (GDA-014) and prepare owner-authorized 1.0.0rc5 freeze (HIST-002).
-- Fit with owner intent: Honors the owner's first-class register decision and preference to test ideas through real construction and evaluation rather than expanding theory.
-- Fit with the Product Definition: Validates that the integrated Skills and 3-surface store actually improve returning-agent judgment.
-- Verified codebase prerequisites and risks: Verified in PR \#1453 (06f70a3): development\_brief, responsibility-render --check and all 8 CI checks pass on main.
-- Why it wins: Wins because it tests the newly unified 3-surface architecture in real use before adding further orchestration or schemas.
-- Throwaway-adapter / hard-gains risk: Low: builds directly on existing Markdown guidance and tested CLI checks without adding a fourth store.
-- What gets harder in Horizons 2-3 if taken now: Deferring external multi-repo trials slightly delays 1.0 RC5 qualification until internal continuation is proven.
-- Condition that forces pivoting to the foundational refactor: If P1 \#15 continuation evaluation shows ordinary concise notes match the 3-surface entry at lower effort, simplify the register surface.
+  1. Run an uncoached external multi-cycle construction trial against v1.0.0-rc.5 to surface real adoption friction.
+  2. Apply a non-breaking Core-10 vs. Advanced-46 CLI documentation diet guided by observed external usage.
+  3. Complete pre-GA qualification and present the 1.0.0 GA dossier for owner release authorization.
+- Fit with owner intent: Directly advances owner intent for long-horizon adaptive strategic development by proving uncoached external multi-cycle continuity before 1.0.0 GA.
+- Fit with the Product Definition: Fits the product definition of portable, zero-ceremony developmental continuity by pairing external multi-cycle validation with a Core-10 vs. Advanced-46 CLI surface guide.
+- Verified codebase prerequisites and risks: v1.0.0-rc.5 is tagged at a3cbbd2, continuity-status is overall\_clean: true, and 7 internal subsystems have living artifacts under docs/subsystems/.
+- Why it wins: Beats immediate breaking CLI pruning by avoiding churn before external multi-cycle evidence confirms which commands are actually unused or confusing.
+- Throwaway-adapter / hard-gains risk: Low: non-breaking Core-10 guidance adds no runtime adapters or compatibility shims.
+- What gets harder in Horizons 2-3 if taken now: If a redundant CLI command becomes widely depended on after 1.0.0 GA, deprecating it later requires a major version bump.
+- Condition that forces pivoting to the foundational refactor: Pivot to a pre-GA breaking CLI consolidation if the external multi-cycle trial shows agents repeatedly invoking wrong or conflicting commands.
 
-**Not selected: formal-65-concept-ontology-first**
+**Not selected: pre-ga-cli-consolidation-first**
 
 - Steps:
-  1. Build additional automated register hooks and cross-repo index synchronization before exercising P1 \#14-\#15.
-  2. Defer empirical continuation comparison until all P1 and P2 tooling is implemented.
-- Fit with owner intent: Advances P1 coverage on paper but risks violating GDA-011 methodological economy by building before evaluating.
-- Fit with the Product Definition: Adds machinery to the store without verifying that agents benefit from the current three surfaces.
-- Verified codebase prerequisites and risks: Requires new code and maintenance across multiple surfaces before P1 \#15 evidence exists.
-- Why it lost: Loses because it compounds maintenance cost before proving the existing unified entry earns its upkeep.
-- Throwaway-adapter / hard-gains risk: High: new hooks built on unexercised assumptions may need to be torn out if continuation tests favor simpler notes.
-- What gets harder in Horizons 2-3 if taken now: Higher upkeep across every future PR and harder onboarding for unfamiliar repositories.
-- Condition that forces pivoting to the foundational refactor: Reopen only if P1 \#15 demonstrates that missing automation is the specific bottleneck causing continuation failures.
+  1. Audit all 56 CLI commands and deprecate or merge overlapping diagnostic commands before running external trials.
+  2. Re-run internal regression tests and then execute external uncoached multi-cycle trials on the trimmed CLI.
+- Fit with owner intent: Partially serves usability intent by shrinking the 56-command surface, but risks premature optimization before external multi-cycle evidence.
+- Fit with the Product Definition: Preserves the single-entrypoint model while aggressively pruning niche CLI subcommands before 1.0.0 GA.
+- Verified codebase prerequisites and risks: Requires auditing all 56 CLI commands, updating internal skills/tests, and maintaining temporary deprecation aliases.
+- Why it lost: Loses to external-construction-then-surface-diet-to-ga because pruning before external observation risks removing useful commands while missing real onboarding friction.
+- Throwaway-adapter / hard-gains risk: Medium: deprecation aliases for removed commands would introduce temporary adapter maintenance.
+- What gets harder in Horizons 2-3 if taken now: Reversing a premature command removal or re-teaching skills after churn wastes a release cycle.
+- Condition that forces pivoting to the foundational refactor: Adopt this trajectory only if external trial logs show command-selection confusion is the primary failure mode.
 
 ### The #1 recommendation right now
 
-- **Recommendation:** Prioritize investigative self-application on older sensemaking-skills subsystems (starting with setup-skills profile drift) alongside uncoached external adoption (GDA-014) and delayed-observation tracking (GDA-010).
-- **Why it serves owner intent:** Executes the owner's first-class register decision and Increment 2-4 plan.
-- **How it advances the Product Definition:** Connects everyday construction and review to the integrated three-surface continuity system.
-- **What the codebase requires first, and the risks:** Verified on main (06f70a3): development\_brief exits 0, responsibility-render --check passes, and all 8 CI checks are green.
-- **Why it beats the other paths:** Wins over premature automation because P1 \#11-\#12 and P1 \#14-\#15 directly test whether the register earns its upkeep.
-- **What would change this recommendation:** Reconsider when an uncoached external adoption trial (GDA-014) or M4 entrypoint-profile rollout decision changes the core loop boundary.
+- **Recommendation:** Execute an uncoached external multi-cycle construction trial on a real repository using v1.0.0-rc.5 (GDA-014/GDA-015) alongside a non-breaking Core-10 vs. Advanced-46 CLI surface guide, while keeping GDA-012 gated on human author access.
+- **Why it serves owner intent:** Advances owner intent toward 1.0.0 GA by testing uncoached external multi-cycle continuity (GDA-014/GDA-015) now that v1.0.0-rc.5 is shipped at a3cbbd2.
+- **How it advances the Product Definition:** Matches the product definition of portable, evidence-grounded continuity by pairing real external multi-cycle construction with a non-breaking Core-10 vs. Advanced-46 CLI guide.
+- **What the codebase requires first, and the risks:** v1.0.0-rc.5 (a3cbbd2) is tagged with HIST-002 evaluated, continuity-status is overall\_clean: true, and 7 subsystems have living artifacts under docs/subsystems/.
+- **Why it beats the other paths:** Wins over further internal-only subsystem probing because internal continuity is already clean while external multi-cycle adoption is the primary remaining GA uncertainty.
+- **What would change this recommendation:** Reconsider when the uncoached external multi-cycle construction trial surfaces concrete adoption friction requiring a CLI or skill architecture change, or when the owner sets 1.0.0 GA release criteria.
 
 Approve it, or redirect by choosing any path in section 2.
 
-<sub>Traceable record: `adaptive:61724c497b7620cb4bc1bf6c` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:cac398b09815899ddb02763b` (identity only; read the text above).</sub>
 
 ## 4. Independent critic objections and owner choice points
 
@@ -462,31 +461,32 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **Selected: carry out construction or verification work (target: construction)**
 
-- **Selection:** Prioritize investigative self-application on older sensemaking-skills subsystems (starting with setup-skills profile drift) alongside uncoached external adoption (GDA-014) and delayed-observation tracking (GDA-010).
+- **Selection:** Execute an uncoached external multi-cycle construction trial on a real repository using v1.0.0-rc.5 (GDA-014/GDA-015) alongside a non-breaking Core-10 vs. Advanced-46 CLI surface guide, while keeping GDA-012 gated on human author access.
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Compounding - recent cycles build toward product completion.
-- Evidence: PRs \#1468-\#1473 merged with green CI; 5 Forward specialists, build-loop.md, knowledge-lesson-revise, and continuity-reconcile-check are live on main.
-- Evidence: Whole-Loop Integration Test (PR \#1473) demonstrated a fresh Forward specialist consuming revised Lesson 3 and catching intra-record split-brain.
+- Evidence: PRs \#1475-\#1492 compounded cleanly into v1.0.0-rc.5 (a3cbbd2) with 7 probed subsystem artifacts under docs/subsystems/ and unified semantic continuity-status.
+- Evidence: Uncoached GDA-014 cold-start trials on deepseek-harness and ohmygame verified cold-start usability and Section 7 read-only guidance without procedural coaching.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): All 8 CI checks pass on main (06f70a3); 22 register and brief tests pass locally.
-- Real user, beneficiary or external-evaluator outcome data: Zero human author outcome observations on GDA-012; software-track continuation evaluation (P1 \#15) is next.
-- WARNING: zero real user or outcome observations across recent build cycles. Passing tests do not show that the product works for anyone.
+- Code and unit-test verification (not outcome evidence): All CI checks pass on main (a3cbbd2, tagged v1.0.0-rc.5); continuity-status reports overall\_clean: true across brief, reconciliation, living knowledge, and 7 subsystem artifacts.
+- Real user, beneficiary or external-evaluator outcome data: Two uncoached GDA-014 cold-start trials (deepseek-harness and ohmygame) verified cold-start usability; multi-cycle external construction (GDA-015) and human author receiving (GDA-012) remain unproven.
+- Real outcome observations recorded: 2.
 
 **3. Upstream assumption and reconsider_when audit**
 
+- `stage:dd004e6097dc814dcc6686ca` (upstream assumption): **held** - v1.0.0-rc.5 is tagged at a3cbbd2 with overall\_clean: true; external multi-cycle construction plus a non-breaking Core-10 CLI guide is the next warranted GA move.
 - `stage:ad571523d9c1239db37f4e3b` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
 - `stage:11c85485d166897a789baeb2` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
 - `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **unverified** - Newly superseded on 2026-12-23 for the unified 3-surface architecture; awaits P1 \#11-\#15 integration and continuation evaluation.
 - `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both successors extended prior work. Independent author benefit remains unverified.
-- `stage:7f505a47c8b6bae677ddacb6` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
-- `stage:25d335f9706918da8e0ac011` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
-- `stage:74c5d6886bcfac99f8fc32d4` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
-- `stage:26cd78c51f6b3cbd9cd5b81e` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
-- `stage:19a9af05020403b5e243c629` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
+- `stage:be42eab97e13a3f2c71a8dc3` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
+- `stage:3cdef90bf82f6c1ca840f876` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
+- `stage:cc17c0730c2d3dd01b87d938` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
+- `stage:232a900c9e6ded479f359253` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
+- `stage:b6ed83fd88e4fb064be751b0` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
 - `stage:94693ba49330f1078fbe389f` (revisit trigger): **held** - Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.
 - `stage:7dbe3e618ef11f092eed442d` (revisit trigger): **unverified** - The CLI was available. Its relative cost on small targets remains unknown.
 - `stage:d0698bff1071514138e912e9` (revisit trigger): **held** - Separate experimental checkouts do not establish a requirement for separate stage stores.
@@ -499,20 +499,20 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> construction** - Run investigative self-application on untouched sensemaking-skills subsystems and close living-knowledge loops (GDA-007, GDA-010, GDA-014)
-  - Fit with owner intent: Honors owner direction to build integrated Sensemaking capabilities first and validate them honestly without overclaiming.
-  - Fit with the Product Definition: Tests the newly wired 5-specialist + Living Knowledge + Register loop in real external use.
-  - Verified codebase prerequisites and risks: PRs \#1468-\#1473 merged with green CI; continuity-reconcile-check and responsibility-impact back-references verified.
-  - Why it wins: Wins by retiring the already-completed Wave 3 move and advancing cleanly to uncoached adoption or release freeze.
-- **Alternative 2: reconsider-alternative -> development-roadmap** - Pause software P1 work and wait for authorized Auteur author access for GDA-012.
-  - Fit with owner intent: Contradicts the December 23 independent-tracks decision.
-  - Fit with the Product Definition: Leaves the newly unified three-surface architecture unexercised.
-  - Verified codebase prerequisites and risks: Author access remains unavailable.
-  - Why it lost: Loses because it stalls authorized software progress unnecessarily.
+- **#1 selected: execute -> construction** - Execute an uncoached external multi-cycle construction trial using v1.0.0-rc.5 (GDA-014/GDA-015) paired with a non-breaking Core-10 vs. Advanced-46 CLI surface guide.
+  - Fit with owner intent: Directly advances 1.0.0 GA readiness by testing uncoached external multi-cycle continuity rather than repeating internal self-application.
+  - Fit with the Product Definition: Validates portable continuity and improves CLI discoverability without breaking existing commands.
+  - Verified codebase prerequisites and risks: v1.0.0-rc.5 is tagged at a3cbbd2 with HIST-002 evaluated and overall\_clean: true.
+  - Why it wins: Wins over further internal-only probing and premature breaking CLI pruning by grounding GA decisions in real external multi-cycle evidence.
+- **Alternative 2: return-upstream -> product-architecture** - Execute a breaking pre-GA CLI consolidation across all 56 commands before running external multi-cycle trials.
+  - Fit with owner intent: Targets CLI simplicity but risks optimizing the wrong commands without external multi-cycle evidence.
+  - Fit with the Product Definition: Preserves the single-entrypoint model while aggressively pruning niche subcommands.
+  - Verified codebase prerequisites and risks: Requires auditing all 56 commands and maintaining deprecation aliases across existing skills and tests.
+  - Why it lost: Loses to external multi-cycle construction plus a non-breaking Core-10 guide because pruning before external observation risks premature churn.
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: Uncoached external adoption (GDA-014) stalls on setup/maintenance or shows no advantage over ordinary notes.
-- Then: Simplify the CLI surface or build targeted continuity-status/closeout ergonomics based on observed friction.
+- Stop when: Uncoached external multi-cycle trial stalls on CLI command discovery or fails to preserve developmental continuity across cycles.
+- Then: Pause 1.0.0 GA release preparation, reopen product-architecture for targeted CLI consolidation, and fix the observed external friction before re-testing.
 
-<sub>Traceable record: `adaptive:61724c497b7620cb4bc1bf6c` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:cac398b09815899ddb02763b` (identity only; read the text above).</sub>
