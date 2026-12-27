@@ -46,6 +46,7 @@ def collect_continuity_status(repo_root: Path) -> dict[str, Any]:
             "total_lessons": audit["total_lessons"],
             "counts_by_status": audit["counts_by_status"],
             "delayed_observations": len(audit["delayed_observations"]),
+            "revisit": audit["delayed_observations"],
             "compression_advised": audit["compression_advised"],
         }
 
@@ -70,6 +71,8 @@ def collect_continuity_status(repo_root: Path) -> dict[str, Any]:
         "reconciliation": {
             "clean": bool(reconcile.get("clean", False)),
             "finding_count": len(reconcile.get("findings", [])),
+            "advisories": reconcile["advisories"],
+            "unassessed_scope": reconcile["unassessed_scope"],
             "advisory_count": len(reconcile.get("advisories", [])),
             "responsibility_count": reconcile.get("responsibility_count", 0),
         },

@@ -1,0 +1,394 @@
+diff --git a/python/sdk/HANDOFF.md b/python/sdk/HANDOFF.md
+new file mode 100644
+index 00000000..bde821b5
+--- /dev/null
++++ b/python/sdk/HANDOFF.md
+@@ -0,0 +1,29 @@
++# Returning to interrupted SDK work
++
++From python/sdk run `PYTHONPATH=src python -m deepseek_harness.handoff --workspace "$PWD" ./checkpoints --json`. Use the expected project directory. Pass files or flat directories. Repeat --tool and --plugin for each available name when the checkpoint declares dependencies. Each file yields one record. Exit 1 means at least one problem. Keep output private because response excerpts and errors may include secrets.
++
++Compare session, receipt, response tail and root status. Child sessions can be idle while the parent is running. A matching command/done reports lifecycle evidence only. Missing evidence leaves effects unknown. Check files and external effects, verify the original session is stopped and confirm permissions before continuing. For missing references, inspect recover_checkpoint changes and save a separate reviewed copy with save_checkpoint. Never guess a missing workspace.
++
++Review all known copies together. Identical normalized snapshots share one variant. Different snapshots for a session block restoration even across receipts. File dates, response length and event count cannot establish which turn the runtime owns. Compare session_files and receipt values against runtime history, then review an explicitly narrowed list of verified files if that resolves the discrepancy. A malformed input leaves scope_complete false and prevents scoped restore, even if a readable row has no local blockers.
++
++An interrupted prompt with a last root idle or a command with matching done gets possible_completion and blocks restoration. An observer can fail after idle. Check the stored result and side effects before deciding whether any new work remains. A last non-idle status can also survive a dead process. Independently check ownership.
++
++With an authorized runtime and an existing harness, pass the chosen review_id and identical inventories into the following call.
++
++```python
++from pathlib import Path
++from deepseek_harness.handoff import resume_reviewed
++
++sources = [Path("checkpoints")]  # Same inputs and path spelling as the CLI
++session = resume_reviewed(harness, Path("checkpoints/job.json"), sources=sources,
++                          workspace=Path.cwd(), review_id=review_id)
++# After reviewing the restored context, explicitly submit a new instruction.
++result = session.run("Report remaining steps without making changes.",
++                     checkpoint_path=Path("checkpoints/job-next.json"))
++```
++
++Choose an unused output path. Use review_set(sources, workspace=...) from Python for the same reports. The review ID binds normalized checkpoint data and review inputs. Scoped restoration rescans the supplied paths and checks same-session copies before contacting the runtime. Independent sessions may change without invalidating the selection. Single-file review and restore without sources consider that file alone. It cannot authenticate files or detect runtime history changes. Restore contacts the runtime before checking its effective directory. A mismatch raises without submitting a query. Close the harness on failure. The offline tool does not verify runtime availability, workspace contents, active ownership or unrecorded dependencies.
++
++Run `PYTHONPATH=src python -m unittest discover -s tests -p test_handoff.py`. The local subprocess fixture checks the restore protocol. A live runtime still needs separate verification.
++
++After the paired trial, response excerpts became opt-in with --details. Other metadata can still be sensitive.
+diff --git a/python/sdk/src/deepseek_harness/handoff.py b/python/sdk/src/deepseek_harness/handoff.py
+new file mode 100644
+index 00000000..9496b69a
+--- /dev/null
++++ b/python/sdk/src/deepseek_harness/handoff.py
+@@ -0,0 +1,183 @@
++"""Review SDK checkpoint files offline. Run python -m deepseek_harness.handoff --help."""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++from dataclasses import asdict
++from pathlib import Path
++from typing import Any
++
++from .api import DeepSeekHarness, Session
++from .continuity import CheckpointError, SessionCheckpoint, load_checkpoint, recover_checkpoint, summarize_checkpoint
++
++
++def _review(path: Path, workspace: Path, tools: list[str] | None,
++            plugins: list[str] | None) -> tuple[SessionCheckpoint, dict[str, Any]]:
++    checkpoint = load_checkpoint(path)
++    view = summarize_checkpoint(checkpoint)
++    issues = []
++    if not view.session_id.strip():
++        issues.append("Invalid session ID")
++    if view.status == "completed":
++        issues.append("Already completed. Review the result before starting new work.")
++    if view.status == "in_progress":
++        issues.append("Possibly active. Verify ownership and obtain a stopped checkpoint.")
++    root_statuses = [
++        n.payload["status"] for n in checkpoint.notifications
++        if n.method == "session.status" and n.payload.get("sessionId") == view.session_id
++        and isinstance(n.payload.get("status"), str)
++    ]
++    command_done = any(
++        event.get("type") == "command/done" and isinstance(event.get("data"), dict)
++        and event["data"].get("commandId") == view.receipt_id
++        for event in checkpoint.events
++    ) if view.receipt_kind == "command" and view.receipt_id else None
++    progress = "unknown"
++    if view.status == "completed":
++        progress = "recorded_completion"
++    elif command_done or (view.receipt_kind == "prompt" and root_statuses and root_statuses[-1] == "idle"):
++        progress = "possible_completion"
++        issues.append("Terminal evidence without a completed result. Check runtime history and effects.")
++    elif root_statuses and root_statuses[-1] != "idle":
++        progress = "last_seen_non_idle"
++    elif view.receipt_id:
++        progress = "receipt_only"
++    recorded = view.workspace_path
++    if not recorded or not Path(recorded).is_absolute():
++        issues.append("Missing or relative workspace. Verify the original location.")
++    elif not workspace.is_dir() or workspace.resolve() != Path(recorded).resolve():
++        issues.append("Workspace mismatch. Verify the project before recovering references.")
++    for kind, references, inventory in (("tool", view.tools, tools), ("plugin", view.plugins, plugins)):
++        if references and inventory is None:
++            issues.append(f"Supply the available {kind} inventory.")
++    _, changes = recover_checkpoint(checkpoint, available_tools=tools,
++                                    available_plugins=plugins, check_workspace_exists=False)
++    if changes:
++        issues.append("Missing references. Restore dependencies or review recover_checkpoint on a copy.")
++    content = json.dumps([checkpoint.to_dict(), str(workspace.resolve()), tools, plugins], sort_keys=True)
++    report = {
++        "path": str(path), "session": view.session_id, "status": view.status,
++        "progress": progress, "receipt": [view.receipt_kind, view.receipt_id], "workspace": recorded,
++        "tools": view.tools, "plugins": view.plugins,
++        "prior_recoveries": [asdict(r) for r in view.recoveries],
++        "proposed_detachments": [asdict(r) for r in changes],
++        "last_root_status": root_statuses[-1] if root_statuses else None,
++        "matching_command_done_observed": command_done,
++        "events": view.event_count, "last_event": view.last_event_type,
++        "notifications": view.notification_count, "finish_reason": view.finish_reason,
++        "interruption": asdict(view.interruption) if view.interruption else None,
++        "response_tail": view.last_response[-600:], "truncated": len(view.last_response) > 600,
++        "blockers": issues,
++        "next": "Resolve blockers and review again." if issues else
++                "Verify side effects and session ownership before resume_reviewed. Never replay blindly.",
++        "review_id": hashlib.sha256(content.encode()).hexdigest(),
++    }
++    return checkpoint, report
++
++
++def review(path: Path, *, workspace: Path, tools: list[str] | None = None,
++           plugins: list[str] | None = None) -> dict[str, Any]:
++    """Read one checkpoint without contacting the runtime or writing any files."""
++    return _review(path, workspace, tools, plugins)[1]
++
++
++def _scan(sources: list[Path], workspace: Path, tools: list[str] | None,
++          plugins: list[str] | None) -> dict[Path, tuple[SessionCheckpoint | None, dict[str, Any]]]:
++    entries: dict[Path, tuple[SessionCheckpoint | None, dict[str, Any]]] = {}
++    groups: dict[str, list[dict[str, Any]]] = {}
++    for source in sources:
++        try:
++            paths = sorted(p for p in source.iterdir() if p.name.endswith(".json")) if source.is_dir() else [source]
++            if not paths:
++                raise CheckpointError("No JSON checkpoints found")
++        except (CheckpointError, OSError) as exc:
++            entries[source] = None, {"path": str(source), "error": str(exc)}
++            continue
++        for path in paths:
++            if path in entries:
++                continue
++            try:
++                if not path.is_file():
++                    raise CheckpointError("Expected a regular file")
++                checkpoint, row = _review(path, workspace, tools, plugins)
++                entries[path] = checkpoint, row
++                groups.setdefault(checkpoint.session_id, []).append(row)
++            except (CheckpointError, ValueError, OSError, RuntimeError) as exc:
++                entries[path] = None, {"path": str(path), "error": str(exc)}
++
++    incomplete = any(snapshot is None for snapshot, _ in entries.values())
++    for rows in groups.values():
++        copies = sorted((r["path"], r["review_id"]) for r in rows)
++        variants = len({digest for _, digest in copies})
++        receipts = {tuple(r["receipt"]) for r in rows}
++        for row in rows:
++            row["session_files"] = [name for name, _ in copies]
++            row["distinct_snapshots"] = variants
++            if variants > 1:
++                reason = "Different receipts or missing identity"
++                if len(receipts) == 1 and all(row["receipt"]):
++                    reason = "Conflicting snapshots for one receipt"
++                row["blockers"].append(reason + ". Resolve session history before choosing a file.")
++            row["scope_complete"] = not incomplete
++            if incomplete or row["blockers"]:
++                row["next"] = "Resolve review errors and blockers before restoring."
++            if incomplete or len(sources) != 1 or sources[0] != Path(row["path"]):
++                binding = [sorted(map(str, sources)), copies, row["path"], incomplete]
++                row["review_id"] = hashlib.sha256(json.dumps(binding).encode()).hexdigest()
++    return entries
++
++
++def review_set(sources: list[Path], *, workspace: Path, tools: list[str] | None = None,
++               plugins: list[str] | None = None) -> list[dict[str, Any]]:
++    """Compare supplied JSON checkpoints by session without assuming an ordering."""
++    return [row for _, row in _scan(sources, workspace, tools, plugins).values()]
++
++
++def resume_reviewed(harness: DeepSeekHarness, path: Path, *, review_id: str,
++                    workspace: Path, tools: list[str] | None = None,
++                    plugins: list[str] | None = None,
++                    sources: list[Path] | None = None) -> Session:
++    """Restore the reviewed snapshot's session without submitting any input."""
++    if sources is None:
++        checkpoint, report = _review(path, workspace, tools, plugins)
++    else:
++        entries = _scan(sources, workspace, tools, plugins)
++        if path not in entries:
++            raise CheckpointError("Selected path missing from review scope.")
++        checkpoint, report = entries[path]
++        if checkpoint is None or not report["scope_complete"]:
++            raise CheckpointError("Incomplete review scope. Inspect unreadable files before resuming.")
++    if report["review_id"] != review_id:
++        raise CheckpointError("Review changed. Inspect again before resuming.")
++    if report["blockers"]:
++        raise CheckpointError(" ".join(report["blockers"]))
++    expected = workspace.resolve(strict=True)
++    session = harness.resume_session(checkpoint.session_id)
++    actual = Path(session.get_working_directory())
++    if not actual.is_absolute() or actual.resolve(strict=True) != expected:
++        raise CheckpointError("Runtime restored a different directory. No input sent.")
++    session.prior_checkpoint = checkpoint
++    return session
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(description="Read-only checkpoint review. Output may contain sensitive text.")
++    parser.add_argument("paths", type=Path, nargs="+", help="Checkpoint files or flat directories of *.json")
++    parser.add_argument("--workspace", type=Path, default=Path.cwd())
++    parser.add_argument("--tool", action="append", help="Available tool, repeat for the full inventory")
++    parser.add_argument("--plugin", action="append", help="Available plugin, repeat for the full inventory")
++    parser.add_argument("--json", action="store_true", help="Emit one JSON object per file")
++    parser.add_argument("--details", action="store_true", help="Include private response excerpts")
++    args = parser.parse_args()
++    failed = False
++    for row in review_set(args.paths, workspace=args.workspace, tools=args.tool, plugins=args.plugin):
++        failed |= "error" in row or bool(row["blockers"])
++        if not args.details:
++            row.pop("response_tail", None)
++        print(json.dumps(row, indent=None if args.json else 2))
++    return int(failed)
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/python/sdk/tests/test_handoff.py b/python/sdk/tests/test_handoff.py
+new file mode 100644
+index 00000000..8b7d643f
+--- /dev/null
++++ b/python/sdk/tests/test_handoff.py
+@@ -0,0 +1,164 @@
++import io
++import json
++import sys
++import unittest
++from contextlib import redirect_stdout
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest.mock import patch
++
++from deepseek_harness import CheckpointError, DeepSeekHarness, SessionCheckpoint, load_checkpoint, save_checkpoint
++from deepseek_harness.handoff import main, resume_reviewed, review, review_set
++
++
++class HandoffTest(unittest.TestCase):
++    def setUp(self):
++        directory = TemporaryDirectory()
++        self.addCleanup(directory.cleanup)
++        self.root = Path(directory.name).resolve()
++        self.path = self.root / "work.json"
++        self.snapshot = SessionCheckpoint("alpha", "interrupted", workspace_path=str(self.root),
++                                          final_response="partial", extra_fields={"trace": 1})
++        save_checkpoint(self.snapshot, self.path)
++
++    def test_mixed_directory(self):
++        (self.root / "bad.json").write_bytes(b"\xff")
++        old = self.path.read_bytes()
++        output = io.StringIO()
++        with patch.object(sys, "argv", ["review", "--workspace", str(self.root), "--json", str(self.root)]):
++            with redirect_stdout(output):
++                self.assertEqual(main(), 1)
++        error, row = map(json.loads, output.getvalue().splitlines())
++        self.assertIn("error", error)
++        self.assertNotIn("response_tail", row)
++        self.assertEqual(row["blockers"], [])
++        self.assertEqual(old, self.path.read_bytes())
++
++    def test_dependency_and_drift(self):
++        self.snapshot.tools = ["shell"]
++        save_checkpoint(self.snapshot, self.path)
++        self.assertTrue(review(self.path, workspace=self.root)["blockers"])
++        missing = review(self.path, workspace=self.root, tools=[])
++        self.assertEqual(missing["proposed_detachments"][0]["original"], "shell")
++        ready = review(self.path, workspace=self.root, tools=["shell"])
++        self.snapshot.extra_fields["trace"] = 2
++        save_checkpoint(self.snapshot, self.path)
++        with self.assertRaisesRegex(CheckpointError, "changed"):
++            resume_reviewed(None, self.path, workspace=self.root, tools=["shell"], review_id=ready["review_id"])
++
++    def test_restore_without_query(self):
++        script = self.root / "runtime.py"
++        script.write_text("""
++import json, sys
++for line in sys.stdin:
++    frame = json.loads(line)
++    method = frame['method']
++    if method == 'initialize':
++        cwd = frame['params']['cwd']
++        result = {'serverInfo': {'name':'local'}}
++    elif method == 'session/working-directory/get':
++        result = {'cwd':cwd}
++    else:
++        assert method in ('session/resume', 'shutdown')
++        result = {}
++    print(json.dumps({'jsonrpc':'2.0','id':frame['id'],'result':result}),flush=True)
++    if method == 'shutdown':
++        break
++""")
++        token = review(self.path, workspace=self.root)["review_id"]
++        for cwd in (self.root, self.root.parent):
++            with DeepSeekHarness(cwd=str(cwd), _launch_args=(sys.executable, str(script))) as harness:
++                if cwd == self.root:
++                    session = resume_reviewed(harness, self.path, workspace=self.root, review_id=token)
++                    self.assertEqual(session.prior_checkpoint, load_checkpoint(self.path))
++                else:
++                    with self.assertRaisesRegex(CheckpointError, "different directory"):
++                        resume_reviewed(harness, self.path, workspace=self.root, review_id=token)
++
++    def test_legacy_and_child_evidence(self):
++        payload = {"schema_version": 1, "session_id": "parent", "status": "interrupted",
++                   "receipt_kind": "command", "receipt_id": "abc",
++                   "events": [{"type": "command/done", "data": {"commandId": "other"}}],
++                   "notifications": [{"method": "session.status", "payload": {"sessionId": name, "status": status}}
++                                     for name, status in [("parent", "running"), ("child", "idle")]]}
++        self.path.write_text(json.dumps(payload))
++        row = review(self.path, workspace=self.root)
++        self.assertTrue(row["blockers"])
++        self.assertEqual(row["last_root_status"], "running")
++        self.assertIs(row["matching_command_done_observed"], False)
++        payload["events"][0]["data"]["commandId"] = "abc"
++        self.path.write_text(json.dumps(payload))
++        self.assertIs(review(self.path, workspace=self.root)["matching_command_done_observed"], True)
++
++    def test_copies_and_late_conflict(self):
++        self.snapshot.receipt_kind = "command"
++        self.snapshot.receipt_id = "same"
++        twin = self.root / "copy.json"
++        for path in (self.path, twin):
++            save_checkpoint(self.snapshot, path)
++        sources = [self.root]
++        first, second = review_set(sources, workspace=self.root)
++        self.assertEqual(first["distinct_snapshots"], 1)
++        self.assertFalse(second["blockers"])
++        self.snapshot.status = "completed"
++        save_checkpoint(self.snapshot, twin)
++        with self.assertRaisesRegex(CheckpointError, "changed"):
++            resume_reviewed(None, self.path, workspace=self.root, sources=sources,
++                            review_id=second["review_id"])
++        conflict = review_set(sources, workspace=self.root)[1]
++        self.assertIn("one receipt", conflict["blockers"][0])
++        with self.assertRaisesRegex(CheckpointError, "one receipt"):
++            resume_reviewed(None, self.path, workspace=self.root, sources=sources,
++                            review_id=conflict["review_id"])
++        self.snapshot.receipt_id = "another"
++        save_checkpoint(self.snapshot, twin)
++        self.assertIn("Different receipts", review_set(sources, workspace=self.root)[1]["blockers"][0])
++        self.snapshot.session_id = "unrelated"
++        save_checkpoint(self.snapshot, twin)
++        self.assertFalse(review_set(sources, workspace=self.root)[1]["blockers"])
++        twin.write_bytes(b"{")
++        with self.assertRaisesRegex(CheckpointError, "Incomplete"):
++            resume_reviewed(None, self.path, workspace=self.root, sources=sources,
++                            review_id=second["review_id"])
++
++    def test_observer_failure_after_prompt_idle(self):
++        runtime = self.root / "observer.py"
++        runtime.write_text("""
++import json, sys
++for line in sys.stdin:
++    frame = json.loads(line)
++    method = frame['method']
++    result = {}
++    if method == 'initialize':
++        cwd = frame['params']['cwd']
++        result = {'serverInfo': {'name':'local'}}
++    elif method == 'session/working-directory/get':
++        result = {'cwd':cwd}
++    elif method == 'session/query':
++        result = {'kind':'prompt','messageId':'m'}
++    else:
++        assert method in ('session/resume', 'shutdown')
++    print(json.dumps({'jsonrpc':'2.0','id':frame['id'],'result':result}),flush=True)
++    if method == 'shutdown':
++        break
++    if method == 'session/query':
++        for name, data in [('session.event', {'event':{'type':'agent/inbox/spliced',
++                             'data':{'inserted':[{'id':'m'}]}}}), ('session.status', {'status':'idle'})]:
++            print(json.dumps({'jsonrpc':'2.0','method':name,'params':{'sessionId':'alpha',**data}}),flush=True)
++""")
++        def fail_at_idle(notification):
++            if notification.method == "session.status":
++                raise RuntimeError("observer failure")
++
++        sources = [self.root]
++        row, = review_set(sources, workspace=self.root)
++        with DeepSeekHarness(cwd=str(self.root), _launch_args=(sys.executable, str(runtime))) as harness:
++            session = resume_reviewed(harness, self.path, workspace=self.root,
++                                      sources=sources, review_id=row["review_id"])
++            output = self.root / "after.json"
++            with self.assertRaisesRegex(RuntimeError, "observer failure"):
++                session.run("new instruction", checkpoint_path=output, on_notification=fail_at_idle)
++        after = review(output, workspace=self.root)
++        self.assertEqual(after["status"], "interrupted")
++        self.assertEqual(after["progress"], "possible_completion")
++        self.assertTrue(after["blockers"])

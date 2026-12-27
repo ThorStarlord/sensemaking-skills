@@ -204,3 +204,15 @@ Update this file **only** when actual construction, review, or external use prod
 - **Related records:** GDA-014, GDA-015, PR #1494, PR #1495, PR #1496, PR #1497
 - **Revision note:** PR #1499 fixed continuity-reconcile-check to treat absent Forward/Adaptive surfaces as advisories on lightweight continuity-init repos, and PR #1500 completed post-trial Adaptive supersession.
 
+---
+
+## Lesson 15 — Verify the reviewed state again before acting
+
+- **Status:** `delayed_observation`
+- **Prior understanding:** A successful handoff was expected to help the next agent choose a continuation.
+- **Observed surprise:** Every method surfaced conflicting copies. Equal events can conceal different results and a failed observer can coexist with completed work.
+- **Causal explanation:** A receipt identifies the operation but does not certify current state. File choice and recovery authority can diverge after review.
+- **Product consequence & newly enabled possibility:** Compare without exposing response text and recheck the evidence set before restoring. The adaptive CLI needed a post-trial privacy correction.
+- **Transferable insight:** Bind action to the reviewed identity. OhMyGame cache invalidation preserved a replacement on stale rejection. Session recovery needs additional outcome evidence.
+- **Open question:** At the next operator handoff change a sibling after review. Can the operator avoid duplicate effects and continue the safe control? Prefer simpler guidance on equal outcomes.
+- **Related records:** GDA-006, GDA-008, GDA-010, GDA-013, GDA-014, GDA-015 and docs/normal-use/matched-depth.md

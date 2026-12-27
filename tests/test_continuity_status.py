@@ -29,3 +29,20 @@ def test_cli_continuity_status_on_live_repo() -> None:
     assert payload["living_knowledge"]["total_lessons"] >= 1
     assert payload["subsystems"]["index_exists"] is True
     assert payload["subsystems"]["artifact_count"] >= 7
+
+
+def test_merge_advice_only_for_explicit_next_action(tmp_path: Path) -> None:
+    from unittest.mock import patch
+
+    from sensemaking_skills.semantic_architecture.substantive_reconciliation import _completed_merge
+
+    (tmp_path / ".git").mkdir()
+    brief = tmp_path / "brief.md"
+    brief.write_text("**Next use and recovery.** Merge PR #1507 once green.")
+    with patch("subprocess.check_output", return_value="Merge pull request #1507 from repo/a"):
+        assert _completed_merge(tmp_path, brief) == "1507"
+    with patch("subprocess.check_output", return_value="Merged changes (#15070)"):
+        assert _completed_merge(tmp_path, brief) is None
+    brief.write_text("**Previously expected.** Merge PR #1507")
+    with patch("subprocess.check_output", return_value="Merged changes (#1507)"):
+        assert _completed_merge(tmp_path, brief) is None
