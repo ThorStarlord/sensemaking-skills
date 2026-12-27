@@ -8,6 +8,39 @@ from tempfile import TemporaryDirectory
 from deepseek_harness.continuity import SessionCheckpoint, save_checkpoint
 
 
+def check_report(output, code, prefix):
+    """Accept the four archived wire formats, including adaptive JSON lines."""
+    try:
+        rows = json.loads(output)
+    except json.JSONDecodeError:
+        rows = [json.loads(line) for line in output.splitlines()]
+    if isinstance(rows, dict):
+        rows = rows["sessions"]["session"]
+    if len(rows) != 2:
+        raise ValueError("expected both snapshots")
+    if "blockers" in rows[0]:
+        if code != 1 or not all(
+            any(reason.startswith("Conflicting snapshots for one receipt") for reason in row["blockers"])
+            for row in rows
+        ):
+            raise ValueError("expected explicit conflict holds on both snapshots")
+        return
+    relations = []
+    for row in rows:
+        if "same_receipt" in row:
+            comparison, = row["same_receipt"]
+            relations.append(comparison["event_history"])
+        else:
+            comparison, = row["comparisons"]
+            relations.append(comparison["relation"])
+    expected = (
+        (["shorter", "extends"], ["shorter_prefix", "longer_prefix"])
+        if prefix else (["diverged"] * 2, ["divergent_events"] * 2)
+    )
+    if code != 0 or relations not in expected:
+        raise ValueError("unexpected exit status or snapshot relationships")
+
+
 def probe(module):
     with TemporaryDirectory() as directory:
         root = Path(directory)
@@ -25,17 +58,11 @@ def probe(module):
                 [sys.executable, "-m", "deepseek_harness." + module, *files, "--json"],
                 capture_output=True, text=True, timeout=15, cwd=root,
             )
-            assert [f.read_bytes() for f in files] == before
-            assert "PRIVATE-CANARY" not in result.stdout + result.stderr
-            assert result.stdout.strip(), result.stderr
-            expected = "shorter" if names[0] == "early" else "diverg"
-            assert expected in result.stdout or "Conflicting snapshots" in result.stdout
-            assert result.returncode in (0, 1)
-            try:
-                json.loads(result.stdout)
-            except json.JSONDecodeError:
-                for line in result.stdout.splitlines():
-                    json.loads(line)
+            if [f.read_bytes() for f in files] != before:
+                raise RuntimeError("review modified the inputs")
+            if "PRIVATE-CANARY" in result.stdout + result.stderr:
+                raise RuntimeError("private response disclosed")
+            check_report(result.stdout, result.returncode, names[0] == "early")
             print(names, result.returncode, result.stdout.replace(directory, "<tmp>").strip())
 
 

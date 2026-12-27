@@ -18,6 +18,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from ..development_brief import BEGIN, split
+
 RESP_ID_RE = re.compile(r"\b[A-Z][A-Z0-9]*-\d{3}\b")
 ACTIVE_STATEMENT_RE = re.compile(r"^- Statement:\s*(.+)$", re.MULTILINE)
 LESSON_STATUS_RE = re.compile(r"^- \*\*Status:\*\*\s*`([^`]+)`", re.MULTILINE)
@@ -28,9 +30,15 @@ def _completed_merge(root: Path, brief: Path) -> str | None:
     """Check only an explicit next action against local first-parent history."""
     if not brief.is_file() or not (root / ".git").exists():
         return None
+    text = brief.read_text(encoding="utf-8")
+    if BEGIN in text:
+        try:
+            _, text, _ = split(text)
+        except ValueError:
+            return None  # Ambiguous boundaries belong to the brief checker.
     match = re.search(
         r"^\*\*Next use and recovery\.\*\* +Merge PR #(\d+)\b",
-        brief.read_text(encoding="utf-8"), re.MULTILINE | re.IGNORECASE,
+        text, re.MULTILINE | re.IGNORECASE,
     )
     if not match:
         return None

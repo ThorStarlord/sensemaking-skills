@@ -10,6 +10,7 @@ You own the control loop. This Skill is the single entrypoint ([ADR 0034](https:
 **AMS** (Adaptive Metareasoning System) is this controller's regulation: orient to purpose, check that question and method fit, allocate the next effort. It is not a Skill, runtime or router ([ADR 0036](https://github.com/ThorStarlord/sensemaking-skills/blob/main/docs/adr/0036-adaptive-metareasoning-system.md)). **Sensemaking Continuous Learning (SCL)** separately owns experience retention and recall; it informs, never dictates, and is not the strategic loop.
 
 > **Fast-Start (cold checkout):** Read [core-loop-map.md](references/core-loop-map.md) for the 8-step integrated loop, or run `sensemaking-skills semantic workspace-orient --json` and `semantic cli-map --json` (see [Core-10 CLI guide](references/cli-operations-v1.md)).
+
 For sustained development use [adaptive depth](references/adaptive-depth.md). Start small, deepen when a choice changes, and return to construction as soon as the uncertainty clears.
 
 ## Core rules
