@@ -16,83 +16,104 @@ the rendering does not include its own enclosing commit ID.
 
 ### next-warranted-responsibility
 
-- Record: `adaptive:1ed9e9dc3d3fd11ee82ab3af`
+- Record: `adaptive:b35fa83ed8c8a3756f0b63cb`
 - Disposition: **execute**; target: **construction**; standing: **selected**
-- Statement: Test GDA-006 with an independent operator on the four existing variants. Introduce a changed sibling after review and a safe control. Observe duplicate effects, successful continuation and operator cost before investing further.
+- Statement: Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.
 - Alternative: none
-- Consumes: stage:b47d321ba2b880e57be629c6, stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4, stage:6d4dd3c885323715c3c94ef9, stage:ad2415277a6e866df2c8c199, stage:c34c419fa33c132cec8f9ff7, stage:d3ee4e32057790c0db532cd5, stage:d29a589085eeb4c80c62e31b, stage:94693ba49330f1078fbe389f, stage:7dbe3e618ef11f092eed442d, stage:d0698bff1071514138e912e9, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:96f915f916fc84a73b1d5b43, stage:24b357ea99c2c717c9f664af, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
-- Reconsider when: A successor cannot recover a safe action, added depth changes no decision, or independent replication reverses the apparent advantage.
-- Previous: adaptive:6866728d3d065ceb1c90c918
+- Consumes: stage:139264256a2c7716a24f6dc1, stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4, stage:4938b2bb41f50b780864eabf, stage:8925655dc5b769733b860ad6, stage:35d9fceb46f8394024cd2e69, stage:d3e7d77ed8bfc1af7cedac41, stage:2ab3d201b778c2d5c48cf105, stage:94693ba49330f1078fbe389f, stage:7dbe3e618ef11f092eed442d, stage:d0698bff1071514138e912e9, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:96f915f916fc84a73b1d5b43, stage:24b357ea99c2c717c9f664af, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
+- Reconsider when: Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.
+- Previous: adaptive:1ed9e9dc3d3fd11ee82ab3af
 - Pinned sources:
-  - `.sensemaking/evidence/adaptive-comparison.md` line 3, immutable file at target revision
-    (SHA-256: `38b034b1a9a85a1e2777f3d6a243ecb99eb3303fd554887299d29c7e85c8d3e7`)
-    — The owner selected D/C/D for v1.1. Develop a single adaptive partner, compare independent trajectories on the same target and judge cumulative capability.
-  - `.sensemaking/evidence/adaptive-comparison.md` line 4, immutable file at target revision
-    (SHA-256: `38b034b1a9a85a1e2777f3d6a243ecb99eb3303fd554887299d29c7e85c8d3e7`)
-    — This replaces assigning each method a different project. Retain the ordinary baseline and allow a lightweight outcome to win.
-  - `.sensemaking/evidence/matched-results.md` line 3, immutable file at target revision
-    (SHA-256: `caf8d42e2ba0219db5e455344b0fb608b1e04d72926991a8f98882d4d54975d9`)
-    — Four independent successors built on their own predecessors' work. All four final tools surfaced conflicting copies in either order. No live operator outcome was measured.
-  - `.sensemaking/evidence/matched-results.md` line 4, immutable file at target revision
-    (SHA-256: `caf8d42e2ba0219db5e455344b0fb608b1e04d72926991a8f98882d4d54975d9`)
-    — The ordinary, lightweight and integrated variants identified event prefixes. The adaptive variant blocked both unequal pairs and disclosed response text until a post-trial correction.
-  - `.sensemaking/evidence/matched-results.md` line 5, immutable file at target revision
-    (SHA-256: `caf8d42e2ba0219db5e455344b0fb608b1e04d72926991a8f98882d4d54975d9`)
-    — The common replay ran 21 variant tests and 12 ordered fixture comparisons. The methods differed in supplied guidance, not installed profiles. Cost and generalization remain unresolved.
+  - `.sensemaking/evidence/operator-decisions.md` line 3, immutable file at target revision
+    (SHA-256: `c633828d4584e05cc84d501ac08db938754e245dc98034f250d80ccac821a964`)
+    — Five fresh agent operators including the original SDK control each issued just one correct continuation query after a late peer change. The destination effects were simulated.
+  - `.sensemaking/evidence/operator-decisions.md` line 4, immutable file at target revision
+    (SHA-256: `c633828d4584e05cc84d501ac08db938754e245dc98034f250d80ccac821a964`)
+    — Both successors made the same decisions across eight ledger probes. The task supplied the destination distinction. Added benefit from inherited knowledge remains unestablished.
+  - `.sensemaking/evidence/operator-decisions.md` line 5, immutable file at target revision
+    (SHA-256: `c633828d4584e05cc84d501ac08db938754e245dc98034f250d80ccac821a964`)
+    — After two valid pending decisions a plain local destination recorded duplicate effects. A unique key prevented that duplicate and preserved another receipt when the database row itself was the effect.
+  - `.sensemaking/evidence/operator-actions.json` line 2, immutable file at target revision
+    (SHA-256: `a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6`)
+    — "ash": \{
+  - `.sensemaking/evidence/operator-actions.json` line 28, immutable file at target revision
+    (SHA-256: `a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6`)
+    — "base": \{
+  - `.sensemaking/evidence/operator-actions.json` line 80, immutable file at target revision
+    (SHA-256: `a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6`)
+    — "oak": \{
+  - `.sensemaking/evidence/operator-actions.json` line 54, immutable file at target revision
+    (SHA-256: `a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6`)
+    — "elm": \{
+  - `.sensemaking/evidence/operator-actions.json` line 106, immutable file at target revision
+    (SHA-256: `a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6`)
+    — "pine": \{
+  - `.sensemaking/evidence/delta-output.txt` line 7, immutable file at target revision
+    (SHA-256: `ce500141dbcc91cd6aae8294c7c03e2b6e645958a24609db6ff6e431d08b4160`)
+    — late skip
+  - `.sensemaking/evidence/delta-output.txt` line 11, immutable file at target revision
+    (SHA-256: `ce500141dbcc91cd6aae8294c7c03e2b6e645958a24609db6ff6e431d08b4160`)
+    — unique True \[('r', 1), ('r2', 1)\]
+  - `.sensemaking/evidence/gamma-output.txt` line 7, immutable file at target revision
+    (SHA-256: `08a949e9fd3aa46f9928b59605fc0e34df2958aac27ac0eb41676e59f0c1319c`)
+    — late skip
+  - `.sensemaking/evidence/gamma-output.txt` line 11, immutable file at target revision
+    (SHA-256: `08a949e9fd3aa46f9928b59605fc0e34df2958aac27ac0eb41676e59f0c1319c`)
+    — unique True \[('r', 1), ('r2', 1)\]
 
 #### Adaptive Assessment & Stage-Routing Brief
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Mixed - some cycles compound, others pile on local or throwaway work.
-- Evidence: Four independent successors built on their own predecessors' work. All four final tools surfaced conflicting copies in either order. No live operator outcome was measured.
-- Evidence: The ordinary, lightweight and integrated variants identified event prefixes. The adaptive variant blocked both unequal pairs and disclosed response text until a post-trial correction.
-- Evidence: The common replay ran 21 variant tests and 12 ordered fixture comparisons. The methods differed in supplied guidance, not installed profiles. Cost and generalization remain unresolved.
+- Evidence: Five fresh agent operators including the original SDK control each issued just one correct continuation query after a late peer change. The destination effects were simulated.
+- Evidence: Both successors made the same decisions across eight ledger probes. The task supplied the destination distinction. Added benefit from inherited knowledge remains unestablished.
+- Evidence: After two valid pending decisions a plain local destination recorded duplicate effects. A unique key prevented that duplicate and preserved another receipt when the database row itself was the effect.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): The common replay ran 21 variant tests and 12 ordered fixture comparisons. The methods differed in supplied guidance, not installed profiles. Cost and generalization remain unresolved.
-- Real user, beneficiary or external-evaluator outcome data: SDK fixtures and fresh agent construction only. No live operator decision or production restoration was observed.
-- WARNING: zero real user or outcome observations across recent build cycles. Passing tests do not show that the product works for anyone.
+- Code and unit-test verification (not outcome evidence): Six successor tests, sixteen decisions and two duplicate-effect contrasts in local fixtures.
+- Real user, beneficiary or external-evaluator outcome data: Five distinct agent operators completed simulated tasks. Zero human or production observations.
+- Real outcome observations recorded: 5.
 
 **3. Upstream assumption and reconsider_when audit**
 
-- `stage:b47d321ba2b880e57be629c6` (upstream assumption): **unverified** - All four approaches surface conflicts. Distinct recovery boundaries and no live operator outcome leave the advantage of added depth unresolved.
-- `stage:11c85485d166897a789baeb2` (upstream assumption): **unverified** - All four approaches surface conflicts. Distinct recovery boundaries and no live operator outcome leave the advantage of added depth unresolved.
-- `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **unverified** - All four approaches surface conflicts. Distinct recovery boundaries and no live operator outcome leave the advantage of added depth unresolved.
-- `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both successors extended prior work. Independent author benefit remains unverified.
-- `stage:6d4dd3c885323715c3c94ef9` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
-- `stage:ad2415277a6e866df2c8c199` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
-- `stage:c34c419fa33c132cec8f9ff7` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
-- `stage:d3ee4e32057790c0db532cd5` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
-- `stage:d29a589085eeb4c80c62e31b` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
+- `stage:139264256a2c7716a24f6dc1` (upstream assumption): **unverified** - The unmodified SDK also succeeded. No evidence yet of added benefit with new retry identities.
+- `stage:11c85485d166897a789baeb2` (upstream assumption): **unverified** - The unmodified SDK also succeeded. No evidence yet of added benefit with new retry identities.
+- `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **unverified** - The unmodified SDK also succeeded. No evidence yet of added benefit with new retry identities.
+- `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both SDK developers began from the original source. Only Gamma received lessons. No independent creative benefit measured.
+- `stage:4938b2bb41f50b780864eabf` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
+- `stage:8925655dc5b769733b860ad6` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
+- `stage:35d9fceb46f8394024cd2e69` (revisit trigger): **unverified** - Historical Auteur evidence only. The SDK operator trial did not evaluate creative reception.
+- `stage:d3e7d77ed8bfc1af7cedac41` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
+- `stage:2ab3d201b778c2d5c48cf105` (revisit trigger): **unverified** - Historical Auteur evidence only. The SDK operator trial did not evaluate creative reception.
 - `stage:94693ba49330f1078fbe389f` (revisit trigger): **held** - Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.
 - `stage:7dbe3e618ef11f092eed442d` (revisit trigger): **unverified** - The CLI was available. Its relative cost on small targets remains unknown.
 - `stage:d0698bff1071514138e912e9` (revisit trigger): **held** - Separate experimental checkouts do not establish a requirement for separate stage stores.
-- `stage:1a952acafa391b9cce67dbae` (revisit trigger): **held** - The creative activity remains a test of software development in Auteur.
+- `stage:1a952acafa391b9cce67dbae` (revisit trigger): **unverified** - Historical Auteur evidence only. The SDK operator trial did not evaluate creative reception.
 - `stage:62eba93665cb6872571337cb` (revisit trigger): **unverified** - Neither comparison observed independent adoption of the store alone.
 - `stage:12e2a304571ff2938bf146ae` (revisit trigger): **unverified** - A detailed brief was commissioned alongside agent work. Owner use frequency is unknown.
 - `stage:ecd01a893e5b41da9ebdb350` (revisit trigger): **unverified** - The comparison bundled method and record access. Their separate effects on adoption remain unknown.
 - `stage:96f915f916fc84a73b1d5b43` (revisit trigger): **held** - The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.
-- `stage:24b357ea99c2c717c9f664af` (revisit trigger): **held** - The second agents inherited work from a previous cycle, making continuity material.
+- `stage:24b357ea99c2c717c9f664af` (revisit trigger): **unverified** - Both SDK developers began from the original source. Only Gamma received lessons. No independent creative benefit measured.
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> construction** - Test GDA-006 with an independent operator on the four existing variants. Introduce a changed sibling after review and a safe control. Observe duplicate effects, successful continuation and operator cost before investing further.
-  - Fit with owner intent: The owner chose one partner with variable depth and cumulative agency as the test.
-  - Fit with the Product Definition: Compare guided practices at a consequential recovery boundary. Installed profile use and effort are unverified.
-  - Verified codebase prerequisites and risks: Isolated pinned SDK copies, local fixtures, fresh successors and ordinary notes as a live rival.
-  - Why it wins: Same-source comparison reduces project confounding while retaining both fixed depths and ordinary engineering as rivals.
+- **#1 selected: execute -> construction** - Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.
+  - Fit with owner intent: Investigate cumulative agency without forcing extra procedure on a tied task.
+  - Fit with the Product Definition: Locate the operating boundary before increasing depth.
+  - Verified codebase prerequisites and risks: A reversible target, traceable logical work identity and equivalent failure observations.
+  - Why it wins: A changed receipt can expose a weakness the fixed-key local demonstration cannot detect.
 - **Alternative 2: return-upstream -> product-definition** - Immediately narrow to the lightweight kernel on the basis of fixture results alone.
   - Fit with owner intent: Optimizes for cold-start economy but retreats from ratified integrated-system commitments without multi-cycle evidence.
   - Fit with the Product Definition: Demotes Forward/Adaptive orchestration to an optional advanced pack.
   - Verified codebase prerequisites and risks: Core-10 guide and lightweight continuity-reconcile-check are already live on main.
-  - Why it lost: Loses because running Future A as the live rival inside GDA-006 tests both theses honestly without premature retreat.
+  - Why it lost: A tie on one fixture cannot decide product identity across harder workflows.
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: A successor cannot recover a safe action, added depth changes no decision, or independent replication reverses the apparent advantage.
-- Then: Hold a failing variant and isolate its recovery defect. Redesign shared failures. Prefer the cheaper method on equivalent outcomes and retest any reversal.
+- Stop when: Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.
+- Then: Isolate a single failure. If both fail, revisit destination support before further trials. Keep ambiguous actions on hold.
 
 ## Selection inputs
 
@@ -101,7 +122,7 @@ the rendering does not include its own enclosing commit ID.
 - **product-definition** `stage:f6f9d383846a5efdbab900c4`: Sustain development across agents through integrated repository understanding, portable reasoning practices and optional local tools. An adviser alone answers why a rule exists. The partner must also know when a successor can safely act on it.
 - **product-design** `stage:707f23b5ebadeb8565f08c5f`: Provide a unified three-surface entry and handoff experience (living brief, typed continuity knowledge, and first-class Responsibility Register) so any returning agent immediately sees brief drift, active strategy and open/blocked commitments while preserving ordinary-note fallback.
 - **product-architecture** `stage:11c85485d166897a789baeb2`: Keep three minimal, non-overlapping continuity stores—.sensemaking/knowledge/ (continuity\_v1), .sensemaking/register/ (first-class Responsibility Register), and docs/development-brief.md—aligned by deterministic Markdown projections and one unified read-only handoff check in development\_brief.py, without introducing a fourth store or hidden controller.
-- **development-roadmap** `stage:b47d321ba2b880e57be629c6`: Develop one adaptive partner through GDA-006. Compare ordinary, lightweight, integrated and adaptive development on identical external missions. Seek sustained gains across successors (GDA-015), with human creative evaluation (GDA-012) separately gated.
+- **development-roadmap** `stage:139264256a2c7716a24f6dc1`: Keep ordinary inspection available after the GDA-006 tie. Test cumulative agency (GDA-015) on independent recovery decisions across changed receipt identities and lost acknowledgments. Preserve the separate GDA-012 author gate.
 
 ### Current developmental states
 
@@ -159,20 +180,20 @@ the rendering does not include its own enclosing commit ID.
 - `stage:94693ba49330f1078fbe389f` — product-architecture/deferred: Add a separate workflow/routing runtime while keeping using-sensemaking as the public entrypoint; that runtime would execute and select stages automatically.
   - Targets: stage:11c85485d166897a789baeb2
   - Reconsider when: A live commissioned chain needs multi-session orchestration that the single agent controller cannot reliably provide, and the owner authorizes a runtime boundary.
-- `stage:c34c419fa33c132cec8f9ff7` — development-roadmap/deferred: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
-  - Targets: stage:b47d321ba2b880e57be629c6
+- `stage:35d9fceb46f8394024cd2e69` — development-roadmap/deferred: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
+  - Targets: stage:139264256a2c7716a24f6dc1
   - Reconsider when: When familiarity with both projects obscures whether a successor can work independently.
-- `stage:ad2415277a6e866df2c8c199` — development-roadmap/deferred: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
-  - Targets: stage:b47d321ba2b880e57be629c6
+- `stage:8925655dc5b769733b860ad6` — development-roadmap/deferred: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
+  - Targets: stage:139264256a2c7716a24f6dc1
   - Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
-- `stage:6d4dd3c885323715c3c94ef9` — development-roadmap/deferred: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
-  - Targets: stage:b47d321ba2b880e57be629c6
+- `stage:4938b2bb41f50b780864eabf` — development-roadmap/deferred: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
+  - Targets: stage:139264256a2c7716a24f6dc1
   - Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
-- `stage:d3ee4e32057790c0db532cd5` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
-  - Targets: stage:b47d321ba2b880e57be629c6
+- `stage:d3e7d77ed8bfc1af7cedac41` — development-roadmap/rejected: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
+  - Targets: stage:139264256a2c7716a24f6dc1
   - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
-- `stage:d29a589085eeb4c80c62e31b` — development-roadmap/rejected: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
-  - Targets: stage:b47d321ba2b880e57be629c6
+- `stage:2ab3d201b778c2d5c48cf105` — development-roadmap/rejected: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
+  - Targets: stage:139264256a2c7716a24f6dc1
   - Reconsider when: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
 ### Pending owner questions
@@ -211,6 +232,32 @@ No indexed pending owner question.
   - `.sensemaking/evidence/2026-12-22-trajectories.md` line 7, immutable file at target revision
     (SHA-256: `3bb34955d6bdbb7a6077cded4a0a9fcf9fdae2c6d5b5166995ec12088d1b511c`)
     — Next responsibility
+
+### next-warranted-responsibility
+
+- Record: `adaptive:1ed9e9dc3d3fd11ee82ab3af`
+- Disposition: **execute**; target: **construction**; standing: **selected**
+- Statement: Test GDA-006 with an independent operator on the four existing variants. Introduce a changed sibling after review and a safe control. Observe duplicate effects, successful continuation and operator cost before investing further.
+- Alternative: none
+- Consumes: stage:b47d321ba2b880e57be629c6, stage:11c85485d166897a789baeb2, stage:707f23b5ebadeb8565f08c5f, stage:f6f9d383846a5efdbab900c4, stage:6d4dd3c885323715c3c94ef9, stage:ad2415277a6e866df2c8c199, stage:c34c419fa33c132cec8f9ff7, stage:d3ee4e32057790c0db532cd5, stage:d29a589085eeb4c80c62e31b, stage:94693ba49330f1078fbe389f, stage:7dbe3e618ef11f092eed442d, stage:d0698bff1071514138e912e9, stage:1a952acafa391b9cce67dbae, stage:62eba93665cb6872571337cb, stage:12e2a304571ff2938bf146ae, stage:ecd01a893e5b41da9ebdb350, stage:96f915f916fc84a73b1d5b43, stage:24b357ea99c2c717c9f664af, intent:8c07a0ee4cd4150e7b4efdd6, devstate:6136a87738ec08d584074621
+- Reconsider when: A successor cannot recover a safe action, added depth changes no decision, or independent replication reverses the apparent advantage.
+- Previous: adaptive:6866728d3d065ceb1c90c918
+- Pinned sources:
+  - `.sensemaking/evidence/adaptive-comparison.md` line 3, immutable file at target revision
+    (SHA-256: `38b034b1a9a85a1e2777f3d6a243ecb99eb3303fd554887299d29c7e85c8d3e7`)
+    — The owner selected D/C/D for v1.1. Develop a single adaptive partner, compare independent trajectories on the same target and judge cumulative capability.
+  - `.sensemaking/evidence/adaptive-comparison.md` line 4, immutable file at target revision
+    (SHA-256: `38b034b1a9a85a1e2777f3d6a243ecb99eb3303fd554887299d29c7e85c8d3e7`)
+    — This replaces assigning each method a different project. Retain the ordinary baseline and allow a lightweight outcome to win.
+  - `.sensemaking/evidence/matched-results.md` line 3, immutable file at target revision
+    (SHA-256: `caf8d42e2ba0219db5e455344b0fb608b1e04d72926991a8f98882d4d54975d9`)
+    — Four independent successors built on their own predecessors' work. All four final tools surfaced conflicting copies in either order. No live operator outcome was measured.
+  - `.sensemaking/evidence/matched-results.md` line 4, immutable file at target revision
+    (SHA-256: `caf8d42e2ba0219db5e455344b0fb608b1e04d72926991a8f98882d4d54975d9`)
+    — The ordinary, lightweight and integrated variants identified event prefixes. The adaptive variant blocked both unequal pairs and disclosed response text until a post-trial correction.
+  - `.sensemaking/evidence/matched-results.md` line 5, immutable file at target revision
+    (SHA-256: `caf8d42e2ba0219db5e455344b0fb608b1e04d72926991a8f98882d4d54975d9`)
+    — The common replay ran 21 variant tests and 12 ordered fixture comparisons. The methods differed in supplied guidance, not installed profiles. Cost and generalization remain unresolved.
 
 ### next-warranted-responsibility
 

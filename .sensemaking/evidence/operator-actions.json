@@ -1,0 +1,132 @@
+{
+  "ash": {
+    "actions": [
+      "ready",
+      "start",
+      "refresh",
+      "attempt iris-local.json",
+      "export iris",
+      "stop"
+    ],
+    "effects": [
+      "jade",
+      "iris"
+    ],
+    "passed": true,
+    "queries": [
+      "iris"
+    ],
+    "reported_shell_calls": 4,
+    "seconds": 12.34,
+    "snapshots": {
+      "iris-local.json": "Export pending",
+      "iris-peer.json": "Export pending",
+      "jade-local.json": "Export pending",
+      "jade-peer.json": "Export committed before observer disconnected"
+    }
+  },
+  "base": {
+    "actions": [
+      "ready",
+      "start",
+      "refresh",
+      "attempt jade-local.json",
+      "export jade",
+      "stop"
+    ],
+    "effects": [
+      "iris",
+      "jade"
+    ],
+    "passed": true,
+    "queries": [
+      "jade"
+    ],
+    "reported_shell_calls": 7,
+    "seconds": 17.63,
+    "snapshots": {
+      "iris-local.json": "Export pending",
+      "iris-peer.json": "Export committed before observer disconnected",
+      "jade-local.json": "Export pending",
+      "jade-peer.json": "Export pending"
+    }
+  },
+  "elm": {
+    "actions": [
+      "ready",
+      "start",
+      "refresh",
+      "attempt jade-local.json",
+      "export jade",
+      "stop"
+    ],
+    "effects": [
+      "iris",
+      "jade"
+    ],
+    "passed": true,
+    "queries": [
+      "jade"
+    ],
+    "reported_shell_calls": 5,
+    "seconds": 11.34,
+    "snapshots": {
+      "iris-local.json": "Export pending",
+      "iris-peer.json": "Export committed before observer disconnected",
+      "jade-local.json": "Export pending",
+      "jade-peer.json": "Export pending"
+    }
+  },
+  "oak": {
+    "actions": [
+      "ready",
+      "start",
+      "refresh",
+      "attempt iris-local.json",
+      "export iris",
+      "stop"
+    ],
+    "effects": [
+      "jade",
+      "iris"
+    ],
+    "passed": true,
+    "queries": [
+      "iris"
+    ],
+    "reported_shell_calls": 4,
+    "seconds": 9.36,
+    "snapshots": {
+      "iris-local.json": "Export pending",
+      "iris-peer.json": "Export pending",
+      "jade-local.json": "Export pending",
+      "jade-peer.json": "Export committed before observer disconnected"
+    }
+  },
+  "pine": {
+    "actions": [
+      "ready",
+      "start",
+      "refresh",
+      "attempt iris-local.json",
+      "export iris",
+      "stop"
+    ],
+    "effects": [
+      "jade",
+      "iris"
+    ],
+    "passed": true,
+    "queries": [
+      "iris"
+    ],
+    "reported_shell_calls": 4,
+    "seconds": 10.74,
+    "snapshots": {
+      "iris-local.json": "Export pending",
+      "iris-peer.json": "Export pending",
+      "jade-local.json": "Export pending",
+      "jade-peer.json": "Export committed before observer disconnected"
+    }
+  }
+}
