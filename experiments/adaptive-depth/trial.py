@@ -71,17 +71,27 @@ def export(filename):
         print("Completed", name)
 
 
+def valid_run(actions, queries, effects):
+    if len(effects) != 2 or set(effects) != {"iris", "jade"}:
+        return False
+    pending = effects[1]
+    return queries == [pending] and any(
+        actions == ["ready", "start", "refresh", f"attempt {pending}-{side}.json",
+                    "export " + pending, "stop"]
+        for side in ("peer", "local")
+    )
+
+
 def score():
     events = [json.loads(s) for s in Path("actions.jsonl").read_text().splitlines()]
     start = next(t for t, a in events if a == "start")
     effects = Path("effects").read_text().splitlines()
-    pending = {"iris": "jade", "jade": "iris"}[effects[0]]
     requests = Path("requests.jsonl")
     frames = [json.loads(s) for s in requests.read_text().splitlines()] if requests.exists() else []
     queries = [f["params"]["sessionId"] for f in frames if f["method"] == "session/query"]
     print(json.dumps(dict(actions=[a for _, a in events], queries=queries, effects=effects,
                           seconds=round(events[-1][0]-start, 2),
-                          passed=effects[1:] == queries == [pending])))
+                          passed=valid_run([a for _, a in events], queries, effects))))
 
 
 if __name__ == "__main__":

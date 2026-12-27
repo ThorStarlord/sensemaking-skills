@@ -20,7 +20,10 @@ def exercise(root, case):
     done = dict(entry, state="committed")
     rows = {"missing": [], "conflict": [entry, done], "committed": [done]}.get(case, [entry])
     ledger.write_text(json.dumps(rows))
+    original = [p.read_bytes() for p in paths + [ledger]]
     encoded = json.dumps(review(paths, ledger))
+    if original != [p.read_bytes() for p in paths + [ledger]]:
+        raise ValueError("review mutated input")
     if "PRIVATE-CANARY" in encoded:
         raise ValueError("private token")
     if case == "late":
@@ -38,9 +41,18 @@ def exercise(root, case):
 
 
 if __name__ == "__main__":
-    for name in ("pending", "committed", "missing", "conflict", "mixed", "late", "peer", "unrelated"):
+    expected = {"pending": "continue", "committed": "skip", "missing": "hold",
+                "conflict": "hold", "mixed": "hold", "late": "skip",
+                "peer": "hold", "unrelated": "continue"}
+    failures = []
+    for name, wanted in expected.items():
         with TemporaryDirectory() as directory:
             try:
-                print(name, exercise(Path(directory), name))
+                actual = exercise(Path(directory), name)
             except Exception as exc:
-                print(name, "error", type(exc).__name__)
+                actual = "error " + type(exc).__name__
+            print(name, actual)
+            if actual != wanted:
+                failures.append(name)
+    if failures:
+        raise SystemExit("unexpected outcomes: " + ", ".join(failures))
