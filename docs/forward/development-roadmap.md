@@ -18,37 +18,46 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-development-roadmap
 
-- Record: `stage:39ffa7a0633bc1b147eaf195`
+- Record: `stage:b47d321ba2b880e57be629c6`
 - Forward stage: development-roadmap; standing: **active**
-- Statement: Launch v1.1 after shipping v1.0.0 GA (6c0fe8f) by executing GDA-006 as a discriminating external multi-cycle trial pitting Future B (Autonomous Multi-Cycle Software Partner: full integrated Forward + Adaptive + Living Knowledge) against Future A (Zero-Friction Core-10 Continuity Kernel), while deferring Future C (Portable Cognitive-Package Substrate) to v2.0 and keeping GDA-012 blocked on author access.
-- Effect: Supersedes the fulfilled pre-1.0 Stage 5 roadmap (stage:dd004e6097dc814dcc6686ca) after v1.0.0 GA release (PR \#1505, tag v1.0.0) and DSR v8 polish (PR \#1506).
+- Statement: Develop one adaptive partner through GDA-006. Compare ordinary, lightweight, integrated and adaptive development on identical external missions. Seek sustained gains across successors (GDA-015), with human creative evaluation (GDA-012) separately gated.
+- Effect: Replace cross-project assignment with within-project comparison and preserve the independent software ambition.
 - Claim ceiling: Delegated v1.1 sequencing plan only; does not establish longitudinal superiority of Future B over Future A, GDA-015 cumulative agency fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.
-- Previous state: stage:dd004e6097dc814dcc6686ca
+- Previous state: stage:39ffa7a0633bc1b147eaf195
 - Consumes: stage:11c85485d166897a789baeb2, devstate:90594237f99898a15f9fd088
 - Pinned sources:
-  - `CHANGELOG.md` line 8, revision `cf2500c18c40a2465218b050cfea5eecb7f8e1c3`
-    (SHA-256: `be1fe71b553e878137bb6c8a07ce95edb85cfa7c00eed7d44936265658732438`)
-    — \#\# \[1.0.0\] - 2026-12-26
-  - `docs/developmental-knowledge.md` line 195, revision `cf2500c18c40a2465218b050cfea5eecb7f8e1c3`
-    (SHA-256: `1181e446bf016e37fab14231e31f799b702cb2ea539cbba8908243410fd65849`)
-    — \#\# Lesson 14 — Uncoached 2-cycle external construction trial (deepseek-harness) proves multi-cycle DSR v7 handoff and exposes continuity-init vs. reconcile-check noise
+  - `.sensemaking/evidence/adaptive-comparison.md` line 3, immutable file at target revision
+    (SHA-256: `38b034b1a9a85a1e2777f3d6a243ecb99eb3303fd554887299d29c7e85c8d3e7`)
+    — The owner selected D/C/D for v1.1. Develop a single adaptive partner, compare independent trajectories on the same target and judge cumulative capability.
+  - `.sensemaking/evidence/adaptive-comparison.md` line 4, immutable file at target revision
+    (SHA-256: `38b034b1a9a85a1e2777f3d6a243ecb99eb3303fd554887299d29c7e85c8d3e7`)
+    — This replaces assigning each method a different project. Retain the ordinary baseline and allow a lightweight outcome to win.
+  - `.sensemaking/evidence/matched-results.md` line 3, immutable file at target revision
+    (SHA-256: `caf8d42e2ba0219db5e455344b0fb608b1e04d72926991a8f98882d4d54975d9`)
+    — Four independent successors built on their own predecessors' work. All four final tools surfaced conflicting copies in either order. No live operator outcome was measured.
+  - `.sensemaking/evidence/matched-results.md` line 4, immutable file at target revision
+    (SHA-256: `caf8d42e2ba0219db5e455344b0fb608b1e04d72926991a8f98882d4d54975d9`)
+    — The ordinary, lightweight and integrated variants identified event prefixes. The adaptive variant blocked both unequal pairs and disclosed response text until a post-trial correction.
+  - `.sensemaking/evidence/matched-results.md` line 5, immutable file at target revision
+    (SHA-256: `caf8d42e2ba0219db5e455344b0fb608b1e04d72926991a8f98882d4d54975d9`)
+    — The common replay ran 21 variant tests and 12 ordered fixture comparisons. The methods differed in supplied guidance, not installed profiles. Cost and generalization remain unresolved.
 
 ## Multi-horizon completion roadmap
 
 **Horizon 1 - immediate core**
 
-- Outcome: Run a real discriminating v1.1 external trial (GDA-006) pitting Future B (full integrated loop on deepseek-harness Cycles 3-5) against Future A (stripped Core-10 + Brief + DSR v8 kernel on ohmygame or a cold 3rd repo).
+- Outcome: Establish which operator decisions survive independent continuation on the same DeepSeek Harness baseline.
 - Steps:
-  1. Freeze internal tooling and run uncoached Cycles 3-5 on deepseek-harness using the full integrated Forward + Adaptive + Living Knowledge loop (Future B, HIST-001).
-  2. Run a matched uncoached multi-cycle trial on ohmygame or a cold external repo using only Core-10 + Brief + DSR v8 (Future A) to measure real adoption and maintenance economy.
-- How it builds toward completion: Empirical discrimination between Future B and Future A on real multi-cycle external code rather than armchair debate.
+  1. Build rival offline operator experiences with matched authority and budget. Exercise the changed software and transfer each workspace separately.
+  2. Challenge the inherited direction with changed evidence. Compare safe decisions, effort and the new capabilities enabled by the earlier work.
+- How it builds toward completion: Select depth by observed marginal benefit. Retain ties and investigate shared failures.
 
 **Horizon 2 - empirical adequacy and user validation**
 
 - Outcome: Synthesize v1.1 external-trial evidence into a clear product-direction decision for v1.1/v2.0, fixing only mechanisms that unblock observed longitudinal failures.
 - Steps:
-  1. Compare Future B vs. Future A outcomes on cumulative origination (GDA-015), external Adaptive selection (HIST-001), and maintenance friction.
-  2. Present the v1.1 evidence dossier for owner ratification of whether v2.0 invests in full integrated agency (Future B), a lean kernel (Future A), or portable cognitive packages (Future C).
+  1. First observe an operator safely continuing after a changed sibling without duplicate effects. Replicate on another project only if that succeeds. Otherwise diagnose the failed decision.
+  2. Compare delayed failures and preservation costs before recommending further investment or narrowing the product.
 - How it builds toward completion: Evidence-grounded v1.1 release and owner-ratified v2.0 direction.
 
 **Completion horizon - a genuinely complete, usable product**
@@ -61,19 +70,18 @@ the rendering does not include its own enclosing commit ID.
 
 ### Trajectories to completion compared
 
-**Selected: future-b-partner-tested-against-future-a-kernel**
+**Selected: adaptive-partner-under-matched-comparison**
 
 - Steps:
-  1. Run Future B (full integrated Forward + Adaptive + Living Knowledge) across Cycles 3-5 on deepseek-harness to test HIST-001 and GDA-015.
-  2. Run Future A (stripped Core-10 + Brief + DSR v8 kernel) on ohmygame or a cold external repo as the live discriminating rival.
-  3. Synthesize observed longitudinal evidence to decide v1.1/v2.0 product focus before building any v2.0 cognitive-package machinery.
-- Fit with owner intent: Honors active owner commitments (integrated system + parallel Forward/Adaptive) while directly operationalizing GDA-006 competing futures.
-- Fit with the Product Definition: Tests whether the full portable continuity + Forward/Adaptive stack earns its upkeep over a lean Core-10 kernel on real external code.
-- Verified codebase prerequisites and risks: v1.0.0 GA is shipped and tagged at 6c0fe8f with DSR v8 polish (cf2500c), Core-10 CLI guide, and 8 active/revised lessons.
-- Why it wins: Wins over immediately stripping to Future A (which would abandon ratified commitments untested) and over jumping to Future C (speculative v2.0 machinery).
-- Throwaway-adapter / hard-gains risk: Low: freezes internal tooling during the external trial so zero speculative abstractions are added.
-- What gets harder in Horizons 2-3 if taken now: If Future B proves too heavy on small repos, quarantining advanced commands into an optional profile in v1.1/v2.0 remains straightforward.
-- Condition that forces pivoting to the foundational refactor: Pivot to Future A (Zero-Friction Core-10 Kernel) if 3-5 uncoached external cycles show Future B adds ceremony without beating Core-10 + Brief + DSR v8.
+  1. Build rival offline operator experiences with matched authority and budget. Exercise the changed software and transfer each workspace separately.
+  2. Challenge the inherited direction with changed evidence. Compare safe decisions, effort and the new capabilities enabled by the earlier work.
+- Fit with owner intent: The owner chose one partner with variable depth and cumulative agency as the test.
+- Fit with the Product Definition: Compare guided practices at a consequential recovery boundary. Installed profile use and effort are unverified.
+- Verified codebase prerequisites and risks: Isolated pinned SDK copies, local fixtures, fresh successors and ordinary notes as a live rival.
+- Why it wins: Same-source comparison reduces project confounding while retaining both fixed depths and ordinary engineering as rivals.
+- Throwaway-adapter / hard-gains risk: A restore gate costs more maintenance and can overblock genuine progress.
+- What gets harder in Horizons 2-3 if taken now: Committing a workflow before measuring operator burden could make a simpler path expensive to recover.
+- Condition that forces pivoting to the foundational refactor: Choose the cheaper depth when successors achieve equivalent safe operation. Reopen the architecture when no arm preserves the goal.
 
 **Not selected: future-a-zero-friction-kernel-immediately**
 
@@ -81,12 +89,12 @@ the rendering does not include its own enclosing commit ID.
   1. Quarantine the 46 specialized CLI commands and heavy Forward/Adaptive machinery behind an optional advanced profile immediately in v1.1.
   2. Optimize exclusively for 5-minute cold-start Core-10 + Brief + DSR v8 adoption across external coding agents.
 - Fit with owner intent: Maximizes GDA-014 adoption economy but soft-demotes ratified integrated-system and parallel Forward/Adaptive commitments before multi-cycle external testing.
-- Fit with the Product Definition: Narrows Sensemaking to a lightweight continuity kernel without testing whether full Adaptive/Forward orchestration pays off at Cycles 3-5.
+- Fit with the Product Definition: Favor the cheaper entry path if it achieves equivalent safe outcomes.
 - Verified codebase prerequisites and risks: Core-10 guide and lightweight continuity-reconcile-check are already live on main (cf2500c).
-- Why it lost: Loses to future-b-partner-tested-against-future-a-kernel because running Future A as the live rival inside GDA-006 tests both theses without premature retreat.
+- Why it lost: Keep the lightweight path available. A permanent reduction would preempt evidence from harder missions.
 - Throwaway-adapter / hard-gains risk: Medium: quarantining 46 commands requires profile/CLI migration notices.
 - What gets harder in Horizons 2-3 if taken now: Re-introducing integrated Forward/Adaptive workflows after publicly demoting them would fracture product identity.
-- Condition that forces pivoting to the foundational refactor: Adopt this trajectory only if the GDA-006 external trial falsifies Future B across 3-5 cycles.
+- Condition that forces pivoting to the foundational refactor: Prefer the simpler kernel on equivalent safe outcomes and lower measured cost.
 
 ## Consumed records and context
 
@@ -358,15 +366,15 @@ No indexed findings or reviews consume this active record.
 
 ### development-path-cold-start-third-repository
 
-- Record: `stage:43c7f287b25d15acfd84436a`
+- Record: `stage:c34c419fa33c132cec8f9ff7`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
 - Effect: Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:cc17c0730c2d3dd01b87d938
-- Alternative to: stage:39ffa7a0633bc1b147eaf195
+- Previous state: stage:43c7f287b25d15acfd84436a
+- Alternative to: stage:b47d321ba2b880e57be629c6
 - Reconsider when: When familiarity with both projects obscures whether a successor can work independently.
-- Consumes: stage:39ffa7a0633bc1b147eaf195, stage:11c85485d166897a789baeb2
+- Consumes: stage:b47d321ba2b880e57be629c6, stage:11c85485d166897a789baeb2
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
@@ -377,15 +385,15 @@ No indexed findings or reviews consume this active record.
 
 ### development-path-one-command-adoption
 
-- Record: `stage:f92b5a5ad574140c5fd62b4c`
+- Record: `stage:ad2415277a6e866df2c8c199`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
 - Effect: Treats adoption friction, not missing validation, as the bottleneck.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:3cdef90bf82f6c1ca840f876
-- Alternative to: stage:39ffa7a0633bc1b147eaf195
+- Previous state: stage:f92b5a5ad574140c5fd62b4c
+- Alternative to: stage:b47d321ba2b880e57be629c6
 - Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
-- Consumes: stage:39ffa7a0633bc1b147eaf195, stage:11c85485d166897a789baeb2
+- Consumes: stage:b47d321ba2b880e57be629c6, stage:11c85485d166897a789baeb2
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
@@ -396,15 +404,15 @@ No indexed findings or reviews consume this active record.
 
 ### development-path-owner-brief-in-use
 
-- Record: `stage:2df57c812af3d049c10f6188`
+- Record: `stage:6d4dd3c885323715c3c94ef9`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
 - Effect: Prioritizes the owner-experience lever over agent capability.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:be42eab97e13a3f2c71a8dc3
-- Alternative to: stage:39ffa7a0633bc1b147eaf195
+- Previous state: stage:2df57c812af3d049c10f6188
+- Alternative to: stage:b47d321ba2b880e57be629c6
 - Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
-- Consumes: stage:39ffa7a0633bc1b147eaf195, stage:11c85485d166897a789baeb2
+- Consumes: stage:b47d321ba2b880e57be629c6, stage:11c85485d166897a789baeb2
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
@@ -415,15 +423,15 @@ No indexed findings or reviews consume this active record.
 
 ### development-roadmap-adaptive-first
 
-- Record: `stage:07c79a3ee09ec7cec11710e7`
+- Record: `stage:d3ee4e32057790c0db532cd5`
 - Forward stage: development-roadmap; standing: **rejected**
 - Statement: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
 - Effect: Would have validated the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set; the owner chose to build the Adaptive Stage-Selection Skill Set first, so this ordering is not current.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:232a900c9e6ded479f359253
-- Alternative to: stage:39ffa7a0633bc1b147eaf195
+- Previous state: stage:07c79a3ee09ec7cec11710e7
+- Alternative to: stage:b47d321ba2b880e57be629c6
 - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
-- Consumes: stage:39ffa7a0633bc1b147eaf195, stage:11c85485d166897a789baeb2
+- Consumes: stage:b47d321ba2b880e57be629c6, stage:11c85485d166897a789baeb2
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
@@ -434,15 +442,15 @@ No indexed findings or reviews consume this active record.
 
 ### development-roadmap-sensemaking-only
 
-- Record: `stage:b70f760b99df18beadfa0ec3`
+- Record: `stage:d29a589085eeb4c80c62e31b`
 - Forward stage: development-roadmap; standing: **rejected**
 - Statement: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
 - Effect: Would narrow the product to the first repository.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:b6ed83fd88e4fb064be751b0
-- Alternative to: stage:39ffa7a0633bc1b147eaf195
+- Previous state: stage:b70f760b99df18beadfa0ec3
+- Alternative to: stage:b47d321ba2b880e57be629c6
 - Reconsider when: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
-- Consumes: stage:39ffa7a0633bc1b147eaf195, stage:11c85485d166897a789baeb2
+- Consumes: stage:b47d321ba2b880e57be629c6, stage:11c85485d166897a789baeb2
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)

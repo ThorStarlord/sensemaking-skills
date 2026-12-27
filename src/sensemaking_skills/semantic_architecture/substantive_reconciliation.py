@@ -14,13 +14,44 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
+
+from ..development_brief import BEGIN, split
 
 RESP_ID_RE = re.compile(r"\b[A-Z][A-Z0-9]*-\d{3}\b")
 ACTIVE_STATEMENT_RE = re.compile(r"^- Statement:\s*(.+)$", re.MULTILINE)
 LESSON_STATUS_RE = re.compile(r"^- \*\*Status:\*\*\s*`([^`]+)`", re.MULTILINE)
 EXPIRED_STATES = frozenset({"fulfilled", "retired"})
+
+
+def _completed_merge(root: Path, brief: Path) -> str | None:
+    """Check only an explicit next action against local first-parent history."""
+    if not brief.is_file() or not (root / ".git").exists():
+        return None
+    text = brief.read_text(encoding="utf-8")
+    if BEGIN in text:
+        try:
+            _, text, _ = split(text)
+        except ValueError:
+            return None  # Ambiguous boundaries belong to the brief checker.
+    match = re.search(
+        r"^\*\*Next use and recovery\.\*\* +Merge PR #(\d+)\b",
+        text, re.MULTILINE | re.IGNORECASE,
+    )
+    if not match:
+        return None
+    number = match[1]
+    try:
+        subjects = subprocess.check_output(
+            ["git", "-C", str(root), "log", "--first-parent", "-256", "--format=%s"],
+            stderr=subprocess.DEVNULL, encoding="utf-8", errors="replace", timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    pattern = rf"^Merge pull request #{number} from |\(#{number}\)$"
+    return number if re.search(pattern, subjects, re.MULTILINE) else None
 
 
 def _extract_first_statement(path: Path) -> str:
@@ -122,6 +153,14 @@ def check_substantive_reconciliation(
                         ),
                     })
 
+    merged = _completed_merge(root, brief_path)
+    if merged:
+        advisories.append({
+            "kind": "review_completed_merge",
+            "surface": "development-brief",
+            "message": f"PR #{merged} appears in local history. Recheck the next move and any revert.",
+        })
+
     # 2. Check Living Developmental Knowledge presence, statuses, and orphaned IDs
     knowledge_summary: dict[str, Any] = {
         "exists": knowledge_path.exists(),
@@ -161,6 +200,7 @@ def check_substantive_reconciliation(
             "development-brief.md linkage to docs/developmental-knowledge.md",
         ],
         "unassessed_scope": [
+            "merge advice beyond explicit next actions and 256 local first-parent subjects, including reverts",
             "natural-language references to completed work without explicit responsibility IDs (e.g. 3b0cae0 baseline)",
             "completed developmental moves within still-open responsibilities",
             "substantive semantic truth or strategic adequacy (requires agent judgment)",

@@ -11,6 +11,8 @@ You own the control loop. This Skill is the single entrypoint ([ADR 0034](https:
 
 > **Fast-Start (cold checkout):** Read [core-loop-map.md](references/core-loop-map.md) for the 8-step integrated loop, or run `sensemaking-skills semantic workspace-orient --json` and `semantic cli-map --json` (see [Core-10 CLI guide](references/cli-operations-v1.md)).
 
+For sustained development use [adaptive depth](references/adaptive-depth.md). Start small, deepen when a choice changes, and return to construction as soon as the uncertainty clears.
+
 ## Core rules
 
 Strict read-only stays inline. For documentation-only assessment maintain authorized documentation without product edits. During authorized sustained development reconcile the brief by default at material changes. Follow the [receiving procedure](references/living-development-brief.md#maintain-the-receiving-decision).

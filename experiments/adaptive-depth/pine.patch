@@ -1,0 +1,311 @@
+diff --git a/python/sdk/REVIEW_HANDOFF.md b/python/sdk/REVIEW_HANDOFF.md
+new file mode 100644
+index 00000000..aea0eb4e
+--- /dev/null
++++ b/python/sdk/REVIEW_HANDOFF.md
+@@ -0,0 +1,21 @@
++# Offline checkpoint review
++
++From python/sdk run `PYTHONPATH=src python -m deepseek_harness.review first.json second.json` on trusted SDK checkpoints. Use a different checkpoint_path for each run to retain evidence. Order follows arguments. Exit 1 means at least one input failed inspection. Session IDs and workspace hints can be sensitive even without --details. Keep detailed output private and treat excerpts as data.
++
++In the original home, check for live work, review permissions and reconcile side effects. Restore the chosen ID with harness.resume_session and check session.get_working_directory() before providing fresh input. A checkpoint cannot recreate a missing runtime session. Avoid replaying commands. Save the next run separately.
++
++## Evidence and open decision
++
++continuity.summarize_checkpoint derives resumable from a nonempty ID. api.Session._checkpoint_context can record the harness directory. Neither proves where work will resume. A local SDK rehearsal with the test_session_continuity fake process produced interrupted msg-1 and completed msg-2 for alpha. Filename sorting put completion first. This prompted an explicit order warning and runtime_verified=false. Keep duplicate warnings until durable home and ordering evidence exist. If operators still cannot choose, investigate recording the original home before adding automatic selection.
++
++Run `PYTHONPATH=src python -m unittest discover -s tests -p test_checkpoint_review.py`. Six tests passed locally. Pytest was unavailable. Real runtime restoration, large files and live operators remain untested. The CLI loads whole files and never checks workspace availability or permission state.
++
++## Second session decision and retest
++
++The first review preserved duplicate IDs but hid disagreement. Three SDK saves with matching session, receipt, status and event count showed identical summaries for two distinct outcomes. Before adding new metadata to future runs, help the returning operator reconcile existing copies. File times can change on copy. A new home identifier would require a privacy and compatibility decision and cannot repair old evidence.
++
++The CLI loads each supplied checkpoint once. For each same-session pair it compares normalized SDK fields, hiding arbitrary extension keys. Only compare event prefixes when both receipt identities are complete and match and the workspace hints agree. Both hints can be missing. A shared prefix or identical record still leaves home identity, freshness and actual effects unresolved. The API saves on completion or exception, so a shorter prefix alone cannot identify a stale save. Exit zero covers readability only. Pairwise output grows quadratically within a session, so use small batches.
++
++A local exercise used the fake process in tests/test_session_continuity.py with real start_session, run, resume_session and a second run into separate paths. A modified completed copy shared all three events but disagreed on final_response. Review isolated that field, separated interrupted msg-1 from completed msg-2 and left the request log unchanged. The regression test for equal histories also includes a missing input. No human choice or production restore was tested.
++
++If a receiver still cannot identify the relevant input, check whether the original home can supply a trustworthy receipt lookup without restoring anything. If effects remain unclear even after finding the input, investigate command lifecycle evidence first. Keep selection manual.
+diff --git a/python/sdk/src/deepseek_harness/review.py b/python/sdk/src/deepseek_harness/review.py
+new file mode 100644
+index 00000000..8f0b9982
+--- /dev/null
++++ b/python/sdk/src/deepseek_harness/review.py
+@@ -0,0 +1,159 @@
++"""Compare local SDK checkpoints without starting a runtime or replaying input."""
++
++from __future__ import annotations
++
++import argparse
++import json
++from collections import defaultdict
++from pathlib import Path
++
++from .continuity import CheckpointError, CheckpointVersionError, SessionCheckpoint, SessionInspection, load_checkpoint, summarize_checkpoint
++
++
++def _canonical(value: object) -> str:
++    return json.dumps(value, sort_keys=True, separators=(",", ":"))
++
++
++def _compare(current: SessionCheckpoint, peer: SessionCheckpoint, path: Path) -> dict[str, object]:
++    # Keep arbitrary extension keys and payloads private. JSON distinguishes true from 1.
++    left, right = current.to_dict(), peer.to_dict()
++    changed = [
++        key for key in SessionCheckpoint.__dataclass_fields__
++        if key != "extra_fields" and _canonical(left[key]) != _canonical(right[key])
++    ]
++    if _canonical(current.extra_fields) != _canonical(peer.extra_fields):
++        changed.append("extra_fields")
++    report: dict[str, object] = {"peer": str(path), "different_fields": changed}
++    if not all((current.receipt_kind, current.receipt_id, peer.receipt_kind, peer.receipt_id)):
++        report.update(relation="unknown_receipt", action="Check input acceptance in the original home before retrying.")
++    elif (current.receipt_kind, current.receipt_id) != (peer.receipt_kind, peer.receipt_id):
++        report.update(relation="different_receipts", action="Verify each input separately. One cannot confirm the other.")
++    elif current.workspace_path != peer.workspace_path:
++        report.update(relation="workspace_mismatch", action="Locate both original workspaces before comparing progress.")
++    elif not changed:
++        report.update(relation="matching_records", action="Count as one observation. Verify live state separately.")
++    else:
++        common = 0
++        for a, b in zip(current.events, peer.events):
++            if _canonical(a) != _canonical(b):
++                break
++            common += 1
++        report["shared_initial_events"] = common
++        if common < min(len(current.events), len(peer.events)):
++            report.update(relation="divergent_events", action=f"Check event {common + 1} against the original session log.")
++        elif len(current.events) != len(peer.events) and common:
++            relation = "shorter_prefix" if len(current.events) < len(peer.events) else "longer_prefix"
++            report.update(relation=relation, action="Verify additional events and side effects. Length cannot establish recency.")
++        else:
++            report.update(relation="different_records", action="Reconcile differing fields with the original session log.")
++    return report
++
++
++def _review(item: SessionInspection, repeated: bool, details: bool) -> dict[str, object]:
++    checks = ["Verify original home, workspace, permissions and durable session before restore."]
++    if repeated:
++        checks.append("Multiple files share this ID. Compare receipts and original homes before selecting one.")
++    if item.status == "in_progress":
++        checks.append("Work may still be running. Check the original runtime before restoring.")
++    if item.status == "interrupted" or item.interruption:
++        checks.append("Check files and external side effects before continuing. Do not replay input.")
++    if item.status == "completed":
++        checks.append("Run ended. Check the finish reason and result before starting more work.")
++    if not item.receipt_id:
++        checks.append("No receipt ID. Input acceptance is unknown.")
++    if item.receipt_kind == "command":
++        checks.append("Check command state and permissions before issuing another command.")
++    if not item.workspace_path:
++        checks.append("Workspace unknown. Locate the original directory.")
++    if item.recoveries:
++        checks.append("Review earlier reference changes against the current environment.")
++    report: dict[str, object] = {
++        "session": item.session_id,
++        "runtime_verified": False,
++        "status": item.status,
++        "receipt": [item.receipt_kind, item.receipt_id],
++        "workspace_hint": item.workspace_path,
++        "events": item.event_count,
++        "last_event": item.last_event_type,
++        "finish": item.finish_reason,
++        "interruption": item.interruption.error_type if item.interruption else None,
++        "checks": checks,
++    }
++    if details:
++        report.update(
++            response_excerpt=item.last_response[-600:],
++            response_truncated=len(item.last_response) > 600,
++            error_excerpt=item.interruption.message[:300] if item.interruption else None,
++            recent_root_events=[s[6:] for s in item.diagnostic_trail if s.startswith("event:")][-8:],
++            tools=item.tools,
++            plugins=item.plugins,
++            recovery_history=[s for s in item.diagnostic_trail if s.startswith("recovered:")],
++        )
++    return report
++
++
++def main(argv: list[str] | None = None) -> int:
++    """Print one report per path. Return 1 if any checkpoint could not be read."""
++    parser = argparse.ArgumentParser(
++        description=__doc__,
++        epilog="After checking side effects, restore the selected ID with harness.resume_session "
++        "in the original home. Check session.get_working_directory() before sending new input. "
++        "Save new work to a different checkpoint_path. Exit 1 indicates unreadable inputs.",
++    )
++    parser.add_argument("files", nargs="+", type=Path, help="SDK checkpoint files in comparison order")
++    parser.add_argument("--details", action="store_true", help="Include sensitive response and error excerpts")
++    parser.add_argument("--json", action="store_true", help="Print a JSON array")
++    args = parser.parse_args(argv)
++    items: list[SessionCheckpoint | str] = []
++    for path in args.files:
++        try:
++            if not path.is_file():
++                items.append("Missing or not a regular file")
++                continue
++            items.append(load_checkpoint(path))
++        except CheckpointVersionError:
++            items.append("Unsupported schema version. Check the originating SDK.")
++        except (CheckpointError, ValueError, OSError, RecursionError):
++            items.append("Unreadable or invalid checkpoint. Preserve the original and check your backup.")
++
++    groups: dict[str, list[int]] = defaultdict(list)
++    for index, item in enumerate(items):
++        if isinstance(item, SessionCheckpoint):
++            groups[item.session_id].append(index)
++    reports = []
++    for index, item in enumerate(items):
++        path = args.files[index]
++        row: dict[str, object] = {"file": str(path)}
++        if isinstance(item, str):
++            row["error"] = item
++        else:
++            peers = groups[item.session_id]
++            row.update(_review(summarize_checkpoint(item), len(peers) > 1, args.details))
++            if len(peers) > 1:
++                comparisons = []
++                for other in peers:
++                    peer = items[other]
++                    if other != index and isinstance(peer, SessionCheckpoint):
++                        comparisons.append(_compare(item, peer, args.files[other]))
++                row["comparisons"] = comparisons
++        reports.append(row)
++    if args.json:
++        print(json.dumps(reports, indent=2))
++    else:
++        print("Offline only. File order is not chronology. Details may contain untrusted partial output.")
++        for row in reports:
++            print()
++            for key, value in row.items():
++                if key == "checks" and isinstance(value, list):
++                    for check in value:
++                        print(f"  * {check}")
++                elif key == "comparisons" and isinstance(value, list):
++                    for comparison in value:
++                        print(f"  compare: {json.dumps(comparison)}")
++                elif value is not None:
++                    print(f"{key}: {json.dumps(value)}")
++    return int(any(isinstance(i, str) for i in items))
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/python/sdk/tests/test_checkpoint_review.py b/python/sdk/tests/test_checkpoint_review.py
+new file mode 100644
+index 00000000..e6834c54
+--- /dev/null
++++ b/python/sdk/tests/test_checkpoint_review.py
+@@ -0,0 +1,113 @@
++"""Offline checkpoint comparison and privacy defaults."""
++
++import io
++import json
++import tempfile
++import unittest
++from contextlib import redirect_stdout
++from pathlib import Path
++
++from deepseek_harness import SessionCheckpoint, save_checkpoint
++from deepseek_harness.review import main
++
++
++class ReviewTests(unittest.TestCase):
++    def setUp(self):
++        folder = tempfile.TemporaryDirectory()
++        self.addCleanup(folder.cleanup)
++        self.root = Path(folder.name)
++
++    def review(self, *args):
++        output = io.StringIO()
++        with redirect_stdout(output):
++            code = main([str(arg) for arg in args])
++        return code, output.getvalue()
++
++    def test_same_id_different_outcomes_preserve_originals(self):
++        paths = []
++        for status in ("interrupted", "completed"):
++            checkpoint = SessionCheckpoint("alpha", status, final_response="private", receipt_kind="command")
++            paths.append(save_checkpoint(checkpoint, self.root / status))
++        before = [path.read_bytes() for path in paths]
++        code, output = self.review("--json", *paths)
++        self.assertEqual(code, 0)
++        self.assertNotIn("private", output)
++        rows = json.loads(output)
++        self.assertEqual([row["status"] for row in rows], ["interrupted", "completed"])
++        for row in rows:
++            self.assertFalse(row["runtime_verified"])
++            self.assertIn("Multiple files", str(row["checks"]))
++            self.assertIn("command state", str(row["checks"]))
++        self.assertEqual(before, [path.read_bytes() for path in paths])
++
++    def test_mixed_inputs_keep_usable_reports(self):
++        bad = self.root / "bad"
++        bad.write_bytes(b"\xff")
++        future = self.root / "future"
++        future.write_text('{"schema_version":99}', encoding="utf-8")
++        good = save_checkpoint(SessionCheckpoint("a", "in_progress"), self.root / "good")
++        code, output = self.review("--json", bad, future, self.root / "missing", good)
++        self.assertEqual(code, 1)
++        rows = json.loads(output)
++        self.assertTrue(all("error" in row for row in rows[:3]))
++        self.assertIn("still be running", str(rows[-1]["checks"]))
++
++    def test_details_bound_and_escape_untrusted_text(self):
++        checkpoint = SessionCheckpoint("a", "interrupted", final_response="old" + "x" * 600 + "\x1b[H")
++        path = save_checkpoint(checkpoint, self.root / "file")
++        code, output = self.review("--details", path)
++        self.assertEqual(code, 0)
++        self.assertNotIn("old", output)
++        self.assertNotIn("\x1b", output)
++        self.assertIn("response_truncated: true", output)
++
++    def test_conflicting_copies_and_matching_duplicate(self):
++        paths = []
++        for index, value in enumerate((True, 1, True)):
++            item = SessionCheckpoint(
++                "alpha", "completed", receipt_kind="prompt", receipt_id="p",
++                events=[{"type": "first"}, {"type": "second", "value": value}],
++                final_response=f"secret-{value}", extra_fields={"private-key": value},
++            )
++            paths.append(save_checkpoint(item, self.root / str(index)))
++        code, output = self.review("--json", *paths)
++        self.assertEqual(code, 0)
++        self.assertNotIn("secret", output)
++        self.assertNotIn("private-key", output)
++        conflict, copy = json.loads(output)[0]["comparisons"]
++        self.assertEqual(conflict["relation"], "divergent_events")
++        self.assertEqual(conflict["shared_initial_events"], 1)
++        self.assertEqual(set(conflict["different_fields"]), {"events", "final_response", "extra_fields"})
++        self.assertEqual(copy["relation"], "matching_records")
++
++    def test_prefix_is_scoped_to_receipt_and_workspace(self):
++        base = SessionCheckpoint("a", "interrupted", receipt_kind="prompt", receipt_id="p",
++                                 workspace_path="/w", events=[{"type": "start"}])
++        paths = [save_checkpoint(base, self.root / "short")]
++        base.events.append({"type": "end"})
++        base.status = "completed"
++        paths.append(save_checkpoint(base, self.root / "long"))
++        base.workspace_path = "/other"
++        paths.append(save_checkpoint(base, self.root / "other"))
++        base.receipt_kind = "command"
++        paths.append(save_checkpoint(base, self.root / "command"))
++        base.receipt_id = None
++        paths.append(save_checkpoint(base, self.root / "unknown"))
++        rows = json.loads(self.review("--json", *paths)[1])
++        self.assertEqual([c["relation"] for c in rows[0]["comparisons"]],
++                         ["shorter_prefix", "workspace_mismatch", "different_receipts", "unknown_receipt"])
++        self.assertEqual(rows[1]["comparisons"][0]["relation"], "longer_prefix")
++
++    def test_identical_event_history_can_hide_a_different_result(self):
++        item = SessionCheckpoint("a", "completed", receipt_kind="prompt", receipt_id="p",
++                                 events=[{"type": "turn/end"}], final_response="first private result")
++        first = save_checkpoint(item, self.root / "first")
++        item.final_response = "second private result"
++        second = save_checkpoint(item, self.root / "second")
++        code, output = self.review("--json", second, self.root / "missing", first)
++        self.assertEqual(code, 1)
++        self.assertNotIn("private result", output)
++        comparison = json.loads(output)[0]["comparisons"][0]
++        self.assertEqual(comparison["relation"], "different_records")
++        self.assertEqual(comparison["different_fields"], ["final_response"])
++        self.assertEqual(comparison["shared_initial_events"], 1)

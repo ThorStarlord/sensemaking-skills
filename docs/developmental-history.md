@@ -229,3 +229,45 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** v1.0.0 GA tagged (6c0fe8f); independent DSR v7 Post-1.0 Competing Futures review (6e207d0e86dea3171e3f28e1f804df71)
 - **Authority:** delegated
 - **Successor links:** none
+
+## `TR-033` — `GDA-006` (`in_progress` -> `in_progress`)
+
+- **Reason:** Four matched SDK variants constructed and replayed. All surfaced conflicting snapshots. Restoration and copy guards differ. Compare real operator cost and safe control before choosing.
+- **Evidence:** docs/normal-use/matched-depth.md and experiments/adaptive-depth/
+- **Authority:** Delegated comparison under owner D/C/D direction, no acceptance claim
+- **Successor links:** `stage:b47d321ba2b880e57be629c6`, `adaptive:1ed9e9dc3d3fd11ee82ab3af`
+
+## `TR-034` — `GDA-008` (`exercised` -> `exercised`)
+
+- **Reason:** Successors developed duplicate warnings into evidence comparisons. A privacy failure led to adopting opt-in excerpts. Operator benefit remains unmeasured.
+- **Evidence:** docs/normal-use/matched-depth.md and experiments/adaptive-depth/
+- **Authority:** Delegated comparison under owner D/C/D direction, no acceptance claim
+- **Successor links:** `stage:b47d321ba2b880e57be629c6`, `adaptive:1ed9e9dc3d3fd11ee82ab3af`
+
+## `TR-035` — `GDA-010` (`exercised` -> `exercised`)
+
+- **Reason:** Repeated ordered comparisons after successor changes and corrected the adaptive CLI response disclosure. Real side effects and long delays remain unobserved.
+- **Evidence:** docs/normal-use/matched-depth.md and experiments/adaptive-depth/
+- **Authority:** Delegated comparison under owner D/C/D direction, no acceptance claim
+- **Successor links:** `stage:b47d321ba2b880e57be629c6`, `adaptive:1ed9e9dc3d3fd11ee82ab3af`
+
+## `TR-036` — `GDA-013` (`exercised` -> `exercised`)
+
+- **Reason:** The stale sibling test transferred to OhMyGame cache invalidation at ee6753bc. An older rejection preserved the replacement. This is a narrow check, not a second longitudinal study.
+- **Evidence:** docs/normal-use/matched-depth.md and experiments/adaptive-depth/
+- **Authority:** Delegated comparison under owner D/C/D direction, no acceptance claim
+- **Successor links:** `stage:b47d321ba2b880e57be629c6`, `adaptive:1ed9e9dc3d3fd11ee82ab3af`
+
+## `TR-037` — `GDA-014` (`exercised` -> `exercised`)
+
+- **Reason:** Lesson 14 records two external construction turns after TR-026. Matched successors continued SDK work under assigned methods. Independent installation and unguided adoption remain open.
+- **Evidence:** docs/normal-use/matched-depth.md and experiments/adaptive-depth/
+- **Authority:** Delegated comparison under owner D/C/D direction, no acceptance claim
+- **Successor links:** `stage:b47d321ba2b880e57be629c6`, `adaptive:1ed9e9dc3d3fd11ee82ab3af`
+
+## `TR-038` — `GDA-015` (`exercised` -> `exercised`)
+
+- **Reason:** Fresh successors built new recovery capabilities in all four arms. Ordinary engineering remained competitive. No established longitudinal superiority.
+- **Evidence:** docs/normal-use/matched-depth.md and experiments/adaptive-depth/
+- **Authority:** Delegated comparison under owner D/C/D direction, no acceptance claim
+- **Successor links:** `stage:b47d321ba2b880e57be629c6`, `adaptive:1ed9e9dc3d3fd11ee82ab3af`

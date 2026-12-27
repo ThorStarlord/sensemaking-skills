@@ -143,13 +143,14 @@
       ],
       "realization_strategy": "Construct discriminating slices of rival futures and observe real creator tasks before converging.",
       "fulfillment_criteria": "At least two materially different futures constructed and discriminated on real beneficiary tasks.",
-      "evidence_and_limits": "Pending; no discriminating slice constructed yet.",
+      "evidence_and_limits": "Four matched SDK variants constructed and replayed. All surfaced conflicting snapshots. Restoration and copy guards differ. Compare real operator cost and safe control before choosing. See docs/normal-use/matched-depth.md.",
       "reconsideration_conditions": "Defer if no genuine architectural or experiential fork exists in the active target.",
       "related_responsibilities": [
         "GDA-008"
       ],
       "transition_refs": [
-        "TR-032"
+        "TR-032",
+        "TR-033"
       ]
     },
     {
@@ -190,13 +191,14 @@
       ],
       "realization_strategy": "Supply an actual prior discovery plus a changed problem and judge actual downstream benefit.",
       "fulfillment_criteria": "Demonstrated downstream transformation beyond restatement with observed benefit.",
-      "evidence_and_limits": "Exercised in paired fresh-agent Wave 3 experiment (docs/normal-use/2026-12-24-generative-continuity-inertia-experiment.md): zero inertia observed, complementary origination across continuity and architecture seams. Held below fulfilled pending uncoached external origination.",
+      "evidence_and_limits": "Successors developed duplicate warnings into evidence comparisons. A privacy failure led to adopting opt-in excerpts. Operator benefit remains unmeasured. See docs/normal-use/matched-depth.md.",
       "reconsideration_conditions": "Reconsider if restatement plus direct coding achieves equivalent downstream results.",
       "related_responsibilities": [
         "GDA-015"
       ],
       "transition_refs": [
-        "TR-027"
+        "TR-027",
+        "TR-034"
       ]
     },
     {
@@ -238,13 +240,14 @@
       ],
       "realization_strategy": "Exercise failure and recovery across an actual producer-to-receiver seam without substitute fixtures.",
       "fulfillment_criteria": "Verified end-to-end obligation preservation and recovery across a real interruption seam.",
-      "evidence_and_limits": "Exercised via Lesson 7 (delayed_observation) and knowledge-lesson-audit. Held below fulfilled pending re-evaluation of a delayed prediction across future cycles.",
+      "evidence_and_limits": "Repeated ordered comparisons after successor changes and corrected the adaptive CLI response disclosure. Real side effects and long delays remain unobserved. See docs/normal-use/matched-depth.md.",
       "reconsideration_conditions": "Reopen if seam checks duplicate existing integration tests without catching new failures.",
       "related_responsibilities": [
         "GDA-015"
       ],
       "transition_refs": [
-        "TR-029"
+        "TR-029",
+        "TR-035"
       ]
     },
     {
@@ -307,14 +310,15 @@
       ],
       "realization_strategy": "Identify shared causal relation and domain-specific differences across Auteur, OhMyGame and Harness, then build and observe.",
       "fulfillment_criteria": "Observed receiving improvement in a second domain grounded in a traced causal mechanism.",
-      "evidence_and_limits": "Transferred OhMyGame compatibility-safe checkpoint + offline recovery pattern into DeepSeek Harness Python SDK (exp/h2-dsh-sensemaking d24ed2ed, 95/95 pytest passed, ~34 calls vs ~46 ordinary; docs/normal-use/2026-12-23-horizon2-dsh-results.md). Held below fulfilled pending uncoached transfer.",
+      "evidence_and_limits": "The stale sibling test transferred to OhMyGame cache invalidation at ee6753bc. An older rejection preserved the replacement. This is a narrow check, not a second longitudinal study. See docs/normal-use/matched-depth.md.",
       "reconsideration_conditions": "Defer until at least one concrete source discovery and receiving target are ready.",
       "related_responsibilities": [
         "GDA-012",
         "GDA-014"
       ],
       "transition_refs": [
-        "TR-018"
+        "TR-018",
+        "TR-036"
       ]
     },
     {
@@ -332,7 +336,7 @@
       ],
       "realization_strategy": "Observe setup, Forward/Adaptive use, implementation and continuation; record friction and compare ordinary practice.",
       "fulfillment_criteria": "Completed uncoached adoption on an unfamiliar repository with friction and outcome report.",
-      "evidence_and_limits": "Exercised Sensemaking skills on two independent external repositories (OhMyGame ee6753bc and DeepSeek Harness db0821af) without maintainer coaching during execution. Cycle 1 added opt-in `semantic continuity-init` (TR-025). Cycle 2 observed cold-start init succeeding (<1s) but post-init register mutation stalling on JSON schema fields, and pivoted to add fail-closed `semantic responsibility-add` and `semantic responsibility-transition` CLI commands (TR-026; unit-tested; held below fulfilled pending Cycle 3 uncoached end-to-end observation).",
+      "evidence_and_limits": "Lesson 14 records two external construction turns after TR-026. Matched successors continued SDK work under assigned methods. Independent installation and unguided adoption remain open. See docs/normal-use/matched-depth.md.",
       "reconsideration_conditions": "Reopen packaging/onboarding if uncoached setup fails or stalls.",
       "related_responsibilities": [
         "GDA-015"
@@ -340,7 +344,8 @@
       "transition_refs": [
         "TR-019",
         "TR-025",
-        "TR-026"
+        "TR-026",
+        "TR-037"
       ]
     },
     {
@@ -360,11 +365,12 @@
       ],
       "realization_strategy": "Longitudinal multi-cycle evaluation with interruption, changed premises, independent review and at least two independent repositories.",
       "fulfillment_criteria": "Longitudinal evidence across at least two independent repositories meeting 1.0 qualification.",
-      "evidence_and_limits": "Multi-cycle evidence across two independent external repositories (OhMyGame ee6753bc x2 including open-outcome contradiction-and-pivot; DeepSeek Harness db0821af x1 with cross-project transfer) synthesized in docs/normal-use/2026-12-23-rc5-qualification-dossier.md. Held below fulfilled pending longitudinal uncoached real-world cycles.",
+      "evidence_and_limits": "Fresh successors built new recovery capabilities in all four arms. Ordinary engineering remained competitive. No established longitudinal superiority. See docs/normal-use/matched-depth.md.",
       "reconsideration_conditions": "Revisit thesis if longitudinal cycles show no cumulative advantage over ordinary practice.",
       "related_responsibilities": [],
       "transition_refs": [
-        "TR-023"
+        "TR-023",
+        "TR-038"
       ]
     },
     {
@@ -811,6 +817,84 @@
       "evidence": "v1.0.0 GA tagged (6c0fe8f); independent DSR v7 Post-1.0 Competing Futures review (6e207d0e86dea3171e3f28e1f804df71)",
       "authority": "delegated",
       "successor_links": []
+    },
+    {
+      "id": "TR-033",
+      "responsibility_id": "GDA-006",
+      "prior_state": "in_progress",
+      "resulting_state": "in_progress",
+      "reason": "Four matched SDK variants constructed and replayed. All surfaced conflicting snapshots. Restoration and copy guards differ. Compare real operator cost and safe control before choosing.",
+      "evidence": "docs/normal-use/matched-depth.md and experiments/adaptive-depth/",
+      "authority": "Delegated comparison under owner D/C/D direction, no acceptance claim",
+      "successor_links": [
+        "stage:b47d321ba2b880e57be629c6",
+        "adaptive:1ed9e9dc3d3fd11ee82ab3af"
+      ]
+    },
+    {
+      "id": "TR-034",
+      "responsibility_id": "GDA-008",
+      "prior_state": "exercised",
+      "resulting_state": "exercised",
+      "reason": "Successors developed duplicate warnings into evidence comparisons. A privacy failure led to adopting opt-in excerpts. Operator benefit remains unmeasured.",
+      "evidence": "docs/normal-use/matched-depth.md and experiments/adaptive-depth/",
+      "authority": "Delegated comparison under owner D/C/D direction, no acceptance claim",
+      "successor_links": [
+        "stage:b47d321ba2b880e57be629c6",
+        "adaptive:1ed9e9dc3d3fd11ee82ab3af"
+      ]
+    },
+    {
+      "id": "TR-035",
+      "responsibility_id": "GDA-010",
+      "prior_state": "exercised",
+      "resulting_state": "exercised",
+      "reason": "Repeated ordered comparisons after successor changes and corrected the adaptive CLI response disclosure. Real side effects and long delays remain unobserved.",
+      "evidence": "docs/normal-use/matched-depth.md and experiments/adaptive-depth/",
+      "authority": "Delegated comparison under owner D/C/D direction, no acceptance claim",
+      "successor_links": [
+        "stage:b47d321ba2b880e57be629c6",
+        "adaptive:1ed9e9dc3d3fd11ee82ab3af"
+      ]
+    },
+    {
+      "id": "TR-036",
+      "responsibility_id": "GDA-013",
+      "prior_state": "exercised",
+      "resulting_state": "exercised",
+      "reason": "The stale sibling test transferred to OhMyGame cache invalidation at ee6753bc. An older rejection preserved the replacement. This is a narrow check, not a second longitudinal study.",
+      "evidence": "docs/normal-use/matched-depth.md and experiments/adaptive-depth/",
+      "authority": "Delegated comparison under owner D/C/D direction, no acceptance claim",
+      "successor_links": [
+        "stage:b47d321ba2b880e57be629c6",
+        "adaptive:1ed9e9dc3d3fd11ee82ab3af"
+      ]
+    },
+    {
+      "id": "TR-037",
+      "responsibility_id": "GDA-014",
+      "prior_state": "exercised",
+      "resulting_state": "exercised",
+      "reason": "Lesson 14 records two external construction turns after TR-026. Matched successors continued SDK work under assigned methods. Independent installation and unguided adoption remain open.",
+      "evidence": "docs/normal-use/matched-depth.md and experiments/adaptive-depth/",
+      "authority": "Delegated comparison under owner D/C/D direction, no acceptance claim",
+      "successor_links": [
+        "stage:b47d321ba2b880e57be629c6",
+        "adaptive:1ed9e9dc3d3fd11ee82ab3af"
+      ]
+    },
+    {
+      "id": "TR-038",
+      "responsibility_id": "GDA-015",
+      "prior_state": "exercised",
+      "resulting_state": "exercised",
+      "reason": "Fresh successors built new recovery capabilities in all four arms. Ordinary engineering remained competitive. No established longitudinal superiority.",
+      "evidence": "docs/normal-use/matched-depth.md and experiments/adaptive-depth/",
+      "authority": "Delegated comparison under owner D/C/D direction, no acceptance claim",
+      "successor_links": [
+        "stage:b47d321ba2b880e57be629c6",
+        "adaptive:1ed9e9dc3d3fd11ee82ab3af"
+      ]
     }
   ]
 }

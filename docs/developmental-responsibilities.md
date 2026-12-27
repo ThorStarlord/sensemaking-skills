@@ -116,11 +116,11 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Rationale:** Avoids reducing strategic choice to feature ordering.
 - **Realization strategy:** Construct discriminating slices of rival futures and observe real creator tasks before converging.
 - **Fulfillment criteria:** At least two materially different futures constructed and discriminated on real beneficiary tasks.
-- **Evidence & limits:** Pending; no discriminating slice constructed yet.
+- **Evidence & limits:** Four matched SDK variants constructed and replayed. All surfaced conflicting snapshots. Restoration and copy guards differ. Compare real operator cost and safe control before choosing. See docs/normal-use/matched-depth.md.
 - **Reconsideration conditions:** Defer if no genuine architectural or experiential fork exists in the active target.
 - **Dependencies:** `GDA-005`
 - **Related responsibilities:** `GDA-008`
-- **Transition references:** `TR-032`
+- **Transition references:** `TR-032`, `TR-033`
 
 ## P1
 
@@ -148,11 +148,11 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Rationale:** Distinguishes genuine intellectual development from merely restating prior notes.
 - **Realization strategy:** Supply an actual prior discovery plus a changed problem and judge actual downstream benefit.
 - **Fulfillment criteria:** Demonstrated downstream transformation beyond restatement with observed benefit.
-- **Evidence & limits:** Exercised in paired fresh-agent Wave 3 experiment (docs/normal-use/2026-12-24-generative-continuity-inertia-experiment.md): zero inertia observed, complementary origination across continuity and architecture seams. Held below fulfilled pending uncoached external origination.
+- **Evidence & limits:** Successors developed duplicate warnings into evidence comparisons. A privacy failure led to adopting opt-in excerpts. Operator benefit remains unmeasured. See docs/normal-use/matched-depth.md.
 - **Reconsideration conditions:** Reconsider if restatement plus direct coding achieves equivalent downstream results.
 - **Dependencies:** `GDA-007`
 - **Related responsibilities:** `GDA-015`
-- **Transition references:** `TR-027`
+- **Transition references:** `TR-027`, `TR-034`
 
 ### `GDA-009` — Adaptive roadmap reconsideration
 
@@ -178,11 +178,11 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Rationale:** Independently green fixtures can hide broken handoff obligations.
 - **Realization strategy:** Exercise failure and recovery across an actual producer-to-receiver seam without substitute fixtures.
 - **Fulfillment criteria:** Verified end-to-end obligation preservation and recovery across a real interruption seam.
-- **Evidence & limits:** Exercised via Lesson 7 (delayed\_observation) and knowledge-lesson-audit. Held below fulfilled pending re-evaluation of a delayed prediction across future cycles.
+- **Evidence & limits:** Repeated ordered comparisons after successor changes and corrected the adaptive CLI response disclosure. Real side effects and long delays remain unobserved. See docs/normal-use/matched-depth.md.
 - **Reconsideration conditions:** Reopen if seam checks duplicate existing integration tests without catching new failures.
 - **Dependencies:** `GDA-009`
 - **Related responsibilities:** `GDA-015`
-- **Transition references:** `TR-029`
+- **Transition references:** `TR-029`, `TR-035`
 
 ### `GDA-011` — Methodological economy
 
@@ -240,11 +240,11 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Rationale:** Verbal analogy alone does not establish transfer.
 - **Realization strategy:** Identify shared causal relation and domain-specific differences across Auteur, OhMyGame and Harness, then build and observe.
 - **Fulfillment criteria:** Observed receiving improvement in a second domain grounded in a traced causal mechanism.
-- **Evidence & limits:** Transferred OhMyGame compatibility-safe checkpoint + offline recovery pattern into DeepSeek Harness Python SDK (exp/h2-dsh-sensemaking d24ed2ed, 95/95 pytest passed, \~34 calls vs \~46 ordinary; docs/normal-use/2026-12-23-horizon2-dsh-results.md). Held below fulfilled pending uncoached transfer.
+- **Evidence & limits:** The stale sibling test transferred to OhMyGame cache invalidation at ee6753bc. An older rejection preserved the replacement. This is a narrow check, not a second longitudinal study. See docs/normal-use/matched-depth.md.
 - **Reconsideration conditions:** Defer until at least one concrete source discovery and receiving target are ready.
 - **Dependencies:** `GDA-005`
 - **Related responsibilities:** `GDA-012`, `GDA-014`
-- **Transition references:** `TR-018`
+- **Transition references:** `TR-018`, `TR-036`
 
 ### `GDA-014` — Independent adoption
 
@@ -255,11 +255,11 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Rationale:** Validates product usability beyond maintainer-assisted sessions.
 - **Realization strategy:** Observe setup, Forward/Adaptive use, implementation and continuation; record friction and compare ordinary practice.
 - **Fulfillment criteria:** Completed uncoached adoption on an unfamiliar repository with friction and outcome report.
-- **Evidence & limits:** Exercised Sensemaking skills on two independent external repositories (OhMyGame ee6753bc and DeepSeek Harness db0821af) without maintainer coaching during execution. Cycle 1 added opt-in \`semantic continuity-init\` (TR-025). Cycle 2 observed cold-start init succeeding (\<1s) but post-init register mutation stalling on JSON schema fields, and pivoted to add fail-closed \`semantic responsibility-add\` and \`semantic responsibility-transition\` CLI commands (TR-026; unit-tested; held below fulfilled pending Cycle 3 uncoached end-to-end observation).
+- **Evidence & limits:** Lesson 14 records two external construction turns after TR-026. Matched successors continued SDK work under assigned methods. Independent installation and unguided adoption remain open. See docs/normal-use/matched-depth.md.
 - **Reconsideration conditions:** Reopen packaging/onboarding if uncoached setup fails or stalls.
 - **Dependencies:** `GDA-001`, `GDA-002`
 - **Related responsibilities:** `GDA-015`
-- **Transition references:** `TR-019`, `TR-025`, `TR-026`
+- **Transition references:** `TR-019`, `TR-025`, `TR-026`, `TR-037`
 
 ### `GDA-015` — Cumulative developmental agency
 
@@ -270,11 +270,11 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Rationale:** A collection of local successes does not establish cumulative agency.
 - **Realization strategy:** Longitudinal multi-cycle evaluation with interruption, changed premises, independent review and at least two independent repositories.
 - **Fulfillment criteria:** Longitudinal evidence across at least two independent repositories meeting 1.0 qualification.
-- **Evidence & limits:** Multi-cycle evidence across two independent external repositories (OhMyGame ee6753bc x2 including open-outcome contradiction-and-pivot; DeepSeek Harness db0821af x1 with cross-project transfer) synthesized in docs/normal-use/2026-12-23-rc5-qualification-dossier.md. Held below fulfilled pending longitudinal uncoached real-world cycles.
+- **Evidence & limits:** Fresh successors built new recovery capabilities in all four arms. Ordinary engineering remained competitive. No established longitudinal superiority. See docs/normal-use/matched-depth.md.
 - **Reconsideration conditions:** Revisit thesis if longitudinal cycles show no cumulative advantage over ordinary practice.
 - **Dependencies:** `GDA-008`, `GDA-010`, `GDA-013`, `GDA-014`
 - **Related responsibilities:** none
-- **Transition references:** `TR-023`
+- **Transition references:** `TR-023`, `TR-038`
 
 ### `HIST-002` — 1.0 RC5 release qualification across two independent repositories
 

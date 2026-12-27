@@ -1,0 +1,373 @@
+diff --git a/python/sdk/HANDOFF.md b/python/sdk/HANDOFF.md
+new file mode 100644
+index 00000000..546483b9
+--- /dev/null
++++ b/python/sdk/HANDOFF.md
+@@ -0,0 +1,38 @@
++# Review interrupted SDK runs offline
++
++From python/sdk in an environment with the SDK dependencies, use SDK checkpoint JSON files written by Session.run(checkpoint_path=...). Native JSONL logs use a separate format.
++
++```sh
++export PYTHONPATH=src
++python -m deepseek_harness.handoff runs/*.json
++python -m deepseek_harness.handoff runs/a.json --details --workspace "$PWD" --tools edit read
++python -m deepseek_harness.handoff runs/a.json --workspace "$PWD" --tools edit read --review DIGEST --copy reviewed.json
++```
++
++Choose the actual project directory instead of "$PWD" when appropriate. Compare receipt IDs and recent root events across snapshots. For multiple files, keep all inputs and select one explicitly. File order does not establish chronology. Details include potentially sensitive response and error excerpts. Even basic reports expose identifiers and paths. Treat all output as private, untrusted evidence.
++
++Use --tools and --plugins after filenames for complete inventories. Empty means none available, omitted means unchecked. A proposed detachment blocks copying. Supply --workspace to replace a moved path or assign a missing one. Review the proposed changes and substitute the exact review digest. A changed source or plan requires another review. The digest checks freshness of the read snapshot only. Stop concurrent writers first. Copies use SDK serialization and exclusive hard-link publication in an existing trusted directory. Use a filesystem supporting hard links. Preserve originals for forensic details including unknown nested fields.
++
++With --json the result is an array. Inspect each holds list even on exit 0. Exit 1 indicates individual read or copy failures and 2 indicates usage errors.
++
++Before continuing, check durable runtime history and actual filesystem or external effects. A recorded receipt can represent already executed work. With the original runtime store available and a correctly configured harness, use session = harness.resume_from_checkpoint("reviewed.json") and verify session.get_working_directory() before issuing any follow-up. A checkpoint cannot recreate missing runtime history or relocate running processes. Save subsequent runs to fresh paths.
++
++Run PYTHONPATH=src python -m unittest discover -s tests -p test_handoff.py for offline regression checks.
++
++
++## Review several copies together
++
++```sh
++python -m deepseek_harness.handoff runs/*.json --select runs/b.json --workspace "$PWD"
++python -m deepseek_harness.handoff runs/*.json --select runs/b.json --workspace "$PWD" --review DIGEST --copy reviewed.json
++```
++
++Use the digest from the selected row. It covers all supplied filenames, contents and plans, independent of argument order. Keep the output outside the input glob. The command cannot discover omitted evidence or lock files against changes during review.
++
++Read comparisons from the row's perspective. An extension has the peer's full event and notification streams as prefixes, with positive counts showing the additional records. Divergence positions start at one. Equivalent or extended records can qualify for copying when the remaining checks pass. Neither proves chronology. Different receipts can represent successive runs, but these files alone cannot order them. Incompatible metadata, conflicting responses at equal event histories, incomparable streams or shorter histories block that selection. An unreadable file blocks every selection. Resolve discrepancies against the runtime store before starting a separate review with a verified set.
++
++An interrupted run with no events, inconsistent recorded root notifications, a finish reason, turn/end or command/done needs manual investigation. Even an earlier turn boundary may trigger this conservative hold. Preserve all files and check actual effects before retrying anything.
++
++## Maintenance notes
++
++Seven unittest cases cover the original behavior and comparison gates. A direct SDK smoke run used the local runtime fixture from tests/test_session_continuity.py to crash, compare a shortened snapshot, copy the extended checkpoint, resume and finish a follow-up. The fixture simulates the transport peer. Durable runtime history and real tool effects remain unverified. Pytest was unavailable. Pairwise comparisons favor small sets of trusted local files and retain the parsed evidence in memory.
+diff --git a/python/sdk/src/deepseek_harness/handoff.py b/python/sdk/src/deepseek_harness/handoff.py
+new file mode 100644
+index 00000000..8b1743f2
+--- /dev/null
++++ b/python/sdk/src/deepseek_harness/handoff.py
+@@ -0,0 +1,197 @@
++"""Offline checkpoint triage and reviewed recovery copies. Never starts a runtime."""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import os
++import tempfile
++from dataclasses import asdict
++from pathlib import Path
++
++from .continuity import CheckpointError, SessionCheckpoint, recover_checkpoint, save_checkpoint
++
++
++def _review(path: Path, args: argparse.Namespace) -> tuple[dict, SessionCheckpoint, dict]:
++    if not path.is_file():
++        raise ValueError("expected a regular file")
++    raw = path.read_bytes()
++    payload = json.loads(raw.decode("utf-8"))
++    source = SessionCheckpoint.from_dict(payload)
++    workspace = source.workspace_path
++    mapping = {}
++    if args.workspace and workspace is not None:
++        mapping[workspace] = str(args.workspace.resolve(strict=True))
++    candidate, changes = recover_checkpoint(
++        source, workspace_renames=mapping, check_workspace_exists=False,
++        available_tools=args.tools, available_plugins=args.plugins,
++    )
++    if args.workspace and workspace is None:
++        candidate.workspace_path = str(args.workspace.resolve(strict=True))
++    target = candidate.workspace_path
++    holds = []
++    if not target or not Path(target).is_absolute() or not Path(target).is_dir():
++        holds.append("Verify an absolute workspace directory before continuing")
++    if source.status == "in_progress":
++        holds.append("Check for a live writer and reconcile activity first")
++    if source.status == "completed":
++        holds.append("Run ended. Review finish reason before starting new work")
++    if source.status == "interrupted":
++        if source.finish_reason is not None or any(
++            e.get("type") in ("turn/end", "command/done") for e in source.events
++        ):
++            holds.append("Possible completion despite interruption. Verify the outcome in runtime history")
++        if not source.events:
++            holds.append("No recorded events. Verify receipt acceptance and effects before continuing")
++        if source.notifications:
++            root = [
++                n.payload["event"] for n in source.notifications
++                if n.method == "session.event" and n.payload.get("sessionId") == source.session_id
++                and isinstance(n.payload.get("event"), dict)
++            ]
++            if _canonical(root) != _canonical(source.events):
++                holds.append("Root events disagree with notifications. Inspect the runtime log")
++    if not (source.receipt_id or "").strip() or not source.receipt_kind:
++        holds.append("Incomplete receipt. Check runtime history before resubmitting")
++    if any(item.action == "detached" for item in changes):
++        holds.append("Resolve unavailable references before preparing a copy")
++    if len(source.tools) != len(candidate.tools) or len(source.plugins) != len(candidate.plugins):
++        holds.append("Reference list would shrink")
++    plan = json.dumps([candidate.to_dict(), args.tools, args.plugins], sort_keys=True, allow_nan=False).encode()
++    report = dict(
++        file=str(path), session=source.session_id, status=source.status,
++        receipt=[source.receipt_kind, source.receipt_id], finish=source.finish_reason,
++        interruption=source.interruption.error_type if source.interruption else None,
++        event_count=len(source.events),
++        recent_events=[event.get("type") for event in source.events[-5:]
++                       if isinstance(event.get("type"), str)],
++        recorded_workspace=workspace, workspace=target, tools=source.tools, plugins=source.plugins,
++        checked_tools=args.tools, checked_plugins=args.plugins,
++        previous_recoveries=len(source.recoveries), proposed=[asdict(r) for r in changes],
++        holds=holds, review=hashlib.sha256(raw + b"\0" + plan).hexdigest(),
++    )
++    if args.details:
++        report["response_excerpt"] = source.final_response[-500:]
++        if source.interruption:
++            report["error_excerpt"] = source.interruption.message[:300]
++    return report, candidate, payload
++
++
++def _canonical(value: object) -> str:
++    return json.dumps(value, sort_keys=True, allow_nan=False)
++
++
++def _compare(left: dict, right: dict) -> dict:
++    if any(left.get(k) != right.get(k) for k in ("receipt_kind", "receipt_id")):
++        return {"relation": "different_receipt"}
++    changes = {}
++    for field in ("events", "notifications"):
++        a, b = left.get(field, []), right.get(field, [])
++        common = next((i for i, (x, y) in enumerate(zip(a, b)) if _canonical(x) != _canonical(y)),
++                      min(len(a), len(b)))
++        if common < min(len(a), len(b)):
++            return {"relation": "diverged", "stream": field, "first_difference": common + 1}
++        changes[field] = len(a) - len(b)
++    metadata = (left.keys() | right.keys()) - {"events", "notifications", "final_response"}
++    if any(k not in left or k not in right or _canonical(left[k]) != _canonical(right[k])
++           for k in metadata):
++        return {"relation": "metadata_conflict"}
++    if not changes["events"] and left.get("final_response", "") != right.get("final_response", ""):
++        return {"relation": "response_conflict"}
++    if min(changes.values()) < 0 < max(changes.values()):
++        return {"relation": "inconsistent_progress"}
++    if not any(changes.values()):
++        return {"relation": "equivalent"}
++    return {"relation": "extends" if max(changes.values()) > 0 else "shorter", "delta": changes}
++
++
++def _reconcile(reports: list[dict], evidence: dict[int, dict], selected: int | None) -> None:
++    manifest = sorted((row["file"], row.get("review")) for row in reports)
++    for i, payload in evidence.items():
++        row = reports[i]
++        if len(reports) > 1:
++            row["review"] = hashlib.sha256(_canonical([manifest, row["file"]]).encode()).hexdigest()
++        peers = [
++            {"file": reports[j]["file"], **_compare(payload, other)}
++            for j, other in evidence.items() if i != j and reports[j]["session"] == row["session"]
++        ]
++        if len(evidence) != len(reports):
++            row["holds"].append("Unreadable evidence. Resolve input errors before copying")
++        if peers:
++            row["comparisons"] = peers
++            if i != selected:
++                row["holds"].append("Multiple snapshots for this session. Use --select FILE with the full set")
++            elif any(peer["relation"] not in ("extends", "equivalent") for peer in peers):
++                row["holds"].append("Selection lacks compatible evidence. Reconcile against durable history")
++        if selected is not None:
++            row["selected"] = i == selected
++
++
++def _publish(candidate: SessionCheckpoint, output: Path) -> None:
++    # Publish a complete inode exclusively, including when another reviewer races us.
++    with tempfile.TemporaryDirectory(dir=output.parent) as directory:
++        staged = save_checkpoint(candidate, Path(directory) / "copy")
++        os.link(staged, output)
++
++
++def main(argv: list[str] | None = None) -> int:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("files", nargs="+", type=Path)
++    parser.add_argument("--details", action="store_true", help="include sensitive excerpts")
++    parser.add_argument("--json", action="store_true")
++    parser.add_argument("--workspace", type=Path, help="explicit replacement for a recorded path")
++    for kind in ("tools", "plugins"):
++        parser.add_argument("--" + kind, nargs="*", help="complete available inventory")
++    parser.add_argument("--select", type=Path, help="choose one supplied file while retaining comparisons")
++    parser.add_argument("--copy", type=Path, help="new destination, requires --review")
++    parser.add_argument("--review", help="digest printed for the selected plan")
++    args = parser.parse_args(argv)
++    if args.select is not None and args.files.count(args.select) != 1:
++        parser.error("--select must identify exactly one input")
++    selected = args.files.index(args.select) if args.select else (0 if len(args.files) == 1 else None)
++    if (args.copy is None) != (args.review is None) or (args.copy and selected is None):
++        parser.error("copy requires --copy and --review, plus --select for multiple inputs")
++    reports = []
++    evidence = {}
++    chosen = None
++    failed = False
++    for i, path in enumerate(args.files):
++        try:
++            row, candidate, evidence[i] = _review(path, args)
++            if i == selected:
++                chosen = candidate
++        except (CheckpointError, OSError, ValueError, RecursionError) as exc:
++            row = dict(file=str(path), error=type(exc).__name__)
++            failed = True
++        reports.append(row)
++    _reconcile(reports, evidence, selected)
++    if args.copy and selected is not None and chosen is not None:
++        row = reports[selected]
++        if row["holds"] or row["review"] != args.review:
++            row["error"] = "Blocked or changed plan. Review again"
++            failed = True
++        else:
++            try:
++                _publish(chosen, args.copy)
++                row["saved"] = str(args.copy)
++            except (CheckpointError, OSError, ValueError, RecursionError) as exc:
++                row["error"] = type(exc).__name__
++                failed = True
++    if args.json:
++        print(json.dumps(reports))
++    else:
++        for row in reports:
++            print(ascii(row["file"]), row.get("status", "unreadable"), ascii(row.get("session")))
++            for key, value in row.items():
++                if key not in ("file", "status", "session") and value is not None and value != []:
++                    print(f"  {key}: {json.dumps(value)}")
++            if selected is not None and row.get("selected") and not row["holds"] and not args.copy:
++                print("  Inspect effects, then use --review DIGEST --copy NEW_FILE with the same options")
++        print("Verify workspace contents, tool effects and durable session history before resuming.")
++        print("Omitted inventories are unchecked. No prompts were sent.")
++    return int(failed)
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/python/sdk/tests/test_handoff.py b/python/sdk/tests/test_handoff.py
+new file mode 100644
+index 00000000..5991391f
+--- /dev/null
++++ b/python/sdk/tests/test_handoff.py
+@@ -0,0 +1,120 @@
++import io
++import json
++import tempfile
++import unittest
++from contextlib import redirect_stdout
++from pathlib import Path
++
++from deepseek_harness.continuity import SessionCheckpoint, load_checkpoint, save_checkpoint
++from deepseek_harness.handoff import main
++
++
++class HandoffTests(unittest.TestCase):
++    def setUp(self):
++        temp = tempfile.TemporaryDirectory()
++        self.addCleanup(temp.cleanup)
++        self.root = Path(temp.name)
++        self.source = self.root / "run.json"
++        self.copy = self.root / "copy.json"
++        self.checkpoint = SessionCheckpoint(
++            "session", "interrupted", receipt_id="prompt1", receipt_kind="prompt",
++            workspace_path="/missing-workspace", tools=["edit"], final_response="SECRET",
++            events=[{"type": "assistant/message"}], extra_fields={"future": 23},
++        )
++        save_checkpoint(self.checkpoint, self.source)
++
++    def review(self, *args, code=0):
++        stream = io.StringIO()
++        with redirect_stdout(stream):
++            result = main([str(self.source), *map(str, args), "--json"])
++        self.assertEqual(result, code)
++        return json.loads(stream.getvalue())
++
++    def test_batch(self):
++        self.copy.write_bytes(b"\xff")
++        rows = self.review(self.source, self.copy, code=1)
++        self.assertNotIn("SECRET", str(rows))
++        self.assertIn("Multiple", rows[0]["holds"][-1])
++        self.assertIn("error", rows[2])
++        self.assertEqual(self.review("--details")[0]["response_excerpt"], "SECRET")
++
++    def test_copy(self):
++        before = self.source.read_bytes()
++        flags = ["--workspace", self.root, "--tools", "edit"]
++        token = self.review(*flags)[0]["review"]
++        args = [*flags, "--review", token, "--copy", self.copy]
++        self.review(*args)
++        saved = load_checkpoint(self.copy)
++        self.assertEqual(saved.extra_fields, {"future": 23})
++        self.assertEqual(saved.recoveries[0].replacement, str(self.root.resolve()))
++        self.review(*args, code=1)
++        self.assertEqual(before, self.source.read_bytes())
++        self.copy.unlink()
++        self.source.write_bytes(before + b" ")
++        self.review(*args, code=1)
++        self.assertFalse(self.copy.exists())
++
++    def test_blocked(self):
++        for status in ("interrupted", "in_progress", "completed"):
++            self.checkpoint.status = status
++            save_checkpoint(self.checkpoint, self.source)
++            flags = ["--workspace", self.root, "--tools"]
++            if status != "interrupted":
++                flags.append("edit")
++            token = self.review(*flags)[0]["review"]
++            self.review(*flags, "--copy", self.copy, "--review", token, code=1)
++            self.assertFalse(self.copy.exists())
++
++    def test_missing_context_requires_explicit_directory(self):
++        self.checkpoint.workspace_path = None
++        save_checkpoint(self.checkpoint, self.source)
++        self.assertTrue(self.review()[0]["holds"])
++        flags = ["--workspace", self.root]
++        row = self.review(*flags)[0]
++        self.assertIsNone(row["recorded_workspace"])
++        self.review(*flags, "--copy", self.copy, "--review", row["review"])
++        self.assertEqual(load_checkpoint(self.copy).workspace_path, str(self.root.resolve()))
++
++    def test_selection_retains_evidence(self):
++        later = self.root / "later.json"
++        self.checkpoint.events.append({"type": "assistant/message", "data": {"text": "SECRET"}})
++        save_checkpoint(self.checkpoint, later)
++        flags = [later, "--workspace", self.root, "--select"]
++        stale = self.review(*flags, self.source)[0]
++        self.assertEqual(stale["comparisons"][0]["relation"], "shorter")
++        self.review(*flags, self.source, "--review", stale["review"], "--copy", self.copy, code=1)
++        row = self.review(*flags, later)[1]
++        self.assertNotIn("SECRET", str(row))
++        self.assertEqual(row["comparisons"][0]["relation"], "extends")
++        publish = ["--review", row["review"], "--copy", self.copy]
++        self.review("--workspace", self.root, *publish, code=1)
++        original = self.source.read_bytes()
++        self.source.write_bytes(original + b" ")
++        self.review(*flags, later, *publish, code=1)
++        self.assertFalse(self.copy.exists())
++        self.source.write_bytes(original)
++        self.review(*flags, later, *publish)
++        self.assertEqual(load_checkpoint(self.copy).events, self.checkpoint.events)
++
++    def test_conflicts(self):
++        peer = self.root / "peer.json"
++        flags = [peer, "--workspace", self.root, "--select", self.source]
++        for field, value, relation in [
++            ("receipt_id", "prompt2", "different_receipt"),
++            ("events", [{"type": "assistant/message", "data": False}], "diverged"),
++            ("final_response", "other", "response_conflict"),
++            ("status", "completed", "metadata_conflict"),
++        ]:
++            other = load_checkpoint(self.source)
++            setattr(other, field, value)
++            save_checkpoint(other, peer)
++            row = self.review(*flags)[0]
++            self.assertEqual(row["comparisons"][0]["relation"], relation)
++            self.review(*flags, "--review", row["review"], "--copy", self.copy, code=1)
++            self.assertFalse(self.copy.exists())
++
++    def test_uncertain_outcomes(self):
++        for events in ([], [{"type": "turn/end"}], [{"type": "command/done"}]):
++            self.checkpoint.events = events
++            save_checkpoint(self.checkpoint, self.source)
++            self.assertTrue(self.review("--workspace", self.root)[0]["holds"])
