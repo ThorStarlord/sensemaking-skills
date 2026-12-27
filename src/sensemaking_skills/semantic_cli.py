@@ -689,6 +689,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     @click.option("--limit", type=click.IntRange(1, 250), default=50)
     @click.option("--complete", is_flag=True,
                   help="For continuity-context and adaptive-context: return every continuity record without the 250-record envelope bound")
+    @click.option("--revisit", multiple=True, help="With --digest, pair dormant alternatives with incumbents by literal reopening phrase (repeat for OR)")
     @click.option("--digest", is_flag=True,
                   help="For continuity-context: every current record with its limit, reopening condition and "
                        "replaced inputs, without history or sources. Start here when resuming work")
@@ -701,7 +702,7 @@ def register_semantic_commands(root_cli: click.Group) -> None:
         search_terms: tuple[str, ...], query_text: str | None, search_kinds: tuple[str, ...],
         include_lesson_context: bool,
         expected_kinds: tuple[str, ...], include_candidates: bool,
-        limit: int, complete: bool, digest: bool, depth: int, output_json: bool,
+        limit: int, complete: bool, digest: bool, revisit: tuple[str, ...], depth: int, output_json: bool,
     ) -> None:
         """Read committed semantic records; optionally report active worktree state."""
         from .semantic_architecture.knowledge_store import query_context_paths, query_knowledge
@@ -711,6 +712,8 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                 raise ValueError("--include-candidates is supported only for product-outline")
             if complete and operation not in {"continuity-context", "adaptive-context"}:
                 raise ValueError("--complete is supported only for continuity-context and adaptive-context")
+            if revisit and not digest:
+                raise ValueError("--revisit requires --digest")
             if digest and operation != "continuity-context":
                 raise ValueError("--digest is supported only for continuity-context")
             if path_subjects:
@@ -767,6 +770,10 @@ def register_semantic_commands(root_cli: click.Group) -> None:
                     workspace_untracked_directory_entries=untracked_directory_entries,
                     workspace_untracked_expansion=untracked_expansion,
                 )
+            if revisit:
+                from .semantic_architecture.continuity import revisit_candidates
+
+                payload["revisit"] = revisit_candidates(payload.pop("digest"), revisit)
             if repo_root is not None:
                 payload["workspace_context"] = inspect_worktree_context(repo_root, target_ref)
             if workspace_relevance_error is not None:

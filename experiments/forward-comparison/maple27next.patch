@@ -1,0 +1,172 @@
+diff --git a/session_supervisor.py b/session_supervisor.py
+new file mode 100644
+index 0000000..795308d
+--- /dev/null
++++ b/session_supervisor.py
+@@ -0,0 +1,85 @@
++"""Offline, conservative attention ranking for Harness checkpoints."""
++from __future__ import annotations
++import argparse, json
++from dataclasses import asdict, dataclass
++from pathlib import Path
++from typing import Iterable, Sequence
++from deepseek_harness import SessionCheckpoint, load_checkpoint
++
++@dataclass(frozen=True, slots=True)
++class SessionSignal:
++    session_id: str; status: str; priority: int; reasons: tuple[str, ...]; next_action: str
++    event_count: int; notification_count: int; receipt_id: str | None = None
++    pending_delegations: tuple[str, ...] = (); snapshot_count: int = 1
++
++@dataclass(frozen=True, slots=True)
++class SupervisionReport:
++    signals: tuple[SessionSignal, ...]
++    @property
++    def next_session(self) -> str | None: return self.signals[0].session_id if self.signals else None
++    def to_dict(self) -> dict[str, object]:
++        return {"next_session": self.next_session, "signals": [
++            {**asdict(s), "reasons": list(s.reasons), "pending_delegations": list(s.pending_delegations)}
++            for s in self.signals]}
++
++def _delegation_index(checkpoints: Sequence[SessionCheckpoint]):
++    parents: dict[str, str] = {}; finished: dict[str, tuple[str, str]] = {}
++    for cp in checkpoints:
++        for n in cp.notifications:
++            p, c = n.payload.get("parentSessionId"), n.payload.get("childSessionId")
++            if not isinstance(p, str) or not isinstance(c, str) or p == c: continue
++            if n.method == "subagent.started": parents[c] = p
++            elif n.method == "subagent.finished" and isinstance(n.payload.get("status", "unknown"), str):
++                parents[c] = p; finished[c] = (n.payload.get("status", "unknown"), p)
++    return parents, finished
++
++def assess(checkpoint: SessionCheckpoint, *, pending_delegations: Sequence[str] = (),
++           snapshot_count: int = 1, snapshot_conflict: bool = False) -> SessionSignal:
++    reasons: list[str] = []; priority = 0
++    if checkpoint.status == "interrupted": priority += 100; reasons.append("interrupted run requires an explicit resume or disposition")
++    elif checkpoint.status == "in_progress": priority += 70; reasons.append("run is still in progress and needs a next-use check")
++    detached = [r for r in checkpoint.recoveries if r.action == "detached"]
++    if detached: priority += 50; reasons.append(f"{len(detached)} dependency reference(s) detached during recovery")
++    statuses = [n.payload.get("status") for n in checkpoint.notifications if n.method == "session.status"]
++    if statuses and statuses[-1] == "running" and checkpoint.status != "completed": priority += 20; reasons.append("last persisted runtime status is running")
++    if checkpoint.status == "completed" and not checkpoint.final_response.strip(): priority += 30; reasons.append("completed without a final response; verify outcome")
++    if checkpoint.interruption is not None and not checkpoint.final_response.strip(): reasons.append("no final response was recorded before interruption")
++    if pending_delegations: priority += 60; reasons.append("delegated work has no persisted subagent.finished receipt: " + ", ".join(pending_delegations))
++    if snapshot_conflict: priority += 40; reasons.append("same receipt has non-cumulative snapshots; evidence was not merged")
++    if not reasons: reasons.append("no persisted warning; compare the next real use with the prior prediction")
++    action = ("inspect recovery evidence, then resume or detach" if detached else
++              "inspect delegated work before accepting the parent result" if pending_delegations else
++              "resume with a concrete next-use prompt" if checkpoint.status in ("interrupted", "in_progress") else
++              "verify the outcome in a changed or second-subsystem use")
++    return SessionSignal(checkpoint.session_id, checkpoint.status, priority, tuple(reasons), action, len(checkpoint.events), len(checkpoint.notifications), checkpoint.receipt_id, tuple(pending_delegations), snapshot_count)
++
++def _coalesce(group: Sequence[SessionCheckpoint]) -> tuple[SessionCheckpoint, bool]:
++    if len(group) == 1: return group[0], False
++    ordered = sorted(group, key=lambda c: (len(c.events) + len(c.notifications), c.status == "completed")); candidate = ordered[-1]
++    conflict = any(len(old.events) > len(candidate.events) or len(old.notifications) > len(candidate.notifications) or
++                   old.events != candidate.events[:len(old.events)] or
++                   [(n.method, n.payload) for n in old.notifications] != [(n.method, n.payload) for n in candidate.notifications[:len(old.notifications)]]
++                   for old in ordered[:-1])
++    return candidate, conflict
++
++def supervise(checkpoints: Iterable[SessionCheckpoint]) -> SupervisionReport:
++    source = list(checkpoints); groups: dict[tuple[str, str | None, str], list[SessionCheckpoint]] = {}
++    for cp in source:
++        rid = cp.receipt_id or f"__unidentified_{id(cp)}"  # identity is required before merging
++        groups.setdefault((cp.session_id, cp.receipt_kind, rid), []).append(cp)
++    merged = [_coalesce(g) for g in groups.values()]; parents, finished = _delegation_index(source); children: dict[str, list[str]] = {}
++    for child, parent in parents.items(): children.setdefault(parent, []).append(child)
++    # Only an explicit successful finish clears attention. Failed/cancelled
++    # finishes remain visible because delivery is not the same as success.
++    successful = {child for child, (status, _parent) in finished.items()
++                  if status in {"ok", "success", "completed"}}
++    signals = [assess(c, pending_delegations=tuple(sorted(x for x in children.get(c.session_id, []) if x not in successful)), snapshot_count=len(g), snapshot_conflict=bad)
++               for (c, bad), g in zip(merged, groups.values())]
++    return SupervisionReport(tuple(sorted(signals, key=lambda s: (-s.priority, s.session_id))))
++
++def supervise_snapshots(checkpoints: Iterable[SessionCheckpoint]) -> SupervisionReport: return supervise(checkpoints)
++def supervise_paths(paths: Iterable[str | Path]) -> SupervisionReport: return supervise(load_checkpoint(path) for path in paths)
++def main() -> int:
++    p = argparse.ArgumentParser(description="Offline supervision for Harness checkpoints"); p.add_argument("checkpoint", nargs="+", type=Path)
++    print(json.dumps(supervise_paths(p.parse_args().checkpoint).to_dict(), indent=2, sort_keys=True)); return 0
++if __name__ == "__main__": raise SystemExit(main())
+diff --git a/test_session_supervisor.py b/test_session_supervisor.py
+new file mode 100644
+index 0000000..1602a87
+--- /dev/null
++++ b/test_session_supervisor.py
+@@ -0,0 +1,75 @@
++from pathlib import Path
++import sys
++
++
++from deepseek_harness import InterruptionRecord, RecoveryRecord, SessionCheckpoint, Notification
++from session_supervisor import assess, supervise
++
++
++def test_interrupted_detached_checkpoint_is_first_and_explains_why():
++    urgent = SessionCheckpoint(
++        session_id="alpha", status="interrupted",
++        interruption=InterruptionRecord("TransportClosedError", "runtime closed"),
++        recoveries=[RecoveryRecord("plugin", "old-plugin", "detached", reason="missing")],
++        events=[{"type": "assistant/message"}],
++    )
++    healthy = SessionCheckpoint(session_id="zeta", status="completed", final_response="done")
++    report = supervise([healthy, urgent])
++    assert report.next_session == "alpha"
++    assert report.signals[0].priority == 150
++    assert "detached" in report.signals[0].reasons[1]
++    assert report.signals[0].next_action == "inspect recovery evidence, then resume or detach"
++
++
++def test_completed_empty_response_is_not_declared_success():
++    signal = assess(SessionCheckpoint(session_id="quiet", status="completed"))
++    assert signal.priority == 30
++    assert any("without a final response" in reason for reason in signal.reasons)
++    assert signal.next_action.startswith("verify")
++
++
++def test_report_is_deterministic_for_equal_priorities():
++    report = supervise([
++        SessionCheckpoint(session_id="b", status="completed", final_response="ok"),
++        SessionCheckpoint(session_id="a", status="completed", final_response="ok"),
++    ])
++    assert [signal.session_id for signal in report.signals] == ["a", "b"]
++
++
++def test_cumulative_snapshots_same_receipt_are_one_signal_without_double_counting():
++    first = SessionCheckpoint(session_id="root", status="in_progress", receipt_kind="prompt", receipt_id="r1",
++                              events=[{"n": 1}])
++    later = SessionCheckpoint(session_id="root", status="completed", receipt_kind="prompt", receipt_id="r1",
++                              final_response="done", events=[{"n": 1}, {"n": 2}])
++    report = supervise([first, later])
++    assert len(report.signals) == 1
++    assert report.signals[0].snapshot_count == 2
++    assert report.signals[0].event_count == 2
++
++
++def test_late_delegation_is_pending_until_explicit_finish_receipt():
++    started = Notification("subagent.started", {"parentSessionId": "root", "childSessionId": "child"})
++    parent = SessionCheckpoint(session_id="root", status="completed", final_response="answer",
++                               receipt_id="r", notifications=[started])
++    child = SessionCheckpoint(session_id="child", status="completed", final_response="result")
++    report = supervise([parent, child])
++    root = next(s for s in report.signals if s.session_id == "root")
++    assert root.pending_delegations == ("child",)
++    assert "delegated work" in root.reasons[-1]
++    finished = Notification("subagent.finished", {"parentSessionId": "root", "childSessionId": "child", "status": "ok"})
++    clear = SessionCheckpoint(session_id="root", status="completed", final_response="answer",
++                              receipt_id="r", notifications=[started, finished])
++    assert not next(s for s in supervise([clear, child]).signals if s.session_id == "root").pending_delegations
++    failed = Notification("subagent.finished", {"parentSessionId": "root", "childSessionId": "child", "status": "failed"})
++    still_pending = next(s for s in supervise([SessionCheckpoint(session_id="root", status="completed", receipt_id="r",
++                                                                  notifications=[started, failed]), child]).signals
++                         if s.session_id == "root")
++    assert still_pending.pending_delegations == ("child",)
++
++
++def test_divergent_same_receipt_snapshots_are_not_silently_merged():
++    a = SessionCheckpoint(session_id="root", status="completed", receipt_id="r", final_response="a", events=[{"n": 1}])
++    b = SessionCheckpoint(session_id="root", status="completed", receipt_id="r", final_response="b", events=[{"n": 9}])
++    signal = supervise([a, b]).signals[0]
++    assert signal.snapshot_count == 2
++    assert any("non-cumulative" in reason for reason in signal.reasons)

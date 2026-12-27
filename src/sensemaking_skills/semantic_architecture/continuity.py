@@ -819,6 +819,9 @@ def current_digest(records, context):
         profile = by_id[identifier]["attributes"][PROFILE]
         entry = {"id": identifier, "statement": by_id[identifier]["statement"],
                  **{k: profile[k] for k in _DIGEST_FIELDS if profile.get(k)}}
+        target = profile.get("alternative_to")
+        if target in standing_ids and target != standing_ids[target]:
+            entry["enriched_incumbent"] = standing_ids[target]
         # A revision normally cites the record it revises; that is lineage, not a changed input.
         revised = {lineage[i][1].get(k) for i in aliases[identifier] for k in ("previous_state", "revises")}
         inputs = [i for i in profile["consumes"] if i not in revised]
@@ -855,4 +858,41 @@ def current_digest(records, context):
             "audit_warnings repeats what a current stage selection recorded about a record when it was made.",
             "Reasoning, sources and history are omitted. Use --operation explain --subject ID for one record.",
         ],
+    }
+
+
+def revisit_candidates(digest, observations):
+    """Pair a dormant alternative with its incumbent without deciding relevance."""
+    terms = list(dict.fromkeys(s.strip().casefold() for s in observations))
+    if not terms or "" in terms:
+        raise ValueError("supply nonempty --revisit phrases")
+    current = {item["id"]: item for item in digest["current_records"]}
+    candidates = []
+    eligible = missing = 0
+    for item in current.values():
+        if item["standing"] not in ("deferred", "rejected"):
+            continue
+        condition = item.get("reconsider_when")
+        if not condition:
+            missing += 1
+            continue
+        eligible += 1
+        matches = [term for term in terms if term in condition.casefold()]
+        if matches:
+            candidates.append({
+                "alternative": item,
+                "incumbent": current.get(item.get("enriched_incumbent", item.get("alternative_to"))),
+                "matched_phrases": matches,
+                "condition_satisfied": None,
+            })
+    return {
+        "conditions_searched": eligible,
+        "pending_questions": [item for item in current.values() if item.get("ratification_question")],
+        "without_condition": missing,
+        "candidates": candidates,
+        "scope": "Literal phrases in current deferred/rejected continuity conditions only. "
+                 "A missing incumbent means no current or reasoning-enriched match. No match rules nothing out.",
+        "next": "Check original sources and counterevidence. Compare the incumbent, alternative "
+                "and an independently conceived option against the changed circumstances. "
+                "No decision or authorization follows from a match.",
     }

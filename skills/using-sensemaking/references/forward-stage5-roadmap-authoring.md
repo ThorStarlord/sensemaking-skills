@@ -21,3 +21,26 @@ After changing the Stage 5 roadmap record:
 1. Regenerate `docs/forward/development-roadmap.md` and `docs/owner-decision-brief.md` (with `semantic owner-brief-render`).
 2. Run a **Fresh-Context Substantive Review** ([fresh-context-substantive-review-v1.md](fresh-context-substantive-review-v1.md)) using a separate reviewer that did not author the Stage 5 record.
 3. Give the owner the brief's roadmap, explored options, and choice points in the PR or final response. If roadmap priority changed without a prior explicit owner selection, present the options before merging.
+
+## From a path to a product decision
+
+Apply [adaptive depth](adaptive-depth.md) inside the chosen undertaking.
+Start its first meaningful construction alongside prerequisite repair where
+authorized. In read-only mode describe that construction and leave writes
+proposed. Keep the roadmap as specific as the decision warrants.
+
+For the next material choice, carry product design's beneficiary and competing
+experience into architecture's predicted constraint. Give the builder a
+concrete integration point, an observable outcome and a failure case. Give
+the evaluator the strongest ordinary comparison, equivalent information,
+and the observation that would change direction. Distinguish the useful
+thing being built from the experiment about how it was developed. Defer
+implementation detail that depends on discoveries yet to come.
+
+On return, repair local defects locally. If both approaches work but the
+beneficiary remains stuck, reconsider the experience. If a prediction fails,
+return it to architecture. When a discovery enables new work, reopen the
+earliest affected premise and change the selected path or explain why it
+survives. Retain only decision-changing knowledge, its source and next check
+in the existing living brief or appropriate canonical record. Preserve prior
+reasons and mark displaced claims. These are handoffs, not new mandatory forms.

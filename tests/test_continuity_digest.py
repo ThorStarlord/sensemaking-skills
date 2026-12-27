@@ -119,8 +119,49 @@ def test_digest_query_is_complete_at_any_limit_and_refuses_other_uses(tmp_path):
     assert shown.exit_code == 0, shown.output
     assert [e["ratification_question"] for e in json.loads(shown.output)["digest"]["current_records"]] == [
         "Keep goal 0?", "Keep goal 1?", "Keep goal 2?"]
+    focused = CliRunner().invoke(cli, [*command, "--operation", "continuity-context", "--revisit", "X", "--json"])
+    assert focused.exit_code == 0, focused.output
+    assert len(json.loads(focused.output)["revisit"]["pending_questions"]) == 3
     refused = CliRunner().invoke(cli, [*command, "--operation", "context-for", "--path", "a", "--path", "b"])
     assert refused.exit_code != 0 and "--digest is supported only" in refused.output
     for bad in ({"operation": "adaptive-context"}, {"operation": "continuity-context", "complete": True}):
         with pytest.raises(ValueError, match="digest is supported only"):
             query_knowledge(db, **where, digest=True, **bad)
+
+
+def test_revisit_preserves_incumbent_scope_and_uncertainty():
+    from sensemaking_skills.semantic_architecture.continuity import revisit_candidates
+
+    data, entries = digest(
+        stage("old", "design", standing="deferred", reconsider_when="cheap"),
+        stage("new", "design", previous="old"),
+        stage("rival", "design", standing="rejected", reconsider_when="Cheap storage",
+              alternative_to="new", consumes=["missing"]),
+        stage("other", "design", standing="deferred", reconsider_when="Cheap RAM", alternative_to="old"),
+        stage("unknown", "design", standing="deferred"),
+    )
+    result = revisit_candidates(data, [" CHEAP ", "cheap", "storage"])
+    assert result["conditions_searched"] == 2 and result["without_condition"] == 1
+    pairs = {p["alternative"]["id"]: p for p in result["candidates"]}
+    assert set(pairs) == {"rival", "other"}
+    assert pairs["rival"]["matched_phrases"] == ["cheap", "storage"]
+    assert pairs["rival"]["alternative"]["rests_on_missing"] == ["missing"]
+    assert pairs["rival"]["incumbent"] == entries["new"]
+    assert pairs["other"]["incumbent"] is None
+    assert pairs["other"]["condition_satisfied"] is None
+    assert revisit_candidates(data, ["absent"])["candidates"] == []
+    with pytest.raises(ValueError):
+        revisit_candidates(data, [" "])
+
+
+def test_revisit_follows_only_reasoning_enrichment():
+    from sensemaking_skills.semantic_architecture.continuity import revisit_candidates
+
+    data, _ = digest(
+        stage("before", "product-design", statement="Same"),
+        stage("after", "product-design", previous="before", statement="Same", rationale={"comparison": "why"}),
+        stage("rival", "product-design", standing="deferred", reconsider_when="cost", alternative_to="before"),
+    )
+    pair, = revisit_candidates(data, ["cost"])["candidates"]
+    assert pair["alternative"]["alternative_to"] == "before"
+    assert pair["incumbent"]["id"] == "after"

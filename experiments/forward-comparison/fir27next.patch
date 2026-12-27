@@ -1,0 +1,285 @@
+diff --git a/dsh_supervisor.py b/dsh_supervisor.py
+new file mode 100644
+index 0000000..9fafa9c
+--- /dev/null
++++ b/dsh_supervisor.py
+@@ -0,0 +1,204 @@
++"""Offline supervision digest for DeepSeek Harness checkpoint files.
++
++This extension is deliberately read-only: it loads the SDK's real
++``SessionCheckpoint`` objects and turns a set of checkpoints into a compact
++handoff report for a human taking over a long-running run.
++"""
++from __future__ import annotations
++
++import argparse
++import json
++from dataclasses import asdict, dataclass
++from pathlib import Path
++from typing import Any
++
++from deepseek_harness.continuity import SessionCheckpoint, load_checkpoint
++
++
++@dataclass(frozen=True)
++class SessionHealth:
++    session_id: str
++    status: str
++    event_count: int
++    notification_count: int
++    last_event_type: str | None
++    last_status: str | None
++    severity: str
++    signals: tuple[str, ...]
++    checkpoint: str
++
++
++@dataclass(frozen=True)
++class DelegationHealth:
++    """A delegation view, deliberately separate from its source sessions."""
++    delegation_id: str
++    status: str
++    sessions: tuple[str, ...]
++    checkpoints: tuple[str, ...]
++    severity: str
++    signal: str
++
++
++def _delegation_records(checkpoint: SessionCheckpoint) -> list[dict[str, str]]:
++    """Read the small, transport-neutral delegation convention.
++
++    Producers may put records in an extra ``delegations`` array, or emit
++    ``delegation.started|completed|failed`` events.  The latter may put fields
++    directly on the event or below ``data``/``payload``.  Unknown records are
++    ignored; an unidentifiable delegation must not be guessed or merged.
++    """
++    out: list[dict[str, str]] = []
++    raw = checkpoint.extra_fields.get("delegations", [])
++    if isinstance(raw, list):
++        for item in raw:
++            if isinstance(item, dict):
++                row = {k: item[k] for k in ("delegation_id", "status", "session_id")
++                       if isinstance(item.get(k), str) and item[k].strip()}
++                if "delegation_id" not in row and isinstance(item.get("id"), str):
++                    row["delegation_id"] = item["id"]
++                if row.get("delegation_id"):
++                    row.setdefault("status", "started")
++                    row.setdefault("session_id", checkpoint.session_id)
++                    out.append(row)
++    for event in checkpoint.events:
++        if not isinstance(event, dict):
++            continue
++        typ = event.get("type")
++        if not isinstance(typ, str) or not typ.startswith("delegation."):
++            continue
++        detail = next((event[k] for k in ("data", "payload") if isinstance(event.get(k), dict)), event)
++        did = detail.get("delegation_id", detail.get("id"))
++        if not isinstance(did, str) or not did.strip():
++            continue
++        status = typ.split(".", 1)[1]
++        out.append({"delegation_id": did, "status": status,
++                    "session_id": checkpoint.session_id})
++    return out
++
++
++def _prefix_consistent(checkpoints: list[SessionCheckpoint]) -> bool:
++    """True when repeated snapshots of one receipt are cumulative, not forks."""
++    events = [cp.events for cp in checkpoints]
++    for earlier, later in zip(events, events[1:]):
++        if len(earlier) > len(later) or later[:len(earlier)] != earlier:
++            return False
++    return True
++
++
++def _delegations(paths: list[str | Path], checkpoints: list[SessionCheckpoint]) -> list[DelegationHealth]:
++    records: dict[str, list[tuple[SessionCheckpoint, str, str]]] = {}
++    for cp, path in zip(checkpoints, paths):
++        for row in _delegation_records(cp):
++            records.setdefault(row["delegation_id"], []).append((cp, str(path), row["status"]))
++    result: list[DelegationHealth] = []
++    for did, rows in sorted(records.items()):
++        # A session's snapshots are one receipt stream.  Never combine divergent
++        # streams; this is the safety boundary for a successor taking over.
++        by_session: dict[str, list[SessionCheckpoint]] = {}
++        for cp, _, _ in rows:
++            by_session.setdefault(cp.session_id, []).append(cp)
++        receipt_conflict = any(
++            len({(cp.receipt_kind, cp.receipt_id) for cp in cps if cp.receipt_id is not None}) > 1
++            for cps in by_session.values()
++        )
++        if receipt_conflict or any(not _prefix_consistent(sorted(cps, key=lambda x: len(x.events)))
++                                   for cps in by_session.values()):
++            result.append(DelegationHealth(did, "conflict",
++                tuple(sorted(by_session)), tuple(sorted(p for _, p, _ in rows)),
++                "critical", "conflicting snapshots; do not merge or resume"))
++            continue
++        # The last explicit event wins within each stream, and completed child
++        # streams are visible even if the parent remains in progress.
++        statuses = [status for _, _, status in rows]
++        status = statuses[-1]
++        if status in {"completed", "succeeded"}:
++            severity, signal = "ok", "delegation completed"
++        elif status in {"failed", "interrupted"}:
++            severity, signal = "critical", f"delegation {status}; owner required"
++        else:
++            severity, signal = "warning", "delegation still running; check later run"
++        result.append(DelegationHealth(did, status,
++            tuple(sorted(by_session)), tuple(sorted(p for _, p, _ in rows)), severity, signal))
++    return result
++
++
++def assess(checkpoint: SessionCheckpoint, source: str = "<memory>") -> SessionHealth:
++    """Assess one SDK checkpoint without starting a Harness runtime."""
++    event_types = [e.get("type") for e in checkpoint.events if isinstance(e.get("type"), str)]
++    statuses = [
++        n.payload.get("status")
++        for n in checkpoint.notifications
++        if n.method == "session.status" and isinstance(n.payload.get("status"), str)
++    ]
++    signals: list[str] = []
++    severity = "ok"
++    if checkpoint.status == "interrupted":
++        severity = "critical"
++        signals.append("interrupted session requires an owner")
++    elif checkpoint.status == "in_progress" and not checkpoint.events:
++        severity = "warning"
++        signals.append("in_progress with no events: possible startup stall")
++    if checkpoint.interruption is not None:
++        signals.append(f"{checkpoint.interruption.error_type}: {checkpoint.interruption.message}")
++    error_methods = [n.method for n in checkpoint.notifications if "error" in n.method.lower() or "failed" in n.method.lower()]
++    if error_methods:
++        if severity == "ok":
++            severity = "warning"
++        signals.append("error notifications: " + ", ".join(error_methods))
++    if checkpoint.recoveries:
++        if severity == "ok":
++            severity = "info"
++        signals.append(f"{len(checkpoint.recoveries)} reference recovery record(s)")
++    if checkpoint.status == "completed" and not checkpoint.final_response:
++        if severity == "ok":
++            severity = "warning"
++        signals.append("completed without a final response")
++    return SessionHealth(
++        session_id=checkpoint.session_id, status=checkpoint.status,
++        event_count=len(checkpoint.events), notification_count=len(checkpoint.notifications),
++        last_event_type=event_types[-1] if event_types else None,
++        last_status=statuses[-1] if statuses else None, severity=severity,
++        signals=tuple(signals), checkpoint=source,
++    )
++
++
++def digest(paths: list[str | Path]) -> dict[str, Any]:
++    """Build a deterministic cross-session digest, newest input wins per id."""
++    rows: dict[str, SessionHealth] = {}
++    checkpoints: list[SessionCheckpoint] = []
++    for path in paths:
++        checkpoint = load_checkpoint(path)
++        checkpoints.append(checkpoint)
++        rows[checkpoint.session_id] = assess(checkpoint, str(path))
++    ordered = sorted(rows.values(), key=lambda row: (row.severity not in {"critical", "warning"}, row.session_id))
++    delegation_rows = _delegations(paths, checkpoints)
++    return {
++        "sessions": [asdict(row) for row in ordered],
++        "counts": {level: sum(row.severity == level for row in ordered) for level in ("critical", "warning", "info", "ok")},
++        "handoff": [
++            f"{row.session_id}: {row.signals[0] if row.signals else 'no action required'}"
++            for row in ordered if row.signals
++        ],
++        "delegations": [asdict(row) for row in delegation_rows],
++        "delegation_counts": {level: sum(row.severity == level for row in delegation_rows)
++                              for level in ("critical", "warning", "ok")},
++    }
++
++
++def _main() -> int:
++    parser = argparse.ArgumentParser(description="Offline DeepSeek Harness supervision digest")
++    parser.add_argument("checkpoint", nargs="+", type=Path)
++    parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
++    args = parser.parse_args()
++    report = digest(args.checkpoint)
++    if args.json:
++        print(json.dumps(report, indent=2, sort_keys=True))
++    else:
++        print(f"{len(report['sessions'])} session(s): {report['counts']}")
++        for item in report["handoff"]:
++            print(f"- {item}")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(_main())
+diff --git a/test_dsh_supervisor.py b/test_dsh_supervisor.py
+new file mode 100644
+index 0000000..6379796
+--- /dev/null
++++ b/test_dsh_supervisor.py
+@@ -0,0 +1,69 @@
++import json
++import sys
++from pathlib import Path
++
++
++from deepseek_harness.continuity import InterruptionRecord, SessionCheckpoint, save_checkpoint
++from deepseek_harness.models import Notification
++from dsh_supervisor import assess, digest
++
++
++def test_assess_flags_interrupted_checkpoint(tmp_path):
++    cp = SessionCheckpoint("s1", "interrupted", interruption=InterruptionRecord("Timeout", "worker stopped"))
++    row = assess(cp)
++    assert row.severity == "critical"
++    assert "interrupted" in row.signals[0]
++
++
++def test_digest_is_cross_session_and_handoff_ready(tmp_path):
++    stalled = SessionCheckpoint("stalled", "in_progress")
++    done = SessionCheckpoint("done", "completed", events=[{"type": "assistant.message"}], final_response="ok")
++    stalled_path, done_path = tmp_path / "stalled.json", tmp_path / "done.json"
++    save_checkpoint(stalled, stalled_path)
++    save_checkpoint(done, done_path)
++    report = digest([done_path, stalled_path])
++    assert report["counts"]["warning"] == 1
++    assert report["sessions"][0]["session_id"] == "stalled"
++    assert report["handoff"] == ["stalled: in_progress with no events: possible startup stall"]
++
++
++def test_error_notification_becomes_warning():
++    cp = SessionCheckpoint("s3", "in_progress", notifications=[Notification("worker.error", {"message": "x"})])
++    assert assess(cp).severity == "warning"
++
++
++def test_cumulative_snapshots_are_one_delegation_and_late_child_is_visible(tmp_path):
++    parent1 = SessionCheckpoint(
++        "parent", "in_progress", receipt_id="r1",
++        events=[{"type": "delegation.started", "data": {"delegation_id": "d1"}}],
++    )
++    parent2 = SessionCheckpoint(
++        "parent", "in_progress", receipt_id="r1",
++        events=[{"type": "delegation.started", "data": {"delegation_id": "d1"}},
++                {"type": "assistant.message"}],
++    )
++    child = SessionCheckpoint(
++        "child", "completed", receipt_id="child-r",
++        events=[{"type": "delegation.completed", "data": {"delegation_id": "d1"}}],
++    )
++    paths = [tmp_path / n for n in ("p1.json", "p2.json", "child.json")]
++    for path, cp in zip(paths, (parent1, parent2, child)):
++        save_checkpoint(cp, path)
++    report = digest(paths)
++    assert report["delegations"][0]["status"] == "completed"
++    assert report["delegations"][0]["sessions"] == ("child", "parent")
++    assert report["delegation_counts"] == {"critical": 0, "warning": 0, "ok": 1}
++
++
++def test_divergent_snapshots_hold_instead_of_unsafe_merge(tmp_path):
++    a = SessionCheckpoint("p", "in_progress", receipt_id="r",
++                          events=[{"type": "delegation.started", "data": {"delegation_id": "d"}},
++                                  {"type": "tool.a"}])
++    b = SessionCheckpoint("p", "in_progress", receipt_id="r",
++                          events=[{"type": "delegation.started", "data": {"delegation_id": "d"}},
++                                  {"type": "tool.b"}])
++    paths = [tmp_path / "a.json", tmp_path / "b.json"]
++    save_checkpoint(a, paths[0]); save_checkpoint(b, paths[1])
++    row = digest(paths)["delegations"][0]
++    assert row["status"] == "conflict"
++    assert row["severity"] == "critical"

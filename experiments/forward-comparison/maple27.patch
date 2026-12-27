@@ -1,0 +1,178 @@
+diff --git a/session_supervisor.py b/session_supervisor.py
+new file mode 100644
+index 0000000..5e84a02
+--- /dev/null
++++ b/session_supervisor.py
+@@ -0,0 +1,130 @@
++"""Offline supervision for DeepSeek Harness session checkpoints.
++
++This is intentionally an extension, not a change to the SDK checkpoint schema.
++It turns existing ``SessionCheckpoint`` objects into a small, deterministic
++operator view: which session should be inspected next and what evidence caused
++that recommendation.  It never starts a runtime or modifies a checkpoint.
++"""
++
++from __future__ import annotations
++
++import argparse
++import json
++from dataclasses import asdict, dataclass
++from pathlib import Path
++from typing import Iterable
++
++from deepseek_harness import SessionCheckpoint, load_checkpoint
++
++
++@dataclass(frozen=True, slots=True)
++class SessionSignal:
++    session_id: str
++    status: str
++    priority: int
++    reasons: tuple[str, ...]
++    next_action: str
++    event_count: int
++    notification_count: int
++
++
++@dataclass(frozen=True, slots=True)
++class SupervisionReport:
++    signals: tuple[SessionSignal, ...]
++
++    @property
++    def next_session(self) -> str | None:
++        return self.signals[0].session_id if self.signals else None
++
++    def to_dict(self) -> dict[str, object]:
++        return {
++            "next_session": self.next_session,
++            "signals": [
++                {
++                    **asdict(signal),
++                    "reasons": list(signal.reasons),
++                }
++                for signal in self.signals
++            ],
++        }
++
++
++def assess(checkpoint: SessionCheckpoint) -> SessionSignal:
++    """Assess one checkpoint using only evidence already persisted by the SDK.
++
++    Priority is an attention ordering, not a claim that work is complete.  In
++    particular, a completed run with an empty response is surfaced as a quality
++    concern rather than silently treated as success.
++    """
++    reasons: list[str] = []
++    priority = 0
++    if checkpoint.status == "interrupted":
++        priority += 100
++        reasons.append("interrupted run requires an explicit resume or disposition")
++    elif checkpoint.status == "in_progress":
++        priority += 70
++        reasons.append("run is still in progress and needs a next-use check")
++
++    detached = [r for r in checkpoint.recoveries if r.action == "detached"]
++    if detached:
++        priority += 50
++        reasons.append(f"{len(detached)} dependency reference(s) detached during recovery")
++
++    statuses = [
++        n.payload.get("status")
++        for n in checkpoint.notifications
++        if n.method == "session.status"
++    ]
++    if statuses and statuses[-1] == "running" and checkpoint.status != "completed":
++        priority += 20
++        reasons.append("last persisted runtime status is running")
++
++    if checkpoint.status == "completed" and not checkpoint.final_response.strip():
++        priority += 30
++        reasons.append("completed without a final response; verify outcome")
++    if checkpoint.interruption is not None and not checkpoint.final_response.strip():
++        reasons.append("no final response was recorded before interruption")
++
++    if not reasons:
++        reasons.append("no persisted warning; compare the next real use with the prior prediction")
++    action = (
++        "inspect recovery evidence, then resume or detach"
++        if detached
++        else "resume with a concrete next-use prompt"
++        if checkpoint.status in ("interrupted", "in_progress")
++        else "verify the outcome in a changed or second-subsystem use"
++    )
++    return SessionSignal(
++        session_id=checkpoint.session_id,
++        status=checkpoint.status,
++        priority=priority,
++        reasons=tuple(reasons),
++        next_action=action,
++        event_count=len(checkpoint.events),
++        notification_count=len(checkpoint.notifications),
++    )
++
++
++def supervise(checkpoints: Iterable[SessionCheckpoint]) -> SupervisionReport:
++    """Rank checkpoints without assuming that newer files are healthier."""
++    signals = sorted(
++        (assess(checkpoint) for checkpoint in checkpoints),
++        key=lambda signal: (-signal.priority, signal.session_id),
++    )
++    return SupervisionReport(tuple(signals))
++
++
++def supervise_paths(paths: Iterable[str | Path]) -> SupervisionReport:
++    return supervise(load_checkpoint(path) for path in paths)
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(description="Offline supervision for Harness checkpoints")
++    parser.add_argument("checkpoint", nargs="+", type=Path)
++    args = parser.parse_args()
++    print(json.dumps(supervise_paths(args.checkpoint).to_dict(), indent=2, sort_keys=True))
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/test_session_supervisor.py b/test_session_supervisor.py
+new file mode 100644
+index 0000000..914a0a5
+--- /dev/null
++++ b/test_session_supervisor.py
+@@ -0,0 +1,36 @@
++from pathlib import Path
++import sys
++
++
++from deepseek_harness import InterruptionRecord, RecoveryRecord, SessionCheckpoint
++from session_supervisor import assess, supervise
++
++
++def test_interrupted_detached_checkpoint_is_first_and_explains_why():
++    urgent = SessionCheckpoint(
++        session_id="alpha", status="interrupted",
++        interruption=InterruptionRecord("TransportClosedError", "runtime closed"),
++        recoveries=[RecoveryRecord("plugin", "old-plugin", "detached", reason="missing")],
++        events=[{"type": "assistant/message"}],
++    )
++    healthy = SessionCheckpoint(session_id="zeta", status="completed", final_response="done")
++    report = supervise([healthy, urgent])
++    assert report.next_session == "alpha"
++    assert report.signals[0].priority == 150
++    assert "detached" in report.signals[0].reasons[1]
++    assert report.signals[0].next_action == "inspect recovery evidence, then resume or detach"
++
++
++def test_completed_empty_response_is_not_declared_success():
++    signal = assess(SessionCheckpoint(session_id="quiet", status="completed"))
++    assert signal.priority == 30
++    assert any("without a final response" in reason for reason in signal.reasons)
++    assert signal.next_action.startswith("verify")
++
++
++def test_report_is_deterministic_for_equal_priorities():
++    report = supervise([
++        SessionCheckpoint(session_id="b", status="completed", final_response="ok"),
++        SessionCheckpoint(session_id="a", status="completed", final_response="ok"),
++    ])
++    assert [signal.session_id for signal in report.signals] == ["a", "b"]

@@ -1,0 +1,411 @@
+diff --git a/test_watch.py b/test_watch.py
+new file mode 100644
+index 0000000..a4f4136
+--- /dev/null
++++ b/test_watch.py
+@@ -0,0 +1,83 @@
++import unittest
++from collections import namedtuple
++from watch import review
++
++Notification = namedtuple("Notification", "method payload")
++Run = namedtuple("Run", "session_id notifications")
++def edge(p, c, finish=False):
++    return Notification("subagent.finished" if finish else "subagent.started",
++                        dict(parentSessionId=p, childSessionId=c, **({"status":"ok"} if finish else {})))
++
++
++class Watch(unittest.TestCase):
++    def test_transfer(self):
++        report = review([Run("r",[edge("old","x"),edge("new","x")]),
++                         Run("r",[edge("old","x", True)])])
++        self.assertEqual(report["review"][0]["parent"],"new")
++        self.assertEqual(report["reported_ok"][0]["finish"],[2,0])
++
++    def test_separate_roots(self):
++        report = review([Run("r",[edge("p","x")]), Run("other",[edge("p","x",True)])])
++        self.assertEqual(len(report["review"]),2)
++
++    def test_leaf(self):
++        event = Notification("session.event",dict(sessionId="leaf",event={
++            "type":"turn/end","data":{"reason":{"kind":"max-tokens"}}}))
++        report = review([Run("r",[edge("r","x"),edge("x","leaf"),edge("r","x",True),
++                                  event,edge("x","leaf",True)])])
++        self.assertEqual(report["review"][0]["issues"],[["inspect turn",[1,3],"max-tokens"]])
++
++    def test_snapshot(self):
++        report = review([dict(schema_version=1,session_id="r",status="completed",
++                              notifications=[edge("r","x")._asdict()])])
++        self.assertEqual(report["review"][0]["issues"][0][0],"finish not observed")
++
++    def test_ambiguous(self):
++        report = review([Run("r",[edge("r","x")]*2 + [edge("r","x",True)])])
++        self.assertEqual(len(report["review"]),1)
++
++    def test_gap(self):
++        self.assertTrue(review([Run("r",[])])["coverage_gaps"])
++        with self.assertRaises(ValueError):
++            review([dict(schema_version=2,session_id="x",notifications=[])])
++
++class Snapshots(unittest.TestCase):
++    def snap(self, *events, rid="a", kind="prompt", root="r"):
++        return dict(session_id=root, receipt_kind=kind, receipt_id=rid,
++                    notifications=[event._asdict() for event in events])
++
++    def test_cumulative_then_late(self):
++        start, finish = edge("r","x"), edge("r","x",True)
++        first = self.snap(start)
++        second = self.snap(start,edge("r","y"))
++        last = self.snap(finish,rid="b")
++        report = review([first,second,last,second,first])
++        self.assertEqual([r["child"] for r in report["review"]],["y"])
++        self.assertEqual(report["review"][0]["start"],[2,1])
++        self.assertEqual(report["reported_ok"][0]["finish"],[3,0])
++        self.assertEqual([s["skipped"] for s in report["snapshots"]],[1,2,1])
++
++    def test_conflict(self):
++        a,b = edge("r","x"),edge("r","y")
++        with self.assertRaisesRegex(ValueError,"conflicting"):
++            review([self.snap(a),self.snap(b)])
++        with self.assertRaisesRegex(ValueError,"late extension"):
++            review([self.snap(a),self.snap(b,rid="b"),self.snap(a,b)])
++        with self.assertRaises(ValueError):
++            review([self.snap(a,rid=None)])
++
++    def test_real_repeat_stays_unassigned(self):
++        a,f = edge("r","x"),edge("r","x",True)
++        report = review([self.snap(a),self.snap(a,f,a,f,kind="command")])
++        self.assertFalse(report["reported_ok"])
++        self.assertIsNone(report["review"][0]["finish"])
++        self.assertEqual(len(report["review"][0]["issues"]),4)
++
++    def test_object_and_dictionary(self):
++        Snapshot = namedtuple("Snapshot","session_id receipt_kind receipt_id notifications")
++        a,f = edge("r","x"),edge("r","x",True)
++        report = review([self.snap(),Snapshot("r","prompt","a",[a]),self.snap(a,f),
++                         self.snap(a,root="other")])
++        self.assertFalse(report["coverage_gaps"])
++        self.assertEqual(report["reported_ok"][0]["finish"],[3,1])
++        self.assertEqual(report["review"][0]["root"],"other")
+diff --git a/watch.py b/watch.py
+new file mode 100644
+index 0000000..aa601ba
+--- /dev/null
++++ b/watch.py
+@@ -0,0 +1,135 @@
++"""Read-only delegation review for ordered SDK run windows."""
++import argparse
++import json
++from pathlib import Path
++
++
++def ident(value):
++    if not isinstance(value, str) or not value.strip():
++        raise ValueError("missing session identifier")
++    return value
++
++
++def review(windows):
++    """Accept SDK RunResult / SessionCheckpoint objects or checkpoint dictionaries."""
++    opened, rows, gaps = {}, [], []
++    histories, latest, uncertain, snapshots = {}, {}, {}, []
++    for number, window in enumerate(windows, 1):
++        fields = window if isinstance(window, dict) else vars_for_run(window)
++        root = ident(fields.get("session_id"))
++        if fields.get("schema_version", 1) != 1:
++            raise ValueError("unsupported checkpoint version")
++        stream = fields.get("notifications")
++        if not isinstance(stream, (list, tuple)):
++            raise ValueError("expected notifications array")
++        kind, receipt = fields.get("receipt_kind"), fields.get("receipt_id")
++        offset = 0
++        key = None
++        if kind is not None or receipt is not None:
++            if kind not in ("prompt", "command"):
++                raise ValueError(f"invalid or partial receipt at window {number}")
++            key = (root, kind, ident(receipt))
++            # Compare all notification content, including unrelated activity.
++            current = [json.dumps([n.get("method"), n.get("payload")] if isinstance(n, dict)
++                                  else [n.method, n.payload], sort_keys=True, allow_nan=False)
++                       for n in stream]
++            previous, source = histories.get(key, ([], None))
++            common = min(len(previous), len(current))
++            if previous[:common] != current[:common]:
++                raise ValueError(f"conflicting receipt snapshots at windows {source} and {number}")
++            offset = common
++            if source is not None:
++                snapshots.append(dict(window=number, prior=source, skipped=offset))
++                if len(current) <= len(previous):
++                    continue
++                if latest[root] != key:
++                    raise ValueError(f"late extension at window {number}, group with window {source}")
++            histories[key] = current, number
++        elif not stream:
++            gaps.append(dict(root=root, window=number, issue="no notifications"))
++        latest[root] = key
++        for index, item in enumerate(stream[offset:], offset):
++            if isinstance(item, dict):
++                method, data = item.get("method"), item.get("payload")
++            else:
++                method, data = item.method, item.payload
++            if not isinstance(method, str) or not isinstance(data, dict):
++                raise ValueError(f"invalid notification at {number}:{index}")
++            at = [number, index]
++            if method == "session.event":
++                event = data.get("event") or {}
++                if event.get("type") != "turn/end":
++                    continue
++                child = ident(data.get("sessionId"))
++                if child == root:
++                    continue
++                reason = ((event.get("data") or {}).get("reason") or {}).get("kind")
++                matches = [row for (r, _, c), row in opened.items()
++                           if (r, c) == (root, child)]
++                if len(matches) != 1:
++                    gaps.append(dict(root=root, child=child, at=at,
++                                     issue="no unique observed parent for turn"))
++                elif reason != "completed":
++                    matches[0]["issues"].append(["inspect turn", at, reason])
++                continue
++            if method not in ("subagent.started", "subagent.finished"):
++                continue
++            parent = ident(data.get("parentSessionId"))
++            child = ident(data.get("childSessionId"))
++            key = root, parent, child
++            if parent == child:
++                raise ValueError(f"self delegation at {number}:{index}")
++            if method == "subagent.started" and key in opened:
++                uncertain[key] = opened[key]
++                opened[key]["issues"].append(["overlapping or repeated start", at])
++                continue
++            if key in uncertain:
++                uncertain[key]["issues"].append(["unassigned " + method, at,
++                                                 data.get("status"), data.get("stopReason")])
++                continue
++            if key not in opened:
++                row = dict(root=root, parent=parent, child=child, start=None,
++                           finish=None, issues=[])
++                rows.append(row)
++                opened[key] = row
++            if method == "subagent.started":
++                opened[key]["start"] = at
++                continue
++            row = opened.pop(key)
++            row.update(finish=at, status=data.get("status"), reason=data.get("stopReason"))
++            if row["start"] is None:
++                row["issues"].append(["start not observed", at])
++            if row["status"] != "ok" or row["reason"] not in (None, "completed"):
++                row["issues"].append(["verify outcome", at])
++    for (receipt_root, _, _), (history, source) in histories.items():
++        if not history:
++            gaps.append(dict(root=receipt_root, window=source, issue="no notifications"))
++    for row in opened.values():
++        if (row["root"], row["parent"], row["child"]) in uncertain:
++            continue
++        row["issues"].append(["finish not observed", row["start"]])
++    return {"snapshots": snapshots, "coverage_gaps": gaps, "review": [r for r in rows if r["issues"]],
++            "reported_ok": [r for r in rows if not r["issues"]]}
++
++
++def vars_for_run(run):
++    return {"session_id": run.session_id, "notifications": run.notifications,
++            "receipt_kind": getattr(run, "receipt_kind", None),
++            "receipt_id": getattr(run, "receipt_id", None),
++            "schema_version": getattr(run, "schema_version", 1)}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("files", nargs="+", type=Path, help="ordered checkpoints, grouped by receipt")
++    args = parser.parse_args()
++    try:
++        result = review(json.loads(path.read_text(encoding="utf8")) for path in args.files)
++    except (ValueError, AttributeError, TypeError, OSError) as exc:
++        parser.error(str(exc))
++    print(json.dumps(result, indent=2))
++    return int(bool(result["review"] or result["coverage_gaps"]))
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..794b52b
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,9 @@
++# Which delegated turns need follow-up?
++
++Run `python watch.py sample1.json sample2.json sample3.json`. The first two synthetic checkpoint excerpts show receipt A growing from one to two starts. Receipt B reports a successful finish for child. Inspect second, whose start is in file 2 at notification index 1. The first child needs no follow-up on this evidence. Run `python -m unittest -v` to check the rules.
++
++Pass ordered checkpoint files from one trusted project or call `watch.review([first, next_run])` with SDK SessionCheckpoint, RunResult or checkpoint dictionaries. Group cumulative snapshots together by root session, receipt kind and receipt ID. Supply independent runs oldest first. The SDK copies notifications into checkpoints in api.py. Only the method and complete payload sequence count toward prefix comparison. The snapshots list records skipped prefixes. Exact replays and stale prefixes are harmless. Conflicting histories, partial receipt identities and growth after another run on that root stop the report. Check provenance before regrouping. Never concatenate divergent histories.
++
++RunResult lacks receipt IDs. Treat anonymous inputs as independent non-overlapping windows, never as additional copies of a checkpoint. Try `python watch.py run1.json run2.json` for this case. Content alone cannot distinguish a replay from a new assignment. Receipt uniqueness and ordered, complete delivery are caller assumptions. Workspace identity and restart boundaries are not inferred.
++
++Review each flagged row and coverage gap using one-based file numbers and zero-based notification indices. Check missing outcomes against the source before intervening. Repeated starts on one open root/parent/child leave all subsequent finishes for that key unassigned until the supervisor resolves the history externally. Different parents remain separate even during child reuse. Abnormal child turns merit review even after OK. Missing notifications cannot establish liveness or success. Exit 1 requests review, 0 indicates no observed flags, 2 means invalid input. Identifiers and status fields are private. No automatic intervention.
+diff --git a/run1.json b/run1.json
+new file mode 100644
+index 0000000..82d659c
+--- /dev/null
++++ b/run1.json
+@@ -0,0 +1,24 @@
++{
++  "schema_version": 1,
++  "session_id": "main",
++  "status": "completed",
++  "receipt_kind": null,
++  "receipt_id": null,
++  "final_response": "",
++  "finish_reason": null,
++  "events": [],
++  "notifications": [
++    {
++      "method": "subagent.started",
++      "payload": {
++        "parentSessionId": "main",
++        "childSessionId": "child"
++      }
++    }
++  ],
++  "interruption": null,
++  "workspace_path": null,
++  "tools": [],
++  "plugins": [],
++  "recoveries": []
++}
+\ No newline at end of file
+diff --git a/run2.json b/run2.json
+new file mode 100644
+index 0000000..6b6a43f
+--- /dev/null
++++ b/run2.json
+@@ -0,0 +1,26 @@
++{
++  "schema_version": 1,
++  "session_id": "main",
++  "status": "completed",
++  "receipt_kind": null,
++  "receipt_id": null,
++  "final_response": "",
++  "finish_reason": null,
++  "events": [],
++  "notifications": [
++    {
++      "method": "subagent.finished",
++      "payload": {
++        "parentSessionId": "main",
++        "childSessionId": "child",
++        "status": "ok",
++        "stopReason": "completed"
++      }
++    }
++  ],
++  "interruption": null,
++  "workspace_path": null,
++  "tools": [],
++  "plugins": [],
++  "recoveries": []
++}
+\ No newline at end of file
+diff --git a/sample1.json b/sample1.json
+new file mode 100644
+index 0000000..1e77586
+--- /dev/null
++++ b/sample1.json
+@@ -0,0 +1,24 @@
++{
++  "schema_version": 1,
++  "session_id": "main",
++  "status": "completed",
++  "receipt_kind": "prompt",
++  "receipt_id": "A",
++  "final_response": "",
++  "finish_reason": null,
++  "events": [],
++  "notifications": [
++    {
++      "method": "subagent.started",
++      "payload": {
++        "parentSessionId": "main",
++        "childSessionId": "child"
++      }
++    }
++  ],
++  "interruption": null,
++  "workspace_path": null,
++  "tools": [],
++  "plugins": [],
++  "recoveries": []
++}
+\ No newline at end of file
+diff --git a/sample2.json b/sample2.json
+new file mode 100644
+index 0000000..9e207f9
+--- /dev/null
++++ b/sample2.json
+@@ -0,0 +1,31 @@
++{
++  "schema_version": 1,
++  "session_id": "main",
++  "status": "completed",
++  "receipt_kind": "prompt",
++  "receipt_id": "A",
++  "final_response": "",
++  "finish_reason": null,
++  "events": [],
++  "notifications": [
++    {
++      "method": "subagent.started",
++      "payload": {
++        "parentSessionId": "main",
++        "childSessionId": "child"
++      }
++    },
++    {
++      "method": "subagent.started",
++      "payload": {
++        "parentSessionId": "main",
++        "childSessionId": "second"
++      }
++    }
++  ],
++  "interruption": null,
++  "workspace_path": null,
++  "tools": [],
++  "plugins": [],
++  "recoveries": []
++}
+\ No newline at end of file
+diff --git a/sample3.json b/sample3.json
+new file mode 100644
+index 0000000..a9eb414
+--- /dev/null
++++ b/sample3.json
+@@ -0,0 +1,26 @@
++{
++  "schema_version": 1,
++  "session_id": "main",
++  "status": "completed",
++  "receipt_kind": "prompt",
++  "receipt_id": "B",
++  "final_response": "",
++  "finish_reason": null,
++  "events": [],
++  "notifications": [
++    {
++      "method": "subagent.finished",
++      "payload": {
++        "parentSessionId": "main",
++        "childSessionId": "child",
++        "status": "ok",
++        "stopReason": "completed"
++      }
++    }
++  ],
++  "interruption": null,
++  "workspace_path": null,
++  "tools": [],
++  "plugins": [],
++  "recoveries": []
++}
+\ No newline at end of file

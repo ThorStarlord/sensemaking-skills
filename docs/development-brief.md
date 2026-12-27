@@ -36,6 +36,10 @@ Working assessment. No new authority.
 <!-- evidence-index 7b126faf7b9d205c1d31952faea99f526dcebdddcde0164e146376aa5d5b6f4b -->
 <!-- /sensemaking:continuation -->
 
+## Comparative construction
+
+[Decision, runnable comparisons and successor evidence](../experiments/forward-comparison/README.md) extend the investigation to supervision across sessions. Keep receipt identity distinct from delivery. Independent transfer remains open.
+
 ## Historical archive
 
 The December 22, 2026 Auteur-era brief (283 lines) is preserved verbatim in [2026-12-22-auteur-era-development-brief-archive.md](normal-use/2026-12-22-auteur-era-development-brief-archive.md).
