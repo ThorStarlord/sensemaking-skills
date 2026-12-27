@@ -143,14 +143,15 @@
       ],
       "realization_strategy": "Construct discriminating slices of rival futures and observe real creator tasks before converging.",
       "fulfillment_criteria": "At least two materially different futures constructed and discriminated on real beneficiary tasks.",
-      "evidence_and_limits": "Four matched SDK variants constructed and replayed. All surfaced conflicting snapshots. Restoration and copy guards differ. Compare real operator cost and safe control before choosing. See docs/normal-use/matched-depth.md.",
+      "evidence_and_limits": "Completed the matched operator move. All four variants and the original SDK control achieved the same safe simulated outcome. No product winner or production validation. See docs/normal-use/independent-operators.md.",
       "reconsideration_conditions": "Defer if no genuine architectural or experiential fork exists in the active target.",
       "related_responsibilities": [
         "GDA-008"
       ],
       "transition_refs": [
         "TR-032",
-        "TR-033"
+        "TR-033",
+        "TR-039"
       ]
     },
     {
@@ -191,14 +192,15 @@
       ],
       "realization_strategy": "Supply an actual prior discovery plus a changed problem and judge actual downstream benefit.",
       "fulfillment_criteria": "Demonstrated downstream transformation beyond restatement with observed benefit.",
-      "evidence_and_limits": "Successors developed duplicate warnings into evidence comparisons. A privacy failure led to adopting opt-in excerpts. Operator benefit remains unmeasured. See docs/normal-use/matched-depth.md.",
+      "evidence_and_limits": "Two independent successors built decision tools. Added historical lessons made no observed difference to the eight decisions under the shared task. See docs/normal-use/independent-operators.md.",
       "reconsideration_conditions": "Reconsider if restatement plus direct coding achieves equivalent downstream results.",
       "related_responsibilities": [
         "GDA-015"
       ],
       "transition_refs": [
         "TR-027",
-        "TR-034"
+        "TR-034",
+        "TR-040"
       ]
     },
     {
@@ -240,14 +242,15 @@
       ],
       "realization_strategy": "Exercise failure and recovery across an actual producer-to-receiver seam without substitute fixtures.",
       "fulfillment_criteria": "Verified end-to-end obligation preservation and recovery across a real interruption seam.",
-      "evidence_and_limits": "Repeated ordered comparisons after successor changes and corrected the adaptive CLI response disclosure. Real side effects and long delays remain unobserved. See docs/normal-use/matched-depth.md.",
+      "evidence_and_limits": "A delayed peer update was honored by all five operators. Two overlapping permissions still admitted duplicate local effects without a destination constraint. See docs/normal-use/independent-operators.md.",
       "reconsideration_conditions": "Reopen if seam checks duplicate existing integration tests without catching new failures.",
       "related_responsibilities": [
         "GDA-015"
       ],
       "transition_refs": [
         "TR-029",
-        "TR-035"
+        "TR-035",
+        "TR-041"
       ]
     },
     {
@@ -365,12 +368,13 @@
       ],
       "realization_strategy": "Longitudinal multi-cycle evaluation with interruption, changed premises, independent review and at least two independent repositories.",
       "fulfillment_criteria": "Longitudinal evidence across at least two independent repositories meeting 1.0 qualification.",
-      "evidence_and_limits": "Fresh successors built new recovery capabilities in all four arms. Ordinary engineering remained competitive. No established longitudinal superiority. See docs/normal-use/matched-depth.md.",
+      "evidence_and_limits": "Capability survived two development turns and fresh use. Original SDK operators also succeeded. Cumulative advantage remains unestablished. See docs/normal-use/independent-operators.md.",
       "reconsideration_conditions": "Revisit thesis if longitudinal cycles show no cumulative advantage over ordinary practice.",
       "related_responsibilities": [],
       "transition_refs": [
         "TR-023",
-        "TR-038"
+        "TR-038",
+        "TR-042"
       ]
     },
     {
@@ -894,6 +898,58 @@
       "successor_links": [
         "stage:b47d321ba2b880e57be629c6",
         "adaptive:1ed9e9dc3d3fd11ee82ab3af"
+      ]
+    },
+    {
+      "id": "TR-039",
+      "responsibility_id": "GDA-006",
+      "prior_state": "in_progress",
+      "resulting_state": "in_progress",
+      "reason": "Completed the matched operator move. All four variants and the original SDK control achieved the same safe simulated outcome. No product winner or production validation.",
+      "evidence": "docs/normal-use/independent-operators.md and .sensemaking/evidence/operator-actions.json",
+      "authority": "Delegated v1.1 operator evaluation. No release or product acceptance.",
+      "successor_links": [
+        "stage:139264256a2c7716a24f6dc1",
+        "adaptive:b35fa83ed8c8a3756f0b63cb"
+      ]
+    },
+    {
+      "id": "TR-040",
+      "responsibility_id": "GDA-008",
+      "prior_state": "exercised",
+      "resulting_state": "exercised",
+      "reason": "Two independent successors built decision tools. Added historical lessons made no observed difference to the eight decisions under the shared task.",
+      "evidence": "docs/normal-use/independent-operators.md and .sensemaking/evidence/operator-actions.json",
+      "authority": "Delegated v1.1 operator evaluation. No release or product acceptance.",
+      "successor_links": [
+        "stage:139264256a2c7716a24f6dc1",
+        "adaptive:b35fa83ed8c8a3756f0b63cb"
+      ]
+    },
+    {
+      "id": "TR-041",
+      "responsibility_id": "GDA-010",
+      "prior_state": "exercised",
+      "resulting_state": "exercised",
+      "reason": "A delayed peer update was honored by all five operators. Two overlapping permissions still admitted duplicate local effects without a destination constraint.",
+      "evidence": "docs/normal-use/independent-operators.md and .sensemaking/evidence/operator-actions.json",
+      "authority": "Delegated v1.1 operator evaluation. No release or product acceptance.",
+      "successor_links": [
+        "stage:139264256a2c7716a24f6dc1",
+        "adaptive:b35fa83ed8c8a3756f0b63cb"
+      ]
+    },
+    {
+      "id": "TR-042",
+      "responsibility_id": "GDA-015",
+      "prior_state": "exercised",
+      "resulting_state": "exercised",
+      "reason": "Capability survived two development turns and fresh use. Original SDK operators also succeeded. Cumulative advantage remains unestablished.",
+      "evidence": "docs/normal-use/independent-operators.md and .sensemaking/evidence/operator-actions.json",
+      "authority": "Delegated v1.1 operator evaluation. No release or product acceptance.",
+      "successor_links": [
+        "stage:139264256a2c7716a24f6dc1",
+        "adaptive:b35fa83ed8c8a3756f0b63cb"
       ]
     }
   ]

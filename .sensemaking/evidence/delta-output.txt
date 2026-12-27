@@ -1,0 +1,11 @@
+delta SDK run
+pending continue
+committed skip
+missing hold
+conflict hold
+mixed hold
+late skip
+peer hold
+unrelated continue
+unique False [('r', 2), ('r2', 1)]
+unique True [('r', 1), ('r2', 1)]

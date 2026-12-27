@@ -1,0 +1,1282 @@
+{
+  "schema_version": 2,
+  "claims": [
+    {
+      "id": "stage:139264256a2c7716a24f6dc1",
+      "kind": "decision",
+      "statement": "Keep ordinary inspection available after the GDA-006 tie. Test cumulative agency (GDA-015) on independent recovery decisions across changed receipt identities and lost acknowledgments. Preserve the separate GDA-012 author gate.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/operator-decisions.md:line:3",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3",
+        "file:.sensemaking/evidence/operator-decisions.md:line:4",
+        "file:.sensemaking/evidence/operator-decisions.md:line:5",
+        "file:.sensemaking/evidence/operator-actions.json:line:2",
+        "file:.sensemaking/evidence/operator-actions.json:line:28",
+        "file:.sensemaking/evidence/operator-actions.json:line:80",
+        "file:.sensemaking/evidence/operator-actions.json:line:54",
+        "file:.sensemaking/evidence/operator-actions.json:line:106",
+        "file:.sensemaking/evidence/delta-output.txt:line:7",
+        "file:.sensemaking/evidence/delta-output.txt:line:11",
+        "file:.sensemaking/evidence/gamma-output.txt:line:7",
+        "file:.sensemaking/evidence/gamma-output.txt:line:11"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "object_id": "sensemaking-development-roadmap",
+          "standing": "active",
+          "effect": "Retire the completed operator comparison. Move the unresolved choice to recovery at the actual effect boundary.",
+          "claim_ceiling": "Delegated v1.1 sequencing plan only; does not establish longitudinal superiority of Future B over Future A, GDA-015 cumulative agency fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.",
+          "producer": "development-strategy-review",
+          "consumes": [
+            "stage:11c85485d166897a789baeb2",
+            "devstate:90594237f99898a15f9fd088"
+          ],
+          "alternative_to": null,
+          "reconsider_when": null,
+          "previous_state": "stage:b47d321ba2b880e57be629c6",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/operator-decisions.md",
+              "quote": "Five fresh agent operators including the original SDK control each issued just one correct continuation query after a late peer change. The destination effects were simulated.",
+              "line": 3,
+              "content_sha256": "c633828d4584e05cc84d501ac08db938754e245dc98034f250d80ccac821a964"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-decisions.md",
+              "quote": "Both successors made the same decisions across eight ledger probes. The task supplied the destination distinction. Added benefit from inherited knowledge remains unestablished.",
+              "line": 4,
+              "content_sha256": "c633828d4584e05cc84d501ac08db938754e245dc98034f250d80ccac821a964"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-decisions.md",
+              "quote": "After two valid pending decisions a plain local destination recorded duplicate effects. A unique key prevented that duplicate and preserved another receipt when the database row itself was the effect.",
+              "line": 5,
+              "content_sha256": "c633828d4584e05cc84d501ac08db938754e245dc98034f250d80ccac821a964"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-actions.json",
+              "quote": "\"ash\": {",
+              "line": 2,
+              "content_sha256": "a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-actions.json",
+              "quote": "\"base\": {",
+              "line": 28,
+              "content_sha256": "a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-actions.json",
+              "quote": "\"oak\": {",
+              "line": 80,
+              "content_sha256": "a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-actions.json",
+              "quote": "\"elm\": {",
+              "line": 54,
+              "content_sha256": "a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-actions.json",
+              "quote": "\"pine\": {",
+              "line": 106,
+              "content_sha256": "a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6"
+            },
+            {
+              "path": ".sensemaking/evidence/delta-output.txt",
+              "quote": "late skip",
+              "line": 7,
+              "content_sha256": "ce500141dbcc91cd6aae8294c7c03e2b6e645958a24609db6ff6e431d08b4160"
+            },
+            {
+              "path": ".sensemaking/evidence/delta-output.txt",
+              "quote": "unique True [('r', 1), ('r2', 1)]",
+              "line": 11,
+              "content_sha256": "ce500141dbcc91cd6aae8294c7c03e2b6e645958a24609db6ff6e431d08b4160"
+            },
+            {
+              "path": ".sensemaking/evidence/gamma-output.txt",
+              "quote": "late skip",
+              "line": 7,
+              "content_sha256": "08a949e9fd3aa46f9928b59605fc0e34df2958aac27ac0eb41676e59f0c1319c"
+            },
+            {
+              "path": ".sensemaking/evidence/gamma-output.txt",
+              "quote": "unique True [('r', 1), ('r2', 1)]",
+              "line": 11,
+              "content_sha256": "08a949e9fd3aa46f9928b59605fc0e34df2958aac27ac0eb41676e59f0c1319c"
+            }
+          ],
+          "completion_roadmap": {
+            "horizons": [
+              {
+                "horizon": "horizon-1",
+                "outcome": "Separate duplicate retries from genuinely independent work when transport identity changes.",
+                "steps": [
+                  "Select a reversible external workflow and observe which identifier survives retries and which component owns the effect. Give both successors the same traces without a solution hint.",
+                  "Exercise a lost acknowledgement, a reissued receipt and a distinct intended effect. Compare duplicates, omissions and interventions against ordinary practice."
+                ],
+                "builds_toward": "Evidence that inherited reasoning changes safe outcomes beyond the common task description."
+              },
+              {
+                "horizon": "horizon-2",
+                "outcome": "Synthesize v1.1 external-trial evidence into a clear product-direction decision for v1.1/v2.0, fixing only mechanisms that unblock observed longitudinal failures.",
+                "steps": [
+                  "Retain the lighter path for ties. Isolate an individual variant failure or redesign a shared failure before replicating.",
+                  "Replicate any advantage on a second workflow with independent operators and measured maintenance cost before generalizing."
+                ],
+                "builds_toward": "Evidence-grounded v1.1 release and owner-ratified v2.0 direction."
+              },
+              {
+                "horizon": "completion",
+                "outcome": "Owner-authorized v1.1 release validating Sensemaking's post-1.0 product identity on real multi-cycle external software development.",
+                "steps": [
+                  "Close or advance GDA-006, HIST-001, and GDA-015 based on actual external multi-cycle outcomes.",
+                  "Cut and tag owner-authorized v1.1.0 with synchronized release contract and changelog."
+                ],
+                "builds_toward": "Complete v1.1 post-GA milestone."
+              }
+            ],
+            "trajectories": [
+              {
+                "name": "adaptive-partner-under-matched-comparison",
+                "steps": [
+                  "Select a reversible external workflow and observe which identifier survives retries and which component owns the effect. Give both successors the same traces without a solution hint.",
+                  "Exercise a lost acknowledgement, a reissued receipt and a distinct intended effect. Compare duplicates, omissions and interventions against ordinary practice."
+                ],
+                "rationale": {
+                  "intent_fit": "Investigate cumulative agency without forcing extra procedure on a tied task.",
+                  "definition_fit": "Locate the operating boundary before increasing depth.",
+                  "prerequisites": "A reversible target, traceable logical work identity and equivalent failure observations.",
+                  "comparison": "A changed receipt can expose a weakness the fixed-key local demonstration cannot detect."
+                },
+                "ceiling": {
+                  "adapter_debt_risk": "A restore gate costs more maintenance and can overblock genuine progress.",
+                  "harder_later": "Committing a workflow before measuring operator burden could make a simpler path expensive to recover.",
+                  "pivot_condition": "Retain ordinary practice on equal safety and effort. Reopen the destination design if both paths duplicate or omit work."
+                }
+              },
+              {
+                "name": "future-a-zero-friction-kernel-immediately",
+                "steps": [
+                  "Quarantine the 46 specialized CLI commands and heavy Forward/Adaptive machinery behind an optional advanced profile immediately in v1.1.",
+                  "Optimize exclusively for 5-minute cold-start Core-10 + Brief + DSR v8 adoption across external coding agents."
+                ],
+                "rationale": {
+                  "intent_fit": "Maximizes GDA-014 adoption economy but soft-demotes ratified integrated-system and parallel Forward/Adaptive commitments before multi-cycle external testing.",
+                  "definition_fit": "Favor the cheaper entry path if it achieves equivalent safe outcomes.",
+                  "prerequisites": "Core-10 guide and lightweight continuity-reconcile-check are already live on main (cf2500c).",
+                  "comparison": "Keep the lightweight path available. A permanent reduction would preempt evidence from harder missions."
+                },
+                "ceiling": {
+                  "adapter_debt_risk": "Medium: quarantining 46 commands requires profile/CLI migration notices.",
+                  "harder_later": "Re-introducing integrated Forward/Adaptive workflows after publicly demoting them would fracture product identity.",
+                  "pivot_condition": "Prefer the simpler kernel on equivalent safe outcomes and lower measured cost."
+                }
+              }
+            ],
+            "selected_trajectory": "adaptive-partner-under-matched-comparison"
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:35d9fceb46f8394024cd2e69",
+      "kind": "alternative",
+      "statement": "Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3",
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:4"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "object_id": "development-path-cold-start-third-repository",
+          "standing": "deferred",
+          "effect": "Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review / divergent-exploration",
+          "consumes": [
+            "stage:139264256a2c7716a24f6dc1",
+            "stage:11c85485d166897a789baeb2"
+          ],
+          "alternative_to": "stage:139264256a2c7716a24f6dc1",
+          "reconsider_when": "When familiarity with both projects obscures whether a successor can work independently.",
+          "previous_state": "stage:c34c419fa33c132cec8f9ff7",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md",
+              "quote": "1. PRs #1455-#1467 completed all Horizon 1 increments (P1 #11-#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs #1460, #1461, #1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR #1464), adopted semantic continuity-init and register mutation CLI commands (PR #1466), and added the Inner-to-outer return bridge review (PR #1467).",
+              "line": 3,
+              "content_sha256": "7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md",
+              "quote": "2. Because those accomplishments fulfilled the prior Stage 5 Horizon 1 target (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3), both records expired by successful completion and must be superseded so fresh agents converge on the actual next frontier: exercising Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.",
+              "line": 4,
+              "content_sha256": "7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b"
+            }
+          ],
+          "rationale": {
+            "comparison": "First compare Sensemaking product investments. Reopen a third target if both self-development and Auteur depend on prior project familiarity.",
+            "definition_fit": "It directly tests the Product Definition's claim to serve owners and coding agents in sustained work generally, not only the agent that built it. It challenges the framing that Auteur depth is the binding uncertainty.",
+            "intent_fit": "Tests transfer after the owner-selected internal comparison.",
+            "prerequisites": "Needs a commissioned third repository and a verified installed toolchain. A Skill tree match alone cannot establish record compatibility."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:4938b2bb41f50b780864eabf",
+      "kind": "alternative",
+      "statement": "Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3",
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:4"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "object_id": "development-path-owner-brief-in-use",
+          "standing": "deferred",
+          "effect": "Prioritizes the owner-experience lever over agent capability.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review / divergent-exploration",
+          "consumes": [
+            "stage:139264256a2c7716a24f6dc1",
+            "stage:11c85485d166897a789baeb2"
+          ],
+          "alternative_to": "stage:139264256a2c7716a24f6dc1",
+          "reconsider_when": "The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.",
+          "previous_state": "stage:6d4dd3c885323715c3c94ef9",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md",
+              "quote": "1. PRs #1455-#1467 completed all Horizon 1 increments (P1 #11-#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs #1460, #1461, #1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR #1464), adopted semantic continuity-init and register mutation CLI commands (PR #1466), and added the Inner-to-outer return bridge review (PR #1467).",
+              "line": 3,
+              "content_sha256": "7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md",
+              "quote": "2. Because those accomplishments fulfilled the prior Stage 5 Horizon 1 target (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3), both records expired by successful completion and must be superseded so fresh agents converge on the actual next frontier: exercising Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.",
+              "line": 4,
+              "content_sha256": "7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b"
+            }
+          ],
+          "rationale": {
+            "comparison": "Collecting a rating during the planned matched trial can share context. Owner availability and time costs are unknown. Reopen a standalone track for recurring decision difficulty.",
+            "definition_fit": "It advances the design promise that an owner can see what was chosen and what would reopen it. It strains nothing in the definition but tests only the owner half of the beneficiary pair.",
+            "intent_fit": "It serves the owner intent that decisions stay visible and correctable in plain language. It respects the single controller and changes no authority.",
+            "prerequisites": "Verified in code: owner_brief.py renders deterministically from records and now includes rationale. There is no owner input path, so feedback must still flow through the agent. Risk: one owner is a single-subject observation."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:8925655dc5b769733b860ad6",
+      "kind": "alternative",
+      "statement": "Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3",
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:4"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "object_id": "development-path-one-command-adoption",
+          "standing": "deferred",
+          "effect": "Treats adoption friction, not missing validation, as the bottleneck.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review / divergent-exploration",
+          "consumes": [
+            "stage:139264256a2c7716a24f6dc1",
+            "stage:11c85485d166897a789baeb2"
+          ],
+          "alternative_to": "stage:139264256a2c7716a24f6dc1",
+          "reconsider_when": "A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.",
+          "previous_state": "stage:ad2415277a6e866df2c8c199",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md",
+              "quote": "1. PRs #1455-#1467 completed all Horizon 1 increments (P1 #11-#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs #1460, #1461, #1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR #1464), adopted semantic continuity-init and register mutation CLI commands (PR #1466), and added the Inner-to-outer return bridge review (PR #1467).",
+              "line": 3,
+              "content_sha256": "7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md",
+              "quote": "2. Because those accomplishments fulfilled the prior Stage 5 Horizon 1 target (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3), both records expired by successful completion and must be superseded so fresh agents converge on the actual next frontier: exercising Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.",
+              "line": 4,
+              "content_sha256": "7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b"
+            }
+          ],
+          "rationale": {
+            "comparison": "It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show.",
+            "definition_fit": "It advances the integrated Skills-plus-store definition by making the store half cheap to adopt. It strains the definition's no-automatic-planner boundary if the command starts choosing stages.",
+            "intent_fit": "It serves stewardship without exhaustive per-task ceremony and makes external reuse cheaper. It does not change owner-ratified scope.",
+            "prerequisites": "Verified in code: setup-skills, knowledge-build and the read-only repository bootstrap are separate commands, and no single command chains them. Per the agent-authored Auteur evidence (not code), the friction there was version skew and broken links, both fixed in sensemaking-skills; setup length was not reported."
+          }
+        }
+      }
+    },
+    {
+      "id": "stage:2ab3d201b778c2d5c48cf105",
+      "kind": "alternative",
+      "statement": "Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3",
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:4"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "object_id": "development-roadmap-sensemaking-only",
+          "standing": "rejected",
+          "effect": "Would narrow the product to the first repository.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review",
+          "consumes": [
+            "stage:139264256a2c7716a24f6dc1",
+            "stage:11c85485d166897a789baeb2"
+          ],
+          "alternative_to": "stage:139264256a2c7716a24f6dc1",
+          "reconsider_when": "External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.",
+          "previous_state": "stage:d29a589085eeb4c80c62e31b",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md",
+              "quote": "1. PRs #1455-#1467 completed all Horizon 1 increments (P1 #11-#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs #1460, #1461, #1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR #1464), adopted semantic continuity-init and register mutation CLI commands (PR #1466), and added the Inner-to-outer return bridge review (PR #1467).",
+              "line": 3,
+              "content_sha256": "7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md",
+              "quote": "2. Because those accomplishments fulfilled the prior Stage 5 Horizon 1 target (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3), both records expired by successful completion and must be superseded so fresh agents converge on the actual next frontier: exercising Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.",
+              "line": 4,
+              "content_sha256": "7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stage:d3e7d77ed8bfc1af7cedac41",
+      "kind": "alternative",
+      "statement": "Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.",
+      "epistemic_status": "hypothetical",
+      "authority_kind": "hypothesis",
+      "authority_ref": "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3",
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:4"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "record_type": "forward_stage",
+          "stage": "development-roadmap",
+          "object_id": "development-roadmap-adaptive-first",
+          "standing": "rejected",
+          "effect": "Would have validated the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set; the owner chose to build the Adaptive Stage-Selection Skill Set first, so this ordering is not current.",
+          "claim_ceiling": "Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.",
+          "producer": "development-strategy-review",
+          "consumes": [
+            "stage:139264256a2c7716a24f6dc1",
+            "stage:11c85485d166897a789baeb2"
+          ],
+          "alternative_to": "stage:139264256a2c7716a24f6dc1",
+          "reconsider_when": "If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.",
+          "previous_state": "stage:d3ee4e32057790c0db532cd5",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md",
+              "quote": "1. PRs #1455-#1467 completed all Horizon 1 increments (P1 #11-#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs #1460, #1461, #1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR #1464), adopted semantic continuity-init and register mutation CLI commands (PR #1466), and added the Inner-to-outer return bridge review (PR #1467).",
+              "line": 3,
+              "content_sha256": "7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b"
+            },
+            {
+              "path": ".sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md",
+              "quote": "2. Because those accomplishments fulfilled the prior Stage 5 Horizon 1 target (stage:088e38578f18be253b5d4500) and Adaptive selection (adaptive:22c82942abbcdcc2b8faabb3), both records expired by successful completion and must be superseded so fresh agents converge on the actual next frontier: exercising Living Developmental Knowledge (docs/developmental-knowledge.md) for generative continuity (GDA-008), uncoached Cycle 3 adoption (GDA-014), and owner-authorized 1.0.0rc5 release freeze (HIST-002), while keeping GDA-012 independently gated on author access.",
+              "line": 4,
+              "content_sha256": "7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "kind": "decision",
+      "statement": "Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.",
+      "epistemic_status": "declared",
+      "authority_kind": "delegated",
+      "authority_ref": "file:.sensemaking/evidence/operator-decisions.md:line:3",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3",
+        "file:.sensemaking/evidence/operator-decisions.md:line:4",
+        "file:.sensemaking/evidence/operator-decisions.md:line:5",
+        "file:.sensemaking/evidence/operator-actions.json:line:2",
+        "file:.sensemaking/evidence/operator-actions.json:line:28",
+        "file:.sensemaking/evidence/operator-actions.json:line:80",
+        "file:.sensemaking/evidence/operator-actions.json:line:54",
+        "file:.sensemaking/evidence/operator-actions.json:line:106",
+        "file:.sensemaking/evidence/delta-output.txt:line:7",
+        "file:.sensemaking/evidence/delta-output.txt:line:11",
+        "file:.sensemaking/evidence/gamma-output.txt:line:7",
+        "file:.sensemaking/evidence/gamma-output.txt:line:11"
+      ],
+      "attributes": {
+        "continuity_v1": {
+          "alternative_ref": null,
+          "claim_ceiling": "Delegated v1.1 adaptive selection only; does not establish Future B superiority over Future A, GDA-015 longitudinal fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.",
+          "consumes": [
+            "stage:139264256a2c7716a24f6dc1",
+            "stage:11c85485d166897a789baeb2",
+            "stage:707f23b5ebadeb8565f08c5f",
+            "stage:f6f9d383846a5efdbab900c4",
+            "stage:4938b2bb41f50b780864eabf",
+            "stage:8925655dc5b769733b860ad6",
+            "stage:35d9fceb46f8394024cd2e69",
+            "stage:d3e7d77ed8bfc1af7cedac41",
+            "stage:2ab3d201b778c2d5c48cf105",
+            "stage:94693ba49330f1078fbe389f",
+            "stage:7dbe3e618ef11f092eed442d",
+            "stage:d0698bff1071514138e912e9",
+            "stage:1a952acafa391b9cce67dbae",
+            "stage:62eba93665cb6872571337cb",
+            "stage:12e2a304571ff2938bf146ae",
+            "stage:ecd01a893e5b41da9ebdb350",
+            "stage:96f915f916fc84a73b1d5b43",
+            "stage:24b357ea99c2c717c9f664af",
+            "intent:8c07a0ee4cd4150e7b4efdd6",
+            "devstate:6136a87738ec08d584074621"
+          ],
+          "diagnostics": {
+            "reality_check": {
+              "verdict": "mixed",
+              "evidence": [
+                "Five fresh agent operators including the original SDK control each issued just one correct continuation query after a late peer change. The destination effects were simulated.",
+                "Both successors made the same decisions across eight ledger probes. The task supplied the destination distinction. Added benefit from inherited knowledge remains unestablished.",
+                "After two valid pending decisions a plain local destination recorded duplicate effects. A unique key prevented that duplicate and preserved another receipt when the database row itself was the effect."
+              ]
+            },
+            "outcome_evidence": {
+              "code_verification": "Six successor tests, sixteen decisions and two duplicate-effect contrasts in local fixtures.",
+              "real_outcome_data": "Five distinct agent operators completed simulated tasks. Zero human or production observations.",
+              "real_outcome_observations": 5
+            },
+            "assumption_audit": [
+              {
+                "subject": "stage:139264256a2c7716a24f6dc1",
+                "check": "assumption",
+                "status": "unverified",
+                "evidence": "The unmodified SDK also succeeded. No evidence yet of added benefit with new retry identities."
+              },
+              {
+                "check": "assumption",
+                "evidence": "The unmodified SDK also succeeded. No evidence yet of added benefit with new retry identities.",
+                "status": "unverified",
+                "subject": "stage:11c85485d166897a789baeb2"
+              },
+              {
+                "check": "assumption",
+                "evidence": "The unmodified SDK also succeeded. No evidence yet of added benefit with new retry identities.",
+                "status": "unverified",
+                "subject": "stage:707f23b5ebadeb8565f08c5f"
+              },
+              {
+                "check": "assumption",
+                "evidence": "Both SDK developers began from the original source. Only Gamma received lessons. No independent creative benefit measured.",
+                "status": "unverified",
+                "subject": "stage:f6f9d383846a5efdbab900c4"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A living brief now exists. No owner assessment of its effect on decisions was collected.",
+                "status": "unverified",
+                "subject": "stage:4938b2bb41f50b780864eabf"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The fixed-feature setup was compatible. No setup abandonment was reported.",
+                "status": "held",
+                "subject": "stage:8925655dc5b769733b860ad6"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Historical Auteur evidence only. The SDK operator trial did not evaluate creative reception.",
+                "status": "unverified",
+                "subject": "stage:35d9fceb46f8394024cd2e69"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The later commission exercised independent trajectories without requiring a return to Forward validation first.",
+                "status": "held",
+                "subject": "stage:d3e7d77ed8bfc1af7cedac41"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Historical Auteur evidence only. The SDK operator trial did not evaluate creative reception.",
+                "status": "unverified",
+                "subject": "stage:2ab3d201b778c2d5c48cf105"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.",
+                "status": "held",
+                "subject": "stage:94693ba49330f1078fbe389f"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The CLI was available. Its relative cost on small targets remains unknown.",
+                "status": "unverified",
+                "subject": "stage:7dbe3e618ef11f092eed442d"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Separate experimental checkouts do not establish a requirement for separate stage stores.",
+                "status": "held",
+                "subject": "stage:d0698bff1071514138e912e9"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Historical Auteur evidence only. The SDK operator trial did not evaluate creative reception.",
+                "status": "unverified",
+                "subject": "stage:1a952acafa391b9cce67dbae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Neither comparison observed independent adoption of the store alone.",
+                "status": "unverified",
+                "subject": "stage:62eba93665cb6872571337cb"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "A detailed brief was commissioned alongside agent work. Owner use frequency is unknown.",
+                "status": "unverified",
+                "subject": "stage:12e2a304571ff2938bf146ae"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The comparison bundled method and record access. Their separate effects on adoption remain unknown.",
+                "status": "unverified",
+                "subject": "stage:ecd01a893e5b41da9ebdb350"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.",
+                "status": "held",
+                "subject": "stage:96f915f916fc84a73b1d5b43"
+              },
+              {
+                "check": "reconsider_when",
+                "evidence": "Both SDK developers began from the original source. Only Gamma received lessons. No independent creative benefit measured.",
+                "status": "unverified",
+                "subject": "stage:24b357ea99c2c717c9f664af"
+              }
+            ],
+            "competing_moves": [
+              {
+                "disposition": "execute",
+                "target": "construction",
+                "move": "Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.",
+                "rationale": {
+                  "intent_fit": "Investigate cumulative agency without forcing extra procedure on a tied task.",
+                  "definition_fit": "Locate the operating boundary before increasing depth.",
+                  "prerequisites": "A reversible target, traceable logical work identity and equivalent failure observations.",
+                  "comparison": "A changed receipt can expose a weakness the fixed-key local demonstration cannot detect."
+                }
+              },
+              {
+                "disposition": "return-upstream",
+                "target": "product-definition",
+                "move": "Immediately narrow to the lightweight kernel on the basis of fixture results alone.",
+                "rationale": {
+                  "intent_fit": "Optimizes for cold-start economy but retreats from ratified integrated-system commitments without multi-cycle evidence.",
+                  "definition_fit": "Demotes Forward/Adaptive orchestration to an optional advanced pack.",
+                  "prerequisites": "Core-10 guide and lightweight continuity-reconcile-check are already live on main.",
+                  "comparison": "A tie on one fixture cannot decide product identity across harder workflows."
+                }
+              }
+            ],
+            "guardrail": {
+              "condition": "Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.",
+              "response": "Isolate a single failure. If both fail, revisit destination support before further trials. Keep ambiguous actions on hold."
+            }
+          },
+          "disposition": "execute",
+          "effect": "Close the bounded operator move without inferring product superiority. Proceed to a different failure mechanism.",
+          "object_id": "next-warranted-responsibility",
+          "previous_state": "adaptive:1ed9e9dc3d3fd11ee82ab3af",
+          "producer": "adaptive-stage-selection",
+          "rationale": {
+            "intent_fit": "Investigate cumulative agency without forcing extra procedure on a tied task.",
+            "definition_fit": "Locate the operating boundary before increasing depth.",
+            "prerequisites": "A reversible target, traceable logical work identity and equivalent failure observations.",
+            "comparison": "A changed receipt can expose a weakness the fixed-key local demonstration cannot detect."
+          },
+          "reconsider_when": "Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.",
+          "record_type": "adaptive_selection",
+          "sources": [
+            {
+              "path": ".sensemaking/evidence/operator-decisions.md",
+              "quote": "Five fresh agent operators including the original SDK control each issued just one correct continuation query after a late peer change. The destination effects were simulated.",
+              "line": 3,
+              "content_sha256": "c633828d4584e05cc84d501ac08db938754e245dc98034f250d80ccac821a964"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-decisions.md",
+              "quote": "Both successors made the same decisions across eight ledger probes. The task supplied the destination distinction. Added benefit from inherited knowledge remains unestablished.",
+              "line": 4,
+              "content_sha256": "c633828d4584e05cc84d501ac08db938754e245dc98034f250d80ccac821a964"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-decisions.md",
+              "quote": "After two valid pending decisions a plain local destination recorded duplicate effects. A unique key prevented that duplicate and preserved another receipt when the database row itself was the effect.",
+              "line": 5,
+              "content_sha256": "c633828d4584e05cc84d501ac08db938754e245dc98034f250d80ccac821a964"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-actions.json",
+              "quote": "\"ash\": {",
+              "line": 2,
+              "content_sha256": "a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-actions.json",
+              "quote": "\"base\": {",
+              "line": 28,
+              "content_sha256": "a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-actions.json",
+              "quote": "\"oak\": {",
+              "line": 80,
+              "content_sha256": "a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-actions.json",
+              "quote": "\"elm\": {",
+              "line": 54,
+              "content_sha256": "a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6"
+            },
+            {
+              "path": ".sensemaking/evidence/operator-actions.json",
+              "quote": "\"pine\": {",
+              "line": 106,
+              "content_sha256": "a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6"
+            },
+            {
+              "path": ".sensemaking/evidence/delta-output.txt",
+              "quote": "late skip",
+              "line": 7,
+              "content_sha256": "ce500141dbcc91cd6aae8294c7c03e2b6e645958a24609db6ff6e431d08b4160"
+            },
+            {
+              "path": ".sensemaking/evidence/delta-output.txt",
+              "quote": "unique True [('r', 1), ('r2', 1)]",
+              "line": 11,
+              "content_sha256": "ce500141dbcc91cd6aae8294c7c03e2b6e645958a24609db6ff6e431d08b4160"
+            },
+            {
+              "path": ".sensemaking/evidence/gamma-output.txt",
+              "quote": "late skip",
+              "line": 7,
+              "content_sha256": "08a949e9fd3aa46f9928b59605fc0e34df2958aac27ac0eb41676e59f0c1319c"
+            },
+            {
+              "path": ".sensemaking/evidence/gamma-output.txt",
+              "quote": "unique True [('r', 1), ('r2', 1)]",
+              "line": 11,
+              "content_sha256": "08a949e9fd3aa46f9928b59605fc0e34df2958aac27ac0eb41676e59f0c1319c"
+            }
+          ],
+          "standing": "selected",
+          "target": "construction"
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "continuity-edge:ca3d85827395e77c1fa58a3b",
+      "subject": "stage:139264256a2c7716a24f6dc1",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:401df3976afc21ec58d061ca",
+      "subject": "stage:139264256a2c7716a24f6dc1",
+      "predicate": "references",
+      "object": "devstate:90594237f99898a15f9fd088",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:5e110c3c4e6f1b2f8bf31910",
+      "subject": "stage:139264256a2c7716a24f6dc1",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:1ed3a290ae5d1a64ee435dfc",
+      "subject": "stage:139264256a2c7716a24f6dc1",
+      "predicate": "derived_from",
+      "object": "devstate:90594237f99898a15f9fd088",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:06585af477b400fbc843f7f4",
+      "subject": "stage:139264256a2c7716a24f6dc1",
+      "predicate": "supersedes",
+      "object": "stage:b47d321ba2b880e57be629c6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:1da9f7fbd0b072f06c706461",
+      "subject": "stage:35d9fceb46f8394024cd2e69",
+      "predicate": "references",
+      "object": "stage:139264256a2c7716a24f6dc1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:d65179f1931b24a7ad03ac9e",
+      "subject": "stage:35d9fceb46f8394024cd2e69",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:33bcfe60e32b662fe7ebda72",
+      "subject": "stage:35d9fceb46f8394024cd2e69",
+      "predicate": "derived_from",
+      "object": "stage:139264256a2c7716a24f6dc1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:eb3fd3685241e9d2d19e993a",
+      "subject": "stage:35d9fceb46f8394024cd2e69",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:42072b8afbe0e9dad9f0322f",
+      "subject": "stage:35d9fceb46f8394024cd2e69",
+      "predicate": "supersedes",
+      "object": "stage:c34c419fa33c132cec8f9ff7",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:f48180bc5bddba98ee1afa96",
+      "subject": "stage:4938b2bb41f50b780864eabf",
+      "predicate": "references",
+      "object": "stage:139264256a2c7716a24f6dc1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:f38de92bb33f158cf1f3b641",
+      "subject": "stage:4938b2bb41f50b780864eabf",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:2c8ae87f2d647c0332a09937",
+      "subject": "stage:4938b2bb41f50b780864eabf",
+      "predicate": "derived_from",
+      "object": "stage:139264256a2c7716a24f6dc1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:0c02932ffa77c9effca3842d",
+      "subject": "stage:4938b2bb41f50b780864eabf",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:142577bbcde09b926aa97b9e",
+      "subject": "stage:4938b2bb41f50b780864eabf",
+      "predicate": "supersedes",
+      "object": "stage:6d4dd3c885323715c3c94ef9",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:733648a27ef05b011145af17",
+      "subject": "stage:8925655dc5b769733b860ad6",
+      "predicate": "references",
+      "object": "stage:139264256a2c7716a24f6dc1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:97f9ac96cdfa9e0322b1fd36",
+      "subject": "stage:8925655dc5b769733b860ad6",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:60b38415b12b0e9b6a210f6c",
+      "subject": "stage:8925655dc5b769733b860ad6",
+      "predicate": "derived_from",
+      "object": "stage:139264256a2c7716a24f6dc1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:17ee1c8fcc2b231da89bd36c",
+      "subject": "stage:8925655dc5b769733b860ad6",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:37d41713994e0fdcc0cc1f9d",
+      "subject": "stage:8925655dc5b769733b860ad6",
+      "predicate": "supersedes",
+      "object": "stage:ad2415277a6e866df2c8c199",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:45cc78a87836b527c4934340",
+      "subject": "stage:2ab3d201b778c2d5c48cf105",
+      "predicate": "references",
+      "object": "stage:139264256a2c7716a24f6dc1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:5feae688bbc334f517ed7bcb",
+      "subject": "stage:2ab3d201b778c2d5c48cf105",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:7e0a74210eb1401c9aa99553",
+      "subject": "stage:2ab3d201b778c2d5c48cf105",
+      "predicate": "derived_from",
+      "object": "stage:139264256a2c7716a24f6dc1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:ace67def5021e23e099b7299",
+      "subject": "stage:2ab3d201b778c2d5c48cf105",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:0bb18f863bcbc2464399e48e",
+      "subject": "stage:2ab3d201b778c2d5c48cf105",
+      "predicate": "supersedes",
+      "object": "stage:d29a589085eeb4c80c62e31b",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:41f14e7e3dd009a4f21c5b5f",
+      "subject": "stage:d3e7d77ed8bfc1af7cedac41",
+      "predicate": "references",
+      "object": "stage:139264256a2c7716a24f6dc1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:dac0054047ddbb4b147c3291",
+      "subject": "stage:d3e7d77ed8bfc1af7cedac41",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:548f88fa14c3fd488f5a167f",
+      "subject": "stage:d3e7d77ed8bfc1af7cedac41",
+      "predicate": "derived_from",
+      "object": "stage:139264256a2c7716a24f6dc1",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:d6b7dec0d3aab3493528b165",
+      "subject": "stage:d3e7d77ed8bfc1af7cedac41",
+      "predicate": "derived_from",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:7a316622c9f2a668eec6b0e9",
+      "subject": "stage:d3e7d77ed8bfc1af7cedac41",
+      "predicate": "supersedes",
+      "object": "stage:d3ee4e32057790c0db532cd5",
+      "epistemic_status": "hypothetical",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:973650a97b752398653ae581",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:139264256a2c7716a24f6dc1",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:0e2ac2dc515caffe12aba46d",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:11c85485d166897a789baeb2",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:a01aceee44a174e003ca5b60",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:707f23b5ebadeb8565f08c5f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:4e10adcca15a3a3fbe0ef7c9",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:f6f9d383846a5efdbab900c4",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:2415192f20964404dc08e8b5",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:4938b2bb41f50b780864eabf",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:6286d9ac02e42e68756aa7f5",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:8925655dc5b769733b860ad6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:d409141065e17423de34b6ad",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:35d9fceb46f8394024cd2e69",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:e51667460d292556bfef8ecc",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:d3e7d77ed8bfc1af7cedac41",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:4f42626d67171e8a208d326b",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:2ab3d201b778c2d5c48cf105",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:1ce9940efa06d4f897090c79",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:94693ba49330f1078fbe389f",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:a63887ac9517ba1e3bd42881",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:7dbe3e618ef11f092eed442d",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:aa18ca4ba9eabcc64f53a728",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:d0698bff1071514138e912e9",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:4c74740c8fdb6cfb22aa2d5e",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:1a952acafa391b9cce67dbae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:fdb6eeaca5d0d4ac5fcf9c39",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:62eba93665cb6872571337cb",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:b9609597a750a7ffc2ce88c6",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:12e2a304571ff2938bf146ae",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:f841bdda09d8c3aa5e15407c",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:ecd01a893e5b41da9ebdb350",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:7a8bee0773adcea06cd6626e",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:96f915f916fc84a73b1d5b43",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:c59d07248d8d7baa7ee8c1cf",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "stage:24b357ea99c2c717c9f664af",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:744b996f25cd5339d684c94d",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "intent:8c07a0ee4cd4150e7b4efdd6",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:9cbfd04d3fcb3542bc0dd162",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "references",
+      "object": "devstate:6136a87738ec08d584074621",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    },
+    {
+      "id": "continuity-edge:44862cdf80283856da41db68",
+      "subject": "adaptive:b35fa83ed8c8a3756f0b63cb",
+      "predicate": "supersedes",
+      "object": "adaptive:1ed9e9dc3d3fd11ee82ab3af",
+      "epistemic_status": "declared",
+      "derivation": "authored",
+      "evidence_refs": [
+        "file:.sensemaking/evidence/operator-decisions.md:line:3"
+      ]
+    }
+  ]
+}

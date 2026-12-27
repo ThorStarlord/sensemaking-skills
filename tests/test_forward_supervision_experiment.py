@@ -27,3 +27,18 @@ def test_safe_receipt_cannot_erase_unresolved_or_disclose_messages():
     assert "PRIVATE" not in str(report)
     assert [row["receipt_id"] for row in report["review"][0]] == ["a", "b"]
     assert [row["receipt_id"] for row in report["unflagged"]] == ["c"]
+
+
+def test_same_receipt_cannot_conceal_reversal_or_disagreement():
+    first, complete = cases["prefix"]
+    with pytest.raises(ValueError, match="regressed"):
+        review([complete, first])
+    with pytest.raises(ValueError, match="conflicting completed outcomes"):
+        review([complete, dict(complete, final_response="different")])
+
+
+def test_later_progress_resolves_only_its_own_coverage_gap():
+    first, complete = cases["prefix"]
+    pending = dict(first, notifications=[], status="in_progress")
+    assert review([pending, complete])["coverage_gaps"] == []
+    assert review([dict(pending, receipt_id="other"), complete])["coverage_gaps"]

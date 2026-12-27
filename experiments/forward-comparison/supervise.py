@@ -13,6 +13,7 @@ def ident(value):
 
 def review(windows):
     histories, gaps, rows, root_alerts = {}, [], [], []
+    last_window, completed = {}, {}
     for number, data in enumerate(windows):
         if type(data.get("schema_version")) is not int or data["schema_version"] != 1:
             raise ValueError("expected v1")
@@ -39,6 +40,13 @@ def review(windows):
         else:
             raise ValueError("invalid receipt")
         history = histories.setdefault(key, [])
+        if len(notes) < len(history):
+            raise ValueError("receipt history regressed")
+        last_window[key] = number, data["status"]
+        if data["status"] == "completed":
+            outcome = (data.get("final_response", ""), data.get("finish_reason"))
+            if completed.setdefault(key, outcome) != outcome:
+                raise ValueError("conflicting completed outcomes")
         for index, note in enumerate(notes):
             encoded = json.dumps(note, sort_keys=True, allow_nan=False)
             if index < len(history):
@@ -48,9 +56,10 @@ def review(windows):
                     )
             else:
                 history.append((encoded, note, [number, index]))
-        if data["status"] != "completed":
+    for key, (number, status) in last_window.items():
+        if status != "completed":
             gaps.append({"input": number, "issue": "incomplete root window"})
-        if not notes:
+        if not histories[key]:
             gaps.append({"input": number, "issue": "empty window"})
     for (root, kind, receipt), history in histories.items():
         edges = {}
