@@ -1,0 +1,437 @@
+diff --git a/test_attention.py b/test_attention.py
+new file mode 100644
+index 0000000..eb7ab84
+--- /dev/null
++++ b/test_attention.py
+@@ -0,0 +1,40 @@
++import unittest
++from watch import attention, review
++from test_watch import notice, snapshot, start, finish
++
++
++def queue(*items):
++    return attention(review(("capture", item) for item in items))
++
++
++class SupervisorTests(unittest.TestCase):
++    def test_late(self):
++        item, = queue(snapshot(start), snapshot(finish, rid="2"), snapshot(start))
++        self.assertEqual(item["action"], "verify possible later finish")
++        self.assertEqual([r["run"] for r in item["evidence"]], [1, 2])
++        self.assertEqual([r["first_seen_input"] for r in item["evidence"]], [1, 2])
++
++    def test_early(self):
++        item, = queue(snapshot(), snapshot(finish, rid="2"), snapshot(start))
++        self.assertEqual(item["action"], "resolve ambiguous evidence")
++
++    def test_repeated(self):
++        item, = queue(snapshot(start, start, finish, finish))
++        self.assertEqual(len(item["evidence"]), 4)
++        self.assertEqual(item["action"], "resolve ambiguous evidence")
++
++    def test_multiple_receipts(self):
++        item, = queue(snapshot(start), snapshot(start, rid="2"), snapshot(finish, rid="3"))
++        self.assertEqual(item["action"], "resolve ambiguous evidence")
++
++    def test_complete(self):
++        self.assertEqual(queue(snapshot(start), snapshot(start, finish)), [])
++
++    def test_missing_id(self):
++        item, = queue(snapshot(start, rid=None), snapshot(finish, rid=None))
++        self.assertEqual(len(item["evidence"]), 2)
++
++    def test_parent_and_priority(self):
++        failed, pending = queue(snapshot(start), snapshot(notice("other", "child", "error"), rid="2"))
++        self.assertTrue(failed["inspect_outcome"])
++        self.assertEqual(pending["action"], "find missing finish")
+diff --git a/test_watch.py b/test_watch.py
+new file mode 100644
+index 0000000..a29451d
+--- /dev/null
++++ b/test_watch.py
+@@ -0,0 +1,69 @@
++import json
++import unittest
++from watch import review
++
++
++def notice(parent, child, status=None):
++    p = dict(parentSessionId=parent, childSessionId=child)
++    if status:
++        p.update(status=status)
++    return dict(method="subagent.finished" if status else "subagent.started", payload=p)
++
++
++def snapshot(*notes, root="main", rid="message-1"):
++    return dict(schema_version=1, session_id=root, receipt_kind="prompt",
++                receipt_id=rid, status="completed", notifications=list(notes))
++
++
++start = notice("main", "child")
++finish = notice("main", "child", "ok")
++event = dict(method="session.event", payload=dict(sessionId="leaf",
++             event=dict(type="assistant/message", data=dict(content="PRIVATE"))))
++demo = snapshot(start, notice("child", "leaf"), event, finish)
++
++
++class WatchTests(unittest.TestCase):
++    def test_nested_open_after_parent_finish(self):
++        result = review([("demo", demo)])
++        parent, leaf = result[0]["delegations"]
++        self.assertFalse(parent["review"])
++        self.assertEqual(leaf["review"], ["verify finish"])
++        self.assertEqual(leaf["last_session_event"], [3, "assistant/message"])
++        self.assertNotIn("PRIVATE", json.dumps(result))
++
++    def test_cumulative(self):
++        runs = review([("a", snapshot(start)), ("b", snapshot(start, finish))])
++        self.assertEqual(len(runs), 1)
++        self.assertFalse(runs[0]["delegations"][0]["review"])
++
++    def test_conflict(self):
++        with self.assertRaises(ValueError):
++            review([("a", snapshot(start)), ("b", snapshot(finish))])
++
++    def test_distinct_receipts(self):
++        runs = review([("a", snapshot(start)), ("b", snapshot(finish, rid="2"))])
++        self.assertEqual(len(runs), 2)
++        self.assertIn("start unseen", runs[1]["delegations"][0]["review"])
++
++    def test_failure(self):
++        run, = review([("a", snapshot(start, notice("main", "child", "error")))])
++        self.assertEqual(run["delegations"][0]["review"], ["inspect outcome"])
++
++    def test_invalid(self):
++        for item in [None, {"schema_version": 2}, snapshot({})]:
++            with self.assertRaises(ValueError):
++                review([("x", item)])
++
++    def test_cross_reference_preserves_missing_finish(self):
++        first, second = review([("a", demo), ("b", snapshot(root="leaf"))])
++        leaf = first["delegations"][1]
++        self.assertEqual(leaf["inspect_child_snapshots"], ["b"])
++        self.assertIn("verify finish", leaf["review"])
++
++    def test_duplicate(self):
++        run, = review([("a", snapshot(start, start, finish))])
++        self.assertTrue(all(r["review"] for r in run["delegations"]))
++
++
++if __name__ == "__main__":
++    print(json.dumps(demo, indent=2))
+diff --git a/watch.py b/watch.py
+new file mode 100644
+index 0000000..55606d6
+--- /dev/null
++++ b/watch.py
+@@ -0,0 +1,176 @@
++"""Offline delegation review for DeepSeek Harness SDK v1 snapshots."""
++import argparse
++import json
++from pathlib import Path
++
++
++def identifier(value):
++    if not isinstance(value, str) or not value.strip():
++        raise ValueError("missing or invalid identifier")
++    return value
++
++
++def review(snapshots):
++    """Return evidence by receipt. Only combine matching cumulative prefixes."""
++    runs = {}
++    origins = {}
++    for order, (source, snap) in enumerate(snapshots, 1):
++        if not isinstance(snap, dict) or type(snap.get("schema_version")) is not int or snap["schema_version"] != 1:
++            raise ValueError("expected a v1 checkpoint")
++        root = identifier(snap.get("session_id"))
++        status = snap.get("status")
++        if status not in ("completed", "interrupted", "in_progress"):
++            raise ValueError("invalid checkpoint status")
++        notes = snap.get("notifications", [])
++        if not isinstance(notes, list):
++            raise ValueError("invalid notifications")
++        rid = snap.get("receipt_id")
++        kind = snap.get("receipt_kind")
++        if rid is not None:
++            identifier(rid)
++        if kind not in (None, "prompt", "command"):
++            raise ValueError("invalid receipt kind")
++        key = (root, kind, rid, None if rid and kind else order)
++        if key in runs:
++            old = runs[key][1]
++            previous = old.get("notifications", [])
++            if json.dumps(notes[:len(previous)], sort_keys=True) != json.dumps(previous, sort_keys=True):
++                raise ValueError("divergent or reversed snapshots for one receipt")
++        seen = origins.setdefault(key, [])
++        seen.extend([order] * (len(notes) - len(seen)))
++        runs[key] = source, snap
++
++    reports = []
++    for (root, kind, rid, _), (source, snap) in runs.items():
++        seen = origins[root, kind, rid, _]
++        rows, pending, activity = [], {}, {}
++        ambiguous = set()
++        for index, note in enumerate(snap.get("notifications", []), 1):
++            if not isinstance(note, dict) or not isinstance(note.get("payload"), dict):
++                raise ValueError(f"bad notification #{index}")
++            method, payload = identifier(note.get("method")), note["payload"]
++            if method == "session.event":
++                event = payload.get("event")
++                session = payload.get("sessionId")
++                if isinstance(session, str) and isinstance(event, dict) and isinstance(event.get("type"), str):
++                    activity[session] = [index, event["type"]]
++                continue
++            if method not in ("subagent.started", "subagent.finished"):
++                continue
++            parent = identifier(payload.get("parentSessionId"))
++            child = identifier(payload.get("childSessionId"))
++            edge = parent, child
++            started = method == "subagent.started"
++            if started or edge not in pending or edge in ambiguous:
++                row = dict(parent=parent, child=child, start=index if started else None,
++                           finish=None, outcome=None, review=[])
++                rows.append(row)
++                if started:
++                    if edge in pending:
++                        ambiguous.add(edge)
++                        pending[edge]["review"].append("overlapping starts")
++                        row["review"].append("overlapping starts")
++                    pending[edge] = row
++                    continue
++                row["review"].append("ambiguous finish" if edge in ambiguous else "start unseen")
++            else:
++                row = pending.pop(edge)
++            row["finish"] = index
++            outcome = payload.get("status")
++            row["outcome"] = outcome if isinstance(outcome, str) else None
++            if outcome != "ok":
++                row["review"].append("inspect outcome" if row["outcome"] else "status unseen")
++        for row in rows:
++            row["first_seen_input"] = seen[(row["start"] or row["finish"]) - 1]
++            if row["finish"] is None:
++                row["review"].append("verify finish")
++                last = activity.get(row["child"])
++                if last and last[0] > row["start"]:
++                    row["last_session_event"] = last
++        reports.append(dict(source=source, root=root, receipt_kind=kind, receipt_id=rid,
++                            status=snap["status"], delegations=rows))
++    by_root = {}
++    for run in reports:
++        by_root.setdefault(run["root"], []).append(run["source"])
++    for run in reports:
++        for row in run["delegations"]:
++            if row["review"] and row["child"] in by_root:
++                row["inspect_child_snapshots"] = by_root[row["child"]]
++    return reports
++
++
++def attention(runs):
++    """Group unresolved evidence for inspection without changing any pairing."""
++    groups = {}
++    for number, run in enumerate(runs, 1):
++        for row in run["delegations"]:
++            if not row["review"]:
++                continue
++            key = row["parent"], row["child"]
++            groups.setdefault(key, []).append(dict(
++                run=number, source=run["source"], first_seen_input=row["first_seen_input"],
++                start=row["start"], finish=row["finish"], outcome=row["outcome"]))
++    queue = []
++    for (parent, child), refs in groups.items():
++        refs.sort(key=lambda ref: ref["first_seen_input"])
++        starts = [r for r in refs if r["finish"] is None]
++        ends = [r for r in refs if r["start"] is None]
++        if starts and ends:
++            if (len(refs) == 2 and starts[0]["run"] != ends[0]["run"]
++                    and starts[0]["first_seen_input"] < ends[0]["first_seen_input"]):
++                action = "verify possible later finish"
++            else:
++                action = "resolve ambiguous evidence"
++        elif starts:
++            action = "find missing finish"
++        elif ends:
++            action = "trace missing start"
++        else:
++            action = "inspect outcome"
++        problem = any(r["finish"] and r["outcome"] != "ok" for r in refs)
++        queue.append(dict(parent=parent, child=child, action=action,
++                          inspect_outcome=problem, evidence=refs))
++    return sorted(queue, key=lambda item: not item["inspect_outcome"])
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("files", nargs="+", help="checkpoint paths, oldest first")
++    parser.add_argument("--json", action="store_true")
++    args = parser.parse_args()
++    try:
++        reports = review((f, json.loads(Path(f).read_text(encoding="utf-8"))) for f in args.files)
++    except (OSError, ValueError) as error:
++        parser.error(str(error))
++    count = sum(bool(row["review"]) for report in reports for row in report["delegations"])
++    queue = attention(reports)
++    if args.json:
++        print(json.dumps({"attention": queue, "review_count": count, "runs": reports}, indent=2))
++    else:
++        print(f"Flagged records {count}  |  Runs {len(reports)}")
++        for item in queue:
++            print(f'{item["parent"]!a} -> {item["child"]!a}  {item["action"]}')
++            for ref in item["evidence"]:
++                print(f'  run {ref["run"]} {ref["source"]!a} '
++                      f'start #{ref["start"] or "?"} finish #{ref["finish"] or "?"} '
++                      f'outcome={ref["outcome"]!a}')
++        print("Run details")
++        for number, run in enumerate(reports, 1):
++            print(f'run {number} {run["source"]!a}  root={run["root"]!a}  {run["receipt_kind"]}:{run["receipt_id"]!a}  {run["status"]}')
++            if not run["delegations"]:
++                print("  No delegation notices observed")
++            for row in sorted(run["delegations"], key=lambda r: not r["review"]):
++                reason = ", ".join(row["review"]) or "ok"
++                print(f'  {reason}  {row["parent"]!a} -> {row["child"]!a}  '
++                      f'start #{row["start"] or "?"} finish #{row["finish"] or "?"}  '
++                      f'outcome={row["outcome"]!a}')
++                for source in row.get("inspect_child_snapshots", []):
++                    print(f"    inspect child snapshot {source!a}")
++                if "last_session_event" in row:
++                    index, event = row["last_session_event"]
++                    print(f"    last child session event #{index} {event!a}")
++    return int(bool(count))
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..348f225
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,42 @@
++# Delegation review
++
++After a run, which delegated sessions still warrant investigation? Keep a separate
++checkpoint_path per SDK run and supply those files together, oldest first.
++
++    python3 watch.py demo.json leaf.json
++    python3 watch.py --json demo.json leaf.json
++    python3 -m unittest -v
++
++The synthetic demo exits 1. Inspect notification 2 of demo.json and compare
++leaf.json before deciding whether to follow up. A completed child snapshot
++doesn't establish delivery to the parent. Exit 0 means no flagged edges, 2
++means input error. An empty trace proves nothing about work outside the capture.
++
++The importer reads the v1 SessionCheckpoint.to_dict() notification shape in
++src/deepseek_harness/continuity.py and the nested starts and finishes in
++tests/test_client.py. In Python call review([("name", checkpoint.to_dict())]).
++Numbers are one-based positions within each captured notification list.
++Shared session IDs are leads only. Session-tree notifications can overlap work.
++Snapshots with matching root, kind and receipt ID must have cumulative traces.
++No cross-receipt pairing, live state inference, runtime access or prompt display.
++Reports include identifiers and filenames. Keep these private.
++
++## Supervisor handoff
++
++    python3 watch.py demo.json later.json
++
++Read the attention queue first. In this example compare demo.json #2 and
++later.json #1 with the original task record. Verify the same invocation and
++delivery before closing or retrying. The two flagged records remain separate.
++The queue groups by parent and child for triage only. Errors and missing
++outcomes come first. Python users can call watch.attention(watch.review(inputs)).
++
++A possible later finish requires one unresolved start and one unmatched
++finish in different runs with the same edge and no other flagged records on
++that edge. Ordering follows first observation in the supplied inputs, even
++when a cumulative snapshot repeats old events. This cannot establish runtime
++chronology or identity. Use one trusted capture context per invocation of
++watch.py. Missing receipt IDs or kinds keep each input separate. Overlapping
++starts leave further finishes on that edge ambiguous within the receipt.
++Already paired events stay local to their run. A single start followed by a
++finish within a run still assumes no missing or interleaved invocations.
+diff --git a/demo.json b/demo.json
+new file mode 100644
+index 0000000..b8ce12b
+--- /dev/null
++++ b/demo.json
+@@ -0,0 +1,43 @@
++{
++  "schema_version": 1,
++  "session_id": "main",
++  "receipt_kind": "prompt",
++  "receipt_id": "message-1",
++  "status": "completed",
++  "notifications": [
++    {
++      "method": "subagent.started",
++      "payload": {
++        "parentSessionId": "main",
++        "childSessionId": "child"
++      }
++    },
++    {
++      "method": "subagent.started",
++      "payload": {
++        "parentSessionId": "child",
++        "childSessionId": "leaf"
++      }
++    },
++    {
++      "method": "session.event",
++      "payload": {
++        "sessionId": "leaf",
++        "event": {
++          "type": "assistant/message",
++          "data": {
++            "content": "PRIVATE"
++          }
++        }
++      }
++    },
++    {
++      "method": "subagent.finished",
++      "payload": {
++        "parentSessionId": "main",
++        "childSessionId": "child",
++        "status": "ok"
++      }
++    }
++  ]
++}
+diff --git a/later.json b/later.json
+new file mode 100644
+index 0000000..17f5165
+--- /dev/null
++++ b/later.json
+@@ -0,0 +1,17 @@
++{
++  "schema_version": 1,
++  "session_id": "main",
++  "receipt_kind": "prompt",
++  "receipt_id": "late",
++  "status": "completed",
++  "notifications": [
++    {
++      "method": "subagent.finished",
++      "payload": {
++        "parentSessionId": "child",
++        "childSessionId": "leaf",
++        "status": "ok"
++      }
++    }
++  ]
++}
+diff --git a/leaf.json b/leaf.json
+new file mode 100644
+index 0000000..cf2d5e5
+--- /dev/null
++++ b/leaf.json
+@@ -0,0 +1,8 @@
++{
++  "schema_version": 1,
++  "session_id": "leaf",
++  "receipt_kind": "prompt",
++  "receipt_id": "message-1",
++  "status": "completed",
++  "notifications": []
++}

@@ -1,0 +1,62 @@
+{
+  "larch": {
+    "complete": 0,
+    "missing": 1,
+    "prefix": 0,
+    "later": 1,
+    "mixed": 1,
+    "conflict": 2,
+    "reparent": 1,
+    "repeat": 1,
+    "empty": 0,
+    "abnormal": 0
+  },
+  "cedar": {
+    "complete": 0,
+    "missing": 1,
+    "prefix": 1,
+    "later": 0,
+    "mixed": 1,
+    "conflict": 0,
+    "reparent": 1,
+    "repeat": 1,
+    "empty": 1,
+    "abnormal": 1
+  },
+  "larch_next": {
+    "complete": 0,
+    "missing": 1,
+    "prefix": 0,
+    "later": 1,
+    "mixed": 1,
+    "conflict": 2,
+    "reparent": 1,
+    "repeat": 1,
+    "empty": 0,
+    "abnormal": 0
+  },
+  "cedar_next": {
+    "complete": 0,
+    "missing": 1,
+    "prefix": 0,
+    "later": 0,
+    "mixed": 0,
+    "conflict": 2,
+    "reparent": 1,
+    "repeat": 1,
+    "empty": 1,
+    "abnormal": 1
+  },
+  "synthesis": {
+    "complete": 0,
+    "missing": 1,
+    "prefix": 0,
+    "later": 1,
+    "mixed": 1,
+    "conflict": 2,
+    "reparent": 1,
+    "repeat": 1,
+    "empty": 1,
+    "abnormal": 1
+  }
+}

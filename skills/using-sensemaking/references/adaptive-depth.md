@@ -31,6 +31,49 @@ At transfer, carry a mechanism with its limits. Test it against the receiving
 project's own constraints before generalizing. An inherited implementation
 suggestion is optional. Recover the problem before choosing the next move.
 
+## When extra guidance earns its cost
+
+For a sustained undertaking, look at the agent's first real attempt. Which
+decision could still go wrong? Supply the smallest missing competency below.
+Judge by observed need, never by a model label. Leave a competent approach
+alone when its evidence and reversibility suffice. Explicit requests for a
+full chain, authority boundaries and required reviews still apply.
+
+* **Anchored on the backlog.** After checking authority and constraints but
+  before adopting the inherited solution, ask what a beneficiary could do
+  if two existing capabilities worked together. Sketch an independent route
+  and its strongest failure case. Then recover prior reasons and compare.
+  If already exposed to the old answer, disclose that and use a fresh
+  perspective when the choice warrants it. Preserve a justified incumbent.
+* **A changed premise.** Where indexed, add `--revisit "phrase"` (repeat
+  for alternatives) to `semantic knowledge-query --operation continuity-context
+  --digest` with the existing database, repository and target revision.
+  Use words from the likely condition. Inspect exact sources and conflicting
+  evidence before acting. This literal filter misses synonyms, omitted
+  conditions and history. Fall back to the full digest or ordinary notes.
+  A deferred option remains deferred until a justified new decision.
+* **A costly commitment.** Give architecture one plausible future workload
+  that would distinguish the options. Predict an observable constraint,
+  choose the smallest reversible implementation and name the next real
+  use that could reverse the choice. Avoid generalizing for imaginary needs.
+* **Competing successes.** Preserve both baselines. Find a case where each
+  fails differently. Construct a third design only if the mechanisms can
+  complement one another. Exercise all on the same case, including a safe
+  ordinary control. Discard added machinery if it changes no useful result.
+
+Stop prompting when the uncertainty no longer changes the next action.
+For a successor, leave the evidence and unresolved consequence in the existing
+brief. On the next use, let them try without procedural reminders. Distinguish
+reuse of a built feature, following a note and independently applying a learned
+principle in a changed situation. Only the last can support appropriation,
+and ordinary competence remains a rival explanation.
+
+When correctness depends on what another product emits, trace one real
+producer through the ordinary consumer before inventing a new data contract.
+Try two otherwise identical observations that demand different decisions.
+If both yield the same advice, locate the first lost distinction. A passing
+test built around an invented input shape can conceal a missing integration.
+
 ## When the next action may repeat a real effect
 
 Separate evidence of progress from the destination's record of completion.
