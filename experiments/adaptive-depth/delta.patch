@@ -1,0 +1,225 @@
+diff --git a/decision.py b/decision.py
+new file mode 100644
+index 0000000..efa448e
+--- /dev/null
++++ b/decision.py
+@@ -0,0 +1,7 @@
++"""Source checkout entry point for offline destination review."""
++from src.deepseek_harness.decision import decide, main, review
++
++__all__ = ["decide", "review"]
++
++if __name__ == "__main__":
++    main()
+diff --git a/src/deepseek_harness/decision.py b/src/deepseek_harness/decision.py
+new file mode 100644
+index 0000000..5bcc7c2
+--- /dev/null
++++ b/src/deepseek_harness/decision.py
+@@ -0,0 +1,134 @@
++"""Offline export triage. Only the destination can establish delivery."""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++from pathlib import Path
++
++from .continuity import CheckpointError, SessionCheckpoint
++
++_ERRORS = (OSError, ValueError, RecursionError, CheckpointError)
++
++
++def _unique(pairs):
++    obj = dict(pairs)
++    if len(obj) != len(pairs):
++        raise ValueError("duplicate JSON key")
++    return obj
++
++
++def _canonical(obj):
++    return json.dumps(obj, sort_keys=True, allow_nan=False, separators=(",", ":"))
++
++
++def _read(path):
++    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique)
++    _canonical(data)  # reject nonfinite numbers
++    return data
++
++
++def _id(value):
++    return isinstance(value, str) and bool(value.strip())
++
++
++def _index(ledger):
++    rows = _read(ledger)
++    if not isinstance(rows, list):
++        raise ValueError("expected ledger array")
++    index = {}
++    for row in rows:
++        if not isinstance(row, dict) or not all(_id(row.get(k)) for k in ("session", "receipt")):
++            raise ValueError("invalid ledger identity")
++        key = row["session"], row["receipt"]
++        state = row.get("state")
++        index.setdefault(key, []).append(state if state in ("pending", "committed") else None)
++    return index
++
++
++def _review(paths, index):
++    evidence = set()
++    identities = set()
++    statuses = set()
++    kinds = set()
++    for path in paths:
++        try:
++            raw = _read(path)
++            snap = SessionCheckpoint.from_dict(raw)
++            evidence.add(hashlib.sha256(_canonical(raw).encode()).hexdigest())
++        except _ERRORS:
++            return {"action": "hold", "reason": f"Check unreadable or invalid snapshot {path.name}"}
++        if not _id(snap.session_id) or not _id(snap.receipt_id):
++            return {"action": "hold", "reason": f"Recover missing identity in {path.name}"}
++        identities.add((snap.session_id, snap.receipt_id))
++        if snap.receipt_kind:
++            kinds.add(snap.receipt_kind)
++        statuses.add(snap.status)
++    if not identities:
++        return {"action": "hold", "reason": "Supply snapshots"}
++    if len(identities) != 1 or len(kinds) > 1:
++        return {"action": "hold", "reason": "Separate conflicting job identities"}
++
++    session, receipt = key = identities.pop()
++    token = dict(session=session, receipt=receipt, progress=sorted(statuses),
++                 evidence=sorted(evidence), action="hold")
++    try:
++        matches = index().get(key, [])
++    except _ERRORS:
++        return dict(token, reason="Restore a valid destination ledger")
++    if not matches:
++        return dict(token, reason="Verify missing destination entry")
++    if len(matches) != 1 or matches[0] is None:
++        return dict(token, reason="Resolve duplicate or invalid destination entries")
++    state = matches[0]
++    return dict(token, state=state, action="skip" if state == "committed" else "continue",
++                reason=f"Destination reports {state}")
++
++
++def review(paths: list[Path], ledger: Path) -> dict:
++    """Return a portable review including a provisional action and rationale."""
++    return _review(paths, lambda: _index(ledger))
++
++
++def decide(token: dict, paths: list[Path], ledger: Path) -> str:
++    """Recheck job evidence and current destination immediately before acting."""
++    current = review(paths, ledger)
++    if current["action"] == "hold":
++        return "hold"
++    try:
++        if _canonical(token) == _canonical(current):
++            return current["action"]
++        if current["state"] == "committed":
++            pending = dict(current, action="continue", state="pending",
++                           reason="Destination reports pending")
++            if _canonical(token) == _canonical(pending):
++                return "skip"
++    except (TypeError, ValueError, RecursionError):
++        pass
++    return "hold"
++
++
++def main():
++    parser = argparse.ArgumentParser(description="Review one directory of *.json snapshots per job")
++    parser.add_argument("ledger", type=Path)
++    parser.add_argument("jobs", nargs="+", type=Path)
++    parser.add_argument("--json", action="store_true", help="emit review tokens as JSON lines")
++    args = parser.parse_args()
++    try:
++        index = _index(args.ledger)
++    except _ERRORS:
++        parser.error("Restore a valid destination ledger")
++    for job in args.jobs:
++        try:
++            paths = sorted(p for p in job.iterdir() if p.suffix == ".json")
++            token = _review(paths, lambda: index)
++        except OSError:
++            token = dict(action="hold", reason="Check job directory")
++        if args.json:
++            print(json.dumps(dict(job=str(job), token=token)))
++        else:
++            print(f"{token['action']:8} {str(job)!r}  {token['reason']}")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/test_decision.py b/tests/test_decision.py
+new file mode 100644
+index 0000000..a12b7b7
+--- /dev/null
++++ b/tests/test_decision.py
+@@ -0,0 +1,49 @@
++import json
++import tempfile
++import unittest
++from pathlib import Path
++
++from deepseek_harness.decision import decide, review
++
++
++class DecisionTests(unittest.TestCase):
++    def setUp(self):
++        folder = tempfile.TemporaryDirectory(dir=".")
++        self.addCleanup(folder.cleanup)
++        self.path = Path(folder.name) / "snapshot.json"
++        self.ledger = self.path.with_name("ledger.json")
++        self.snapshot = dict(schema_version=1, session_id="s", receipt_id="r", status="completed")
++        self.path.write_text(json.dumps(self.snapshot))
++        self.row = dict(session="s", receipt="r", state="pending")
++        self.write(self.row)
++        self.token = json.loads(json.dumps(review([self.path], self.ledger)))
++
++    def write(self, *rows):
++        self.ledger.write_text(json.dumps(rows))
++
++    def test_current_authority(self):
++        self.write(self.row, dict(self.row, session="t", state="committed"))
++        self.assertEqual(decide(self.token, [self.path], self.ledger), "continue")
++        self.write(dict(self.row, state="committed"))
++        self.assertEqual(decide(self.token, [self.path], self.ledger), "skip")
++        committed = review([self.path], self.ledger)
++        self.write(self.row)
++        self.assertEqual(decide(committed, [self.path], self.ledger), "hold")
++
++    def test_ambiguous(self):
++        for rows in [[], [self.row, self.row], [dict(self.row, receipt="other")],
++                     [self.row, dict(self.row, state="committed")]]:
++            self.write(*rows)
++            self.assertEqual(decide(self.token, [self.path], self.ledger), "hold")
++        self.ledger.write_text("{")
++        self.assertEqual(decide(self.token, [self.path], self.ledger), "hold")
++
++    def test_snapshot_set(self):
++        other = self.path.with_name("second.json")
++        other.write_text(json.dumps(dict(self.snapshot, status="interrupted")))
++        paths = [self.path, other]
++        self.assertEqual(decide(self.token, paths, self.ledger), "hold")
++        self.assertEqual(decide(review(paths, self.ledger), paths[::-1], self.ledger), "continue")
++        for patch in [dict(session_id="other"), dict(receipt_id=None), dict(schema_version=2)]:
++            other.write_text(json.dumps(dict(self.snapshot, **patch)))
++            self.assertEqual(review(paths, self.ledger)["action"], "hold")
+diff --git a/EXPORT_REVIEW.md b/EXPORT_REVIEW.md
+new file mode 100644
+index 0000000..b653e41
+--- /dev/null
++++ b/EXPORT_REVIEW.md
+@@ -0,0 +1,11 @@
++# Review interrupted exports offline
++
++From the SDK checkout run `python -B decision.py ledger.json jobs/*` with one directory per job. Include all its snapshots as direct children ending in .json. Keep the ledger outside those directories. Use `--json` for one job and review token per line.
++
++In Python import `review, decide` from `deepseek_harness.decision`. Keep the token from `review(paths, ledger)` and call `decide(token, paths, ledger)` with a freshly enumerated list of snapshot Paths and the ledger Path before delivery.
++
++Only one exact session and receipt match can authorize a decision. SDK completion says nothing about delivery. Pending permits continuation and committed means skip, including a commit since review to avoid replay. A reversal requires another review. Missing, invalid or conflicting evidence means hold. A changed set of distinct snapshot contents also requires review. File order, JSON formatting, identical copies and unrelated valid ledger updates do not matter.
++
++The batch display is provisional. These reads neither lock nor update the destination. Use atomic destination deduplication by session and receipt to cover concurrent writers. Keep tokens trusted. They are summaries, not credentials.
++
++Run `PYTHONPATH=src python -B -m unittest discover -s tests -p test_decision.py`.

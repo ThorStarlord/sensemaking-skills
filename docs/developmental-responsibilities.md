@@ -116,11 +116,11 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Rationale:** Avoids reducing strategic choice to feature ordering.
 - **Realization strategy:** Construct discriminating slices of rival futures and observe real creator tasks before converging.
 - **Fulfillment criteria:** At least two materially different futures constructed and discriminated on real beneficiary tasks.
-- **Evidence & limits:** Four matched SDK variants constructed and replayed. All surfaced conflicting snapshots. Restoration and copy guards differ. Compare real operator cost and safe control before choosing. See docs/normal-use/matched-depth.md.
+- **Evidence & limits:** Completed the matched operator move. All four variants and the original SDK control achieved the same safe simulated outcome. No product winner or production validation. See docs/normal-use/independent-operators.md.
 - **Reconsideration conditions:** Defer if no genuine architectural or experiential fork exists in the active target.
 - **Dependencies:** `GDA-005`
 - **Related responsibilities:** `GDA-008`
-- **Transition references:** `TR-032`, `TR-033`
+- **Transition references:** `TR-032`, `TR-033`, `TR-039`
 
 ## P1
 
@@ -148,11 +148,11 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Rationale:** Distinguishes genuine intellectual development from merely restating prior notes.
 - **Realization strategy:** Supply an actual prior discovery plus a changed problem and judge actual downstream benefit.
 - **Fulfillment criteria:** Demonstrated downstream transformation beyond restatement with observed benefit.
-- **Evidence & limits:** Successors developed duplicate warnings into evidence comparisons. A privacy failure led to adopting opt-in excerpts. Operator benefit remains unmeasured. See docs/normal-use/matched-depth.md.
+- **Evidence & limits:** Two independent successors built decision tools. Added historical lessons made no observed difference to the eight decisions under the shared task. See docs/normal-use/independent-operators.md.
 - **Reconsideration conditions:** Reconsider if restatement plus direct coding achieves equivalent downstream results.
 - **Dependencies:** `GDA-007`
 - **Related responsibilities:** `GDA-015`
-- **Transition references:** `TR-027`, `TR-034`
+- **Transition references:** `TR-027`, `TR-034`, `TR-040`
 
 ### `GDA-009` — Adaptive roadmap reconsideration
 
@@ -178,11 +178,11 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Rationale:** Independently green fixtures can hide broken handoff obligations.
 - **Realization strategy:** Exercise failure and recovery across an actual producer-to-receiver seam without substitute fixtures.
 - **Fulfillment criteria:** Verified end-to-end obligation preservation and recovery across a real interruption seam.
-- **Evidence & limits:** Repeated ordered comparisons after successor changes and corrected the adaptive CLI response disclosure. Real side effects and long delays remain unobserved. See docs/normal-use/matched-depth.md.
+- **Evidence & limits:** A delayed peer update was honored by all five operators. Two overlapping permissions still admitted duplicate local effects without a destination constraint. See docs/normal-use/independent-operators.md.
 - **Reconsideration conditions:** Reopen if seam checks duplicate existing integration tests without catching new failures.
 - **Dependencies:** `GDA-009`
 - **Related responsibilities:** `GDA-015`
-- **Transition references:** `TR-029`, `TR-035`
+- **Transition references:** `TR-029`, `TR-035`, `TR-041`
 
 ### `GDA-011` — Methodological economy
 
@@ -270,11 +270,11 @@ Registration does not advance lifecycle status, grant action authority, or estab
 - **Rationale:** A collection of local successes does not establish cumulative agency.
 - **Realization strategy:** Longitudinal multi-cycle evaluation with interruption, changed premises, independent review and at least two independent repositories.
 - **Fulfillment criteria:** Longitudinal evidence across at least two independent repositories meeting 1.0 qualification.
-- **Evidence & limits:** Fresh successors built new recovery capabilities in all four arms. Ordinary engineering remained competitive. No established longitudinal superiority. See docs/normal-use/matched-depth.md.
+- **Evidence & limits:** Capability survived two development turns and fresh use. Original SDK operators also succeeded. Cumulative advantage remains unestablished. See docs/normal-use/independent-operators.md.
 - **Reconsideration conditions:** Revisit thesis if longitudinal cycles show no cumulative advantage over ordinary practice.
 - **Dependencies:** `GDA-008`, `GDA-010`, `GDA-013`, `GDA-014`
 - **Related responsibilities:** none
-- **Transition references:** `TR-023`, `TR-038`
+- **Transition references:** `TR-023`, `TR-038`, `TR-042`
 
 ### `HIST-002` — 1.0 RC5 release qualification across two independent repositories
 

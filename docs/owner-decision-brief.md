@@ -12,16 +12,16 @@ development brief and subsequent evidence before acting.
 
 **What to decide next**
 
-- **Recorded recommendation:** Test GDA-006 with an independent operator on the four existing variants. Introduce a changed sibling after review and a safe control. Observe duplicate effects, successful continuation and operator cost before investing further.
-- **Recorded reason:** Same-source comparison reduces project confounding while retaining both fixed depths and ordinary engineering as rivals.
-- **Outcome observations recorded:** 0
+- **Recorded recommendation:** Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.
+- **Recorded reason:** A changed receipt can expose a weakness the fixed-key local demonstration cannot detect.
+- **Outcome observations recorded:** 5
 - **Immediate alternatives compared for this decision**
   - Immediately narrow to the lightweight kernel on the basis of fixture results alone.
-- **Stop when:** A successor cannot recover a safe action, added depth changes no decision, or independent replication reverses the apparent advantage.
-- **Then:** Hold a failing variant and isolate its recovery defect. Redesign shared failures. Prefer the cheaper method on equivalent outcomes and retest any reversal.
-- **Reconsider when:** A successor cannot recover a safe action, added depth changes no decision, or independent replication reverses the apparent advantage.
+- **Stop when:** Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.
+- **Then:** Isolate a single failure. If both fail, revisit destination support before further trials. Keep ambiguous actions on hold.
+- **Reconsider when:** Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.
 - **Limit:** Delegated v1.1 adaptive selection only; does not establish Future B superiority over Future A, GDA-015 longitudinal fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.
-- **First cited source:** .sensemaking/evidence/adaptive-comparison.md line 3
+- **First cited source:** .sensemaking/evidence/operator-decisions.md line 3
 
 Section 2 also compares longer-term roadmap options. See section 4 for objections and section 5 for evidence.
 
@@ -239,11 +239,11 @@ For every decision fork: the chosen option, then every option that was set aside
 
 **Chosen: Sensemaking development roadmap**
 
-- **What it is:** Develop one adaptive partner through GDA-006. Compare ordinary, lightweight, integrated and adaptive development on identical external missions. Seek sustained gains across successors (GDA-015), with human creative evaluation (GDA-012) separately gated.
-- **What you gain:** Replace cross-project assignment with within-project comparison and preserve the independent software ambition.
+- **What it is:** Keep ordinary inspection available after the GDA-006 tie. Test cumulative agency (GDA-015) on independent recovery decisions across changed receipt identities and lost acknowledgments. Preserve the separate GDA-012 author gate.
+- **What you gain:** Retire the completed operator comparison. Move the unresolved choice to recovery at the actual effect boundary.
 - **What it leaves unproven:** Delegated v1.1 sequencing plan only; does not establish longitudinal superiority of Future B over Future A, GDA-015 cumulative agency fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.
 
-<sub>Traceable record: `stage:b47d321ba2b880e57be629c6` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:139264256a2c7716a24f6dc1` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path cold start third repository**
 
@@ -256,7 +256,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** First compare Sensemaking product investments. Reopen a third target if both self-development and Auteur depend on prior project familiarity.
 - **Revisit when:** When familiarity with both projects obscures whether a successor can work independently.
 
-<sub>Traceable record: `stage:c34c419fa33c132cec8f9ff7` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:35d9fceb46f8394024cd2e69` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path one command adoption**
 
@@ -269,7 +269,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show.
 - **Revisit when:** A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
 
-<sub>Traceable record: `stage:ad2415277a6e866df2c8c199` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:8925655dc5b769733b860ad6` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path owner brief in use**
 
@@ -282,7 +282,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** Collecting a rating during the planned matched trial can share context. Owner availability and time costs are unknown. Reopen a standalone track for recurring decision difficulty.
 - **Revisit when:** The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
 
-<sub>Traceable record: `stage:6d4dd3c885323715c3c94ef9` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:4938b2bb41f50b780864eabf` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap adaptive first**
 
@@ -291,7 +291,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
 
-<sub>Traceable record: `stage:d3ee4e32057790c0db532cd5` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:d3e7d77ed8bfc1af7cedac41` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap sensemaking only**
 
@@ -300,23 +300,23 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
-<sub>Traceable record: `stage:d29a589085eeb4c80c62e31b` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:2ab3d201b778c2d5c48cf105` (identity only; read the text above).</sub>
 
 ### Adaptive stage selection - what to do next
 
 **Chosen: carry out construction or verification work (target: construction)**
 
-- **Reasoning:** Test GDA-006 with an independent operator on the four existing variants. Introduce a changed sibling after review and a safe control. Observe duplicate effects, successful continuation and operator cost before investing further.
-- **What it does:** Retire different-project assignment. Keep GDA-012 independently gated.
+- **Reasoning:** Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.
+- **What it does:** Close the bounded operator move without inferring product superiority. Proceed to a different failure mechanism.
 - **Other move considered:** Immediately narrow to the lightweight kernel on the basis of fixture results alone.
-- **Revisit when:** A successor cannot recover a safe action, added depth changes no decision, or independent replication reverses the apparent advantage.
+- **Revisit when:** Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.
 
-<sub>Traceable record: `adaptive:1ed9e9dc3d3fd11ee82ab3af` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:b35fa83ed8c8a3756f0b63cb` (identity only; read the text above).</sub>
 
 ## 3. Final development roadmap (Stage 5)
 
-- **Next milestone:** Develop one adaptive partner through GDA-006. Compare ordinary, lightweight, integrated and adaptive development on identical external missions. Seek sustained gains across successors (GDA-015), with human creative evaluation (GDA-012) separately gated.
-- **What it unlocks:** Replace cross-project assignment with within-project comparison and preserve the independent software ambition.
+- **Next milestone:** Keep ordinary inspection available after the GDA-006 tie. Test cumulative agency (GDA-015) on independent recovery decisions across changed receipt identities and lost acknowledgments. Preserve the separate GDA-012 author gate.
+- **What it unlocks:** Retire the completed operator comparison. Move the unresolved choice to recovery at the actual effect boundary.
 - **Depends on:** Sensemaking product architecture
 - **Explicit non-goals:**
   - Delegated v1.1 sequencing plan only; does not establish longitudinal superiority of Future B over Future A, GDA-015 cumulative agency fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.
@@ -340,24 +340,24 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Downstream build and verification results recorded against this roadmap:**
   - None yet. Success has not been demonstrated on the milestone itself.
 
-<sub>Traceable record: `stage:b47d321ba2b880e57be629c6` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:139264256a2c7716a24f6dc1` (identity only; read the text above).</sub>
 
 ### Multi-horizon completion roadmap
 
 **Horizon 1 - immediate core**
 
-- Outcome: Establish which operator decisions survive independent continuation on the same DeepSeek Harness baseline.
+- Outcome: Separate duplicate retries from genuinely independent work when transport identity changes.
 - Steps:
-  1. Build rival offline operator experiences with matched authority and budget. Exercise the changed software and transfer each workspace separately.
-  2. Challenge the inherited direction with changed evidence. Compare safe decisions, effort and the new capabilities enabled by the earlier work.
-- How it builds toward completion: Select depth by observed marginal benefit. Retain ties and investigate shared failures.
+  1. Select a reversible external workflow and observe which identifier survives retries and which component owns the effect. Give both successors the same traces without a solution hint.
+  2. Exercise a lost acknowledgement, a reissued receipt and a distinct intended effect. Compare duplicates, omissions and interventions against ordinary practice.
+- How it builds toward completion: Evidence that inherited reasoning changes safe outcomes beyond the common task description.
 
 **Horizon 2 - empirical adequacy and user validation**
 
 - Outcome: Synthesize v1.1 external-trial evidence into a clear product-direction decision for v1.1/v2.0, fixing only mechanisms that unblock observed longitudinal failures.
 - Steps:
-  1. First observe an operator safely continuing after a changed sibling without duplicate effects. Replicate on another project only if that succeeds. Otherwise diagnose the failed decision.
-  2. Compare delayed failures and preservation costs before recommending further investment or narrowing the product.
+  1. Retain the lighter path for ties. Isolate an individual variant failure or redesign a shared failure before replicating.
+  2. Replicate any advantage on a second workflow with independent operators and measured maintenance cost before generalizing.
 - How it builds toward completion: Evidence-grounded v1.1 release and owner-ratified v2.0 direction.
 
 **Completion horizon - a genuinely complete, usable product**
@@ -373,15 +373,15 @@ For every decision fork: the chosen option, then every option that was set aside
 **Selected: adaptive-partner-under-matched-comparison**
 
 - Steps:
-  1. Build rival offline operator experiences with matched authority and budget. Exercise the changed software and transfer each workspace separately.
-  2. Challenge the inherited direction with changed evidence. Compare safe decisions, effort and the new capabilities enabled by the earlier work.
-- Fit with owner intent: The owner chose one partner with variable depth and cumulative agency as the test.
-- Fit with the Product Definition: Compare guided practices at a consequential recovery boundary. Installed profile use and effort are unverified.
-- Verified codebase prerequisites and risks: Isolated pinned SDK copies, local fixtures, fresh successors and ordinary notes as a live rival.
-- Why it wins: Same-source comparison reduces project confounding while retaining both fixed depths and ordinary engineering as rivals.
+  1. Select a reversible external workflow and observe which identifier survives retries and which component owns the effect. Give both successors the same traces without a solution hint.
+  2. Exercise a lost acknowledgement, a reissued receipt and a distinct intended effect. Compare duplicates, omissions and interventions against ordinary practice.
+- Fit with owner intent: Investigate cumulative agency without forcing extra procedure on a tied task.
+- Fit with the Product Definition: Locate the operating boundary before increasing depth.
+- Verified codebase prerequisites and risks: A reversible target, traceable logical work identity and equivalent failure observations.
+- Why it wins: A changed receipt can expose a weakness the fixed-key local demonstration cannot detect.
 - Throwaway-adapter / hard-gains risk: A restore gate costs more maintenance and can overblock genuine progress.
 - What gets harder in Horizons 2-3 if taken now: Committing a workflow before measuring operator burden could make a simpler path expensive to recover.
-- Condition that forces pivoting to the foundational refactor: Choose the cheaper depth when successors achieve equivalent safe operation. Reopen the architecture when no arm preserves the goal.
+- Condition that forces pivoting to the foundational refactor: Retain ordinary practice on equal safety and effort. Reopen the destination design if both paths duplicate or omit work.
 
 **Not selected: future-a-zero-friction-kernel-immediately**
 
@@ -398,16 +398,16 @@ For every decision fork: the chosen option, then every option that was set aside
 
 ### The #1 recommendation right now
 
-- **Recommendation:** Test GDA-006 with an independent operator on the four existing variants. Introduce a changed sibling after review and a safe control. Observe duplicate effects, successful continuation and operator cost before investing further.
-- **Why it serves owner intent:** The owner chose one partner with variable depth and cumulative agency as the test.
-- **How it advances the Product Definition:** Compare guided practices at a consequential recovery boundary. Installed profile use and effort are unverified.
-- **What the codebase requires first, and the risks:** Isolated pinned SDK copies, local fixtures, fresh successors and ordinary notes as a live rival.
-- **Why it beats the other paths:** Same-source comparison reduces project confounding while retaining both fixed depths and ordinary engineering as rivals.
-- **What would change this recommendation:** A successor cannot recover a safe action, added depth changes no decision, or independent replication reverses the apparent advantage.
+- **Recommendation:** Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.
+- **Why it serves owner intent:** Investigate cumulative agency without forcing extra procedure on a tied task.
+- **How it advances the Product Definition:** Locate the operating boundary before increasing depth.
+- **What the codebase requires first, and the risks:** A reversible target, traceable logical work identity and equivalent failure observations.
+- **Why it beats the other paths:** A changed receipt can expose a weakness the fixed-key local demonstration cannot detect.
+- **What would change this recommendation:** Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.
 
 Approve it, or redirect by choosing any path in section 2.
 
-<sub>Traceable record: `adaptive:1ed9e9dc3d3fd11ee82ab3af` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:b35fa83ed8c8a3756f0b63cb` (identity only; read the text above).</sub>
 
 ## 4. Independent critic objections and owner choice points
 
@@ -460,58 +460,58 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **Selected: carry out construction or verification work (target: construction)**
 
-- **Selection:** Test GDA-006 with an independent operator on the four existing variants. Introduce a changed sibling after review and a safe control. Observe duplicate effects, successful continuation and operator cost before investing further.
+- **Selection:** Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Mixed - some cycles compound, others pile on local or throwaway work.
-- Evidence: Four independent successors built on their own predecessors' work. All four final tools surfaced conflicting copies in either order. No live operator outcome was measured.
-- Evidence: The ordinary, lightweight and integrated variants identified event prefixes. The adaptive variant blocked both unequal pairs and disclosed response text until a post-trial correction.
-- Evidence: The common replay ran 21 variant tests and 12 ordered fixture comparisons. The methods differed in supplied guidance, not installed profiles. Cost and generalization remain unresolved.
+- Evidence: Five fresh agent operators including the original SDK control each issued just one correct continuation query after a late peer change. The destination effects were simulated.
+- Evidence: Both successors made the same decisions across eight ledger probes. The task supplied the destination distinction. Added benefit from inherited knowledge remains unestablished.
+- Evidence: After two valid pending decisions a plain local destination recorded duplicate effects. A unique key prevented that duplicate and preserved another receipt when the database row itself was the effect.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): The common replay ran 21 variant tests and 12 ordered fixture comparisons. The methods differed in supplied guidance, not installed profiles. Cost and generalization remain unresolved.
-- Real user, beneficiary or external-evaluator outcome data: SDK fixtures and fresh agent construction only. No live operator decision or production restoration was observed.
-- WARNING: zero real user or outcome observations across recent build cycles. Passing tests do not show that the product works for anyone.
+- Code and unit-test verification (not outcome evidence): Six successor tests, sixteen decisions and two duplicate-effect contrasts in local fixtures.
+- Real user, beneficiary or external-evaluator outcome data: Five distinct agent operators completed simulated tasks. Zero human or production observations.
+- Real outcome observations recorded: 5.
 
 **3. Upstream assumption and reconsider_when audit**
 
-- `stage:b47d321ba2b880e57be629c6` (upstream assumption): **unverified** - All four approaches surface conflicts. Distinct recovery boundaries and no live operator outcome leave the advantage of added depth unresolved.
-- `stage:11c85485d166897a789baeb2` (upstream assumption): **unverified** - All four approaches surface conflicts. Distinct recovery boundaries and no live operator outcome leave the advantage of added depth unresolved.
-- `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **unverified** - All four approaches surface conflicts. Distinct recovery boundaries and no live operator outcome leave the advantage of added depth unresolved.
-- `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both successors extended prior work. Independent author benefit remains unverified.
-- `stage:6d4dd3c885323715c3c94ef9` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
-- `stage:ad2415277a6e866df2c8c199` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
-- `stage:c34c419fa33c132cec8f9ff7` (revisit trigger): **unverified** - Both arms had repository evidence. Independence on a third target remains untested.
-- `stage:d3ee4e32057790c0db532cd5` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
-- `stage:d29a589085eeb4c80c62e31b` (revisit trigger): **held** - Auteur supported both comparisons. The record shows no withdrawal from external use.
+- `stage:139264256a2c7716a24f6dc1` (upstream assumption): **unverified** - The unmodified SDK also succeeded. No evidence yet of added benefit with new retry identities.
+- `stage:11c85485d166897a789baeb2` (upstream assumption): **unverified** - The unmodified SDK also succeeded. No evidence yet of added benefit with new retry identities.
+- `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **unverified** - The unmodified SDK also succeeded. No evidence yet of added benefit with new retry identities.
+- `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both SDK developers began from the original source. Only Gamma received lessons. No independent creative benefit measured.
+- `stage:4938b2bb41f50b780864eabf` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
+- `stage:8925655dc5b769733b860ad6` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
+- `stage:35d9fceb46f8394024cd2e69` (revisit trigger): **unverified** - Historical Auteur evidence only. The SDK operator trial did not evaluate creative reception.
+- `stage:d3e7d77ed8bfc1af7cedac41` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
+- `stage:2ab3d201b778c2d5c48cf105` (revisit trigger): **unverified** - Historical Auteur evidence only. The SDK operator trial did not evaluate creative reception.
 - `stage:94693ba49330f1078fbe389f` (revisit trigger): **held** - Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.
 - `stage:7dbe3e618ef11f092eed442d` (revisit trigger): **unverified** - The CLI was available. Its relative cost on small targets remains unknown.
 - `stage:d0698bff1071514138e912e9` (revisit trigger): **held** - Separate experimental checkouts do not establish a requirement for separate stage stores.
-- `stage:1a952acafa391b9cce67dbae` (revisit trigger): **held** - The creative activity remains a test of software development in Auteur.
+- `stage:1a952acafa391b9cce67dbae` (revisit trigger): **unverified** - Historical Auteur evidence only. The SDK operator trial did not evaluate creative reception.
 - `stage:62eba93665cb6872571337cb` (revisit trigger): **unverified** - Neither comparison observed independent adoption of the store alone.
 - `stage:12e2a304571ff2938bf146ae` (revisit trigger): **unverified** - A detailed brief was commissioned alongside agent work. Owner use frequency is unknown.
 - `stage:ecd01a893e5b41da9ebdb350` (revisit trigger): **unverified** - The comparison bundled method and record access. Their separate effects on adoption remain unknown.
 - `stage:96f915f916fc84a73b1d5b43` (revisit trigger): **held** - The commission changed after the feature pair. No failure to represent that change in Forward was demonstrated.
-- `stage:24b357ea99c2c717c9f664af` (revisit trigger): **held** - The second agents inherited work from a previous cycle, making continuity material.
+- `stage:24b357ea99c2c717c9f664af` (revisit trigger): **unverified** - Both SDK developers began from the original source. Only Gamma received lessons. No independent creative benefit measured.
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> construction** - Test GDA-006 with an independent operator on the four existing variants. Introduce a changed sibling after review and a safe control. Observe duplicate effects, successful continuation and operator cost before investing further.
-  - Fit with owner intent: The owner chose one partner with variable depth and cumulative agency as the test.
-  - Fit with the Product Definition: Compare guided practices at a consequential recovery boundary. Installed profile use and effort are unverified.
-  - Verified codebase prerequisites and risks: Isolated pinned SDK copies, local fixtures, fresh successors and ordinary notes as a live rival.
-  - Why it wins: Same-source comparison reduces project confounding while retaining both fixed depths and ordinary engineering as rivals.
+- **#1 selected: execute -> construction** - Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.
+  - Fit with owner intent: Investigate cumulative agency without forcing extra procedure on a tied task.
+  - Fit with the Product Definition: Locate the operating boundary before increasing depth.
+  - Verified codebase prerequisites and risks: A reversible target, traceable logical work identity and equivalent failure observations.
+  - Why it wins: A changed receipt can expose a weakness the fixed-key local demonstration cannot detect.
 - **Alternative 2: return-upstream -> product-definition** - Immediately narrow to the lightweight kernel on the basis of fixture results alone.
   - Fit with owner intent: Optimizes for cold-start economy but retreats from ratified integrated-system commitments without multi-cycle evidence.
   - Fit with the Product Definition: Demotes Forward/Adaptive orchestration to an optional advanced pack.
   - Verified codebase prerequisites and risks: Core-10 guide and lightweight continuity-reconcile-check are already live on main.
-  - Why it lost: Loses because running Future A as the live rival inside GDA-006 tests both theses honestly without premature retreat.
+  - Why it lost: A tie on one fixture cannot decide product identity across harder workflows.
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: A successor cannot recover a safe action, added depth changes no decision, or independent replication reverses the apparent advantage.
-- Then: Hold a failing variant and isolate its recovery defect. Redesign shared failures. Prefer the cheaper method on equivalent outcomes and retest any reversal.
+- Stop when: Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.
+- Then: Isolate a single failure. If both fail, revisit destination support before further trials. Keep ambiguous actions on hold.
 
-<sub>Traceable record: `adaptive:1ed9e9dc3d3fd11ee82ab3af` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:b35fa83ed8c8a3756f0b63cb` (identity only; read the text above).</sub>

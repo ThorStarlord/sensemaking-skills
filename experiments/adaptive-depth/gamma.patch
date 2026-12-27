@@ -1,0 +1,260 @@
+diff --git a/decision.py b/decision.py
+new file mode 100644
+index 0000000..98742df
+--- /dev/null
++++ b/decision.py
+@@ -0,0 +1,40 @@
++"""Run with PYTHONPATH=src python decision.py review|decide LEDGER < jobs.jsonl."""
++import argparse
++import json
++from pathlib import Path
++
++if __package__:
++    from deepseek_harness.decision import decide, review
++else:
++    from src.deepseek_harness.decision import decide, review
++
++__all__ = ["review", "decide"]
++
++
++def main():
++    import sys
++
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("operation", choices=["review", "decide"])
++    parser.add_argument("ledger", type=Path)
++    args = parser.parse_args()
++    for line in sys.stdin:
++        try:
++            job = json.loads(line)
++            if not isinstance(job["paths"], list):
++                raise ValueError
++            paths = [Path(p) for p in job["paths"]]
++            if args.operation == "review":
++                result = {"paths": job["paths"], "token": review(paths, args.ledger)}
++            else:
++                action = decide(job["token"], paths, args.ledger)
++                result = {"paths": job["paths"], "action": action}
++                if action == "hold":
++                    result["reason"] = "Review again and resolve any reported issues."
++        except (KeyError, TypeError, ValueError, RecursionError):
++            result = {"action": "hold", "reason": "Correct this job line."}
++        print(json.dumps(result), flush=True)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/src/deepseek_harness/decision.py b/src/deepseek_harness/decision.py
+new file mode 100644
+index 0000000..96b7495
+--- /dev/null
++++ b/src/deepseek_harness/decision.py
+@@ -0,0 +1,103 @@
++"""Offline export triage. Tokens are review records, never authorization."""
++from __future__ import annotations
++
++import hashlib
++import json
++from pathlib import Path
++
++from .continuity import CheckpointError, SessionCheckpoint
++
++
++def _unique(pairs):
++    obj = dict(pairs)
++    if len(obj) != len(pairs):
++        raise ValueError("duplicate key")
++    return obj
++
++
++def _invalid(value):
++    raise ValueError("invalid JSON constant")
++
++
++def _read(path):
++    data = path.read_bytes()
++    return json.loads(data, object_pairs_hook=_unique, parse_constant=_invalid), hashlib.sha256(data).hexdigest()
++
++
++def _identifier(value):
++    return isinstance(value, str) and bool(value.strip())
++
++
++def _state(ledger, key):
++    rows, _ = _read(ledger)
++    if not isinstance(rows, list):
++        raise ValueError
++    matches = []
++    for row in rows:
++        if not isinstance(row, dict):
++            raise ValueError
++        pair = row.get("session"), row.get("receipt")
++        if not all(map(_identifier, pair)) or row.get("state") not in ("pending", "committed"):
++            raise ValueError
++        if key == pair:
++            matches.append(row["state"])
++    return matches[0] if len(matches) == 1 else "ambiguous" if matches else "missing"
++
++
++_ERRORS = (CheckpointError, OSError, ValueError, RecursionError)
++
++
++def review(paths: list[Path], ledger: Path) -> dict:
++    """Read one job. Return a JSON-safe summary without response or diagnostic text."""
++    token = {"version": 1, "action": "hold", "count": len(paths)}
++
++    def hold(reason):
++        return dict(token, reason=reason)
++
++    if not paths:
++        return hold("Supply at least one snapshot.")
++    snapshots = []
++    manifest = []
++    for index, path in enumerate(paths, 1):
++        try:
++            raw, digest = _read(path)
++            snapshots.append(SessionCheckpoint.from_dict(raw))
++            manifest.append([str(path.absolute()), digest])
++        except _ERRORS:
++            return hold(f"Restore or replace unreadable snapshot {index}.")
++    token["manifest"] = hashlib.sha256(json.dumps(sorted(manifest)).encode()).hexdigest()
++    keys = {(s.session_id, s.receipt_id) for s in snapshots}
++    if len(keys) != 1 or len({s.receipt_kind for s in snapshots}) != 1:
++        return hold("Separate snapshots by session and receipt.")
++    key = keys.pop()
++    if not all(map(_identifier, key)):
++        return hold("Recover missing session or receipt identity.")
++    token.update(session=key[0], receipt=key[1])
++    longest = max(snapshots, key=lambda s: len(s.events))
++    if any(s.events != longest.events[:len(s.events)] for s in snapshots):
++        return hold("Reconcile divergent event histories.")
++    if len({s.final_response for s in snapshots if s.final_response}) > 1 or len(
++        {s.finish_reason for s in snapshots if s.finish_reason is not None}
++    ) > 1:
++        return hold("Reconcile conflicting SDK results.")
++    try:
++        state = _state(ledger, key)
++    except _ERRORS:
++        return hold("Restore a valid destination ledger.")
++    token["state"] = state
++    if state in ("missing", "ambiguous"):
++        return hold("Verify exactly one destination entry for this job.")
++    return dict(token, action="skip" if state == "committed" else "continue",
++                reason=f"Destination reports {state}.")
++
++
++def decide(token: dict, paths: list[Path], ledger: Path) -> str:
++    """Revalidate immediately before acting. Re-review any hold."""
++    current = review(paths, ledger)
++    if current == token:
++        return current["action"]
++    if current["action"] == "skip" and token == dict(
++        current, action="continue", state="pending", reason="Destination reports pending."
++    ):
++        return "skip"
++    return "hold"
+diff --git a/tests/test_export_decision.py b/tests/test_export_decision.py
+new file mode 100644
+index 0000000..ec6927f
+--- /dev/null
++++ b/tests/test_export_decision.py
+@@ -0,0 +1,68 @@
++import json
++
++import unittest
++from pathlib import Path
++from tempfile import TemporaryDirectory
++
++from deepseek_harness.decision import review, decide
++
++
++def job(tmp_path):
++    paths = [tmp_path / "a", tmp_path / "b"]
++    ledger = tmp_path / "ledger"
++    for index, path in enumerate(paths):
++        path.write_text(json.dumps(dict(schema_version=1, session_id="s", receipt_id="r",
++            status="interrupted", final_response="PRIVATE", events=[{}] * index)))
++    ledger.write_text('[{"session":"s","receipt":"r","state":"pending"}]')
++    return paths, ledger
++
++
++class ExportDecisionTests(unittest.TestCase):
++    def setUp(self):
++        tmp = TemporaryDirectory()
++        self.addCleanup(tmp.cleanup)
++        self.directory = Path(tmp.name)
++        self.job = job(self.directory)
++
++    def test_live_destination(self):
++        job = self.job
++        paths, ledger = job
++        token = json.loads(json.dumps(review(*job)))
++        assert "PRIVATE" not in json.dumps(token)
++        assert decide(token, paths[::-1], ledger) == "continue"
++        pending = ledger.read_text()
++        ledger.write_text(pending.replace("pending", "committed"))
++        assert decide(token, *job) == "skip"
++        committed = review(*job)
++        assert decide(committed, *job) == "skip"
++        ledger.write_text(pending)
++        assert decide(committed, *job) == "hold"
++
++
++    def test_conflict(self):
++        for edit in [dict(final_response="other"), dict(receipt_id="z"),
++                                      dict(events=[{"branch":1}]), dict(schema_version=2)]:
++            with self.subTest(edit=edit):
++                self.check_conflict(job(self.directory), edit)
++
++
++    def check_conflict(self, job, edit):
++        paths, ledger = job
++        token = review(*job)
++        data = json.loads(paths[0].read_text())
++        paths[0].write_text(json.dumps(dict(data, **edit)))
++        assert decide(token, *job) == "hold"
++        assert review(*job)["action"] == "hold"
++
++
++    def test_recheck_peer_and_ledger(self):
++        job = self.job
++        paths, ledger = job
++        token = review(*job)
++        paths[0].write_text(paths[0].read_text() + " ")
++        assert decide(token, *job) == "hold"
++        token = review(*job)
++        for text in (json.dumps(json.loads(ledger.read_text()) * 2), "[]", "{"):
++            ledger.write_text(text)
++            assert decide(token, *job) == "hold"
++            assert review(*job)["action"] == "hold"
+diff --git a/EXPORTS.md b/EXPORTS.md
+new file mode 100644
+index 0000000..c1eb78d
+--- /dev/null
++++ b/EXPORTS.md
+@@ -0,0 +1,25 @@
++# Offline export queue
++
++From the SDK directory, put one JSON object per line in jobs.jsonl, for example
++`{"paths":["job1/early.json","job1/latest.json"]}`. Include every peer for a job.
++Use a trusted input queue. Review output includes paths, IDs and recommendations.
++Keep it private. These tokens are unsigned.
++
++    PYTHONPATH=src python decision.py review ledger.json < jobs.jsonl > reviewed.jsonl
++    PYTHONPATH=src python decision.py decide ledger.json < reviewed.jsonl
++
++Act only on the second output, immediately. Continue the pending export, skip an
++existing commit, or leave a hold untouched and review again. For large queues call
++`deepseek_harness.decision.decide` individually just before each operation.
++The destination must enforce idempotency because a read cannot reserve a job.
++
++The ledger is an array like `[{"session":"s","receipt":"r","state":"pending"}]`.
++A late commit on unchanged inputs prevents duplicate work. A reversal requires
++fresh review. Unrelated valid rows can change freely. Any snapshot byte or path
++change invalidates review, including formatting. Peer order is irrelevant.
++Compatible event prefixes can coexist. Divergence or contradictory nonempty
++results require reconciliation even under one receipt. Missing output alone
++is inconclusive. SDK completion and custom fields do not prove delivery.
++
++Run focused tests with
++`PYTHONPATH=src python -m unittest discover -s tests -p test_export_decision.py`.

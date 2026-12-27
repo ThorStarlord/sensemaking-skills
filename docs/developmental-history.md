@@ -271,3 +271,31 @@ Do not edit this view by hand; append transitions to the typed register and rege
 - **Evidence:** docs/normal-use/matched-depth.md and experiments/adaptive-depth/
 - **Authority:** Delegated comparison under owner D/C/D direction, no acceptance claim
 - **Successor links:** `stage:b47d321ba2b880e57be629c6`, `adaptive:1ed9e9dc3d3fd11ee82ab3af`
+
+## `TR-039` — `GDA-006` (`in_progress` -> `in_progress`)
+
+- **Reason:** Completed the matched operator move. All four variants and the original SDK control achieved the same safe simulated outcome. No product winner or production validation.
+- **Evidence:** docs/normal-use/independent-operators.md and .sensemaking/evidence/operator-actions.json
+- **Authority:** Delegated v1.1 operator evaluation. No release or product acceptance.
+- **Successor links:** `stage:139264256a2c7716a24f6dc1`, `adaptive:b35fa83ed8c8a3756f0b63cb`
+
+## `TR-040` — `GDA-008` (`exercised` -> `exercised`)
+
+- **Reason:** Two independent successors built decision tools. Added historical lessons made no observed difference to the eight decisions under the shared task.
+- **Evidence:** docs/normal-use/independent-operators.md and .sensemaking/evidence/operator-actions.json
+- **Authority:** Delegated v1.1 operator evaluation. No release or product acceptance.
+- **Successor links:** `stage:139264256a2c7716a24f6dc1`, `adaptive:b35fa83ed8c8a3756f0b63cb`
+
+## `TR-041` — `GDA-010` (`exercised` -> `exercised`)
+
+- **Reason:** A delayed peer update was honored by all five operators. Two overlapping permissions still admitted duplicate local effects without a destination constraint.
+- **Evidence:** docs/normal-use/independent-operators.md and .sensemaking/evidence/operator-actions.json
+- **Authority:** Delegated v1.1 operator evaluation. No release or product acceptance.
+- **Successor links:** `stage:139264256a2c7716a24f6dc1`, `adaptive:b35fa83ed8c8a3756f0b63cb`
+
+## `TR-042` — `GDA-015` (`exercised` -> `exercised`)
+
+- **Reason:** Capability survived two development turns and fresh use. Original SDK operators also succeeded. Cumulative advantage remains unestablished.
+- **Evidence:** docs/normal-use/independent-operators.md and .sensemaking/evidence/operator-actions.json
+- **Authority:** Delegated v1.1 operator evaluation. No release or product acceptance.
+- **Successor links:** `stage:139264256a2c7716a24f6dc1`, `adaptive:b35fa83ed8c8a3756f0b63cb`

@@ -30,3 +30,15 @@ together or return proposed changes inline. Avoid a new document per cycle.
 At transfer, carry a mechanism with its limits. Test it against the receiving
 project's own constraints before generalizing. An inherited implementation
 suggestion is optional. Recover the problem before choosing the next move.
+
+## When the next action may repeat a real effect
+
+Separate evidence of progress from the destination's record of completion.
+When two workers could both pass review, exercise that ordering with local
+fixtures. Include an unrelated action that must still succeed. Check whether
+a retry keeps the same logical identity and whether the destination enforces
+it at the point of effect. A local marker cannot prove a separate remote
+operation completed. If the evidence is ambiguous, hold the risky action
+and continue independent work. Return to ordinary inspection when it gives
+the same safe outcome. For a successor comparison, give both operators the
+same goal and observations without prescribing the solution being tested.

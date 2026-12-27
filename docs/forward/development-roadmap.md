@@ -18,46 +18,67 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-development-roadmap
 
-- Record: `stage:b47d321ba2b880e57be629c6`
+- Record: `stage:139264256a2c7716a24f6dc1`
 - Forward stage: development-roadmap; standing: **active**
-- Statement: Develop one adaptive partner through GDA-006. Compare ordinary, lightweight, integrated and adaptive development on identical external missions. Seek sustained gains across successors (GDA-015), with human creative evaluation (GDA-012) separately gated.
-- Effect: Replace cross-project assignment with within-project comparison and preserve the independent software ambition.
+- Statement: Keep ordinary inspection available after the GDA-006 tie. Test cumulative agency (GDA-015) on independent recovery decisions across changed receipt identities and lost acknowledgments. Preserve the separate GDA-012 author gate.
+- Effect: Retire the completed operator comparison. Move the unresolved choice to recovery at the actual effect boundary.
 - Claim ceiling: Delegated v1.1 sequencing plan only; does not establish longitudinal superiority of Future B over Future A, GDA-015 cumulative agency fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.
-- Previous state: stage:39ffa7a0633bc1b147eaf195
+- Previous state: stage:b47d321ba2b880e57be629c6
 - Consumes: stage:11c85485d166897a789baeb2, devstate:90594237f99898a15f9fd088
 - Pinned sources:
-  - `.sensemaking/evidence/adaptive-comparison.md` line 3, immutable file at target revision
-    (SHA-256: `38b034b1a9a85a1e2777f3d6a243ecb99eb3303fd554887299d29c7e85c8d3e7`)
-    — The owner selected D/C/D for v1.1. Develop a single adaptive partner, compare independent trajectories on the same target and judge cumulative capability.
-  - `.sensemaking/evidence/adaptive-comparison.md` line 4, immutable file at target revision
-    (SHA-256: `38b034b1a9a85a1e2777f3d6a243ecb99eb3303fd554887299d29c7e85c8d3e7`)
-    — This replaces assigning each method a different project. Retain the ordinary baseline and allow a lightweight outcome to win.
-  - `.sensemaking/evidence/matched-results.md` line 3, immutable file at target revision
-    (SHA-256: `caf8d42e2ba0219db5e455344b0fb608b1e04d72926991a8f98882d4d54975d9`)
-    — Four independent successors built on their own predecessors' work. All four final tools surfaced conflicting copies in either order. No live operator outcome was measured.
-  - `.sensemaking/evidence/matched-results.md` line 4, immutable file at target revision
-    (SHA-256: `caf8d42e2ba0219db5e455344b0fb608b1e04d72926991a8f98882d4d54975d9`)
-    — The ordinary, lightweight and integrated variants identified event prefixes. The adaptive variant blocked both unequal pairs and disclosed response text until a post-trial correction.
-  - `.sensemaking/evidence/matched-results.md` line 5, immutable file at target revision
-    (SHA-256: `caf8d42e2ba0219db5e455344b0fb608b1e04d72926991a8f98882d4d54975d9`)
-    — The common replay ran 21 variant tests and 12 ordered fixture comparisons. The methods differed in supplied guidance, not installed profiles. Cost and generalization remain unresolved.
+  - `.sensemaking/evidence/operator-decisions.md` line 3, immutable file at target revision
+    (SHA-256: `c633828d4584e05cc84d501ac08db938754e245dc98034f250d80ccac821a964`)
+    — Five fresh agent operators including the original SDK control each issued just one correct continuation query after a late peer change. The destination effects were simulated.
+  - `.sensemaking/evidence/operator-decisions.md` line 4, immutable file at target revision
+    (SHA-256: `c633828d4584e05cc84d501ac08db938754e245dc98034f250d80ccac821a964`)
+    — Both successors made the same decisions across eight ledger probes. The task supplied the destination distinction. Added benefit from inherited knowledge remains unestablished.
+  - `.sensemaking/evidence/operator-decisions.md` line 5, immutable file at target revision
+    (SHA-256: `c633828d4584e05cc84d501ac08db938754e245dc98034f250d80ccac821a964`)
+    — After two valid pending decisions a plain local destination recorded duplicate effects. A unique key prevented that duplicate and preserved another receipt when the database row itself was the effect.
+  - `.sensemaking/evidence/operator-actions.json` line 2, immutable file at target revision
+    (SHA-256: `a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6`)
+    — "ash": \{
+  - `.sensemaking/evidence/operator-actions.json` line 28, immutable file at target revision
+    (SHA-256: `a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6`)
+    — "base": \{
+  - `.sensemaking/evidence/operator-actions.json` line 80, immutable file at target revision
+    (SHA-256: `a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6`)
+    — "oak": \{
+  - `.sensemaking/evidence/operator-actions.json` line 54, immutable file at target revision
+    (SHA-256: `a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6`)
+    — "elm": \{
+  - `.sensemaking/evidence/operator-actions.json` line 106, immutable file at target revision
+    (SHA-256: `a62ce0fb44a685a3f93f83bdde01b1e4d177608684c6bd5f7168aa691dfa2da6`)
+    — "pine": \{
+  - `.sensemaking/evidence/delta-output.txt` line 7, immutable file at target revision
+    (SHA-256: `ce500141dbcc91cd6aae8294c7c03e2b6e645958a24609db6ff6e431d08b4160`)
+    — late skip
+  - `.sensemaking/evidence/delta-output.txt` line 11, immutable file at target revision
+    (SHA-256: `ce500141dbcc91cd6aae8294c7c03e2b6e645958a24609db6ff6e431d08b4160`)
+    — unique True \[('r', 1), ('r2', 1)\]
+  - `.sensemaking/evidence/gamma-output.txt` line 7, immutable file at target revision
+    (SHA-256: `08a949e9fd3aa46f9928b59605fc0e34df2958aac27ac0eb41676e59f0c1319c`)
+    — late skip
+  - `.sensemaking/evidence/gamma-output.txt` line 11, immutable file at target revision
+    (SHA-256: `08a949e9fd3aa46f9928b59605fc0e34df2958aac27ac0eb41676e59f0c1319c`)
+    — unique True \[('r', 1), ('r2', 1)\]
 
 ## Multi-horizon completion roadmap
 
 **Horizon 1 - immediate core**
 
-- Outcome: Establish which operator decisions survive independent continuation on the same DeepSeek Harness baseline.
+- Outcome: Separate duplicate retries from genuinely independent work when transport identity changes.
 - Steps:
-  1. Build rival offline operator experiences with matched authority and budget. Exercise the changed software and transfer each workspace separately.
-  2. Challenge the inherited direction with changed evidence. Compare safe decisions, effort and the new capabilities enabled by the earlier work.
-- How it builds toward completion: Select depth by observed marginal benefit. Retain ties and investigate shared failures.
+  1. Select a reversible external workflow and observe which identifier survives retries and which component owns the effect. Give both successors the same traces without a solution hint.
+  2. Exercise a lost acknowledgement, a reissued receipt and a distinct intended effect. Compare duplicates, omissions and interventions against ordinary practice.
+- How it builds toward completion: Evidence that inherited reasoning changes safe outcomes beyond the common task description.
 
 **Horizon 2 - empirical adequacy and user validation**
 
 - Outcome: Synthesize v1.1 external-trial evidence into a clear product-direction decision for v1.1/v2.0, fixing only mechanisms that unblock observed longitudinal failures.
 - Steps:
-  1. First observe an operator safely continuing after a changed sibling without duplicate effects. Replicate on another project only if that succeeds. Otherwise diagnose the failed decision.
-  2. Compare delayed failures and preservation costs before recommending further investment or narrowing the product.
+  1. Retain the lighter path for ties. Isolate an individual variant failure or redesign a shared failure before replicating.
+  2. Replicate any advantage on a second workflow with independent operators and measured maintenance cost before generalizing.
 - How it builds toward completion: Evidence-grounded v1.1 release and owner-ratified v2.0 direction.
 
 **Completion horizon - a genuinely complete, usable product**
@@ -73,15 +94,15 @@ the rendering does not include its own enclosing commit ID.
 **Selected: adaptive-partner-under-matched-comparison**
 
 - Steps:
-  1. Build rival offline operator experiences with matched authority and budget. Exercise the changed software and transfer each workspace separately.
-  2. Challenge the inherited direction with changed evidence. Compare safe decisions, effort and the new capabilities enabled by the earlier work.
-- Fit with owner intent: The owner chose one partner with variable depth and cumulative agency as the test.
-- Fit with the Product Definition: Compare guided practices at a consequential recovery boundary. Installed profile use and effort are unverified.
-- Verified codebase prerequisites and risks: Isolated pinned SDK copies, local fixtures, fresh successors and ordinary notes as a live rival.
-- Why it wins: Same-source comparison reduces project confounding while retaining both fixed depths and ordinary engineering as rivals.
+  1. Select a reversible external workflow and observe which identifier survives retries and which component owns the effect. Give both successors the same traces without a solution hint.
+  2. Exercise a lost acknowledgement, a reissued receipt and a distinct intended effect. Compare duplicates, omissions and interventions against ordinary practice.
+- Fit with owner intent: Investigate cumulative agency without forcing extra procedure on a tied task.
+- Fit with the Product Definition: Locate the operating boundary before increasing depth.
+- Verified codebase prerequisites and risks: A reversible target, traceable logical work identity and equivalent failure observations.
+- Why it wins: A changed receipt can expose a weakness the fixed-key local demonstration cannot detect.
 - Throwaway-adapter / hard-gains risk: A restore gate costs more maintenance and can overblock genuine progress.
 - What gets harder in Horizons 2-3 if taken now: Committing a workflow before measuring operator burden could make a simpler path expensive to recover.
-- Condition that forces pivoting to the foundational refactor: Choose the cheaper depth when successors achieve equivalent safe operation. Reopen the architecture when no arm preserves the goal.
+- Condition that forces pivoting to the foundational refactor: Retain ordinary practice on equal safety and effort. Reopen the destination design if both paths duplicate or omit work.
 
 **Not selected: future-a-zero-friction-kernel-immediately**
 
@@ -366,15 +387,15 @@ No indexed findings or reviews consume this active record.
 
 ### development-path-cold-start-third-repository
 
-- Record: `stage:c34c419fa33c132cec8f9ff7`
+- Record: `stage:35d9fceb46f8394024cd2e69`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
 - Effect: Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:43c7f287b25d15acfd84436a
-- Alternative to: stage:b47d321ba2b880e57be629c6
+- Previous state: stage:c34c419fa33c132cec8f9ff7
+- Alternative to: stage:139264256a2c7716a24f6dc1
 - Reconsider when: When familiarity with both projects obscures whether a successor can work independently.
-- Consumes: stage:b47d321ba2b880e57be629c6, stage:11c85485d166897a789baeb2
+- Consumes: stage:139264256a2c7716a24f6dc1, stage:11c85485d166897a789baeb2
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
@@ -385,15 +406,15 @@ No indexed findings or reviews consume this active record.
 
 ### development-path-one-command-adoption
 
-- Record: `stage:ad2415277a6e866df2c8c199`
+- Record: `stage:8925655dc5b769733b860ad6`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
 - Effect: Treats adoption friction, not missing validation, as the bottleneck.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:f92b5a5ad574140c5fd62b4c
-- Alternative to: stage:b47d321ba2b880e57be629c6
+- Previous state: stage:ad2415277a6e866df2c8c199
+- Alternative to: stage:139264256a2c7716a24f6dc1
 - Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
-- Consumes: stage:b47d321ba2b880e57be629c6, stage:11c85485d166897a789baeb2
+- Consumes: stage:139264256a2c7716a24f6dc1, stage:11c85485d166897a789baeb2
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
@@ -404,15 +425,15 @@ No indexed findings or reviews consume this active record.
 
 ### development-path-owner-brief-in-use
 
-- Record: `stage:6d4dd3c885323715c3c94ef9`
+- Record: `stage:4938b2bb41f50b780864eabf`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
 - Effect: Prioritizes the owner-experience lever over agent capability.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:2df57c812af3d049c10f6188
-- Alternative to: stage:b47d321ba2b880e57be629c6
+- Previous state: stage:6d4dd3c885323715c3c94ef9
+- Alternative to: stage:139264256a2c7716a24f6dc1
 - Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
-- Consumes: stage:b47d321ba2b880e57be629c6, stage:11c85485d166897a789baeb2
+- Consumes: stage:139264256a2c7716a24f6dc1, stage:11c85485d166897a789baeb2
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
@@ -423,15 +444,15 @@ No indexed findings or reviews consume this active record.
 
 ### development-roadmap-adaptive-first
 
-- Record: `stage:d3ee4e32057790c0db532cd5`
+- Record: `stage:d3e7d77ed8bfc1af7cedac41`
 - Forward stage: development-roadmap; standing: **rejected**
 - Statement: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
 - Effect: Would have validated the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set; the owner chose to build the Adaptive Stage-Selection Skill Set first, so this ordering is not current.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:07c79a3ee09ec7cec11710e7
-- Alternative to: stage:b47d321ba2b880e57be629c6
+- Previous state: stage:d3ee4e32057790c0db532cd5
+- Alternative to: stage:139264256a2c7716a24f6dc1
 - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
-- Consumes: stage:b47d321ba2b880e57be629c6, stage:11c85485d166897a789baeb2
+- Consumes: stage:139264256a2c7716a24f6dc1, stage:11c85485d166897a789baeb2
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
@@ -442,15 +463,15 @@ No indexed findings or reviews consume this active record.
 
 ### development-roadmap-sensemaking-only
 
-- Record: `stage:d29a589085eeb4c80c62e31b`
+- Record: `stage:2ab3d201b778c2d5c48cf105`
 - Forward stage: development-roadmap; standing: **rejected**
 - Statement: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
 - Effect: Would narrow the product to the first repository.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:b70f760b99df18beadfa0ec3
-- Alternative to: stage:b47d321ba2b880e57be629c6
+- Previous state: stage:d29a589085eeb4c80c62e31b
+- Alternative to: stage:139264256a2c7716a24f6dc1
 - Reconsider when: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
-- Consumes: stage:b47d321ba2b880e57be629c6, stage:11c85485d166897a789baeb2
+- Consumes: stage:139264256a2c7716a24f6dc1, stage:11c85485d166897a789baeb2
 - Pinned sources:
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
