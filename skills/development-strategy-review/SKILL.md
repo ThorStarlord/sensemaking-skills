@@ -54,6 +54,8 @@ When the strategy or design is inadequate and evidence permits, **produce a usab
 4. **Newly enabled:** What new possibility or rival comparison is now feasible?
 5. **Next warranted move:** The smallest bounded move (distinct from closing the whole responsibility).
 
+**Good Forcing (5 verbs):** (1) **Find disconfirmer** outside summary; (2) **Refuse deferral** (run `<30s` read-only checks); (3) **Probe substrate** (verify code/fields); (4) **Commit verdict** (kept/narrowed/overturned); (5) **Name stop line** (needs edits/live state).
+
 ## 4. On-demand deep references (load only when warranted)
 
 Never load all reference files by default. Load only what the review object requires:
