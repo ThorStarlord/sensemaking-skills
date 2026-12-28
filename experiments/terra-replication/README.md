@@ -15,8 +15,8 @@ frozen procedure and reconstruction limits are in [design](design.md).
 Each primary arm used gpt-6.1-terra at low effort with fresh conversation
 context. For Auteur the common goal was consequential revision across a
 book, followed by an independently selected offline CLI over canonical_story.
-The three builds are preserved separately. Only formatting, test entry
-names and a path containment guard on arm03 were adjusted for replay.
+The three builds are preserved separately. Initial replay adjustments included formatting, test entry
+names and a path containment guard on arm03 (see design.md for subsequent review corrections).
 There was no historical controller change. Loading the entrypoint does not
 prove the changed references were used. Tool budgets and reference exposure
 were not controlled. The target contains its own guidance. Reviewers could

@@ -27,3 +27,22 @@ class Receiving(unittest.TestCase):
                 (root / rel / "expression.md").write_text("change")
                 with self.assertRaisesRegex(ValueError, "stale"):
                     preview(root, before["fingerprint"])
+
+    def test_paired_candidate_cannot_mutate_original(self):
+        from receive import receive
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder) / "source"
+            scene = root / "chapter_01/scene_03/expression.md"
+            scene.parent.mkdir(parents=True)
+            scene.write_bytes(b"river mud")
+            program = Path(folder) / "candidate.py"
+            program.write_text(
+                "import sys, pathlib\n(pathlib.Path(sys.argv[1]) / 'extra').touch()\n"
+            )
+            with self.assertRaisesRegex(RuntimeError, "modified"):
+                receive(program, root, [], paired=True)
+            self.assertFalse((root / "extra").exists())
+            scene.write_bytes(b"other")
+            with self.assertRaisesRegex(ValueError, "wording control"):
+                receive(program, root, [])

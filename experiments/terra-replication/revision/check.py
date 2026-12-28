@@ -56,9 +56,11 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(result["later_scene_review"], [])
 
     def test_unreadable_and_invalid_term(self):
+        (self.before / "bad.md").write_text("ledger")
         (self.after / "bad.md").write_bytes(b"\xff")
         result = main.compare(self.before, self.after, "ledger")
         self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["changed_files"], [])
         self.assertEqual(result["warnings"][0]["snapshot"], "after")
         with self.assertRaises(ValueError):
             main.compare(self.before, self.after, " ")

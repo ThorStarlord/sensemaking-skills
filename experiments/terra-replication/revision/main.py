@@ -54,7 +54,8 @@ def compare(before, after, term):
     old, old_errors = read_snapshot(before)
     new, new_errors = read_snapshot(after)
     changes, anchors = [], []
-    for path in sorted(old.keys() | new.keys()):
+    unavailable = {e["path"] for e in old_errors + new_errors}
+    for path in sorted((old.keys() | new.keys()) - unavailable):
         a, b = old.get(path), new.get(path)
         if a and b and a["sha256"] == b["sha256"]:
             continue

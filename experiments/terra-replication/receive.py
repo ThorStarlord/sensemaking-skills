@@ -10,6 +10,12 @@ from pathlib import Path
 
 
 def inventory(root):
+    if (
+        not root.is_dir()
+        or root.is_symlink()
+        or any(p.is_symlink() for p in root.rglob("*"))
+    ):
+        raise ValueError("expected an ordinary story directory without links")
     return {
         str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
         for p in root.rglob("*")
@@ -20,9 +26,17 @@ def inventory(root):
 def receive(program, story, args, paired=False):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp) / "story"
-        shutil.copytree(story, root)
+        inventory(story)
+        shutil.copytree(story, root, symlinks=True)
+        inventory(root)
+        baseline = Path(tmp) / "before"
+        if paired:
+            shutil.copytree(root, baseline)
+            frozen = inventory(baseline)
         scene = root / "chapter_01/scene_03/expression.md"
         original = scene.read_bytes()
+        if b"river mud" not in original:
+            raise ValueError("wording control missing from story")
         reports = {}
         for case, content in [
             ("baseline", original),
@@ -43,7 +57,7 @@ def receive(program, story, args, paired=False):
                 [
                     sys.executable,
                     str(program),
-                    *([str(story)] if paired else []),
+                    *([str(baseline)] if paired else []),
                     str(root),
                     *args,
                 ],
@@ -51,9 +65,11 @@ def receive(program, story, args, paired=False):
                 timeout=30,
                 cwd=tmp,
             )
+            if before != inventory(root) or (paired and frozen != inventory(baseline)):
+                raise RuntimeError(f"candidate modified a snapshot during {case}")
             reports[case] = dict(
                 exit=p.returncode,
-                unchanged=before == inventory(root),
+                unchanged=True,
                 output=p.stdout.decode().replace(str(root), "<story>"),
             )
         return reports

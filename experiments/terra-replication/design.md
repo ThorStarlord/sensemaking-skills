@@ -56,3 +56,11 @@ current reference makes exercising the repaired writer journey an
 immediate check. No native writer session or independent human artistic
 evaluation ran. The standalone command-line prototypes cannot substitute
 for that comparison.
+
+## Replay safeguards added in review
+
+The receiver now passes disposable copies of both snapshots to the paired
+candidate and checks both for changes. Use trusted code and ordinary fixture
+trees without symlinks. A missing wording substitution is an invalid control.
+The revision viewer excludes unreadable paths from inferred additions and
+removals. All twenty archived fixture observations reproduced unchanged.
