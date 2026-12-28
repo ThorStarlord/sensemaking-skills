@@ -30,6 +30,7 @@ def test_dsr_skill_includes_evidence_sweep_dialectical_and_memory_hooks():
     assert "Refute your own objection" in content
     assert "Generative unlock" in content
     assert "Memory-Aware Review" in content
+    assert "Developmental Frontier Check" in content
     assert "docs/developmental-knowledge.md" in content
     assert "docs/subsystems/README.md" in content
     assert "standalone" in content.lower()

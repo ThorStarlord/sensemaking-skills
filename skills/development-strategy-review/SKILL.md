@@ -47,6 +47,13 @@ When reviewing an ambitious proposal, architecture change, roadmap, or completed
 
 When the strategy or design is inadequate and evidence permits, **produce a usable better strategy**, not just advice to improve it.
 
+**Developmental Frontier Check (for multi-cycle work):** Keep the open responsibility distinct from its moving frontier:
+1. **Accomplished:** What concrete capabilities or trials completed?
+2. **Changed understanding:** Previous understanding vs. observed consequence.
+3. **Current unresolved question:** How did the actual question shift inside the same ID?
+4. **Newly enabled:** What new possibility or rival comparison is now feasible?
+5. **Next warranted move:** The smallest bounded move (distinct from closing the whole responsibility).
+
 ## 4. On-demand deep references (load only when warranted)
 
 Never load all reference files by default. Load only what the review object requires:
