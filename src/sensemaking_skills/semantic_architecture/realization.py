@@ -45,7 +45,11 @@ def compare(expected, observed, baseline, inputs=None):
     # Only propose pairs that preserve the baseline and outperform both
     # constituents in combination. Never infer that a union can be built.
     pairs = []
-    if not any(len(hit) == len(expected) for hit in matched.values()):
+    if (
+        not ambiguous
+        and not shared
+        and not any(len(hit) == len(expected) for hit in matched.values())
+    ):
         for a, b in combinations(sorted(matched), 2):
             left, right = matched[a], matched[b]
             if left - right and right - left and left | right == set(expected) - shared:
@@ -59,7 +63,7 @@ def compare(expected, observed, baseline, inputs=None):
     sufficient = sorted(k for k, v in matched.items() if len(v) == len(expected))
     if ambiguous:
         move = "verify conflicting expectations or obtain a distinguishing observation"
-        pairs = []
+        sufficient = []
     elif not failures:
         move = "retain baseline under tested conditions"
     elif shared:
@@ -71,6 +75,7 @@ def compare(expected, observed, baseline, inputs=None):
     else:
         move = "no pair covers the required outcomes"
     return dict(
+        inputs_checked=inputs is not None,
         indistinguishable_cases=ambiguous,
         baseline=baseline,
         observed_contrasts=contrasts,

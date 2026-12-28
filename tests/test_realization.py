@@ -49,6 +49,7 @@ def test_reissued_receipts_and_hidden_owner():
     root = Path(__file__).resolve().parents[1] / "experiments/roadmap-realization"
     trial = runpy.run_path(str(root / "probe.py"))
     expected = json.loads((root / "expectations.json").read_text())
+    assert trial["fingerprints"]() == json.loads((root / "inputs.json").read_text())
     results = trial["run"]()
     assert results == json.loads((root / "observed.json").read_text())
     assert compare(expected, results, "plain")["shared_failures"] == ["delegated_retry"]
@@ -63,4 +64,27 @@ def test_identical_inputs_override_the_apparent_winner():
     target = {"a": 1, "b": 2}
     report = compare(target, {"lucky": target}, "lucky", {"a": "same", "b": "same"})
     assert report["indistinguishable_cases"] == [["a", "b"]]
+    assert report["sufficient"] == []
+    assert report["inputs_checked"]
     assert "distinguishing" in report["next_inquiry"]
+
+
+def test_shared_failure_prevents_premature_combination():
+    target = {"a": 1, "b": 1, "c": 1}
+    arms = {"x": dict(a=1, b=0, c=0), "y": dict(a=0, b=1, c=0)}
+    result = compare(target, arms, "x")
+    assert not result["inputs_checked"]
+    assert not result["candidate_pairs"]
+    assert result["shared_failures"] == ["c"]
+
+
+def test_explicit_null_fingerprints_fail_closed(tmp_path):
+    files = [tmp_path / name for name in ("expected", "observed", "inputs")]
+    for path, value in zip(files, [{"a": 1}, {"x": {"a": 1}}, None]):
+        path.write_text(json.dumps(value))
+    a, b, c = map(str, files)
+    result = CliRunner().invoke(
+        cli,
+        ["semantic", "compare-realizations", a, b, "--baseline", "x", "--inputs", c],
+    )
+    assert result.exit_code == 1 and "fingerprint map" in result.output

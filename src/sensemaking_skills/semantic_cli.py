@@ -189,9 +189,12 @@ def register_semantic_commands(root_cli: click.Group) -> None:
             return result
 
         try:
+            fingerprints = json.load(inputs, object_pairs_hook=unique) if inputs is not None else None
+            if inputs is not None and fingerprints is None:
+                raise ValueError("--inputs requires a fingerprint map")
             report = compare(json.load(expected, object_pairs_hook=unique),
                              json.load(observed, object_pairs_hook=unique), baseline,
-                             json.load(inputs, object_pairs_hook=unique) if inputs else None)
+                             fingerprints)
         except (ValueError, OSError) as exc:
             raise click.ClickException(str(exc)) from exc
         click.echo(json.dumps(report, indent=2, sort_keys=True))
