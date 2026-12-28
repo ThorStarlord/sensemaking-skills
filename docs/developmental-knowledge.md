@@ -217,3 +217,14 @@ Update this file **only** when actual construction, review, or external use prod
 - **Open question:** When retries receive new receipts, can a successor identify the same logical work while preserving a second intentional action?
 - **Related records:** GDA-006, GDA-008, GDA-010, GDA-013, GDA-014, GDA-015 and docs/normal-use/matched-depth.md
 - **Revision note:** GDA-006 matched operator tie and successor probes in docs/normal-use/independent-operators.md. A local row constraint covered the row itself only.
+
+## Lesson 16 — Replace the instruction that a finding has overtaken
+
+- **Status:** `active`
+- **Prior understanding:** A linked report could carry a counterexample to a returning agent.
+- **Observed surprise:** Moving the finding left the old comparison attractive. Replacing the instruction helped a planner, yet both builders still relied on caller identity.
+- **Causal explanation:** The maintained excerpt omitted the result. Conflicting guidance and a bounded construction task can each leave the producer unexamined. Original reading paths remain unknown.
+- **Product consequence & newly enabled possibility:** Pin consequential experiments and expose partial views. Recover a stored approval before dispatching a retry.
+- **Transferable insight:** Challenge a proposed mechanism with a valid repeat that looks identical to the failure.
+- **Open question:** Does an ordinary caller preserve that distinction across sessions without coaching?
+- **Related records:** GDA-006, GDA-015 and experiments/currentness/README.md

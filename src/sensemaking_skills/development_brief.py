@@ -65,6 +65,7 @@ def evidence_index(root):
             "-z",
             "--",
             "docs/normal-use",
+            ":(glob)experiments/**/README.md",
             ".sensemaking/evidence",
             ".sensemaking/knowledge",
             ".sensemaking/register",
@@ -147,7 +148,7 @@ def run(root, mode, proposal=None, expected=None):
         changed.append("malformed or duplicate source entries")
     if old and evidence_index(root) not in old:
         changed.append(
-            "indexed docs/normal-use, .sensemaking/evidence, .sensemaking/knowledge or .sensemaking/register"
+            "indexed docs/normal-use, experiment READMEs, .sensemaking/evidence, .sensemaking/knowledge or .sensemaking/register"
         )
     for path, digest in pins:
         try:
@@ -163,6 +164,14 @@ def run(root, mode, proposal=None, expected=None):
     if proposal is None:
         if mode != "read-only":
             raise ValueError("a reviewed proposal is required")
+        if old and (
+            after.strip()
+            or before.partition("\n")[2].strip()
+            or (before.strip() and not before.startswith("# "))
+        ):
+            print(
+                f"Partial view. Read {BRIEF} for context outside the maintained section before acting."
+            )
         print(old or original.decode())
         return int(bool(changed or not pins))
     block = render(root, proposal)

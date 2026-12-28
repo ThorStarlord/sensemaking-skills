@@ -132,7 +132,9 @@ def test_register_and_projection_drift_reopens_brief(repo, capsys):
     # Mutating the register projection reopens the brief
     proj.write_text("# Register updated\n")
     assert run(repo, "read-only") == 1
-    assert "Reconsider docs/developmental-responsibilities.md" in capsys.readouterr().out
+    assert (
+        "Reconsider docs/developmental-responsibilities.md" in capsys.readouterr().out
+    )
     # Mutating tracked .sensemaking/register/ also reopens via evidence_index
     proj.write_text("# Register\n")
     reg.write_text('{"schema_version": 1, "changed": true}\n')
@@ -161,3 +163,22 @@ def test_forward_stage_views_drift_reopens_brief(repo, capsys):
     assert "Reconsider docs/forward/product-architecture.md" in capsys.readouterr().out
 
 
+def test_experiment_discovery_and_partial_view(repo, capsys):
+    data = proposal()
+    run(repo, "development", data, preview(repo, capsys, data))
+    capsys.readouterr()
+    assert run(repo, "read-only") == 0
+    out = capsys.readouterr().out
+    assert "Partial view" in out and "An earlier decision." not in out
+    report = repo / "experiments/trial/README.md"
+    report.parent.mkdir(parents=True)
+    report.write_text("The previous comparison is complete")
+    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+    assert run(repo, "read-only") == 1
+    assert "experiment READMEs" in capsys.readouterr().out
+    data["sources"].append("experiments/trial/README.md")
+    run(repo, "development", data, preview(repo, capsys, data))
+    assert run(repo, "read-only") == 0
+    report.write_text("A contrary result")
+    assert run(repo, "read-only") == 1
+    assert "Reconsider experiments/trial/README.md" in capsys.readouterr().out
