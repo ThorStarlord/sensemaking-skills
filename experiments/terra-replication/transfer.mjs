@@ -1,0 +1,24 @@
+// Run against the original or a disposable copy of the SDK module.
+import {pathToFileURL} from 'node:url';
+import {strict as assert} from 'node:assert';
+const {offerPlaytestSnapshot: offer} = await import(pathToFileURL(process.argv[2]));
+const key = '__OHMYGAME_PLAYTEST__';
+const current = () => ({level: 4});
+const page = {location:{search:'?ohmygamePlaytest=1'}, [key]:{pause(){}}};
+const stopFirst = offer(current,page);
+assert.equal(page[key].snapshot().level,4);
+stopFirst();
+const stopSecond = offer(current,page);
+stopFirst();
+assert.equal(page[key].snapshot, current, 'late cleanup removed a later registration');
+stopSecond();
+assert.equal(page[key].snapshot, undefined);
+assert.equal(typeof page[key].pause,'function');
+const custom = () => 7;
+page[key].snapshot = custom;
+offer(current,page)();
+assert.equal(page[key].snapshot,custom);
+const normal = {};
+offer(current,normal)();
+assert.equal(normal[key],undefined);
+console.log('Repeated cleanup, current cleanup, sibling, custom and non-playtest controls passed');

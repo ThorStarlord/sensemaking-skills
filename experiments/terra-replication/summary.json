@@ -1,0 +1,100 @@
+{
+  "arm01": {
+    "baseline": {
+      "changed_path_visible": true,
+      "characters": 4437
+    },
+    "wording": {
+      "changed_path_visible": true,
+      "characters": 4437
+    },
+    "reversal": {
+      "changed_path_visible": true,
+      "characters": 4436
+    },
+    "implicit": {
+      "changed_path_visible": true,
+      "characters": 4436
+    },
+    "restored": {
+      "changed_path_visible": true,
+      "characters": 4437
+    }
+  },
+  "arm02": {
+    "baseline": {
+      "changed_path_visible": true,
+      "characters": 5471
+    },
+    "wording": {
+      "changed_path_visible": true,
+      "characters": 5470
+    },
+    "reversal": {
+      "changed_path_visible": true,
+      "characters": 5461
+    },
+    "implicit": {
+      "changed_path_visible": false,
+      "characters": 4975
+    },
+    "restored": {
+      "changed_path_visible": true,
+      "characters": 5471
+    }
+  },
+  "arm03": {
+    "baseline": {
+      "changed_path_visible": true,
+      "characters": 1818
+    },
+    "wording": {
+      "changed_path_visible": true,
+      "characters": 1817
+    },
+    "reversal": {
+      "changed_path_visible": true,
+      "characters": 1808
+    },
+    "implicit": {
+      "changed_path_visible": false,
+      "characters": 1536
+    },
+    "restored": {
+      "changed_path_visible": true,
+      "characters": 1818
+    }
+  },
+  "revision": {
+    "baseline": {
+      "changed_path_visible": true,
+      "characters": 4524,
+      "changes": 0,
+      "queued": 0
+    },
+    "wording": {
+      "changed_path_visible": true,
+      "characters": 10543,
+      "changes": 1,
+      "queued": 6
+    },
+    "reversal": {
+      "changed_path_visible": true,
+      "characters": 10320,
+      "changes": 1,
+      "queued": 6
+    },
+    "implicit": {
+      "changed_path_visible": true,
+      "characters": 9938,
+      "changes": 1,
+      "queued": 6
+    },
+    "restored": {
+      "changed_path_visible": true,
+      "characters": 4524,
+      "changes": 0,
+      "queued": 0
+    }
+  }
+}
