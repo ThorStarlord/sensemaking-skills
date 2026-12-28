@@ -34,6 +34,13 @@ class ResumeTests(unittest.TestCase):
         self.assertEqual(len(self.store.read()["transitions"]), 1)
         self.assertIn("TR-001", self.store.projections()[1])
 
+    def test_iterator_links_match_receipt(self):
+        links = ["INIT-002"]
+        self.store.transition("intent", **self.request, successor_links=iter(links))
+        self.assertEqual(self.store.read()["transitions"][0]["successor_links"], links)
+        self.store.transition("intent", **self.request, successor_links=links)
+        self.assertEqual(len(self.store.read()["transitions"]), 1)
+
     def test_collision_and_distinct_intent(self):
         self.store.transition("intent-1", **self.request)
         with self.assertRaises(ValueError):

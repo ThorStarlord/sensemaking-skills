@@ -1,0 +1,31 @@
+"""Replay the offline trials in separate interpreters to isolate adapter imports."""
+
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+POSIX = pytest.mark.skipif(os.name != "posix", reason="JSON adapter requires fcntl")
+
+
+@pytest.mark.parametrize(
+    "script",
+    [
+        "a/check.py",
+        pytest.param("c/check.py", marks=POSIX),
+        pytest.param("probe.py", marks=POSIX),
+        "producer.py",
+    ],
+)
+def test_currentness_trial(script):
+    subprocess.run(
+        [sys.executable, "-O", str(ROOT / "experiments/currentness" / script)],
+        cwd=ROOT,
+        env={**os.environ, "PYTHONPATH": str(ROOT / "src")},
+        check=True,
+        timeout=30,
+    )

@@ -94,7 +94,7 @@ class Store:
                 reason=reason,
                 evidence=evidence,
                 authority=authority,
-                successor_links=list(successor_links),
+                successor_links=request["successor_links"],
             )
             data["transitions"].append(tr)
             entry["transition_refs"].append(transition_id)

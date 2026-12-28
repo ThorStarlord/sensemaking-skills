@@ -50,14 +50,18 @@ def trial(root):
         try:
             dispatch(queue, dest, key, principal)
         except ValueError as error:
-            assert str(error).startswith("hold")
+            if not str(error).startswith("hold"):
+                raise
         else:
             raise AssertionError("unsafe dispatch")
-    assert dispatch(queue, dest, "A1", "Ana")["transition_id"] == "TR-001"
+    recovered = dispatch(queue, dest, "A1", "Ana")
+    if recovered["transition_id"] != "TR-001":
+        raise AssertionError(recovered)
     issue(queue, "A2", transition_id="TR-002", **payload)
     dispatch(queue, dest, "A2", "Ana")
     ids = [t["id"] for t in Store(dest).read()["transitions"]]
-    assert ids == ["TR-001", "TR-002"]
+    if ids != ["TR-001", "TR-002"]:
+        raise AssertionError(ids)
     print("Two holds, recovered original, separate repeat", ids)
 
 

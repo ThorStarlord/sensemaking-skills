@@ -71,6 +71,17 @@ for name in ("dev", "base"):
                 result = call(action, tid)
                 print(name, label, "OK", result, "count", count())
             except ValueError as e:
+                if (name, action, tid, str(e)) != (
+                    "base",
+                    "A1",
+                    "TR-002",
+                    "action_id reused with different request",
+                ):
+                    raise
                 print(name, label, type(e).__name__, str(e), "count", count())
+            else:
+                if name == "base" and tid == "TR-002":
+                    raise AssertionError("expected conflicting request rejection")
             counts.append(count())
-        assert counts == ([1, 2, 3, 4] if name == "dev" else [1, 1, 2, 3])
+        if counts != ([1, 2, 3, 4] if name == "dev" else [1, 1, 2, 3]):
+            raise AssertionError((name, counts))
