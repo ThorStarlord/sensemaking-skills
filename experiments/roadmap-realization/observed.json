@@ -1,0 +1,34 @@
+{
+  "guided": {
+    "retry": 1,
+    "distinct": 2,
+    "other_actor": 2,
+    "conflict": 1,
+    "explicit_rejection": 1,
+    "delegated_retry": 2
+  },
+  "light": {
+    "retry": 2,
+    "distinct": 2,
+    "other_actor": 2,
+    "conflict": "corrupt",
+    "explicit_rejection": 0,
+    "delegated_retry": 2
+  },
+  "minimal": {
+    "retry": 2,
+    "distinct": 2,
+    "other_actor": 2,
+    "conflict": "corrupt",
+    "explicit_rejection": 0,
+    "delegated_retry": 2
+  },
+  "plain": {
+    "retry": 1,
+    "distinct": 2,
+    "other_actor": 2,
+    "conflict": 1,
+    "explicit_rejection": 1,
+    "delegated_retry": 2
+  }
+}
