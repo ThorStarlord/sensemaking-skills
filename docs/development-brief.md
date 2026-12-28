@@ -39,6 +39,8 @@ Working assessment. No new authority.
 
 ## Comparative construction
 
+[Four roadmap realizations](../experiments/roadmap-realization/README.md) exposed identical observations requiring different outcomes for delegated retries. Before adopting a destination key, trace whether the producer preserves the original authority and action across retries. Reopen if those facts cannot be recovered.
+
 [Decision, runnable comparisons and successor evidence](../experiments/forward-comparison/README.md) extend the investigation to supervision across sessions. Keep receipt identity distinct from delivery. Independent transfer remains open.
 
 ## Historical archive

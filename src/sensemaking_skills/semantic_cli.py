@@ -173,6 +173,32 @@ def register_semantic_commands(root_cli: click.Group) -> None:
     def semantic_group() -> None:
         """Operate mechanical semantic substrate; never decide semantic truth."""
 
+    @semantic_group.command(name="compare-realizations")
+    @click.argument("expected", type=click.File("r", encoding="utf8"))
+    @click.argument("observed", type=click.File("r", encoding="utf8"))
+    @click.option("--baseline", required=True)
+    @click.option("--inputs", type=click.File("r", encoding="utf8"), help="Visible input fingerprints by case")
+    def compare_realizations(expected, observed, baseline, inputs):
+        """Contrast case outcomes and find complementary successes (read only)."""
+        from .semantic_architecture.realization import compare
+
+        def unique(items):
+            result = dict(items)
+            if len(result) != len(items):
+                raise ValueError("duplicate name in evidence")
+            return result
+
+        try:
+            fingerprints = json.load(inputs, object_pairs_hook=unique) if inputs is not None else None
+            if inputs is not None and fingerprints is None:
+                raise ValueError("--inputs requires a fingerprint map")
+            report = compare(json.load(expected, object_pairs_hook=unique),
+                             json.load(observed, object_pairs_hook=unique), baseline,
+                             fingerprints)
+        except (ValueError, OSError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        click.echo(json.dumps(report, indent=2, sort_keys=True))
+
     @semantic_group.command(name="knowledge-build")
     @click.option("--repo", "repo_root", required=True, type=click.Path(exists=True, file_okay=False, path_type=Path))
     @click.option("--repository", "repository_id", required=True, help="Explicit stable repository identity")

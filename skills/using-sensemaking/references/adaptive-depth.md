@@ -85,3 +85,21 @@ operation completed. If the evidence is ambiguous, hold the risky action
 and continue independent work. Return to ordinary inspection when it gives
 the same safe outcome. For a successor comparison, give both operators the
 same goal and observations without prescribing the solution being tested.
+
+## When competing builds disagree
+
+Freeze the ordinary control and the distinguishing builds before synthesis.
+Where comparable measurements already exist, run
+`sensemaking-skills semantic compare-realizations expected.json observed.json --baseline ordinary --inputs inputs.json`.
+Expected maps case names to required integer or text outcomes. Observed maps
+each arm to its outcomes for those exact cases. Optional inputs maps each case
+to a fingerprint of everything visible at decision time, including the
+measurement channel. Exclude answers and case names. Keep sensitive evidence
+local. Verify that fingerprints cover relevant state before inferring ambiguity.
+
+If identical observations require opposite actions, check the expectations
+and inspect the producer for missing information before prescribing more
+reasoning. For complementary outcomes, build the proposed combination and
+rerun the controls. Compare effort separately. If an approach needs extra
+information, evaluate that contract separately from the original comparison.
+Return the changed decision and its reversal condition to the living brief.
