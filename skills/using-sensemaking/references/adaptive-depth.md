@@ -103,3 +103,11 @@ reasoning. For complementary outcomes, build the proposed combination and
 rerun the controls. Compare effort separately. If an approach needs extra
 information, evaluate that contract separately from the original comparison.
 Return the changed decision and its reversal condition to the living brief.
+
+Before acting on an inherited next step, open the result most likely to
+invalidate it. Check for success as well as contradiction, including work
+outside a maintained excerpt. Apply the result to the actual choice now.
+If two explanations fit the same observation, construct a case where their
+recommended actions differ and try it when authorized. Preserve the cheaper
+route on a tie. When maintaining a brief, replace a spent instruction and
+pin the evidence that changed it. In read-only use state the correction inline.
