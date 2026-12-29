@@ -224,3 +224,23 @@ def test_local_evidence_is_advisory_and_scoped(repo, capsys):
     assert run(repo, "read-only") == 1
     evidence.write_text("Original")
     assert run(repo, "read-only") == 0
+
+
+def test_matching_preview_discloses_counterevidence_without_publishing_it(repo, capsys):
+    data = proposal()
+    run(repo, "development", data, preview(repo, capsys, data))
+    capsys.readouterr()
+    assert run(repo, "read-only", data) == 0
+    original = capsys.readouterr().out
+    path = repo / "experiments/import/README.md"
+    path.parent.mkdir(parents=True)
+    path.write_text("Private trial outcome")
+    assert run(repo, "read-only", data) == 0
+    output = capsys.readouterr().out
+    assert "Local change" not in original
+    assert "Preview compares text" in original
+    assert output.index("experiments/import/README.md") < output.index("Preview SHA256")
+    assert "Private trial outcome" not in output
+    assert output.split("Preview SHA256")[1] == original.split("Preview SHA256")[1]
+    assert run(repo, "read-only") == 1
+    assert "experiments/import" not in (repo / BRIEF).read_text()

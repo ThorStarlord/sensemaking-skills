@@ -5,6 +5,26 @@ whose consequence is unclear. Start with the simplest actual attempt. Stop
 when the ordinary route is adequate. Use the [frontier distinctions](developmental-ontology-v1.md#developmental-frontier-and-independent-execution)
 only where they could alter a decision.
 
+## Recognize when understanding runs out
+
+At a consequential choice, identify what would have to be true for your
+preferred action to work. Could the evidence in hand also fit a situation
+where that action is wrong? If so, the gap concerns that choice. Check the
+smallest source that separates the situations before committing. Seek the
+missing premise yourself before asking someone else to supply it.
+
+For instance, an earlier failure may describe this run or a neighboring
+one. Compare identity and scope. In the first case protect the failing
+state. In the second, transfer the check without transferring the verdict.
+A matching preview establishes only what the comparison covered.
+
+If both interpretations warrant the same reversible action, take it and
+preserve the uncertainty. If the difference matters but cannot be checked,
+bound the claim or hold only the dependent step. Do not turn every doubt
+into more reading. Stop when further information would not change the
+choice. In a handoff, name a remaining assumption only if it changes
+what the next person should do. No separate checklist or reasoning log.
+
 ## Obligations when the decision depends on them
 
 | Where | Work to perform | What travels forward |

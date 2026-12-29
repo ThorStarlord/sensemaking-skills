@@ -184,6 +184,9 @@ def run(root, mode, proposal=None, expected=None):
         print("No maintained source list yet.")
     for path in changed:
         print("Reconsider", path)
+    local = local_evidence(root) if mode == "read-only" else []
+    for path in local:
+        print("Local change", json.dumps(path.decode(errors="surrogateescape")))
     if proposal is None:
         if mode != "read-only":
             raise ValueError("a reviewed proposal is required")
@@ -195,9 +198,6 @@ def run(root, mode, proposal=None, expected=None):
             print(
                 f"Partial view. Read {BRIEF} for context outside the maintained section before acting."
             )
-        local = local_evidence(root)
-        for path in local:
-            print("Local change", json.dumps(path.decode(errors="surrogateescape")))
         if index_changed:
             # These are clues relative to HEAD. The old digest cannot identify
             # every changed file, especially after commits.
@@ -232,6 +232,13 @@ def run(root, mode, proposal=None, expected=None):
         return int(review)
     block = render(root, proposal)
     token = hashlib.sha256(original + b"\0" + block.encode()).hexdigest()
+    if mode == "read-only":
+        print("Preview compares text. A match does not validate the proposed action.")
+        if local:
+            print(
+                "Check whether local evidence changes the decision before applying. "
+                "The preview token excludes unpinned local drafts."
+            )
     print("Preview SHA256", token)
     for path in dict(pins):
         if f"- [{path}](" not in block:
