@@ -20,7 +20,7 @@ Before picking a mode, recover in 1–2 lines: `responsibility ID → prior bet 
 
 ## Step 1 — Pick the Exact Intellectual-Work Mode (Inline, No Link-Skipping)
 
-Choose the **one** concrete operation the task actually needs (two at most):
+Choose the **one** concrete operation the task actually needs (two at most). *Tie-breaker: check Mode A/E first when two docs disagree or look stale.*
 
 - **A. Long-horizon reconstruction:** Trace `earlier bet → surprise → revised premise → live roadmap item` across commits/records so the successor inherits what *changed*, not the retired question.
 - **B. Causal diagnosis:** Stop trusting the first plausible layer (e.g., a schema field or preview). Trace `producer → transport → enforcement/destination` until you hit the actual line that decides behavior.
