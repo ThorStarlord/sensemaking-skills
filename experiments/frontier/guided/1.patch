@@ -1,0 +1,123 @@
+--- a/development_brief.py
++++ b/development_brief.py
+@@ -6 +5,0 @@
+-from pathlib import Path
+@@ -10,0 +10 @@
++from pathlib import Path
+@@ -23,0 +24,7 @@
++)
++EVIDENCE_PATHS = (
++    "docs/normal-use",
++    ":(glob)experiments/**/README.md",
++    ".sensemaking/evidence",
++    ".sensemaking/knowledge",
++    ".sensemaking/register",
+@@ -67,5 +74 @@
+-            "docs/normal-use",
+-            ":(glob)experiments/**/README.md",
+-            ".sensemaking/evidence",
+-            ".sensemaking/knowledge",
+-            ".sensemaking/register",
++            *EVIDENCE_PATHS,
+@@ -74,0 +78,19 @@
++
++
++def local_evidence(root):
++    """Keep local drafts out of the shared brief and its tracked index."""
++    paths = subprocess.check_output(
++        [
++            "git",
++            "-C",
++            str(root),
++            "ls-files",
++            "-z",
++            "--others",
++            "--modified",
++            "--exclude-standard",
++            "--",
++            *EVIDENCE_PATHS,
++        ]
++    )
++    return sorted(set(paths.split(b"\0")) - {b""})
+@@ -110 +132,3 @@
+-            match = re.search(r"^- Record: `([^`]+)`", (root / path).read_text(), re.M)
++            match = re.search(
++                r"^- Record: `([^`]+)`", (root / path).read_text(), re.MULTILINE
++            )
+@@ -142 +166,3 @@
+-    pins = re.findall(r"^- \[([^\]]+)\].*<!-- sha256 ([a-f0-9]{64}) -->\r?$", old, re.M)
++    pins = re.findall(
++        r"^- \[([^\]]+)\].*<!-- sha256 ([a-f0-9]{64}) -->\r?$", old, re.MULTILINE
++    )
+@@ -145 +171 @@
+-        len(re.findall(r"^- \[", old, re.M)) != len(pins)
++        len(re.findall(r"^- \[", old, re.MULTILINE)) != len(pins)
+@@ -159,0 +186,5 @@
++    local = local_evidence(root)
++    if local:
++        print("Review local evidence before following the proposed next step.")
++        for path in local:
++            print("Local change", json.dumps(path.decode(errors="surrogateescape")))
+@@ -176 +207 @@
+-        return int(bool(changed or not pins))
++        return int(bool(changed or local or not pins))
+@@ -178 +209,4 @@
+-    token = hashlib.sha256(original + b"\0" + block.encode()).hexdigest()
++    review = original + b"\0" + block.encode()
++    if local:
++        review += b"\0" + b"\0".join(local)
++    token = hashlib.sha256(review).hexdigest()
+@@ -185 +219 @@
+-        return int(block != old)
++        return int(bool(local) or block != old)
+@@ -196,3 +230,5 @@
+-        if (file.read_bytes() if file.exists() else b"") != original or render(
+-            root, proposal
+-        ) != block:
++        if (
++            (file.read_bytes() if file.exists() else b"") != original
++            or render(root, proposal) != block
++            or local_evidence(root) != local
++        ):
+--- a/test_development_brief.py
++++ b/test_development_brief.py
+@@ -184,0 +185,39 @@
++
++
++def test_unstaged_result_changes_next_work(repo, capsys):
++    data = dict(proposal(), next="Run the comparison again.")
++    run(repo, "assessment", data, preview(repo, capsys, data))
++    token = preview(repo, capsys, data)
++    path = "experiments/retry/README.md"
++    report = repo / path
++    report.parent.mkdir(parents=True)
++    report.write_text("Comparison finished. Review failed cases.")
++    assert run(repo, "read-only") == 1
++    out = capsys.readouterr().out
++    assert out.index(path) < out.index(data["next"])
++    with pytest.raises(ValueError, match="preview"):
++        run(repo, "development", data, token)
++    subprocess.run(["git", "-C", str(repo), "add", path], check=True)
++    data.update(next="Review failed cases.", sources=[path])
++    run(repo, "development", data, preview(repo, capsys, data))
++    assert run(repo, "read-only") == 0
++
++
++def test_local_evidence_is_advisory_and_scoped(repo, capsys):
++    evidence = repo / "docs/normal-use/prior.md"
++    evidence.parent.mkdir(parents=True)
++    evidence.write_text("Original")
++    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
++    data = proposal()
++    run(repo, "assessment", data, preview(repo, capsys, data))
++    (repo / ".gitignore").write_text("draft.md\n")
++    (evidence.parent / "draft.md").write_text("Private draft")
++    (repo / "unrelated.md").write_text("Unrelated")
++    assert run(repo, "read-only") == 0
++    evidence.write_text("Correction")
++    assert run(repo, "read-only") == 1
++    assert 'Local change "docs/normal-use/prior.md"' in capsys.readouterr().out
++    evidence.unlink()
++    assert run(repo, "read-only") == 1
++    evidence.write_text("Original")
++    assert run(repo, "read-only") == 0

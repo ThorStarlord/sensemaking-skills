@@ -19,6 +19,7 @@ POSIX = pytest.mark.skipif(os.name != "posix", reason="JSON adapter requires fcn
         pytest.param("c/check.py", marks=POSIX),
         pytest.param("probe.py", marks=POSIX),
         "producer.py",
+        "restart_trial.py",
     ],
 )
 def test_currentness_trial(script):

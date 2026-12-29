@@ -182,3 +182,45 @@ def test_experiment_discovery_and_partial_view(repo, capsys):
     report.write_text("A contrary result")
     assert run(repo, "read-only") == 1
     assert "Reconsider experiments/trial/README.md" in capsys.readouterr().out
+
+
+def test_unstaged_result_changes_next_work(repo, capsys):
+    data = dict(proposal(), next="Run the comparison again.")
+    run(repo, "assessment", data, preview(repo, capsys, data))
+    token = preview(repo, capsys, data)
+    path = "experiments/retry/README.md"
+    report = repo / path
+    report.parent.mkdir(parents=True)
+    report.write_text("Comparison finished. Review failed cases.")
+    assert run(repo, "read-only") == 1
+    out = capsys.readouterr().out
+    assert out.index(path) < out.index(data["next"])
+    assert "historical" in out
+    subprocess.run(["git", "-C", str(repo), "add", path], check=True)
+    assert run(repo, "read-only") == 1
+    assert f'Staged candidate "{path}"' in capsys.readouterr().out
+    with pytest.raises(ValueError, match="preview"):
+        run(repo, "development", data, token)
+    data.update(next="Review failed cases.", sources=[path])
+    run(repo, "development", data, preview(repo, capsys, data))
+    assert run(repo, "read-only") == 0
+
+
+def test_local_evidence_is_advisory_and_scoped(repo, capsys):
+    evidence = repo / "docs/normal-use/prior.md"
+    evidence.parent.mkdir(parents=True)
+    evidence.write_text("Original")
+    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+    data = proposal()
+    run(repo, "assessment", data, preview(repo, capsys, data))
+    (repo / ".gitignore").write_text("draft.md\n")
+    (evidence.parent / "draft.md").write_text("Private draft")
+    (repo / "unrelated.md").write_text("Unrelated")
+    assert run(repo, "read-only") == 0
+    evidence.write_text("Correction")
+    assert run(repo, "read-only") == 1
+    assert 'Local change "docs/normal-use/prior.md"' in capsys.readouterr().out
+    evidence.unlink()
+    assert run(repo, "read-only") == 1
+    evidence.write_text("Original")
+    assert run(repo, "read-only") == 0

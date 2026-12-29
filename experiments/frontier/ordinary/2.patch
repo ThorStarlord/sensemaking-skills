@@ -1,0 +1,188 @@
+--- a/development_brief.py
++++ b/development_brief.py
+@@ -55,0 +56,15 @@
++EVIDENCE_PATHS = (
++    "docs/normal-use",
++    ":(glob)experiments/**/README.md",
++    ".sensemaking/evidence",
++    ".sensemaking/knowledge",
++    ".sensemaking/register",
++)
++
++
++def evidence_files(root, *options):
++    return subprocess.check_output(
++        ["git", "-C", str(root), "ls-files", "-z", *options, "--", *EVIDENCE_PATHS]
++    )
++
++
+@@ -57,17 +72,2 @@
+-    """Detect even previously unknown evidence without embedding the manifest."""
+-    entries = subprocess.check_output(
+-        [
+-            "git",
+-            "-C",
+-            str(root),
+-            "ls-files",
+-            "-s",
+-            "-z",
+-            "--",
+-            "docs/normal-use",
+-            ":(glob)experiments/**/README.md",
+-            ".sensemaking/evidence",
+-            ".sensemaking/knowledge",
+-            ".sensemaking/register",
+-        ]
+-    )
++    """Keep the existing digest for clean worktrees."""
++    entries = evidence_files(root, "-s")
+@@ -74,0 +75,23 @@
++
++
++def local_evidence(root):
++    """Bind the review to local results without following links outside the repo."""
++    raw = evidence_files(root, "--modified", "--others", "--exclude-standard")
++    states = {}
++    for name in sorted(set(raw.decode().split("\0")) - {""}):
++        path = root / name
++        if path.parent.resolve() != path.parent:
++            raise ValueError(f"unsafe evidence path {name!r}")
++        if path.is_symlink():
++            states[name] = "link " + str(path.readlink())
++        elif path.is_file():
++            with path.open("rb") as stream:
++                states[name] = hashlib.file_digest(stream, "sha256").hexdigest()
++        elif not path.exists():
++            states[name] = "missing"
++        else:
++            raise ValueError(f"unsupported evidence path {name!r}")
++    if not states:
++        return "", ()
++    digest = hashlib.sha256(json.dumps(states).encode()).hexdigest()
++    return f"<!-- local-evidence {digest} -->", tuple(states)
+@@ -115 +138,5 @@
+-    return "\n".join([*lines, evidence_index(root), END])
++    lines.append(evidence_index(root))
++    local, _ = local_evidence(root)
++    if local:
++        lines.append(local)
++    return "\n".join([*lines, END])
+@@ -128,0 +156,27 @@
++
++
++def orient(block, has_pins, changed, partial):
++    """Bring the decision forward without interpreting the author's prose."""
++    if partial:
++        print(
++            f"Partial view. Read {BRIEF} for context outside the maintained section before acting."
++        )
++    if not has_pins:
++        print("Start by identifying the evidence behind the last decision.")
++        return
++    if changed:
++        print("Reassess before resuming. Treat the saved next step as historical.")
++        print("Compare the flagged sources with the prior observation and reopening condition.")
++        keys = ("observed", "alternative")
++    else:
++        print("Check the reopening condition before choosing the proposed work.")
++        keys = ("alternative", "next", "test")
++    selected = []
++    for key in keys:
++        prefix = f"**{FIELDS[key]}.** "
++        matches = [line for line in block.splitlines() if line.startswith(prefix)]
++        if len(matches) != 1 or not matches[0][len(prefix):].strip():
++            print(f"Review {BRIEF} manually. Missing or ambiguous field: {FIELDS[key]}.")
++            return
++        selected.append(matches[0])
++    print(*selected, sep="\n")
+@@ -152,0 +207,7 @@
++    if old:
++        local, names = local_evidence(root)
++        prior = [line for line in old.splitlines() if line.startswith("<!-- local-evidence ")]
++        if prior != ([local] if local else []):
++            changed.append("local evidence changed since review")
++            for name in names:
++                print("Inspect unstaged or untracked evidence", json.dumps(name, ensure_ascii=False))
+@@ -167 +228 @@
+-        if old and (
++        partial = old and (
+@@ -171,4 +232,4 @@
+-        ):
+-            print(
+-                f"Partial view. Read {BRIEF} for context outside the maintained section before acting."
+-            )
++        )
++        orient(old, bool(pins), bool(changed), bool(partial))
++        if old:
++            print("\nSaved section for reference")
+--- a/test_development_brief.py
++++ b/test_development_brief.py
+@@ -184,0 +185,68 @@
++
++
++def test_returning_developer_decision_changes_with_evidence(repo, capsys):
++    data = dict(
++        proposal(),
++        observed="Only one developer has tried the setup.",
++        alternative="If setup already succeeds twice, investigate scoring.",
++        next="Repeat setup with a second developer.",
++        test="Compare time to first result. Stop after ten minutes.",
++    )
++    run(repo, "development", data, preview(repo, capsys, data))
++    capsys.readouterr()
++    original = (repo / BRIEF).read_bytes()
++    assert run(repo, "read-only") == 0
++    summary, saved = capsys.readouterr().out.split("Saved section for reference")
++    assert summary.index("Partial view") < summary.index(data["alternative"])
++    assert summary.index(data["alternative"]) < summary.index(data["next"])
++    assert data["test"] in summary
++    assert data["observed"] in saved
++
++    (repo / "trial.md").write_text("A second developer completed setup.")
++    assert run(repo, "read-only") == 1
++    summary, saved = capsys.readouterr().out.split("Saved section for reference")
++    assert "Reconsider trial.md" in summary and "historical" in summary
++    assert data["observed"] in summary and data["alternative"] in summary
++    assert data["next"] not in summary and data["next"] in saved
++    assert (repo / BRIEF).read_bytes() == original
++
++
++def test_ambiguous_test_does_not_promote_work(repo, capsys):
++    data = dict(proposal(), next="Start the rollout.")
++    run(repo, "assessment", data, preview(repo, capsys, data))
++    capsys.readouterr()
++    path = repo / BRIEF
++    label = f"**{FIELDS['test']}.** "
++    path.write_text(path.read_text().replace(label, label + "Stop now.\n" + label))
++    run(repo, "read-only")
++    summary = capsys.readouterr().out.partition("Saved section for reference")[0]
++    assert "ambiguous" in summary and data["next"] not in summary
++
++
++@pytest.mark.parametrize("kind", ["new", "edited", "deleted"])
++def test_local_result_changes_decision_before_staging(repo, capsys, kind):
++    result = repo / "docs/normal-use/second.md"
++    result.parent.mkdir()
++    if kind != "new":
++        result.write_text("Trial pending.")
++        subprocess.run(["git", "-C", str(repo), "add", str(result)], check=True)
++    data = dict(proposal(), next="Repeat setup.", alternative="If complete, inspect scoring.")
++    run(repo, "development", data, preview(repo, capsys, data))
++    capsys.readouterr()
++    saved = (repo / BRIEF).read_bytes()
++    if kind == "deleted":
++        result.unlink()
++    else:
++        result.write_text("Setup complete.")
++    assert run(repo, "read-only") == 1
++    summary = capsys.readouterr().out.partition("Saved section for reference")[0]
++    assert "docs/normal-use/second.md" in summary
++    assert data["alternative"] in summary and data["next"] not in summary
++    assert (repo / BRIEF).read_bytes() == saved
++    token = preview(repo, capsys, data)
++    result.write_text("Trial invalid.")
++    with pytest.raises(ValueError, match="preview"):
++        run(repo, "development", data, token)
++    data["next"] = "Check trial validity."
++    run(repo, "development", data, preview(repo, capsys, data))
++    assert run(repo, "read-only") == 0

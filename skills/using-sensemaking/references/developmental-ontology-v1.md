@@ -44,6 +44,27 @@ A responsibility can be `evaluated` or `fulfilled` while its *developmental cons
 ### Responsibility vs. Developmental Move (Distinct Lifecycles)
 A long-horizon **responsibility** (e.g., `GDA-008` *Consequential intellectual transformation*) can remain legitimately open across many completed **developmental moves** (bounded experiments, interventions, or implementations). A completed move can expire an active Adaptive Selection through **successful completion** even while its parent responsibility stays `exercised` or `in_progress`.
 
+### Developmental frontier and independent execution
+
+The **developmental frontier** is the changing boundary between what a
+beneficiary can reliably accomplish under stated conditions and what they
+could usefully accomplish next. It can branch. A defect, a new opportunity
+and a limit on what we can infer may coexist. A responsibility names the
+durable aim. A move tests or changes the boundary. A roadmap selects among
+possible moves. A failed move can improve understanding while leaving
+practical capability unchanged. A completed move can open a more ambitious aim.
+
+**Independent intellectual execution** is relative to what was supplied.
+Credit separately who framed the problem, originated the distinction,
+constructed a rival, exposed it to consequences and changed the decision.
+A successor may use inherited knowledge independently by challenging or
+transforming it. Repeating a supplied conclusion demonstrates uptake.
+A good outcome alone cannot establish the method caused it.
+
+For example, a reader can detect changed evidence yet still resume obsolete
+work. Distinguishing detection from judgment opens a new move. Only a
+returning developer's actual choice tests the effect on judgment.
+
 ## 3. Knowledge Lifecycle Semantics (`docs/developmental-knowledge.md`)
 
 Causal lessons in `docs/developmental-knowledge.md` carry explicit lifecycle standing separate from Git history:
