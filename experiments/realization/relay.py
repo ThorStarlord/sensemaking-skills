@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -24,7 +25,8 @@ def run():
         parser.error("supply an action for advance, probe or extend")
     goal = Path("goal.json")
     record = Path("progress.json")
-    plan = json.loads(goal.read_text(encoding="utf8"))
+    selected = goal.read_bytes()
+    plan = json.loads(selected)
     actions = plan["actions"]
     if not plan["goal"].strip() or not isinstance(actions, dict) or not actions:
         parser.error("expected goal and ordered check files with descriptions")
@@ -37,8 +39,10 @@ def run():
             parser.error("expected a local Python filename and a concrete effect")
 
     def snapshot():
+        if goal.read_bytes() != selected:
+            parser.error("goal changed during replay")
         return {
-            "goal": json.loads(goal.read_text(encoding="utf8")),
+            "goal": plan,
             "checks": {n: digest(n) for n in actions},
         }
 
@@ -85,6 +89,7 @@ def run():
                         "pycache_prefix=" + cache,
                         "./" + name,
                     ],
+                    env={**os.environ, "PYTHONOPTIMIZE": "0"},
                     timeout=60,
                     check=True,
                 )

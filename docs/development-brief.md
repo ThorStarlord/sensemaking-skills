@@ -39,7 +39,7 @@ Working assessment. No new authority.
 - [experiments/realization/README.md](../experiments/realization/README.md) <!-- sha256 14b6399a0ab3851742cbf2efaba6a3cf98690a8d1af5e91ae5108fb35e6a5888 -->
 - [experiments/realization/goal.json](../experiments/realization/goal.json) <!-- sha256 fb4e9036ba3288523078c86309216092f8b1dd8b545542025008b11b09bfe04c -->
 - [experiments/realization/progress.json](../experiments/realization/progress.json) <!-- sha256 3b9427c6f7a5320d3c4b4840c9c219ae38df27b67eb6b90827615aedaf8fec5e -->
-- [experiments/realization/relay.py](../experiments/realization/relay.py) <!-- sha256 e9543ad9258da3744990cfae2b2613028a89df680af65da274d32eb3707a5fee -->
+- [experiments/realization/relay.py](../experiments/realization/relay.py) <!-- sha256 8796fd489261362d12a2d47977c3aff450674c6448919a33586194b45ae2e493 -->
 - [experiments/roadmap-p0/README.md](../experiments/roadmap-p0/README.md) <!-- sha256 d595a8b65fb894800ee3fa34f9ec7978e6d1d32e8f13596384cd82909b9893a3 -->
 - [experiments/roadmap-p0/protocol.md](../experiments/roadmap-p0/protocol.md) <!-- sha256 d8ee1b78069755979710c64b7cc7eb21f30f8a021081ec1c7046e36b4d0eb56d -->
 - [skills/using-sensemaking/references/realizing-capabilities.md](../skills/using-sensemaking/references/realizing-capabilities.md) <!-- sha256 4071f40cb83f3fdd0da837b804ffb899c6fde626b42661419fefe472059c0677 -->

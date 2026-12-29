@@ -54,3 +54,33 @@ def test_successive_realization(tmp_path):
     assert call("resume").count("Verified") == 2
     first.write_text("pass")
     assert "check changed" in call("resume", ok=False)
+
+
+def test_reordered_plan_during_check_cannot_advance(tmp_path):
+    goal = tmp_path / "goal.json"
+    goal.write_text(
+        json.dumps(
+            {"goal": "retain order", "actions": {"a.py": "first", "b.py": "second"}}
+        )
+    )
+    (tmp_path / "a.py").write_text(
+        "import json, pathlib\np=pathlib.Path('goal.json')\nplan=json.loads(p.read_text())\n"
+        "plan['actions']=dict(reversed(list(plan['actions'].items())))\np.write_text(json.dumps(plan))"
+    )
+    (tmp_path / "b.py").write_text("pass")
+    subprocess.run([sys.executable, RELAY, "select"], cwd=tmp_path, check=True)
+    result = subprocess.run([sys.executable, RELAY, "advance", "a.py"], cwd=tmp_path)
+    assert result.returncode != 0
+    assert json.loads((tmp_path / "progress.json").read_text())["done"] == []
+
+
+def test_optimized_environment_cannot_skip_acceptance(tmp_path, monkeypatch):
+    monkeypatch.setenv("PYTHONOPTIMIZE", "1")
+    (tmp_path / "goal.json").write_text(
+        json.dumps({"goal": "retain checks", "actions": {"a.py": "must fail"}})
+    )
+    (tmp_path / "a.py").write_text("assert False")
+    subprocess.run([sys.executable, RELAY, "select"], cwd=tmp_path, check=True)
+    result = subprocess.run([sys.executable, RELAY, "advance", "a.py"], cwd=tmp_path)
+    assert result.returncode != 0
+    assert json.loads((tmp_path / "progress.json").read_text())["done"] == []
