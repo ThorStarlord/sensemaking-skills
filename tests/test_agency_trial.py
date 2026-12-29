@@ -83,3 +83,32 @@ def test_context_recovers_two_independent_premises(tmp_path):
     assert "One week later" in medium and "examined" not in medium
     assert "One week later" in full and "examined" in full
     assert all("+She remembered yesterday" in view for view in (short, medium, full))
+
+
+def test_interlude_moved_across_chapter_is_visible(tmp_path):
+    a, b = chapter("A", "Early"), chapter("B", "Later")
+    old, new, intent = [tmp_path / name for name in ("old", "new", "intent")]
+    old.write_text(a + "Meanwhile\n" + b)
+    new.write_text(a + b + "Meanwhile\n")
+    intent.write_text("What moved?\nEarly\n")
+    output = subprocess.check_output(
+        [sys.executable, str(LAB / "review.py"), str(old), str(new), str(intent)],
+        text=True,
+    )
+    assert "-Meanwhile" in output and "+Meanwhile" in output
+
+
+def test_replay_rejects_wrong_repair(tmp_path):
+    import runpy
+
+    check = runpy.run_path(str(LAB / "cases.py"))["check_repair"]
+    before = "id=chapter_05 expression_revision=2\nthe crease he had examined yesterday"
+    after = "id=chapter_05 expression_revision=3\nthe crease"
+    check(before, after)
+    for invalid in (
+        before,
+        after.replace("crease", "notch"),
+        after.replace("=3", "=2"),
+    ):
+        with pytest.raises(ValueError):
+            check(before, invalid)

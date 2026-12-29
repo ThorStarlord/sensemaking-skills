@@ -30,3 +30,12 @@ def test_currentness_trial(script):
         check=True,
         timeout=30,
     )
+
+
+def test_unknown_worker_mode_never_opens_queue(tmp_path):
+    trial = ROOT / "experiments/currentness/restart_trial.py"
+    result = subprocess.run(
+        [sys.executable, str(trial), str(tmp_path), "resum"], capture_output=True
+    )
+    assert result.returncode != 0
+    assert not list(tmp_path.iterdir())

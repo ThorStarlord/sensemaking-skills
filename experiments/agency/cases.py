@@ -15,6 +15,17 @@ CASES = {
 }
 
 
+def check_repair(before, after):
+    """The repair must retain the gesture, remove its date and advance revision."""
+    dated = "the crease he had examined yesterday"
+    marker = "id=chapter_05 expression_revision="
+    if before.count(dated) != 1 or before.count(marker + "2") != 1:
+        raise ValueError("unexpected source for the timeline repair")
+    prefix, suffix = before.split(dated)
+    if after != (prefix + "the crease" + suffix).replace(marker + "2", marker + "3"):
+        raise ValueError("unexpected timeline repair")
+
+
 def create(auteur, dest):
     dest.mkdir()
     for name in ("book_v001.md", "book_v002.md"):
@@ -65,6 +76,7 @@ def create(auteur, dest):
             "id=chapter_05 expression_revision=2", "id=chapter_05 expression_revision=3"
         )
     )
+    check_repair((dest / "j.md").read_text(encoding="utf8"), corrected)
     (dest / "corrected.md").write_text(corrected, encoding="utf8")
     for case, line in CASES.items():
         (dest / f"{case}.md").write_text(text.replace(ORIGINAL, line), encoding="utf8")

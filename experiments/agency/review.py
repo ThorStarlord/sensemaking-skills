@@ -11,12 +11,15 @@ MARKER = re.compile(r"<!-- auteur:(end-)?chapter id=([^ >]+)(?: [^>]*)? -->")
 def read(path):
     book = {}
     active = None
-    outside = []
+    boundary = "preamble"
+    outside = {boundary: []}
     for line in path.read_text(encoding="utf-8-sig").splitlines():
         marker = MARKER.fullmatch(line.strip())
         if marker:
             end, key = marker.groups()
             if end and active == key:
+                boundary = f"after-{key}"
+                outside[boundary] = []
                 active = None
             elif not end and active is None and key not in book:
                 active = key
@@ -30,7 +33,7 @@ def read(path):
         elif active:
             book[active].append(line)
         else:
-            outside.append(line)
+            outside[boundary].append(line)
     if active or not book:
         raise ValueError("expected complete marked chapters")
     return book, outside
@@ -80,7 +83,14 @@ def review(old, new, question, terms, context="full"):
             n=1,
             lineterm="",
         )
-    yield from unified_diff(pre, post, "prior/outside", "current/outside", lineterm="")
+    for boundary in dict.fromkeys([*pre, *post]):
+        yield from unified_diff(
+            pre.get(boundary, []),
+            post.get(boundary, []),
+            f"prior/outside/{boundary}",
+            f"current/outside/{boundary}",
+            lineterm="",
+        )
     yield "Which earlier choice does the change preserve or overturn? Check marker metadata separately."
 
 

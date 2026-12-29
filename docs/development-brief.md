@@ -35,9 +35,11 @@ Working assessment. No new authority.
 - [docs/normal-use/independent-operators.md](normal-use/independent-operators.md) <!-- sha256 8609ca71c018daa72d59158e82a258f9bd3da4a5e56f53faa1d8b91525acada7 -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 47387c0b9f02d6395626264b4e34ed4c8c16a0352cf503a93bc136aa87872645 -->
 - [experiments/agency/README.md](../experiments/agency/README.md) <!-- sha256 cef6b6c1dcf6911ff14589f049eb0ff3ac88754af7f38c8d5a2306aad7630bd5 -->
+- [experiments/agency/cases.py](../experiments/agency/cases.py) <!-- sha256 cd9775ba0f581c828006855325f7a157804b4c0117e82355f38f5a3881111e7d -->
 - [experiments/agency/replay.py](../experiments/agency/replay.py) <!-- sha256 e98d01081382b02105d240d08f3319a255444e2dec47450928ecdbede2cdd64e -->
+- [experiments/agency/review.py](../experiments/agency/review.py) <!-- sha256 4dd87a3b84c129edf24a0be95c407a7de86edbc477295b020d74ad580b094bbd -->
 - [experiments/currentness/README.md](../experiments/currentness/README.md) <!-- sha256 db9cc3c4e4de0b9d6e7a000b499eccb255bfd84651266837556982a9e62d98cf -->
-- [experiments/currentness/restart_trial.py](../experiments/currentness/restart_trial.py) <!-- sha256 048f87a90f45b7eb159832ec94d8d4ea1887af442f9590e4dc5cdf798a116728 -->
+- [experiments/currentness/restart_trial.py](../experiments/currentness/restart_trial.py) <!-- sha256 ec400938874d84edebf0e5d907d9a27d5d6e6ab451e527d5a4695409101b1f4e -->
 - [experiments/frontier/README.md](../experiments/frontier/README.md) <!-- sha256 52fbbab36161a3c1b9ff95189b4e05e5c7dfc496bbc0929787dd088049d69c06 -->
 - [experiments/roadmap-realization/README.md](../experiments/roadmap-realization/README.md) <!-- sha256 ebdca52748ce859dab63c24c3dde4aca215b8123d932dcaf9c02710bea1586cc -->
 - [experiments/terra-replication/README.md](../experiments/terra-replication/README.md) <!-- sha256 0d7e1f2e1897974c6141a79a7f219fa8800b720a1938c50ecb682d01ab70075d -->
