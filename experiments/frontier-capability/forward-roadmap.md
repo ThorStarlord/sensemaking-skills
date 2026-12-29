@@ -7,7 +7,7 @@ A long-horizon intellectual partner helps people pursue valuable projects over m
 
 ## Selected trajectory: useful work and matched learning together
 1. Choose a real, reversible software-development undertaking with a beneficiary and an outcome they value; retain the active recovery trial and separate GDA-012 author gate. Prepare a substantive first contribution and capture the assumptions that would reverse it.
-2. Compare a returning partner with a capable ordinary maintainer on equivalent information, with independent initial judgments. Include a changed case and measure user outcome, errors and effort. Use the example in partner-example.md as a test design, not trial evidence.
+2. Compare a returning partner with a capable ordinary maintainer on equivalent information, with independent initial judgments. Include a changed case and measure user outcome, errors and effort. Use the example in forward-example.md as a test design, not trial evidence.
 3. Feed surprises to the earliest affected definition/design/architecture premise; retain only decision-changing findings in existing continuity surfaces. Replicate observed advantage across a second workflow before making general claims.
 
 Horizon 1: make a useful, bounded contribution on a real return visit and establish if a changed case alters the decision. Integration: existing development brief and typed continuity; no fourth store. Success: the beneficiary can act on a correctly grounded recommendation, including safe non-action; failure: invented authority, suppressed distinct work, or a recommendation unchanged by a decisive contrary trace.

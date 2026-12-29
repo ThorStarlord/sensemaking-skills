@@ -120,7 +120,8 @@ human-author evidence requirement.
 | 19 External development | Read-only transfer to a real external repository and a modeled trace; no target construction, live execution or human beneficiary observation. |
 | 20 Capability extension | No evidence yet that the methodology enables accomplishments beyond an ordinary agent's reach. |
 
-Run `python experiments/frontier-capability/recovery-probe.py`,
+Run `python experiments/frontier-capability/replay-ordinary-cycle2.py`,
+`python experiments/frontier-capability/recovery-probe.py`,
 `python experiments/frontier-capability/changed-request.py` and
 `python experiments/frontier-capability/decision-rehearsal/decision.py` from
 the repository root. These scripts reproduce constructed examples only.

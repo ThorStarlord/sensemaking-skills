@@ -11,7 +11,7 @@ A long-horizon partner should preserve the distinction between an intent, the au
 Exported the exact HEAD sources under `checkout/` and ran:
 
 ```
-PYTHONPATH=/tmp/frontier_ordinary/checkout/src python /tmp/frontier_ordinary/checkout/experiments/currentness/restart_trial.py
+python experiments/currentness/restart_trial.py
 ```
 
 Observed crash 41 after `TR-001` committed; recovery processed `A1` and genuine second approval `A2`, leaving exactly `TR-001`, `TR-002`; next recovery changed nothing; issuing `A3` as a mistaken reissue produced `TR-003`. In `producer.py`, `issue` records explicitly new approvals and `dispatch` requires an existing approval and matching authority before forwarding its request. The trial creates the transition IDs itself. Thus its success across restart depends on identity supplied to the producer; it does not show that a reissued external receipt retains an original authorization, nor that the destination can disambiguate it. The existing roadmap-realization experiment likewise already documents indistinguishable delegated histories and the need to trace a real producer. Repeating local exporter comparisons will not resolve that uncertainty.
