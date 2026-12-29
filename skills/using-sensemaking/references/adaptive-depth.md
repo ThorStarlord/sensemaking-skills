@@ -3,6 +3,9 @@
 Recover the beneficiary's end-to-end goal and a concrete operation they still
 cannot finish. Start with the cheapest real attempt. Preserve the goal while
 changing the intervention. Respect read-only use and existing authority.
+When the same evidence supports competing actions, [check the missing
+premise](independent-execution.md#recognize-when-understanding-runs-out)
+before escalating depth.
 
 * **Local.** When cause and consequence are bounded, build and exercise the fix.
   On handoff use ordinary notes or the existing brief. Stop here if sufficient.

@@ -250,3 +250,14 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** Consensus can conceal incompatible repairs. Measure what survives the next change, including losses caused by the reviewer.
 - **Open question:** Does a fresh beneficiary make better edits under a matched reading budget on unfamiliar material?
 - **Related records:** GDA-015 and experiments/agency/README.md
+
+## Lesson 19 — A safe choice can leave the decisive question unresolved
+
+- **Status:** `active`
+- **Prior understanding:** A correct repair might indicate recognition of missing evidence.
+- **Observed surprise:** An editor avoided a false attribution without citing the earlier decision. Two matching previews required different responses once a local report's run ID was checked.
+- **Causal explanation:** A conservative edit can work under either account. A matching preview covers the rendered text while leaving the report's relevance undecided.
+- **Product consequence & newly enabled possibility:** Surface local paths in previews. Ask what fact could reverse the action and check it if consequential.
+- **Transferable insight:** Preserve a useful lesson from a neighboring case without transferring its verdict. A cued check and independent discovery warrant different credit.
+- **Open question:** Does the short challenge improve decisions on ordinary, less conspicuous handoffs at equal cost?
+- **Related records:** GDA-015 and experiments/understanding/README.md

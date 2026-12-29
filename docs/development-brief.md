@@ -7,17 +7,17 @@ Working assessment. No new authority.
 
 **Governing intent and limits.** Develop cumulative agency under one adaptive partner. Preserve GDA-012 independently. No release decision.
 
-**Previously expected.** A guided builder surfaced unstaged evidence earlier. Would matched successors reason better, arrive sooner or accomplish more?
+**Previously expected.** Three editors rejected an edit but only one preserved the supported gesture and repaired the date. Would fresh agents recognize a gap without being told what to look for?
 
-**Evidence and limits.** On Auteur, both third-cycle Terra builders linked chapters. Both subsequent writers introduced the same timing error. Three editors rejected a revision, but only one preserved the supported gesture while repairing the timeline. More context cost extra reading. No reliable acceleration or unique capability established.
+**Evidence and limits.** An editor avoided a false attribution without explicitly identifying it. Ordinary and prompted maintainers both found conflicting evidence without a menu. With local paths visible, both distinguished the current run from a neighboring failure. No consistent prompt advantage.
 
-**What changed and why.** Check what an actual repair preserves. Inspect intervening events and adjacent evidence before rejecting a detail on a search miss. Keep guidance selective. The separate question of real approval issuance after restart remains open.
+**What changed and why.** The preview now discloses local paths and the limits of its comparison. Check a missing premise when it could reverse the choice. Accept a safe reversible move when both accounts warrant it. Keep uncoached discovery separate from prompted verification.
 
-**Alternative and reopening condition.** Keep ordinary full-text inspection and diff when equally adequate. Reopen evidence selection if decisive material lies outside local context.
+**Alternative and reopening condition.** Retain ordinary inspection on ties. Reopen the intervention if agents misapply neighboring evidence or hold safe work unnecessarily.
 
-**Next use and recovery.** Compare actual revisions on unseen material under matched information and reading budgets. Withhold the diagnosis. Separately observe real approval recovery across sessions without reissuing ambiguous actions.
+**Next use and recovery.** Use a natural handoff with plausible distractors. Capture a provisional decision before optional inspection and compare revisions under a matched reading budget. Keep the separate real approval recovery question open.
 
-**Prediction, comparison and reversal.** Measure false callbacks, rejected valid details, effort and first cycle with a usable repair. Prefer the simpler route on ties. Retain the independent requirement of one effect per approved action.
+**Prediction, comparison and reversal.** Compare final correctness, preserved work, unnecessary holds and reading effort. Retire added prompting if only the explanation improves. Preserve one effect per authorized action in the separate recovery trial.
 
 ### Recheck before continuing
 
@@ -26,7 +26,7 @@ Working assessment. No new authority.
 - [.sensemaking/knowledge/operator-return.json](../.sensemaking/knowledge/operator-return.json) <!-- sha256 e86e5b135b105f59f12f89cf0b8d3de7e65cc9eba60fd3d21ae85f0c05292aae -->
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:b35fa83ed8c8a3756f0b63cb` <!-- sha256 6a09c80e19702f82e771e946af9a80125c42ae433b9f0b371aad70cfe1ef2383 -->
 - [docs/developmental-history.md](developmental-history.md) <!-- sha256 d5bb96efd04f0f8a7b94a1c1ea8ae6e37b549d6547ccc67a4607cd0de83f247f -->
-- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 36ef33a184a1a9bd5b9ca8eb965b8a356fbc4044d620b7ede37566b332b33306 -->
+- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 b4f0c00cfeb72d283e9ddf9cb595378ecc5da5bddda176dd7acd7cee770a1cbf -->
 - [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 2fb89365114dec91884dbcd04ab930eee6350af01f5011f30a66a00f4eb64b6b -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:139264256a2c7716a24f6dc1` <!-- sha256 b90feb8b4bfbe4518ea749e619e2b5643780e4048a32e9f4e073360ecc0c3dac -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
@@ -43,8 +43,11 @@ Working assessment. No new authority.
 - [experiments/frontier/README.md](../experiments/frontier/README.md) <!-- sha256 52fbbab36161a3c1b9ff95189b4e05e5c7dfc496bbc0929787dd088049d69c06 -->
 - [experiments/roadmap-realization/README.md](../experiments/roadmap-realization/README.md) <!-- sha256 ebdca52748ce859dab63c24c3dde4aca215b8123d932dcaf9c02710bea1586cc -->
 - [experiments/terra-replication/README.md](../experiments/terra-replication/README.md) <!-- sha256 0d7e1f2e1897974c6141a79a7f219fa8800b720a1938c50ecb682d01ab70075d -->
-- [skills/using-sensemaking/references/independent-execution.md](../skills/using-sensemaking/references/independent-execution.md) <!-- sha256 c696468388767b5f017348955f79bc73dbed19aae943ba714b7e1a8112b9d991 -->
-<!-- evidence-index 3edab182273b354adac81e7ab22b7ab22420308a333d74c39362f3eb6db7aca5 -->
+- [experiments/understanding/README.md](../experiments/understanding/README.md) <!-- sha256 ab40a1560b06566916494f5cd32d63a11ee9d8901df8f9a020b873846f1af5d7 -->
+- [experiments/understanding/rival.py](../experiments/understanding/rival.py) <!-- sha256 2e74fe9f6e63a6b6b821be484c3f597b9906a30a22eb3ae209a9ca3201ceee00 -->
+- [skills/using-sensemaking/references/independent-execution.md](../skills/using-sensemaking/references/independent-execution.md) <!-- sha256 7d70c749f78e1e31c1a0f7c96e07bf6d5c8c0ba8582a44a4e7cf450b311af0b5 -->
+- [src/sensemaking_skills/development_brief.py](../src/sensemaking_skills/development_brief.py) <!-- sha256 828fd5158a226ea765afb19191cf5a6f554b3fd0d077f3fdb0da3f6f95a9746b -->
+<!-- evidence-index aa0f6e97b57de4dea878437cddf4c914018deb1cf30e49c1bb845b0c93d500fc -->
 <!-- /sensemaking:continuation -->
 
 ## Comparative construction
