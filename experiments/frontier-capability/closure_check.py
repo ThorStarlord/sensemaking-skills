@@ -2,7 +2,6 @@
 
 import argparse
 import unittest
-from pathlib import Path
 from unittest.mock import patch
 
 import click
@@ -92,8 +91,6 @@ class CallerTest(unittest.TestCase):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("workspace", type=Path)
-    parser.add_argument("campaign")
-    parser.add_argument("--key")
-    args = parser.parse_args()
-    print(preflight(args.workspace, args.campaign, args.key))
+    parser.parse_args()
+    # Campaign inspection can perform recovery writes. Only run disposable fixtures.
+    unittest.main(argv=[__file__])

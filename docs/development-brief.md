@@ -33,13 +33,13 @@ Working assessment. No new authority.
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 9b19af9a7fac7284f9abac745fe8ecddcf4c584fb7fb921baab18820f1bda2e0 -->
 - [experiments/currentness/README.md](../experiments/currentness/README.md) <!-- sha256 db9cc3c4e4de0b9d6e7a000b499eccb255bfd84651266837556982a9e62d98cf -->
-- [experiments/currentness/compare_approval.py](../experiments/currentness/compare_approval.py) <!-- sha256 0ab16957128e7339b754d55ee8141d9ce672391d7c2650b5220bdb22c14436c8 -->
+- [experiments/currentness/compare_approval.py](../experiments/currentness/compare_approval.py) <!-- sha256 b71631999da1d5a3cca24ebd25d499264e345e1b62528c997175e0d6d8fe07da -->
 - [experiments/frontier-capability/README.md](../experiments/frontier-capability/README.md) <!-- sha256 1fed989d6b4b2eb89e63c922a711e05115ab1c54276476ed1aab67c2fa3f9e16 -->
 - [experiments/frontier-capability/process_return.py](../experiments/frontier-capability/process_return.py) <!-- sha256 e08600c389b7333e35d0b1e41a76a8fbb2335ee93599af47237182d767f72fc8 -->
-- [experiments/roadmap-p0/README.md](../experiments/roadmap-p0/README.md) <!-- sha256 0c2047cad661deded279808e37bf64b8539b8ad4c713fe63bbea9cc641e50d77 -->
+- [experiments/roadmap-p0/README.md](../experiments/roadmap-p0/README.md) <!-- sha256 d595a8b65fb894800ee3fa34f9ec7978e6d1d32e8f13596384cd82909b9893a3 -->
 - [experiments/roadmap-p0/protocol.md](../experiments/roadmap-p0/protocol.md) <!-- sha256 d8ee1b78069755979710c64b7cc7eb21f30f8a021081ec1c7046e36b4d0eb56d -->
-- [tests/test_roadmap_recovery.py](../tests/test_roadmap_recovery.py) <!-- sha256 85cab9b144ef869a6f847a600738664302a5b833b429c8fb9fcbe7c2517868f5 -->
-<!-- evidence-index a39cfcffd490fe16b6fe62371ebcd29c3b5071c8dc7b9d2ff6e04c44e8a0b3cf -->
+- [tests/test_roadmap_recovery.py](../tests/test_roadmap_recovery.py) <!-- sha256 c3a6c33021ef03c2a4c467fa46991829ba5a3b50bdd5f588263e88bfa7732cb6 -->
+<!-- evidence-index a08d18077ae46ed3842e34967bff37ec8ae3d1d497d77ed0f99f9192527e4d47 -->
 <!-- /sensemaking:continuation -->
 
 ## Comparative construction

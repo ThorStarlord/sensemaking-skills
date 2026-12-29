@@ -55,6 +55,16 @@ def inspect(queue, destination, action, transition_id, principal=None, ack=None)
                 action_authorized=False,
                 semantic_truth_established=False,
             )
+            if (
+                receipt is None
+                and principal is not None
+                and request.get("authority") != principal
+            ):
+                return {
+                    "status": "conflict",
+                    "changed": ["principal"],
+                    "action_authorized": False,
+                }
             if ack is not None:
                 if (
                     canonical(ack) != canonical(expected)
@@ -64,14 +74,16 @@ def inspect(queue, destination, action, transition_id, principal=None, ack=None)
                         "status": "acknowledgment conflict",
                         "action_authorized": False,
                     }
-                if receipt is None:
+                if receipt is None and saved is None:
                     return {
                         "status": "acknowledged action missing at destination",
                         "next": "Check destination identity and recovery history with issuer",
                         "action_authorized": False,
                     }
             if receipt is None:
-                return {"status": "unbound transition" if saved else "unconfirmed"}
+                if saved is not None:
+                    return {"status": "unbound transition", "action_authorized": False}
+                return {"status": "unconfirmed"}
             original, result = map(json.loads, receipt)
             changed = {
                 key
