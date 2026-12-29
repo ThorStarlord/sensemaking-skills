@@ -1,0 +1,15 @@
+--- a/tool.py
++++ b/tool.py
+@@ -51 +51 @@
+-    n.add_argument('book'); n.add_argument('chapter'); n.add_argument('text'); n.add_argument('--state', default='revision_notes.json'); n.add_argument('--anchor', help='exact passage to track within the chapter')
++    n.add_argument('book'); n.add_argument('chapter'); n.add_argument('text'); n.add_argument('--also', action='append', default=[], metavar='CHAPTER', help='link another chapter (repeatable)'); n.add_argument('--state', default='revision_notes.json'); n.add_argument('--anchor', help='exact passage to track within the chapter')
+@@ -72,0 +73,3 @@
++        if len(set(args.also)) != len(args.also) or args.chapter in args.also: raise ValueError('linked chapters must be distinct')
++        for ch in args.also:
++            if ch not in book: raise ValueError('chapter not found: ' + ch)
+@@ -76,0 +80 @@
++        if args.also: note['linked_hashes'] = {ch: digest(book[ch]) for ch in args.also}
+@@ -88,0 +93,3 @@
++            for linked, captured in x.get('linked_hashes', {}).items():
++                status = 'chapter missing' if linked not in book else 'text changed since note' if digest(book[linked]) != captured else 'same chapter text'
++                print(f'  linked {linked}: {status}')

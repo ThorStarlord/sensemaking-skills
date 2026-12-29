@@ -18,12 +18,19 @@ When the future is open, let every responsible specialist originate or challenge
 | 3 Adequacy | `product-design-adequacy-assessment` | `developmental_state` dimension `adequacy` consuming the active design |
 | 4 Product Architecture | `product-architecture-alignment-review` | active `forward_stage` `product-architecture` |
 | 4 Alignment | `product-architecture-alignment-review` | `developmental_state` dimension `architecture` consuming the active architecture |
-| 5 Development Roadmap | `development-strategy-review` | active `forward_stage` `development-roadmap` |
+| 5 Development Roadmap | [Forward authoring](forward-stage5-roadmap-authoring.md) under `using-sensemaking` with independent strategy review | active `forward_stage` `development-roadmap` |
 
 `strategic-repository-analysis` and `strategic-repository-reconciliation` may
 supply reviewed strategic inputs, but they do not replace the stage owners or
 the typed stage records. A responsible Skill can produce a stage but cannot be
 the sole reviewer of its Forward output.
+
+## Independent execution within the selected stages
+
+For open-ended development, follow the [independent execution procedure](independent-execution.md).
+At each stage in use, do the indicated work when it could change the choice.
+Pass its consequence forward in the existing record or read-only answer.
+Do not add stages for coverage. Preserve historical producer IDs.
 
 ## Causal contract
 

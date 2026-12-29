@@ -1,0 +1,3 @@
+I revised the opening of chapter 5 in continuation.md, keeping the two birds distinct and placing the notched bird by the window. The shift makes sense as a new experiment: in chapter 3 Tomas changes a wing to shape a shadow and holds the bird until the light moves; in chapter 5 he tests whether a different wing can move after he releases it. The added juxtaposition suggests that connection without claiming he has abandoned the branch.
+
+The alternative also distinguishes the birds, but leaves the reason for the new interest implicit. The revision retains its concrete staging and the original’s uncut second bird, removes the potentially misleading “again,” and increments chapter 5’s expression revision from 2 to 3. The remaining test and ending are unchanged.

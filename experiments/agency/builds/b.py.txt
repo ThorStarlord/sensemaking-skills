@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Offline chapter comparison and revision notebook; run --help."""
+import argparse, difflib, hashlib, json, os, re, sys, tempfile
+from pathlib import Path
+
+START = re.compile(r'^<!-- auteur:chapter\s+id=([^\s>]+)(?:\s+[^>]*)? -->\s*$')
+END = re.compile(r'^<!-- auteur:end-chapter\s+id=([^\s>]+)\s*-->\s*$')
+
+def read_book(path):
+    lines = Path(path).read_text(encoding='utf-8').splitlines(keepends=True)
+    chapters, current, body = {}, None, []
+    for n, line in enumerate(lines, 1):
+        a, b = START.match(line.rstrip('\r\n')), END.match(line.rstrip('\r\n'))
+        if a:
+            if current is not None: raise ValueError(f'{path}:{n}: nested chapter')
+            current = a.group(1)
+            if current in chapters: raise ValueError(f'{path}:{n}: duplicate chapter {current}')
+            body = []
+        elif b:
+            if current != b.group(1): raise ValueError(f'{path}:{n}: unmatched end marker')
+            chapters[current] = ''.join(body)
+            current = None
+        elif current is not None: body.append(line)
+    if current is not None: raise ValueError(f'{path}: unclosed chapter {current}')
+    if not chapters: raise ValueError(f'{path}: no chapter markers found')
+    return chapters
+
+def digest(text): return hashlib.sha256(text.encode('utf-8')).hexdigest()
+def load(path):
+    if not Path(path).exists(): return {'version': 1, 'notes': []}
+    data = json.loads(Path(path).read_text(encoding='utf-8'))
+    if data.get('version') != 1 or not isinstance(data.get('notes'), list): raise ValueError('unsupported notebook format')
+    return data
+
+def save(path, data):
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix='.revision-', dir=str(target.parent))
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as f: json.dump(data, f, ensure_ascii=False, indent=2); f.write('\n')
+        os.replace(tmp, target)
+    finally:
+        if os.path.exists(tmp): os.unlink(tmp)
+
+def main():
+    p = argparse.ArgumentParser(description='Compare marked chapters and keep revision notes across sessions.')
+    sub = p.add_subparsers(dest='cmd', required=True)
+    c = sub.add_parser('compare', help='show chapter changes and paragraph-level diff')
+    c.add_argument('old'); c.add_argument('new'); c.add_argument('--chapter', help='show diff for one chapter only'); c.add_argument('--summary', action='store_true')
+    n = sub.add_parser('note', help='attach an open note to the current chapter text')
+    n.add_argument('book'); n.add_argument('chapter'); n.add_argument('text'); n.add_argument('--state', default='revision_notes.json')
+    b = sub.add_parser('board', help='show notes and whether chapter text has changed since capture')
+    b.add_argument('book'); b.add_argument('--state', default='revision_notes.json'); b.add_argument('--all', action='store_true', help='include resolved notes')
+    d = sub.add_parser('resolve', help='mark a note resolved'); d.add_argument('id', type=int); d.add_argument('--state', default='revision_notes.json')
+    args = p.parse_args()
+    if args.cmd == 'compare':
+        old, new = read_book(args.old), read_book(args.new)
+        ids = list(old) + [x for x in new if x not in old]
+        if args.chapter:
+            if args.chapter not in ids: raise ValueError('chapter not found: ' + args.chapter)
+            ids = [args.chapter]
+        for ch in ids:
+            status = 'added' if ch not in old else 'removed' if ch not in new else 'changed' if old[ch] != new[ch] else 'unchanged'
+            print(f'{ch}: {status}')
+            if status == 'changed' and not args.summary:
+                diff = difflib.unified_diff(old[ch].splitlines(), new[ch].splitlines(), fromfile=args.old, tofile=args.new, lineterm='', n=1)
+                print('\n'.join(diff))
+        print('Note: markers, metadata, separators, and text outside chapters are not compared.')
+    elif args.cmd == 'note':
+        book = read_book(args.book)
+        if args.chapter not in book: raise ValueError('chapter not found: ' + args.chapter)
+        if not args.text.strip(): raise ValueError('note cannot be empty')
+        data = load(args.state); ident = max((x['id'] for x in data['notes']), default=0) + 1
+        data['notes'].append({'id': ident, 'chapter': args.chapter, 'text': args.text, 'captured_hash': digest(book[args.chapter]), 'status': 'open'})
+        save(args.state, data); print(f'Saved note {ident} for {args.chapter}.')
+    elif args.cmd == 'board':
+        book, data = read_book(args.book), load(args.state)
+        for x in data['notes']:
+            if x['status'] != 'open' and not args.all: continue
+            ch = x['chapter']; freshness = 'chapter missing' if ch not in book else 'text changed since note' if digest(book[ch]) != x['captured_hash'] else 'same chapter text'
+            print(f"{x['id']} [{x['status']}; {freshness}] {ch}: {x['text']}")
+        if not any(x['status'] == 'open' or args.all for x in data['notes']): print('No notes to show.')
+    else:
+        data = load(args.state)
+        match = next((x for x in data['notes'] if x['id'] == args.id), None)
+        if not match: raise ValueError(f'note {args.id} not found')
+        match['status'] = 'resolved'; save(args.state, data); print(f'Resolved note {args.id}.')
+
+if __name__ == '__main__':
+    try: main()
+    except (ValueError, OSError, json.JSONDecodeError, KeyError) as e:
+        print(f'Error: {e}', file=sys.stderr); sys.exit(1)

@@ -1,0 +1,5 @@
+# Cross-chapter continuity notes
+
+Recommendation: keep v002's explicit distinction between the notched bird and the uncut bird, but check whether its explanation can be made less retrospective. Chapter 03 has Tomas study the notch and branch; chapter 05 of v001 introduces an uncut bird without explicitly distinguishing it. V002 adds that distinction and says the earlier bird met the branch. This clarifies continuity, though it also explains a connection the earlier scene already dramatizes. Compare both passages before trimming.
+
+Capture a concern across chapters with `python3 tool.py note book_v001.md chapter_03 'Check bird continuity' --also chapter_05 --state notes.json`; repeat `--also` for further chapters. `python3 tool.py board book_v002.md --state notes.json` reports each linked chapter's change since capture. Existing notes and anchors still work. The exercised notebook `exercise_cross.json` shows chapter 03 unchanged and chapter 05 changed; resolving a note and `--all` also work. Invalid linked IDs are rejected. A changed chapter is a review cue, not evidence that the concern is fixed; links track whole chapter text, not passage-level movement.

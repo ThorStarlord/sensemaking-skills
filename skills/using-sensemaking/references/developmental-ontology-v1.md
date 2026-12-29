@@ -65,6 +65,24 @@ For example, a reader can detect changed evidence yet still resume obsolete
 work. Distinguishing detection from judgment opens a new move. Only a
 returning developer's actual choice tests the effect on judgment.
 
+Read a frontier along the dimensions that change a decision. **Understanding**
+concerns what can be explained or predicted. **Practical reach** concerns
+what the beneficiary can do. **Independence** concerns who must supply the
+critical distinction. **Continuity** concerns what survives a change of
+actor, time or representation. **Cost** concerns attention, effort and
+avoidable intervention. Progress on one dimension can harm another.
+Keep the prior conditions attached to each claim. A more expensive search
+can improve recall while making ordinary work harder.
+
+Recognize intellectual operations by what they contribute. Discovery finds
+an unassigned problem. Formulation turns it into a decidable question.
+Causal reasoning distinguishes mechanisms by their predictions. Generation
+opens a materially different option. Experiment design makes a difference
+observable. Construction realizes it. Adaptation revises a commitment.
+Cumulative reasoning uses or overturns prior work to reach further.
+Metacognition corrects the procedure that shaped the decision. These are
+overlapping abilities, never grades earned by naming them.
+
 ## 3. Knowledge Lifecycle Semantics (`docs/developmental-knowledge.md`)
 
 Causal lessons in `docs/developmental-knowledge.md` carry explicit lifecycle standing separate from Git history:

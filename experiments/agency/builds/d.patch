@@ -1,0 +1,19 @@
+--- a/tool.py
++++ b/tool.py
+@@ -51 +51 @@
+-    n.add_argument('book'); n.add_argument('chapter'); n.add_argument('text'); n.add_argument('--state', default='revision_notes.json')
++    n.add_argument('book'); n.add_argument('chapter'); n.add_argument('text'); n.add_argument('--state', default='revision_notes.json'); n.add_argument('--anchor', help='exact passage to track within the chapter')
+@@ -72,0 +73 @@
++        if args.anchor is not None and (not args.anchor.strip() or book[args.chapter].count(args.anchor) != 1): raise ValueError('anchor must occur exactly once in the chapter')
+@@ -74 +75,3 @@
+-        data['notes'].append({'id': ident, 'chapter': args.chapter, 'text': args.text, 'captured_hash': digest(book[args.chapter]), 'status': 'open'})
++        note = {'id': ident, 'chapter': args.chapter, 'text': args.text, 'captured_hash': digest(book[args.chapter]), 'status': 'open'}
++        if args.anchor is not None: note['anchor'] = args.anchor
++        data['notes'].append(note)
+@@ -81 +84,5 @@
+-            print(f"{x['id']} [{x['status']}; {freshness}] {ch}: {x['text']}")
++            anchor_status = ''
++            if 'anchor' in x and ch in book:
++                count = book[ch].count(x['anchor'])
++                anchor_status = '; anchor missing' if count == 0 else '; anchor present' if count == 1 else f'; anchor occurs {count} times'
++            print(f"{x['id']} [{x['status']}; {freshness}{anchor_status}] {ch}: {x['text']}")
