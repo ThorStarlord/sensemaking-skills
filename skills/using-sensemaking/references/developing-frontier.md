@@ -35,6 +35,7 @@ inherited roadmap when its premise no longer holds.
 Ask what must change for the beneficiary to progress and which uncertainty or
 opportunity could change the action. Select the work that would make that
 difference. Compose operations and revisit them as evidence warrants.
+When two records disagree or look stale, reconstruct and reconceive first.
 
 * **Reconstruct and diagnose.** Trace the earlier bet, result and current
   question. Follow a claimed mechanism from its producer to its effect. Compare
