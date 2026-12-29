@@ -1,0 +1,120 @@
+diff --git a/ROAD.md b/ROAD.md
+index 748f4fd..412f877 100644
+--- a/ROAD.md
++++ b/ROAD.md
+@@ -9 +9,5 @@ My first choice advances GDA-015 by changing the recovery question. The [later a
+-From experiments/currentness run `PYTHONPATH=../../src python check_comparison.py`. The local comparison uses producer.py's approval queue and Register Store, given an independently retained transition ID. It reports field names without printing request contents. Keep the original effect intact on disagreement and recover the approved request from the issuer. Missing evidence warrants investigation. Even matching fields cannot establish who authorized the event. Separate reads can race. This diagnostic never authorizes retries.
++**Successor revision.** Keep investigation first, withdraw the inherited transition-only match. I expected a changed principal to expose a gap and ordinary SQLite inspection to distinguish an unexecuted action. In a temporary database I issued A2 with A1's exact payload after losing A1's acknowledgment. The old comparison said observed for A2 while the actions table contained only A1. On an empty destination the [Store constructor](experiments/currentness/a/resume.py) initialized 16,384 bytes during inspection. This compromises a read-only handoff even if every projected record aligns. The key question became which action owns the effect.
++
++The [revised comparison](experiments/currentness/compare_approval.py) uses SQLite read-only mode on both files and one destination snapshot for register and action receipt. Run `python experiments/currentness/check_comparison.py` from the root. A2 now returns unbound transition, Bob on A1 flags principal, Ana on A1 observes the receipt and changed reason conflicts. The empty file remained empty. A different original transition reference now conflicts with a known receipt, displacing the old unconfirmed expectation. The [restart control](experiments/currentness/restart_trial.py) still accepts a mistaken reissue under two fresh IDs as a third effect. This comparison cannot prevent that mistake.
++
++For existing offline study databases, from experiments/currentness use `PYTHONPATH=../../src python compare_approval.py QUEUE DESTINATION ACTION ORIGINAL_TRANSITION --principal NAME`. Supply the reference and claimed principal independently. Missing or conflicting records warrant issuer review before acting. An observed result compares historical fields only. It cannot authenticate the principal, verify mutable evidence today, or authorize dispatch. The queue can change between reads. Keep this schema-specific experiment outside the canonical handoff.
+@@ -17 +21 @@ From experiments/currentness run `PYTHONPATH=../../src python check_comparison.p
+-Reserve a changed principal with a reused transition reference for the next independent exercise. If the diagnostic misleads, withdraw its match indication. If both paths fail despite sufficient evidence, revise the handoff experience. If evidence itself is missing, revisit architecture. Test inherited reasoning separately with tooling held equal.
++Reserve a restore from an older destination backup while the issuer retains newer acknowledgments. Ask operators to recover outstanding work without disclosing the fault. Both arms get the same raw action rows as well as the register. A correct hold requires identifying which history is missing and where to seek it. A successful control with a genuine pending action guards against blanket refusal. If the diagnostic misleads, withdraw its match indication. If both paths fail despite sufficient evidence, revise the handoff experience. If evidence itself is missing, revisit architecture. Test inherited reasoning separately with tooling held equal.
+diff --git a/experiments/currentness/check_comparison.py b/experiments/currentness/check_comparison.py
+index 8b3ca46..36e9cf2 100644
+--- a/experiments/currentness/check_comparison.py
++++ b/experiments/currentness/check_comparison.py
+@@ -32 +32,9 @@ with TemporaryDirectory() as tmp:
+-    assert inspect(queue,dest,"A1","TR-002")["status"]=="unconfirmed"
++    assert inspect(queue, dest, "A1", "TR-002")["status"] == "conflict"
++    assert inspect(queue, dest, "A1", "TR-001", "Bob")["changed"] == ["principal"]
++    assert inspect(queue, dest, "A1", "TR-001", "Ana")["status"] == "observed"
++    blank = root / "empty"
++    blank.touch()
++    assert inspect(queue, blank, "A1", "TR-001")["status"] == "unknown destination"
++    assert blank.read_bytes() == b""
++    assert inspect(queue, root / "missing", "A1", "TR-001")["status"] == "unknown destination"
++    assert not (root / "missing").exists()
+@@ -38,0 +47,5 @@ with TemporaryDirectory() as tmp:
++        issue(queue, "A2", **payload)
++        before = queue.read_bytes(), dest.read_bytes()
++        assert inspect(queue, dest, "A2", "TR-001")["status"] == "unbound transition"
++        assert before == (queue.read_bytes(), dest.read_bytes())
++        print("A2 has no matching action receipt. Both files unchanged.")
+diff --git a/experiments/currentness/compare_approval.py b/experiments/currentness/compare_approval.py
+index 272edeb..b80254f 100644
+--- a/experiments/currentness/compare_approval.py
++++ b/experiments/currentness/compare_approval.py
+@@ -12 +12 @@ from pathlib import Path
+-from producer import Store
++from a.resume import canonical, validate_register
+@@ -15,4 +15,14 @@ from producer import Store
+-def inspect(queue, destination, action, transition_id):
+-    with closing(sqlite3.connect(Path(queue).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+-        row = db.execute("SELECT request FROM approvals WHERE action=?", (action,)).fetchone()
+-    if row is None:
++def reader(path):
++    return closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True))
++
++
++def inspect(queue, destination, action, transition_id, principal=None):
++    try:
++        with reader(queue) as db:
++            row = db.execute("SELECT request FROM approvals WHERE action=?", (action,)).fetchone()
++        if row is None:
++            return {"status": "unknown approval"}
++        request = json.loads(row[0])
++        request.setdefault("successor_links", [])
++        request.setdefault("evidence_and_limits", None)
++    except (sqlite3.Error, ValueError, AttributeError, TypeError):
+@@ -20,2 +30,35 @@ def inspect(queue, destination, action, transition_id):
+-    request = json.loads(row[0])
+-    if not Path(destination).is_file():
++
++    try:
++        with reader(destination) as db:
++            db.execute("BEGIN")
++            receipt = db.execute(
++                "SELECT request, result FROM actions WHERE action_id=?", (action,)
++            ).fetchone()
++            register = db.execute("SELECT body FROM register WHERE singleton=1").fetchone()
++            if not register:
++                return {"status": "unknown destination"}
++            transitions = validate_register(json.loads(register[0]))["transitions"]
++            saved = next((t for t in transitions if t["id"] == transition_id), None)
++            if receipt is None:
++                return {"status": "unbound transition" if saved else "unconfirmed"}
++            original, result = map(json.loads, receipt)
++            changed = {
++                key for key in original.keys() | request.keys()
++                if key not in original or key not in request
++                or canonical(original[key]) != canonical(request[key])
++            }
++            if principal is not None and principal != original["authority"]:
++                changed.add("principal")
++            if result["action_id"] != action:
++                changed.add("action_id")
++            if transition_id != original["transition_id"] or transition_id != result["transition_id"]:
++                changed.add("transition_id")
++            if saved is None:
++                changed.add("missing_transition")
++            else:
++                for field in ("responsibility_id", "expected_state", "resulting_state",
++                              "authority", "reason", "evidence", "successor_links"):
++                    key = "prior_state" if field == "expected_state" else field
++                    if saved[key] != original[field]:
++                        changed.add(field)
++    except (sqlite3.Error, ValueError, KeyError, AttributeError, TypeError):
+@@ -23,9 +65,0 @@ def inspect(queue, destination, action, transition_id):
+-    transitions = Store(Path(destination)).read()["transitions"]
+-    saved = next((t for t in transitions if t["id"] == transition_id), None)
+-    if saved is None:
+-        return {"status": "unconfirmed"}
+-    differences = sorted(
+-        key for key in request if key in saved and saved[key] != request[key]
+-    )
+-    if request.get("transition_id") != transition_id:
+-        differences.append("transition_id")
+@@ -33 +67 @@ def inspect(queue, destination, action, transition_id):
+-        "status": "conflict" if differences else "observed",
++        "status": "conflict" if changed else "observed",
+@@ -35,2 +69,3 @@ def inspect(queue, destination, action, transition_id):
+-        "changed": differences,
+-        "unchecked": sorted(set(request) - set(saved) - {"transition_id"}),
++        "changed": sorted(changed),
++        "principal_checked": principal is not None,
++        "action_authorized": False,
+@@ -43,0 +79 @@ if __name__ == "__main__":
++    parser.add_argument("--principal")

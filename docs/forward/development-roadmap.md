@@ -18,14 +18,26 @@ the rendering does not include its own enclosing commit ID.
 
 ### sensemaking-development-roadmap
 
-- Record: `stage:139264256a2c7716a24f6dc1`
+- Record: `stage:5278eb5f9b1b2546cd31d154`
 - Forward stage: development-roadmap; standing: **active**
-- Statement: Keep ordinary inspection available after the GDA-006 tie. Test cumulative agency (GDA-015) on independent recovery decisions across changed receipt identities and lost acknowledgments. Preserve the separate GDA-012 author gate.
-- Effect: Retire the completed operator comparison. Move the unresolved choice to recovery at the actual effect boundary.
+- Statement: Develop a partner that helps a successor complete the intended work after interruption. Test GDA-015 on Sensemaking campaign decisions before extending to external approvals. Preserve GDA-012 as a separate human author decision.
+- Effect: Move GDA-015 from repeating receipt examples to preserving a specific authorized decision across a natural handoff. Keep ordinary inspection available.
 - Claim ceiling: Delegated v1.1 sequencing plan only; does not establish longitudinal superiority of Future B over Future A, GDA-015 cumulative agency fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.
-- Previous state: stage:b47d321ba2b880e57be629c6
+- Previous state: stage:139264256a2c7716a24f6dc1
 - Consumes: stage:11c85485d166897a789baeb2, devstate:90594237f99898a15f9fd088
 - Pinned sources:
+  - `.sensemaking/evidence/roadmap-p0.md` line 3, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — Nine development sessions produced three independent trajectories. A fresh Python process reused TR-AUTO-0001 after an injected interruption and recorded a different terminal outcome when the warning was deliberately ignored.
+  - `.sensemaking/evidence/roadmap-p0.md` line 4, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — An offline approval check mistook another action's transition for success. Checking the action receipt separated them. After restore, only an independently saved acknowledgment distinguished missing evidence from pending work in this fixture.
+  - `.sensemaking/evidence/roadmap-p0.md` line 5, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — A local draft deposit could preserve the wrong version under a stable identifier. An independently supplied digest caught the substitution. Ordinary checksum inspection also worked.
+  - `.sensemaking/evidence/roadmap-p0.md` line 6, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — These internal tests motivate a natural handoff on Sensemaking itself. They establish neither the original authorization nor external recovery, human preference or an incremental advantage from extra instructions.
   - `.sensemaking/evidence/operator-decisions.md` line 3, immutable file at target revision
     (SHA-256: `c633828d4584e05cc84d501ac08db938754e245dc98034f250d80ccac821a964`)
     — Five fresh agent operators including the original SDK control each issued just one correct continuation query after a late peer change. The destination effects were simulated.
@@ -67,26 +79,26 @@ the rendering does not include its own enclosing commit ID.
 
 **Horizon 1 - immediate core**
 
-- Outcome: Separate duplicate retries from genuinely independent work when transport identity changes.
+- Outcome: A returning maintainer can preserve a valid result, resume a pending decision and challenge a changed one.
 - Steps:
-  1. Select a reversible external workflow and observe which identifier survives retries and which component owns the effect. Give both successors the same traces without a solution hint.
-  2. Exercise a lost acknowledgement, a reissued receipt and a distinct intended effect. Compare duplicates, omissions and interventions against ordinary practice.
-- How it builds toward completion: Evidence that inherited reasoning changes safe outcomes beyond the common task description.
+  1. Use the next real interrupted Sensemaking campaign handoff. Before retry, compare the intended decision, its authorization and the observed effect. Preserve the original and hold when any link is unknown.
+  2. Give independent successors the same read-only traces including an unrelated successful action. Capture their provisional choices, final recoveries, wrongful holds and reading effort with ordinary inspection versus optional assistance.
+- How it builds toward completion: An evidence-based choice between ordinary inspection and assisted recovery.
 
 **Horizon 2 - empirical adequacy and user validation**
 
-- Outcome: Synthesize v1.1 external-trial evidence into a clear product-direction decision for v1.1/v2.0, fixing only mechanisms that unblock observed longitudinal failures.
+- Outcome: A successor can carry the distinction to a different approval destination and develop a new capability from the recovered work.
 - Steps:
-  1. Retain the lighter path for ties. Isolate an individual variant failure or redesign a shared failure before replicating.
-  2. Replicate any advantage on a second workflow with independent operators and measured maintenance cost before generalizing.
+  1. Observe which issuer identity survives a lost acknowledgment, changed receipt, withdrawal and independent repeat at a reversible destination. Count duplicates and omissions.
+  2. Have a fresh developer build on the recovered result. Compare useful downstream work and maintenance cost against ordinary practice before generalizing.
 - How it builds toward completion: Evidence-grounded v1.1 release and owner-ratified v2.0 direction.
 
 **Completion horizon - a genuinely complete, usable product**
 
 - Outcome: Owner-authorized v1.1 release validating Sensemaking's post-1.0 product identity on real multi-cycle external software development.
 - Steps:
-  1. Close or advance GDA-006, HIST-001, and GDA-015 based on actual external multi-cycle outcomes.
-  2. Cut and tag owner-authorized v1.1.0 with synchronized release contract and changelog.
+  1. Assess sustained external use, including what successors created beyond recovery. Keep author preference independent.
+  2. Seek separate release authorization only after validating product value, compatibility and adoption.
 - How it builds toward completion: Complete v1.1 post-GA milestone.
 
 ### Trajectories to completion compared
@@ -94,15 +106,15 @@ the rendering does not include its own enclosing commit ID.
 **Selected: adaptive-partner-under-matched-comparison**
 
 - Steps:
-  1. Select a reversible external workflow and observe which identifier survives retries and which component owns the effect. Give both successors the same traces without a solution hint.
-  2. Exercise a lost acknowledgement, a reissued receipt and a distinct intended effect. Compare duplicates, omissions and interventions against ordinary practice.
-- Fit with owner intent: Investigate cumulative agency without forcing extra procedure on a tied task.
-- Fit with the Product Definition: Locate the operating boundary before increasing depth.
-- Verified codebase prerequisites and risks: A reversible target, traceable logical work identity and equivalent failure observations.
-- Why it wins: A changed receipt can expose a weakness the fixed-key local demonstration cannot detect.
-- Throwaway-adapter / hard-gains risk: A restore gate costs more maintenance and can overblock genuine progress.
-- What gets harder in Horizons 2-3 if taken now: Committing a workflow before measuring operator burden could make a simpler path expensive to recover.
-- Condition that forces pivoting to the foundational refactor: Retain ordinary practice on equal safety and effort. Reopen the destination design if both paths duplicate or omit work.
+  1. Use the next real interrupted Sensemaking campaign handoff. Before retry, compare the intended decision, its authorization and the observed effect. Preserve the original and hold when any link is unknown.
+  2. Give independent successors the same read-only traces including an unrelated successful action. Capture their provisional choices, final recoveries, wrongful holds and reading effort with ordinary inspection versus optional assistance.
+- Fit with owner intent: Exercise cumulative development on the product itself without claiming external transfer.
+- Fit with the Product Definition: A returning developer must distinguish prepared evidence from an action actually performed.
+- Verified codebase prerequisites and risks: An authorized, reversible campaign with a retained original decision and independent effect observation.
+- Why it wins: Holding everything avoids duplicates but can suppress distinct work. A matching receipt alone can hide changed intent.
+- Throwaway-adapter / hard-gains risk: Each workflow-specific receipt reader needs maintenance.
+- What gets harder in Horizons 2-3 if taken now: An assumed identity format could prevent use with independent issuers.
+- Condition that forces pivoting to the foundational refactor: Stop automated action. Repair the first missing link at its producer. Prefer ordinary inspection on equivalent safety and effort.
 
 **Not selected: future-a-zero-friction-kernel-immediately**
 
@@ -387,16 +399,28 @@ No indexed findings or reviews consume this active record.
 
 ### development-path-cold-start-third-repository
 
-- Record: `stage:35d9fceb46f8394024cd2e69`
+- Record: `stage:89d4d2d925e84a15d7225564`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Before more Auteur features, give a fresh agent with no Sensemaking history only the installed Skills and CLI, and have it run Stage 1-5 plus one Adaptive selection on a third, unfamiliar repository.
 - Effect: Tests whether the product works without the author's tacit knowledge, removing a hidden prerequisite of every validation so far.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:c34c419fa33c132cec8f9ff7
-- Alternative to: stage:139264256a2c7716a24f6dc1
+- Previous state: stage:35d9fceb46f8394024cd2e69
+- Alternative to: stage:5278eb5f9b1b2546cd31d154
 - Reconsider when: When familiarity with both projects obscures whether a successor can work independently.
-- Consumes: stage:139264256a2c7716a24f6dc1, stage:11c85485d166897a789baeb2
+- Consumes: stage:5278eb5f9b1b2546cd31d154, stage:11c85485d166897a789baeb2
 - Pinned sources:
+  - `.sensemaking/evidence/roadmap-p0.md` line 3, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — Nine development sessions produced three independent trajectories. A fresh Python process reused TR-AUTO-0001 after an injected interruption and recorded a different terminal outcome when the warning was deliberately ignored.
+  - `.sensemaking/evidence/roadmap-p0.md` line 4, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — An offline approval check mistook another action's transition for success. Checking the action receipt separated them. After restore, only an independently saved acknowledgment distinguished missing evidence from pending work in this fixture.
+  - `.sensemaking/evidence/roadmap-p0.md` line 5, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — A local draft deposit could preserve the wrong version under a stable identifier. An independently supplied digest caught the substitution. Ordinary checksum inspection also worked.
+  - `.sensemaking/evidence/roadmap-p0.md` line 6, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — These internal tests motivate a natural handoff on Sensemaking itself. They establish neither the original authorization nor external recovery, human preference or an incremental advantage from extra instructions.
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
     — 1. PRs \#1455-\#1467 completed all Horizon 1 increments (P1 \#11-\#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs \#1460, \#1461, \#1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR \#1464), adopted semantic continuity-init and register mutation CLI commands (PR \#1466), and added the Inner-to-outer return bridge review (PR \#1467).
@@ -406,16 +430,28 @@ No indexed findings or reviews consume this active record.
 
 ### development-path-one-command-adoption
 
-- Record: `stage:8925655dc5b769733b860ad6`
+- Record: `stage:ef02cd57b72b1cae04caeb4e`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Reduce adoption cost first: one command takes a new repository from install to first typed Owner Intent, index and rendered views, so validation is not bottlenecked by setup friction.
 - Effect: Treats adoption friction, not missing validation, as the bottleneck.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:ad2415277a6e866df2c8c199
-- Alternative to: stage:139264256a2c7716a24f6dc1
+- Previous state: stage:8925655dc5b769733b860ad6
+- Alternative to: stage:5278eb5f9b1b2546cd31d154
 - Reconsider when: A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
-- Consumes: stage:139264256a2c7716a24f6dc1, stage:11c85485d166897a789baeb2
+- Consumes: stage:5278eb5f9b1b2546cd31d154, stage:11c85485d166897a789baeb2
 - Pinned sources:
+  - `.sensemaking/evidence/roadmap-p0.md` line 3, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — Nine development sessions produced three independent trajectories. A fresh Python process reused TR-AUTO-0001 after an injected interruption and recorded a different terminal outcome when the warning was deliberately ignored.
+  - `.sensemaking/evidence/roadmap-p0.md` line 4, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — An offline approval check mistook another action's transition for success. Checking the action receipt separated them. After restore, only an independently saved acknowledgment distinguished missing evidence from pending work in this fixture.
+  - `.sensemaking/evidence/roadmap-p0.md` line 5, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — A local draft deposit could preserve the wrong version under a stable identifier. An independently supplied digest caught the substitution. Ordinary checksum inspection also worked.
+  - `.sensemaking/evidence/roadmap-p0.md` line 6, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — These internal tests motivate a natural handoff on Sensemaking itself. They establish neither the original authorization nor external recovery, human preference or an incremental advantage from extra instructions.
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
     — 1. PRs \#1455-\#1467 completed all Horizon 1 increments (P1 \#11-\#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs \#1460, \#1461, \#1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR \#1464), adopted semantic continuity-init and register mutation CLI commands (PR \#1466), and added the Inner-to-outer return bridge review (PR \#1467).
@@ -425,16 +461,28 @@ No indexed findings or reviews consume this active record.
 
 ### development-path-owner-brief-in-use
 
-- Record: `stage:4938b2bb41f50b780864eabf`
+- Record: `stage:eacfb8a23a2c5cf97021e51a`
 - Forward stage: development-roadmap; standing: **deferred**
 - Statement: Put the owner decision brief in front of the owner at every decision point for several cycles, and change it based on whether decisions get faster, better argued or more often redirected.
 - Effect: Prioritizes the owner-experience lever over agent capability.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:6d4dd3c885323715c3c94ef9
-- Alternative to: stage:139264256a2c7716a24f6dc1
+- Previous state: stage:4938b2bb41f50b780864eabf
+- Alternative to: stage:5278eb5f9b1b2546cd31d154
 - Reconsider when: The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
-- Consumes: stage:139264256a2c7716a24f6dc1, stage:11c85485d166897a789baeb2
+- Consumes: stage:5278eb5f9b1b2546cd31d154, stage:11c85485d166897a789baeb2
 - Pinned sources:
+  - `.sensemaking/evidence/roadmap-p0.md` line 3, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — Nine development sessions produced three independent trajectories. A fresh Python process reused TR-AUTO-0001 after an injected interruption and recorded a different terminal outcome when the warning was deliberately ignored.
+  - `.sensemaking/evidence/roadmap-p0.md` line 4, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — An offline approval check mistook another action's transition for success. Checking the action receipt separated them. After restore, only an independently saved acknowledgment distinguished missing evidence from pending work in this fixture.
+  - `.sensemaking/evidence/roadmap-p0.md` line 5, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — A local draft deposit could preserve the wrong version under a stable identifier. An independently supplied digest caught the substitution. Ordinary checksum inspection also worked.
+  - `.sensemaking/evidence/roadmap-p0.md` line 6, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — These internal tests motivate a natural handoff on Sensemaking itself. They establish neither the original authorization nor external recovery, human preference or an incremental advantage from extra instructions.
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
     — 1. PRs \#1455-\#1467 completed all Horizon 1 increments (P1 \#11-\#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs \#1460, \#1461, \#1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR \#1464), adopted semantic continuity-init and register mutation CLI commands (PR \#1466), and added the Inner-to-outer return bridge review (PR \#1467).
@@ -444,16 +492,28 @@ No indexed findings or reviews consume this active record.
 
 ### development-roadmap-adaptive-first
 
-- Record: `stage:d3e7d77ed8bfc1af7cedac41`
+- Record: `stage:a844932b1d7dd6c0ce780559`
 - Forward stage: development-roadmap; standing: **rejected**
 - Statement: Validate the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set.
 - Effect: Would have validated the fixed Forward chain on Auteur before building the Adaptive Stage-Selection Skill Set; the owner chose to build the Adaptive Stage-Selection Skill Set first, so this ordering is not current.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:d3ee4e32057790c0db532cd5
-- Alternative to: stage:139264256a2c7716a24f6dc1
+- Previous state: stage:d3e7d77ed8bfc1af7cedac41
+- Alternative to: stage:5278eb5f9b1b2546cd31d154
 - Reconsider when: If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
-- Consumes: stage:139264256a2c7716a24f6dc1, stage:11c85485d166897a789baeb2
+- Consumes: stage:5278eb5f9b1b2546cd31d154, stage:11c85485d166897a789baeb2
 - Pinned sources:
+  - `.sensemaking/evidence/roadmap-p0.md` line 3, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — Nine development sessions produced three independent trajectories. A fresh Python process reused TR-AUTO-0001 after an injected interruption and recorded a different terminal outcome when the warning was deliberately ignored.
+  - `.sensemaking/evidence/roadmap-p0.md` line 4, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — An offline approval check mistook another action's transition for success. Checking the action receipt separated them. After restore, only an independently saved acknowledgment distinguished missing evidence from pending work in this fixture.
+  - `.sensemaking/evidence/roadmap-p0.md` line 5, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — A local draft deposit could preserve the wrong version under a stable identifier. An independently supplied digest caught the substitution. Ordinary checksum inspection also worked.
+  - `.sensemaking/evidence/roadmap-p0.md` line 6, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — These internal tests motivate a natural handoff on Sensemaking itself. They establish neither the original authorization nor external recovery, human preference or an incremental advantage from extra instructions.
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
     — 1. PRs \#1455-\#1467 completed all Horizon 1 increments (P1 \#11-\#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs \#1460, \#1461, \#1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR \#1464), adopted semantic continuity-init and register mutation CLI commands (PR \#1466), and added the Inner-to-outer return bridge review (PR \#1467).
@@ -463,16 +523,28 @@ No indexed findings or reviews consume this active record.
 
 ### development-roadmap-sensemaking-only
 
-- Record: `stage:2ab3d201b778c2d5c48cf105`
+- Record: `stage:7d674603a1676d0b29dc1446`
 - Forward stage: development-roadmap; standing: **rejected**
 - Statement: Keep the Forward chain as a Sensemaking-only method and defer external Auteur validation.
 - Effect: Would narrow the product to the first repository.
 - Claim ceiling: Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
-- Previous state: stage:d29a589085eeb4c80c62e31b
-- Alternative to: stage:139264256a2c7716a24f6dc1
+- Previous state: stage:2ab3d201b778c2d5c48cf105
+- Alternative to: stage:5278eb5f9b1b2546cd31d154
 - Reconsider when: External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
-- Consumes: stage:139264256a2c7716a24f6dc1, stage:11c85485d166897a789baeb2
+- Consumes: stage:5278eb5f9b1b2546cd31d154, stage:11c85485d166897a789baeb2
 - Pinned sources:
+  - `.sensemaking/evidence/roadmap-p0.md` line 3, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — Nine development sessions produced three independent trajectories. A fresh Python process reused TR-AUTO-0001 after an injected interruption and recorded a different terminal outcome when the warning was deliberately ignored.
+  - `.sensemaking/evidence/roadmap-p0.md` line 4, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — An offline approval check mistook another action's transition for success. Checking the action receipt separated them. After restore, only an independently saved acknowledgment distinguished missing evidence from pending work in this fixture.
+  - `.sensemaking/evidence/roadmap-p0.md` line 5, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — A local draft deposit could preserve the wrong version under a stable identifier. An independently supplied digest caught the substitution. Ordinary checksum inspection also worked.
+  - `.sensemaking/evidence/roadmap-p0.md` line 6, immutable file at target revision
+    (SHA-256: `e6d89e4a08ccff1564e8b1d199aaadf185873b82641301939ebad554e97deb09`)
+    — These internal tests motivate a natural handoff on Sensemaking itself. They establish neither the original authorization nor external recovery, human preference or an incremental advantage from extra instructions.
   - `.sensemaking/evidence/2026-12-24-expiration-by-success-reconciliation.md` line 3, immutable file at target revision
     (SHA-256: `7b45c46955ad15bdac72794d462d409b6649544913f92c5dc07f1aa97da03f8b`)
     — 1. PRs \#1455-\#1467 completed all Horizon 1 increments (P1 \#11-\#15), closed the backward nested feedback loop (GDA-003/GDA-009, 3/3 behavioral test pass), ran three external two-cycle trials across ThorStarlord/ohmygame and ThorStarlord/deepseek-harness (PRs \#1460, \#1461, \#1463), prepared the 1.0.0-rc.5 pre-freeze qualification dossier (PR \#1464), adopted semantic continuity-init and register mutation CLI commands (PR \#1466), and added the Inner-to-outer return bridge review (PR \#1467).

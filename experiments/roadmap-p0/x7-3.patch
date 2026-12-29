@@ -1,0 +1,95 @@
+diff --git a/ROAD.md b/ROAD.md
+index 3cc0d8b..28fffc1 100644
+--- a/ROAD.md
++++ b/ROAD.md
+@@ -32,0 +33,8 @@ The receipt fulfilled its evidence role. It cannot establish that the successor
++## What happens when the developer omits the ID?
++
++The [close command](src/sensemaking_skills/campaign_decision_cli.py) reads the requested outcome from arguments and chooses the first free ID in committed history. It does not restore the original arguments. A fresh invocation can reuse the same number for a different outcome before commit or select a new number after commit. A generated ID alone is unsuitable for resuming a decision.
++
++Run `PYTHONPATH=src:experiments/frontier-capability python -m unittest closure_check campaign_return durable_recovery -v`. All eight focused tests passed. The new [preflight](experiments/frontier-capability/closure_check.py) uses the CLI allocator and flags outstanding evidence even when a developer supplies a different ID. Try `PYTHONPATH=src python experiments/frontier-capability/closure_check.py WORKSPACE CAMPAIGN [--key ID]` only on a disposable copy because inspection can recover writes. An unknown ID means only that this lookup did not establish a match. The preflight never approves closure.
++
++Two fresh Click command groups ran in one process with test output handlers. The first attempted qualified PR readiness and timed out before recording the transition. The check found prepared evidence at TR-AUTO-0001. Ignoring the warning and changing only the terminal classification to external blocker committed that outcome at TR-AUTO-0001. The next default lookup proposed TR-AUTO-0002 while an explicit lookup found the committed ID. A clean workspace received no prepared-evidence warning. This demonstrates a material difference in recorded state. A changed decision can be intentional, and the experiment says nothing about how often developers make mistakes.
++
+@@ -35 +43 @@ The receipt fulfilled its evidence role. It cannot establish that the successor
+-1. **Next return.** Trace how an actual caller retains the original instruction and ID through restart. In a sandbox, give a fresh developer an interrupted campaign with a changed receipt and an independently recorded instruction. Repeat without that instruction. Score accurate completion when supported and explicit reconciliation when intent is missing. Include two legitimate similar requests to catch overaggressive suppression.
++1. **Next return.** Prioritize reconstructing the requested outcome over generating better IDs. Test an authorized reference to the original instruction against a second, explicitly superseding instruction. Include a real process restart. In a sandbox, give a fresh developer an interrupted campaign with a changed receipt and an independently recorded instruction. Repeat without that instruction. Score accurate completion when supported and explicit reconciliation when intent is missing. Include two legitimate similar requests to catch overaggressive suppression.
+diff --git a/experiments/frontier-capability/closure_check.py b/experiments/frontier-capability/closure_check.py
+new file mode 100644
+index 0000000..bb61c05
+--- /dev/null
++++ b/experiments/frontier-capability/closure_check.py
+@@ -0,0 +1,73 @@
++"""Experimental preflight for disposable workspaces. Inspection may recover writes."""
++import argparse
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++
++import click
++from click.testing import CliRunner
++
++import campaign_return as fixture
++from sensemaking_skills.campaign_decision_cli import (
++    CampaignService, _generated_transition_id, register_campaign_decision_commands,
++)
++from sensemaking_skills.campaigns import CampaignLineageService
++
++
++def preflight(root, campaign, key=None):
++    lineage = CampaignLineageService(root).inspect()
++    if campaign != lineage.campaign_id:
++        return "wrong campaign"
++    if key is None:
++        key = _generated_transition_id(CampaignService(root).resume_for_transition())
++    finding = fixture.classify(lineage, campaign, key)
++    if lineage.orphan_intent_refs:
++        return f"{key}: {finding}. Reconcile prepared evidence before closure."
++    return f"{key}: {finding}"
++
++
++class CallerTest(unittest.TestCase):
++    setUp = fixture.ReturnTest.setUp
++
++    def test_fresh(self):
++        self.assertNotIn("Reconcile prepared", preflight(self.root, "CMP-RETURN"))
++
++    def invoke(self, terminal):
++        # Use a fresh command group and the actual close callback each time.
++        group = click.Group()
++        def fail(exc, **kwargs):
++            raise exc
++        register_campaign_decision_commands(
++            group, emit_error=fail, status_payload=lambda snapshot: {},
++            json_echo=click.echo, echo_status=click.echo,
++        )
++        return CliRunner().invoke(group, [
++            "close", "--workspace", str(self.root), "--terminal-state", terminal,
++            "--decision", "review completed", "--evidence", "evidence/result.md",
++            "--json",
++        ])
++
++    def test_changed_outcome(self):
++        with patch.object(CampaignService, "record_transition", side_effect=TimeoutError):
++            first = self.invoke("qualified_pr_ready")
++        self.assertIsInstance(first.exception, TimeoutError)
++        self.assertIn("TR-AUTO-0001: evidence prepared", preflight(self.root, "CMP-RETURN"))
++        self.assertIn("Reconcile prepared", preflight(self.root, "CMP-RETURN", "TR-NEW"))
++        self.assertEqual(preflight(self.root, "CMP-OTHER"), "wrong campaign")
++        # Ignore the warning only as a sandbox control.
++        second = self.invoke("external_blocker")
++        self.assertEqual(second.exit_code, 0, repr(second.exception))
++        snapshot = CampaignService(self.root).resume_for_transition()
++        self.assertEqual(snapshot.transitions[0].id, "TR-AUTO-0001")
++        self.assertEqual(snapshot.state.terminal_state.value, "external_blocker")
++        self.assertIn("committed ID", preflight(self.root, "CMP-RETURN", "TR-AUTO-0001"))
++        self.assertIn("TR-AUTO-0002: unknown", preflight(self.root, "CMP-RETURN"))
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("workspace", type=Path)
++    parser.add_argument("campaign")
++    parser.add_argument("--key")
++    args = parser.parse_args()
++    print(preflight(args.workspace, args.campaign, args.key))

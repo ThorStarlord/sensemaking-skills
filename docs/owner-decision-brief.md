@@ -12,16 +12,16 @@ development brief and subsequent evidence before acting.
 
 **What to decide next**
 
-- **Recorded recommendation:** Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.
-- **Recorded reason:** A changed receipt can expose a weakness the fixed-key local demonstration cannot detect.
-- **Outcome observations recorded:** 5
+- **Recorded recommendation:** Use the next real interrupted Sensemaking campaign handoff. Before retry, compare the intended decision, its authorization and the observed effect. Preserve the original and hold when any link is unknown.
+- **Recorded reason:** Holding everything avoids duplicates but can suppress distinct work. A matching receipt alone can hide changed intent.
+- **Outcome observations recorded:** 0
 - **Immediate alternatives compared for this decision**
   - Immediately narrow to the lightweight kernel on the basis of fixture results alone.
-- **Stop when:** Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.
-- **Then:** Isolate a single failure. If both fail, revisit destination support before further trials. Keep ambiguous actions on hold.
-- **Reconsider when:** Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.
+- **Stop when:** A successor substitutes a different decision, repeats a completed effect or blocks independently authorized work.
+- **Then:** Stop automated action. Repair the first missing link at its producer. Prefer ordinary inspection on equivalent safety and effort.
+- **Reconsider when:** A successor substitutes a different decision, repeats a completed effect or blocks independently authorized work.
 - **Limit:** Delegated v1.1 adaptive selection only; does not establish Future B superiority over Future A, GDA-015 longitudinal fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.
-- **First cited source:** .sensemaking/evidence/operator-decisions.md line 3
+- **First cited source:** .sensemaking/evidence/roadmap-p0.md line 3
 
 Section 2 also compares longer-term roadmap options. See section 4 for objections and section 5 for evidence.
 
@@ -239,11 +239,11 @@ For every decision fork: the chosen option, then every option that was set aside
 
 **Chosen: Sensemaking development roadmap**
 
-- **What it is:** Keep ordinary inspection available after the GDA-006 tie. Test cumulative agency (GDA-015) on independent recovery decisions across changed receipt identities and lost acknowledgments. Preserve the separate GDA-012 author gate.
-- **What you gain:** Retire the completed operator comparison. Move the unresolved choice to recovery at the actual effect boundary.
+- **What it is:** Develop a partner that helps a successor complete the intended work after interruption. Test GDA-015 on Sensemaking campaign decisions before extending to external approvals. Preserve GDA-012 as a separate human author decision.
+- **What you gain:** Move GDA-015 from repeating receipt examples to preserving a specific authorized decision across a natural handoff. Keep ordinary inspection available.
 - **What it leaves unproven:** Delegated v1.1 sequencing plan only; does not establish longitudinal superiority of Future B over Future A, GDA-015 cumulative agency fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.
 
-<sub>Traceable record: `stage:139264256a2c7716a24f6dc1` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:5278eb5f9b1b2546cd31d154` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path cold start third repository**
 
@@ -256,7 +256,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** First compare Sensemaking product investments. Reopen a third target if both self-development and Auteur depend on prior project familiarity.
 - **Revisit when:** When familiarity with both projects obscures whether a successor can work independently.
 
-<sub>Traceable record: `stage:35d9fceb46f8394024cd2e69` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:89d4d2d925e84a15d7225564` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path one command adoption**
 
@@ -269,7 +269,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** It loses because the Auteur cycles did not report setup length as the binding friction once skew and links were fixed. Building it now would answer a problem the evidence does not show.
 - **Revisit when:** A new target's friction log or PR records abandoning or stalling during setup, or setup steps take more of a validation cycle than the cycle's product work.
 
-<sub>Traceable record: `stage:8925655dc5b769733b860ad6` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:ef02cd57b72b1cae04caeb4e` (identity only; read the text above).</sub>
 
 **Deferred (kept open): Development path owner brief in use**
 
@@ -282,7 +282,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Why it lost:** Collecting a rating during the planned matched trial can share context. Owner availability and time costs are unknown. Reopen a standalone track for recurring decision difficulty.
 - **Revisit when:** The owner finds the brief hard to act on, redirects a recommendation because reasoning was missing, or asks for owner-side actions.
 
-<sub>Traceable record: `stage:4938b2bb41f50b780864eabf` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:eacfb8a23a2c5cf97021e51a` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap adaptive first**
 
@@ -291,7 +291,7 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** If the owner reverses the sequence after reviewing the Adaptive exercise and requires Auteur Forward validation before accepting the Adaptive result.
 
-<sub>Traceable record: `stage:d3e7d77ed8bfc1af7cedac41` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:a844932b1d7dd6c0ce780559` (identity only; read the text above).</sub>
 
 **Rejected (closed unless its revisit condition occurs): Development roadmap sensemaking only**
 
@@ -300,23 +300,23 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Current standing:** Both the fixed-feature pair and the independent two-cycle Auteur comparison ran. Neither established human preference, sustained benefit or method superiority. No adoption or external run is authorized by this record.
 - **Revisit when:** External repositories cannot install or run the packaged Skills, or external reuse is explicitly deprioritized.
 
-<sub>Traceable record: `stage:2ab3d201b778c2d5c48cf105` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:7d674603a1676d0b29dc1446` (identity only; read the text above).</sub>
 
 ### Adaptive stage selection - what to do next
 
 **Chosen: carry out construction or verification work (target: construction)**
 
-- **Reasoning:** Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.
-- **What it does:** Close the bounded operator move without inferring product superiority. Proceed to a different failure mechanism.
+- **Reasoning:** Use the next real interrupted Sensemaking campaign handoff. Before retry, compare the intended decision, its authorization and the observed effect. Preserve the original and hold when any link is unknown.
+- **What it does:** Move GDA-015 from repeating receipt examples to preserving a specific authorized decision across a natural handoff. Keep ordinary inspection available.
 - **Other move considered:** Immediately narrow to the lightweight kernel on the basis of fixture results alone.
-- **Revisit when:** Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.
+- **Revisit when:** A successor substitutes a different decision, repeats a completed effect or blocks independently authorized work.
 
-<sub>Traceable record: `adaptive:b35fa83ed8c8a3756f0b63cb` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:66e68b38ba01d14ffec27d75` (identity only; read the text above).</sub>
 
 ## 3. Final development roadmap (Stage 5)
 
-- **Next milestone:** Keep ordinary inspection available after the GDA-006 tie. Test cumulative agency (GDA-015) on independent recovery decisions across changed receipt identities and lost acknowledgments. Preserve the separate GDA-012 author gate.
-- **What it unlocks:** Retire the completed operator comparison. Move the unresolved choice to recovery at the actual effect boundary.
+- **Next milestone:** Develop a partner that helps a successor complete the intended work after interruption. Test GDA-015 on Sensemaking campaign decisions before extending to external approvals. Preserve GDA-012 as a separate human author decision.
+- **What it unlocks:** Move GDA-015 from repeating receipt examples to preserving a specific authorized decision across a natural handoff. Keep ordinary inspection available.
 - **Depends on:** Sensemaking product architecture
 - **Explicit non-goals:**
   - Delegated v1.1 sequencing plan only; does not establish longitudinal superiority of Future B over Future A, GDA-015 cumulative agency fulfillment, GDA-012 human author preference, or owner v2.0 thesis ratification.
@@ -340,32 +340,32 @@ For every decision fork: the chosen option, then every option that was set aside
 - **Downstream build and verification results recorded against this roadmap:**
   - None yet. Success has not been demonstrated on the milestone itself.
 
-<sub>Traceable record: `stage:139264256a2c7716a24f6dc1` (identity only; read the text above).</sub>
+<sub>Traceable record: `stage:5278eb5f9b1b2546cd31d154` (identity only; read the text above).</sub>
 
 ### Multi-horizon completion roadmap
 
 **Horizon 1 - immediate core**
 
-- Outcome: Separate duplicate retries from genuinely independent work when transport identity changes.
+- Outcome: A returning maintainer can preserve a valid result, resume a pending decision and challenge a changed one.
 - Steps:
-  1. Select a reversible external workflow and observe which identifier survives retries and which component owns the effect. Give both successors the same traces without a solution hint.
-  2. Exercise a lost acknowledgement, a reissued receipt and a distinct intended effect. Compare duplicates, omissions and interventions against ordinary practice.
-- How it builds toward completion: Evidence that inherited reasoning changes safe outcomes beyond the common task description.
+  1. Use the next real interrupted Sensemaking campaign handoff. Before retry, compare the intended decision, its authorization and the observed effect. Preserve the original and hold when any link is unknown.
+  2. Give independent successors the same read-only traces including an unrelated successful action. Capture their provisional choices, final recoveries, wrongful holds and reading effort with ordinary inspection versus optional assistance.
+- How it builds toward completion: An evidence-based choice between ordinary inspection and assisted recovery.
 
 **Horizon 2 - empirical adequacy and user validation**
 
-- Outcome: Synthesize v1.1 external-trial evidence into a clear product-direction decision for v1.1/v2.0, fixing only mechanisms that unblock observed longitudinal failures.
+- Outcome: A successor can carry the distinction to a different approval destination and develop a new capability from the recovered work.
 - Steps:
-  1. Retain the lighter path for ties. Isolate an individual variant failure or redesign a shared failure before replicating.
-  2. Replicate any advantage on a second workflow with independent operators and measured maintenance cost before generalizing.
+  1. Observe which issuer identity survives a lost acknowledgment, changed receipt, withdrawal and independent repeat at a reversible destination. Count duplicates and omissions.
+  2. Have a fresh developer build on the recovered result. Compare useful downstream work and maintenance cost against ordinary practice before generalizing.
 - How it builds toward completion: Evidence-grounded v1.1 release and owner-ratified v2.0 direction.
 
 **Completion horizon - a genuinely complete, usable product**
 
 - Outcome: Owner-authorized v1.1 release validating Sensemaking's post-1.0 product identity on real multi-cycle external software development.
 - Steps:
-  1. Close or advance GDA-006, HIST-001, and GDA-015 based on actual external multi-cycle outcomes.
-  2. Cut and tag owner-authorized v1.1.0 with synchronized release contract and changelog.
+  1. Assess sustained external use, including what successors created beyond recovery. Keep author preference independent.
+  2. Seek separate release authorization only after validating product value, compatibility and adoption.
 - How it builds toward completion: Complete v1.1 post-GA milestone.
 
 #### Trajectories to completion compared
@@ -373,15 +373,15 @@ For every decision fork: the chosen option, then every option that was set aside
 **Selected: adaptive-partner-under-matched-comparison**
 
 - Steps:
-  1. Select a reversible external workflow and observe which identifier survives retries and which component owns the effect. Give both successors the same traces without a solution hint.
-  2. Exercise a lost acknowledgement, a reissued receipt and a distinct intended effect. Compare duplicates, omissions and interventions against ordinary practice.
-- Fit with owner intent: Investigate cumulative agency without forcing extra procedure on a tied task.
-- Fit with the Product Definition: Locate the operating boundary before increasing depth.
-- Verified codebase prerequisites and risks: A reversible target, traceable logical work identity and equivalent failure observations.
-- Why it wins: A changed receipt can expose a weakness the fixed-key local demonstration cannot detect.
-- Throwaway-adapter / hard-gains risk: A restore gate costs more maintenance and can overblock genuine progress.
-- What gets harder in Horizons 2-3 if taken now: Committing a workflow before measuring operator burden could make a simpler path expensive to recover.
-- Condition that forces pivoting to the foundational refactor: Retain ordinary practice on equal safety and effort. Reopen the destination design if both paths duplicate or omit work.
+  1. Use the next real interrupted Sensemaking campaign handoff. Before retry, compare the intended decision, its authorization and the observed effect. Preserve the original and hold when any link is unknown.
+  2. Give independent successors the same read-only traces including an unrelated successful action. Capture their provisional choices, final recoveries, wrongful holds and reading effort with ordinary inspection versus optional assistance.
+- Fit with owner intent: Exercise cumulative development on the product itself without claiming external transfer.
+- Fit with the Product Definition: A returning developer must distinguish prepared evidence from an action actually performed.
+- Verified codebase prerequisites and risks: An authorized, reversible campaign with a retained original decision and independent effect observation.
+- Why it wins: Holding everything avoids duplicates but can suppress distinct work. A matching receipt alone can hide changed intent.
+- Throwaway-adapter / hard-gains risk: Each workflow-specific receipt reader needs maintenance.
+- What gets harder in Horizons 2-3 if taken now: An assumed identity format could prevent use with independent issuers.
+- Condition that forces pivoting to the foundational refactor: Stop automated action. Repair the first missing link at its producer. Prefer ordinary inspection on equivalent safety and effort.
 
 **Not selected: future-a-zero-friction-kernel-immediately**
 
@@ -398,16 +398,16 @@ For every decision fork: the chosen option, then every option that was set aside
 
 ### The #1 recommendation right now
 
-- **Recommendation:** Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.
-- **Why it serves owner intent:** Investigate cumulative agency without forcing extra procedure on a tied task.
-- **How it advances the Product Definition:** Locate the operating boundary before increasing depth.
-- **What the codebase requires first, and the risks:** A reversible target, traceable logical work identity and equivalent failure observations.
-- **Why it beats the other paths:** A changed receipt can expose a weakness the fixed-key local demonstration cannot detect.
-- **What would change this recommendation:** Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.
+- **Recommendation:** Use the next real interrupted Sensemaking campaign handoff. Before retry, compare the intended decision, its authorization and the observed effect. Preserve the original and hold when any link is unknown.
+- **Why it serves owner intent:** Exercise cumulative development on the product itself without claiming external transfer.
+- **How it advances the Product Definition:** A returning developer must distinguish prepared evidence from an action actually performed.
+- **What the codebase requires first, and the risks:** An authorized, reversible campaign with a retained original decision and independent effect observation.
+- **Why it beats the other paths:** Holding everything avoids duplicates but can suppress distinct work. A matching receipt alone can hide changed intent.
+- **What would change this recommendation:** A successor substitutes a different decision, repeats a completed effect or blocks independently authorized work.
 
 Approve it, or redirect by choosing any path in section 2.
 
-<sub>Traceable record: `adaptive:b35fa83ed8c8a3756f0b63cb` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:66e68b38ba01d14ffec27d75` (identity only; read the text above).</sub>
 
 ## 4. Independent critic objections and owner choice points
 
@@ -460,32 +460,33 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **Selected: carry out construction or verification work (target: construction)**
 
-- **Selection:** Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.
+- **Selection:** Use the next real interrupted Sensemaking campaign handoff. Before retry, compare the intended decision, its authorization and the observed effect. Preserve the original and hold when any link is unknown.
 
 **1. Reality and hard-gains health check**
 
 - Verdict: Mixed - some cycles compound, others pile on local or throwaway work.
-- Evidence: Five fresh agent operators including the original SDK control each issued just one correct continuation query after a late peer change. The destination effects were simulated.
-- Evidence: Both successors made the same decisions across eight ledger probes. The task supplied the destination distinction. Added benefit from inherited knowledge remains unestablished.
-- Evidence: After two valid pending decisions a plain local destination recorded duplicate effects. A unique key prevented that duplicate and preserved another receipt when the database row itself was the effect.
+- Evidence: Nine development sessions produced three independent trajectories. A fresh Python process reused TR-AUTO-0001 after an injected interruption and recorded a different terminal outcome when the warning was deliberately ignored.
+- Evidence: An offline approval check mistook another action's transition for success. Checking the action receipt separated them. After restore, only an independently saved acknowledgment distinguished missing evidence from pending work in this fixture.
+- Evidence: A local draft deposit could preserve the wrong version under a stable identifier. An independently supplied digest caught the substitution. Ordinary checksum inspection also worked.
+- Evidence: These internal tests motivate a natural handoff on Sensemaking itself. They establish neither the original authorization nor external recovery, human preference or an incremental advantage from extra instructions.
 
 **2. Empirical outcome evidence audit**
 
-- Code and unit-test verification (not outcome evidence): Six successor tests, sixteen decisions and two duplicate-effect contrasts in local fixtures.
-- Real user, beneficiary or external-evaluator outcome data: Five distinct agent operators completed simulated tasks. Zero human or production observations.
-- Real outcome observations recorded: 5.
+- Code and unit-test verification (not outcome evidence): Nine development sessions produced three independent trajectories. A fresh Python process reused TR-AUTO-0001 after an injected interruption and recorded a different terminal outcome when the warning was deliberately ignored.
+- Real user, beneficiary or external-evaluator outcome data: Internal development observations only. No external deployment or author reception.
+- WARNING: zero real user or outcome observations across recent build cycles. Passing tests do not show that the product works for anyone.
 
 **3. Upstream assumption and reconsider_when audit**
 
-- `stage:139264256a2c7716a24f6dc1` (upstream assumption): **unverified** - The unmodified SDK also succeeded. No evidence yet of added benefit with new retry identities.
+- `stage:5278eb5f9b1b2546cd31d154` (upstream assumption): **unverified** - These internal tests motivate a natural handoff on Sensemaking itself. They establish neither the original authorization nor external recovery, human preference or an incremental advantage from extra instructions.
 - `stage:11c85485d166897a789baeb2` (upstream assumption): **unverified** - The unmodified SDK also succeeded. No evidence yet of added benefit with new retry identities.
 - `stage:707f23b5ebadeb8565f08c5f` (upstream assumption): **unverified** - The unmodified SDK also succeeded. No evidence yet of added benefit with new retry identities.
 - `stage:f6f9d383846a5efdbab900c4` (upstream assumption): **unverified** - Both SDK developers began from the original source. Only Gamma received lessons. No independent creative benefit measured.
-- `stage:4938b2bb41f50b780864eabf` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
-- `stage:8925655dc5b769733b860ad6` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
-- `stage:35d9fceb46f8394024cd2e69` (revisit trigger): **unverified** - Historical Auteur evidence only. The SDK operator trial did not evaluate creative reception.
-- `stage:d3e7d77ed8bfc1af7cedac41` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
-- `stage:2ab3d201b778c2d5c48cf105` (revisit trigger): **unverified** - Historical Auteur evidence only. The SDK operator trial did not evaluate creative reception.
+- `stage:eacfb8a23a2c5cf97021e51a` (revisit trigger): **unverified** - A living brief now exists. No owner assessment of its effect on decisions was collected.
+- `stage:ef02cd57b72b1cae04caeb4e` (revisit trigger): **held** - The fixed-feature setup was compatible. No setup abandonment was reported.
+- `stage:89d4d2d925e84a15d7225564` (revisit trigger): **unverified** - Historical Auteur evidence only. The SDK operator trial did not evaluate creative reception.
+- `stage:a844932b1d7dd6c0ce780559` (revisit trigger): **held** - The later commission exercised independent trajectories without requiring a return to Forward validation first.
+- `stage:7d674603a1676d0b29dc1446` (revisit trigger): **unverified** - Historical Auteur evidence only. The SDK operator trial did not evaluate creative reception.
 - `stage:94693ba49330f1078fbe389f` (revisit trigger): **held** - Fresh contexts resumed from checkouts. No need for a separate runtime was demonstrated.
 - `stage:7dbe3e618ef11f092eed442d` (revisit trigger): **unverified** - The CLI was available. Its relative cost on small targets remains unknown.
 - `stage:d0698bff1071514138e912e9` (revisit trigger): **held** - Separate experimental checkouts do not establish a requirement for separate stage stores.
@@ -498,11 +499,11 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **4. Competing stage moves**
 
-- **#1 selected: execute -> construction** - Investigate GDA-015 within GDA-006 on a reversible workflow with changed retry identities and a distinct intended action. Give fresh successors the same operational traces, vary inherited knowledge only and measure actual effects.
-  - Fit with owner intent: Investigate cumulative agency without forcing extra procedure on a tied task.
-  - Fit with the Product Definition: Locate the operating boundary before increasing depth.
-  - Verified codebase prerequisites and risks: A reversible target, traceable logical work identity and equivalent failure observations.
-  - Why it wins: A changed receipt can expose a weakness the fixed-key local demonstration cannot detect.
+- **#1 selected: execute -> construction** - Use the next real interrupted Sensemaking campaign handoff. Before retry, compare the intended decision, its authorization and the observed effect. Preserve the original and hold when any link is unknown.
+  - Fit with owner intent: Exercise cumulative development on the product itself without claiming external transfer.
+  - Fit with the Product Definition: A returning developer must distinguish prepared evidence from an action actually performed.
+  - Verified codebase prerequisites and risks: An authorized, reversible campaign with a retained original decision and independent effect observation.
+  - Why it wins: Holding everything avoids duplicates but can suppress distinct work. A matching receipt alone can hide changed intent.
 - **Alternative 2: return-upstream -> product-definition** - Immediately narrow to the lightweight kernel on the basis of fixture results alone.
   - Fit with owner intent: Optimizes for cold-start economy but retreats from ratified integrated-system commitments without multi-cycle evidence.
   - Fit with the Product Definition: Demotes Forward/Adaptive orchestration to an optional advanced pack.
@@ -511,7 +512,7 @@ Whether the recent work is compounding toward a complete product, what real outc
 
 **5. Next-cycle stop / pivot guardrail**
 
-- Stop when: Either path loses a legitimate action, repeats an effect or cannot establish stable logical identity.
-- Then: Isolate a single failure. If both fail, revisit destination support before further trials. Keep ambiguous actions on hold.
+- Stop when: A successor substitutes a different decision, repeats a completed effect or blocks independently authorized work.
+- Then: Stop automated action. Repair the first missing link at its producer. Prefer ordinary inspection on equivalent safety and effort.
 
-<sub>Traceable record: `adaptive:b35fa83ed8c8a3756f0b63cb` (identity only; read the text above).</sub>
+<sub>Traceable record: `adaptive:66e68b38ba01d14ffec27d75` (identity only; read the text above).</sub>

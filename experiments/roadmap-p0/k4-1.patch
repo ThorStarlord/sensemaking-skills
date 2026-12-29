@@ -1,0 +1,145 @@
+diff --git a/ROAD.md b/ROAD.md
+new file mode 100644
+index 0000000..748f4fd
+--- /dev/null
++++ b/ROAD.md
+@@ -0,0 +1,21 @@
++# Recover a decision after the evidence changes
++
++Working proposal for the owner. The [Forward projection](docs/forward/development-roadmap.md) remains authoritative. Its integrated-product intent b8fb9060, reciprocal development a2bd4f32 and definition f6f9d383 ask whether successors can act safely. Design 707f23b5, architecture 11c85485 and review 90594237 constrain us to the existing brief, typed knowledge and register with ordinary access preserved. Mechanical alignment cannot tell a developer whether an earlier action took effect.
++
++## Horizon 1 · Give the returning operator a way to investigate
++
++My first choice advances GDA-015 by changing the recovery question. The [later account](experiments/currentness/README.md) displaces a generic repeat of stage 13926425's receipt trial. A producer can retain identity while the queued content changes. The [existing replay](experiments/frontier-capability/changed-request.py) rightly refuses that change but requires a dispatch attempt and a separate destination read to explain it. Can the operator find the disagreement before another attempt?
++
++From experiments/currentness run `PYTHONPATH=../../src python check_comparison.py`. The local comparison uses producer.py's approval queue and Register Store, given an independently retained transition ID. It reports field names without printing request contents. Keep the original effect intact on disagreement and recover the approved request from the issuer. Missing evidence warrants investigation. Even matching fields cannot establish who authorized the event. Separate reads can race. This diagnostic never authorizes retries.
++
++## Horizon 2 · Compare three paths
++
++1. **Investigate first.** Preserve operator agency through a concrete check at the existing producer. Requires an original transition reference. Prefer this to replay when a first dispatch could still create an effect. Give fresh operators identical queue, destination and issue evidence, with ordinary SQLite and Store access available to both. Offer the comparison to one arm. Record incorrect retries, abandoned valid work and interventions before comparing effort.
++2. **Ordinary inspection.** Keep the portable fallback and let successors reason directly from Store.read and the issue note. This requires interpretable identifiers but no maintained utility. Prefer it on equal outcomes and effort, especially given the prior five-way tie.
++3. **Issuer repair.** If neither arm can distinguish a delegated retry from a new approval, move upstream to producer.issue. Preserve the original approval binding across delegation before issuing another request. This serves safe cross-agent action even when the operator lacks a receipt, but requires issuer control and a reliable principal. Defer until actual ambiguity defeats both cheaper routes.
++
++Reserve a changed principal with a reused transition reference for the next independent exercise. If the diagnostic misleads, withdraw its match indication. If both paths fail despite sufficient evidence, revise the handoff experience. If evidence itself is missing, revisit architecture. Test inherited reasoning separately with tooling held equal.
++
++## Completion · Transfer across real work
++
++Repeat a demonstrated advantage on a second authorized workflow across personnel changes. Count maintenance time and whether later operators independently correct obsolete advice. Keep only consequential findings in the existing handoff through authorized review. Retire the diagnostic on a tie. Require separate human author evidence for GDA-012 and owner release approval. A local exercise cannot establish cumulative agency or external benefit.
+diff --git a/experiments/currentness/check_comparison.py b/experiments/currentness/check_comparison.py
+new file mode 100644
+index 0000000..8b3ca46
+--- /dev/null
++++ b/experiments/currentness/check_comparison.py
+@@ -0,0 +1,62 @@
++"""Exercise existing offline producer: changed request under original action after lost ACK."""
++
++import json
++import sqlite3
++import sys
++from pathlib import Path
++from tempfile import TemporaryDirectory
++
++REPO = Path(__file__).resolve().parents[2]
++sys.path[:0] = [str(REPO / "experiments/currentness"), str(REPO / "src")]
++from producer import Store, build_starter_register, dispatch, issue  # noqa: E402
++
++from compare_approval import inspect
++with TemporaryDirectory() as tmp:
++    root = Path(tmp)
++    queue, dest = root / "queue.db", root / "register.db"
++    Store(dest).initialize(build_starter_register("probe"))
++    issue(
++        queue,
++        "A1",
++        transition_id="TR-001",
++        responsibility_id="INIT-001",
++        expected_state="proposed",
++        resulting_state="proposed",
++        reason="review",
++        evidence="record",
++        authority="Ana",
++    )
++    first = dispatch(queue, dest, "A1", "Ana")  # simulate lost ACK
++    print(inspect(queue,dest,"A1","TR-001"))
++    assert inspect(queue,dest,"A1","TR-001")["status"]=="observed"
++    assert inspect(queue,dest,"A1","TR-002")["status"]=="unconfirmed"
++    with sqlite3.connect(queue) as db:
++        payload = json.loads(
++            db.execute(
++                "SELECT request FROM approvals WHERE action=?", ("A1",)
++            ).fetchone()[0]
++        )
++        payload["reason"] = "changed after approval"
++        db.execute(
++            "UPDATE approvals SET request=? WHERE action=?", (json.dumps(payload), "A1")
++        )
++    print(inspect(queue,dest,"A1","TR-001"))
++    assert "reason" in inspect(queue,dest,"A1","TR-001")["changed"]
++    try:
++        dispatch(queue, dest, "A1", "Ana")
++    except ValueError as exc:
++        if str(exc) != "action_id reused with different request":
++            raise AssertionError(str(exc))
++        print("recovery refused:", exc)
++    else:
++        raise AssertionError("changed request was accepted")
++    transitions = Store(dest).read()["transitions"]
++    if [x["id"] for x in transitions] != ["TR-001"] or transitions[0][
++        "reason"
++    ] != "review":
++        raise AssertionError(transitions)
++    print(
++        "destination retains one original effect:",
++        first["transition_id"],
++        transitions[0]["reason"],
++    )
+diff --git a/experiments/currentness/compare_approval.py b/experiments/currentness/compare_approval.py
+new file mode 100644
+index 0000000..272edeb
+--- /dev/null
++++ b/experiments/currentness/compare_approval.py
+@@ -0,0 +1,44 @@
++"""Read-only comparison of an offline approval with a register transition.
++
++Pass the transition ID independently from the original issue record.
++A match alone does not establish action identity or authorize dispatch.
++"""
++import argparse
++import json
++import sqlite3
++from contextlib import closing
++from pathlib import Path
++
++from producer import Store
++
++
++def inspect(queue, destination, action, transition_id):
++    with closing(sqlite3.connect(Path(queue).resolve().as_uri() + "?mode=ro", uri=True)) as db:
++        row = db.execute("SELECT request FROM approvals WHERE action=?", (action,)).fetchone()
++    if row is None:
++        return {"status": "unknown approval"}
++    request = json.loads(row[0])
++    if not Path(destination).is_file():
++        return {"status": "unknown destination"}
++    transitions = Store(Path(destination)).read()["transitions"]
++    saved = next((t for t in transitions if t["id"] == transition_id), None)
++    if saved is None:
++        return {"status": "unconfirmed"}
++    differences = sorted(
++        key for key in request if key in saved and saved[key] != request[key]
++    )
++    if request.get("transition_id") != transition_id:
++        differences.append("transition_id")
++    return {
++        "status": "conflict" if differences else "observed",
++        "transition": transition_id,
++        "changed": differences,
++        "unchecked": sorted(set(request) - set(saved) - {"transition_id"}),
++    }
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    for field in ("queue", "destination", "action", "transition_id"):
++        parser.add_argument(field)
++    print(json.dumps(inspect(**vars(parser.parse_args()))))

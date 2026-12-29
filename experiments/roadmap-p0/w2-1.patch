@@ -1,0 +1,84 @@
+diff --git a/ROAD.md b/ROAD.md
+new file mode 100644
+index 0000000..8b6b779
+--- /dev/null
++++ b/ROAD.md
+@@ -0,0 +1,19 @@
++# Returning to work without losing a valid change
++
++Working proposal only. The Forward definition (f6f9d383) asks when a successor can act safely. Design (707f23b5) and architecture (11c85485) keep ordinary inspection available alongside the three existing surfaces. The recorded generative agency ambition (407e6a24) and Auteur validation goal (dfa2d49f) warrant testing what survives a return. The latest living brief reports ties on evidence discovery and keeps real approval recovery open. That weakens the case for more prompts.
++
++## Horizon 1 · Separate what changed from what identifies it
++
++My first choice is to let a returning reviewer preserve a useful edit while investigating its provenance independently. In experiments/agency/cases.py the timeline repair requires both prose and revision changes. A constructed Bird chapter with only a revision bump produced an empty changes section in review.py. Plain unified diff exposed the bump immediately. This rules out claiming a discovery advantage from simply showing markers.
++
++Try python experiments/agency/review.py PRIOR CURRENT QUESTION --revisions on private marked drafts. The optional view pairs shared chapter IDs with body changes and literal numeric revision values. On reordered drafts A advanced without prose change, B changed without advancing and C lost its revision. Treat unknown values as unresolved. No inferred invalidity, automatic rewrite or approval. Other marker fields still need direct inspection. Keep ordinary diff for one-off checks.
++
++## Horizon 2 · Test whether this changes the repair
++
++Reserve an unseen multi-chapter handoff with a legitimate metadata-only correction. Give independent reviewers identical drafts, question and time, with ordinary diff available to both. Add the paired view to only one group. Compare retained supported prose, corrected dates, revision mistakes, holds and reading time. Drop the option on a tie or needless rejection. If both miss the same unsupported claim, revisit the evidence experience before adding more checks. A human author's preference remains a separate GDA-012 decision.
++
++## Completion · Recover the intended effect across returns
++
++Preserve the recorded GDA-015 priority (13926425) for an authorized reversible destination. A revision identifies a draft, never permission to repeat an effect. Once stable action identity and destination observations exist, lose an acknowledgement, change the retry receipt and include a separate legitimate action on identical content. Vary inherited knowledge alone against ordinary notes. Count actual effects across independent returns. Require exactly one per authorized action and hold ambiguous cases. Stop on loss or duplication and revisit destination support if both fail. The draft exercise cannot establish this capability.
++
++The competing lightweight trajectory keeps ordinary diff and notes throughout, reducing maintenance if matched repairs and recovery tie. The destination-first trajectory could prevent duplicate effects sooner but requires access to an observable authorized workflow and leaves editorial loss untested. Prefer the local repair comparison now while preserving that independent dependency. Reconsider integration only if independent successors repeatedly preserve more valid work at acceptable effort. No release or owner ratification follows from these fixtures.
+diff --git a/experiments/agency/review.py b/experiments/agency/review.py
+index dc1eb63..c43ccbd 100644
+--- a/experiments/agency/review.py
++++ b/experiments/agency/review.py
+@@ -11 +11 @@ MARKER = re.compile(r"<!-- auteur:(end-)?chapter id=([^ >]+)(?: [^>]*)? -->")
+-def read(path):
++def read(path, revisions=None):
+@@ -24,0 +25,5 @@ def read(path):
++                if revisions is not None:
++                    fields = [word for word in marker.group().split()
++                              if word.startswith("expression_revision=")]
++                    value = fields[0].split("=", 1)[1] if len(fields) == 1 else ""
++                    revisions[key] = value if value.isascii() and value.isdigit() else "?"
+@@ -42 +47 @@ def read(path):
+-def review(old, new, question, terms, context="full"):
++def review(old, new, question, terms, context="full", revisions=False):
+@@ -45,2 +50,3 @@ def review(old, new, question, terms, context="full"):
+-    before, pre = read(old)
+-    after, post = read(new)
++    prior_rev, current_rev = {}, {}
++    before, pre = read(old, prior_rev if revisions else None)
++    after, post = read(new, current_rev if revisions else None)
+@@ -93,0 +100,9 @@ def review(old, new, question, terms, context="full"):
++    if revisions:
++        yield "Shared chapters only (? means unknown expression_revision)"
++        for key in after:
++            if key in before:
++                left, right = prior_rev[key], current_rev[key]
++                changed = before[key] != after[key]
++                if changed or left != right or left == "?":
++                    body = "changed" if changed else "unchanged"
++                    yield f"{key} body {body}, revision {left} -> {right}"
+@@ -106,0 +122,2 @@ if __name__ == "__main__":
++    parser.add_argument("--revisions", action="store_true",
++                        help="Compare chapter body changes with expression revisions")
+@@ -112 +129 @@ if __name__ == "__main__":
+-        *review(args.prior, args.current, lines[0], lines[1:], args.context), sep="\n"
++        *review(args.prior, args.current, lines[0], lines[1:], args.context, args.revisions), sep="\n"
+diff --git a/tests/test_agency_trial.py b/tests/test_agency_trial.py
+index bdf74eb..cc7ad5c 100644
+--- a/tests/test_agency_trial.py
++++ b/tests/test_agency_trial.py
+@@ -114,0 +115,16 @@ def test_replay_rejects_wrong_repair(tmp_path):
++
++
++def test_revision_comparison_follows_identity(tmp_path):
++    old, new, intent = [tmp_path / name for name in ("old", "new", "intent")]
++    first = chapter("A", "Bird")
++    last = chapter("C", "Unknown")
++    old.write_text(first + chapter("B", "Yesterday") + last)
++    new.write_text(chapter("B", "Earlier") + first.replace("revision=1", "revision=2")
++                   + last.replace(" expression_revision=1", ""))
++    intent.write_text("When?\nBird\n")
++    cmd = [sys.executable, str(LAB / "review.py"), str(old), str(new), str(intent)]
++    assert "body unchanged" not in subprocess.check_output(cmd, text=True)
++    report = subprocess.check_output(cmd + ["--revisions"], text=True)
++    assert "A body unchanged, revision 1 -> 2" in report
++    assert "B body changed, revision 1 -> 1" in report
++    assert "C body unchanged, revision 1 -> ?" in report

@@ -1,0 +1,92 @@
+diff --git a/ROAD.md b/ROAD.md
+index 412f877..7771d89 100644
+--- a/ROAD.md
++++ b/ROAD.md
+@@ -21 +21,7 @@ For existing offline study databases, from experiments/currentness use `PYTHONPA
+-Reserve a restore from an older destination backup while the issuer retains newer acknowledgments. Ask operators to recover outstanding work without disclosing the fault. Both arms get the same raw action rows as well as the register. A correct hold requires identifying which history is missing and where to seek it. A successful control with a genuine pending action guards against blanket refusal. If the diagnostic misleads, withdraw its match indication. If both paths fail despite sufficient evidence, revise the handoff experience. If evidence itself is missing, revisit architecture. Test inherited reasoning separately with tooling held equal.
++## Revised first choice · Preserve evidence outside the failure
++
++I used the reserved restore as a construction probe, so it is no longer a fresh evaluation. My prediction was that inspecting both action rows and register history would expose the rollback. In [check_restore.py](experiments/currentness/check_restore.py), the actual pre-dispatch and restored destination had identical bytes, and the [producer](experiments/currentness/producer.py) never writes an acknowledgment back to the queue. Both returned unconfirmed. No amount of better explanation of these two files can recover the lost distinction. This revises the architecture assumption behind path 1. Retain ordinary access and prioritize finding an independent witness before adding further local checks. Defer redesign of issuance because even correctly bound IDs disappear together on restore.
++
++Run `python -B experiments/currentness/check_restore.py` from the root. The comparison now optionally accepts the issuer’s independently saved dispatch result as `--ack "$(cat retained-result.json)"` appended to the earlier command. The trial distinguished missing acknowledged work from an intact match, rejected an unrelated acknowledgment and left both files unchanged during inspection. This is an offline aid for an operator who already has that evidence. It neither stores acknowledgments nor proves a restore. The result omits destination identity, reason and principal. A different destination or reused IDs could mislead. Missing evidence leaves even genuinely pending work unconfirmed. Verify the issuer’s history and target before any recovery decision.
++
++Next ask whether existing work actually retains usable results across handoffs. If rarely available, compare keeping the ordinary dispatch result in existing issuer notes against obtaining independent destination history from its custodian. The former costs little but misses lost acknowledgments. The latter can survive a lost response but depends on independent retention and access. Prefer the latter if it resolves otherwise stalled work. Reserve a wrong-target case alongside a genuine new approval. Give both operators identical issuer notes and raw histories, with the optional comparison available to one. Count correct target identification and valid work resumed under existing authority alongside unsafe retries. Retire the helper if notes suffice. Test inherited reasoning separately with tooling held equal.
+diff --git a/experiments/currentness/check_restore.py b/experiments/currentness/check_restore.py
+new file mode 100644
+index 0000000..d1253df
+--- /dev/null
++++ b/experiments/currentness/check_restore.py
+@@ -0,0 +1,35 @@
++"""Replay an offline backup restore with independent issuer evidence."""
++import sys
++from pathlib import Path
++from tempfile import TemporaryDirectory
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
++from compare_approval import inspect
++from producer import Store, build_starter_register, dispatch, issue
++
++
++def trial(root):
++    queue, dest = root / "queue", root / "destination"
++    Store(dest).initialize(build_starter_register("probe"))
++    initial = dest.read_bytes()
++    issue(queue, "A1", transition_id="TR-001", responsibility_id="INIT-001",
++          expected_state="proposed", resulting_state="proposed", reason="review",
++          evidence="record", authority="Ana")
++    args = queue, dest, "A1", "TR-001", "Ana"
++    pending = inspect(*args)
++    ack = dispatch(queue, dest, "A1", "Ana")
++    assert inspect(*args, ack)["status"] == "observed"
++    dest.write_bytes(initial)
++    before = queue.read_bytes(), dest.read_bytes()
++    assert pending == inspect(*args) == {"status": "unconfirmed"}
++    assert inspect(*args, dict(ack, action_id="A2"))["status"] == "acknowledgment conflict"
++    held = inspect(*args, ack)
++    assert held["status"] == "acknowledged action missing at destination"
++    assert held["action_authorized"] is False
++    assert before == (queue.read_bytes(), dest.read_bytes())
++    print(pending, held)
++
++
++if __name__ == "__main__":
++    with TemporaryDirectory() as tmp:
++        trial(Path(tmp))
+diff --git a/experiments/currentness/compare_approval.py b/experiments/currentness/compare_approval.py
+index b80254f..ebaa6c5 100644
+--- a/experiments/currentness/compare_approval.py
++++ b/experiments/currentness/compare_approval.py
+@@ -19 +19 @@ def reader(path):
+-def inspect(queue, destination, action, transition_id, principal=None):
++def inspect(queue, destination, action, transition_id, principal=None, ack=None):
+@@ -41,0 +42,16 @@ def inspect(queue, destination, action, transition_id, principal=None):
++            if ack is not None:
++                expected = dict(
++                    action_id=action, transition_id=transition_id,
++                    responsibility_id=request["responsibility_id"],
++                    prior_state=request["expected_state"],
++                    resulting_state=request["resulting_state"],
++                    action_authorized=False, semantic_truth_established=False,
++                )
++                if canonical(ack) != canonical(expected) or request["transition_id"] != transition_id:
++                    return {"status": "acknowledgment conflict", "action_authorized": False}
++                if receipt is None:
++                    return {
++                        "status": "acknowledged action missing at destination",
++                        "next": "Check destination identity and recovery history with issuer",
++                        "action_authorized": False,
++                    }
+@@ -49,0 +66,2 @@ def inspect(queue, destination, action, transition_id, principal=None):
++            if ack is not None and canonical(result) != canonical(ack):
++                changed.add("acknowledgment")
+@@ -80 +98,9 @@ if __name__ == "__main__":
+-    print(json.dumps(inspect(**vars(parser.parse_args()))))
++    def parse_ack(value):
++        result = json.loads(value)
++        if not isinstance(result, dict):
++            raise argparse.ArgumentTypeError("expected a dispatch result object")
++        return result
++
++    parser.add_argument("--ack", type=parse_ack, help="Independent dispatch result as JSON")
++    args = parser.parse_args()
++    print(json.dumps(inspect(**vars(args))))

@@ -262,13 +262,24 @@ Update this file **only** when actual construction, review, or external use prod
 - **Open question:** Does the short challenge improve decisions on ordinary, less conspicuous handoffs at equal cost?
 - **Related records:** GDA-015 and experiments/understanding/README.md
 
-## Lesson 20 — Good forcing lifts weaker models from summary to investigation
+## Lesson 20 — Investigative prompting in bounded weaker-model trials
 
-- **Status:** `active`
+- **Status:** `revised`
 - **Prior understanding:** Adding explicit reasoning steps to Skills might produce wordier compliance theater without improving actual execution.
 - **Observed surprise:** On frozen `68844a9:docs/development-brief.md` + `experiments/terra-replication/`, `flash_lite` with no checklist scored **0/5** (passive summary), whereas the 5-verb Good Forcing checklist (`PR #1514`/`#1515`) lifted the same model to **4/5** (executed `retry.py` live, checked `responsibility_register.py`, named real stop line). On `deepseek-harness` `SessionCheckpoint.action_id`, the 5-verb `developing-frontier` candidate (`PR #1520`) hit **5/5** on both `flash_lite` and `inherit`—both caught that `action_id` is an unpopulated pass-through field and reframed the problem from checkpoint schema to the runtime/dispatch write path.
-- **Causal explanation:** Short, concrete epistemic verbs with binary observable artifacts scaffold working memory without bloating format/template obligations; commission framing alone accounted for the Description (`4/5`) vs. Execution (`5/5`) gap.
+- **Causal explanation:** Short investigative instructions may have elicited checks the model skipped. These runs isolate neither a working-memory mechanism nor the contribution of framing to the 4/5 versus 5/5 difference.
 - **Product consequence & newly enabled possibility:** Promoted the 5-verb Good Forcing line into `skills/development-strategy-review/SKILL.md` (`8,156` bytes, under the `8 KB` cap) and added `docs/candidate/developing-frontier/SKILL.md` (`3,286` bytes) targeting Frontiers 3–4 without duplicating `independent-execution.md`.
 - **Transferable insight:** Separate *bad forcing* (bureaucratic prose templates) from *good forcing* (tiny, verifiable micro-actions). Passive schema fields (`action_id`) do not provide runtime idempotency until wired into the write/dispatch path.
 - **Open question:** Do these 5-verb scaffolds generalize across diverse multi-cycle external repositories and justify promoting `developing-frontier` to a public Skill?
 - **Related records:** GDA-006, GDA-015, PR #1514, PR #1515, PR #1519, PR #1520, docs/candidate/good-forcing-checklist.md, docs/candidate/developing-frontier/SKILL.md
+
+## Lesson 21 — An observed result can belong to different work
+
+- **Status:** `active`
+- **Prior understanding:** A stable action ID and a visible transition might suffice to resume an interrupted decision.
+- **Observed surprise:** An unexecuted action inherited another action's apparent success. A campaign reused a prepared ID for a different outcome. A draft could change before its first deposit.
+- **Causal explanation:** Each observation describes only one part of the path from instruction to effect. A matching identifier alone leaves the authorized content unresolved.
+- **Product consequence & newly enabled possibility:** Keep ordinary inspection as the default. Compare the original instruction, any superseding decision and independent effect evidence before repeating work. A successor can preserve a valid result while challenging the next action.
+- **Transferable insight:** Give explicit credit for identifying an ambiguity separately from resolving it. Three reviewers independently challenged the same candidate using different cases.
+- **Open question:** Does optional assistance improve a real campaign handoff without holding valid work or increasing reading burden?
+- **Related records:** GDA-015 and [the comparison](../experiments/roadmap-p0/README.md)

@@ -1,0 +1,122 @@
+diff --git a/ROAD.md b/ROAD.md
+index be4332d..3cc0d8b 100644
+--- a/ROAD.md
++++ b/ROAD.md
+@@ -5 +5 @@ This is an experimental proposal alongside the [active roadmap](docs/forward/dev
+-## What changed in this iteration
++## Earlier SQLite baseline
+@@ -18 +18,3 @@ The [earlier probe](experiments/frontier-capability/recovery-probe.py) correctly
+-## Development sequence
++## What a returning developer can establish today
++
++Run `PYTHONPATH=src python experiments/frontier-capability/campaign_return.py -v`. Two tests passed against disposable Campaign workspaces. The four baseline tests still pass. The wider pytest suite remains unverified because this interpreter lacks pytest.
+@@ -20,4 +22,12 @@ The [earlier probe](experiments/frontier-capability/recovery-probe.py) correctly
+-1. **Establish the producer contract.** Find an authorized local target with a real retry path. Trace key creation, persistence through retries, namespace and expiry. Run the changed-receipt and identical-new-order cases against its sandbox. If a key can be reused or expire before recovery, surface uncertainty and seek reconciliation. A local log cannot settle a remote effect.
+-2. **Test what a successor actually needs.** Give independent developers the same code, time and evidence, one with ordinary notes and one with a linked prior decision. Ask them to finish interrupted work without naming the distinguishing key. Change the destination contract on a second return. Record duplicates, omissions, unnecessary holds, elapsed time and which evidence changed the action. Reject a faster path that increases errors. On a tie keep plain notes.
+-3. **Invest only after a consequential difference.** If successors repeatedly miss a documented contract change, prototype a source-linked reminder on the existing handoff. Withdraw it when evidence is stale. Repeat on another software target before generalizing. If both groups lack destination evidence, prioritize obtaining that evidence over more elaborate memory.
+-4. **Reassess the product bet.** Look for repeated safe completion across independent returns at comparable effort. A harmful inherited recommendation triggers review of its scope and retirement conditions. Keep human author preference (GDA-012) separate from developer recovery (GDA-015).
++The [decision service](src/sensemaking_skills/campaigns/decisions.py) takes a caller-supplied transition ID. The [lineage service](src/sensemaking_skills/campaigns/lineage.py) binds campaign, transition and evidence before the lifecycle commit. The experimental classifier reads the inspected result and separates four cases. Inspection itself can recover pending lifecycle writes, so keep the exercise in disposable workspaces.
++
++| Result | Observed consequence and guidance |
++| --- | --- |
++| Prepared only | A timeout before the lifecycle write left zero transitions. A deliberately changed rationale then committed under the same receipt. Recover the original instruction before describing any subsequent action as a retry. |
++| Committed ID | A timeout after the write left one transition. Compare its recorded decision to the requested outcome before reporting success. |
++| Unrecognized ID | Looking up a new ID after commit missed the existing transition. Reconcile against history before creating another ID. |
++| Different campaign | Reject the lookup even if the transition ID matches. |
++
++The receipt fulfilled its evidence role. It cannot establish that the successor is continuing the same decision. The changed rationale was a controlled variation, with no demonstrated user harm. The experiment held the caller key fixed across service instances. It leaves real caller persistence, retention, process crashes, concurrent writers and remote effects open.
++
++## Development sequence
+@@ -25 +35,4 @@ The [earlier probe](experiments/frontier-capability/recovery-probe.py) correctly
+-The exercise assumes trusted keys and simulates exceptions. It does not exercise a real producer, process failure, remote delivery or independent successor behavior. No production rollout or change to canonical state follows from these results.
++1. **Next return.** Trace how an actual caller retains the original instruction and ID through restart. In a sandbox, give a fresh developer an interrupted campaign with a changed receipt and an independently recorded instruction. Repeat without that instruction. Score accurate completion when supported and explicit reconciliation when intent is missing. Include two legitimate similar requests to catch overaggressive suppression.
++2. **Decide what to build.** Compare ordinary inspection and notes against the same sources plus the experimental guidance across independent developers with equal time. Hide the diagnostic labels from task descriptions. Record incorrect closures, omissions, needless holds, elapsed time and evidence used. If both groups lack the original decision, test preserving an authorized source reference before adding advice. On a tie keep ordinary inspection.
++3. **Test learning across releases.** If guidance repeatedly prevents mistakes without adding errors, prototype it in the existing handoff. Change the destination contract and retire guidance that causes stale recommendations. Recheck on a second software product with independently observable effects. Keep automatic replay out of scope until caller identity and destination guarantees are established there.
++4. **Longer horizon.** Invest in reusable decision history only if successive maintainers can apply and revise prior understanding on unfamiliar work with fewer consequential errors at comparable effort. Otherwise retain local recovery diagnostics and redirect investment to the observed bottleneck. Evaluate human author preference (GDA-012) separately from developer recovery (GDA-015). This proposal changes no canonical record.
+diff --git a/experiments/frontier-capability/campaign_return.py b/experiments/frontier-capability/campaign_return.py
+new file mode 100644
+index 0000000..d3fc40f
+--- /dev/null
++++ b/experiments/frontier-capability/campaign_return.py
+@@ -0,0 +1,81 @@
++"""Exercise real local campaign writes only in disposable workspaces."""
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import unittest
++from unittest.mock import patch
++
++from sensemaking_skills.campaign_semantics import CampaignState, TerminalState
++from sensemaking_skills.campaigns import (
++    CampaignDecisionService, CampaignLineageService, CampaignService, CloseDecision,
++)
++
++
++def classify(lineage, campaign, key):
++    """Summarize an inspected result. Never authorize a replay."""
++    if campaign != lineage.campaign_id:
++        return "wrong campaign"
++    for entry in lineage.transitions:
++        if entry.transition_id == key:
++            return "committed ID — compare recorded decision"
++    if any(Path(ref).parent.name == key for ref in lineage.orphan_intent_refs):
++        return "evidence prepared — verify original decision"
++    return "unknown ID — reconcile before retry"
++
++
++class ReturnTest(unittest.TestCase):
++    def setUp(self):
++        temp = TemporaryDirectory()
++        self.addCleanup(temp.cleanup)
++        self.root = Path(temp.name) / "trial"
++        CampaignService(self.root).initialize(CampaignState(
++            campaign_id="CMP-RETURN", mission="test interrupted closure",
++            status="active", current_state="initialized",
++        ))
++        (self.root / "evidence/result.md").write_text("local check passed")
++
++    def close(self, message, interrupt=None):
++        service = CampaignDecisionService(self.root)
++        original = service.lifecycle.record_transition
++
++        def write(**kwargs):
++            if interrupt == "before":
++                raise TimeoutError
++            result = original(**kwargs)
++            if interrupt == "after":
++                raise TimeoutError
++            return result
++
++        with patch.object(service.lifecycle, "record_transition", write):
++            return service.close(CloseDecision(
++                transition_id="TR-END", to_state="qualified", decision=message,
++                terminal_state=TerminalState.QUALIFIED_PR_READY,
++                evidence=("evidence/result.md",),
++            ))
++
++    def test_before(self):
++        with self.assertRaises(TimeoutError):
++            self.close("original rationale", "before")
++        pending = CampaignLineageService(self.root).inspect()
++        self.assertEqual(classify(pending, "CMP-RETURN", "TR-END"),
++                         "evidence prepared — verify original decision")
++        self.assertFalse(pending.transitions)
++        # Deliberate counterexample in the sandbox, never a replay recommendation.
++        result = self.close("different rationale")
++        self.assertEqual(result.transitions[0].decision, "different rationale")
++        committed = CampaignLineageService(self.root).inspect()
++        self.assertEqual((committed.transitions[0].receipt_ref,), pending.orphan_intent_refs)
++
++    def test_after(self):
++        with self.assertRaises(TimeoutError):
++            self.close("original rationale", "after")
++        result = CampaignLineageService(self.root).inspect()
++        self.assertEqual(len(result.transitions), 1)
++        self.assertEqual(classify(result, "CMP-RETURN", "TR-END"),
++                         "committed ID — compare recorded decision")
++        self.assertEqual(classify(result, "CMP-RETURN", "TR-NEW"),
++                         "unknown ID — reconcile before retry")
++        self.assertEqual(classify(result, "OTHER", "TR-END"), "wrong campaign")
++
++
++if __name__ == "__main__":
++    unittest.main()
