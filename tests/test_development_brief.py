@@ -244,3 +244,17 @@ def test_matching_preview_discloses_counterevidence_without_publishing_it(repo, 
     assert output.split("Preview SHA256")[1] == original.split("Preview SHA256")[1]
     assert run(repo, "read-only") == 1
     assert "experiments/import" not in (repo / BRIEF).read_text()
+
+
+def test_preview_keeps_report_visible_after_staging(repo, capsys):
+    data = proposal()
+    run(repo, "development", data, preview(repo, capsys, data))
+    capsys.readouterr()
+    report = repo / "experiments/import/README.md"
+    report.parent.mkdir(parents=True)
+    report.write_text("Sensitive trial outcome")
+    subprocess.run(["git", "-C", str(repo), "add", str(report)], check=True)
+    assert run(repo, "read-only", data) == 1
+    output = capsys.readouterr().out
+    assert 'Staged candidate "experiments/import/README.md"' in output
+    assert "Sensitive trial outcome" not in output

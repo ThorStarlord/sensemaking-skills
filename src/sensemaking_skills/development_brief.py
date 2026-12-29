@@ -187,6 +187,29 @@ def run(root, mode, proposal=None, expected=None):
     local = local_evidence(root) if mode == "read-only" else []
     for path in local:
         print("Local change", json.dumps(path.decode(errors="surrogateescape")))
+    if mode == "read-only" and index_changed:
+        # These are clues relative to HEAD. The old digest cannot identify
+        # every changed file, especially after commits.
+        staged = subprocess.check_output(
+            [
+                "git",
+                "-C",
+                str(root),
+                "diff",
+                "--cached",
+                "--name-only",
+                "--no-renames",
+                "-z",
+                "--",
+                *EVIDENCE_PATHS,
+            ]
+        )
+        for path in staged.split(b"\0"):
+            if path:
+                print(
+                    "Staged candidate",
+                    json.dumps(path.decode(errors="surrogateescape")),
+                )
     if proposal is None:
         if mode != "read-only":
             raise ValueError("a reviewed proposal is required")
@@ -198,29 +221,6 @@ def run(root, mode, proposal=None, expected=None):
             print(
                 f"Partial view. Read {BRIEF} for context outside the maintained section before acting."
             )
-        if index_changed:
-            # These are clues relative to HEAD. The old digest cannot identify
-            # every changed file, especially after commits.
-            staged = subprocess.check_output(
-                [
-                    "git",
-                    "-C",
-                    str(root),
-                    "diff",
-                    "--cached",
-                    "--name-only",
-                    "--no-renames",
-                    "-z",
-                    "--",
-                    *EVIDENCE_PATHS,
-                ]
-            )
-            for path in staged.split(b"\0"):
-                if path:
-                    print(
-                        "Staged candidate",
-                        json.dumps(path.decode(errors="surrogateescape")),
-                    )
         review = bool(changed or local or not pins)
         if review:
             print("Reassess before resuming. Treat the saved next step as historical.")
