@@ -1,0 +1,85 @@
+"""Keep a question open across Auteur drafts. Reads manuscript text only."""
+import argparse, difflib, hashlib, json, re, sqlite3
+from pathlib import Path
+
+def passages(book):
+    current = None
+    seen = set()
+    rows = []
+    for i,line in enumerate(book.read_text(encoding='utf-8-sig').splitlines(),1):
+        marker = re.match(r'\s*<!--\s*auteur:(end-)?chapter\s+id=([^\s>]+)',line)
+        if marker:
+            end, name = marker.groups()
+            if end and name == current:
+                current = None
+            elif not end and current is None and name not in seen:
+                seen.add(name)
+                current = name
+            else:
+                raise ValueError(f'Check chapter marker on line {i}')
+        elif current and line.strip() and not line.lstrip().startswith('<!--'):
+            rows.append((i,current+' | '+' '.join(line.split())))
+    if current or not seen:
+        raise ValueError('Expected complete Auteur chapter markers')
+    return rows
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--journal',default='threads.sqlite')
+    parser.add_argument('book',type=Path)
+    sub = parser.add_subparsers(dest='action')
+    add = sub.add_parser('add',help='Track any of these literal fragments, ignoring case')
+    add.add_argument('question')
+    add.add_argument('terms',nargs='+')
+    decide = sub.add_parser('decide',help='Record a judgment for the displayed evidence')
+    decide.add_argument('id',type=int)
+    decide.add_argument('token')
+    decide.add_argument('note')
+    a = parser.parse_args()
+    if Path(a.journal).resolve()==a.book.resolve():
+        parser.error('Choose a separate journal')
+    try:
+        rows = passages(a.book)
+    except (OSError,ValueError) as e:
+        parser.error(str(e))
+    with sqlite3.connect(a.journal) as db:
+        db.execute('create table if not exists threads(id integer primary key, question, terms)')
+        db.execute('create table if not exists notes(thread, draft, evidence, note)')
+        db.execute('begin immediate')
+        target = getattr(a,'id',None)
+        if a.action=='add':
+            if not all(x.strip() for x in [a.question,*a.terms]):
+                parser.error('Use nonempty terms and question')
+            target=db.execute('insert into threads(question,terms) values (?,?)',
+                              (a.question,json.dumps(a.terms))).lastrowid
+        threads=db.execute('select * from threads where ? is null or id=? order by id',(target,target)).fetchall()
+        if not threads:
+            parser.error('No such thread. Start with add QUESTION TERM [TERM ...]')
+        for key,question,raw in threads:
+            terms=json.loads(raw)
+            matches=[(i,s) for i,s in rows if any(t.casefold() in s.split(' | ',1)[1].casefold() for t in terms)]
+            evidence=[s for _,s in matches]
+            token=hashlib.sha256(json.dumps([key,question,terms,evidence]).encode()).hexdigest()[:12]
+            histories=db.execute('select draft,evidence,note from notes where thread=? order by rowid',(key,)).fetchall()
+            last=json.loads(histories[-1][1]) if histories else []
+            if a.action=='decide':
+                if a.token!=token or not a.note.strip():
+                    parser.error('Review current evidence and supply its token and a nonempty note')
+                db.execute('insert into notes values (?,?,?,?)',(key,a.book.name,json.dumps(evidence),a.note))
+                print('Saved decision for',question)
+                continue
+            status='OPEN' if not histories else 'REVISIT' if last!=evidence else 'MATCHES UNCHANGED'
+            print(f'\n#{key} {status}  {question}\nAny of {terms} • {len(matches)} matching lines • {a.book.name}')
+            for draft,_,note in histories:
+                print(f'  {draft} → {note}')
+            if not matches:
+                print('No matching lines. Check for renaming or removal.')
+            for op,i,j,m,n in difflib.SequenceMatcher(None,last,evidence,autojunk=False).get_opcodes():
+                if op!='equal':
+                    for s in last[i:j]:
+                        print('- prior',s)
+                for line,s in matches[m:n]:
+                    print(' ' if op=='equal' else '+',f'L{line}',s)
+            print(f'After reading, append: decide {key} {token} "your note"')
+if __name__=='__main__':
+    main()

@@ -1,0 +1,5 @@
+Whole-book `python3 tool.py compare book_v001.md book_v002.md --summary` now reports changes in the relative order of shared chapters, followed by the existing chapter statuses. Omit `--summary` for prose diffs. `--chapter ID` remains focused on one chapter and does not report book-wide order. Existing note, board, and resolve commands are unchanged.
+
+Evidence: the supplied versions report chapters 01–04 unchanged and 05 changed, with no order change. In a temporary copy of the actual v002 chapters, swapping 01 and 02 reported the old and new sequences while all five prose statuses remained unchanged. As a rival, chapter-status-only comparison misses that consequential swap. Adding 01 before the other four reported it as added without a false reorder.
+
+Strongest counterexample: a continuity concern can span chapters, but notes still attach to only one chapter and cannot show whether its specific passage changed. Next uncertainty: whether passage anchors or cross-chapter links best support the writer's actual review workflow. Outside-chapter text and marker metadata remain unexamined.

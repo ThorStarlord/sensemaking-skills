@@ -1,0 +1,44 @@
+--- a/tool.py
++++ b/tool.py
+@@ -44,0 +45,30 @@
++def evidence(book, terms):
++    needles = [term.casefold() for term in terms]
++    return [(chapter, number, line)
++            for chapter, body in book.items()
++            for number, line in enumerate(body.splitlines(), 1)
++            if any(term in line.casefold() for term in needles)]
++
++def show_watch(book, note, detail):
++    terms = note['watch']
++    before = [tuple(row) for row in note['matches']]
++    now = evidence(book, terms)
++    # Ignore line-number shifts while preserving chapter, order, and repetitions.
++    def keys(rows):
++        return [(chapter, line) for chapter, _, line in rows]
++    original, current = keys(before), keys(now)
++    status = 'changed' if original != current else 'unchanged'
++    print(f"  Book matches for {' | '.join(terms)}: {status} ({len(before)} -> {len(now)})")
++    if not detail:
++        return
++    def display(prefix, rows):
++        for chapter, number, line in rows:
++            print(f'  {prefix} {chapter} L{number}: {line}')
++    matcher = difflib.SequenceMatcher(None, original, current, autojunk=False)
++    for kind, i, j, a, b in matcher.get_opcodes():
++        if kind == 'equal':
++            display(' ', now[a:b])
++        else:
++            display('-', before[i:j])
++            display('+', now[a:b])
++
+@@ -51,0 +82 @@
++    n.add_argument('--watch', action='append', metavar='TERM', help='track matching lines across all chapters, case-insensitive substring, repeat for alternatives')
+@@ -53,0 +85 @@
++    b.add_argument('--evidence', action='store_true', help='show matching lines with chapter-relative numbers (- captured, + current, space unchanged)')
+@@ -74,0 +107,4 @@
++        if args.watch:
++            terms = [term.strip() for term in args.watch]
++            if not all(terms): raise ValueError('watch term cannot be empty')
++            data['notes'][-1].update(watch=terms, matches=evidence(book, terms))
+@@ -81,0 +118 @@
++            if x.get('watch'): show_watch(book, x, args.evidence)

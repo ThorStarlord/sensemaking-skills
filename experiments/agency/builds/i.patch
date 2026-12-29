@@ -1,0 +1,9 @@
+--- a/alternative.md
++++ b/alternative.md
+@@ -391,2 +391,4 @@
+-<!-- auteur:chapter id=chapter_05 expression_revision=2 -->
+-The following afternoon, Tomas laid two birds on the common room table. He set the one with the notched wing on the windowsill. On the other, he pressed one wing inward until it lay against the body.
++<!-- auteur:chapter id=chapter_05 expression_revision=3 -->
++The following afternoon, Tomas laid two birds on the common-room table. He set the notched one on the windowsill, where its shadow fell short of the painted branch. On the other, uncut bird, he pressed one wing inward until it lay against the body.
++
++Yesterday he had held the first bird up until the light moved away. Today he watched the second bird beneath his hand.

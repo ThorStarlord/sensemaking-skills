@@ -72,5 +72,7 @@ if __name__ == "__main__":
     if len(sys.argv) == 1:
         with TemporaryDirectory() as folder:
             trial(Path(folder).resolve())
-    else:
+    elif len(sys.argv) == 3 and sys.argv[2] in {"resume", "crash"}:
         restart(Path(sys.argv[1]), sys.argv[2] == "crash")
+    else:
+        sys.exit("expected no arguments or a trial directory and crash|resume")

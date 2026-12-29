@@ -1,0 +1,14 @@
+--- a/tool.py
++++ b/tool.py
+@@ -61,0 +62,8 @@
++        if not args.chapter:
++            # Compare relative order of shared chapters, excluding insertions/removals.
++            old_order = [ch for ch in old if ch in new]
++            new_order = [ch for ch in new if ch in old]
++            if old_order != new_order:
++                print('Chapter order changed:')
++                print('  old: ' + ' -> '.join(old_order))
++                print('  new: ' + ' -> '.join(new_order))
+@@ -68 +76 @@
+-        print('Note: markers, metadata, separators, and text outside chapters are not compared.')
++        print('Note: marker contents, metadata, separators, and text outside chapters are not compared.')

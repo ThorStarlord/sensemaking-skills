@@ -239,3 +239,14 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** Compare when an insight changes work and whether another route catches up. Separate supplied distinctions from successor inventions.
 - **Open question:** Do equally informed successors choose better work with this guidance when both inherit the same implementation?
 - **Related records:** GDA-015 and experiments/frontier/README.md
+
+## Lesson 18 — Test the proposed correction as well as the verdict
+
+- **Status:** `active`
+- **Prior understanding:** An inherited question, literal evidence and a complete prose diff might be sufficient for a returning editor.
+- **Observed surprise:** All three editors rejected the edit. Only the editor with intervening chapter openings and adjacent evidence preserved the valid detail while correcting the date.
+- **Causal explanation:** The unchanged middle chapter advanced time. The next paragraph after a search match supported the disputed gesture. Changing context and changing agents together prevents a causal estimate.
+- **Product consequence & newly enabled possibility:** Compare the proposed repair against primary text. Offer selective expansion around hits and across gaps. Keep ordinary diff for locating edits.
+- **Transferable insight:** Consensus can conceal incompatible repairs. Measure what survives the next change, including losses caused by the reviewer.
+- **Open question:** Does a fresh beneficiary make better edits under a matched reading budget on unfamiliar material?
+- **Related records:** GDA-015 and experiments/agency/README.md
