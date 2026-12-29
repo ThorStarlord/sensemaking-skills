@@ -1,0 +1,25 @@
+# Open-ended Forward roadmap — working proposal
+
+Based on the committed projections at 3d7c843d6b59346fa88799630cde39aac8aaae67; no typed state or repository files changed. Active definition stage:f6f9d383846a5efdbab900c4; design stage:707f23b5ebadeb8565f08c5f; architecture stage:11c85485d166897a789baeb2; roadmap stage:139264256a2c7716a24f6dc1. This is an extension hypothesis, not a replacement or converged Forward record. The worktree contains unrelated modifications; working brief was read as working evidence, not committed authority.
+
+## Product future
+A long-horizon intellectual partner helps people pursue valuable projects over multiple cycles: it understands the task and its history, offers new possibilities and explanatory understanding, makes bounded contributions, tests their consequences, and carries forward only knowledge that changes future action. It should also be able to say the ordinary method is enough. The ratified vision is aspirational; actual long-horizon beneficiary benefit remains to be established.
+
+## Selected trajectory: useful work and matched learning together
+1. Choose a real, reversible software-development undertaking with a beneficiary and an outcome they value; retain the active recovery trial and separate GDA-012 author gate. Prepare a substantive first contribution and capture the assumptions that would reverse it.
+2. Compare a returning partner with a capable ordinary maintainer on equivalent information, with independent initial judgments. Include a changed case and measure user outcome, errors and effort. Use the example in partner-example.md as a test design, not trial evidence.
+3. Feed surprises to the earliest affected definition/design/architecture premise; retain only decision-changing findings in existing continuity surfaces. Replicate observed advantage across a second workflow before making general claims.
+
+Horizon 1: make a useful, bounded contribution on a real return visit and establish if a changed case alters the decision. Integration: existing development brief and typed continuity; no fourth store. Success: the beneficiary can act on a correctly grounded recommendation, including safe non-action; failure: invented authority, suppressed distinct work, or a recommendation unchanged by a decisive contrary trace.
+
+Horizon 2: evaluate repeated independent use against ordinary practice, including beneficiary outcomes, intervention burden and durable improvements. If both paths work but beneficiaries remain stuck, rethink the experience; if both fail on a boundary, revisit architecture; if equal, keep the lighter path.
+
+Completion (open-ended capability, not a release date): a trusted, usable partner that can sustain real undertakings across changing people and circumstances, productively generate and challenge ideas, execute within authorization, explain and revise its reasoning, and learn when its inherited understanding matters. No finite trial proves universal mastery; ongoing challenge and maintenance remain necessary.
+
+## Alternatives and reopening conditions
+- Continuity-first: strengthen schemas, projections, freshness and effect-boundary guarantees before substantive work. Fits integrated product and may be warranted if traces show recurring inability to recover authority; risks constructing infrastructure without beneficiary value. Reopen if matched work repeatedly fails due to unresolvable provenance or unsafe effects. Avoid further adapters until the real destination boundary is understood.
+- Ordinary-practice-first: perform real work with ordinary notes and defer additional partner intervention. Strongest low-cost comparator and avoids ceremony; by itself does not develop the owner-committed integrated system or show cumulative capability. Prefer on matched outcomes and lower effort; reopen richer support if ordinary successors repeatedly lose decision-changing knowledge.
+- Useful work plus matched learning (selected): advances productive agency and evidence simultaneously, building on the existing three-surface architecture. Requires a willing real beneficiary, reversible task, equivalent information and meaningful outcome measures. The near-term risk is extra test overhead; do not create a new storage layer for a single case. Pivot to foundational repair if recoverable evidence shows the current surfaces cannot preserve the distinctions required for safe action, or to the ordinary route if there is no incremental benefit.
+
+## Evidence and claim limits
+The active architecture describes three stores and a unified read-only check, with mechanical verification only. Operator evidence records five fresh operators making the same correct continuation query, two successors tying on eight probes with the destination distinction supplied, and simulated duplicate prevention when the row was itself the effect. These findings do not establish benefit in real external workflows. The independent fresh-context substantive review required for a converged Forward stage has not occurred here; this proposal is provisional.

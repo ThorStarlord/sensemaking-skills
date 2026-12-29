@@ -1,0 +1,23 @@
+--- a/src/sensemaking_skills/development_brief.py
++++ b/src/sensemaking_skills/development_brief.py
+@@ -198,9 +198,9 @@
+             print(
+                 f"Partial view. Read {BRIEF} for context outside the maintained section before acting."
+             )
+-        if index_changed:
+-            # These are clues relative to HEAD. The old digest cannot identify
+-            # every changed file, especially after commits.
++        if old:
++            # Staged paths remain relevant even after regeneration: matching
++            # an index digest does not prove the recommendation was reviewed.
+             staged = subprocess.check_output(
+                 [
+                     "git",
+@@ -220,6 +220,7 @@
+                     print(
+                         "Staged candidate",
+                         json.dumps(path.decode(errors="surrogateescape")),
++                        "(relative to HEAD; review not established)",
+                     )
+         review = bool(changed or local or not pins)
+         if review:
