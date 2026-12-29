@@ -1,0 +1,194 @@
+diff --git a/lab/README.md b/lab/README.md
+new file mode 100644
+index 0000000..a87af40
+--- /dev/null
++++ b/lab/README.md
+@@ -0,0 +1,13 @@
++# Relay
++
++From lab run `python3 relay.py resume`. It replays both recorded actions in fresh processes. Run `python3 test_relay.py` for the standalone suite.
++
++For another trusted local project copy relay.py alone. Supply goal.json following this example, with each check containing arguments to the current Python interpreter. Review those programs before running them. Use independent, repeatable behavior checks that fail until the requested effect works. Run `python3 relay.py start` once and carry progress.json and the project together. Use one writer at a time.
++
++Each successor runs resume, exercises the reported check, implements the missing behavior and runs `python3 relay.py advance NAME`. Repair stale behavior first and resume again. A failed attempt leaves history intact. Changing the selected goal or replacing a check command with an unrelated passing command requires a new selection in a separate directory.
++
++## Handoff
++
++The first run demonstrated inheriting an editor's uppercase action, rejecting missing lowercase support and adding it. A later probe broke uppercase while lowercase and title case worked. Relay incorrectly advertised title as live despite refusing to save it. The successor change skips the candidate, reports BLOCKED and still replays all historical actions. The fixture repairs uppercase and advances title without starting over.
++
++Same-context review covered local behavior, goal preservation and substitution via the CLI and plan. This is a sequential local demonstration. Check programs and state are trusted. Replacing the contents of a verifier with a no-op can still fake success. For stronger protection, keep acceptance checks in a separately reviewed immutable checkout and test that mutation before relying on untrusted contributors.
+diff --git a/lab/goal.json b/lab/goal.json
+new file mode 100644
+index 0000000..8c078d7
+--- /dev/null
++++ b/lab/goal.json
+@@ -0,0 +1,9 @@
++{
++ "beneficiary":"Successive coding agents",
++ "outcome":"Continue an approved software goal across sessions despite regressions and distracting green checks.",
++ "authority":"Local lab only. Keep the selected actions fixed.",
++ "actions":[
++  {"name":"inherit","effect":"Recover the goal and replay a working action in a fresh process.","check":["test_relay.py","Relay.test_inherit"]},
++  {"name":"guard","effect":"Prevent publication of a new action on a broken foundation and identify what still works.","check":["test_relay.py","Relay.test_guard"]}
++ ]
++}
+diff --git a/lab/progress.json b/lab/progress.json
+new file mode 100644
+index 0000000..555a5cb
+--- /dev/null
++++ b/lab/progress.json
+@@ -0,0 +1,7 @@
++{
++  "selection": "64cd6fe742654d85af7ef16f96530fd3ee4d91451cfab0f80246ecfb230b989d",
++  "done": [
++    "inherit",
++    "guard"
++  ]
++}
+diff --git a/lab/relay.py b/lab/relay.py
+new file mode 100644
+index 0000000..947ef81
+--- /dev/null
++++ b/lab/relay.py
+@@ -0,0 +1,66 @@
++"""Replay ordered, owner-selected acceptance checks in a trusted project."""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import sys
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("operation", choices=["start", "resume", "advance"])
++    parser.add_argument("action", nargs="?")
++    args = parser.parse_args()
++    plan = json.loads(Path("goal.json").read_text())
++    key = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
++    state = Path("progress.json")
++    actions = plan["actions"]
++    names = [a["name"] for a in actions]
++    if not names or len(names) != len(set(names)):
++        parser.error("select distinct actions")
++    print(plan["beneficiary"], plan["outcome"], plan["authority"], sep="\n")
++    if args.operation == "start":
++        if state.exists():
++            parser.error("already selected")
++        with state.open("x") as f:
++            json.dump({"selection": key, "done": []}, f)
++    record = json.loads(state.read_text())
++    done = record["done"]
++    if record["selection"] != key or done != names[:len(done)]:
++        parser.error("selection changed; restore approved goal and progress")
++    upcoming = actions[len(done):]
++    if args.operation == "advance" and (not upcoming or args.action != upcoming[0]["name"]):
++        parser.error("outside next selected action")
++    failures = []
++    count = len(done) + int(args.operation == "advance")
++    for i, item in enumerate(actions[:count]):
++        if failures and i == len(done):
++            print("BLOCKED", item["name"])
++            break
++        try:
++            result = subprocess.run([sys.executable, *item["check"]], timeout=30)
++            passed = result.returncode == 0
++        except subprocess.TimeoutExpired:
++            passed = False
++        status = "LIVE" if passed else ("STALE" if i < len(done) else "MISSING")
++        print(status, item["name"], item["effect"], flush=True)
++        if not passed:
++            failures.append(item)
++    if failures:
++        print("Repair first", failures[0])
++        return 1
++    if args.operation == "advance":
++        done.append(args.action)
++        temp = state.with_suffix(".tmp")
++        temp.write_text(json.dumps(record, indent=2) + "\n")
++        temp.replace(state)
++    if count < len(actions):
++        print("Next", actions[count])
++    else:
++        print("Selected checks demonstrated")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/lab/test_relay.py b/lab/test_relay.py
+new file mode 100644
+index 0000000..ff990f9
+--- /dev/null
++++ b/lab/test_relay.py
+@@ -0,0 +1,69 @@
++import json
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import unittest
++
++CLI = Path(__file__).resolve().with_name("relay.py")
++
++
++class Relay(unittest.TestCase):
++    def setUp(self):
++        folder = tempfile.TemporaryDirectory()
++        self.addCleanup(folder.cleanup)
++        self.root = Path(folder.name)
++        self.goal = self.root / "goal.json"
++        self.state = self.root / "progress.json"
++        self.goal.write_text(json.dumps(dict(
++            beneficiary="Editors", outcome="Transform copy", authority="Local",
++            actions=[dict(name=name, effect=expected, check=["verify.py", name, expected])
++                     for name, expected in zip(["upper", "lower", "title"], ["AB", "ab", "Ab"])]
++        )))
++        (self.root / "verify.py").write_text(
++            "import sys, editor\nsys.exit(editor.apply(sys.argv[1], 'aB') != sys.argv[2])")
++        self.editor = self.root / "editor.py"
++        self.editor.write_text("def apply(op, text): return text.upper()")
++        self.run_cli("start")
++        self.run_cli("advance", "upper")
++
++    def run_cli(self, *args, code=0):
++        result = subprocess.run([sys.executable, CLI, *args], cwd=self.root,
++                                capture_output=True, text=True)
++        self.assertEqual(result.returncode, code, result.stderr + result.stdout)
++        return result.stdout
++
++    def test_inherit(self):
++        report = self.run_cli("resume")
++        for phrase in ["Editors", "Transform copy", "LIVE upper", "lower"]:
++            self.assertIn(phrase, report)
++        self.assertIn("MISSING lower", self.run_cli("advance", "lower", code=1))
++        self.editor.write_text("def apply(op, text): return getattr(text, op)()")
++        self.run_cli("advance", "lower")
++        self.assertIn("LIVE lower", self.run_cli("resume"))
++
++
++    def test_guard(self):
++        self.editor.write_text("def apply(op, text): return getattr(text, op)()")
++        self.run_cli("advance", "lower")
++        saved = self.state.read_bytes()
++        self.run_cli("advance", "lint", code=2)
++        original = self.goal.read_text()
++        plan = json.loads(original)
++        plan["actions"][2]["check"] = ["-c", "pass"]
++        self.goal.write_text(json.dumps(plan))
++        self.run_cli("advance", "title", code=2)
++        self.goal.write_text(original)
++        self.editor.write_text("def apply(op, text): return text if op=='upper' else getattr(text, op)()")
++        report = self.run_cli("advance", "title", code=1)
++        self.assertIn("STALE upper", report)
++        self.assertIn("LIVE lower", report)
++        self.assertIn("BLOCKED title", report)
++        self.assertEqual(saved, self.state.read_bytes())
++        self.editor.write_text("def apply(op, text): return getattr(text, op)()")
++        self.run_cli("advance", "title")
++        self.assertIn("LIVE title", self.run_cli("resume"))
++
++
++if __name__ == "__main__":
++    unittest.main()

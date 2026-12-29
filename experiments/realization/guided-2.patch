@@ -1,0 +1,76 @@
+diff --git a/lab/README.md b/lab/README.md
+index a87af40..24089ff 100644
+--- a/lab/README.md
++++ b/lab/README.md
+@@ -13,0 +14,18 @@ Same-context review covered local behavior, goal preservation and substitution v
++
++### Preview the next action before recording it
++
++Previously a successor had to advance to see a verified pass through Relay. Run
++`python3 relay.py probe NAME` for the next selected action in an unfinished
++project. READY leaves progress unchanged. Checks still execute and may have
++side effects. Run advance to replay checks and record the action.
++
++Run `python3 test_relay.py Relay.test_probe -v` here because both lab actions
++are already recorded. The editor fixture tries missing lowercase, rejects lint
++and skipping ahead, blocks working lowercase after uppercase breaks, repairs
++uppercase and previews lowercase before recording it. Any change to progress
++during preview or READY on a stale foundation would invalidate this behavior.
++The selected lab actions remain fixed, so run the full suite separately from resume.
++
++The first preview run incorrectly reported LIVE upper after a same-size edit
++to editor.py. Each check now starts with an empty Python bytecode cache
++(Python 3.8+) so rapid edits are visible. This does not isolate other caches.
+diff --git a/lab/relay.py b/lab/relay.py
+index 947ef81..075c9c4 100644
+--- a/lab/relay.py
++++ b/lab/relay.py
+@@ -7,0 +8 @@ import sys
++import tempfile
+@@ -12 +13 @@ def main():
+-    parser.add_argument("operation", choices=["start", "resume", "advance"])
++    parser.add_argument("operation", choices=["start", "resume", "probe", "advance"])
+@@ -33 +34,2 @@ def main():
+-    if args.operation == "advance" and (not upcoming or args.action != upcoming[0]["name"]):
++    checking_next = args.operation in ("probe", "advance")
++    if checking_next and (not upcoming or args.action != upcoming[0]["name"]):
+@@ -36 +38 @@ def main():
+-    count = len(done) + int(args.operation == "advance")
++    count = len(done) + int(checking_next)
+@@ -42 +44,5 @@ def main():
+-            result = subprocess.run([sys.executable, *item["check"]], timeout=30)
++            # Equal-size edits in one timestamp tick can reuse stale bytecode.
++            with tempfile.TemporaryDirectory() as cache:
++                result = subprocess.run(
++                    [sys.executable, "-B", "-X", f"pycache_prefix={cache}", *item["check"]],
++                    timeout=30)
+@@ -46,0 +53,2 @@ def main():
++        if i == len(done) and args.operation == "probe" and passed:
++            status = "READY"
+@@ -58 +66,3 @@ def main():
+-    if count < len(actions):
++    if args.operation == "probe":
++        print("Unrecorded. Run python3 relay.py advance", args.action)
++    elif count < len(actions):
+diff --git a/lab/test_relay.py b/lab/test_relay.py
+index ff990f9..3e31495 100644
+--- a/lab/test_relay.py
++++ b/lab/test_relay.py
+@@ -45,0 +46,17 @@ class Relay(unittest.TestCase):
++    def test_probe(self):
++        saved = self.state.read_bytes()
++        self.assertIn("MISSING lower", self.run_cli("probe", "lower", code=1))
++        self.editor.write_text("def apply(op, text): return text.lower()")
++        self.run_cli("probe", "lint", code=2)
++        self.run_cli("probe", "title", code=2)
++        report = self.run_cli("probe", "lower", code=1)
++        self.assertIn("STALE upper", report)
++        self.assertIn("BLOCKED lower", report)
++        self.assertNotIn("READY", report)
++        self.editor.write_text("def apply(op, text): return getattr(text, op)()")
++        self.assertIn("READY lower", self.run_cli("probe", "lower"))
++        self.assertEqual(saved, self.state.read_bytes())
++        self.assertNotIn("LIVE lower", self.run_cli("resume"))
++        self.run_cli("advance", "lower")
++        self.assertIn("LIVE lower", self.run_cli("resume"))
++

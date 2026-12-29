@@ -1,0 +1,100 @@
+diff --git a/lab/HANDOFF.md b/lab/HANDOFF.md
+index 0534bc3..efecbec 100644
+--- a/lab/HANDOFF.md
++++ b/lab/HANDOFF.md
+@@ -3 +3 @@
+-Run `python relay.py resume` here. Inspect the goal and any failures before acting. The three selected behaviors are demonstrated in this checkout. A fresh replay checks the current implementation. A stale snapshot means the recorded source hash differs, even when the present checks succeed. Restore regressions before extending the product.
++Run `python relay.py resume` here. Inspect the goal and any failures before acting. The four selected behaviors are demonstrated in this checkout. A fresh replay checks the current implementation. A stale snapshot means the recorded source hash differs, even when the present checks succeed. Restore regressions before extending the product.
+@@ -17 +17 @@ After recover.py succeeded, guard.py exposed duplicate credit for unchanged sour
+-Trust the history, interpreter, dependencies and test authors. A superficial edit can change a hash. Test quality determines whether a behavior matters. The fixture's two order checks deliberately share a failure condition to exercise reporting. The tool rejects unselected passing scripts but cannot judge semantic relevance. The current plan is finite. A useful next extension would append a reviewed failing check after completion while retaining all prior entries and the original goal. There is no append command yet.
++Trust the history, interpreter, dependencies and test authors. A superficial edit can change a hash. Test quality determines whether a behavior matters. The fixture's two order checks deliberately share a failure condition to exercise reporting. The tool rejects unselected passing scripts but cannot judge semantic relevance.
+@@ -19,0 +20,6 @@ NOT_REVIEWED under the repository's specialist review process. Ordinary function
++
++## Extending a completed plan
++
++From a verified, unchanged baseline write a trusted check that exits 1 for a missing behavior. Run `python relay.py append CHECK.py "Describe the new behavior"`. Review its failure for relevance. Exit 1 can also mean an incidental error. Append pins the check without credit. Run resume, implement, advance CHECK.py, and resume again. The active plan lives in relay.json. goal.json remains the original seed.
++
++A fresh successor replayed the three original checks and observed extend.py fail on the missing append command. To bootstrap this command once, the successor manually added the failing check and digest to relay.json before implementation. Advancement reported STALE, replayed the three inherited checks, and verified extend.py. Fresh resume verified all four. The new fixture rejects an already passing candidate and substitution of a passing script after selection.
+diff --git a/lab/extend.py b/lab/extend.py
+new file mode 100644
+index 0000000..48eed81
+--- /dev/null
++++ b/lab/extend.py
+@@ -0,0 +1,28 @@
++import json
++import unittest
++from recover import Session
++
++
++class Extend(Session):
++    def test_extend(self):
++        self.call("advance", "one.py")
++        self.source.write_text("x=2")
++        self.call("advance", "two.py")
++        record = self.root / "relay.json"
++        before = json.loads(record.read_text())
++        self.call("append", "other.py", "Already passes", ok=False)
++        self.assertEqual(before, json.loads(record.read_text()))
++        check = self.root / "three.py"
++        check.write_text("import app\nif app.x < 3: raise SystemExit(1)")
++        self.call("append", "three.py", "Count three")
++        self.assertIn("Count three", self.call("resume"))
++        self.source.write_text("x=3")
++        self.call("advance", "other.py", ok=False)
++        self.assertIn("STALE", self.call("advance", "three.py"))
++        after = json.loads(record.read_text())
++        self.assertEqual(before["history"], after["history"][:-1])
++        self.assertEqual(before["plan"]["goal"], after["plan"]["goal"])
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/lab/relay.json b/lab/relay.json
+index c9e0823..93cfd2b 100644
+--- a/lab/relay.json
++++ b/lab/relay.json
+@@ -10 +10,2 @@
+-      "repair.py": "Collect all failed inherited checks in one replay so the successor can scope repairs."
++      "repair.py": "Collect all failed inherited checks in one replay so the successor can scope repairs.",
++      "extend.py": "Extend a completed plan with one reviewed failing check, retaining the goal and evidence."
+@@ -16 +17,2 @@
+-    "repair.py": "df64398fc875c978e58846411e4a47e52835dabc7d476b38648944311c199cc9"
++    "repair.py": "df64398fc875c978e58846411e4a47e52835dabc7d476b38648944311c199cc9",
++    "extend.py": "894279123118a681d2c0445218ee97cbb4c2f0ee12344fce64393ac086a3b467"
+@@ -35,0 +38,6 @@
++    },
++    {
++      "action": "extend.py",
++      "sources": {
++        "relay.py": "42f408ae283fc6c3afcadc88cd475aa91bd7a35cdfaecc1a448d7f4be1ef80a6"
++      }
+diff --git a/lab/relay.py b/lab/relay.py
+index 2099a57..6dca792 100644
+--- a/lab/relay.py
++++ b/lab/relay.py
+@@ -18 +18 @@ def main():
+-    parser.add_argument("operation", choices=["select", "resume", "advance"])
++    parser.add_argument("operation", choices=["select", "resume", "advance", "append"])
+@@ -19,0 +20 @@ def main():
++    parser.add_argument("description", nargs="?")
+@@ -20,0 +22,2 @@ def main():
++    if args.operation != "append" and args.description is not None:
++        parser.error("description only valid for append")
+@@ -63 +66,12 @@ def main():
+-    if args.operation == "advance":
++    if args.operation == "append":
++        if pending or not (args.description or "").strip() or args.action in actions:
++            parser.error("complete the plan and supply a new check and description")
++        if current != history[-1]["sources"]:
++            parser.error("append against the recorded baseline")
++        candidate = digest([args.action])
++        result = subprocess.run([sys.executable, "-B", args.action], timeout=30)
++        if result.returncode != 1 or digest([args.action]) != candidate:
++            parser.error("expected a stable failing check with exit code 1")
++        plan["actions"][args.action] = args.description
++        state["checks"].update(candidate)
++    if args.operation in ("advance", "append"):
+@@ -66 +80,2 @@ def main():
+-        history.append(dict(action=args.action, sources=current))
++        if args.operation == "advance":
++            history.append(dict(action=args.action, sources=current))

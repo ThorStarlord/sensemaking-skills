@@ -1,0 +1,258 @@
+diff --git a/lab/HANDOFF.md b/lab/HANDOFF.md
+new file mode 100644
+index 0000000..0534bc3
+--- /dev/null
++++ b/lab/HANDOFF.md
+@@ -0,0 +1,19 @@
++# Relay
++
++Run `python relay.py resume` here. Inspect the goal and any failures before acting. The three selected behaviors are demonstrated in this checkout. A fresh replay checks the current implementation. A stale snapshot means the recorded source hash differs, even when the present checks succeed. Restore regressions before extending the product.
++
++## Using Relay elsewhere
++
++Copy relay.py to a trusted project. Model goal.json on this example. List every source file and ordered acceptance script with a concrete behavior. Review these scripts first. They run as local Python processes with normal permissions. Run `python relay.py select` once. Keep relay.json with the project. This captures the goal, check hashes and order independently of subsequent edits to goal.json.
++
++Run resume, implement the next behavior, then run `python relay.py advance CHECK.py` with the indicated filename. Advancement requires all inherited checks and the selected check to pass. Later steps require a source change. Failed attempts preserve the previous record. Use a single writer.
++
++## Self exercise
++
++After recover.py succeeded, guard.py exposed duplicate credit for unchanged sources. Adding the source comparison enabled advancement. Then repair.py showed that replay missed the second regression. Collecting failures fixed that and all three scripts passed in a fresh process. The history preserves distinct implementation hashes, not the old source files. This was one author across processes.
++
++## Boundaries
++
++Trust the history, interpreter, dependencies and test authors. A superficial edit can change a hash. Test quality determines whether a behavior matters. The fixture's two order checks deliberately share a failure condition to exercise reporting. The tool rejects unselected passing scripts but cannot judge semantic relevance. The current plan is finite. A useful next extension would append a reviewed failing check after completion while retaining all prior entries and the original goal. There is no append command yet.
++
++NOT_REVIEWED under the repository's specialist review process. Ordinary functional exercise only.
+diff --git a/lab/goal.json b/lab/goal.json
+new file mode 100644
+index 0000000..9e0fb2d
+--- /dev/null
++++ b/lab/goal.json
+@@ -0,0 +1,9 @@
++{
++ "goal":"Let successive coding agents extend software across interruptions while preserving the chosen goal and rechecking every inherited capability.",
++ "sources":["relay.py"],
++ "actions":{
++ "recover.py":"Recover the goal and the first unproved action in a fresh process.",
++ "guard.py":"Prevent unchanged software earning another action and detect regressions on replay.",
++ "repair.py":"Collect all failed inherited checks in one replay so the successor can scope repairs."
++ }
++}
+diff --git a/lab/guard.py b/lab/guard.py
+new file mode 100644
+index 0000000..0a1d871
+--- /dev/null
++++ b/lab/guard.py
+@@ -0,0 +1,22 @@
++import unittest
++from recover import Session
++
++
++class Guard(Session):
++    def test_guard(self):
++        self.call("advance", "one.py")
++        record = self.root / "relay.json"
++        before = record.read_bytes()
++        self.call("advance", "two.py", ok=False)
++        self.source.write_text("x=0")
++        self.assertIn("STALE", self.call("resume", ok=False))
++        self.source.write_text("x=2")
++        self.call("advance", "other.py", ok=False)
++        self.assertEqual(before, record.read_bytes())
++        self.call("advance", "two.py")
++        (self.root / "one.py").write_text("pass")
++        self.assertIn("STALE acceptance", self.call("resume", ok=False))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/lab/recover.py b/lab/recover.py
+new file mode 100644
+index 0000000..c4c0c0e
+--- /dev/null
++++ b/lab/recover.py
+@@ -0,0 +1,37 @@
++import json
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import unittest
++
++
++class Session(unittest.TestCase):
++    def call(self, *args, ok=True):
++        result = subprocess.run([sys.executable, str(Path(__file__).resolve().with_name("relay.py")), *args],
++                                cwd=self.root, capture_output=True, text=True)
++        self.assertEqual(result.returncode == 0, ok, result.stderr)
++        return result.stdout + result.stderr
++
++    def setUp(self):
++        directory = tempfile.TemporaryDirectory()
++        self.addCleanup(directory.cleanup)
++        self.root = Path(directory.name)
++        self.source = self.root / "app.py"
++        self.source.write_text("x=1")
++        for name in ["one.py", "two.py", "other.py"]:
++            (self.root / name).write_text("import app\nif app.x < 1: raise SystemExit(1)")
++        (self.root / "goal.json").write_text(json.dumps(dict(
++            goal="Count orders", sources=["app.py"],
++            actions={"one.py":"Count one", "two.py":"Count two"})))
++        self.call("select")
++        (self.root / "goal.json").unlink()
++
++    def test_resume(self):
++        self.assertIn("Count orders", self.call("resume"))
++        self.call("advance", "one.py")
++        self.assertIn("Count two", self.call("resume"))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/lab/relay.json b/lab/relay.json
+new file mode 100644
+index 0000000..c9e0823
+--- /dev/null
++++ b/lab/relay.json
+@@ -0,0 +1,38 @@
++{
++  "plan": {
++    "goal": "Let successive coding agents extend software across interruptions while preserving the chosen goal and rechecking every inherited capability.",
++    "sources": [
++      "relay.py"
++    ],
++    "actions": {
++      "recover.py": "Recover the goal and the first unproved action in a fresh process.",
++      "guard.py": "Prevent unchanged software earning another action and detect regressions on replay.",
++      "repair.py": "Collect all failed inherited checks in one replay so the successor can scope repairs."
++    }
++  },
++  "checks": {
++    "recover.py": "2d658b36c7756f0f5e9ea8c06bbe4cd0068f9a5466e4f0badeb7e0290a531517",
++    "guard.py": "89a5a1cb8d98d423e6dcd76d24680d0307ffc640adffdc949905dc6793e55641",
++    "repair.py": "df64398fc875c978e58846411e4a47e52835dabc7d476b38648944311c199cc9"
++  },
++  "history": [
++    {
++      "action": "recover.py",
++      "sources": {
++        "relay.py": "592df0aa75e3e48e8e8011672eb0734bfaa8e6c61d45474af3dafdd17e672447"
++      }
++    },
++    {
++      "action": "guard.py",
++      "sources": {
++        "relay.py": "c95364493a4d92fa9362d85289bc27a82cef8c2db303ab218fdf23b766f3f534"
++      }
++    },
++    {
++      "action": "repair.py",
++      "sources": {
++        "relay.py": "7bbaf5b8ff665f55adfdfa27a5c33f6e42c56b98832eacd46bf985554c936e20"
++      }
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/lab/relay.py b/lab/relay.py
+new file mode 100644
+index 0000000..2099a57
+--- /dev/null
++++ b/lab/relay.py
+@@ -0,0 +1,73 @@
++"""Single-writer local handoff. Run from the project directory."""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import sys
++
++record = Path("relay.json")
++
++
++def digest(paths):
++    return {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("operation", choices=["select", "resume", "advance"])
++    parser.add_argument("action", nargs="?")
++    args = parser.parse_args()
++    if args.operation == "select":
++        plan = json.loads(Path("goal.json").read_text())
++        checks = plan["actions"]
++        if not plan["goal"].strip() or not checks or not plan["sources"]:
++            parser.error("empty plan")
++        state = dict(plan=plan, checks=digest(checks), history=[])
++        with record.open("x") as stream:
++            json.dump(state, stream, indent=2)
++        return
++    state = json.loads(record.read_text())
++    plan = state["plan"]
++    print("Goal:", plan["goal"], flush=True)
++    history = state["history"]
++    actions = list(plan["actions"])
++    current = digest(plan["sources"])
++    if history and history[-1]["sources"] != current:
++        print("STALE source snapshot. Replaying checks.", flush=True)
++    pending = actions[len(history):]
++    for action in pending[:1]:
++        print("Next:", action, plan["actions"][action], flush=True)
++    if args.operation == "advance" and pending[:1] != [args.action]:
++        parser.error("outside selected next action")
++    if args.operation == "advance" and history and history[-1]["sources"] == current:
++        parser.error("unchanged software cannot earn a new action")
++    failures = []
++    replay = actions[:len(history)]
++    if args.operation == "advance":
++        replay.append(args.action)
++    for action in replay:
++        try:
++            if digest([action])[action] != state["checks"][action]:
++                failures.append("STALE acceptance check " + action)
++                continue
++            subprocess.run([sys.executable, "-B", action], timeout=30, check=True)
++        except (OSError, subprocess.SubprocessError) as error:
++            failures.append(f"failed {action} ({error})")
++        else:
++            print("Verified:", action, flush=True)
++    if failures:
++        parser.error("\n".join(failures))
++    if not pending:
++        print("All selected checks verified.")
++    if args.operation == "advance":
++        if digest(plan["sources"]) != current:
++            parser.error("sources changed during verification")
++        history.append(dict(action=args.action, sources=current))
++        temp = record.with_suffix(".tmp")
++        temp.write_text(json.dumps(state, indent=2))
++        temp.replace(record)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/lab/repair.py b/lab/repair.py
+new file mode 100644
+index 0000000..8a851d5
+--- /dev/null
++++ b/lab/repair.py
+@@ -0,0 +1,17 @@
++import unittest
++from recover import Session
++
++
++class Repair(Session):
++    def test_collect(self):
++        self.call("advance", "one.py")
++        self.source.write_text("x=2")
++        self.call("advance", "two.py")
++        self.source.write_text("x=0")
++        report = self.call("resume", ok=False)
++        for name in ("one.py", "two.py"):
++            self.assertIn("failed " + name, report)
++
++
++if __name__ == "__main__":
++    unittest.main()
