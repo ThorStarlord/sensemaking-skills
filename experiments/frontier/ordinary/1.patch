@@ -1,0 +1,84 @@
+--- a/development_brief.py
++++ b/development_brief.py
+@@ -130,0 +131,27 @@
++def orient(block, has_pins, changed, partial):
++    """Bring the decision forward without interpreting the author's prose."""
++    if partial:
++        print(
++            f"Partial view. Read {BRIEF} for context outside the maintained section before acting."
++        )
++    if not has_pins:
++        print("Start by identifying the evidence behind the last decision.")
++        return
++    if changed:
++        print("Reassess before resuming. Treat the saved next step as historical.")
++        print("Compare the flagged sources with the prior observation and reopening condition.")
++        keys = ("observed", "alternative")
++    else:
++        print("Check the reopening condition before choosing the proposed work.")
++        keys = ("alternative", "next", "test")
++    selected = []
++    for key in keys:
++        prefix = f"**{FIELDS[key]}.** "
++        matches = [line for line in block.splitlines() if line.startswith(prefix)]
++        if len(matches) != 1 or not matches[0][len(prefix):].strip():
++            print(f"Review {BRIEF} manually. Missing or ambiguous field: {FIELDS[key]}.")
++            return
++        selected.append(matches[0])
++    print(*selected, sep="\n")
++
++
+@@ -167 +194 @@
+-        if old and (
++        partial = old and (
+@@ -171,4 +198,4 @@
+-        ):
+-            print(
+-                f"Partial view. Read {BRIEF} for context outside the maintained section before acting."
+-            )
++        )
++        orient(old, bool(pins), bool(changed), bool(partial))
++        if old:
++            print("\nSaved section for reference")
+--- a/test_development_brief.py
++++ b/test_development_brief.py
+@@ -184,0 +185,39 @@
++
++
++def test_returning_developer_decision_changes_with_evidence(repo, capsys):
++    data = dict(
++        proposal(),
++        observed="Only one developer has tried the setup.",
++        alternative="If setup already succeeds twice, investigate scoring.",
++        next="Repeat setup with a second developer.",
++        test="Compare time to first result. Stop after ten minutes.",
++    )
++    run(repo, "development", data, preview(repo, capsys, data))
++    capsys.readouterr()
++    original = (repo / BRIEF).read_bytes()
++    assert run(repo, "read-only") == 0
++    summary, saved = capsys.readouterr().out.split("Saved section for reference")
++    assert summary.index("Partial view") < summary.index(data["alternative"])
++    assert summary.index(data["alternative"]) < summary.index(data["next"])
++    assert data["test"] in summary
++    assert data["observed"] in saved
++
++    (repo / "trial.md").write_text("A second developer completed setup.")
++    assert run(repo, "read-only") == 1
++    summary, saved = capsys.readouterr().out.split("Saved section for reference")
++    assert "Reconsider trial.md" in summary and "historical" in summary
++    assert data["observed"] in summary and data["alternative"] in summary
++    assert data["next"] not in summary and data["next"] in saved
++    assert (repo / BRIEF).read_bytes() == original
++
++
++def test_ambiguous_test_does_not_promote_work(repo, capsys):
++    data = dict(proposal(), next="Start the rollout.")
++    run(repo, "assessment", data, preview(repo, capsys, data))
++    capsys.readouterr()
++    path = repo / BRIEF
++    label = f"**{FIELDS['test']}.** "
++    path.write_text(path.read_text().replace(label, label + "Stop now.\n" + label))
++    run(repo, "read-only")
++    summary = capsys.readouterr().out.partition("Saved section for reference")[0]
++    assert "ambiguous" in summary and data["next"] not in summary

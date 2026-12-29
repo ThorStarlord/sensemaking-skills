@@ -1,0 +1,199 @@
+--- a/development_brief.py
++++ b/development_brief.py
+@@ -6 +5,0 @@
+-from pathlib import Path
+@@ -10,0 +10 @@
++from pathlib import Path
+@@ -23,0 +24,7 @@
++)
++EVIDENCE_PATHS = (
++    "docs/normal-use",
++    ":(glob)experiments/**/README.md",
++    ".sensemaking/evidence",
++    ".sensemaking/knowledge",
++    ".sensemaking/register",
+@@ -67,5 +74 @@
+-            "docs/normal-use",
+-            ":(glob)experiments/**/README.md",
+-            ".sensemaking/evidence",
+-            ".sensemaking/knowledge",
+-            ".sensemaking/register",
++            *EVIDENCE_PATHS,
+@@ -74,0 +78,19 @@
++
++
++def local_evidence(root):
++    """Keep local drafts out of the shared brief and its tracked index."""
++    paths = subprocess.check_output(
++        [
++            "git",
++            "-C",
++            str(root),
++            "ls-files",
++            "-z",
++            "--others",
++            "--modified",
++            "--exclude-standard",
++            "--",
++            *EVIDENCE_PATHS,
++        ]
++    )
++    return sorted(set(paths.split(b"\0")) - {b""})
+@@ -110 +132,3 @@
+-            match = re.search(r"^- Record: `([^`]+)`", (root / path).read_text(), re.M)
++            match = re.search(
++                r"^- Record: `([^`]+)`", (root / path).read_text(), re.MULTILINE
++            )
+@@ -131 +155,20 @@
+-def run(root, mode, proposal=None, expected=None):
++def markdown_opening(file):
++    """Return a bounded, quoted clue for a local Markdown report."""
++    try:
++        if file.suffix.lower() != ".md" or file.resolve() != file or not file.is_file():
++            return None
++        with file.open("rb") as stream:
++            sample = stream.read(2048)
++        if b"\0" in sample:
++            return None
++        lines = sample.decode("utf-8-sig", errors="replace").strip().splitlines()
++        if lines:
++            return json.dumps(lines[0][:160] + ("..." if len(lines[0]) > 160 else ""))
++    except (OSError, RuntimeError):
++        pass
++    return None
++
++
++def run(root, mode, proposal=None, expected=None, *, inspect_local=False):
++    if inspect_local and (mode != "read-only" or proposal is not None):
++        raise ValueError("--inspect-local requires read-only mode without a proposal")
+@@ -142 +185,3 @@
+-    pins = re.findall(r"^- \[([^\]]+)\].*<!-- sha256 ([a-f0-9]{64}) -->\r?$", old, re.M)
++    pins = re.findall(
++        r"^- \[([^\]]+)\].*<!-- sha256 ([a-f0-9]{64}) -->\r?$", old, re.MULTILINE
++    )
+@@ -145 +190 @@
+-        len(re.findall(r"^- \[", old, re.M)) != len(pins)
++        len(re.findall(r"^- \[", old, re.MULTILINE)) != len(pins)
+@@ -159,0 +205,14 @@
++    local = local_evidence(root)
++    if local:
++        print("Review local evidence before following the proposed next step.")
++        for path in local:
++            name = path.decode(errors="surrogateescape")
++            print("Local change", json.dumps(name))
++            if inspect_local:
++                opening = markdown_opening(root / name)
++                if opening:
++                    print("  First line", opening)
++        if not inspect_local and any(p.lower().endswith(b".md") for p in local):
++            print(
++                "Use --inspect-local alone to show local Markdown openings in this terminal."
++            )
+@@ -176 +235 @@
+-        return int(bool(changed or not pins))
++        return int(bool(changed or local or not pins))
+@@ -178 +237,4 @@
+-    token = hashlib.sha256(original + b"\0" + block.encode()).hexdigest()
++    review = original + b"\0" + block.encode()
++    if local:
++        review += b"\0" + b"\0".join(local)
++    token = hashlib.sha256(review).hexdigest()
+@@ -185 +247 @@
+-        return int(block != old)
++        return int(bool(local) or block != old)
+@@ -196,3 +258,5 @@
+-        if (file.read_bytes() if file.exists() else b"") != original or render(
+-            root, proposal
+-        ) != block:
++        if (
++            (file.read_bytes() if file.exists() else b"") != original
++            or render(root, proposal) != block
++            or local_evidence(root) != local
++        ):
+@@ -217,0 +282,5 @@
++    parser.add_argument(
++        "--inspect-local",
++        action="store_true",
++        help="show first nonblank lines of local Markdown changes, which may be private",
++    )
+@@ -224,0 +294 @@
++            inspect_local=args.inspect_local,
+--- a/test_development_brief.py
++++ b/test_development_brief.py
+@@ -184,0 +185,76 @@
++
++
++def test_unstaged_result_changes_next_work(repo, capsys):
++    data = dict(proposal(), next="Run the comparison again.")
++    run(repo, "assessment", data, preview(repo, capsys, data))
++    token = preview(repo, capsys, data)
++    path = "experiments/retry/README.md"
++    report = repo / path
++    report.parent.mkdir(parents=True)
++    report.write_text("Comparison finished. Review failed cases.")
++    assert run(repo, "read-only") == 1
++    out = capsys.readouterr().out
++    assert out.index(path) < out.index(data["next"])
++    with pytest.raises(ValueError, match="preview"):
++        run(repo, "development", data, token)
++    subprocess.run(["git", "-C", str(repo), "add", path], check=True)
++    data.update(next="Review failed cases.", sources=[path])
++    run(repo, "development", data, preview(repo, capsys, data))
++    assert run(repo, "read-only") == 0
++
++
++def test_local_evidence_is_advisory_and_scoped(repo, capsys):
++    evidence = repo / "docs/normal-use/prior.md"
++    evidence.parent.mkdir(parents=True)
++    evidence.write_text("Original")
++    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
++    data = proposal()
++    run(repo, "assessment", data, preview(repo, capsys, data))
++    (repo / ".gitignore").write_text("draft.md\n")
++    (evidence.parent / "draft.md").write_text("Private draft")
++    (repo / "unrelated.md").write_text("Unrelated")
++    assert run(repo, "read-only") == 0
++    evidence.write_text("Correction")
++    assert run(repo, "read-only") == 1
++    assert 'Local change "docs/normal-use/prior.md"' in capsys.readouterr().out
++    evidence.unlink()
++    assert run(repo, "read-only") == 1
++    evidence.write_text("Original")
++    assert run(repo, "read-only") == 0
++
++
++def test_choose_between_opaque_reports(repo, capsys):
++    data = dict(proposal(), next="Repeat the checkout comparison.")
++    run(repo, "assessment", data, preview(repo, capsys, data))
++    capsys.readouterr()
++    folder = repo / "docs/normal-use"
++    folder.mkdir()
++    (folder / "01.md").write_text("# Draft on menu colors\nPrivate notes")
++    result = folder / "02.md"
++    result.write_text(
++        "\n# Checkout comparison complete. Inspect failed cases.\nRaw data"
++    )
++    assert run(repo, "read-only") == 1
++    out = capsys.readouterr().out
++    assert "01.md" in out and "02.md" in out and "Inspect failed" not in out
++    assert run(repo, "read-only", inspect_local=True) == 1
++    out = capsys.readouterr().out
++    assert out.index("02.md") < out.index("Inspect failed") < out.index(data["next"])
++    assert "menu colors" in out and "Private notes" not in out and "Raw data" not in out
++    assert "02.md" not in (repo / BRIEF).read_text()
++
++
++def test_local_openings_are_scoped(repo, capsys):
++    folder = repo / "docs/normal-use"
++    folder.mkdir()
++    (folder / "link.md").symlink_to(repo / "trial.md")
++    (folder / "binary.md").write_bytes(b"secret\x00")
++    (folder / "notes.txt").write_text("private")
++    (folder / "report.md").write_text("Result\x1b" + "a" * 5000)
++    run(repo, "read-only", inspect_local=True)
++    out = capsys.readouterr().out
++    assert out.count("First line") == 1
++    assert "first reading" not in out and "secret" not in out and "private" not in out
++    assert r"Result\u001b" in out and "a" * 161 not in out
++    with pytest.raises(ValueError, match="read-only"):
++        run(repo, "assessment", proposal(), inspect_local=True)

@@ -22,6 +22,13 @@ VIEWS = (
     "docs/developmental-responsibilities.md",
     "docs/developmental-history.md",
 )
+EVIDENCE_PATHS = (
+    "docs/normal-use",
+    ":(glob)experiments/**/README.md",
+    ".sensemaking/evidence",
+    ".sensemaking/knowledge",
+    ".sensemaking/register",
+)
 FIELDS = {
     "intent": "Governing intent and limits",
     "previous": "Previously expected",
@@ -64,14 +71,29 @@ def evidence_index(root):
             "-s",
             "-z",
             "--",
-            "docs/normal-use",
-            ":(glob)experiments/**/README.md",
-            ".sensemaking/evidence",
-            ".sensemaking/knowledge",
-            ".sensemaking/register",
+            *EVIDENCE_PATHS,
         ]
     )
     return "<!-- evidence-index " + hashlib.sha256(entries).hexdigest() + " -->"
+
+
+def local_evidence(root):
+    """Keep local drafts out of the shared brief and its tracked index."""
+    paths = subprocess.check_output(
+        [
+            "git",
+            "-C",
+            str(root),
+            "ls-files",
+            "-z",
+            "--others",
+            "--modified",
+            "--exclude-standard",
+            "--",
+            *EVIDENCE_PATHS,
+        ]
+    )
+    return sorted(set(paths.split(b"\0")) - {b""})
 
 
 def render(root, data):
@@ -146,7 +168,8 @@ def run(root, mode, proposal=None, expected=None):
         or len(dict(pins)) != len(pins)
     ):
         changed.append("malformed or duplicate source entries")
-    if old and evidence_index(root) not in old:
+    index_changed = bool(old and evidence_index(root) not in old)
+    if index_changed:
         changed.append(
             "indexed docs/normal-use, experiment READMEs, .sensemaking/evidence, .sensemaking/knowledge or .sensemaking/register"
         )
@@ -172,8 +195,41 @@ def run(root, mode, proposal=None, expected=None):
             print(
                 f"Partial view. Read {BRIEF} for context outside the maintained section before acting."
             )
+        local = local_evidence(root)
+        for path in local:
+            print("Local change", json.dumps(path.decode(errors="surrogateescape")))
+        if index_changed:
+            # These are clues relative to HEAD. The old digest cannot identify
+            # every changed file, especially after commits.
+            staged = subprocess.check_output(
+                [
+                    "git",
+                    "-C",
+                    str(root),
+                    "diff",
+                    "--cached",
+                    "--name-only",
+                    "--no-renames",
+                    "-z",
+                    "--",
+                    *EVIDENCE_PATHS,
+                ]
+            )
+            for path in staged.split(b"\0"):
+                if path:
+                    print(
+                        "Staged candidate",
+                        json.dumps(path.decode(errors="surrogateescape")),
+                    )
+        review = bool(changed or local or not pins)
+        if review:
+            print("Reassess before resuming. Treat the saved next step as historical.")
+        else:
+            print(
+                "Sources match. Check whether the proposed work has already succeeded."
+            )
         print(old or original.decode())
-        return int(bool(changed or not pins))
+        return int(review)
     block = render(root, proposal)
     token = hashlib.sha256(original + b"\0" + block.encode()).hexdigest()
     print("Preview SHA256", token)

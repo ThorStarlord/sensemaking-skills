@@ -24,6 +24,19 @@ After changing the Stage 5 roadmap record:
 
 ## From a path to a product decision
 
+### Developing the frontier across cycles
+
+For an open-ended undertaking, apply the [frontier distinction](developmental-ontology-v1.md#developmental-frontier-and-independent-execution)
+to the beneficiary's work. The developmental frontier is the boundary between what someone can reliably do now and a consequential capability still out of reach. It can move while the responsibility stays open. Before claiming progress, try the work as a returning user. Choose a live uncertainty or newly possible move yourself. Predict where your choice and its strongest rival differ. Try that case and let the result change what you build, keep or abandon. Leave the next developer the consequence, what remains uncertain and a way to challenge it. Stop if the existing route suffices.
+
+When the test itself is unclear, first explore a real attempt. Use its
+surprise to design a comparison. Reserve a fresh case before claiming the
+comparison generalizes. Give successors the aim and evidence, leaving
+the solution open when testing independent discovery. Ask what they
+changed because of their predecessor and what they rejected. In read-only
+mode use available observations and name the first unperformed action.
+Update the existing brief when authorized. No extra form is required.
+
 Apply [adaptive depth](adaptive-depth.md) inside the chosen undertaking.
 Start its first meaningful construction alongside prerequisite repair where
 authorized. In read-only mode describe that construction and leave writes

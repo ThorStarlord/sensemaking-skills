@@ -228,3 +228,14 @@ Update this file **only** when actual construction, review, or external use prod
 - **Transferable insight:** Challenge a proposed mechanism with a valid repeat that looks identical to the failure.
 - **Open question:** Does an ordinary caller preserve that distinction across sessions without coaching?
 - **Related records:** GDA-006, GDA-015 and experiments/currentness/README.md
+
+## Lesson 17 — Distinguish earlier discovery from exclusive capability
+
+- **Status:** `active`
+- **Prior understanding:** Requiring a concrete challenge might help a builder discover a consequential gap.
+- **Observed surprise:** Guided work found an unstaged report in cycle one. Ordinary work found it in cycle two. Both lost the path after staging.
+- **Causal explanation:** The index indicates drift without retaining the old path set. The order of discovery could reflect agent variation.
+- **Product consequence & newly enabled possibility:** Expose candidate paths and distinguish historical advice. A receiver reused the dispatcher and tested an actual process exit.
+- **Transferable insight:** Compare when an insight changes work and whether another route catches up. Separate supplied distinctions from successor inventions.
+- **Open question:** Do equally informed successors choose better work with this guidance when both inherit the same implementation?
+- **Related records:** GDA-015 and experiments/frontier/README.md
