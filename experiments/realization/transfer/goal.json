@@ -1,0 +1,7 @@
+{
+  "goal": "Let maintainers inspect production-line attribution before submitting a change.",
+  "actions": {
+    "line_check.py": "Retain classification of the actual WelcomePage component.",
+    "explain_check.py": "Preview eligibility for a component and its test from a command line."
+  }
+}

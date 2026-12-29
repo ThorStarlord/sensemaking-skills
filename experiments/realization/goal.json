@@ -1,0 +1,6 @@
+{
+  "goal": "Successive agents can extend an inherited software capability while retaining the selected outcome and verified work.",
+  "actions": {
+    "verify_relay.py": "Reproduce a fresh-process extension, regression, repair and rejection of substituted checks."
+  }
+}

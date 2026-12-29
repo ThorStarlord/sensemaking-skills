@@ -5,17 +5,17 @@
 
 Working assessment. No new authority.
 
-**Governing intent and limits.** Develop cumulative agency under one adaptive partner. This comparison targets Sensemaking itself. Keep GDA-012 independent. No release or replay authorization.
+**Governing intent and limits.** Preserve one ambitious outcome across agent changes. Successors should develop new working capabilities while retaining valid earlier work. Keep GDA-012 separate. No release or replay authorization.
 
-**Previously expected.** The earlier handoff called for a natural decision amid distracting evidence. The roadmap asked whether a changed receipt still represents the same work.
+**Previously expected.** The roadmap identified a gap between prepared evidence and an intended campaign decision. Would fresh developers preserve a selected capability while extending it?
 
-**Evidence and limits.** Nine sessions developed three trajectories. A campaign reused prepared evidence for another terminal outcome. Approval and draft checks also separated identity from intended content. Three readers of the same early tool all caught false matches. No demonstrated method advantage or external transfer.
+**Evidence and limits.** Two ordinary and two guided sessions built and extended replay tools. Ordinary added append and guided added probe. The combined tool preserved earlier actions during a DeepSeek Harness eligibility preview in an isolated copy. No method superiority or independent external adoption established.
 
-**What changed and why.** Prioritize the original instruction and independent effect evidence at an interrupted campaign. Keep ordinary inspection as default and Frontier optional. The comparison and preflight are experiments. Inspect disposable copies only.
+**What changed and why.** Keep realizing-capabilities optional. Review experiments/realization/README.md before replaying trusted checks. Keep the goal stable while changing implementation. A passing check alone cannot establish intent.
 
 **Alternative and reopening condition.** Reopen guidance if successors repeatedly lose a recoverable distinction. When both lack authority, investigate the issuer before adding instructions.
 
-**Next use and recovery.** Use the next naturally interrupted Sensemaking campaign. Capture a provisional choice before assistance, compare the original decision and any explicit replacement, and preserve independent work. Hold ambiguous effects. External approval recovery remains open.
+**Next use and recovery.** Extend the existing demonstration on the next naturally interrupted Sensemaking campaign. Distinguish the original instruction from a valid replacement without suppressing independent work. Compare with ordinary notes before expanding guidance.
 
 **Prediction, comparison and reversal.** Compare errors, omissions, unnecessary holds and reading effort on the same traces. Retire overhead on ties. Test transfer and downstream creation before generalizing.
 
@@ -36,10 +36,15 @@ Working assessment. No new authority.
 - [experiments/currentness/compare_approval.py](../experiments/currentness/compare_approval.py) <!-- sha256 b71631999da1d5a3cca24ebd25d499264e345e1b62528c997175e0d6d8fe07da -->
 - [experiments/frontier-capability/README.md](../experiments/frontier-capability/README.md) <!-- sha256 1fed989d6b4b2eb89e63c922a711e05115ab1c54276476ed1aab67c2fa3f9e16 -->
 - [experiments/frontier-capability/process_return.py](../experiments/frontier-capability/process_return.py) <!-- sha256 e08600c389b7333e35d0b1e41a76a8fbb2335ee93599af47237182d767f72fc8 -->
+- [experiments/realization/README.md](../experiments/realization/README.md) <!-- sha256 14b6399a0ab3851742cbf2efaba6a3cf98690a8d1af5e91ae5108fb35e6a5888 -->
+- [experiments/realization/goal.json](../experiments/realization/goal.json) <!-- sha256 fb4e9036ba3288523078c86309216092f8b1dd8b545542025008b11b09bfe04c -->
+- [experiments/realization/progress.json](../experiments/realization/progress.json) <!-- sha256 3b9427c6f7a5320d3c4b4840c9c219ae38df27b67eb6b90827615aedaf8fec5e -->
+- [experiments/realization/relay.py](../experiments/realization/relay.py) <!-- sha256 8796fd489261362d12a2d47977c3aff450674c6448919a33586194b45ae2e493 -->
 - [experiments/roadmap-p0/README.md](../experiments/roadmap-p0/README.md) <!-- sha256 d595a8b65fb894800ee3fa34f9ec7978e6d1d32e8f13596384cd82909b9893a3 -->
 - [experiments/roadmap-p0/protocol.md](../experiments/roadmap-p0/protocol.md) <!-- sha256 d8ee1b78069755979710c64b7cc7eb21f30f8a021081ec1c7046e36b4d0eb56d -->
+- [skills/using-sensemaking/references/realizing-capabilities.md](../skills/using-sensemaking/references/realizing-capabilities.md) <!-- sha256 4071f40cb83f3fdd0da837b804ffb899c6fde626b42661419fefe472059c0677 -->
 - [tests/test_roadmap_recovery.py](../tests/test_roadmap_recovery.py) <!-- sha256 c3a6c33021ef03c2a4c467fa46991829ba5a3b50bdd5f588263e88bfa7732cb6 -->
-<!-- evidence-index a08d18077ae46ed3842e34967bff37ec8ae3d1d497d77ed0f99f9192527e4d47 -->
+<!-- evidence-index a24019c636729165d46bd79fa1846c7e1d73f6b7f4bc6f0e40e5c58d1b04365c -->
 <!-- /sensemaking:continuation -->
 
 ## Comparative construction
