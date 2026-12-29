@@ -26,7 +26,7 @@ Working assessment. No new authority.
 - [.sensemaking/knowledge/operator-return.json](../.sensemaking/knowledge/operator-return.json) <!-- sha256 e86e5b135b105f59f12f89cf0b8d3de7e65cc9eba60fd3d21ae85f0c05292aae -->
 - [docs/adaptive-stage-selection.md](adaptive-stage-selection.md) · `adaptive:b35fa83ed8c8a3756f0b63cb` <!-- sha256 6a09c80e19702f82e771e946af9a80125c42ae433b9f0b371aad70cfe1ef2383 -->
 - [docs/developmental-history.md](developmental-history.md) <!-- sha256 d5bb96efd04f0f8a7b94a1c1ea8ae6e37b549d6547ccc67a4607cd0de83f247f -->
-- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 b4f0c00cfeb72d283e9ddf9cb595378ecc5da5bddda176dd7acd7cee770a1cbf -->
+- [docs/developmental-knowledge.md](developmental-knowledge.md) <!-- sha256 bbc2ffc6936850bf943a475ec42048727cfb332bb79d2c5802674ee850970b7f -->
 - [docs/developmental-responsibilities.md](developmental-responsibilities.md) <!-- sha256 2fb89365114dec91884dbcd04ab930eee6350af01f5011f30a66a00f4eb64b6b -->
 - [docs/forward/development-roadmap.md](forward/development-roadmap.md) · `stage:139264256a2c7716a24f6dc1` <!-- sha256 b90feb8b4bfbe4518ea749e619e2b5643780e4048a32e9f4e073360ecc0c3dac -->
 - [docs/forward/product-architecture.md](forward/product-architecture.md) · `stage:11c85485d166897a789baeb2` <!-- sha256 28570184596c4dc4b42d103c8e6eedfe7b981c10620dbc79611cdbd36a22e292 -->
@@ -47,7 +47,7 @@ Working assessment. No new authority.
 - [experiments/understanding/rival.py](../experiments/understanding/rival.py) <!-- sha256 2e74fe9f6e63a6b6b821be484c3f597b9906a30a22eb3ae209a9ca3201ceee00 -->
 - [skills/using-sensemaking/references/independent-execution.md](../skills/using-sensemaking/references/independent-execution.md) <!-- sha256 7d70c749f78e1e31c1a0f7c96e07bf6d5c8c0ba8582a44a4e7cf450b311af0b5 -->
 - [src/sensemaking_skills/development_brief.py](../src/sensemaking_skills/development_brief.py) <!-- sha256 828fd5158a226ea765afb19191cf5a6f554b3fd0d077f3fdb0da3f6f95a9746b -->
-<!-- evidence-index aa0f6e97b57de4dea878437cddf4c914018deb1cf30e49c1bb845b0c93d500fc -->
+<!-- evidence-index 60dd865e78000a8e03f62625d7532f721d27be07f1cd710ed35435b49bd73de2 -->
 <!-- /sensemaking:continuation -->
 
 ## Comparative construction
