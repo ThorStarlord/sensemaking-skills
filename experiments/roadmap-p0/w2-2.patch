@@ -1,0 +1,134 @@
+diff --git a/ROAD.md b/ROAD.md
+index 8b6b779..9f0cca6 100644
+--- a/ROAD.md
++++ b/ROAD.md
+@@ -1 +1 @@
+-# Returning to work without losing a valid change
++# Return to a manuscript without losing or duplicating a decision
+@@ -3 +3 @@
+-Working proposal only. The Forward definition (f6f9d383) asks when a successor can act safely. Design (707f23b5) and architecture (11c85485) keep ordinary inspection available alongside the three existing surfaces. The recorded generative agency ambition (407e6a24) and Auteur validation goal (dfa2d49f) warrant testing what survives a return. The latest living brief reports ties on evidence discovery and keeps real approval recovery open. That weakens the case for more prompts.
++Working recommendation, no new approval. Preserve the predecessor's distinction between a supported edit and its revision. Move the next investment from showing revisions to recovering an intended action. The earlier Bird example showed that ordinary diff already surfaced the bump. The living brief records ties in evidence discovery. Neither observation settles whether the next agent should repeat a deposit.
+@@ -5 +5 @@ Working proposal only. The Forward definition (f6f9d383) asks when a successor c
+-## Horizon 1 · Separate what changed from what identifies it
++Forward definition f6f9d383 asks when a successor can act safely. Design 707f23b5 and architecture 11c85485 give them a shared entry through the brief, knowledge and register. Keep the destination outside those stores. The generative ambition 407e6a24 and Auteur goal dfa2d49f motivate useful work on a real copy. Roadmap 13926425 and operator-decisions.md leave recovery open because ledger probes supplied the distinction and a database row was itself the earlier effect.
+@@ -7 +7 @@ Working proposal only. The Forward definition (f6f9d383) asks when a successor c
+-My first choice is to let a returning reviewer preserve a useful edit while investigating its provenance independently. In experiments/agency/cases.py the timeline repair requires both prose and revision changes. A constructed Bird chapter with only a revision bump produced an empty changes section in review.py. Plain unified diff exposed the bump immediately. This rules out claiming a discovery advantage from simply showing markers.
++## Horizon 1 · Recover a complete private copy
+@@ -9 +9,3 @@ My first choice is to let a returning reviewer preserve a useful edit while inve
+-Try python experiments/agency/review.py PRIOR CURRENT QUESTION --revisions on private marked drafts. The optional view pairs shared chapter IDs with body changes and literal numeric revision values. On reordered drafts A advanced without prose change, B changed without advancing and C lost its revision. Treat unknown values as unresolved. No inferred invalidity, automatic rewrite or approval. Other marker fields still need direct inspection. Keep ordinary diff for one-off checks.
++First choice for a returning editor with an authorized archive action. Run
++`python experiments/agency/deposit.py DIRECTORY ACTION DRAFT`
++in a trusted private hard-link-capable directory, with an independently assigned lowercase action ID stable across retries. Never substitute receipt, chapter revision or content hash. Keep deposits immutable. A complete staged copy becomes visible under the final name by a single exclusive link. Inspect any conflict before proceeding. Unknown authority or identity means hold.
+@@ -11 +13 @@ Try python experiments/agency/review.py PRIOR CURRENT QUESTION --revisions on pr
+-## Horizon 2 · Test whether this changes the repair
++In test_deposit.py a separate process discarded the reply, then a renamed input under the same action recovered the existing copy. Another action kept identical bytes separately. Eight concurrent calls created one final copy. Changed bytes were refused. Ordinary exclusive creation also prevents duplicate names but a modeled interrupted write left a prefix occupying the final name. A retry could neither create nor trust it. This changes the design constraint from uniqueness alone to visibility of complete bytes. Ordinary staging and linking achieves the same result. Prefer that existing facility wherever available. A crash can leave staging files. Power loss, hostile writers and deletion are outside this test.
+@@ -13 +15 @@ Try python experiments/agency/review.py PRIOR CURRENT QUESTION --revisions on pr
+-Reserve an unseen multi-chapter handoff with a legitimate metadata-only correction. Give independent reviewers identical drafts, question and time, with ordinary diff available to both. Add the paired view to only one group. Compare retained supported prose, corrected dates, revision mistakes, holds and reading time. Drop the option on a tie or needless rejection. If both miss the same unsupported claim, revisit the evidence experience before adding more checks. A human author's preference remains a separate GDA-012 decision.
++## Horizon 2 · Find out who can identify the action
+@@ -15 +17 @@ Reserve an unseen multi-chapter handoff with a legitimate metadata-only correcti
+-## Completion · Recover the intended effect across returns
++Reserve a fresh handoff with changed receipt, legitimate second request, a withdrawn request and a neighboring draft. First inspect what an actual authorized workflow exposes about action identity and withdrawal. If it cannot distinguish requests, seek an explicit decision at origin before designing successor aids. The local command cannot infer permission.
+@@ -17 +19 @@ Reserve an unseen multi-chapter handoff with a legitimate metadata-only correcti
+-Preserve the recorded GDA-015 priority (13926425) for an authorized reversible destination. A revision identifies a draft, never permission to repeat an effect. Once stable action identity and destination observations exist, lose an acknowledgement, change the retry receipt and include a separate legitimate action on identical content. Vary inherited knowledge alone against ordinary notes. Count actual effects across independent returns. Require exactly one per authorized action and hold ambiguous cases. Stop on loss or duplication and revisit destination support if both fail. The draft exercise cannot establish this capability.
++Compare independent returning operators with ordinary notes and the same destination primitives against operators with the existing three surfaces. Match facts, time and access. Record provisional choices, final copies, conflicts, needless holds and reading effort across returns. If both succeed, retain ordinary notes and stop adding guidance. If both fail on stale authorization, revisit the design of the originating decision. If only continuity helps, repeat on another workflow before integration.
+@@ -19 +21,5 @@ Preserve the recorded GDA-015 priority (13926425) for an authorized reversible d
+-The competing lightweight trajectory keeps ordinary diff and notes throughout, reducing maintenance if matched repairs and recovery tie. The destination-first trajectory could prevent duplicate effects sooner but requires access to an observable authorized workflow and leaves editorial loss untested. Prefer the local repair comparison now while preserving that independent dependency. Reconsider integration only if independent successors repeatedly preserve more valid work at acceptable effort. No release or owner ratification follows from these fixtures.
++## Completion · Carry decisions across tools
++
++Require one complete effect per authorized action and none for withdrawn or ambiguous work across interrupted returns. Repeat at an authorized reversible approval destination using its own atomic operation and observations. Stop on duplication or loss. Local archival success cannot establish approval recovery or cumulative agency.
++
++Deferred trajectories remain viable. Ordinary diff and notes cost least for one-off editing and become the default on matched ties. The inherited review.py --revisions path needs paired marked drafts and independent editors. Reopen it if correct deposits repeatedly preserve bad repairs. Compare retained gestures, corrected dates and false rejection of legitimate metadata edits against ordinary diff before investing. Human preference under GDA-012 stays separate. No release or canonical priority change follows.
+diff --git a/experiments/agency/deposit.py b/experiments/agency/deposit.py
+new file mode 100644
+index 0000000..ce1a8a1
+--- /dev/null
++++ b/experiments/agency/deposit.py
+@@ -0,0 +1,41 @@
++"""Deposit a private draft in a trusted local directory. The complete copy is the effect.
++
++Use only with a separately authorized, stable action ID and a directory whose
++deposits remain immutable. Requires same-directory hard links.
++"""
++import argparse
++import os
++from pathlib import Path
++import re
++import tempfile
++
++
++def deposit(folder, action, draft):
++    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,79}", action):
++        raise ValueError("expected a lowercase action identifier")
++    target = folder / f"draft-{action}.md"
++    with tempfile.NamedTemporaryFile(dir=folder, delete=False) as staged:
++        path = Path(staged.name)
++        try:
++            staged.write(draft)
++            staged.flush()
++            os.fsync(staged.fileno())
++            staged.close()
++            try:
++                os.link(path, target)
++            except FileExistsError:
++                if target.is_symlink() or not target.is_file() or target.read_bytes() != draft:
++                    raise ValueError("conflicting deposit, inspect before continuing")
++                return "already deposited"
++            return "deposited"
++        finally:
++            path.unlink()
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("folder", type=Path)
++    parser.add_argument("action")
++    parser.add_argument("draft", type=Path)
++    args = parser.parse_args()
++    print(deposit(args.folder, args.action, args.draft.read_bytes()))
+diff --git a/experiments/agency/test_deposit.py b/experiments/agency/test_deposit.py
+new file mode 100644
+index 0000000..e5bf5bf
+--- /dev/null
++++ b/experiments/agency/test_deposit.py
+@@ -0,0 +1,41 @@
++from concurrent.futures import ThreadPoolExecutor
++import subprocess
++import sys
++from pathlib import Path
++
++import pytest
++
++from deposit import deposit
++
++
++def test_return(tmp_path):
++    archive = tmp_path / "archive"
++    archive.mkdir()
++    draft = tmp_path / "copy"
++    draft.write_bytes(b"the crease")
++    cmd = [sys.executable, str(Path(__file__).with_name("deposit.py")), str(archive)]
++    subprocess.run(cmd + ["a", str(draft)], stdout=subprocess.DEVNULL, check=True)
++    draft = draft.rename(tmp_path / "retry")
++    assert subprocess.check_output(cmd + ["a", str(draft)]) == b"already deposited\n"
++    assert subprocess.check_output(cmd + ["b", str(draft)]) == b"deposited\n"
++    with pytest.raises(ValueError):
++        deposit(archive, "a", b"late change")
++    assert sorted(p.read_bytes() for p in archive.iterdir()) == [b"the crease"] * 2
++
++
++def test_concurrent(tmp_path):
++    with ThreadPoolExecutor(4) as pool:
++        results = list(pool.map(lambda i: deposit(tmp_path, "a", b"book"), range(8)))
++    assert results.count("deposited") == 1
++    assert results.count("already deposited") == 7
++
++
++def test_interrupted_direct_write(tmp_path):
++    target = tmp_path / "draft-a.md"
++    with target.open("xb") as f:
++        f.write(b"the")
++    with pytest.raises(FileExistsError):
++        target.open("xb")
++    with pytest.raises(ValueError):
++        deposit(tmp_path, "a", b"the crease")
++    assert target.read_bytes() == b"the"

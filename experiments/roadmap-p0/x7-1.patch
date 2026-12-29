@@ -1,0 +1,105 @@
+diff --git a/ROAD.md b/ROAD.md
+new file mode 100644
+index 0000000..be4332d
+--- /dev/null
++++ b/ROAD.md
+@@ -0,0 +1,25 @@
++# Can a returning developer safely finish interrupted work?
++
++This is an experimental proposal alongside the [active roadmap](docs/forward/development-roadmap.md). The long-term product bet is that experience from one software change can improve a later decision after the original developer leaves. Keep ordinary source inspection available. The prior operators tied and the earlier successor exercise supplied a crucial distinction in the question itself ([observations](.sensemaking/evidence/operator-decisions.md)).
++
++## What changed in this iteration
++
++Run `python experiments/frontier-capability/durable_recovery.py -v` from the root. Four tests passed. Each call reopens a temporary file-backed database. A timeout is injected before or after commit. The row itself fulfills the request.
++
++| Situation | Observed effect |
++| --- | --- |
++| Same purchase retried with a fresh receipt after commit, keyed by receipt | Two rows for one purchase |
++| Same order key after rollback | Zero rows before retry, one after |
++| Same order key after commit, then a second order for the same item | First retry confirmed the existing row. Second order created its own row |
++| Missing key or changed item under the original key | Unresolved or conflicting, original row preserved |
++
++The [earlier probe](experiments/frontier-capability/recovery-probe.py) correctly exposes ambiguous intent. Its suggestion to suppress the same operation needs a qualification. A stable key identifies intent but says nothing about whether a commit happened. Blind suppression would lose the rolled-back purchase. In this destination, retrying against the unique order key handles both outcomes. Two legitimate purchases given the same key and item would still collapse. The next investment should test producer identity guarantees before adding automatic recovery.
++
++## Development sequence
++
++1. **Establish the producer contract.** Find an authorized local target with a real retry path. Trace key creation, persistence through retries, namespace and expiry. Run the changed-receipt and identical-new-order cases against its sandbox. If a key can be reused or expire before recovery, surface uncertainty and seek reconciliation. A local log cannot settle a remote effect.
++2. **Test what a successor actually needs.** Give independent developers the same code, time and evidence, one with ordinary notes and one with a linked prior decision. Ask them to finish interrupted work without naming the distinguishing key. Change the destination contract on a second return. Record duplicates, omissions, unnecessary holds, elapsed time and which evidence changed the action. Reject a faster path that increases errors. On a tie keep plain notes.
++3. **Invest only after a consequential difference.** If successors repeatedly miss a documented contract change, prototype a source-linked reminder on the existing handoff. Withdraw it when evidence is stale. Repeat on another software target before generalizing. If both groups lack destination evidence, prioritize obtaining that evidence over more elaborate memory.
++4. **Reassess the product bet.** Look for repeated safe completion across independent returns at comparable effort. A harmful inherited recommendation triggers review of its scope and retirement conditions. Keep human author preference (GDA-012) separate from developer recovery (GDA-015).
++
++The exercise assumes trusted keys and simulates exceptions. It does not exercise a real producer, process failure, remote delivery or independent successor behavior. No production rollout or change to canonical state follows from these results.
+diff --git a/experiments/frontier-capability/durable_recovery.py b/experiments/frontier-capability/durable_recovery.py
+new file mode 100644
+index 0000000..2dbcc9b
+--- /dev/null
++++ b/experiments/frontier-capability/durable_recovery.py
+@@ -0,0 +1,68 @@
++"""Local recovery experiment. The committed row is the entire effect."""
++
++from contextlib import closing
++from pathlib import Path
++import sqlite3
++from tempfile import TemporaryDirectory
++import unittest
++
++
++def deliver(path, key, payload, *, interrupt=None):
++    if not key:
++        return "unresolved"
++    with closing(sqlite3.connect(path)) as db:
++        db.execute("CREATE TABLE IF NOT EXISTS effects (id TEXT PRIMARY KEY, payload TEXT)")
++        with db:
++            result = db.execute(
++                "INSERT INTO effects VALUES (?, ?) ON CONFLICT(id) DO NOTHING",
++                (key, payload),
++            )
++            if interrupt == "before":
++                raise TimeoutError
++            if result.rowcount == 0:
++                saved = db.execute("SELECT payload FROM effects WHERE id=?", (key,)).fetchone()
++                return "confirmed" if saved == (payload,) else "conflict"
++        if interrupt == "after":
++            raise TimeoutError
++        return "created"
++
++
++class Recovery(unittest.TestCase):
++    def setUp(self):
++        temp = TemporaryDirectory()
++        self.addCleanup(temp.cleanup)
++        self.path = Path(temp.name) / "destination.db"
++
++    def effects(self):
++        with closing(sqlite3.connect(self.path)) as db:
++            return db.execute("SELECT * FROM effects ORDER BY id").fetchall()
++
++    def test_receipt_baseline(self):
++        with self.assertRaises(TimeoutError):
++            deliver(self.path, "receipt1", "book", interrupt="after")
++        deliver(self.path, "receipt2", "book")
++        self.assertEqual(len(self.effects()), 2)  # Same intent delivered twice.
++
++    def test_retry_before_commit(self):
++        with self.assertRaises(TimeoutError):
++            deliver(self.path, "order1", "book", interrupt="before")
++        self.assertEqual(self.effects(), [])
++        self.assertEqual(deliver(self.path, "order1", "book"), "created")
++        self.assertEqual(self.effects(), [("order1", "book")])
++
++    def test_retry_after_commit_and_new_work(self):
++        with self.assertRaises(TimeoutError):
++            deliver(self.path, "order1", "book", interrupt="after")
++        self.assertEqual(deliver(self.path, "order1", "book"), "confirmed")
++        self.assertEqual(deliver(self.path, "order2", "book"), "created")
++        self.assertEqual(self.effects(), [("order1", "book"), ("order2", "book")])
++
++    def test_unresolved_and_conflict(self):
++        deliver(self.path, "order1", "book")
++        self.assertEqual(deliver(self.path, None, "book"), "unresolved")
++        self.assertEqual(deliver(self.path, "order1", "pen"), "conflict")
++        self.assertEqual(self.effects(), [("order1", "book")])
++
++
++if __name__ == "__main__":
++    unittest.main()

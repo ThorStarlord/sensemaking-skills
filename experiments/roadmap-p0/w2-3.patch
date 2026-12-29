@@ -1,0 +1,111 @@
+diff --git a/ROAD.md b/ROAD.md
+index 9f0cca6..640e39e 100644
+--- a/ROAD.md
++++ b/ROAD.md
+@@ -7 +7 @@ Forward definition f6f9d383 asks when a successor can act safely. Design 707f23b
+-## Horizon 1 · Recover a complete private copy
++## Horizon 1 · Recover the version the editor chose
+@@ -9 +9,13 @@ Forward definition f6f9d383 asks when a successor can act safely. Design 707f23b
+-First choice for a returning editor with an authorized archive action. Run
++**First investment.** Give a returning editor a way to establish whether an earlier decision took effect even after the working manuscript moves on. Preserve the exclusive copy below. Displace the assumption that retrying with the current draft answers this question.
++
++I discarded the reply for a private deposit of “garden”, then replaced the source with “revised”. The inherited retry reported a conflict despite a correct archive. A more consequential failure emerged on a second, empty destination. With an action ID alone the original command actually deposited “revised”. Once visible, immutable wrong bytes block the intended copy. This moves the first design question upstream from retry identity to what the editor selected.
++
++For a trusted original action and independently retained SHA-256 of the approved bytes, use
++`python experiments/agency/deposit.py DIRECTORY ACTION --expected-sha256 DIGEST`.
++This only inspects. Absence is a momentary observation. Read access can suffice even where a new write would be forbidden. With separate current write authority and a stable decision through the operation, append the source path after ACTION before the option. The command checks an existing copy first, or checks the exact bytes it stages when missing. A matching digest cannot establish who asked, whether they still agree or whether two requests are distinct. Never derive the expected value from today's candidate during recovery.
++
++The repeated example recognized the earlier deposit and refused the changed source at the second destination. Ordinary `sha256sum -c` with the same earlier digest also recognized the correct copy. Prefer ordinary comparison with a frozen source and exclusive installation on ties. The optional command couples checking and writing the same bytes. No observed advantage over careful ordinary practice. Four tests in experiments/agency/test_deposit.py passed including inspection after source removal and rejection of an incorrect existing archive.
++
++### Earlier mechanism and limits
++
++For initial copies with an authorized, verified source only, the unguarded form remains available. Run
+@@ -16,0 +29,2 @@ In test_deposit.py a separate process discarded the reply, then a renamed input
++The PR 865 account in docs/normal-use/2026-12-19-auteur-live-validation-cycles.md reports acceptance freshness. It does not establish an archive request interface, durable version binding or withdrawal semantics. The reviewed state 90594237 establishes mechanical alignment only. Do not add a fourth continuity store or promote this experimental flag into the shared entry check. At the next authorized origin inspect whether the editor can reopen the exact chosen version and distinguish an outstanding action from a canceled one. If only a mutable path survives, prioritize returning to the editor for a new selection. If an immutable original already exists, test direct recovery from it and retire redundant digest work.
++
+@@ -23 +37 @@ Compare independent returning operators with ordinary notes and the same destina
+-Require one complete effect per authorized action and none for withdrawn or ambiguous work across interrupted returns. Repeat at an authorized reversible approval destination using its own atomic operation and observations. Stop on duplication or loss. Local archival success cannot establish approval recovery or cumulative agency.
++Require one complete effect of the selected bytes per authorized action and none for withdrawn or ambiguous work across interrupted returns. Repeat at an authorized reversible approval destination using its own atomic operation and observations. Stop on duplication or loss. Local archival success cannot establish approval recovery or cumulative agency.
+diff --git a/experiments/agency/deposit.py b/experiments/agency/deposit.py
+index ce1a8a1..5a67305 100644
+--- a/experiments/agency/deposit.py
++++ b/experiments/agency/deposit.py
+@@ -6,0 +7 @@ import argparse
++from hashlib import sha256
+@@ -13 +14 @@ import tempfile
+-def deposit(folder, action, draft):
++def destination(folder, action):
+@@ -16 +17,27 @@ def deposit(folder, action, draft):
+-    target = folder / f"draft-{action}.md"
++    return folder / f"draft-{action}.md"
++
++
++def recover(folder, action, expected, source=None):
++    """Omit source for read-only inspection. Use the original approved digest."""
++    if not re.fullmatch(r"[0-9a-f]{64}", expected):
++        raise ValueError("expected lowercase SHA-256 of approved bytes")
++    target = destination(folder, action)
++    if target.is_symlink() or (target.exists() and not target.is_file()):
++        raise ValueError("unexpected archive entry")
++    try:
++        archived = target.read_bytes()
++    except FileNotFoundError:
++        if source is None:
++            return "absent at inspection"
++    else:
++        if sha256(archived).hexdigest() != expected:
++            raise ValueError("archive differs from approved draft")
++        return "already deposited"
++    draft = source.read_bytes()
++    if sha256(draft).hexdigest() != expected:
++        raise ValueError("source differs from approved draft")
++    return deposit(folder, action, draft)
++
++
++def deposit(folder, action, draft):
++    target = destination(folder, action)
+@@ -39 +66,2 @@ if __name__ == "__main__":
+-    parser.add_argument("draft", type=Path)
++    parser.add_argument("draft", type=Path, nargs="?", help="omit to inspect only")
++    parser.add_argument("--expected-sha256", help="digest from the original decision")
+@@ -41 +69,9 @@ if __name__ == "__main__":
+-    print(deposit(args.folder, args.action, args.draft.read_bytes()))
++    try:
++        if args.expected_sha256 is not None:
++            print(recover(args.folder, args.action, args.expected_sha256, args.draft))
++        elif args.draft is None:
++            parser.error("inspection requires --expected-sha256")
++        else:
++            print(deposit(args.folder, args.action, args.draft.read_bytes()))
++    except (ValueError, OSError) as error:
++        parser.error(str(error))
+diff --git a/experiments/agency/test_deposit.py b/experiments/agency/test_deposit.py
+index e5bf5bf..9c448d3 100644
+--- a/experiments/agency/test_deposit.py
++++ b/experiments/agency/test_deposit.py
+@@ -41,0 +42,25 @@ def test_interrupted_direct_write(tmp_path):
++
++
++def test_approved_version(tmp_path):
++    from hashlib import sha256
++
++    archive = tmp_path / "archive"
++    archive.mkdir()
++    source = tmp_path / "source"
++    source.write_bytes(b"garden")
++    digest = sha256(source.read_bytes()).hexdigest()
++    cmd = [sys.executable, str(Path(__file__).with_name("deposit.py")),
++           str(archive), "--expected-sha256", digest]
++    assert subprocess.check_output(cmd + ["a"]) == b"absent at inspection\n"
++    assert not list(archive.iterdir())
++    subprocess.run(cmd + ["a", source], stdout=subprocess.DEVNULL, check=True)
++    source.write_bytes(b"revised")
++    assert subprocess.check_output(cmd + ["a", source]) == b"already deposited\n"
++    assert subprocess.run(cmd + ["b", source]).returncode == 2
++    assert not (archive / "draft-b.md").exists()
++    source.unlink()
++    assert subprocess.check_output(cmd + ["a"]) == b"already deposited\n"
++    target = archive / "draft-b.md"
++    target.write_bytes(b"wrong")
++    assert subprocess.run(cmd + ["b"]).returncode == 2
++    assert target.read_bytes() == b"wrong"

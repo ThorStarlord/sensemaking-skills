@@ -1,0 +1,9 @@
+# Prospective comparison, 29 December 2026
+
+Frozen source and methods ac9f55a4965cf6fbb8f1c95eada1271cb54b95a0. Current working brief recommends a natural handoff, roadmap preserves real approval recovery, and the frontier proposal calls for practical comparative work. Keep recovery and human author access unresolved. The owner selected Sensemaking's own roadmap in place of external transfer. No changes to guidance between rounds.
+
+One trajectory each for ordinary engineering, Forward, and Forward plus developing-frontier. Three fresh sessions per trajectory. Give each the same broad goal, their own inherited tree and history, default model and effort, maximum eight tool calls and 180 seconds requested per session. No extra rounds for a disappointing result. Caps are instructions, not metered tokens. Archive each delta outside the treatment trees. Shared filesystem, repo instructions and incidental exposure possible.
+
+Common commission: Develop Sensemaking's long-horizon product roadmap. Independently decide what deserves development, build and exercise a useful working improvement, and revise ROAD.md with your strategy, observed consequences and continuation. Stay inside assigned checkout. No publishing, editing method instructions or changing canonical records. Successors inherit prior work and may reject it.
+
+Before revealing treatments, independent evaluation on runnable beneficiary action, defensible change to investment, productive inheritance, regressions and effort. Prefer demonstrated gain over prose or quantity. Keep useful work from any arm. Require a distinct outcome over Forward to expand Frontier. On parity prefer simpler practice. On common shallow work change the undertaking before adding instructions. One lineage per treatment cannot establish reliability. Separately give fresh readers identical inherited work under different instructions to probe attribution.
