@@ -26,6 +26,17 @@ After changing the Stage 5 roadmap record:
 
 ### Developing the frontier across cycles
 
+When advancing the selected direction requires substantive intellectual work,
+the active agent can use the [Developing Frontier method](developing-frontier.md).
+Hand over the relevant current Forward stages, competing directions, evidence,
+beneficiary and open decisions. The receiver may challenge the diagnosis and
+return a new possibility, realization or reason to keep the current path. If it
+changes a stage premise, reconsider that stage and its dependents through the
+existing typed-record lifecycle. A missing record remains unknown. A proposed
+direction does not become owner-ratified merely because a skill originated it.
+The candidate can also be used without a new Forward run when existing context
+is adequate. No new store, mandatory artifact or automatic routing is implied.
+
 For an open-ended undertaking, apply the [frontier distinction](developmental-ontology-v1.md#developmental-frontier-and-independent-execution)
 to the beneficiary's work. The developmental frontier is the boundary between what someone can reliably do now and a consequential capability still out of reach. It can move while the responsibility stays open. Before claiming progress, try the work as a returning user. Choose a live uncertainty or newly possible move yourself. Predict where your choice and its strongest rival differ. Try that case and let the result change what you build, keep or abandon. Leave the next developer the consequence, what remains uncertain and a way to challenge it. Stop if the existing route suffices.
 
