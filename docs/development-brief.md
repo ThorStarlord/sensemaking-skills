@@ -7,15 +7,15 @@ Working assessment. No new authority.
 
 **Governing intent and limits.** Preserve one ambitious outcome across agent changes. Successors should develop new working capabilities while retaining valid earlier work. Keep GDA-012 separate. No release or replay authorization.
 
-**Previously expected.** The roadmap identified a gap between prepared evidence and an intended campaign decision. Would fresh developers preserve a selected capability while extending it?
+**Previously expected.** Could successors originate useful capabilities beyond a fixed sequence? Hold the ambition of discovering and exploiting newly feasible possibilities for returning developers.
 
-**Evidence and limits.** Two ordinary and two guided sessions built and extended replay tools. Ordinary added append and guided added probe. The combined tool preserved earlier actions during a DeepSeek Harness eligibility preview in an isolated copy. No method superiority or independent external adoption established.
+**Evidence and limits.** Three successive agents built discovery, first-dispatch evidence capture and backup comparison. A fresh reader without the handoff found the downstream use and identified the sole copy matching two acknowledgments on disposable data. No comparative advantage or shared ancestry established.
 
-**What changed and why.** Keep realizing-capabilities optional. Review experiments/realization/README.md before replaying trusted checks. Keep the goal stable while changing implementation. A passing check alone cannot establish intent.
+**What changed and why.** Follow a formerly discarded value to a new consumer and inspect its callers. Start with experiments/currentness/RETURN.md. Name matches alone can distract. Do not dispatch during recovery.
 
 **Alternative and reopening condition.** Reopen guidance if successors repeatedly lose a recoverable distinction. When both lack authority, investigate the issuer before adding instructions.
 
-**Next use and recovery.** Extend the existing demonstration on the next naturally interrupted Sensemaking campaign. Distinguish the original instruction from a valid replacement without suppressing independent work. Compare with ordinary notes before expanding guidance.
+**Next use and recovery.** Try an unfamiliar workflow without supplying the producer. Check whether the result changes actual product work compared with ordinary Git inspection. Preserve the separate natural campaign handoff and external approval recovery questions.
 
 **Prediction, comparison and reversal.** Compare errors, omissions, unnecessary holds and reading effort on the same traces. Retire overhead on ties. Test transfer and downstream creation before generalizing.
 
@@ -33,7 +33,13 @@ Working assessment. No new authority.
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 9b19af9a7fac7284f9abac745fe8ecddcf4c584fb7fb921baab18820f1bda2e0 -->
 - [experiments/currentness/README.md](../experiments/currentness/README.md) <!-- sha256 db9cc3c4e4de0b9d6e7a000b499eccb255bfd84651266837556982a9e62d98cf -->
+- [experiments/currentness/RETURN.md](../experiments/currentness/RETURN.md) <!-- sha256 7de01ca883668d12b5a4f795c1702837b596623225e631ec7b2d9a4a27c74c1c -->
+- [experiments/currentness/capture.py](../experiments/currentness/capture.py) <!-- sha256 e53513b0fb64257b0b0e4507e1bed9b99f4180402f8966c7fd059411bad30ab3 -->
 - [experiments/currentness/compare_approval.py](../experiments/currentness/compare_approval.py) <!-- sha256 b71631999da1d5a3cca24ebd25d499264e345e1b62528c997175e0d6d8fe07da -->
+- [experiments/currentness/compare_backups.py](../experiments/currentness/compare_backups.py) <!-- sha256 e08628fdf400bdc14a7eebb37080dbff25fbf979b61c1df6dbe8d450283ad326 -->
+- [experiments/currentness/discover.py](../experiments/currentness/discover.py) <!-- sha256 c073320782ec159078863fdad533e89d39cd2a85eb22e0122fa9ec8851c99795 -->
+- [experiments/currentness/reconcile_queue.py](../experiments/currentness/reconcile_queue.py) <!-- sha256 8349d528c80a1cb4d6ce5663da5bd8c77e42439e285144f812bf1b0d8ca95ae7 -->
+- [experiments/currentness/test_return.py](../experiments/currentness/test_return.py) <!-- sha256 9cc2803818a9db9089bddb810f84d9c6e6f79d67bde0918e10eba2ad4fbcdcf1 -->
 - [experiments/frontier-capability/README.md](../experiments/frontier-capability/README.md) <!-- sha256 1fed989d6b4b2eb89e63c922a711e05115ab1c54276476ed1aab67c2fa3f9e16 -->
 - [experiments/frontier-capability/process_return.py](../experiments/frontier-capability/process_return.py) <!-- sha256 e08600c389b7333e35d0b1e41a76a8fbb2335ee93599af47237182d767f72fc8 -->
 - [experiments/realization/README.md](../experiments/realization/README.md) <!-- sha256 14b6399a0ab3851742cbf2efaba6a3cf98690a8d1af5e91ae5108fb35e6a5888 -->
