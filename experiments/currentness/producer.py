@@ -20,13 +20,15 @@ def issue(queue, action, **request):
         db.execute("INSERT INTO approvals VALUES (?,?)", (action, canonical(request)))
 
 
-def dispatch(queue, destination, action, authority):
+def dispatch(queue, destination, action, authority, *, expected_request=None):
     with sqlite3.connect(queue.as_uri() + "?mode=ro", uri=True) as db:
         row = db.execute(
             "SELECT request FROM approvals WHERE action=?", (action,)
         ).fetchone()
     if not row:
         raise ValueError("hold for missing approval")
+    if expected_request is not None and row[0] != expected_request:
+        raise ValueError("hold for changed approval")
     request = json.loads(row[0])
     if request["authority"] != authority:
         raise ValueError("hold for authority mismatch")
