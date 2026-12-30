@@ -26,3 +26,19 @@ def test_display():
         scope["revise"] = lambda n: n
         with self.assertRaisesRegex(AssertionError, "No changed"):
             scope["test_compare_revise_view"]()
+
+    def test_nondeterministic_fixture_does_not_fake_change(self):
+        code = """from a import revise
+from b import show
+def test_change(): revise(book())
+def test_view(): show(book())
+"""
+        (draft,) = pairs(code, {("a", "revise"), ("b", "show")}, {("a", "revise")})
+        scope = dict(
+            book=iter([1, 2]).__next__,
+            revise=lambda value: value,
+            show=lambda value: {"tone": value},
+        )
+        exec(draft, scope)
+        with self.assertRaisesRegex(AssertionError, "No changed"):
+            scope["test_compare_revise_show"]()

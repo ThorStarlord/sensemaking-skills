@@ -5,6 +5,7 @@ import json
 from pathlib import PurePosixPath
 import authoring
 import discover
+from retry import retry_draft
 from discover import git
 
 
@@ -48,7 +49,19 @@ def scan(base):
         .split("\0")
     )
     seen = {}
-    for path in filter(None, changed):
+    current = set(paths)
+    workflows = set(filter(None, changed))
+    for path in current - previous | workflows:
+        file = PurePosixPath(path)
+        if file.parent.name == "deepseek_harness" and file.name in {
+            "api.py",
+            "client.py",
+            "continuity.py",
+        }:
+            api = str(file.with_name("api.py"))
+            if api in current:
+                workflows.add(api)
+    for path in sorted(workflows):
         file = PurePosixPath(path)
         match = None
         if path.endswith("/playtest.ts"):
@@ -67,11 +80,16 @@ def scan(base):
             source = git("cat-file", "blob", now + ":" + test)
             if token not in source:
                 continue
-            results = (
-                authoring.pairs(source, *match)
-                if match
-                else authoring.drafts(old, path, test)
-            )
+            if path.endswith("/deepseek_harness/api.py"):
+                results = retry_draft(
+                    dict(workflow=path, base=old, head=now), test, previous, current
+                )
+            else:
+                results = (
+                    authoring.pairs(source, *match)
+                    if match
+                    else authoring.drafts(old, path, test)
+                )
             for draft in results:
                 key = (
                     draft.partition("\n")[2] if path.endswith("/playtest.ts") else draft

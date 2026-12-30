@@ -48,8 +48,10 @@ def pairs(source, targets, leads):
             yield f"""
 # Review compatibility first. Evidence: {first}, {second}
 def {name}():
-    before = {preview.func.id}({factory}())
-    after = {preview.func.id}({change.func.id}({factory}()))
+    from copy import deepcopy
+    original = {factory}()
+    before = {preview.func.id}(deepcopy(original))
+    after = {preview.func.id}({change.func.id}(deepcopy(original)))
     assert isinstance(before, dict) and isinstance(after, dict)
     delta = {{k: (before[k], after[k]) for k in before.keys() & after.keys()
              if before[k] != after[k]}}
@@ -64,13 +66,20 @@ def drafts(base, workflow, tests):
 
         yield from rematch(base, workflow, tests)
         return
-    report = discover(base, workflow)
-    head = report["head"]
     if workflow.endswith("/deepseek_harness/api.py"):
         from retry import retry_draft
 
-        yield from retry_draft(report, tests)
+        old, head = [
+            git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}")
+            .decode()
+            .strip()
+            for ref in (base, "HEAD")
+        ]
+        git("merge-base", "--is-ancestor", old, head)
+        yield from retry_draft(dict(base=old, head=head, workflow=workflow), tests)
         return
+    report = discover(base, workflow)
+    head = report["head"]
     targets, leads = candidates(report)
     yield from pairs(git("cat-file", "blob", head + ":" + tests), targets, leads)
 

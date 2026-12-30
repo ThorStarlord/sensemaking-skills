@@ -18,7 +18,7 @@ def members(source):
                         yield cls.name, item.name, arg.arg
 
 
-def retry_draft(report, tests):
+def retry_draft(report, tests, previous=None, current=None):
     folder = report["workflow"].rsplit("/", 1)[0]
     requirements = {
         "api": ("Session", "run", "action_id"),
@@ -31,12 +31,24 @@ def retry_draft(report, tests):
 
     if b"load_checkpoint" not in read("head", tests):
         return
+    if previous is None:
+        previous = set(
+            git("ls-tree", "-rz", "--name-only", report["base"])
+            .decode(errors="surrogateescape")
+            .split("\0")
+        )
+    if current is None:
+        current = set(
+            git("ls-tree", "-rz", "--name-only", report["head"])
+            .decode(errors="surrogateescape")
+            .split("\0")
+        )
     added = []
     for module, feature in requirements.items():
         path = f"{folder}/{module}.py"
-        if feature not in set(members(read("head", path))):
+        if path not in current or feature not in set(members(read("head", path))):
             return
-        if feature not in set(members(read("base", path))):
+        if path not in previous or feature not in set(members(read("base", path))):
             added.append(".".join(feature))
     if added:
         yield "# Newly available: " + ", ".join(added) + PROBE
@@ -59,6 +71,8 @@ def replay_prompt(client, snapshot, original_blocks):
 
 
 def test_retry_identity():
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled")
     client = HarnessClient()
     client.request = Mock(return_value=SimpleNamespace(messageId="receipt"))
     blocks = [{"type": "text", "text": "example"}]
