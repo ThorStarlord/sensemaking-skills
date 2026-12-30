@@ -38,3 +38,19 @@ Integration added callers of matching functions to discovery. Start from the rep
 A fourth fresh reader received only the old producer path, base revision, discovery command and permission to inspect leads and dependencies. Using disposable data they independently chose the backup comparison. Only copy2 matched both acknowledgments, copy1 lacked A2 and A3 lacked an archive. Input bytes were preserved during comparison. This exercises discovery under a cue to use the tool. It does not measure spontaneous adoption. A separate ordinary Git reader of the earlier baseline proposed an editor experience from Relay and ran its tests. Different access and tasks preclude ranking the methods.
 
 The product limit is consequential. A syntactic example uncovered a way to inspect multiple destinations, but it cannot say which copy has the correct provenance. Keep ordinary inspection available. Before generalizing, try a different workflow where nobody supplies the useful producer. Keep live campaign recovery and external adoption open.
+
+## Three further returns, December 30
+
+Keep the ambition of finding and exploiting newly feasible product possibilities. Three fresh agents inherited the preceding implementation and chose their own intervention in an assigned domain. The integrating agent added a range-only entry point after all three required known producer and test paths.
+
+From a target repository root at a head below, run `python /absolute/path/to/experiments/currentness/opportunities.py BASE` with the script path in Sensemaking. Inspect the returned workflow, supporting tests and draft before running anything. This reads committed snapshots. Drafts are untrusted executable code. Only exercise reviewed copies in disposable trusted environments. The scanner itself does not run them.
+
+| Target and history | What became possible | Integration exercise |
+| --- | --- | --- |
+| [Auteur](AUTHORING.md) 96b8ec4 to 9c09930 | Pair transformations and previews across tests that share a factory | The generated pytest case ran on the actual project. Removing assumed story type changed the derived protagonist arc from corruption to growth and ending from tragic to bittersweet. This is a head-only comparison of inputs. |
+| [OhMyGame](GAME.md) ee6753b to 3e2b825 | Reuse a score callback across rematches with delayed cleanup | Node 24 running the actual playtest modules returned undefined for the delayed score before and two points in round two after. Normal cleanup worked in both. The persistent controls are a constructed scenario. |
+| [DeepSeek Harness](HARNESS.md) fbcfe7ef to 7e668b20 | Keep prompt identity across SDK checkpoint reload | The generated offline probe reached the mocked request boundary with stable keys. No server was contacted or deduplication proven. |
+
+One distinct draft emerged per range. Three game tests mentioned the bridge and now support one draft. The domain notes describe the initial builder runs. Integration later exercised all three. No changes were published to the targets.
+
+This is a bounded set of detectors. Python pairing looks at modified src modules and changed or added test modules. The SDK and rematch templates encode known signatures and filenames. Scanning can be expensive on large ranges. An empty result cannot establish absence. Keep ordinary Git inspection available. Before adding more templates, test an unseen change with an independent developer and compare which opportunity they actually implement. No spontaneous discovery, superiority or user preference claim.

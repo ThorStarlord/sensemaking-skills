@@ -7,15 +7,15 @@ Working assessment. No new authority.
 
 **Governing intent and limits.** Preserve one ambitious outcome across agent changes. Successors should develop new working capabilities while retaining valid earlier work. Keep GDA-012 separate. No release or replay authorization.
 
-**Previously expected.** Could successors originate useful capabilities beyond a fixed sequence? Hold the ambition of discovering and exploiting newly feasible possibilities for returning developers.
+**Previously expected.** Could the same ambition survive a change of domain without being told which feature to implement?
 
-**Evidence and limits.** Three successive agents built discovery, first-dispatch evidence capture and backup comparison. A fresh reader without the handoff found the downstream use and identified the sole copy matching two acknowledgments on disposable data. No comparative advantage or shared ancestry established.
+**Evidence and limits.** Three agents independently chose author preview, game rematch and SDK restart experiments. A revision-only scan recovered one distinct draft each. All ran in isolated environments. The SDK boundary was mocked. Two detectors encode specific domain patterns.
 
-**What changed and why.** Follow a formerly discarded value to a new consumer and inspect its callers. Start with experiments/currentness/RETURN.md. Name matches alone can distract. Do not dispatch during recovery.
+**What changed and why.** Use experiments/currentness/RETURN.md to inspect the range-only experiment. Review drafts before execution. A changed result warrants investigation, not adoption.
 
 **Alternative and reopening condition.** Reopen guidance if successors repeatedly lose a recoverable distinction. When both lack authority, investigate the issuer before adding instructions.
 
-**Next use and recovery.** Try an unfamiliar workflow without supplying the producer. Check whether the result changes actual product work compared with ordinary Git inspection. Preserve the separate natural campaign handoff and external approval recovery questions.
+**Next use and recovery.** Test an unseen history with an independent returning developer before adding more templates. Compare downstream work with ordinary Git inspection. Preserve campaign recovery separately.
 
 **Prediction, comparison and reversal.** Compare errors, omissions, unnecessary holds and reading effort on the same traces. Retire overhead on ties. Test transfer and downstream creation before generalizing.
 
@@ -32,13 +32,20 @@ Working assessment. No new authority.
 - [docs/forward/product-definition.md](forward/product-definition.md) · `stage:f6f9d383846a5efdbab900c4` <!-- sha256 07cb4b807781b1742d70940ca4ff1205ba0d19857d76d55532e25880a9134ee5 -->
 - [docs/forward/product-design.md](forward/product-design.md) · `stage:707f23b5ebadeb8565f08c5f` <!-- sha256 d7a066549fde09c63e9ad16a8feb6e824be982eb71632c32a8dbbe9e63ec768d -->
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 9b19af9a7fac7284f9abac745fe8ecddcf4c584fb7fb921baab18820f1bda2e0 -->
+- [experiments/currentness/AUTHORING.md](../experiments/currentness/AUTHORING.md) <!-- sha256 caf22920047905c10d5cd84866517a0973eae4db39ce324892f6c74a59f16298 -->
+- [experiments/currentness/GAME.md](../experiments/currentness/GAME.md) <!-- sha256 c9102a191b0221f7fcdf3752198e0b78d3ee6dc511461cb899406958e1ef8b3d -->
+- [experiments/currentness/HARNESS.md](../experiments/currentness/HARNESS.md) <!-- sha256 711307099c5a1d9c95a7f618f200f0969ad083ea79163dd5194804ec9815330a -->
 - [experiments/currentness/README.md](../experiments/currentness/README.md) <!-- sha256 db9cc3c4e4de0b9d6e7a000b499eccb255bfd84651266837556982a9e62d98cf -->
-- [experiments/currentness/RETURN.md](../experiments/currentness/RETURN.md) <!-- sha256 7de01ca883668d12b5a4f795c1702837b596623225e631ec7b2d9a4a27c74c1c -->
+- [experiments/currentness/RETURN.md](../experiments/currentness/RETURN.md) <!-- sha256 aa5e70d8a37f9bb2efd979556a35f7470b0fdc67ceb6b79761d009abffe67f8c -->
+- [experiments/currentness/authoring.py](../experiments/currentness/authoring.py) <!-- sha256 487e10727791f3b9fde6855f97c93c474ec94b5c0d3243b2cd0eff2ece066926 -->
 - [experiments/currentness/capture.py](../experiments/currentness/capture.py) <!-- sha256 fe4dbde7f1150c57455fbb46f7d521cb0d43f902c2e3d10f60129fa6f854f11e -->
 - [experiments/currentness/compare_approval.py](../experiments/currentness/compare_approval.py) <!-- sha256 b71631999da1d5a3cca24ebd25d499264e345e1b62528c997175e0d6d8fe07da -->
 - [experiments/currentness/compare_backups.py](../experiments/currentness/compare_backups.py) <!-- sha256 e08628fdf400bdc14a7eebb37080dbff25fbf979b61c1df6dbe8d450283ad326 -->
 - [experiments/currentness/discover.py](../experiments/currentness/discover.py) <!-- sha256 4a81711400680accc49d0b17eb285e9cf35d3592552b59895ac113d2b5ffa359 -->
+- [experiments/currentness/opportunities.py](../experiments/currentness/opportunities.py) <!-- sha256 076d341ce027fd5afbcbb8bf7841bfafaac284fa4d2a59a334103d1077dbad42 -->
 - [experiments/currentness/reconcile_queue.py](../experiments/currentness/reconcile_queue.py) <!-- sha256 8349d528c80a1cb4d6ce5663da5bd8c77e42439e285144f812bf1b0d8ca95ae7 -->
+- [experiments/currentness/rematch.py](../experiments/currentness/rematch.py) <!-- sha256 71763365265e47abd668e65971c6cd50dd92f1663e3ee6abbce5025883fb970d -->
+- [experiments/currentness/retry.py](../experiments/currentness/retry.py) <!-- sha256 202747a5564ce77de97ab913252e2811663414cd0c4f6b21cf0b7db9b352f5b0 -->
 - [experiments/currentness/test_return.py](../experiments/currentness/test_return.py) <!-- sha256 cafda5cfb05040cb0fcfa120389bb4727115d30490227a04ce2312764017a84d -->
 - [experiments/frontier-capability/README.md](../experiments/frontier-capability/README.md) <!-- sha256 1fed989d6b4b2eb89e63c922a711e05115ab1c54276476ed1aab67c2fa3f9e16 -->
 - [experiments/frontier-capability/process_return.py](../experiments/frontier-capability/process_return.py) <!-- sha256 e08600c389b7333e35d0b1e41a76a8fbb2335ee93599af47237182d767f72fc8 -->
