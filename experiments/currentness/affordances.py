@@ -1,0 +1,117 @@
+"""Find newly optional Python inputs and candidate usage examples. Static only."""
+
+import argparse
+import ast
+import json
+import subprocess
+
+
+def git(*args):
+    return subprocess.check_output(["git", "--no-replace-objects", *args])
+
+
+def parse(ref, path):
+    return ast.parse(git("cat-file", "blob", ref + ":" + path))
+
+
+def definitions(tree):
+    for node in tree.body:
+        items = node.body if isinstance(node, ast.ClassDef) else [node]
+        for fn in items:
+            if isinstance(
+                fn, (ast.FunctionDef, ast.AsyncFunctionDef)
+            ) and not fn.name.startswith("_"):
+                yield (node.name if node is not fn else "", fn.name), fn
+
+
+def options(before, after):
+    prev = dict(definitions(before))
+    for key, fn in definitions(after):
+        if key not in prev:
+            continue
+        args = fn.args
+        old = prev[key].args
+        known = {a.arg for a in old.posonlyargs + old.args + old.kwonlyargs}
+        positional = args.posonlyargs + args.args
+        pairs = list(
+            zip(positional[len(positional) - len(args.defaults) :], args.defaults)
+        ) + list(zip(args.kwonlyargs, args.kw_defaults))
+        for arg, value in pairs:
+            if (
+                arg.arg not in known
+                and arg in args.args + args.kwonlyargs
+                and value is not None
+            ):
+                uses = [
+                    n.lineno
+                    for stmt in fn.body
+                    for n in ast.walk(stmt)
+                    if isinstance(n, ast.Name)
+                    and n.id == arg.arg
+                    and isinstance(n.ctx, ast.Load)
+                ]
+                if uses:
+                    yield key, fn.lineno, arg.arg, ast.unparse(value), min(uses)
+
+
+def scan(base):
+    old, new = [
+        git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}")
+        .decode()
+        .strip()
+        for ref in (base, "HEAD")
+    ]
+    git("merge-base", "--is-ancestor", old, new)
+    paths = (
+        git(
+            "diff",
+            "--no-renames",
+            "--diff-filter=M",
+            "--name-only",
+            "-z",
+            old,
+            new,
+            "--",
+            "*.py",
+        )
+        .decode(errors="surrogateescape")
+        .split("\0")
+    )
+    changes = []
+    skipped = []
+    calls = {}
+    for path in sorted(filter(None, paths)):
+        try:
+            before, after = parse(old, path), parse(new, path)
+        except (SyntaxError, ValueError):
+            skipped.append(path)
+            continue
+        for key, line, param, default, use in options(before, after):
+            changes.append(
+                dict(
+                    path=path,
+                    line=line,
+                    function=".".join(filter(None, key)),
+                    parameter=param,
+                    default=default,
+                    used_at=use,
+                )
+            )
+        for call in ast.walk(after):
+            if isinstance(call, ast.Call):
+                name = getattr(call.func, "attr", getattr(call.func, "id", None))
+                if name:
+                    for kw in call.keywords:
+                        calls.setdefault((name, kw.arg), []).append([path, call.lineno])
+    for item in changes:
+        item["possible_examples"] = calls.get(
+            (item["function"].split(".")[-1], item["parameter"]), []
+        )[:4]
+    changes.sort(key=lambda x: -len(x["possible_examples"]))
+    return dict(base=old, head=new, skipped=skipped, leads=changes)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("base")
+    print(json.dumps(scan(parser.parse_args().base), indent=2))
