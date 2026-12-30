@@ -37,7 +37,7 @@ Working assessment. No new authority.
 - [experiments/currentness/HARNESS.md](../experiments/currentness/HARNESS.md) <!-- sha256 711307099c5a1d9c95a7f618f200f0969ad083ea79163dd5194804ec9815330a -->
 - [experiments/currentness/README.md](../experiments/currentness/README.md) <!-- sha256 db9cc3c4e4de0b9d6e7a000b499eccb255bfd84651266837556982a9e62d98cf -->
 - [experiments/currentness/RETURN.md](../experiments/currentness/RETURN.md) <!-- sha256 aa5e70d8a37f9bb2efd979556a35f7470b0fdc67ceb6b79761d009abffe67f8c -->
-- [experiments/currentness/affordances.py](../experiments/currentness/affordances.py) <!-- sha256 073aa8dae8ca7f4c670801ea6f250ab13cc9b86f0a22f8f37fff9a4ee52f4f3f -->
+- [experiments/currentness/affordances.py](../experiments/currentness/affordances.py) <!-- sha256 81df4f63aa348babd48d8c49a017deb5b88fce1c52c3b9ee50649ac28c0863f8 -->
 - [experiments/currentness/authoring.py](../experiments/currentness/authoring.py) <!-- sha256 487e10727791f3b9fde6855f97c93c474ec94b5c0d3243b2cd0eff2ece066926 -->
 - [experiments/currentness/capture.py](../experiments/currentness/capture.py) <!-- sha256 fe4dbde7f1150c57455fbb46f7d521cb0d43f902c2e3d10f60129fa6f854f11e -->
 - [experiments/currentness/compare_approval.py](../experiments/currentness/compare_approval.py) <!-- sha256 b71631999da1d5a3cca24ebd25d499264e345e1b62528c997175e0d6d8fe07da -->
@@ -47,7 +47,7 @@ Working assessment. No new authority.
 - [experiments/currentness/reconcile_queue.py](../experiments/currentness/reconcile_queue.py) <!-- sha256 8349d528c80a1cb4d6ce5663da5bd8c77e42439e285144f812bf1b0d8ca95ae7 -->
 - [experiments/currentness/rematch.py](../experiments/currentness/rematch.py) <!-- sha256 71763365265e47abd668e65971c6cd50dd92f1663e3ee6abbce5025883fb970d -->
 - [experiments/currentness/retry.py](../experiments/currentness/retry.py) <!-- sha256 202747a5564ce77de97ab913252e2811663414cd0c4f6b21cf0b7db9b352f5b0 -->
-- [experiments/currentness/returns/README.md](../experiments/currentness/returns/README.md) <!-- sha256 92eceb2c2c4a38efea770b9d7974eeab9844ea385c22019c93d2ccab4b979d5c -->
+- [experiments/currentness/returns/README.md](../experiments/currentness/returns/README.md) <!-- sha256 c30fc0d8c632ba3e3e8b97085330f7d71303dfb66884ffa114cd1d659776e1d3 -->
 - [experiments/currentness/test_return.py](../experiments/currentness/test_return.py) <!-- sha256 cafda5cfb05040cb0fcfa120389bb4727115d30490227a04ce2312764017a84d -->
 - [experiments/frontier-capability/README.md](../experiments/frontier-capability/README.md) <!-- sha256 1fed989d6b4b2eb89e63c922a711e05115ab1c54276476ed1aab67c2fa3f9e16 -->
 - [experiments/frontier-capability/process_return.py](../experiments/frontier-capability/process_return.py) <!-- sha256 e08600c389b7333e35d0b1e41a76a8fbb2335ee93599af47237182d767f72fc8 -->
@@ -59,7 +59,7 @@ Working assessment. No new authority.
 - [experiments/roadmap-p0/protocol.md](../experiments/roadmap-p0/protocol.md) <!-- sha256 d8ee1b78069755979710c64b7cc7eb21f30f8a021081ec1c7046e36b4d0eb56d -->
 - [skills/using-sensemaking/references/realizing-capabilities.md](../skills/using-sensemaking/references/realizing-capabilities.md) <!-- sha256 4071f40cb83f3fdd0da837b804ffb899c6fde626b42661419fefe472059c0677 -->
 - [tests/test_roadmap_recovery.py](../tests/test_roadmap_recovery.py) <!-- sha256 c3a6c33021ef03c2a4c467fa46991829ba5a3b50bdd5f588263e88bfa7732cb6 -->
-<!-- evidence-index c7e09177ed111ccd3088489d6d74b824fbd19d7cdce26b9d0f8e2fafa40d7b8b -->
+<!-- evidence-index df305dbe3171ef4d32732acac3b85f9d1c80056ec1a7970204c199d49e4086c2 -->
 <!-- /sensemaking:continuation -->
 
 ## Comparative construction

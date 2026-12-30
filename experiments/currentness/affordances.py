@@ -25,13 +25,18 @@ def definitions(tree):
 
 
 def options(before, after):
-    prev = dict(definitions(before))
+    # An overload can name an input absent from the final **kwargs implementation.
+    prev = {}
+    for key, fn in definitions(before):
+        old = fn.args
+        prev.setdefault(key, set()).update(
+            a.arg for a in old.posonlyargs + old.args + old.kwonlyargs
+        )
     for key, fn in definitions(after):
         if key not in prev:
             continue
         args = fn.args
-        old = prev[key].args
-        known = {a.arg for a in old.posonlyargs + old.args + old.kwonlyargs}
+        known = prev[key]
         positional = args.posonlyargs + args.args
         pairs = list(
             zip(positional[len(positional) - len(args.defaults) :], args.defaults)
@@ -93,7 +98,8 @@ def scan(base):
                 parse(old, path) if path in previous else ast.parse(""),
                 parse(new, path),
             )
-        except (SyntaxError, ValueError):
+            inputs = list(options(before, after))
+        except (SyntaxError, ValueError, RecursionError):
             skipped.append(path)
             continue
         prior = dict(definitions(before))
@@ -119,7 +125,7 @@ def scan(base):
             ):
                 name = node.id if isinstance(node, ast.Name) else node.attr
                 uses.setdefault(name, []).append([path, node.lineno])
-        for key, line, param, default, use in options(before, after):
+        for key, line, param, default, use in inputs:
             changes.append(
                 dict(
                     path=path,

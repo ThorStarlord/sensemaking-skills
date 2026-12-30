@@ -2,7 +2,7 @@
 
 From a target Git root run `python /path/to/experiments/currentness/opportunities.py --generic BASE`. This selects a separate static Python scan. No templates, filenames, test locations or project vocabulary are required. Both commits must be available and BASE must precede or equal HEAD. Read the definition and the use at the cited lines. Ask what an existing user could now do differently. Try the same observable action against both snapshots and keep an unchanged case.
 
-The scanner compares public function and method names within changed files. It surfaces newly optional inputs actually referenced in the body and newly explicit definitions. It ranks by up to four possible examples in changed Python files. Name matches can be unrelated. A prior import name is a warning, including possible local imports. Inheritance, dynamically installed methods, moves and unchanged callers remain unresolved. Syntax failures appear in skipped. This does not infer user demand or establish that a behavior was previously impossible.
+The scanner compares public function and method names within changed files. It surfaces newly optional inputs actually referenced in the body and newly explicit definitions. It ranks by up to four possible examples in changed Python files. Name matches can be unrelated. A prior import name is a warning, including possible local imports. Inheritance, dynamically installed methods, moves and unchanged callers remain unresolved. The scanner counts names from all prior signatures, including overloads. Files that fail parsing or exceed recursion limits during analysis appear in skipped. This does not infer user demand or establish that a behavior was previously impossible.
 
 ## Prospective exercise and revisions
 
