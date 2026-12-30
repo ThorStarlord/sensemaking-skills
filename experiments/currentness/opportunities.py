@@ -107,5 +107,15 @@ def scan(base):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base")
+    parser.add_argument(
+        "--generic",
+        action="store_true",
+        help="Scan Python changes without template matching. Report candidate evidence only.",
+    )
     args = parser.parse_args()
-    print(json.dumps(list(scan(args.base)), indent=2))
+    if args.generic:
+        from affordances import scan as generic
+
+        print(json.dumps(generic(args.base), indent=2))
+    else:
+        print(json.dumps(list(scan(args.base)), indent=2))

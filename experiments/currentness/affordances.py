@@ -1,4 +1,4 @@
-"""Find newly optional Python inputs and candidate usage examples. Static only."""
+"""Find new Python callables, optional inputs and candidate usage examples. Static only."""
 
 import argparse
 import ast
@@ -66,7 +66,7 @@ def scan(base):
         git(
             "diff",
             "--no-renames",
-            "--diff-filter=M",
+            "--diff-filter=AM",
             "--name-only",
             "-z",
             old,
@@ -77,15 +77,48 @@ def scan(base):
         .decode(errors="surrogateescape")
         .split("\0")
     )
+    previous = set(
+        git("ls-tree", "-r", "--name-only", "-z", old)
+        .decode(errors="surrogateescape")
+        .split("\0")
+    )
+    additions = []
+    uses = {}
     changes = []
     skipped = []
     calls = {}
     for path in sorted(filter(None, paths)):
         try:
-            before, after = parse(old, path), parse(new, path)
+            before, after = (
+                parse(old, path) if path in previous else ast.parse(""),
+                parse(new, path),
+            )
         except (SyntaxError, ValueError):
             skipped.append(path)
             continue
+        prior = dict(definitions(before))
+        imports = {
+            alias.asname or alias.name
+            for node in ast.walk(before)
+            if isinstance(node, (ast.Import, ast.ImportFrom))
+            for alias in node.names
+        }
+        for key, fn in definitions(after):
+            if key not in prior:
+                additions.append(
+                    dict(
+                        path=path,
+                        line=fn.lineno,
+                        function=".".join(filter(None, key)),
+                        prior_import_name=not key[0] and key[1] in imports,
+                    )
+                )
+        for node in ast.walk(after):
+            if isinstance(node, (ast.Name, ast.Attribute)) and isinstance(
+                node.ctx, ast.Load
+            ):
+                name = node.id if isinstance(node, ast.Name) else node.attr
+                uses.setdefault(name, []).append([path, node.lineno])
         for key, line, param, default, use in options(before, after):
             changes.append(
                 dict(
@@ -108,7 +141,13 @@ def scan(base):
             (item["function"].split(".")[-1], item["parameter"]), []
         )[:4]
     changes.sort(key=lambda x: -len(x["possible_examples"]))
-    return dict(base=old, head=new, skipped=skipped, leads=changes)
+    for item in additions:
+        examples = uses.get(item["function"].split(".")[-1], [])
+        item["possible_examples"] = [e for e in examples if e[0] != item["path"]][:4]
+    additions.sort(key=lambda x: (x["prior_import_name"], -len(x["possible_examples"])))
+    return dict(
+        base=old, head=new, skipped=skipped, leads=changes, new_definitions=additions
+    )
 
 
 if __name__ == "__main__":

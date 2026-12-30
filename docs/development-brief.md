@@ -7,15 +7,15 @@ Working assessment. No new authority.
 
 **Governing intent and limits.** Preserve one ambitious outcome across agent changes. Successors should develop new working capabilities while retaining valid earlier work. Keep GDA-012 separate. No release or replay authorization.
 
-**Previously expected.** Could the same ambition survive a change of domain without being told which feature to implement?
+**Previously expected.** Would an unfamiliar Python history reveal useful opportunities without prebuilt product detectors?
 
-**Evidence and limits.** Three agents independently chose author preview, game rematch and SDK restart experiments. A revision-only scan recovered one distinct draft each. All ran in isolated environments. The SDK boundary was mocked. Two detectors encode specific domain patterns.
+**Evidence and limits.** A frozen option scanner surfaced streaming selection and link-preserving configuration edits. It missed a validator until definition discovery was added. An apparent new escape function on a fourth history already existed. See experiments/currentness/returns/README.md.
 
-**What changed and why.** Use experiments/currentness/RETURN.md to inspect the range-only experiment. Review drafts before execution. A changed result warrants investigation, not adoption.
+**What changed and why.** Use opportunities.py --generic with a base revision to collect candidate definitions, inputs and possible examples. Inspect the actual use and test the paired behavior. Keep ordinary Git available.
 
 **Alternative and reopening condition.** Reopen guidance if successors repeatedly lose a recoverable distinction. When both lack authority, investigate the issuer before adding instructions.
 
-**Next use and recovery.** Test an unseen history with an independent returning developer before adding more templates. Compare downstream work with ordinary Git inspection. Preserve campaign recovery separately.
+**Next use and recovery.** Have a fresh developer select and implement an opportunity among noisy results on an untouched range. Measure benefit and effort against ordinary Git. Preserve the separate campaign recovery question.
 
 **Prediction, comparison and reversal.** Compare errors, omissions, unnecessary holds and reading effort on the same traces. Retire overhead on ties. Test transfer and downstream creation before generalizing.
 
@@ -37,15 +37,17 @@ Working assessment. No new authority.
 - [experiments/currentness/HARNESS.md](../experiments/currentness/HARNESS.md) <!-- sha256 711307099c5a1d9c95a7f618f200f0969ad083ea79163dd5194804ec9815330a -->
 - [experiments/currentness/README.md](../experiments/currentness/README.md) <!-- sha256 db9cc3c4e4de0b9d6e7a000b499eccb255bfd84651266837556982a9e62d98cf -->
 - [experiments/currentness/RETURN.md](../experiments/currentness/RETURN.md) <!-- sha256 aa5e70d8a37f9bb2efd979556a35f7470b0fdc67ceb6b79761d009abffe67f8c -->
+- [experiments/currentness/affordances.py](../experiments/currentness/affordances.py) <!-- sha256 073aa8dae8ca7f4c670801ea6f250ab13cc9b86f0a22f8f37fff9a4ee52f4f3f -->
 - [experiments/currentness/authoring.py](../experiments/currentness/authoring.py) <!-- sha256 487e10727791f3b9fde6855f97c93c474ec94b5c0d3243b2cd0eff2ece066926 -->
 - [experiments/currentness/capture.py](../experiments/currentness/capture.py) <!-- sha256 fe4dbde7f1150c57455fbb46f7d521cb0d43f902c2e3d10f60129fa6f854f11e -->
 - [experiments/currentness/compare_approval.py](../experiments/currentness/compare_approval.py) <!-- sha256 b71631999da1d5a3cca24ebd25d499264e345e1b62528c997175e0d6d8fe07da -->
 - [experiments/currentness/compare_backups.py](../experiments/currentness/compare_backups.py) <!-- sha256 e08628fdf400bdc14a7eebb37080dbff25fbf979b61c1df6dbe8d450283ad326 -->
 - [experiments/currentness/discover.py](../experiments/currentness/discover.py) <!-- sha256 4a81711400680accc49d0b17eb285e9cf35d3592552b59895ac113d2b5ffa359 -->
-- [experiments/currentness/opportunities.py](../experiments/currentness/opportunities.py) <!-- sha256 076d341ce027fd5afbcbb8bf7841bfafaac284fa4d2a59a334103d1077dbad42 -->
+- [experiments/currentness/opportunities.py](../experiments/currentness/opportunities.py) <!-- sha256 fd14ea8214a8d2df5a0a88687614482a5769dde36a97f1222bc25f1f50342fb3 -->
 - [experiments/currentness/reconcile_queue.py](../experiments/currentness/reconcile_queue.py) <!-- sha256 8349d528c80a1cb4d6ce5663da5bd8c77e42439e285144f812bf1b0d8ca95ae7 -->
 - [experiments/currentness/rematch.py](../experiments/currentness/rematch.py) <!-- sha256 71763365265e47abd668e65971c6cd50dd92f1663e3ee6abbce5025883fb970d -->
 - [experiments/currentness/retry.py](../experiments/currentness/retry.py) <!-- sha256 202747a5564ce77de97ab913252e2811663414cd0c4f6b21cf0b7db9b352f5b0 -->
+- [experiments/currentness/returns/README.md](../experiments/currentness/returns/README.md) <!-- sha256 92eceb2c2c4a38efea770b9d7974eeab9844ea385c22019c93d2ccab4b979d5c -->
 - [experiments/currentness/test_return.py](../experiments/currentness/test_return.py) <!-- sha256 cafda5cfb05040cb0fcfa120389bb4727115d30490227a04ce2312764017a84d -->
 - [experiments/frontier-capability/README.md](../experiments/frontier-capability/README.md) <!-- sha256 1fed989d6b4b2eb89e63c922a711e05115ab1c54276476ed1aab67c2fa3f9e16 -->
 - [experiments/frontier-capability/process_return.py](../experiments/frontier-capability/process_return.py) <!-- sha256 e08600c389b7333e35d0b1e41a76a8fbb2335ee93599af47237182d767f72fc8 -->
@@ -57,7 +59,7 @@ Working assessment. No new authority.
 - [experiments/roadmap-p0/protocol.md](../experiments/roadmap-p0/protocol.md) <!-- sha256 d8ee1b78069755979710c64b7cc7eb21f30f8a021081ec1c7046e36b4d0eb56d -->
 - [skills/using-sensemaking/references/realizing-capabilities.md](../skills/using-sensemaking/references/realizing-capabilities.md) <!-- sha256 4071f40cb83f3fdd0da837b804ffb899c6fde626b42661419fefe472059c0677 -->
 - [tests/test_roadmap_recovery.py](../tests/test_roadmap_recovery.py) <!-- sha256 c3a6c33021ef03c2a4c467fa46991829ba5a3b50bdd5f588263e88bfa7732cb6 -->
-<!-- evidence-index a24019c636729165d46bd79fa1846c7e1d73f6b7f4bc6f0e40e5c58d1b04365c -->
+<!-- evidence-index c7e09177ed111ccd3088489d6d74b824fbd19d7cdce26b9d0f8e2fafa40d7b8b -->
 <!-- /sensemaking:continuation -->
 
 ## Comparative construction
