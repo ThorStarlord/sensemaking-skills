@@ -34,12 +34,12 @@ Working assessment. No new authority.
 - [docs/owner-decision-brief.md](owner-decision-brief.md) <!-- sha256 9b19af9a7fac7284f9abac745fe8ecddcf4c584fb7fb921baab18820f1bda2e0 -->
 - [experiments/currentness/README.md](../experiments/currentness/README.md) <!-- sha256 db9cc3c4e4de0b9d6e7a000b499eccb255bfd84651266837556982a9e62d98cf -->
 - [experiments/currentness/RETURN.md](../experiments/currentness/RETURN.md) <!-- sha256 7de01ca883668d12b5a4f795c1702837b596623225e631ec7b2d9a4a27c74c1c -->
-- [experiments/currentness/capture.py](../experiments/currentness/capture.py) <!-- sha256 e53513b0fb64257b0b0e4507e1bed9b99f4180402f8966c7fd059411bad30ab3 -->
+- [experiments/currentness/capture.py](../experiments/currentness/capture.py) <!-- sha256 fe4dbde7f1150c57455fbb46f7d521cb0d43f902c2e3d10f60129fa6f854f11e -->
 - [experiments/currentness/compare_approval.py](../experiments/currentness/compare_approval.py) <!-- sha256 b71631999da1d5a3cca24ebd25d499264e345e1b62528c997175e0d6d8fe07da -->
 - [experiments/currentness/compare_backups.py](../experiments/currentness/compare_backups.py) <!-- sha256 e08628fdf400bdc14a7eebb37080dbff25fbf979b61c1df6dbe8d450283ad326 -->
-- [experiments/currentness/discover.py](../experiments/currentness/discover.py) <!-- sha256 c073320782ec159078863fdad533e89d39cd2a85eb22e0122fa9ec8851c99795 -->
+- [experiments/currentness/discover.py](../experiments/currentness/discover.py) <!-- sha256 4a81711400680accc49d0b17eb285e9cf35d3592552b59895ac113d2b5ffa359 -->
 - [experiments/currentness/reconcile_queue.py](../experiments/currentness/reconcile_queue.py) <!-- sha256 8349d528c80a1cb4d6ce5663da5bd8c77e42439e285144f812bf1b0d8ca95ae7 -->
-- [experiments/currentness/test_return.py](../experiments/currentness/test_return.py) <!-- sha256 9cc2803818a9db9089bddb810f84d9c6e6f79d67bde0918e10eba2ad4fbcdcf1 -->
+- [experiments/currentness/test_return.py](../experiments/currentness/test_return.py) <!-- sha256 cafda5cfb05040cb0fcfa120389bb4727115d30490227a04ce2312764017a84d -->
 - [experiments/frontier-capability/README.md](../experiments/frontier-capability/README.md) <!-- sha256 1fed989d6b4b2eb89e63c922a711e05115ab1c54276476ed1aab67c2fa3f9e16 -->
 - [experiments/frontier-capability/process_return.py](../experiments/frontier-capability/process_return.py) <!-- sha256 e08600c389b7333e35d0b1e41a76a8fbb2335ee93599af47237182d767f72fc8 -->
 - [experiments/realization/README.md](../experiments/realization/README.md) <!-- sha256 14b6399a0ab3851742cbf2efaba6a3cf98690a8d1af5e91ae5108fb35e6a5888 -->

@@ -34,7 +34,7 @@ def bridges(workflow, tree, changes, additions):
         imports = {
             (alias.asname or alias.name): (node.module, alias.name)
             for node in source.body
-            if isinstance(node, ast.ImportFrom)
+            if isinstance(node, ast.ImportFrom) and node.level <= 1
             for alias in node.names
         }
         for fn in functions(source).values():
@@ -156,7 +156,7 @@ def discover(base, workflow):
         imports = {
             alias.asname or alias.name: additions[(node.module, alias.name)]
             for node in source.body
-            if isinstance(node, ast.ImportFrom) and not node.level
+            if isinstance(node, ast.ImportFrom) and node.level <= 1
             for alias in node.names
             if (node.module, alias.name) in additions
         }

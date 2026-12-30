@@ -13,14 +13,24 @@ def dispatch_and_record(queue, destination, action, transition_id, principal, ar
         row = db.execute(
             "SELECT request FROM approvals WHERE action=?", (action,)
         ).fetchone()
-        if not row or json.loads(row[0])["transition_id"] != transition_id:
+        request = json.loads(row[0]) if row else {}
+        if (
+            not all(
+                isinstance(value, str) and value.strip()
+                for value in (action, transition_id, principal)
+            )
+            or request.get("transition_id") != transition_id
+            or request.get("authority") != principal
+        ):
             raise ValueError("hold for approval mismatch")
     with os.fdopen(
         os.open(archive, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600),
         "w",
         encoding="utf-8",
     ) as stream:
-        result = dispatch(queue, destination, action, principal)
+        result = dispatch(
+            queue, destination, action, principal, expected_request=row[0]
+        )
         if result["transition_id"] != transition_id:
             raise ValueError(
                 "dispatch executed with unexpected transition, hold for review"

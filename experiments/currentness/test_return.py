@@ -99,6 +99,9 @@ def test_repurposed_result(tmp_path, monkeypatch):
     Path("consumer.py").write_text(
         "from new import preview as view\ndef batch(data): return view(data)"
     )
+    Path("parent.py").write_text(
+        "from ..old import export\nfrom ..new import preview\ndef wrong():\n    x=export()\n    preview(x)"
+    )
     Path("example.py").write_text("""from old import export as send
 from new import preview as show
 raise RuntimeError
@@ -143,6 +146,8 @@ def test_record_first_dispatch(tmp_path):
     )
     with pytest.raises(ValueError):
         dispatch_and_record(queue, dest, "A1", "TR-002", "Ana", archive)
+    with pytest.raises(ValueError):
+        dispatch_and_record(queue, dest, "A1", "TR-001", "Bob", archive)
     assert dest.read_bytes() == initial and not archive.exists()
     dispatch_and_record(queue, dest, "A1", "TR-001", "Ana", archive)
     dest.write_bytes(initial)
@@ -205,3 +210,38 @@ def test_backup_forks(tmp_path):
     assert not report["action_authorized"]
     assert "duplicate action" in run(left, "--archives", first, first).stderr
     assert before == {p: p.read_bytes() for p in tmp_path.iterdir()}
+
+
+def test_changed_request_before_dispatch(tmp_path, monkeypatch):
+    import capture
+    import pytest
+    import sqlite3
+
+    queue, dest, archive = (
+        tmp_path / name for name in ("queue", "dest", "issuer.json")
+    )
+    Store(dest).initialize(build_starter_register("probe"))
+    initial = dest.read_bytes()
+    issue(
+        queue,
+        "A1",
+        transition_id="TR-001",
+        responsibility_id="INIT-001",
+        expected_state="proposed",
+        resulting_state="proposed",
+        reason="review",
+        evidence="record",
+        authority="Ana",
+    )
+
+    def replace_request(*args, **kwargs):
+        with sqlite3.connect(queue) as db:
+            db.execute(
+                "UPDATE approvals SET request=replace(request,'review','changed')"
+            )
+        return dispatch(*args, **kwargs)
+
+    monkeypatch.setattr(capture, "dispatch", replace_request)
+    with pytest.raises(ValueError, match="changed"):
+        capture.dispatch_and_record(queue, dest, "A1", "TR-001", "Ana", archive)
+    assert dest.read_bytes() == initial
